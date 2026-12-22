@@ -98,7 +98,8 @@ export async function start(host, opts = {}){
   const qName = opts.sifat || (lowPower ? ((navigator.deviceMemory || 4) >= 6 && (navigator.hardwareConcurrency || 4) >= 8 ? "mid" : "low") : (navigator.hardwareConcurrency || 4) >= 6 ? "high" : "mid"), q = QUALITY[qName];
   const barU = ov.querySelector(".yp-load u"), prog = v => { if(barU) barU.style.width = Math.round(v * 100) + "%"; };
   const FILES = ["xarita", "rasm", ...(q.tex ? ["rasm-k1", "rasm-k2"] : ["rasm-s"]), "patrul", "mashina", "mashina2", "odam"], got = window.ShFayl || (window.ShFayl = {});
-  try { let k = 0; for(const f of FILES){ if(!got[f]) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = BASE + "shahar-" + f + ".js"; s.onload = res; s.onerror = () => rej(new Error("shahar-" + f + ".js")); document.head.appendChild(s); }); got[f] = 1; prog(++k / FILES.length * .65); } }
+  const file = f => got[f] ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = BASE + "shahar-" + f + ".js"; s.onload = res; s.onerror = () => { s.remove(); rej(new Error("shahar-" + f + ".js")); }; document.head.appendChild(s); }).then(() => { got[f] = 1; });
+  try { let k = 0; for(const f of FILES){ await file(f); prog(++k / FILES.length * .65); } }
   catch(e){ ov.innerHTML = `<div class="md"><h2>${t_(UI.noFile)}</h2><p class="sub">${esc(e.message)}</p><div class="acts"><button class="mbtn pri">${t_(UI.exit)}</button></div></div>`; ov.querySelector("button").onclick = () => { root.remove(); if(opts.onExit) opts.onExit(); }; return { exit(){} }; }
   const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: qName !== "low", powerPreference: "high-performance", preserveDrawingBuffer: !!opts.keep });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, q.ratio)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = q.hi ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .82;
@@ -464,8 +465,9 @@ export async function start(host, opts = {}){
       <p class="src"><b>${t_(UI.source)}:</b> ${SOURCES[li]}</p><div class="acts"><button class="mbtn pri" data-v="ok">${t_(UI.next)}</button></div>`, "pn");
     await btnWait(md, "[data-v]"); closeModal(); running = was;
   }
+  let homeTxt = "";
   function drawTop(){
-    if(!D) return; const dd = DAYS[Math.min(S.day, 4)]; $(".tk-date").textContent = `${li === 2 ? "Day " + (S.day + 1) : S.day + 1 + t_(UI.day)} · ${t_(dd.n)}, ${hhmm(dd.h * 60 + D.t)}`;
+    if(!D) return; const dd = DAYS[Math.min(S.day, 4)]; $(".tk-date").textContent = homeTxt || `${li === 2 ? "Day " + (S.day + 1) : S.day + 1 + t_(UI.day)} · ${t_(dd.n)}, ${hhmm(dd.h * 60 + D.t)}`;
     msEl.innerHTML = METERS.map(([k, n]) => `<div class="hk-m ${S.m[k] < 45 ? "bad" : S.m[k] >= 75 ? "ok" : ""}"><small><span>${t_(n)}</span><b>${Math.round(S.m[k])}</b></small><i><u style="width:${S.m[k]}%"></u></i></div>`).join("");
   }
 
@@ -573,7 +575,7 @@ export async function start(host, opts = {}){
     const w = me; shot = null; cut = true; foot.on = true; foot.h = w.h; await getIn(); cv.focus();
   }
   async function dayEnd(){
-    running = false; setSiren(false); const d = S.day, sum = D.reps.reduce((a, f) => a + fineSum(f), 0), now = METERS.map(([k]) => S.m[k]), avg = now.reduce((a, b) => a + b, 0) / 4, diff = METERS.reduce((a, [k]) => a + S.m[k] - D.before[k], 0);
+    running = false; setSiren(false); homeReady().catch(() => {}); const d = S.day, sum = D.reps.reduce((a, f) => a + fineSum(f), 0), now = METERS.map(([k]) => S.m[k]), avg = now.reduce((a, b) => a + b, 0) / 4, diff = METERS.reduce((a, [k]) => a + S.m[k] - D.before[k], 0);
     const res = { day: d, stops: D.stops, reps: D.reps.length, sum, chases: D.chases, helped: D.helped, avg: Math.round(avg), diff: Math.round(diff) }; S.days[d] = res; const before = D.before; S.day++; save();
     const md = modal(`<div class="yr">${t_(UI.dayEnd)} · ${dayName(d).toUpperCase()}</div><h2>${t_(diff > 8 || (avg >= 82 && diff > -12) ? UI.good : diff > -12 ? UI.mid : UI.poor)}</h2><table>
       <tr><td>${t_(UI.stops)}</td><td>${D.stops}</td></tr><tr><td>${t_(UI.reps)}</td><td>${D.reps.length}</td></tr>${D.reps.map(f => `<tr><td><small>${t_(FINES[f].n)} (${FINES[f].a.replace(/(\d)q$/, "$1")})${FINES[f].court ? " · " + t_(UI.court) : ""}</small></td><td><small>${fmt(fineSum(f))}</small></td></tr>`).join("")}<tr><td>${t_(UI.sum)}</td><td>${fmt(sum)} ${t_(UI.som)}</td></tr><tr><td>${t_(UI.chases)}</td><td>${D.chases}</td></tr><tr><td>${t_(UI.helped)}</td><td>${D.helped}</td></tr>
@@ -582,10 +584,10 @@ export async function start(host, opts = {}){
     const v = await btnWait(md, "[data-v]"); closeModal(); if(v === "exit") return exit(); await homeEvening(d); if(S.day >= DAYS.length) return weekEnd(); dayIntro();
   }
   // ---------- the evening at home ----------
-  let Hm = null;
+  let Hm = null, HmP = null; const homeReady = () => HmP || (HmP = file("uy").then(() => createHome(renderer, cv, window.ShUy, people.data, { lowPower })).then(h => { Hm = h; }).catch(e => { HmP = null; throw e; }));
   async function homeEvening(d){
     const E = HOME[d]; if(!E) return; busy = true; setSiren(false); fadeEl.classList.add("on"); await wait(.35); root.classList.add("hm"); offFoot();
-    if(!Hm) Hm = createHome(renderer, cv, window.ShOdam, people.data, { lowPower }); Hm.clear(); const expo = renderer.toneMappingExposure; renderer.toneMappingExposure = 1.05; $(".tk-date").textContent = `${dayName(d)} · ${t_(E.night ? HUI.night : HUI.home)}`;
+    try { await homeReady(); } catch(e){ console.warn(e); root.classList.remove("hm"); busy = false; fadeEl.classList.remove("on"); return; } Hm.clear(); const expo = renderer.toneMappingExposure; renderer.toneMappingExposure = 1; homeTxt = `${dayName(d)} · ${t_(E.night ? HUI.night : HUI.home)}`; drawTop();
     const F = k => FAMILY[k === "wife" && S.ayol ? "husband" : k]; for(const k of E.who) Hm.setActor(k, k === "wife" && S.ayol ? "husband" : k, F(k).seat);
     const fast = () => (opts.test && window.YPG && window.YPG.mute ? 4 : 1); view = { render(dt, t){ if(dead) return; runTweens(dt * fast()); Hm.setBottomInset(talkEl.hidden ? 0 : Math.min(talkEl.offsetHeight, cv.clientHeight * .5) * .5); Hm.render(dt * fast(), t); } }; Hm.shot("wide", null, .01); await wait(.2); fadeEl.classList.remove("on");
     // he comes in through the door, still in uniform, and sits down with them
@@ -596,7 +598,7 @@ export async function start(host, opts = {}){
       await say(op.who, op.r, [UI.next], chips(out), o < -1 ? "sad" : "");
     }
     closeTalk(); Hm.lookAll("me"); Hm.shot("wide", null, 1.2); await wait(1.4); fadeEl.classList.add("on"); await wait(.4); save();
-    view = mainView; root.classList.remove("hm"); renderer.toneMappingExposure = expo; busy = false; setTimeout(() => fadeEl.classList.remove("on"), 250);
+    view = mainView; homeTxt = ""; root.classList.remove("hm"); renderer.toneMappingExposure = expo; busy = false; setTimeout(() => fadeEl.classList.remove("on"), 250);
   }
   async function weekEnd(){
     const avg = METERS.reduce((a, [k]) => a + S.m[k], 0) / 4, stars = avg >= 85 && Math.min(...METERS.map(([k]) => S.m[k])) >= 70 ? 3 : avg >= 62 ? 2 : 1; S.ended = true; save(); if(opts.onFinish) opts.onFinish({ score: Math.round(avg * 10), stars });

@@ -10,5 +10,7 @@ put("shahar-rasm-k1", "ShRasm", { ...pics("", F.slice(0, 6)), ...pics("", SKY) }
 put("shahar-mashina", "ShMashina", { bin: b64("mashina.bin") }); put("shahar-mashina2", "ShMashina", pics("m_", ["cobalt", "gentra", "spark", "damas", "tracker", "vaz", "bus", "truck", "ambu"]));
 put("shahar-odam", "ShOdam", { bin: b64("odam.bin"), ...pics("o_", ["ypx", "ypxf", "man", "biz", "qiz", "opa", "bobo", "yigit", "bola", "qizcha"]) });
 put("shahar-patrul", "ShPatrul", { bin: b64("patrul.bin"), ...pics("p_", ["patrul", "panel", "rul", "eshik", "orindiq", "qol", "haykal"]) });
+const uy = (l) => l.filter((n) => fs.existsSync(A + "u_" + n + ".webp")); // the inspector's home, loaded at the end of the first shift
+put("shahar-uy", "ShUy", { bin: b64("uy.bin"), ...pics("u_", uy(["gilam", "pol", "deraza", "stenka", "suzani", "ficus", "kursi", "palov", "choy", "meva"])) });
 for (const f of fs.readdirSync("dist")) if (/^shahar-.*\.js$/.test(f) && !out.includes(f.slice(0, -3))) fs.unlinkSync("dist/" + f); // files of an older build
 for (const f of out) { const k = fs.statSync(`dist/${f}.js`).size / 1024; console.log(f, k.toFixed(0), "KB", k > 1536 ? "  <-- 1,5 MB dan katta!" : ""); }
