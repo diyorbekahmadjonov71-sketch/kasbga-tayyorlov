@@ -1,0 +1,32 @@
+// Patrul mashinasi: haqiqiy ko'rinishdagi tana (YPX bo'yog'i bilan), aylanadigan g'ildiraklar, yaltiroq chiroqlar va haydovchi ko'zidan kabina: panel, rul, qo'llar, oyna.
+import * as THREE from "three";
+import { createCabin, createHands } from "./shkabina.js";
+
+export function createPatrolCar(scene, C, env, { hi = true, plate = "01 104 YPX", glow, soft } = {}) {
+  const c = C.patrul, g = new THREE.Group(); g.rotation.order = "YXZ"; scene.add(g); const u = { uB: { value: new THREE.Vector4() }, uNight: env.night, uLen: { value: new THREE.Vector2(c.L, c.W) } };
+  const bodyM = hi ? new THREE.MeshStandardMaterial({ map: c.map, roughness: .5, envMapIntensity: 1.05 }) : new THREE.MeshLambertMaterial({ map: c.map });
+  bodyM.onBeforeCompile = (s) => { Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vO;").replace("#include <begin_vertex>", "#include <begin_vertex>\n vO=position;"); s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nuniform vec4 uB; uniform vec2 uLen; uniform float uNight; varying vec3 vO;")
+    .replace("#include <map_fragment>", "#include <map_fragment>\n vec3 sq=sqrt(diffuseColor.rgb); float mx=max(sq.r,max(sq.g,sq.b)), mn=min(sq.r,min(sq.g,sq.b)), lum=(sq.r+sq.g+sq.b)/3.; float glossy=step(vMapUv.x,.838)*step(.34,vO.y); float bar=step(1.405,vO.y)*step(abs(vO.x),.62)*step(-.55,vO.z)*step(vO.z,.35); float tail=smoothstep(.16,.34,sq.r-max(sq.g,sq.b))*step(vO.z,-uLen.x*.33)*step(.62,vO.y)*step(vO.y,1.05);")
+    .replace("#include <roughnessmap_fragment>", "float roughnessFactor=mix(.7,lum<.3?.10:.17,glossy);").replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\n totalEmissiveRadiance+=vec3(1.,.05,.03)*tail*(uB.z*2.8+uNight*.6); { float bl=smoothstep(.05,.3,sq.b-sq.r), rd=smoothstep(.08,.3,sq.r-sq.b); totalEmissiveRadiance+=bar*(vec3(.05,.22,1.)*bl*(uB.x*7.+.12)+vec3(1.,.04,.03)*rd*(uB.y*6.+.10)); } totalEmissiveRadiance+=vec3(1.,.96,.88)*uB.w*step(uLen.x*.36,vO.z)*step(.55,vO.y)*step(vO.y,.86)*smoothstep(.52,.66,lum)*step(.45,abs(vO.x))*1.6;"); };
+  const body = new THREE.Mesh(c.body, bodyM); body.castShadow = body.receiveShadow = true; g.add(body); const wm = hi ? new THREE.MeshStandardMaterial({ map: c.map, roughness: .55, metalness: .05 }) : new THREE.MeshLambertMaterial({ map: c.map }), wheels = [];
+  for (let i = 0; i < 4; i++) { const f = i < 2, sd = i % 2 ? -1 : 1, p = new THREE.Group(), m = new THREE.Mesh(c.wheel, wm); p.position.set(c.wx * sd, c.R, f ? c.zf : c.zr); p.add(m); if (sd < 0) p.userData.flip = Math.PI; m.castShadow = true; g.add(p); wheels.push({ p, m, f, sd }); }
+  // plates
+  { const cv = document.createElement("canvas"); cv.width = 512; cv.height = 116; const x = cv.getContext("2d"); x.fillStyle = "#111"; x.fillRect(0, 0, 512, 116); x.fillStyle = "#fbfbf8"; x.fillRect(5, 5, 502, 106); x.fillStyle = "#111"; x.font = "700 84px 'Arial Narrow',Arial,sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(plate, 256, 62, 480); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; const pm = new THREE.MeshLambertMaterial({ map: t }), pg = new THREE.PlaneGeometry(.5, .113); for (const [y, z, r] of [[.56, c.L / 2 + .012, 0], [.80, -c.L / 2 + .045, Math.PI]]) { const m = new THREE.Mesh(pg, pm); m.position.set(0, y, z); m.rotation.y = r; if (r) m.rotation.x = .12; g.add(m); } }
+  // soft shadow and the flashing light on the surroundings
+  const sh = new THREE.Mesh(new THREE.PlaneGeometry(c.W * 1.0, c.L * 1.1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ alphaMap: soft, color: "#000", transparent: true, opacity: .6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); sh.position.y = .03; sh.renderOrder = 1; g.add(sh);
+  const flash = new THREE.PointLight("#3c6cff", 0, 26, 1.6); flash.position.set(0, 2.1, -.1); if (hi) g.add(flash);
+  const spr = [-1, 1].map((s) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: s < 0 ? "#2f66ff" : "#ff2a1c", transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })); m.position.set(s * .36, 1.53, -.12); m.scale.set(1.5, 1.1, 1); g.add(m); return m; });
+  const heads = [-1, 1].map((s) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: "#fff1d6", transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })); m.position.set(s * .66, .7, c.L / 2 - .1); m.scale.set(.9, .9, 1); g.add(m); return m; });
+  const beam = hi ? new THREE.SpotLight("#fff0d2", 0, 62, .52, .55, 1.3) : null; if (beam) { beam.position.set(0, .8, c.L / 2 - .3); beam.target.position.set(0, -.6, c.L / 2 + 14); g.add(beam, beam.target); }
+
+  // ---- the cabin, drawn only when one looks from inside
+  const cabin = createCabin(C, { hi }), cab = cabin.cab; cab.visible = false; g.add(cab, cabin.rc); const hands = createHands(C, cabin, { hi });
+  const hide = [body, cab, sh, flash, ...spr, ...heads, ...wheels.map((w) => w.p)];
+  const S = { group: g, body, cab, cabin, hands, wheels, siren: false, C: c, eye: cabin.eye, get inside() { return cab.visible; }, setMap: cabin.setMap, gauges: cabin.gauges,
+    inside_(on) { cab.visible = on; sh.visible = !on; for (const q of [...spr, ...heads]) q.visible = !on; },
+    update(d, dt, t) { // d: the physics
+      g.position.set(d.x, d.y, d.z); g.rotation.set(d.pitch, d.h, d.roll); for (let i = 0; i < 4; i++) { const w = wheels[i]; w.p.position.y = c.R + d.sus[i]; w.p.rotation.set(0, (w.f ? d.steer : 0) + (w.sd < 0 ? Math.PI : 0), 0); w.m.rotation.x = d.spin * w.sd % 6.2832; } cabin.update(d, dt); u.uB.value.z = d.brk > .05 && d.u > -.3 ? 1 : 0;
+      const nt = env.night.value; u.uB.value.w = Math.max(nt, .12); for (const h of heads) h.material.opacity = nt * .9; if (beam) beam.intensity = nt * 260; if (S.siren) { const q = t % .9, b = (q < .08 || (q > .16 && q < .24)) ? 1 : 0, r = (q > .45 && q < .53) || (q > .61 && q < .69) ? 1 : 0; u.uB.value.x = b; u.uB.value.y = r; spr[0].material.opacity = b * (.5 + nt * .5); spr[1].material.opacity = r * (.5 + nt * .5); flash.color.set(r ? "#ff2a1c" : "#2f66ff"); flash.intensity = (b || r) * (14 + nt * 70); } else { u.uB.value.x = u.uB.value.y = 0; spr[0].material.opacity = spr[1].material.opacity = 0; flash.intensity = 0; } if (cab.visible) hands.update(); g.updateMatrixWorld(true); },
+    mirror(r, sc, dt) { cabin.mirrors(r, sc, dt, hide); } };
+  return S;
+}
