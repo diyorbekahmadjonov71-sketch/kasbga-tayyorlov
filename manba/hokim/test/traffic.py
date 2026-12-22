@@ -22,7 +22,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
     pg=b.new_page(viewport={'width':800,'height':500})
     pg.on('pageerror',lambda e: print('PAGEERROR',str(e)[:300],flush=True))
-    pg.goto('file:///home/claude/hokim/dist/scene.html#scene=@walk&m=6')
+    pg.goto('http://localhost:8777/scene.html#scene=@walk&m=6')
     pg.wait_for_function('window.READY',timeout=90000); pg.wait_for_timeout(1500)
     pg.evaluate("()=>{HK_W.walk.stop(); HK_W.setExtraTraffic(13)}")
     print(pg.evaluate(JS))

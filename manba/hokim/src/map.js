@@ -231,11 +231,12 @@ function buildStops(){
   for(const r of ROADS){
     if(r.kind === "lane") continue; const { L, ux, uz } = segInfo(r);
     for(let t = 4; t < L - 3; t += 9){
-      const x = r.a[0] + ux * t, z = r.a[1] + uz * t;
+      let x = r.a[0] + ux * t, z = r.a[1] + uz * t;
       if(LIGHTS.some(l => Math.hypot(l.x - x, l.z - z) < 2.2) || Math.abs(x - 24.5) < 3.5 && Math.abs(z) < 1) continue;
       if(r.kind === "grid" && (t < 2.5 || t > L - 2.5)) continue;
       for(const side of [1, -1]){
         const sx = -uz * side, sz = ux * side;
+        if(r.id === "av" && Math.abs(r.a[0] + ux * t) < .1) x = sz < 0 ? 1.75 : 0; // beside the fountain in front of the hokimiyat, not on it
         // buses on this side drive with the kerb on their right: heading f with right(f) = side vector
         const fx = sz, fz = -sx;
         if(r.kind === "grid" && Math.abs(x + sx) < 6.5 && Math.abs(z + sz) < 9.5) continue; // not inside the centre block
@@ -314,19 +315,24 @@ function aroundT(rid, t, dir){
   else { for(let k = N.length - 1; k >= 0; k--){ const n = N[k]; if(n.t < t - .02){ a = n; break; } b = n; } }
   return { ahead: a, behind: b };
 }
+// the road nodes just behind and just ahead of a bus stop, as the bus drives, and all the nodes from one stop to the next on the same stretch
+export function stopNodes(b){ const r = road(b.road), p = project(r, b.bx, b.bz), dir = Math.sin(b.bry) * p.ux + Math.cos(b.bry) * p.uz >= 0 ? 1 : -1; const A = aroundT(r.id, p.t, dir), B = aroundT(r.id, p.t, -dir); return { ahead: A.ahead.i, behind: B.ahead.i, t: p.t, dir }; }
+export function nodesAlong(b1, b2){ const p = stopNodes(b1), q = stopNodes(b2), N = ROAD_NODES[b1.road].filter(n => (n.t - p.t) * p.dir > .02 && (q.t - n.t) * p.dir > .02).map(n => n.i); return p.dir > 0 ? N : N.reverse(); }
+// the node next to node i on road rid, in direction dir
+const beside = (rid, i, dir) => { const N = ROAD_NODES[rid], k = N.findIndex(n => n.i === i) + dir; return N[k] ? N[k].i : -1; };
 // shortest legal drive: keeps to the side of the barrier, turns back only where allowed, ends driving towards the parking place
-export function driveRoute(st, park, avoid = null){
+export function driveRoute(st, park, avoid = null, uturn = 1.5){
   const N = GRAPH.length;
   const s0 = roadOfPose(st.x, st.z, st.ry); const dir = Math.sin(st.ry) * s0.ux + Math.cos(st.ry) * s0.uz >= 0 ? 1 : -1;
   const A = aroundT(s0.r.id, s0.t, dir); const starts = [];
-  if(A.ahead) starts.push([A.ahead.i, A.behind ? A.behind.i : -1, Math.hypot(GRAPH[A.ahead.i].x - st.x, GRAPH[A.ahead.i].z - st.z)]);
-  if(s0.r.kind === "lane" || !A.ahead){ const B = aroundT(s0.r.id, s0.t, -dir); if(B.ahead) starts.push([B.ahead.i, B.behind ? B.behind.i : -1, Math.hypot(GRAPH[B.ahead.i].x - st.x, GRAPH[B.ahead.i].z - st.z) + .8]); }
+  if(A.ahead) starts.push([A.ahead.i, beside(s0.r.id, A.ahead.i, -dir), Math.hypot(GRAPH[A.ahead.i].x - st.x, GRAPH[A.ahead.i].z - st.z)]);
+  if(s0.r.kind === "lane" || !A.ahead){ const B = aroundT(s0.r.id, s0.t, -dir); if(B.ahead) starts.push([B.ahead.i, beside(s0.r.id, B.ahead.i, dir), Math.hypot(GRAPH[B.ahead.i].x - st.x, GRAPH[B.ahead.i].z - st.z) + .8]); }
   const pr = road(park.road) || nearestRoad(park.x, park.z).r; const pp = project(pr, park.x, park.z);
   const pdir = Math.sin(park.ry) * pp.ux + Math.cos(park.ry) * pp.uz >= 0 ? 1 : -1;
   const goals = []; const P1 = aroundT(pr.id, pp.t, -pdir); // node behind the parking place, looking along the park heading
   const Pa = aroundT(pr.id, pp.t, pdir);
-  if(P1.ahead) goals.push([P1.ahead.i, Pa.ahead ? Pa.ahead.i : -2]);
-  if(pr.kind === "lane" && Pa.ahead) goals.push([Pa.ahead.i, P1.ahead ? P1.ahead.i : -2]);
+  if(P1.ahead) goals.push([P1.ahead.i, Pa.ahead ? beside(pr.id, P1.ahead.i, pdir) : -2]); // never arriving from the far side
+  if(pr.kind === "lane" && Pa.ahead) goals.push([Pa.ahead.i, P1.ahead ? beside(pr.id, Pa.ahead.i, -pdir) : -2]);
   // start and target on the same stretch, already in the right direction
   if(s0.r.id === pr.id && dir === pdir && (pp.t - s0.t) * dir > 0 && (pp.t - s0.t) * dir < 6) return { nodes: [], len: Math.abs(pp.t - s0.t) };
   const dist = new Map(), back = new Map(); const heap = [];
@@ -339,7 +345,7 @@ export function driveRoute(st, park, avoid = null){
     if(goals.some(([g, nf]) => g === u && p !== nf)){ found = k; break; }
     for(const v of GRAPH[u].adj){
       if(v === p && !TURN[u]) continue; if(avoid && avoid.has(v)) continue;
-      const nc = c + Math.hypot(GRAPH[u].x - GRAPH[v].x, GRAPH[u].z - GRAPH[v].z) + (v === p ? 1.5 : 0); const k2 = v * N + u + 1;
+      const nc = c + Math.hypot(GRAPH[u].x - GRAPH[v].x, GRAPH[u].z - GRAPH[v].z) + (v === p ? uturn : 0); const k2 = v * N + u + 1;
       if(!(dist.get(k2) <= nc)){ dist.set(k2, nc); back.set(k2, k); push(nc, v, u); }
     }
   }

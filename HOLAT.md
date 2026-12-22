@@ -28,6 +28,7 @@ Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yx
 - Bilga'dan to'g'ridan-to'g'ri ochish: `oyinlar/index.html#p&kasb=<id>` (`engine.js` dagi `deepLink`).
 - Umumiy qismlar: `people.js` (odamlar: o'zbek kiyimlari, yurish, o'tirish), `cars.js` (mashinalar), `kit.js` va uning yengil nusxasi `tkkit.js` (materiallar, matn teksturalari, geometriyani birlashtirish), `voice.js` (ovoz), `style.css` (o'yin interfeysi, `hk-` klasslari).
 - `assets/` dagi Kenney modellari faqat hokim tumanida ishlatiladi (litsenziyasi `LICENSES.txt` da).
+- Hokim o'yinidagi harakat (`world.js`: `lineBus`, `takeBus`): hokim minadigan avtobus oddiy shahar avtobusi, o'z yo'lagida va qizil chiroqqa qarab yuradi, yo'lda vaqt tezlashadi. Piyodalar bino ichidan o'tmaydi, chorrahalar tuzatilgan.
 - Ovozlar `ovoz/` da: oldindan yaratilgan mp3 fayllar ro'yxati `index.json`. Hozir ro'yxat bo'sh, shuning uchun brauzerning o'z ovozi ishlaydi.
 - O'zbekcha tutuq belgisi: manbada oddiy `'` yoziladi, build uni ʻ va ʼ ga aylantiradi (`scripts_compile.cjs`, `build-taksi.mjs`).
 
