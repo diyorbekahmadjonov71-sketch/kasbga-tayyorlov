@@ -102,7 +102,9 @@ Yoqilg'i sarfi va yetkazish to'lovi o'yin uchun taxminiy; shahar xaritasi shartl
 
 ## YPX xodimi rejimi: «5 kunlik smena»
 
-Kasblar ro'yxatida «YPX xodimi» kartasi bosilganda ochiladi (`docs/oyinlar/ypx.js`, manbasi `manba/hokim/src/ypx.js`, `ypxdata.js`; yig'ish: `node build-ypx.mjs`). O'yin uch tilda, til boshlash oynasida tanlanadi. Inspektor har kuni postdan chiqib patrul mashinasiga o'tiradi, chaqiruvlar ratsiyaga keladi: qoidabuzarni to'xtatish va suhbat, qochgan haydovchini quvish, maktab oldida bolalarni o'tkazish, YTH joyi, buzuq svetoforda harakatni tartibga solish, tez yordam mashinasini kuzatib borish, pora taklifi. Qarorlar Ishonch, Xavfsizlik, Qonuniylik va Halollik ko'rsatkichlariga ta'sir qiladi; kun oxirida hisobot, hafta oxirida yulduzlar.
+Kasblar ro'yxatida «YPX xodimi» kartasi bosilganda ochiladi (`docs/oyinlar/ypx.js`, manbasi `manba/hokim/src/ypx.js`, `ypxdata.js`, `ypxcar.js`, `ypxhome.js`; yig'ish: `node build-ypx.mjs`). O'yin uch tilda, til boshlash oynasida tanlanadi. Inspektor har kuni postdan chiqib patrul mashinasiga o'tiradi, chaqiruvlar ratsiyaga keladi: qoidabuzarni to'xtatish va suhbat, qochgan haydovchini quvish, maktab oldida bolalarni o'tkazish, YTH joyi, buzuq svetoforda harakatni tartibga solish, tez yordam mashinasini kuzatib borish, pora taklifi. Qarorlar Ishonch, Xavfsizlik, Qonuniylik va Halollik ko'rsatkichlariga ta'sir qiladi; kun oxirida hisobot, hafta oxirida yulduzlar.
+
+Mashinani tashqaridan yoki kabinadan haydash mumkin («Kamera» tugmasi). Ish kuni tugagach inspektor uyiga, oilasi yoniga qaytadi.
 
 Jarimalar BHM 440 000 so'm bo'yicha, moddasi bilan (`ypxdata.js`); manbalar va sanalari fayl boshida va o'yindagi «Qoidalar» oynasida.
 

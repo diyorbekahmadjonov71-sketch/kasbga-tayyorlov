@@ -46,8 +46,8 @@ with sync_playwright() as p:
     pg.wait_for_selector(".gsel", timeout=90000); pg.wait_for_timeout(800); pg.screenshot(path=f"{OUT}/00-start.png")
     # the bot knows how good each answer is
     import re, json, subprocess
-    js='import * as d from "%s/build/yp/ypxdata.js";const o={};const w=x=>{for(const q of x.opts){const s=Object.values(q.d).reduce((a,b)=>a+b,0)+(q.bribe?-500:0);for(const t of q.t)o[t]=s;if(q.next)w(q.next)}};for(const c of Object.values(d.CASES))w(c);w(d.FATHER);for(const t of d.UI.greetA)o[t]=9;for(const t of d.UI.greetB)o[t]=-9;["cones","call","aid","photo","clear"].forEach((k,i)=>d.CRASH.steps[k].forEach(t=>o[t]=50-i));process.stdout.write(JSON.stringify(o))'%os.getcwd()
-    open("/tmp/sc.mjs","w").write(js.replace("ypxdata.js","ypxdata.mjs")); subprocess.run(["cp","build/yp/ypxdata.js","build/yp/ypxdata.mjs"]); sc=subprocess.run(["node","/tmp/sc.mjs"],capture_output=True,text=True).stdout
+    js='import * as d from "%s/build/yp/ypxdata.js";import * as h from "%s/build/yp/ypxhome.mjs";const o={};const w=x=>{for(const q of x.opts){const s=Object.values(q.d).reduce((a,b)=>a+b,0)+(q.bribe?-500:0);for(const t of q.t)o[t]=s;if(q.next)w(q.next)}};for(const c of Object.values(d.CASES))w(c);(function hw(x){if(!x||typeof x!=="object")return;if(Array.isArray(x.opts)){for(const q of x.opts)if(q.t&&q.d)for(const t of q.t)o[t]=Object.values(q.d).reduce((a,b)=>a+b,0)}for(const v of Object.values(x))hw(v)})(h.HOME);w(d.FATHER);for(const t of d.UI.greetA)o[t]=9;for(const t of d.UI.greetB)o[t]=-9;["cones","call","aid","photo","clear"].forEach((k,i)=>d.CRASH.steps[k].forEach(t=>o[t]=50-i));process.stdout.write(JSON.stringify(o))'%(os.getcwd(),os.getcwd())
+    open("/tmp/sc.mjs","w").write(js.replace("ypxdata.js","ypxdata.mjs")); subprocess.run(["cp","build/yp/ypxdata.js","build/yp/ypxdata.mjs"]); subprocess.run(["cp","build/yp/ypxhome.js","build/yp/ypxhome.mjs"]); sc=subprocess.run(["node","/tmp/sc.mjs"],capture_output=True,text=True).stdout
     pg.evaluate("o=>{window.__score=t=>o[t]??0}", json.loads(sc))
     pg.evaluate('YPG.mute=true'); pg.evaluate(BOT); n=0
     import time; t0=time.time()

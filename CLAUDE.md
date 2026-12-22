@@ -9,7 +9,7 @@ Foydalanuvchi bilan o'zbek tilida (lotin yozuvida) gaplashing.
 - `docs/` — tayyor sayt: `index.html` (Bilga platformasi), `oyinlar/` (Kasb sinovi o'yinlari). Bu yig'ilgan natija, qo'lda tahrirlanmaydi.
 - `manba/bilga/` — Bilga platformasi manbasi (`src/`, `i18n/`, `test/`, `build.py`).
 - `manba/kasb-sinovi/` — Kasb sinovi menyusi va 2D kasb sinovlari (`src.html`, `d1.js`–`d3.js`, `engine.js`, `sc.js`, `scenes.js`). `kasb-sinovi.html` shulardan yig'iladi, uni qo'lda tahrirlamang.
-- `manba/hokim/` — 3D o'yinlar: hokim, vazir, chegarachi (`build.mjs`) va taksi haydovchisi (`build-taksi.mjs`; manbasi `src/taksi.js`, `tkcity.js`, `tkcar.js`, `tkdata.js`), YPX xodimi (`build-ypx.mjs`; `src/ypx.js`, `ypxdata.js`). Shahar, mashinalar va harakat (`tkgrid.js`, `tktraffic.js`, `tkcity.js`, `tkcar.js`) taksi va YPX uchun umumiy: o'zgartirsangiz, ikkala o'yinni ham yig'ib sinang.
+- `manba/hokim/` — 3D o'yinlar: hokim, vazir, chegarachi (`build.mjs`) va taksi haydovchisi (`build-taksi.mjs`; manbasi `src/taksi.js`, `tkcity.js`, `tkcar.js`, `tkdata.js`), YPX xodimi (`build-ypx.mjs`; `src/ypx.js`, `ypxdata.js`, patrul mashinasi `ypxcar.js`, uydagi kechqurun `ypxhome.js` + umumiy `home.js`). Shahar, mashinalar va harakat (`tkgrid.js`, `tktraffic.js`, `tkcity.js`, `tkcar.js`) taksi va YPX uchun umumiy: o'zgartirsangiz, ikkala o'yinni ham yig'ib sinang.
 - `server/` — Bilga serveri (yig'ilgan).
 
 ## Yig'ish va tekshirish
@@ -23,7 +23,7 @@ Foydalanuvchi bilan o'zbek tilida (lotin yozuvida) gaplashing.
 - 3D o'yinlarni sinash sahifalari `manba/hokim/test/pages/` da: ularni `manba/hokim/dist/` ga ko'chirib, o'sha yerda `python3 -m http.server 8777` ni oching.
 - Taksi o'yini testlari: `manba/hokim/test/tk/t2.py` (buyurtma, jarima, yoqilg'i, kun yakuni), `car.py`, `walk.py`.
 - Shahar harakati testi (brauzersiz): `cd manba/hokim && node test/tk/harakat.mjs 30`: to'qnashuv, piyodaning binoga kirishi, avtobusning yo'nalishdan chiqishi 0 bo'lishi kerak.
-- YPX testlari: `manba/hokim/test/yp/hafta.py` (butun hafta), `sahna.py` (bitta sahna), `tugma.py` (klaviatura va telefon tugmalari).
+- YPX testlari: `manba/hokim/test/yp/hafta.py` (butun hafta), `sahna.py` (bitta sahna), `tugma.py` (klaviatura va telefon tugmalari), `yangi.py` (kamera, kabina, chorraha ishoralari, uy: `yangi.py papka x|phone w|t|r|h`).
 
 ## Kod qoidalari
 

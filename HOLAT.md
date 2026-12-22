@@ -14,7 +14,7 @@ Holat: 2026-yil 22-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar di
 | Moliya vaziri (`moliya`) | 3D, «Vazir: 5 yil» | `vgame.js`, `ministry.js`, `trip.js`, `airport.js`, `vstage.js`, `vsim.js`, `vdata.js`, hikoya `vstory/` |
 | Chegarachi (`chegarachi`) | 3D, «Chegarachi: 5 yil» | `cgame.js`, `checkpoint.js`, `cdata.js`, hikoya `cstory/` |
 | Taksi haydovchisi (`taksi`) | 3D, «5 kunlik ish haftasi» | `taksi.js`, `tkcity.js`, `tkcar.js`, `tkdata.js`, `tkkit.js` |
-| YPX xodimi (`ypx`) | 3D, «5 kunlik smena», uch tilda | `ypx.js`, `ypxdata.js`, `tkgrid.js`, `tktraffic.js`, `tkui.css`; shahar va mashina taksi bilan umumiy |
+| YPX xodimi (`ypx`) | 3D, «5 kunlik smena», uch tilda | `ypx.js`, `ypxdata.js`, `ypxcar.js`, `ypxhome.js`, `home.js`, `tkgrid.js`, `tktraffic.js`, `tkui.css`; shahar va mashina taksi bilan umumiy |
 | Ta'lim vaziri, O'qituvchi, Shifokor, Soliq inspektori, Bank kredit mutaxassisi, Tadbirkor | 2D: hujjat va vaziyat bo'yicha vazifalar | `manba/kasb-sinovi`: vazifalar `d1.js`–`d3.js` (`PROFS`), sahnalar `scenes.js`, `sc.js`, dvigatel `engine.js`, sahifa `src.html` |
 
 Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yxatdan olib tashlandi, boshqa yangi kasb qo'shilmaydi. Keyingi ish: hokim o'yinidagi avtobus va piyodalarni tuzatish, so'ng qolgan 2D kasblarni bittadan 3D qilish (har biri alohida branch va pull request).
@@ -57,6 +57,9 @@ Talablar: real amaldorlarning ismi ishlatilmaydi; jarima, maosh, narx kabi raqam
 
 ## YPX o'yini: bilish kerak bo'lganlar
 
+- Patrul mashinasi `ypxcar.js` da kod bilan chizilgan (Malibu 2 shakli va YPX bezagi fotosuratlarga qarab; ishlab chiqaruvchi belgisi yo'q, tashqi model olinmagan). «Kamera» tugmasi (C) kabinani ochadi: rul, asboblar, xarita ekrani va ko'zgu ishlaydi.
+- Tartibga soluvchi ishoralari: qo'l tepada bo'lsa, hamma to'xtaydi; qo'llar yonga yozilsa, yelkasi tomondagilar yuradi, ko'kragi va orqasi tomondagilar kutadi. Yo'nalish almashganda 2 soniya qo'l tepada turadi.
+- Har kuni ish tugagach uydagi kechqurun ochiladi (`ypxhome.js`: 5 kechqurun, 2 tadan suhbat), «Oila» ko'rsatkichi hafta yakunida ko'rinadi.
 - Matnlar `ypxdata.js` da `[uz, ru, en]` ko'rinishida; yangi vaziyat `CASES` ga, kun rejasi `DAYS` ga yoziladi.
 - `tktraffic.js`: mashinalar bo'lakda yuradi, chorrahani band qilib o'tadi, avtobus faqat o'z halqasida; `kind: "flee"` qochayotgan mashina. Piyodalar `tkcity.js` da, faqat yashil chiroqda va mashina yo'q paytda o'tadi.
 - Sinov sahifasi `test/pages/yp.html` (`dist/` ga ko'chiriladi), test rejimida `window.YPG`: `sim(soniya)`, `jump(kun, tartib)`, `mute`, `camAt`.

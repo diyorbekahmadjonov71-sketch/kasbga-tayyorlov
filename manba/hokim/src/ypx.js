@@ -7,6 +7,9 @@ import { THREE, Batcher, mat, box, cyl, rbox, cone, textTex } from "./tkkit.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { buildCity, createTraffic, createPeds, lightOf, OVER, X, NB, P, RW, HW, HALF, CURB, WALK } from "./tkcity.js";
 import { lanePt, DIRS } from "./tktraffic.js";
+import { createPatrol } from "./ypxcar.js";
+import { createHome } from "./home.js";
+import { HOME, HUI, FAMILY } from "./ypxhome.js";
 import { createCar } from "./tkcar.js";
 import { makeVehicle } from "./cars.js";
 import { personSpec, makePerson, animPerson, setPose, setMood, setTalking } from "./people.js";
@@ -23,7 +26,7 @@ export const INSPECTOR = {
   m: { seed: 31, female: false, age: "adult", skin: "#e0ac83", hair: "#1d1612", eye: "#4a2c17", moustache: false, beard: false, uniform: NAVY, rank: 2, hat: "furaj", capBand: "#101a30", reflect: "#c9e265", baton: true },
   f: { seed: 32, female: true, age: "adult", skin: "#efc9a8", hair: "#3b2414", eye: "#4a2c17", scarf: null, style: 1, uniform: NAVY, rank: 2, hat: "furaj", capBand: "#101a30", reflect: "#c9e265", baton: true }
 };
-const fresh = () => ({ v: 1, day: 0, ayol: false, m: { i: 60, x: 65, q: 70, h: 90 }, days: [], bribe: 0, ended: false });
+const fresh = () => ({ v: 1, day: 0, ayol: false, m: { i: 60, x: 65, q: 70, h: 90 }, days: [], bribe: 0, ended: false, fam: 70 });
 
 export async function start(host, opts = {}){
   let li = 0; try { li = Math.max(0, LANGS.indexOf(localStorage.getItem(LKEY))); } catch(e){}
@@ -63,6 +66,7 @@ export async function start(host, opts = {}){
   .yp-talk .os button i{font:800 13px Rubik,sans-serif;background:#1b2a4a;color:#fff;border-radius:8px;height:26px;display:grid;place-items:center}.yp-talk .os button:hover{border-color:#1b2a4a}
   .yp-talk .ch{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.yp-talk .ch span{font:700 12.5px Rubik,sans-serif;border-radius:9px;padding:3px 9px;background:#dff3e6;color:#1b6e3c}.yp-talk .ch span.n{background:#fbe2df;color:#a32b22}.yp-talk .ch span.f{background:#fff0c7;color:#6b4a00}
   .yp-reg{display:flex;gap:8px;flex-wrap:wrap}.yp-reg button{flex:1;min-height:54px;border-radius:14px;border:2px solid #1b2a4a;background:#fff;color:#1b2a4a;font:800 15px Rubik,sans-serif;padding:6px 12px}.yp-reg button[aria-pressed=true]{background:#2f9a5c;border-color:#2f9a5c;color:#fff}.yp-reg button:disabled{opacity:.5}
+  .yp-sg{font-size:13px;color:#45566b;margin:0 0 8px;line-height:1.35}.yp.cb .tk-map,.yp.cb .tk-spd,.yp.ft .tk-map,.yp.ft .tk-dash,.yp.ft .tk-phone,.yp.ft .tk-nav,.yp.ft .tk-touch,.yp.ft .tk-act,.yp.hm .tk-map,.yp.hm .tk-dash,.yp.hm .tk-phone,.yp.hm .tk-nav,.yp.hm .tk-touch,.yp.hm .tk-act,.yp.hm [data-a=siren],.yp.hm [data-a=body],.yp.hm [data-a=cam]{display:none}
   .yp-st{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin:0 0 9px}.yp-st b{font:800 16px Rubik,sans-serif}
   .yp-lang{display:flex;gap:6px;margin:0 0 10px}.yp-lang button{min-height:38px;padding:4px 14px;border-radius:11px;border:2px solid var(--line);background:#fff;font:700 13.5px Rubik,sans-serif}.yp-lang button[aria-pressed=true]{background:#1b2a4a;color:#fff;border-color:#1b2a4a}
   .yp.sc .tk-map,.yp.sc .tk-dash,.yp.sc .tk-phone,.yp.sc .tk-nav,.yp.sc .tk-touch,.yp.sc .tk-act{display:none}
@@ -102,9 +106,9 @@ export async function start(host, opts = {}){
   let S = fresh(), saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
   const meSpec = () => INSPECTOR[S.ayol ? "f" : "m"];
-  const car = createCar(scene, meSpec(), { look: "ypx", lowPower, plate: "01 001 YPX" });
-  const mate = createCar(scene, INSPECTOR.m, { look: "ypx", lowPower, plate: "01 002 YPX", lamps: false }); mate.group.position.set(0, -60, 0); mate.group.updateMatrixWorld(true);
-  const mateOb = { x: 9e3, z: 9e3, r: 2.4, v: 0 }; traffic.obst.push(mateOb);
+  const car = createPatrol(scene, meSpec(), { lowPower, plate: "01 104 YPX", unit: "104" }); car.setScreen(mapCv);
+  const mate = createPatrol(scene, INSPECTOR.m, { lowPower, plate: "01 117 YPX", unit: "117", lamps: false }); mate.group.position.set(0, -60, 0); mate.group.updateMatrixWorld(true);
+  car.setCabin(false); const mateOb = { x: 9e3, z: 9e3, r: 2.4, v: 0 }; traffic.obst.push(mateOb);
 
   // the post: a small cabin at the back of the pavement
   const POST = (() => { const b = city.blockAt(2, 4), x = b.cx, z = b.z0 + 4.75; const B = new Batcher();
@@ -251,17 +255,25 @@ export async function start(host, opts = {}){
 
   // ---------- walking and talking ----------
   function walkTo(p, x, z, sp = 1.7){ const x0 = p.position.x, z0 = p.position.z, L = Math.hypot(x - x0, z - z0); if(L < .05) return Promise.resolve(); p.userData.anim = "walk"; p.rotation.y = Math.atan2(x - x0, z - z0);
-    return tween(L / sp, u => { p.position.x = x0 + (x - x0) * u; p.position.z = z0 + (z - z0) * u; }).then(() => { p.userData.anim = "idle"; }); }
+    return tween(L / sp, u => { p.position.x = x0 + (x - x0) * u; p.position.z = z0 + (z - z0) * u; if(p === car.walker) p.position.y += (kerbAt(p.position.x, p.position.z) - p.position.y) * .3; }).then(() => { p.userData.anim = "idle"; }); }
   const turnTo = (p, x, z) => { p.rotation.y = Math.atan2(x - p.position.x, z - p.position.z); };
-  async function getOut(){ busy = true; PL.v = 0; car.group.updateMatrixWorld(true); const w = car.walker, d = car.world(1.35, 0, .05); await tween(.3, u => car.setDoor(u)); car.setDriverVisible(false); w.visible = true; w.position.set(d.x, 0, d.z); await tween(.25, u => car.setDoor(1 - u)); return w; }
-  async function getIn(){ const w = car.walker, d = car.world(1.4, 0, .1); await walkTo(w, d.x, d.z, 2.4); w.visible = false; car.setDriverVisible(true); busy = false; shot = null; }
-  const setShot = (p, l) => { shot = { p, l }; };
+  // while the inspector is on foot the camera walks behind his shoulder; it never ends up inside a wall or a car
+  const foot = { on: false, h: 0, k: 0 }; let cut = false; // cut: a film cut, so the camera does not fly through his head or the car
+  async function getOut(){ busy = true; PL.v = 0; car.setCabin(false); car.group.updateMatrixWorld(true); const w = car.walker;
+    // first the door opens in full view, then he steps out and straightens up
+    setShot(car.world(3.5, 1.55, 2.5), car.world(.75, .95, 0)); await wait(.35); await tween(.55, u => car.setDoor(u * u * (3 - 2 * u))); car.setDriverVisible(false); w.visible = true; await tween(.95, u => car.stepOut(u)); setPose(w, "stand"); w.position.y = 0;
+    await tween(.45, u => car.setDoor(1 - u)); foot.on = true; foot.h = PL.h; shot = null; cut = true; return w; }
+  async function getIn(){ const w = car.walker; car.group.updateMatrixWorld(true);
+    // round the bonnet or the boot if he is on the other side of the car, never through it
+    const l = w.position.clone().applyMatrix4(car.group.matrixWorld.clone().invert()); if(l.x < 1.05){ const a = l.z > -.4 ? 3.1 : -3.1; if(Math.abs(l.z) < 2.9){ const p = car.world(Math.min(l.x, -1.45), 0, a); await walkTo(w, p.x, p.z, 2.4); } const q = car.world(1.7, 0, a); await walkTo(w, q.x, q.z, 2.4); }
+    const d = car.world(1.38, 0, -.05); await walkTo(w, d.x, d.z, 2.4); foot.on = false; setShot(car.world(3.4, 1.5, 2.4), car.world(.7, .95, 0)); cut = true; w.rotation.y = PL.h + Math.PI / 2; await tween(.45, u => car.setDoor(u)); await tween(.8, u => car.stepOut(1 - u)); w.visible = false; setPose(w, "stand"); car.setDriverVisible(true); await tween(.45, u => car.setDoor(1 - u)); busy = false; shot = null; }
+  const setShot = (p, l) => { shot = { p, l, lift: 1 }; };
 
   async function talk(){
     const c = mark, cs = c.cs, cc = c.cc; D.phase = "talk"; D.stops++; arrow.visible = false; setGoal(null); c.frozen = true;
     cc.group.updateMatrixWorld(true); const at = cc.world(1.32, 0, -.1), w = await getOut(), head = cc.world(.37, 1.12, 0);
-    setShot(cc.world(2.7, 1.75, 1.7), cc.world(.75, 1.05, -.1));
-    const via = car.world(1.4, 0, 2.6); await walkTo(w, via.x, via.z, 2.6); await walkTo(w, at.x, at.z, 2.6); turnTo(w, head.x, head.z);
+    setShot(cc.world(2.7, 1.7, 1.75), cc.world(.72, 1.08, -.1));
+    const via = car.world(1.6, 0, 3.0); await walkTo(w, via.x, via.z, 2.6); await walkTo(w, at.x, at.z, 2.6); turnTo(w, head.x, head.z);
     cc.setGlass(false); cc.free = true; const drv = cc.driver; { const p = cc.world(1.5, 1.35, .9); face.position.copy(p); face.intensity = 5; }
     if(!cs.flee){
       const g = await ask(UI.duty, UI.greetQ, [UI.greetA, UI.greetB]);
@@ -360,28 +372,33 @@ export async function start(host, opts = {}){
   async function doLights(){
     const { i, j } = D.nd, id = i + "," + j, x = X(i), z = X(j), ov1 = { axis: null }, key = j * (NB + 1) + i; D.phase = "scene"; setGoal(null);
     const w = await getOut(); OVER.set(id, ov1);
-    await fade(async () => { const s = D.stopAt; const park = lanePt(s.d, s.d === "E" || s.d === "W" ? j : i, 5.75, (s.d === "E" || s.d === "W" ? x : z) - (s.d === "E" || s.d === "S" ? 1 : -1) * 36); PL.x = park[0]; PL.z = park[1]; PL.h = Math.atan2(DIRS[s.d][0], DIRS[s.d][1]); w.position.set(x, 0, z);
+    await fade(async () => { const s = D.stopAt; const park = lanePt(s.d, s.d === "E" || s.d === "W" ? j : i, 5.75, (s.d === "E" || s.d === "W" ? x : z) - (s.d === "E" || s.d === "S" ? 1 : -1) * 36); PL.x = park[0]; PL.z = park[1]; PL.h = Math.atan2(DIRS[s.d][0], DIRS[s.d][1]); w.position.set(x, 0, z); foot.on = false; w.rotation.y = 0;
       // queues on all four approaches
       const far = traffic.cars.filter(c => c.kind === "car" && !c.cc && dist(c, { x, z }) > 45).sort((a, b) => dist(b, { x, z }) - dist(a, { x, z })); traffic.setFar({ x, z });
       for(const [d, l, c0] of [["E", j, x], ["W", j, x], ["S", i, z], ["N", i, z]]) for(const lane of [0, 1]) for(let n = 0; n < (lowPower ? 1 : 2); n++){ const sn = d === "E" || d === "S" ? 1 : -1, p = c0 - sn * (HW + 9 + n * 8), q = lanePt(d, l, traffic.LANES[lane], p); if(Math.hypot(q[0] - PL.x, q[1] - PL.z) < 9 || traffic.cars.some(o => Math.hypot(o.x - q[0], o.z - q[1]) < 7)) continue; const c = far.shift(); if(c) traffic.put(c, d, l, lane, p, 0); } });
     for(const c of traffic.cars) if(!c.turn && c.hold == null) c.plan = null;
-    if(cv.clientWidth < cv.clientHeight) setShot(V3(x + 1.5, 31, z + 18), V3(x, 0, z + 2.5)); else setShot(V3(x + 2.6, 12.5, z + 17.5), V3(x + .3, 0, z - 1.5)); root.classList.add("sc"); talkEl.hidden = false;
+    // the view: close enough to see his arms, from the corner between the two roads; C gives the view from above
+    let high = false; const view = v => { const tall = cv.clientWidth < cv.clientHeight; if(high) setShot(tall ? V3(x + 1.5, 31, z + 18) : V3(x + 2.6, 13.5, z + 17.5), V3(x + .3, 0, z)); else { const n = tall ? 5.4 : 6.1, m = tall ? 3.7 : 3.6, up = tall ? 2.9 : 2.7; setShot(v === "z" ? V3(x + n, up, z + m) : V3(x + m, up, z + n), V3(x - .3, tall ? .6 : 1.0, z - .3)); shot.lift = tall ? .7 : .55; } shot.k = 1.5; }; view("x"); { const p = shot.p; camPos.copy(p); camLook.copy(shot.l); } D.view = () => { high = !high; view(want || "x"); };
+    const sg = { mode: "up", t: 0 }; D.sign = sg; root.classList.add("sc"); talkEl.hidden = false;
     let T = 60, axis = null, want = null, wt = 0, passed = 0, worst = 0, last = new Set(), amb = null, ambW = 0, refill = 2;
-    talkEl.innerHTML = `<div class="w">${t_(UI.regT)}</div><div class="yp-st"><span>${t_(UI.left)}: <b class="a"></b></span><span>${t_(UI.passed)}: <b class="b"></b></span><span>${t_(UI.longest)}: <b class="c"></b></span></div><div class="yp-reg"><button data-x="z">↕ ${t_(UI.ns)} <b></b></button><button data-x="x">↔ ${t_(UI.ew)} <b></b></button></div>`;
-    const bs = talkEl.querySelectorAll("[data-x]"), set = v => { if(v === want) return; want = v; ov1.axis = null; wt = 1.6; bs.forEach(b => b.setAttribute("aria-pressed", b.dataset.x === v)); w.rotation.y = v === "x" ? 0 : Math.PI / 2; }; bs.forEach(b => b.onclick = () => set(b.dataset.x)); D.setAxis = set;
+    talkEl.innerHTML = `<div class="w">${t_(UI.regT)}</div><div class="yp-st"><span>${t_(UI.left)}: <b class="a"></b></span><span>${t_(UI.passed)}: <b class="b"></b></span><span>${t_(UI.longest)}: <b class="c"></b></span></div><div class="yp-sg"></div><div class="yp-reg"><button data-x="z">↕ ${t_(UI.ns)} <b></b></button><button data-x="x">↔ ${t_(UI.ew)} <b></b></button></div>`;
+    const bs = talkEl.querySelectorAll("[data-x]"), sgEl = talkEl.querySelector(".yp-sg"), say = k => { sgEl.textContent = t_(HUI[k]); }; say("sgUp");
+    const set = v => { if(v === want) return; want = v; ov1.axis = null; wt = 2; sg.mode = "up"; sg.t = 0; say("sgUp"); bs.forEach(b => b.setAttribute("aria-pressed", b.dataset.x === v)); view(v);
+      // arm up first, then he turns his shoulders to the road that may go
+      const r0 = w.rotation.y, r1 = v === "x" ? 0 : Math.PI / 2; wait(.7).then(() => tween(.9, u => { w.rotation.y = r0 + (r1 - r0) * u * u * (3 - 2 * u); sg.turn = u < 1; })); }; bs.forEach(b => b.onclick = () => set(b.dataset.x)); D.setAxis = set;
     await new Promise(res => { D.tick = dt => {
-      T -= dt; if(wt > 0 && (wt -= dt) <= 0) ov1.axis = axis = want;
+      T -= dt; if(wt > 0 && (wt -= dt) <= 0){ ov1.axis = axis = want; sg.mode = "side"; sg.t = 0; say("sgSide"); }
       let mx = 0; const now = new Set(), q = { x: 0, z: 0 };
       for(const c of traffic.cars){ if(c.hold === key){ now.add(c); if(!last.has(c)) passed++; c.wq = 0; } else if(!c.turn && c.v < .4 && Math.hypot(c.x - x, c.z - z) < 48 && c !== mark){ q[Math.abs(c.x - x) > Math.abs(c.z - z) ? "x" : "z"]++; c.wq = (c.wq || 0) + dt; if(Math.hypot(c.x - x, c.z - z) < 24) mx = Math.max(mx, c.wq); } else c.wq = 0; } last = now; worst = Math.max(worst, mx); bs.forEach(b => { b.lastChild.textContent = "·\u00a0" + q[b.dataset.x]; });
       if((refill -= dt) <= 0 && T > 8){ refill = 2.6; const f = traffic.cars.filter(c => c.kind === "car" && !c.cc && !c.turn && c.hold == null && dist(c, { x, z }) > 80); const c = f[Math.floor(R() * f.length)], o = [["E", j, x], ["W", j, x], ["S", i, z], ["N", i, z]][Math.floor(R() * 4)], lane = R() < .5 ? 0 : 1, p = o[2] - (o[0] === "E" || o[0] === "S" ? 1 : -1) * 58, q = lanePt(o[0], o[1], traffic.LANES[lane], p); if(c && !traffic.cars.some(k => Math.hypot(k.x - q[0], k.z - q[1]) < 10)) traffic.put(c, o[0], o[1], lane, p, 8); }
       if(!amb && T < 34 && axis){ const ax = axis === "x" ? "z" : "x", o = ax === "x" ? ["E", j, x] : ["S", i, z], p = o[2] - 52, q = lanePt(o[0], o[1], 1.75, p); if(!traffic.cars.some(k => Math.hypot(k.x - q[0], k.z - q[1]) < 11)){ const g = ambulance(); scene.add(g); amb = traffic.add("ambu", 0, { car: { group: g }, len: 4.6, wid: 2.2, pace: 1, amb: ax }); traffic.put(amb, o[0], o[1], 0, p, 9); toast(t_(UI.duty), t_(UI.ambu), "w"); beep(); } }
       if(amb && !amb.okd){ if(amb.v < .4) ambW += dt; if(amb.hold === key){ amb.okd = true; const ok = ambW < 7; eff(ok ? { x: 5, i: 3 } : { x: -6 }); if(ok) toast(t_(UI.duty), t_(UI.ambuOk), "ok"); } }
-      w.userData.anim = "idle"; talkEl.querySelector(".a").textContent = Math.max(0, Math.ceil(T)) + " " + t_(UI.sec); talkEl.querySelector(".b").textContent = passed; talkEl.querySelector(".c").textContent = Math.round(mx) + " " + t_(UI.sec);
+      w.userData.anim = sg.turn ? "walk" : "idle"; talkEl.querySelector(".a").textContent = Math.max(0, Math.ceil(T)) + " " + t_(UI.sec); talkEl.querySelector(".b").textContent = passed; talkEl.querySelector(".c").textContent = Math.round(mx) + " " + t_(UI.sec);
       if(T <= 0){ D.tick = null; res(); }
     }; });
     const ok = worst < 36 && passed >= 8, out = eff(ok ? { x: 6, i: 6, q: 2 } : { x: -3, i: -5 }); D.helped++; D.reg = { passed, worst };
     await ask(UI.duty, ok ? UI.regGood : UI.regBad, [UI.next], chips(out)); closeTalk();
-    await fade(async () => { OVER.delete(id); city.dead.delete(id); w.visible = false; car.setDriverVisible(true); if(amb){ traffic.remove(amb); } shot = null; }); D.setAxis = null; done();
+    await fade(async () => { OVER.delete(id); city.dead.delete(id); w.visible = false; car.setDriverVisible(true); if(amb){ traffic.remove(amb); } shot = null; }); D.setAxis = D.view = D.sign = null; done();
   }
 
   // ---------- children on the way to school ----------
@@ -411,10 +428,10 @@ export async function start(host, opts = {}){
   // ---------- the father at the post ----------
   function beginFather(){ const p = person({ ...FATHER.who, mood: "worried" }, POST.x - .6, POST.z - 2.4, Math.PI, null, CURB); D.fa = p; D.phase = "go"; D.scene = doFather; D.stopAt = { ...POST.road }; setGoal(D.stopAt); radio(FATHER.radio, UI.duty, `<div class="ln"><span>${t_(UI.toGo)}</span><b class="tk-left"></b></div>`); beep(); }
   async function doFather(){
-    D.phase = "scene"; setGoal(null); const p = D.fa, w = await getOut(); w.position.set(car.world(-1.4, 0, .3).x, CURB, car.world(-1.4, 0, .3).z); const px = p.position.x + 1.25, pz = p.position.z - .1; setShot(V3(px - 3.3, 1.7, pz - 3.9), V3(px - .55, 1.2, pz)); await walkTo(w, px, pz, 2.4); w.position.y = CURB; turnTo(w, p.position.x, p.position.z); turnTo(p, px, pz);
+    D.phase = "scene"; setGoal(null); const p = D.fa, w = await getOut(); const px = p.position.x + 1.25, pz = p.position.z - .1; setShot(V3(px - 3.3, 1.7, pz - 3.9), V3(px - .55, 1.2, pz)); { const a = car.world(1.7, 0, 3.1), b = car.world(-1.6, 0, 3.1); await walkTo(w, a.x, a.z, 2.4); await walkTo(w, b.x, b.z, 2.4); } await walkTo(w, px, pz, 2.4); w.position.y = CURB; turnTo(w, p.position.x, p.position.z); turnTo(p, px, pz);
     if(!S.body){ setBody(true); eff({ q: -5 }); toast(t_(UI.camOff), "", "w"); }
     setTalking(p, true); const list = mix(FATHER.opts), op = list[await ask(FATHER.name, FATHER.say, list.map(o => o.t))]; setTalking(p, false); setMood(p, op.bribe ? "happy" : "sad"); const out = eff(op.d); if(op.bribe) S.bribe++;
-    await ask("", op.r, [UI.next], chips(out)); closeTalk(); const d = car.world(-1.4, 0, .3); await walkTo(w, d.x, d.z, 2.6); w.visible = false; car.setDriverVisible(true); busy = false; if(op.bribe) return bribeEnd(); done();
+    await ask("", op.r, [UI.next], chips(out)); closeTalk(); await getIn(); if(op.bribe) return bribeEnd(); done();
   }
 
   // ---------- per-frame flow ----------
@@ -463,15 +480,21 @@ export async function start(host, opts = {}){
   const onKey = e => {
     if(!root.isConnected) return; const down = e.type === "keydown";
     if(!talkEl.hidden && down && /^(Digit|Numpad)[1-5]$/.test(e.code)){ const b = talkEl.querySelector(`[data-i="${+e.code.slice(-1) - 1}"]`); if(b) b.click(); return; }
+    if(e.code === "KeyC" && down && !e.repeat && D && D.view && ov.hidden){ D.view(); return; }
     if(kmap[e.code]){ if(!down || talkEl.hidden){ keys[kmap[e.code]] = down; if(ov.hidden && talkEl.hidden) e.preventDefault(); } }
     if(!down || e.repeat || !ov.hidden || !talkEl.hidden) return;
-    if(e.code === "KeyE") act(); if(e.code === "KeyL") setSiren(!PL.siren); if(e.code === "KeyK") setBody(!S.body); if(e.code === "KeyC") camMode = (camMode + 1) % 2; if(e.code === "KeyR") backup(); if(e.code === "KeyX") quitChase(); if(e.code === "Escape") helpModal();
+    if(e.code === "KeyE") act(); if(e.code === "KeyL") setSiren(!PL.siren); if(e.code === "KeyK") setBody(!S.body); if(e.code === "KeyC") nextCam(); if(e.code === "KeyR") backup(); if(e.code === "KeyX") quitChase(); if(e.code === "Escape") helpModal();
   };
+  function nextCam(){ if(D && D.view) return D.view(); if(busy || shot) return; camMode = (camMode + 1) % 2; look.x = look.y = 0; }
+  // drag to look round (inside the car and outside)
+  let drag = null; cv.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY]; try { cv.setPointerCapture(e.pointerId); } catch(q){} });
+  cv.addEventListener("pointermove", e => { if(!drag || shot || busy) return; const kx = camMode === 1 ? .0042 : .003; look.x = clamp(look.x + (e.clientX - drag[0]) * -kx, camMode === 1 ? -1.9 : -2, camMode === 1 ? 1.9 : 2); look.y = clamp(look.y + (e.clientY - drag[1]) * kx * -.7, -.6, .45); look.t = 1.6; drag = [e.clientX, e.clientY]; });
+  for(const n of ["pointerup", "pointercancel"]) cv.addEventListener(n, () => { drag = null; });
   window.addEventListener("keydown", onKey); window.addEventListener("keyup", onKey);
   root.querySelectorAll(".tk-touch button").forEach(b => { const k = b.dataset.k, on = e => { e.preventDefault(); keys[k] = true; b.classList.add("on"); }, off = e => { e.preventDefault(); keys[k] = false; b.classList.remove("on"); }; b.addEventListener("pointerdown", on); for(const n of ["pointerup", "pointercancel", "pointerleave"]) b.addEventListener(n, off); });
   if(touch) $(".tk-touch").hidden = false;
   root.addEventListener("click", e => { const a = e.target.closest("[data-a]"); if(!a) return; const v = a.dataset.a;
-    if(v === "siren" && ov.hidden) setSiren(!PL.siren); if(v === "body" && ov.hidden) setBody(!S.body); if(v === "cam") camMode = (camMode + 1) % 2; if(v === "help") helpModal(); if(v === "backup") backup(); if(v === "quit") quitChase(); if(v === "exit") exit(); if(a.closest(".hk-top")) a.blur(); });
+    if(v === "siren" && ov.hidden) setSiren(!PL.siren); if(v === "body" && ov.hidden) setBody(!S.body); if(v === "cam") nextCam(); if(v === "help") helpModal(); if(v === "backup") backup(); if(v === "quit") quitChase(); if(v === "exit") exit(); if(a.closest(".hk-top")) a.blur(); });
   actBtn.onclick = act;
 
   // ---------- driving ----------
@@ -529,19 +552,30 @@ export async function start(host, opts = {}){
   function drawHud(){ const kmh = Math.abs(PL.v) * 3.6, lim = D.limit || 60; $(".tk-spd b").textContent = Math.round(kmh); $(".tk-spd").classList.toggle("over", kmh > lim + 5 && !PL.siren); $(".tk-lim span").textContent = lim; const a = action(); actBtn.hidden = !a; if(a){ const s = t_(UI[a[0]]); actBtn.textContent = touch ? s.replace(" (E)", "") : s; actBtn.disabled = !a[1]; actBtn.style.opacity = a[1] ? 1 : .8; } drawTop(); }
 
   // ---------- camera ----------
-  const camPos = V3(0, 5, 0), camLook = V3(0, 1, 0); let orbit = 0, lift = 0;
+  const camPos = V3(0, 5, 0), camLook = V3(0, 1, 0), look = { x: 0, y: 0, t: 0 }; let orbit = 0, lift = 0, cabT = 0;
+  const wallAt = (x, z) => city.blocks.some(b => x > b.x0 + 3.5 && x < b.x1 - 3.5 && z > b.z0 + 3.5 && z < b.z1 - 3.5), kerbAt = (x, z) => city.blocks.some(b => x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1) ? CURB : 0;
+  const carAt = (x, z) => { for(const o of [{ x: PL.x, z: PL.z, ry: PL.h }, ...traffic.cars]){ const dx = x - o.x, dz = z - o.z; if(Math.abs(dx) > 4 || Math.abs(dz) > 4) continue; const f = Math.sin(o.ry), c = Math.cos(o.ry), a = dx * f + dz * c, b = -dx * c + dz * f; if(Math.abs(a) < 2.7 && Math.abs(b) < 1.2) return true; } return false; };
   function updateCam(dt){
-    const fx = Math.sin(PL.h), fz = Math.cos(PL.h), moving = Math.abs(PL.v) > .5 || keys.gas || keys.brake; idleT = moving ? 0 : idleT + dt; let p, l, k = 4.5;
-    if(shot){ p = shot.p; l = shot.l; k = 3.2; }
-    else if(camMode === 1 && !busy){ p = car.world(.37, 1.22, .05); l = car.world(.37, 1.05, 6); car.setDriverVisible(false); camPos.copy(p); camLook.copy(l); k = 0; }
-    else { if(!car.walker.visible) car.setDriverVisible(true);
-      if(idleT > 4 && D && D.phase === "patrol"){ orbit += dt * .18; const a = PL.h + 1 + Math.sin(orbit) * .35; p = V3(PL.x + Math.sin(a) * 7.2, 2.6, PL.z + Math.cos(a) * 7.2); l = V3(PL.x, 1, PL.z); k = 1.6; }
-      else { orbit = 0; const back = 7.8 + Math.abs(PL.v) * .07; p = V3(PL.x - fx * back, 3.5 + Math.abs(PL.v) * .02, PL.z - fz * back); l = V3(PL.x + fx * 5, 1.2, PL.z + fz * 5); } }
-    if(k){ const q = 1 - Math.exp(-dt * k), q2 = 1 - Math.exp(-dt * k * 1.4); camPos.lerp(p, q); camLook.lerp(l, q2); }
+    const fx = Math.sin(PL.h), fz = Math.cos(PL.h), moving = Math.abs(PL.v) > .5 || keys.gas || keys.brake; idleT = moving ? 0 : idleT + dt; let p, l, k = 4.5; const inside = camMode === 1 && !busy && !shot;
+    if(inside !== car.cabin){ car.setCabin(inside); root.classList.toggle("cb", inside); } root.classList.toggle("ft", busy);
+    if(look.t > 0) look.t -= dt; else { look.x *= Math.exp(-dt * 2.5); look.y *= Math.exp(-dt * 2.5); }
+    if(!car.walker.visible) foot.on = false; const wk = car.walker, walking = foot.on && wk.visible && wk.userData.anim === "walk";
+    if(walking || (foot.on && !shot)){ // over the shoulder, a little to the side; the heading is followed smoothly
+      let dh = wk.rotation.y - foot.h; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); foot.h += dh * (1 - Math.exp(-dt * 3.2)); const hx = Math.sin(foot.h), hz = Math.cos(foot.h), q = wk.position; let back = 2.9, up = 1.75;
+      const at = b => [q.x - hx * b + hz * .75, q.z - hz * b - hx * .75]; while(back > 1.1 && wallAt(...at(back))) back -= .3; if(carAt(...at(back))) up = 2.5;
+      const [px, pz] = at(back); p = V3(px, q.y + up, pz); l = V3(q.x + hx * 1.6, q.y + 1.15, q.z + hz * 1.6); k = 3.4; }
+    else if(shot){ p = shot.p; l = shot.l; k = shot.k || 2.6; }
+    else if(inside){ // the driver's eyes: the head leans a little into the turn, the mouse or a finger looks round
+      const e = car.eye(), yaw = look.x + PL.steer * .32, pit = -.17 + look.y; p = car.world(e.x, e.y + Math.sin(simT * 9) * Math.min(.004, Math.abs(PL.v) * .0003), e.z); const a = PL.h + yaw; l = V3(p.x + Math.sin(a) * Math.cos(pit), p.y + Math.sin(pit), p.z + Math.cos(a) * Math.cos(pit)); camPos.copy(p); camLook.copy(l); k = 0; }
+    else { if(!wk.visible) car.setDriverVisible(true);
+      if(idleT > 4 && D && D.phase === "patrol" && !look.t){ orbit += dt * .18; const a = PL.h + 1 + Math.sin(orbit) * .35; p = V3(PL.x + Math.sin(a) * 7.2, 2.4, PL.z + Math.cos(a) * 7.2); l = V3(PL.x, .9, PL.z); k = 1.6; }
+      else { orbit = 0; const back = 7.6 + Math.abs(PL.v) * .07, a = PL.h - look.x * 1.6; p = V3(PL.x - Math.sin(a) * back, 3.0 + Math.abs(PL.v) * .02 - look.y * 4, PL.z - Math.cos(a) * back); p.y = Math.max(.7, p.y); const f = Math.abs(look.x) > .05 ? 0 : 5; l = V3(PL.x + fx * f, 1.1, PL.z + fz * f); } }
+    if(k){ const q = 1 - Math.exp(-dt * k), q2 = 1 - Math.exp(-dt * k * 1.4); if(cut || camPos.distanceTo(p) > 60){ cut = false; camPos.copy(p); camLook.copy(l); } camPos.lerp(p, q); camLook.lerp(l, q2); }
+    if(inside && (cabT -= dt) <= 0){ cabT = .1; car.gauges({ kmh: Math.abs(PL.v) * 3.6, v: PL.v, gas: keys.gas, siren: PL.siren, t: simT, limit: D && D.limit || 60, unit: t_(UI.kmh) }); }
     cam.position.copy(camPos); const sh = simT - hitT < .35 ? (.35 - simT + hitT) * .5 : 0; if(sh){ cam.position.x += (R() - .5) * sh; cam.position.y += (R() - .5) * sh; } cam.lookAt(camLook);
     if(opts.test && window.YPG && window.YPG.camAt){ const [a, b] = window.YPG.camAt; cam.position.set(...a); cam.lookAt(...b); }
-    const w = cv.clientWidth, h = cv.clientHeight; if(w && h){ const as = w / h, fov = (shot ? 50 : 60) * (as < 1 ? 1.22 : 1) + (shot ? 0 : Math.min(9, Math.abs(PL.v) * .25)); if(Math.abs(cam.aspect - as) > .001 || Math.abs(cam.fov - fov) > .2){ cam.aspect = as; cam.fov += (fov - cam.fov) * (Math.abs(cam.aspect - as) > .001 ? 1 : Math.min(1, dt * 5)); cam.updateProjectionMatrix(); } }
-    { const ph = shot && !talkEl.hidden ? Math.min(talkEl.offsetHeight, h * .62) * .46 : 0; lift += (ph - lift) * Math.min(1, dt * 6); if(lift > 1 && w && h) cam.setViewOffset(w, h, 0, lift, w, h); else if(cam.view && cam.view.enabled) cam.clearViewOffset(); }
+    const w = cv.clientWidth, h = cv.clientHeight; if(w && h){ const as = w / h, fov = (inside ? 66 : shot || foot.on ? 50 : 60) * (as < 1 ? 1.22 : 1) + (shot || inside || foot.on ? 0 : Math.min(9, Math.abs(PL.v) * .25)); if(Math.abs(cam.aspect - as) > .001 || Math.abs(cam.fov - fov) > .2){ cam.aspect = as; cam.fov += (fov - cam.fov) * (Math.abs(cam.aspect - as) > .001 ? 1 : Math.min(1, dt * 5)); cam.updateProjectionMatrix(); } }
+    { const ph = shot && !talkEl.hidden ? Math.min(talkEl.offsetHeight, h * .62) * .46 * (shot.lift ?? 1) : 0; if(inside && cam.near !== .04){ cam.near = .04; cam.updateProjectionMatrix(); } else if(!inside && cam.near !== .1){ cam.near = .1; cam.updateProjectionMatrix(); } lift += (ph - lift) * Math.min(1, dt * 6); if(lift > 1 && w && h) cam.setViewOffset(w, h, 0, lift, w, h); else if(cam.view && cam.view.enabled) cam.clearViewOffset(); }
     sky.position.copy(cam.position); const sd = S._sun || [.5, 1, .35], sx = shot ? shot.l.x : PL.x, sz = shot ? shot.l.z : PL.z; sun.position.set(sx + sd[0] * 90, sd[1] * 90, sz + sd[2] * 90); sun.target.position.set(sx, 0, sz);
   }
 
@@ -554,6 +588,16 @@ export async function start(host, opts = {}){
   let slow = 0, ql = 0;
   function tuneQuality(dt){ if(opts.test || ql > 1) return; slow = dt > .045 ? slow + dt : Math.max(0, slow - dt * 2); if(slow > 4){ slow = 0; ql++; renderer.setPixelRatio(ql === 1 ? 1 : .75); W.resize(); if(ql === 2){ sun.shadow.mapSize.set(512, 512); if(sun.shadow.map){ sun.shadow.map.dispose(); sun.shadow.map = null; } } } }
 
+  // ---------- the regulator's signals: arm and baton up = everybody stops; arms out = traffic at his shoulders goes ----------
+  const arm = { r: 0, l: 0, re: 0, le: 0, h: 0 };
+  function signal(w, sg, dt){
+    sg.t += dt; const u = w.userData, [R0, L0] = u.arms, to = (k, v, sp = 7) => { arm[k] += (v - arm[k]) * Math.min(1, dt * sp); };
+    if(sg.mode === "up"){ to("r", -3.0); to("l", .1); to("re", 0); to("le", 0); to("h", 0); }
+    else { // both arms straight out; every few seconds one forearm beckons, first to one side and then to the other, and he looks there
+      const c = sg.t % 5.2, right = c < 2.6, q = c % 2.6, bend = sg.t > .9 && q < 1.9 ? Math.pow(Math.sin(q / 1.9 * Math.PI * 2), 2) * 1.75 : 0; to("r", -1.52); to("l", 1.52); to("re", right ? -bend : 0, 14); to("le", right ? 0 : -bend, 14); to("h", right ? -.95 : .95, 4); }
+    R0.sh.rotation.set(0, 0, arm.r); L0.sh.rotation.set(0, 0, arm.l); R0.el.rotation.set(arm.re, 0, 0); L0.el.rotation.set(arm.le, 0, 0); u.head.rotation.y = arm.h;
+  }
+
   // ---------- main loop ----------
   function step(dt, t){
     runTweens(dt);
@@ -562,11 +606,11 @@ export async function start(host, opts = {}){
       traffic.update(dt, simT, PL, peds); peds.update(dt, simT, t, PL); tendWaiters(dt, t); tendLeaving(); }
     for(const c of [mark, ...leaving]) if(c && c.cc){ if(!c.manual) c.cc.roll(c.v * dt); c.cc.setBrake(c.v < .2 || c.pull); c.cc.anim(t, dt, { free: !!c.cc.free, look: c.cc.free ? .95 : c.id === "phone" ? -.5 : 0 }); }
     for(const e of extras) if(e.userData.live) animPerson(e, t, dt);
-    if(car.walker.visible) animPerson(car.walker, t, dt);
+    if(car.walker.visible){ animPerson(car.walker, t, dt); if(D.sign) signal(car.walker, D.sign, dt); }
     car.group.position.set(PL.x, 0, PL.z); car.group.rotation.y = PL.h; car.group.updateMatrixWorld(true); car.anim(t, dt); car.setBar(PL.siren || busy, simT + t * .001); if(mateOb.x < 5e3) mate.setBar(true, simT + .3);
     city.updateLights(simT);
   }
-  W.setView({ render(dt, t){ if(dead || (opts.test && window.YPG && window.YPG.mute)) return; step(dt, t); if(D){ updateCam(dt); details(dt); hudT -= dt; if(hudT <= 0){ hudT = .12; drawHud(); sound(); } navT -= dt; if(navT <= 0){ navT = .25; if(goal) plan(goal.x, goal.z); navText(); drawMap(); } if(mk.visible) mk.children[1].scale.setScalar(1 + Math.sin(t * 3) * .06); } tuneQuality(dt); renderer.render(scene, cam); } });
+  const mainView = { render(dt, t){ if(dead || (opts.test && window.YPG && window.YPG.mute)) return; step(dt, t); if(D){ updateCam(dt); details(dt); hudT -= dt; if(hudT <= 0){ hudT = .12; drawHud(); sound(); } navT -= dt; if(navT <= 0){ navT = .25; if(goal) plan(goal.x, goal.z); navText(); drawMap(); } if(mk.visible) mk.children[1].scale.setScalar(1 + Math.sin(t * 3) * .06); } tuneQuality(dt); car.mirror(renderer); renderer.render(scene, cam); } }; W.setView(mainView);
 
   // ---------- days ----------
   const dayName = d => (d = Math.min(d, 4), `${li === 2 ? "Day " + (d + 1) : d + 1 + t_(UI.day)} · ${t_(DAYS[d].n)}`);
@@ -577,8 +621,7 @@ export async function start(host, opts = {}){
     const md = modal(`<div class="yr">${dayName(S.day).toUpperCase()} · ${hhmm(dd.h * 60)}</div><h2>${t_(S.day ? UI.shift : UI.first)}</h2><p>${t_(dd.note)}</p><table><tr><td>${t_(UI.callsN)}</td><td>${dd.calls.length}</td></tr>${METERS.map(([k, n]) => `<tr><td>${t_(n)}</td><td>${Math.round(S.m[k])}</td></tr>`).join("")}</table><p class="sub">${touch ? t_(S.day ? UI.tip2 : UI.tip1).replace(" (K)", "") : t_(S.day ? UI.tip2 : UI.tip1)}</p><div class="acts"><button class="mbtn pri" data-v="go">${t_(UI.begin)}</button><button class="mbtn" data-v="help">${t_(UI.rules)}</button></div>`);
     let v = await btnWait(md, "[data-v]"); closeModal(); if(v === "help") await helpModal();
     // out of the post, round the car, in at the driver's door
-    const b = city.blockAt(2, 4), f = car.world(-1.5, 0, 3.1); await walkTo(w, f.x, b.z0 + .6, 1.9); w.position.y = 0; const g = car.world(0, 0, 3.2), h = car.world(1.6, 0, 2.6), k = car.world(1.4, 0, .1); await walkTo(w, g.x, g.z, 1.9); await walkTo(w, h.x, h.z, 1.9); await walkTo(w, k.x, k.z, 1.9);
-    await tween(.35, u => car.setDoor(u)); w.visible = false; car.setDriverVisible(true); await tween(.35, u => car.setDoor(1 - u)); busy = false; shot = null; cv.focus();
+    const b = city.blockAt(2, 4), f = car.world(-1.5, 0, 3.1); foot.on = true; foot.h = Math.PI; await walkTo(w, POST.door.x, b.z0 + 1.4, 1.7); await walkTo(w, f.x, f.z, 1.9); await getIn(); cv.focus();
   }
   async function dayEnd(){
     running = false; setSiren(false); const d = S.day, sum = D.reps.reduce((a, f) => a + fineSum(f), 0), now = METERS.map(([k]) => S.m[k]), avg = now.reduce((a, b) => a + b, 0) / 4, diff = METERS.reduce((a, [k]) => a + S.m[k] - D.before[k], 0);
@@ -586,12 +629,29 @@ export async function start(host, opts = {}){
     const md = modal(`<div class="yr">${t_(UI.dayEnd)} · ${dayName(d).toUpperCase()}</div><h2>${t_(diff > 8 || (avg >= 82 && diff > -12) ? UI.good : diff > -12 ? UI.mid : UI.poor)}</h2><table>
       <tr><td>${t_(UI.stops)}</td><td>${D.stops}</td></tr><tr><td>${t_(UI.reps)}</td><td>${D.reps.length}</td></tr>${D.reps.map(f => `<tr><td><small>${t_(FINES[f].n)} (${FINES[f].a.replace(/(\d)q$/, "$1")})${FINES[f].court ? " · " + t_(UI.court) : ""}</small></td><td><small>${fmt(fineSum(f))}</small></td></tr>`).join("")}<tr><td>${t_(UI.sum)}</td><td>${fmt(sum)} ${t_(UI.som)}</td></tr><tr><td>${t_(UI.chases)}</td><td>${D.chases}</td></tr><tr><td>${t_(UI.helped)}</td><td>${D.helped}</td></tr>
       ${METERS.map(([k, n]) => { const c = Math.round(S.m[k] - before[k]); return `<tr><td>${t_(n)}</td><td class="${c < 0 ? "neg" : "pos"}">${Math.round(S.m[k])} (${c < 0 ? "−" : "+"}${Math.abs(c)})</td></tr>`; }).join("")}</table>
-      <div class="acts"><button class="mbtn pri" data-v="go">${t_(S.day >= DAYS.length ? UI.week : UI.nextDay)}</button><button class="mbtn" data-v="exit">${t_(UI.exit)}</button></div>`, "resm");
-    const v = await btnWait(md, "[data-v]"); closeModal(); if(v === "exit") return exit(); if(S.day >= DAYS.length) return weekEnd(); dayIntro();
+      <div class="acts"><button class="mbtn pri" data-v="go">${t_(HUI.goHome)}</button><button class="mbtn" data-v="exit">${t_(UI.exit)}</button></div>`, "resm");
+    const v = await btnWait(md, "[data-v]"); closeModal(); if(v === "exit") return exit(); await homeEvening(d); if(S.day >= DAYS.length) return weekEnd(); dayIntro();
+  }
+  // ---------- the evening at home ----------
+  let Hm = null;
+  async function homeEvening(d){
+    const E = HOME[d]; if(!E) return; busy = true; setSiren(false); fadeEl.classList.add("on"); await wait(.35); root.classList.add("hm"); car.setCabin(false);
+    if(!Hm){ Hm = createHome(W, { lowPower }); Hm.setStyle("kvr"); } Hm.clear(); const expo = renderer.toneMappingExposure; renderer.toneMappingExposure = 1.05; $(".tk-date").textContent = `${dayName(d)} · ${t_(E.night ? HUI.night : HUI.home)}`;
+    const id = k => k === "wife" ? "turmush" : k, F = k => FAMILY[k === "wife" && S.ayol ? "husband" : k]; for(const k of E.who){ const f = F(k); Hm.setActor(id(k), f.spec, f.seat, f.k || 1); Hm.mood(id(k), E.night ? "calm" : "happy"); }
+    W.setView({ render(dt, t){ if(dead) return; runTweens(opts.test && window.YPG && window.YPG.mute ? dt * 4 : dt); Hm.setBottomInset(talkEl.hidden ? 0 : Math.min(talkEl.offsetHeight, cv.clientHeight * .5) * .5); Hm.render(opts.test && window.YPG && window.YPG.mute ? dt * 4 : dt, t); } }); Hm.shot("wide", null, .01); await wait(.2); fadeEl.classList.remove("on");
+    // he comes in through the door, still in uniform but without the cap and the baton, and sits down with them
+    await Hm.enter("hokim", { ...meSpec(), hat: "none", baton: false, reflect: null }, "hokim"); Hm.lookAll("hokim"); await wait(.5);
+    const say = async (k, text, list, more) => { const a = id(k); Hm.lookAll(a); Hm.shot("who", a, .9); Hm.talk(a, true); setTimeout(() => { if(Hm) Hm.talk(a, false); }, 2600); return ask(F(k).n, text, list, more); };
+    for(const st of E.steps){
+      const list = mix(st.opts), op = list[await say(st.who, S.ayol && st.sayF ? st.sayF : st.say, list.map(o => o.t))], { o = 0, ...rest } = op.d, out = eff(rest); if(o){ S.fam = clamp((S.fam ?? 70) + o, 0, 100); out.unshift([t_(HUI.fam), o]); }
+      for(const k of E.who) Hm.mood(id(k), o > 1 ? "happy" : o < -1 ? "sad" : "calm"); await say(op.who, op.r, [UI.next], chips(out));
+    }
+    closeTalk(); Hm.lookAll("hokim"); Hm.shot("wide", null, 1.2); await wait(1.4); fadeEl.classList.add("on"); await wait(.4); save();
+    W.setView(mainView); root.classList.remove("hm"); renderer.toneMappingExposure = expo; busy = false; setTimeout(() => fadeEl.classList.remove("on"), 250);
   }
   async function weekEnd(){
     const avg = METERS.reduce((a, [k]) => a + S.m[k], 0) / 4, stars = avg >= 85 && Math.min(...METERS.map(([k]) => S.m[k])) >= 70 ? 3 : avg >= 62 ? 2 : 1; S.ended = true; save(); if(opts.onFinish) opts.onFinish({ score: Math.round(avg * 10), stars });
-    const md = modal(`<div class="yr">${t_(UI.week).toUpperCase()}</div><h2>${"★".repeat(stars)}${"☆".repeat(3 - stars)} ${t_(UI.weekT)}</h2><table>${S.days.map(d => `<tr><td>${dayName(d.day)}</td><td class="${d.diff < 0 ? "neg" : "pos"}">${d.diff < 0 ? "−" : "+"}${Math.abs(d.diff)}</td></tr>`).join("")}${METERS.map(([k, n]) => `<tr><td><b>${t_(n)}</b></td><td>${Math.round(S.m[k])}</td></tr>`).join("")}<tr><td>${t_(UI.helped)}</td><td>${S.days.reduce((a, d) => a + d.helped, 0)}</td></tr></table><p>${t_(UI.endText)}</p><div class="acts"><button class="mbtn pri" data-v="new">${t_(UI.fresh)}</button><button class="mbtn" data-v="exit">${t_(UI.exit)}</button></div>`, "resm");
+    const md = modal(`<div class="yr">${t_(UI.week).toUpperCase()}</div><h2>${"★".repeat(stars)}${"☆".repeat(3 - stars)} ${t_(UI.weekT)}</h2><table>${S.days.map(d => `<tr><td>${dayName(d.day)}</td><td class="${d.diff < 0 ? "neg" : "pos"}">${d.diff < 0 ? "−" : "+"}${Math.abs(d.diff)}</td></tr>`).join("")}${METERS.map(([k, n]) => `<tr><td><b>${t_(n)}</b></td><td>${Math.round(S.m[k])}</td></tr>`).join("")}<tr><td><b>${t_(HUI.fam)}</b></td><td>${Math.round(S.fam ?? 70)}</td></tr><tr><td>${t_(UI.helped)}</td><td>${S.days.reduce((a, d) => a + d.helped, 0)}</td></tr></table><p>${t_(UI.endText)}</p><div class="acts"><button class="mbtn pri" data-v="new">${t_(UI.fresh)}</button><button class="mbtn" data-v="exit">${t_(UI.exit)}</button></div>`, "resm");
     const v = await btnWait(md, "[data-v]"); closeModal(); if(v === "exit") return exit(); const ay = S.ayol; S = fresh(); S.ayol = ay; save(); dayIntro();
   }
   async function bribeEnd(){
@@ -602,7 +662,7 @@ export async function start(host, opts = {}){
 
   async function setup(){
     newDay(); running = false; car.group.position.set(PL.x, 0, PL.z); car.group.rotation.y = PL.h; car.group.updateMatrixWorld(true); camPos.copy(car.world(5, 2.4, 5.4)); camLook.set(PL.x, 1, PL.z); setShot(camPos.clone(), camLook.clone()); radio(UI.wait, UI.patrol);
-    if(opts.test) window.YPG = { info: () => renderer.info.render, sim(sec, inp = {}){ Object.assign(keys, inp); for(let q = 0; q < Math.round(sec * 30); q++) step(1 / 30, simT + 1 / 30); for(const k of Object.keys(inp)) keys[k] = false; if(D){ drawHud(); for(let q = 0; q < 40; q++) updateCam(.1); if(goal) plan(goal.x, goal.z); navText(); drawMap(); } }, jump(d, k){ S.day = d; newDay(); D.k = k - 1; D.gap = 0; S.body = true; busy = false; shot = null; car.walker.visible = false; running = true; }, get S(){ return S; }, get D(){ return D; }, get mark(){ return mark; }, get busy(){ return busy; }, get goal(){ return goal; }, get route(){ return route; }, PL, city, car, mate, traffic, peds, keys, act, action, setSiren, setBody, nextCall, OVER, plan, scene, setRun: v => { running = v; } };
+    if(opts.test) window.YPG = { tick(dt){ step(dt, simT + dt); if(D) updateCam(dt); }, info: () => renderer.info.render, sim(sec, inp = {}){ Object.assign(keys, inp); for(let q = 0; q < Math.round(sec * 30); q++) step(1 / 30, simT + 1 / 30); for(const k of Object.keys(inp)) keys[k] = false; if(D){ drawHud(); for(let q = 0; q < 40; q++) updateCam(.1); if(goal) plan(goal.x, goal.z); navText(); drawMap(); } }, jump(d, k){ S.day = d; newDay(); D.k = k - 1; D.gap = 0; S.body = true; busy = false; shot = null; car.walker.visible = false; running = true; }, get S(){ return S; }, get D(){ return D; }, get mark(){ return mark; }, get busy(){ return busy; }, homeEvening, setCam: v => { camMode = v; }, talk: () => talk(), get goal(){ return goal; }, get route(){ return route; }, PL, city, car, mate, traffic, peds, keys, act, action, setSiren, setBody, nextCall, OVER, plan, scene, setRun: v => { running = v; } };
     const can = saved && saved.v === 1 && !saved.ended && saved.day > 0 && saved.day < DAYS.length;
     const pm = W.portrait(INSPECTOR.m, "happy"), pf = W.portrait(INSPECTOR.f, "happy"); let v;
     for(;;){ // redrawn when the language changes
