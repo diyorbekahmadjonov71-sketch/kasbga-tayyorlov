@@ -9,6 +9,7 @@ import { loadTextures } from "./shtex.js";
 import { createSky } from "./shosmon.js";
 import { createTrees } from "./shdaraxt.js";
 import { createFurniture } from "./shjihoz.js";
+import { prepareJoy, blockJoy, createJoy } from "./shjoy.js";
 
 class Geo { constructor() { this.p = []; this.n = []; this.u = []; this.b = []; this.c = []; this.i = []; } v(x, y, z, nx, ny, nz, u, v, b, c, a) { this.p.push(x, y, z); this.n.push(nx * 127, ny * 127, nz * 127, 0); this.u.push(u, v); this.b.push(b[0], b[1], b[2], b[3]); this.c.push(c.r * 255, c.g * 255, c.b * 255, a); return this.p.length / 3 - 1; } get k() { return this.p.length / 3; } }
 
@@ -18,7 +19,7 @@ export const QUALITY = {
   low: { name: "low", view: 330, mask: 256, hi: false, tex: false, trees: 200, near3d: 24, shadow: 1024, shadowR: 48, ratio: 1.1 },
 };
 export async function createShahar({ scene, renderer, map, pack, q = QUALITY.high }) {
-  const M = openMap(map), tex = await loadTextures(pack, q.tex, Math.min(q.hi ? 8 : 2, renderer.capabilities.getMaxAnisotropy())), env = createSky(scene, tex, q.hi), S = { M, tex, env, q, THREE };
+  const M = openMap(map), tex = await loadTextures(pack, q.tex, Math.min(q.hi ? 8 : 2, renderer.capabilities.getMaxAnisotropy())), env = createSky(scene, tex, q.hi), S = { M, tex, env, q, THREE, scene }; prepareJoy(M);
   const pm = new THREE.PMREMGenerator(renderer); { const eq = tex.osmon.clone(); eq.mapping = THREE.EquirectangularReflectionMapping; const s2 = new THREE.Scene(), dm = new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { a: { value: tex.osmon } }, vertexShader: "varying vec3 v; void main(){ v=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }", fragmentShader: "uniform sampler2D a; varying vec3 v; void main(){ vec3 d=normalize(v); float el=asin(clamp(d.y,-1.,1.))/1.5708; vec3 c=textureLod(a,vec2(atan(d.x,d.z)*.15915+.5,clamp(el*.97+.012,.012,.985)),0.).rgb; c=d.y<0.?mix(vec3(.42,.40,.36),c*.6,exp(d.y*9.)):c*1.25; gl_FragColor=vec4(c,1.); }" })); s2.add(dm); S.envMap = pm.fromScene(s2, 0, .1, 100).texture; dm.geometry.dispose(); dm.material.dispose(); }
   scene.environment = q.hi ? S.envMap : null; scene.environmentIntensity = .55;
 
@@ -34,7 +35,7 @@ export async function createShahar({ scene, renderer, map, pack, q = QUALITY.hig
 
   // ---- far towers: one mesh; the parts whose tile is loaded hide themselves
   const on = new Uint8Array(M.NT * 4), tOn = new THREE.DataTexture(on, M.NX, M.NZ); tOn.magFilter = tOn.minFilter = THREE.NearestFilter; tOn.needsUpdate = true;
-  const buildFar = () => { const g = new Geo(), o = [], B = M.B; for (let i = 0; i < B.n; i++) { if (B.off[i] || B.h[i] < 14) continue; const k = g.k; addBuilding(g, M, i, null, true); const s = B.s[i]; for (let j = k; j < g.k; j++) o.push(B.p[s * 2], B.p[s * 2 + 1]); } const f = finish(g); f.setAttribute("aO", new THREE.BufferAttribute(new Float32Array(o), 2)); f.computeBoundingSphere(); const m = new THREE.Mesh(f, wallMaterial(tex, env, false, { tOn: { value: tOn }, uGrid: { value: new THREE.Vector4(M.tx0 * M.T, M.tz0 * M.T, 1 / (M.NX * M.T), 1 / (M.NZ * M.T)) } })); m.frustumCulled = false; scene.add(m); S.far = m; };
+  const buildFar = () => { const g = new Geo(), o = [], B = M.B; for (let i = 0; i < B.n; i++) { if (B.off[i] || B.hid[i] || B.h[i] < 14) continue; const k = g.k; addBuilding(g, M, i, null, true); const s = B.s[i]; for (let j = k; j < g.k; j++) o.push(B.p[s * 2], B.p[s * 2 + 1]); } const f = finish(g); f.setAttribute("aO", new THREE.BufferAttribute(new Float32Array(o), 2)); f.computeBoundingSphere(); const m = new THREE.Mesh(f, wallMaterial(tex, env, false, { tOn: { value: tOn }, uGrid: { value: new THREE.Vector4(M.tx0 * M.T, M.tz0 * M.T, 1 / (M.NX * M.T), 1 / (M.NZ * M.T)) } })); m.frustumCulled = false; scene.add(m); S.far = m; };
 
   const water = (S.waterMat = q.hi ? new THREE.MeshStandardMaterial({ color: "#35564f", roughness: .12, metalness: .1, envMapIntensity: 1.3 }) : new THREE.MeshLambertMaterial({ color: "#466b66" }));
   const painted = (x, z) => !!zebraNear(x, z, 17);
@@ -48,7 +49,7 @@ export async function createShahar({ scene, renderer, map, pack, q = QUALITY.hig
     const g = new Geo(), a = M.tileB[t], b = M.tileB[t + 1]; let n = 0;
     const seg = []; for (const l of lanes) if (l.type === 2 || l.type === 3) for (let i = 2; i < l.p.length; i += 2) seg.push(ox + l.p[i - 2], oz + l.p[i - 1], ox + l.p[i], oz + l.p[i + 1], l.w / 2);
     const street = (x, z, nx, nz, main) => { let d = 99; if (!main) for (let i = 0; i < seg.length; i += 5) { const vx = seg[i + 2] - seg[i], vz = seg[i + 3] - seg[i + 1], L = vx * vx + vz * vz || 1; let q = ((x - seg[i]) * vx + (z - seg[i + 1]) * vz) / L; q = q < 0 ? 0 : q > 1 ? 1 : q; const px = seg[i] + vx * q - x, pz = seg[i + 1] + vz * q - z, dd = Math.hypot(px, pz); if (dd - seg[i + 4] < d && (px * nx + pz * nz) / (dd || 1) > .45) d = dd - seg[i + 4]; } const e = M.near(x, z, main ? 42 : 22, (f) => !f.prof); if (e) { const o = M.at(e.e, e.s), px = o.x - x, pz = o.z - z, dd = Math.hypot(px, pz) || 1; if ((px * nx + pz * nz) / dd > (main ? .8 : .45)) d = Math.min(d, e.d - e.e.w / 2); } return d; };
-    for (let i = a; i < b; i++) { if (M.B.off[i]) continue; addBuilding(g, M, i, street); if (++n % 24 === 0) yield; }
+    for (let i = a; i < b; i++) { if (M.B.off[i] || M.B.hid[i]) continue; addBuilding(g, M, i, street); if (++n % 24 === 0) yield; }
     if (g.k) { const f = finish(g); f.computeBoundingSphere(); T.geos.push(f); const w = new THREE.Mesh(f, wm); w.castShadow = w.receiveShadow = true; w.matrixAutoUpdate = false; T.walls = w; group.add(w); yield; }
     for (const h of S.onTile) { const r = h.build && h.build(T); if (r && r.next) yield* r; }
     return T;
@@ -71,10 +72,10 @@ export async function createShahar({ scene, renderer, map, pack, q = QUALITY.hig
   // ---- light that goes with the player
   const sun = env.sun; sun.castShadow = true; sun.shadow.mapSize.set(q.shadow, q.shadow); { const c = sun.shadow.camera, r = q.shadowR; c.left = -r; c.right = r; c.top = r; c.bottom = -r; c.near = 1; c.far = 420; } sun.shadow.bias = -.00035; sun.shadow.normalBias = .06;
   S.light = (x, z, fx = 0, fz = 0) => { const r = q.shadowR, px = r * 2 / q.shadow; let cx = x + fx * r * .55, cz = z + fz * r * .55; cx = Math.round(cx / px / 8) * px * 8; cz = Math.round(cz / px / 8) * px * 8; sun.target.position.set(cx, 0, cz); sun.position.copy(env.dir).multiplyScalar(210).add(sun.target.position); sun.target.updateMatrixWorld(); };
-  S.furn = createFurniture(S, scene); S.trees = createTrees(S, scene);
+  S.furn = createFurniture(S, scene); S.trees = createTrees(S, scene); blockJoy(S); createJoy(S, q.hi);
   /** things that depend on where one looks from; t = seconds of the game world */
   S.lampLight = createLampLight(() => S.furn.F.lamp.t.values(), env); S.onTile.push({ add: () => { S.lampLight.dirty = true; } });
-  S.look = (cam, t = 0) => { S.trees.update(cam.position.x, cam.position.z, t); S.furn.update(cam.position.x, cam.position.z, t); S.lampLight.update(cam.position.x, cam.position.z); };
+  S.look = (cam, t = 0) => { S.trees.update(cam.position.x, cam.position.z, t); S.furn.update(cam.position.x, cam.position.z, t); S.lampLight.update(cam.position.x, cam.position.z); S.joyLook(cam.position.x, cam.position.z); };
   S.names = (i) => (i < 0 ? "" : M.names[i].replace(/([oOgG])['’ʻ‘`]/g, "$1ʻ").replace(/['’‘`]/g, "ʼ"));
   return S;
 }

@@ -19,7 +19,7 @@ export function createSky(scene, tex, hi) {
     fragmentShader: `uniform sampler2D a; uniform sampler2D b; uniform float k; uniform float p; uniform vec3 haze; uniform vec3 sun; uniform vec3 sc; uniform float night; uniform float rot; varying vec3 v;
       float h1(vec3 q){ q=fract(q*.1031); q+=dot(q,q.zyx+31.32); return fract((q.x+q.y)*q.z); }
       void main(){ vec3 d=normalize(v); float el=asin(clamp(d.y,-1.,1.))/1.5708; vec2 u=vec2(atan(d.x,d.z)*.15915+.5,clamp(el*.97+.012,.012,.985)); float dx=fwidth(u.x); vec2 us=vec2(fract(u.x-(atan(sun.x,sun.z)*.15915+.5)+.5+0.),u.y);
-        vec3 c=mix(textureLod(a,u,0.).rgb,textureLod(b,us,0.).rgb,k)*p*.92; float s=max(0.,dot(d,sun)); float ly=dot(c,vec3(.3,.5,.2)); c=mix(c,ly*vec3(.42,.55,1.05),night*.86); c+=sc*(pow(s,900.)*6.+pow(s,60.)*.35+pow(s,7.)*.10)*(1.-night); vec3 g=floor(d*170.); float st=step(.9965,h1(g))*night*smoothstep(.05,.4,d.y); c+=st*.5;
+        vec3 c=mix(textureLod(a,u,0.).rgb,textureLod(b,us,0.).rgb,k)*p*.92; float s=max(0.,dot(d,sun)); float ly=dot(c,vec3(.3,.5,.2)); c=mix(c,ly*vec3(.42,.55,1.05),night*.86); c+=sc*(pow(s,900.)*6.+pow(s,60.)*.35+pow(s,7.)*.10)*(1.-night); vec3 g=floor(d*430.); float sr=h1(g), st=step(.99915,sr)*night*smoothstep(.05,.4,d.y); c+=st*(.18+.5*fract(sr*7919.));
         float hz=exp(-max(0.,d.y)*(k>.5?11.:13.)); vec3 hc=haze+sc*pow(s,8.)*.16*(1.-night);
         #if defined( TONE_MAPPING )
           hc=toneMapping(hc);

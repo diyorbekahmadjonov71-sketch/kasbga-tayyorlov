@@ -1,5 +1,6 @@
 // Teksturalarni ochish: rasm fayllari (webp, base64) bitta yoki ikkita .js faylda keladi, bu yerda GPU uchun qatlamlarga yig'iladi.
 import * as THREE from "three";
+import { drawnFacades } from "./shjoy.js";
 
 export async function loadImage(src) {
   if (!src) throw new Error("rasm yo'q");
@@ -8,7 +9,7 @@ export async function loadImage(src) {
 function layers(imgs, size, mask) {
   const n = imgs.length, data = new Uint8Array(size * size * 4 * n), cv = document.createElement("canvas"); cv.width = cv.height = size; const c = cv.getContext("2d", { willReadFrequently: true }), row = size * 4;
   for (let k = 0; k < n; k++) {
-    c.drawImage(imgs[k], 0, 0, size, size); const a = c.getImageData(0, 0, size, size).data; let b = null; if (mask) { c.drawImage(mask, k % 4 * 256, Math.floor(k / 4) * 256, 256, 256, 0, 0, size, size); b = c.getImageData(0, 0, size, size).data; }
+    const own = Array.isArray(imgs[k]); c.drawImage(own ? imgs[k][0] : imgs[k], 0, 0, size, size); const a = c.getImageData(0, 0, size, size).data; let b = null; if (own) { c.drawImage(imgs[k][1], 0, 0, size, size); b = c.getImageData(0, 0, size, size).data; } else if (mask) { c.drawImage(mask, k % 4 * 256, Math.floor(k / 4) * 256, 256, 256, 0, 0, size, size); b = c.getImageData(0, 0, size, size).data; }
     for (let y = 0; y < size; y++) { const o = ((k + 1) * size - 1 - y) * row, s = y * row; data.set(a.subarray(s, s + row), o); if (b) for (let x = 0; x < size; x++) data[o + x * 4 + 3] = b[s + x * 4]; }
   }
   const t = new THREE.DataArrayTexture(data, size, size, n); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t;
@@ -26,6 +27,6 @@ const plain = (im, srgb = true) => { const t = new THREE.Texture(im); if (srgb) 
 export async function loadTextures(P, hi, aniso = 4) {
   const I = {}; await Promise.all(Object.entries(P).map(async ([k, v]) => { I[k] = await loadImage(v); }));
   const f = []; for (let i = 0; I["fasad" + i]; i++) f.push(I["fasad" + i]);
-  const X = { fasad: layers(f, hi ? 1024 : 512, I.oyna), yer: layers([I.asfalt, I.yolak, I.maysa, I.tuproq, I.bordyur, I.plita], 512), nz: noiseTexture(), barg: plain(I.barg), daraxt: plain(I.daraxt), buta: plain(I.buta), osmon: plain(I.osmon), shom: plain(I.shom) };
+  const X = { fasad: layers([...f, ...drawnFacades(hi ? 1024 : 512)], hi ? 1024 : 512, I.oyna), yer: layers([I.asfalt, I.yolak, I.maysa, I.tuproq, I.bordyur, I.plita], 512), nz: noiseTexture(), barg: plain(I.barg), daraxt: plain(I.daraxt), buta: plain(I.buta), osmon: plain(I.osmon), shom: plain(I.shom) };
   X.fasad.anisotropy = X.yer.anisotropy = aniso; X.nz.anisotropy = 2; for (const k of ["osmon", "shom"]) { X[k].wrapS = THREE.RepeatWrapping; X[k].generateMipmaps = false; X[k].minFilter = THREE.LinearFilter; } X.daraxt.anisotropy = X.barg.anisotropy = 2; return X;
 }

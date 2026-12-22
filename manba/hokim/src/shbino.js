@@ -14,12 +14,14 @@ const ST = [
   { b: 4.2, f: 3.6, c: ["#ffffff", "#dfeaf2", "#e8f2ee", "#d7e2ee"] },
   { b: 3.4, f: 3.1, c: ["#ffffff", "#f7ead8", "#ece6df", "#f0f0ee", "#e8d6c4"] },
   { b: 3.6, f: 3.5, c: ["#ffffff", "#f6f6f2", "#eef2f5"] },
-  { b: 3.4, f: 3.3, c: ["#ffffff"] },
+  { b: 3.4, f: 3.3, c: ["#ffffff"] }, , , ,
+  { b: 3.1, f: 3.5, c: ["#fff6e6"] }, // 11 the hotel's concrete screen, 12 white columns (both drawn in shjoy.js)
+  { b: 3.4, f: 5.2, c: ["#ffffff"] },
 ];
 // pieces of the two pictures of old-quarter walls: x from, to (of 942), row, width in metres; g = gate
 const OLD = [[[0, 235, 0, 2.2], [3, 178, 1, 1.6, 1], [240, 492, 0, 2.5], [492, 792, 0, 2.9, 1], [796, 940, 0, 1.4], [180, 476, 1, 2.9, 1], [480, 702, 1, 2.1], [704, 940, 1, 2.2]], [[2, 206, 0, 2], [208, 548, 0, 3.2, 1], [552, 838, 0, 2.7], [2, 200, 1, 1.9], [204, 500, 1, 2.8, 1], [504, 840, 1, 3.1, 1]]];
 const ROOF = ["#8d8a84", "#7d7f80", "#9a958c", "#6f4a3c", "#87503f", "#4f6b80", "#5a7a66", "#a39f97", "#8b6b52", "#737a7e"].map((c) => new THREE.Color(c));
-const C = ST.map((s) => s.c.map((c) => new THREE.Color(c)));
+const C = ST.map((s) => s && s.c.map((c) => new THREE.Color(c)));
 
 class Geo { constructor() { this.p = []; this.n = []; this.u = []; this.b = []; this.c = []; this.i = []; } v(x, y, z, nx, ny, nz, u, v, b, c, a) { this.p.push(x, y, z); this.n.push(nx * 127, ny * 127, nz * 127, 0); this.u.push(u, v); this.b.push(b[0], b[1], b[2], b[3]); this.c.push(c.r * 255, c.g * 255, c.b * 255, a); return this.p.length / 3 - 1; } get k() { return this.p.length / 3; } }
 export function finish(g) {
@@ -28,7 +30,7 @@ export function finish(g) {
 // aB: layer (0-10 picture, 20 plain, 21 flat roof, 22 tin roof), seed, floors, flags (1 picture taken as it is, 2 shop)
 /** one building into g. street(x,z,nx,nz) tells how far the wall looks onto a street; far = simple version */
 export function addBuilding(g, M, i, street, far = false) {
-  const B = M.B, s = B.s[i], n = B.s[i + 1] - s, p = B.p, kind = B.kind[i], h = B.h[i], y0 = B.m[i] > 0 ? B.m[i] : YK - .25, seed = (i * 7919) & 255, r = rnd(i + 1), low = kind > 7, tint = low ? new THREE.Color().setHSL(.09, .1 * rnd(i + 5), .93 + .06 * rnd(i + 9)) : C[kind][Math.floor(r * C[kind].length)], S = low ? null : ST[kind];
+  const B = M.B, s = B.s[i], n = B.s[i + 1] - s, p = B.p, kind = B.kind[i], h = B.h[i], y0 = B.m[i] > 0 ? B.m[i] : YK - .25, seed = (i * 7919) & 255, r = rnd(i + 1), low = kind === 8 || kind === 9, tint = low ? new THREE.Color().setHSL(.09, .1 * rnd(i + 5), .93 + .06 * rnd(i + 9)) : C[kind][Math.floor(r * C[kind].length)], S = low ? null : ST[kind];
   const top = YK + h, rh = B.rh[i], floors = low ? 0 : Math.max(1, Math.round((h - (B.shop[i] ? 4.4 : 0)) / S.f)), shopH = B.shop[i] && !low ? Math.min(4.4, h * .6) : 0;
   const rings = [[]]; for (let k = 0; k < n; k++) rings[0].push(p[(s + k) * 2], p[(s + k) * 2 + 1]); if (B.hole.has(i)) for (const a of B.hole.get(i)) rings.push(Array.from(a));
   let gate = false;
@@ -84,11 +86,11 @@ export function wallMaterial(tex, env, hi, far = null) {
     s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\n" + NOISE + `
 uniform mediump sampler2DArray tF; uniform sampler2D tNz; uniform sampler2D tSky; uniform float uNight; uniform float uSkyK; flat varying vec4 vB; flat varying vec4 vC; varying vec2 vU; varying vec3 vW; float gGlass; vec3 gLit;
 vec3 wallc(){ gGlass=0.; gLit=vec3(0.); float L=vB.x, sd=vB.y; vec2 dx=dFdx(vU), dy=dFdy(vU); vec4 n1=texture2D(tNz,vec2(vW.x+vW.z,vW.y*1.7)*.021); vec3 c;
-  if(L<7.5||(L>9.5&&L<10.5)){ vec2 id=floor(vU), f=vU-id; float h=hash12(id+sd*1.7), h2=hash12(id.yx+sd*3.1); vec4 t;
-    if(L>9.5){ vec2 o=vec2(floor(h*4.),floor(h2*2.)); t=textureGrad(tF,vec3((o+f)*vec2(.25,.5),L),dx*vec2(.25,.5),dy*vec2(.25,.5)); }
-    else { float top=vB.z-1.; float col=mod(id.x+floor(sd*.37),4.); if(L>3.5&&L<4.5||L>6.5) col=floor(h*4.); float row=id.y<.5?0.:id.y>top-.5?3.:1.+floor(h2*2.); if(L<1.5||L>3.5) row=id.y<.5?0.:floor(h2*4.); vec2 o=vec2(col,row); t=textureGrad(tF,vec3((o+f)*.25,L),dx*.25,dy*.25); }
-    c=t.rgb; gGlass=t.a; float on=step(1.-uNight*(L>9.5?.92:.52),hash12(id*1.37+sd)); vec3 warm=mix(vec3(1.,.72,.38),vec3(.92,.94,1.),step(.72,h2)); gLit=warm*gGlass*on*uNight*(L>9.5?1.7:1.15)*(.5+.5*h)*(L>3.5&&L<4.5?.5:1.);
-    if(L>9.5) gLit+=c*uNight*.5*step(.72,f.y);
+  if(L<7.5||(L>9.5&&L<12.5)){ vec2 id=floor(vU), f=vU-id; float h=hash12(id+sd*1.7), h2=hash12(id.yx+sd*3.1); vec4 t;
+    if(L>9.5&&L<10.5){ vec2 o=vec2(floor(h*4.),floor(h2*2.)); t=textureGrad(tF,vec3((o+f)*vec2(.25,.5),L),dx*vec2(.25,.5),dy*vec2(.25,.5)); }
+    else { float top=vB.z-1.; float col=mod(id.x+floor(sd*.37),4.); if(L>3.5&&L<4.5||L>6.5) col=floor(h*4.); float row=id.y<.5?0.:id.y>top-.5?3.:1.+floor(h2*2.); if(L<1.5||L>3.5) row=id.y<.5?0.:floor(h2*4.); if(L>10.5){ col=mod(id.x,4.); row=L<11.5?mod(id.y,4.):id.y>top-.5?3.:id.y<.5?0.:1.+mod(id.y,2.); } vec2 o=vec2(col,row); t=textureGrad(tF,vec3((o+f)*.25,L),dx*.25,dy*.25); }
+    c=t.rgb; gGlass=t.a; bool sh=L>9.5&&L<10.5; float on=step(1.-uNight*(sh?.92:.52),hash12(id*1.37+sd)); vec3 warm=mix(vec3(1.,.72,.38),vec3(.92,.94,1.),step(.72,h2)); gLit=warm*gGlass*on*uNight*(sh?1.7:1.15)*(.5+.5*h)*(L>3.5&&L<4.5?.5:1.);
+    if(sh) gLit+=c*uNight*.5*step(.72,f.y); if(L>10.5) gLit+=c*uNight*(L>11.5?.20:.09);
   } else if(L<9.5){ vec4 t=textureGrad(tF,vec3(vU,L),dx,dy); c=t.rgb; gGlass=t.a; gLit=vec3(1.,.72,.4)*gGlass*step(.45,hash12(vec2(sd,floor(vU.y*2.))))*uNight; }
   else if(L<20.5) c=vec3(.76,.735,.69)*(.86+n1.r*.24);
   else if(L<21.5){ vec4 q=texture2D(tNz,vW.xz*.03); c=vec3(1.)*(.62+q.g*.3); float ln=smoothstep(.0,.06,abs(fract(vW.x*.33)-.5)); c*=.9+.1*ln; }

@@ -97,12 +97,12 @@ export async function start(host, opts = {}){
   // ---------- the city: files come one after another, then the streets round the post are built ----------
   const qName = opts.sifat || (lowPower ? ((navigator.deviceMemory || 4) >= 6 && (navigator.hardwareConcurrency || 4) >= 8 ? "mid" : "low") : (navigator.hardwareConcurrency || 4) >= 6 ? "high" : "mid"), q = QUALITY[qName];
   const barU = ov.querySelector(".yp-load u"), prog = v => { if(barU) barU.style.width = Math.round(v * 100) + "%"; };
-  const FILES = [["ShXarita", "shahar-xarita"], ["ShRasm", q.tex ? "shahar-rasm" : "shahar-rasm-s"], ["ShPatrul", "shahar-patrul"], ["ShMashina", "shahar-mashina"], ["ShOdam", "shahar-odam"]];
-  try { let k = 0; for(const [g, f] of FILES){ if(!window[g]) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = BASE + f + ".js"; s.onload = res; s.onerror = () => rej(new Error(f)); document.head.appendChild(s); }); prog(++k * .13); } }
+  const FILES = ["xarita", "rasm", ...(q.tex ? ["rasm-k1", "rasm-k2"] : ["rasm-s"]), "patrul", "mashina", "mashina2", "odam"], got = window.ShFayl || (window.ShFayl = {});
+  try { let k = 0; for(const f of FILES){ if(!got[f]) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = BASE + "shahar-" + f + ".js"; s.onload = res; s.onerror = () => rej(new Error("shahar-" + f + ".js")); document.head.appendChild(s); }); got[f] = 1; prog(++k / FILES.length * .65); } }
   catch(e){ ov.innerHTML = `<div class="md"><h2>${t_(UI.noFile)}</h2><p class="sub">${esc(e.message)}</p><div class="acts"><button class="mbtn pri">${t_(UI.exit)}</button></div></div>`; ov.querySelector("button").onclick = () => { root.remove(); if(opts.onExit) opts.onExit(); }; return { exit(){} }; }
   const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: qName !== "low", powerPreference: "high-performance", preserveDrawingBuffer: !!opts.keep });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, q.ratio)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = q.hi ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .82;
-  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(58, 1, .25, 3600);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(58, 1, .25, 6500);
   const resize = () => { const w = cv.clientWidth, h = cv.clientHeight; if(w && h) renderer.setSize(w, h, false); }; const ro = new ResizeObserver(resize); ro.observe(cv); resize();
   let simT = 0, D = null, dead = false, mark = null; // mark: the car the current call is about
   const W = await createWorld({ scene, renderer, q, packs: { map: window.ShXarita, tex: window.ShRasm, patrol: window.ShPatrul }, on: { busStop: () => {} } }); prog(.76);
