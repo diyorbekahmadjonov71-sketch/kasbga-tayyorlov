@@ -89,16 +89,20 @@ Har bir qaror doimiy majburiyat bo'lishi mumkin (masalan, o'qituvchilar maoshi h
 
 ## Taksi haydovchisi rejimi: «5 kunlik ish haftasi»
 
-Kasblar ro'yxatida «Taksi haydovchisi» kartasi bosilganda 3D rejim ochiladi (`docs/oyinlar/taksi.js`, manbasi `manba/hokim/src/taksi.js`, `tkcity.js`, `tkcar.js`, `tkdata.js`; yig'ish: `node build-taksi.mjs`). O'yinchi erkak yoki ayol haydovchini tanlaydi. Har kuni smena boshida haydovchi uydan chiqib mashinasigacha piyoda boradi, eshikni ochib rulga o'tiradi. Mashina oq sedan, yon tomonida shashka chizig'i va tomida «TAXI» belgisi bor.
+Kasblar ro'yxatida «Taksi haydovchisi» kartasi bosilganda 3D rejim ochiladi (`docs/oyinlar/taksi.js` va YPX bilan umumiy shahar fayllari `docs/oyinlar/shahar-*.js`; manbasi `manba/hokim/src/taksi.js`, `taksidata.js`, `shtaksi.js` va shahar `sh*.js`; yig'ish: `node build-taksi.mjs`). O'yin uch tilda, til boshlash oynasida tanlanadi.
 
-Telefonga ikki xil buyurtma keladi: yo'lovchi tashish (yo'lovchi trotuardan kelib orqa o'rindiqqa o'tiradi) va taom yetkazish (haydovchi oshxonadan sumkani olib, mijozga yetkazadi). Shaharda svetoforlar, radar kameralar, piyodalar o'tish joylari va boshqa mashinalar bor; xaritada benzin (B) va metan (M) shoxobchalari belgilangan. Shoxobchada haydovchi mashinadan tushib yoqilg'i quyadi, metanda navbat kutiladi.
+Voqealar YPX o'yinidagi Toshkent markazida bo'ladi: xarita OpenStreetMap'dan (© OpenStreetMap contributors), ko'cha nomlari haqiqiy, grafika va odamlar YPX bilan bir xil. Mashina oq Chevrolet Cobalt, tomida «TAXI» chirog'i (mashina bo'sh bo'lsa yonadi). O'yinchi erkak yoki ayol haydovchini tanlaydi. Har kuni smena boshida haydovchi Amir Temur xiyoboni metro bekati yonidagi trotuardan mashinasigacha piyoda boradi, eshikni ochib rulga o'tiradi. Mashinani tashqaridan yoki kabinadan haydash mumkin («Kamera» tugmasi).
+
+Telefonga ikki xil buyurtma keladi: yo'lovchi tashish (yo'lovchi trotuardan kelib orqa o'rindiqqa o'tiradi) va taom yetkazish (haydovchi mashinadan tushib oshxonaga kiradi, sumkani olib chiqadi va manzilda mijozga o'zi topshiradi). Manzillar haqiqiy ko'chalar, metro bekatlari, shifoxona, maktab va bog'chalar; buyurtmachilar to'qima. Ba'zi yo'lovchilar bilan suhbat bo'ladi: shoshayotgan yo'lovchi, qizil chiroqdan o'tishga pul taklif qilgan yo'lovchi, sumkalari og'ir keksa yo'lovchi, mashinada chekmoqchi bo'lgan yo'lovchi, unutilgan telefon. Javoblar Reyting va Halollikka ta'sir qiladi.
+
+Yoqilg'i: xaritadagi beshta shoxobchaning joyi OpenStreetMap'dan, ikkitasi o'yinda metan shoxobchasi deb olingan (taxminiy). Benzinni haydovchi o'zi quyadi; metanda navbat bor, quyishda hamma mashinadan tushadi, ballonni xodim to'ldiradi, yo'lovchi bilan navbat kutilmaydi. Mashina avval metanni, keyin benzinni sarflaydi. Svetoforli chorrahalardagi kameralar qizil chiroq, tezlik, kamar, rulda telefon, zebrada piyodaga yo'l bermaslik va qarama-qarshi bo'lakka chiqishni qayd etadi.
 
 Raqamlar haqiqiy va manbasi o'yin ichidagi «Qoidalar» oynasida keltirilgan:
 - BHM 440 000 so'm (2026-yil 1-sentabrdan); jarimalar kursiv.media jadvali bo'yicha: kamar 220 000, telefon 1 320 000, tezlik 440 000 / 2 200 000 / 3 960 000, qizil chiroq 880 000, qarama-qarshi bo'lak 4 400 000 so'm; piyodaga yo'l bermaslik 0,5 BHM; 15 kun ichida to'lansa 50% chegirma.
 - Toshkentdagi «Start» tarifi: 4 600 so'm + 1 050 so'm/km + 500 so'm/daqiqa (20.10.2026); servis komissiyasi 14,6% (o'yinda 15%).
 - AI-92 Toshkentda 12 300 – 14 800 so'm (14.12.2026), metan 5 700 – 5 800 so'm (2026-yil 1-iyundan).
 
-Yoqilg'i sarfi va yetkazish to'lovi o'yin uchun taxminiy; shahar xaritasi shartli, ko'cha nomlari Toshkentdan olingan. Kun oxirida hisobot: yo'l haqi, komissiya, sarflangan yoqilg'i (bakda qolgani ertangi kunga o'tadi), jarimalar va kunlik reja. Besh kundan keyin haftalik natija va yulduzlar.
+Yoqilg'i sarfi, metan ballonining hajmi va har bir shoxobchaning narxi o'yin uchun taxminiy. Kun oxirida hisobot: yo'l haqi, komissiya, shu kuni sarflangan yoqilg'i (bakda qolgani ertangi kunga o'tadi), jarimalar, choychaqa va kunlik reja. Besh kundan keyin haftalik natija va yulduzlar.
 
 ## YPX xodimi rejimi: «5 kunlik smena»
 
@@ -172,7 +176,7 @@ docs/                     tayyor sayt (GitHub Pages shu yerdan ko'rsatadi)
   oyinlar/hokim.js        «Hokim: 5 yil» rejimi (3D tuman + hikoya), hokim kartasi bosilganda yuklanadi
   oyinlar/vazir.js        «Vazir: 5 yil» rejimi (3D vazirlik binosi + budjet), «Moliya vaziri» kartasi bosilganda yuklanadi
   oyinlar/chegara.js      «Chegarachi: 5 yil» rejimi (3D o'tkazish punkti + hujjat tekshiruvi), «Chegarachi» kartasi bosilganda yuklanadi
-  oyinlar/taksi.js        «Taksi haydovchisi» rejimi (3D shahar, yo'lovchi va taom yetkazish), «Taksi haydovchisi» kartasi bosilganda yuklanadi
+  oyinlar/taksi.js        «Taksi haydovchisi» rejimi (Toshkent shahri, yo'lovchi va taom yetkazish), «Taksi haydovchisi» kartasi bosilganda yuklanadi; shahar fayllari shahar-*.js YPX bilan umumiy
   oyinlar/ypx.js          «YPX xodimi» rejimi (haqiqiy Toshkent ko'chalarida patrul, ta'qib, YTH, chorraha), «YPX xodimi» kartasi bosilganda yuklanadi
   oyinlar/shahar-*.js     YPX o'yinining shahri: xarita (OpenStreetMap), rasmlar, mashina va odam modellari; o'yin o'zi yuklaydi
   oyinlar/fonts/          Inter va Rubik shriftlari

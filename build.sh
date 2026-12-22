@@ -7,12 +7,12 @@ cd "$(dirname "$0")"
 python3 manba/bilga/build.py docs server
 python3 manba/kasb-sinovi/build.py
 cp manba/kasb-sinovi/kasb-sinovi.html docs/oyinlar/index.html
-( cd manba/hokim && npm install --no-audit --no-fund && node build.mjs && node build-taksi.mjs && node build-ypx.mjs )
+( cd manba/hokim && npm install --no-audit --no-fund && node build.mjs && node build-taksi.mjs --faqat && node build-ypx.mjs )
 cp manba/hokim/dist/hokim.js docs/oyinlar/hokim.js
 cp manba/hokim/dist/vazir.js docs/oyinlar/vazir.js
 cp manba/hokim/dist/chegara.js docs/oyinlar/chegara.js
 cp manba/hokim/dist/taksi.js docs/oyinlar/taksi.js
 cp manba/hokim/dist/ypx.js docs/oyinlar/ypx.js
 rm -f docs/oyinlar/shahar-*.js
-cp manba/hokim/dist/shahar-*.js docs/oyinlar/   # YPX: haqiqiy Toshkent xaritasi, rasmlar va modellar
+cp manba/hokim/dist/shahar-*.js docs/oyinlar/   # YPX va taksi: haqiqiy Toshkent xaritasi, rasmlar va modellar
 echo "Tayyor: docs/ yangilandi"

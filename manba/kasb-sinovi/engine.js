@@ -421,7 +421,7 @@ function launchTaksi(){
  if(window.TaksiGame) return go();
  const ld = document.createElement("div"); ld.setAttribute("role", "status");
  ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(24,56,98,.94);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
- ld.textContent = "Taksi rejimi yuklanmoqda: 3D shahar va 5 kunlik ish haftasi…"; document.body.appendChild(ld);
+ ld.textContent = "Taksi rejimi yuklanmoqda: Toshkent shahri va 5 kunlik ish haftasi…"; document.body.appendChild(ld);
  const s = document.createElement("script"); s.src = "taksi.js"; s.onload = () => { ld.remove(); go(); };
  s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Taksi rejimini yuklab bo'lmadi. Sahifani yangilang."; app.prepend(m); };
  document.head.appendChild(s);

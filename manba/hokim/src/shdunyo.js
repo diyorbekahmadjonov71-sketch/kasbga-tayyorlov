@@ -1,4 +1,5 @@
-// Dunyo: shahar, harakat, piyodalar, patrul mashinasi va kamerani birga yig'adi. O'yin (YPX) shu yerdan foydalanadi.
+// Dunyo: shahar, harakat, piyodalar, patrul mashinasi va kamerani birga yig'adi. YPX va taksi o'yinlari shu yerdan foydalanadi.
+// car: o'yinchi mashinasining o'lchami va kuchi (createDrive uchun); patrol: false bo'lsa patrul mashinalari qurilmaydi (kabina qismlari W.PC da qoladi).
 import * as THREE from "three";
 import { createShahar, QUALITY } from "./shahar.js";
 import { openCars, openPeople, openPatrol } from "./shmodel.js";
@@ -13,14 +14,15 @@ import { addStatue } from "./shjoy.js";
 import { cutTo } from "./shdaraxt.js";
 export { QUALITY, KIND };
 
-export async function createWorld({ scene, renderer, q = QUALITY.high, packs, on = {} }) {
+export async function createWorld({ scene, renderer, q = QUALITY.high, packs, on = {}, car = {}, patrol: withPatrol = true }) {
   const S = await createShahar({ scene, renderer, map: packs.map, pack: packs.tex, q }), M = S.M, env = S.env, hi = q.hi, glow = S.furn.glow, soft = S.furn.soft, W = { S, M, env, q, THREE };
-  const PC = await openPatrol(packs.patrol), pat = createPatrolCar(scene, PC, env, { hi, glow, soft }); W.patrol = pat; if (PC.haykal) addStatue(S, { geo: PC.haykal.body, map: PC.haykal.map }, hi);
+  const PC = (W.PC = await openPatrol(packs.patrol)), pat = withPatrol ? createPatrolCar(scene, PC, env, { hi, glow, soft }) : null; W.patrol = pat; if (PC.haykal) addStatue(S, { geo: PC.haykal.body, map: PC.haykal.map }, hi);
   // the second crew: stands where the game puts it
-  const mate = (W.mate = createPatrolCar(scene, PC, env, { hi, glow, soft, plate: "01 117 YPX", cabin: false })), mateP = (W.mateAt = { on: false, x: 0, y: 0, z: 0, h: 0, pitch: 0, roll: 0, sus: [0, 0, 0, 0], steer: .35, spin: 0, brk: 1, u: 0, L: 4.92, W: 1.85, v: 0 }); mate.group.visible = false;
-  const ground = (W.ground = createGround(S)), drive = (W.drive = createDrive(S, ground));
+  const mate = (W.mate = withPatrol ? createPatrolCar(scene, PC, env, { hi, glow, soft, plate: "01 117 YPX", cabin: false }) : null), mateP = (W.mateAt = { on: false, x: 0, y: 0, z: 0, h: 0, pitch: 0, roll: 0, sus: [0, 0, 0, 0], steer: .35, spin: 0, brk: 1, u: 0, L: 4.92, W: 1.85, v: 0 }); if (mate) mate.group.visible = false;
+  const ground = (W.ground = createGround(S)), drive = (W.drive = createDrive(S, ground, car));
   const traffic = (W.traffic = createTraffic(M, S.signals, { max: q.name === "high" ? 64 : q.name === "mid" ? 42 : 26, ring: [130, Math.min(340, q.view * .8)], on })); W.cars = null; W.people = null;
   W.extraCars = []; // cars of the current scene: drawn, but not part of the traffic
+  W.self = []; // drawn with the city's cars, but neither the physics nor the traffic see them
   const pv = { x: 0, z: 0, h: 0, v: 0, car: true, r: 1.5 }; // the player as the others see him
   const plObs = [{ x: 0, z: 0, r: 1.15, v: 0, vx: 0, vz: 0 }, { x: 0, z: 0, r: 1.15, v: 0, vx: 0, vz: 0 }, { x: 0, z: 0, r: 1.15, v: 0, vx: 0, vz: 0 }]; traffic.obst.push(...plObs); W.plObs = plObs;
   W.walkers = createWalkers(M, S.signals, traffic, { max: q.name === "high" ? 40 : q.name === "mid" ? 26 : 13, make: null });
@@ -35,13 +37,13 @@ export async function createWorld({ scene, renderer, q = QUALITY.high, packs, on
   /** one moment of the game: inp = what the player presses (null while he is on foot) */
   W.step = (dt, T, inp) => {
     const d = drive, list = traffic.cars; if (inp) d.update(dt, inp, W.extraCars.length ? list.concat(W.extraCars) : list); else { d.u *= Math.exp(-dt * 6); d.v = d.r = 0; d.brk = 1; d.skid = 0; d.hit = 0; }
-    pv.x = d.x; pv.z = d.z; pv.h = d.h; pv.v = d.u; pv.y = d.y; pv.siren = pat.siren && !!inp; const fx = Math.sin(d.h), fz = Math.cos(d.h); plObs.forEach((o, i) => { const f = (1 - i) * 1.55; o.x = Math.abs(d.y) > 1.5 ? 1e6 : d.x + fx * f; o.z = d.z + fz * f; o.v = Math.abs(d.u); o.vx = fx * Math.sign(d.u); o.vz = fz * Math.sign(d.u); });
+    pv.x = d.x; pv.z = d.z; pv.h = d.h; pv.v = d.u; pv.y = d.y; pv.siren = !!pat && pat.siren && !!inp; const fx = Math.sin(d.h), fz = Math.cos(d.h); plObs.forEach((o, i) => { const f = (1 - i) * 1.55; o.x = Math.abs(d.y) > 1.5 ? 1e6 : d.x + fx * f; o.z = d.z + fz * f; o.v = Math.abs(d.u); o.vx = fx * Math.sign(d.u); o.vz = fz * Math.sign(d.u); });
     W.walkers.update(dt, T, pv); traffic.update(dt, T, pv); fdt = dt; };
   /** draws everything that moves; call once per frame before rendering */
   const drawn = []; W.draw = (cam, dt, t, T) => {
-    S.stream(cam.position.x, cam.position.z, W.budget ?? 4, Math.sin(drive.h) * Math.min(1, Math.abs(drive.u) / 12), Math.cos(drive.h) * Math.min(1, Math.abs(drive.u) / 12)); S.look(cam, T, t); cutTo(cam, W.focus || null); env.follow(cam); drawn.length = 0; for (const c of traffic.cars) drawn.push(c); for (const c of W.extraCars) drawn.push(c); for (const c of W.parking.near(cam.position.x, cam.position.z, ...PARK)) drawn.push(c); if (W.cars) W.cars.update(drawn, cam); if (W.people) W.people.update(dt, cam); };
+    S.stream(cam.position.x, cam.position.z, W.budget ?? 4, Math.sin(drive.h) * Math.min(1, Math.abs(drive.u) / 12), Math.cos(drive.h) * Math.min(1, Math.abs(drive.u) / 12)); S.look(cam, T, t); cutTo(cam, W.focus || null); env.follow(cam); drawn.length = 0; for (const c of traffic.cars) drawn.push(c); for (const c of W.extraCars) drawn.push(c); for (const c of W.self) drawn.push(c); for (const c of W.parking.near(cam.position.x, cam.position.z, ...PARK)) drawn.push(c); if (W.cars) W.cars.update(drawn, cam); if (W.people) W.people.update(dt, cam); };
   /** patrol cars take their places; before the camera is set */
-  W.pose = (dt, t) => { pat.update(drive, dt, t); mate.group.visible = mateP.on; if (mateP.on) { mate.siren = true; mate.update(mateP, dt, t + .3); } };
+  W.pose = (dt, t) => { if (!pat) return; pat.update(drive, dt, t); mate.group.visible = mateP.on; if (mateP.on) { mate.siren = true; mate.update(mateP, dt, t + .3); } };
   W.pv = pv; return W;
 }
 /** the camera behind the car: heavy, a little late, wider at speed; never inside a house */

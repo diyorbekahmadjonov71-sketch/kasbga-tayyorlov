@@ -221,7 +221,7 @@ course:{t:"Tadbirkorlik asoslari", les:[
 PROFS.push({
 id:"taksi", n:"Taksi haydovchisi", c:"#b7860b",
 av:{sk:"#e0ac83",hair:"short",hc:"#2b211b",out:"#2f6f8f",acc:"",ac:"#f2c14e"},
-d:"5 kunlik ish haftasi: 3D shahar, yo'lovchi va taom yetkazish, haqiqiy tarif, yoqilg'i va jarimalar.",
+d:"5 kunlik ish haftasi: Toshkent markazining haqiqiy ko'chalarida Chevrolet Cobalt bilan yo'lovchi va taom yetkazish, tarif, yoqilg'i va kamera jarimalari.",
 job:"Siz Toshkentda taksi va yetkazib berish xizmatida ishlaysiz. Buyurtmalar telefonga keladi: yo'lovchini manzilga olib borasiz yoki taomni mijozga yetkazasiz. Yoqilg'ini o'zingiz quyasiz, jarimani ham o'zingiz to'laysiz.",
 news:"Haydovchilar chati",
 sal:0, salT:"Daromad safarlarga bog'liq", lad:["Haydovchi","Tajribali haydovchi","Taksopark rahbari"],
