@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Yengillashtirilgan mashina va odamlarni (past.py natijasi) ixcham fayllarga yig'adi: mashina.bin, odam.bin va webp teksturalar.
 # python3 yigish.py <past papkasi> <skeletli GLB papkasi> <chiqish papkasi> [mashina|patrul|odam|uy ...]     (qism aytilmasa, hammasi)
+# python3 yigish.py <past> <skeletli GLB> assets/klinika shifokor     (poliklinika odamlari: shifokor.bin, o_dok.webp ...)
 import sys, os, json, struct, zlib, numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from glb import load; from eshik import cut
@@ -8,6 +9,9 @@ P, G, O = sys.argv[1:4]; ALL = sys.argv[4:] or ["mashina", "patrul", "odam", "uy
 CAR = ["cobalt", "gentra", "spark", "damas", "tracker", "vaz", "bus", "truck", "ambu"]
 # name, rigged file, clips to take: game name
 MAN = [("ypx", "ypx", "yur"), ("ypxf", "g_ypxf", "tur"), ("man", "man_rig", None), ("biz", "g_biz", "gap"), ("qiz", "g_qiz", "yurf"), ("opa", "g_opa", None), ("bobo", "g_bobo", "otir"), ("yigit", "g_yigit", "jahl"), ("bola", "g_bola", "tez"), ("qizcha", "g_qizcha", None)]
+# the clinic's people: same bones, their own file
+KLIN = [("dok", "r_dok", "tel"), ("dokf", "r_dokf", "otgap"), ("ham", "r_ham", "bosh"), ("tez", "r_tez", "turt"), ("hom", "r_hom", "yiqil")]
+WALK, SIT, ONCE = ("yur", "yurf", "tez", "turt"), ("otir", "otgap"), ("yiqil",)
 def delta(a, k):
     d = a.astype(np.int64).copy(); d[k:] -= a[:-k].astype(np.int64); return d.astype(a.dtype)
 class Pack:
@@ -42,7 +46,8 @@ if "patrul" in ALL:
         pk.h.append(h); tot += tex(f"{P}/{n}_c.png", f"{O}/p_{n}.webp", z, q)
     pk.save(f"{O}/patrul.bin"); print("patrul teksturalari", tot)
 # ---- people
-if "odam" in ALL:
+for PART in [q for q in ("odam", "shifokor") if q in ALL]:
+    if PART == "shifokor": MAN = KLIN
     def quat(q): x, y, z, w = q; return np.array([[1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w)], [2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w)], [2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)]])
     pk = Pack(); tot = 0; names = None; clips = []
     from scipy.spatial import cKDTree
@@ -59,7 +64,7 @@ if "odam" in ALL:
         S = float(np.abs(p).max()*1.02); cnt = mesh(pk, p, d["bn"], d["bu"], d["bi"], S, tuple(x[:, e].astype(np.uint8).copy() for x in (top, q8) for e in range(3))); pk.add(np.concatenate([T, Q], 1).astype(np.float32)); pk.h.append(dict(name=n, S=round(S, 4), h=round(h, 3), n=cnt)); print(n, "far", round(float(dd[:, 0].max()), 3))
         tot += tex(f"{P}/{n}_c.png", f"{O}/o_{n}.webp", 768, 52)
         if clip:
-            a = j["animations"][0]; ch = {(N[q["target"]["node"]]["name"], q["target"]["path"]): a["samplers"][q["sampler"]] for q in a["channels"]}; dur = max(j["accessors"][q["input"]]["max"][0] for q in a["samplers"]); fps = 20 if clip in ("yur", "yurf", "tez") else 10; nf = int(round(dur*fps))+1; ts = np.linspace(0, dur, nf); R = np.zeros((nf, 24, 4)); H = np.zeros((nf, 3))
+            a = j["animations"][0]; ch = {(N[q["target"]["node"]]["name"], q["target"]["path"]): a["samplers"][q["sampler"]] for q in a["channels"]}; dur = max(j["accessors"][q["input"]]["max"][0] for q in a["samplers"]); fps = 20 if clip in WALK else 15 if clip in ONCE else 10; nf = int(round(dur*fps))+1; ts = np.linspace(0, dur, nf); R = np.zeros((nf, 24, 4)); H = np.zeros((nf, 3))
             for k, b in enumerate(names):
                 x = ch.get((b, "rotation")); 
                 if x is None: R[:, k] = Q[k]; continue
@@ -72,17 +77,17 @@ if "odam" in ALL:
     def dist(R, a, b): return float(np.minimum(((R[a]-R[b])**2).sum(1), ((R[a]+R[b])**2).sum(1)).sum())
     CL = []
     for name, fps, R, H, hy in clips:
-        n = len(R); walk = name in ("yur", "yurf", "tez"); lo = min(n-1, int(fps*(.8 if walk else 2.4))) if name != "otir" else 1; best = (1e9, 0, n-1)
-        for a in range(0, n-lo): 
+        n = len(R); walk = name in WALK; lo = min(n-1, int(fps*(.8 if walk else 2.4))) if name != "otir" else 1; best = (1e9, 0, n-1)
+        for a in range(0, n-lo if name not in ONCE else 0): 
             for b in range(a+lo, min(n, a+int(fps*(1.45 if walk else 7 if name != "otir" else .3)))): v = dist(R, a, b)+(0 if walk else 30*((H[a, 1]-H[b, 1])**2)); best = min(best, (v, a, b))
         v, a, b = best; r = R[a:b].copy(); q = H[a:b].copy(); m = b-a; sp = np.linalg.norm((H[b]-H[a])[[0, 2]])/(m/fps); u = np.arange(m)/m; off = H[b]-H[a]
-        for e in (0, 2): q[:, e] -= off[e]*u; q[:, e] -= q[:, e].mean()
+        for e in (0, 2) if name not in ONCE else (): q[:, e] -= off[e]*u; q[:, e] -= q[:, e].mean()
         k = max(2, int(m*.12)) # the last moments flow into the beginning
         for t in range(k): f = (t+1)/(k+1); z = R[a-1-t] if a-1-t >= 0 else R[a]; w = m-1-t; z = z*np.sign((z*r[w]).sum(1, keepdims=True)); r[w] = r[w]*(1-(1-f)*.0)+0; 
-        if v > .02:
+        if v > .02 and name not in ONCE:
             for t in range(k): w = m-k+t; f = (t+1)/(k+1); g = r[0]*np.sign((r[0]*r[w]).sum(1, keepdims=True)); r[w] = r[w]*(1-f)+g*f; q[w] = q[w]*(1-f)+q[0]*f
         r /= np.linalg.norm(r, axis=2, keepdims=True); r *= np.where(r[..., 3:] < 0, -1, 1); e = delta(np.round(r*2047).astype(np.int16).reshape(m, -1).reshape(-1), 96).reshape(m, 96).T.reshape(-1).copy().view(np.uint8); pk.add(e[0::2].copy()); pk.add(e[1::2].copy()); pk.add(np.round((q-[0, hy, 0])*5000).astype(np.int16)); CL.append(dict(name=name, fps=fps, n=m, speed=round(float(sp), 3), hy=round(hy, 4))); print(name, "loop", a, b, "gap", round(v, 4), "speed", round(float(sp), 2))
-    pk.h = dict(names=names, par=pr, men=pk.h, clips=CL); pk.save(f"{O}/odam.bin"); print("teksturalar", tot)
+    pk.h = dict(names=names, par=pr, men=pk.h, clips=CL); pk.save(f"{O}/{PART}.bin"); print("teksturalar", tot)
 # ---- things of the inspector's home: chair, dishes, tea set, fruit
 if "uy" in ALL:
     pk = Pack(); tot = 0
