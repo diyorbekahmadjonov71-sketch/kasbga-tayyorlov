@@ -38,7 +38,7 @@ export function personSpec(seed, o = {}){
     suit: !!o.suit, tie: o.tie || null, glasses: !!o.glasses, uniform: o.uniform || null, rank: o.rank || 0, capBand: o.capBand || null,
     beard: "beard" in o ? o.beard : (!female && age === "old" && r() < .55),
     moustache: "moustache" in o ? o.moustache : (!female && age !== "young" && r() < .25),
-    vest: o.vest || null, h: o.h || 0, style: o.style ?? Math.floor(r() * 3), pat: o.pat ?? Math.floor(r() * 4)
+    vest: o.vest || null, reflect: o.reflect || null, baton: !!o.baton, h: o.h || 0, style: o.style ?? Math.floor(r() * 3), pat: o.pat ?? Math.floor(r() * 4)
   };
 }
 
@@ -221,6 +221,7 @@ export function makePerson(spec, mood = "calm"){
       const pk = new THREE.Mesh(rbox(.08, .07, .015, .008), mat(shade(s.uniform, .9))); pk.position.set(sx * .085, .33, .14); chest.add(pk);
     }
     const belt = new THREE.Mesh(cyl(.2, .2, .045, 14), mat("#1d1a16", { r: .4 })); belt.position.y = -.01; chest.add(belt);
+    if(s.reflect){ const rm = mat(s.reflect, { r: .35, e: s.reflect, ei: .12 }), wm = mat("#e9eef0", { r: .3 }); const b1 = new THREE.Mesh(cyl(s.female ? .172 : .208, s.female ? .165 : .2, .05, 20), rm); b1.scale.z = s.female ? .76 : .7; b1.position.y = .26; chest.add(b1); const b2 = new THREE.Mesh(cyl(s.female ? .174 : .21, s.female ? .172 : .208, .016, 20), wm); b2.scale.z = s.female ? .77 : .71; b2.position.y = .293; chest.add(b2); }
     const buckle = new THREE.Mesh(rbox(.05, .04, .015, .006), mat("#c9a040", { m: .7, r: .3 })); buckle.position.set(0, -.01, .2); chest.add(buckle);
   } else if(s.suit){
     const shirtV = new THREE.Mesh(rbox(.12, .26, .02, .01), mat("#f5f5f2")); shirtV.position.set(0, .41, .135); chest.add(shirtV);
@@ -249,6 +250,8 @@ export function makePerson(spec, mood = "calm"){
     if(band){ const cuff = new THREE.Mesh(cyl(.052, .052, .05, 12), band); cuff.position.y = -.21; el.add(cuff); }
     const hand = new THREE.Mesh(sph(.046, 10, 8), skin); hand.scale.set(.85, 1.15, .7); hand.position.y = -.27; el.add(hand);
     const th = new THREE.Mesh(capsule(.014, .03, 4), skin); th.position.set(-sx * .03, -.25, .02); th.rotation.z = sx * .7; el.add(th);
+    if(s.reflect){ const c = new THREE.Mesh(cyl(.05, .05, .035, 12), mat(s.reflect, { r: .35, e: s.reflect, ei: .12 })); c.position.y = -.17; el.add(c); }
+    if(s.baton && sx < 0){ const bt = new THREE.Mesh(cyl(.016, .02, .36, 8), mat("#ff5a2a", { r: .4, e: "#ff4a1a", ei: .5 })); bt.position.set(0, -.36, .1); bt.rotation.x = 1.15; el.add(bt); const hd = new THREE.Mesh(cyl(.021, .021, .1, 8), mat("#1a1c20")); hd.position.set(0, -.28, -.02); hd.rotation.x = 1.15; el.add(hd); }
     sh.rotation.z = sx * .08;
     arms.push({ sh, el });
   }

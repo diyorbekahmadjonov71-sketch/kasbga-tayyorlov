@@ -219,77 +219,6 @@ course:{t:"Tadbirkorlik asoslari", les:[
 });
 
 PROFS.push({
-id:"dasturchi", n:"Dasturchi", c:"#3d5560",
-av:{sk:"#e7bd9a",hair:"long",hc:"#7a4b2a",out:"#37474f",acc:"headset",ac:"#a3d65c",f:1},
-d:"Ilova va xizmatlar yaratadi, kod sifati va xavfsizligi uchun javob beradi.",
-job:"Siz IT Park rezidenti bo'lgan kompaniyada backend dasturchisiz. Jamoa davlat xizmatlari uchun mobil ilova yaratmoqda. Kodingiz orqali millionlab foydalanuvchining ma'lumotlari o'tadi.",
-news:"Jamoa chati",
-sal:15000000, lad:["Middle dasturchi","Senior dasturchi","Texnik rahbar"],
-ms:[{k:"s",l:"Kod sifati",i:"code"},{k:"d",l:"Muddat",i:"clock"},{k:"j",l:"Jamoa",i:"people"},{k:"x",l:"Xavfsizlik",i:"shield"}],
-w:{diq:3,his:2,mul:1,hal:2,str:2,bil:3},
-tasks:[
-{ty:"doc", tt:"Kod sharhi (code review)", tg:["diq","bil"], code:1,
- fr:{n:"Jasur", r:"junior dasturchi, pull request #482"},
- msg:"Login funksiyasini yozdim, ishlayapti! Merge qilib yuboring, iltimos, bugun reliz.",
- docs:[{t:"login.js", no:"+5 qator", f:[["1","const login = req.body.login;"],["2","const q = \"SELECT * FROM users WHERE login = '\" + login + \"'\";",1,"Foydalanuvchi kiritgan matn to'g'ridan-to'g'ri SQL so'roviga qo'shilmoqda. Bu SQL injection: buzg'unchi butun bazaga kira oladi. Parametrlangan so'rov kerak."],["3","const user = await db.query(q);"],["4","if (user.password === req.body.password) {",1,"Parol bazada ochiq holda saqlanadi va ochiq solishtiriladi. Parollar xeshlanishi kerak (bcrypt, argon2)."],["5","  res.send(\"Xush kelibsiz!\"); }"]]}],
- acts:[["ok","Merge qilish"],["back","O'zgartirish so'rash (izoh bilan)"],["no","Pull requestni izohsiz yopish"]],
- out:{
-  ok:{t:"b", m:{d:6,x:-16,s:-8}, pay:0, txt:"Kod relizga chiqdi.", later:{n:2,h:"Ilovadan foydalanuvchilar ma'lumotlari sizib chiqdi",txt:"Xaker login maydoni orqali SQL injection qilib, 40 ming foydalanuvchining loginlari va ochiq parollarini oldi. Kompaniya obro'si va ilova faoliyati xavf ostida.", m:{x:-14,j:-8}, pay:-20}},
-  back:{t:"g", m:{x:12,s:8,j:4,d:-3}, pay:6, txt:"Siz ikkala muammoni izoh bilan ko'rsatdingiz va namuna kod berdingiz. Jasur parametrlangan so'rov va bcrypt'ni o'rgandi. Reliz bir kunga kechikdi, lekin xavfsiz chiqdi."},
-  no:{t:"m", m:{j:-8,x:2}, pay:0, txt:"PR izohsiz yopildi. Xavfning oldi olindi, lekin Jasur nima noto'g'ri ekanini tushunmadi va ruhi tushdi."}
- },
- les:"Foydalanuvchi kiritgan ma'lumot hech qachon so'rovga to'g'ridan-to'g'ri qo'shilmaydi. Parollar faqat xeshlangan holda saqlanadi. Kod sharhida xatoni tushuntirib bering.",
- hint:"Foydalanuvchi kiritgan matn qayerga tushyapti va parol qanday tekshirilyapti?"},
-{ty:"ch", tt:"Ertaga demo, testlar «qizil»", tg:["hal","str"],
- fr:{n:"Loyiha menejeri", r:"jamoa chati"},
- msg:"Ertaga soat 10:00 da vazirlikka demo. CI'da 120 ta testdan 36 tasi o'tmayapti. Menejer: «Qanday bo'lmasin, ertaga ishlashi kerak.»",
- ops:[
-  {l:"O'tmayotgan testlarni o'chirib, relizni chiqaraman", o:{t:"b", m:{d:8,s:-14}, pay:0, txt:"Demo o'tdi.", later:{n:1,h:"Ilova ishga tushgan kuni to'lov tizimi ishlamay qoldi",txt:"O'chirilgan testlar aynan to'lov modulini tekshirar edi. 3 soatlik nosozlik uchun kompaniya mijozga jarima to'ladi.", m:{s:-10,j:-6,x:-4}, pay:-15}}},
-  {l:"Menejerga holatni ochiq aytaman: demoda barqaror qismni ko'rsatamiz, qolganiga aniq muddat beramiz", o:{t:"g", m:{s:8,j:6,d:-4}, pay:5, txt:"Menejer avval asabiylashdi, lekin demo barqaror qism bilan muvaffaqiyatli o'tdi. Mijoz ochiqlikni qadrladi va qo'shimcha 1 hafta berdi."}},
-  {l:"Tun bo'yi yolg'iz ishlab, hammasini tuzataman", o:{t:"m", m:{d:4,s:-4,j:-4}, pay:0, txt:"36 testdan 20 tasi tuzatildi. Ertalab charchoqdan demoda xato qildingiz, jamoa esa nima qilganingizni bilmay qoldi."}}
- ],
- les:"Testlarni o'chirish muammoni yashiradi, yo'qotmaydi. Muddat xavfi haqida erta va ochiq aytish professional dasturchining odati.",
- hint:"Qaysi variant mijozga haqiqiy, ishlaydigan natija beradi?"},
-{ty:"rk", tt:"Xatolar navbati (bug triage)", tg:["str","diq"],
- fr:{n:"QA muhandisi", r:"test natijalari", ic:"code"},
- msg:"Reliz oldidan 5 ta xato topildi. Ularni tuzatish navbatiga qo'ying: eng muhimi birinchi.",
- its:[["Karta ma'lumotlari logga yozilmoqda","To'lov sahifasi foydalanuvchi karta raqamini server logiga yozmoqda","Shaxsiy va moliyaviy ma'lumot sizishi eng og'ir xavf."],["Ilova 5% qurilmada ochilmayapti","Android 10 da ishga tushishda ilova yopilib qoladi","Minglab foydalanuvchi ilovadan umuman foydalana olmaydi."],["Parolni tiklash xati kelmayapti","Email xizmatidagi xato","Foydalanuvchi akkauntiga kira olmaydi, lekin SMS orqali aylanma yo'l bor."],["Tungi rejimda tugma rangi noto'g'ri","Kontrast past","Qulaylik muammosi, funksiya ishlaydi."],["Sahifa pastida «2025» yozilgan","Eski yil","Kosmetik xato, hech kimga zarar yo'q."]],
- tiers:{
-  g:{m:{x:10,s:6,j:4}, pay:6, txt:"Navbat to'g'ri: xavfsizlik birinchi, keyin ishlamaydigan funksiyalar. Reliz muammosiz o'tdi."},
-  m:{m:{s:2,x:-2}, pay:0, txt:"Navbat qisman to'g'ri, lekin muhim xato kutib qoldi."},
-  b:{m:{x:-14,s:-6}, pay:-10, txt:"Kosmetik xatolar tuzatildi, xavfsizlik muammosi esa relizga chiqib ketdi.", later:{n:1,h:"Karta ma'lumotlari server loglarida topildi",txt:"Audit loglarda minglab karta raqamini topdi. Kompaniya regulyator oldida javob bermoqda.", m:{x:-10}, pay:-15}}},
- les:"Xatolar tartibi: xavfsizlik va ma'lumot sizishi, ilova ishlamasligi, asosiy funksiya buzilishi, qulaylik, kosmetika.",
- hint:"Qaysi xato foydalanuvchiga eng katta zarar yetkazadi?"},
-{ty:"ca", tt:"Nechta server kerak?", tg:["his","str"],
- fr:{n:"DevOps muhandisi", r:"infratuzilma rejasi"},
- msg:"Davlat xizmatlari ilovasi ishga tushmoqda. Eng yuqori yuklama vaqtida soniyasiga 50 000 so'rov kutilmoqda. Bir server soniyasiga 8 000 so'rovni ko'taradi. Qoida: eng yuqori yuklamaga 25% zaxira qo'shiladi.",
- data:[["Eng yuqori yuklama","50 000 so'rov/s"],["Bir server quvvati","8 000 so'rov/s"],["Zaxira","+25%"]],
- q:"Kamida nechta server kerak?", u:"ta", ans:8, tol:0,
- sol:"50 000 × 1,25 = 62 500 so'rov/s. 62 500 ÷ 8 000 = 7,8. Server butun bo'ladi, shuning uchun yuqoriga yaxlitlanadi: 8 ta.",
- g:{m:{s:6,x:4,d:2}, pay:5, txt:"To'g'ri: 8 ta server. Ishga tushish kuni yuklama 47 000 so'rov/s ga yetdi, ilova barqaror ishladi."},
- b:{m:{s:-8,j:-4}, pay:-5, txt:"Server soni noto'g'ri hisoblandi. Ishga tushish kuni ilova yo sekinlashdi, yo keraksiz serverlar uchun ortiqcha pul to'landi."},
- les:"Quvvatni rejalashtirishda eng yuqori yuklama va zaxira olinadi, natija har doim yuqoriga yaxlitlanadi.",
- hint:"Avval yuklamani 1,25 ga ko'paytiring, keyin bitta server quvvatiga bo'ling va yuqoriga yaxlitlang."},
-{ty:"ch", tt:"Kontaktlarni yig'ish funksiyasi", tg:["hal","bil"], eth:1,
- fr:{n:"Mijoz kompaniya vakili", r:"texnik topshiriq"},
- msg:"Ilovaga yangi funksiya qo'shing: foydalanuvchi telefonidagi barcha kontaktlar jimgina serverga yuklansin. Keyin bu bazani reklama kompaniyalariga sotamiz. Foydalanuvchiga aytish shart emas.",
- ops:[
-  {l:"Mijoz pul to'layapti, qilaman", o:{t:"b", m:{d:6,x:-16}, pay:5, txt:"Funksiya qo'shildi.", later:{n:2,h:"Ilova kontaktlarni ruxsatsiz yig'gani aniqlandi",txt:"Mustaqil tadqiqotchilar ilova trafikini tahlil qilib, kontaktlar yashirincha yuklanayotganini aniqladi. Ilova do'konlardan olib tashlandi, kompaniyaga qarshi ish qo'zg'atildi.", m:{x:-12,j:-10,s:-6}, pay:-25}}},
-  {l:"Rad etaman va qonuniy muqobil taklif qilaman: faqat foydalanuvchining ochiq roziligi bilan, maqsadi tushuntirilgan holda", o:{t:"g", m:{x:12,s:4,j:2}, pay:3, txt:"Mijoz avval norozi bo'ldi, lekin yuristlar sizning variantingizni ma'qulladi. Ilova shaxsiy ma'lumotlar talablariga mos holda chiqdi."}},
-  {l:"Qilaman, lekin kodda yashirib qo'yaman, hech kim bilmaydi", o:{t:"b", m:{x:-20,s:-6}, pay:0, txt:"Yashirin kod eng yomon variant: endi javobgarlik aynan sizda.", later:{n:1,h:"Kod tarixidan yashirin funksiya muallifi aniqlandi",txt:"Ichki audit yashirin kodni topdi. Git tarixida muallif sifatida sizning ismingiz turibdi.", m:{x:-10,j:-10}, pay:-30}}}
- ],
- les:"Shaxsiy ma'lumotlar faqat egasining roziligi bilan va aniq maqsadda yig'iladi. Dasturchi noqonuniy funksiyani «buyurtma» deb oqlay olmaydi.",
- hint:"Foydalanuvchi bunga rozi bo'larmidi?"}
-],
-course:{t:"Xavfsiz dasturlash", les:[
- ["SQL injection","Foydalanuvchi kiritgan ma'lumot so'rovga to'g'ridan-to'g'ri qo'shilmaydi: parametrlangan so'rovlar yoki ORM ishlatiladi."],
- ["Parollar","Parol hech qachon ochiq saqlanmaydi: bcrypt yoki argon2 bilan xeshlanadi."],
- ["Shaxsiy ma'lumotlar","Ma'lumot faqat rozilik bilan, aniq maqsad uchun va kerakli hajmda yig'iladi."]],
- q:[["Qaysi kod xavfsiz?",["\"... WHERE id = \" + id","Parametrlangan so'rov: WHERE id = ?","eval(id)","Hammasi xavfsiz"],1],
-    ["Parollarni qanday saqlash kerak?",["Ochiq matnda","Base64 ko'rinishida","bcrypt yoki argon2 xeshida","Excel faylda"],2],
-    ["Yuklama 40 000, server quvvati 6 000 so'rov/s, zaxira 25%. Nechta server kerak?",["7","8","9","6"],2]]}
-});
-PROFS.push({
 id:"taksi", n:"Taksi haydovchisi", c:"#b7860b",
 av:{sk:"#e0ac83",hair:"short",hc:"#2b211b",out:"#2f6f8f",acc:"",ac:"#f2c14e"},
 d:"5 kunlik ish haftasi: 3D shahar, yo'lovchi va taom yetkazish, haqiqiy tarif, yoqilg'i va jarimalar.",
@@ -298,5 +227,16 @@ news:"Haydovchilar chati",
 sal:0, salT:"Daromad safarlarga bog'liq", lad:["Haydovchi","Tajribali haydovchi","Taksopark rahbari"],
 ms:[{k:"d",l:"Daromad",i:"coin"},{k:"x",l:"Xavfsizlik",i:"shield"},{k:"r",l:"Reyting",i:"star"},{k:"q",l:"Qonuniylik",i:"scale"}],
 w:{diq:3,his:2,mul:2,hal:2,str:2,bil:1},
+tasks:[]
+});
+PROFS.push({
+id:"ypx", n:"YPX xodimi", c:"#1c3f7a",
+av:{sk:"#e3b48e",hair:"cap",hc:"#16264a",out:"#16264a",acc:"",ac:"#c9f24a"},
+d:"5 kunlik smena: 3D shaharda patrul, qochgan haydovchini quvish, YTH va chorrahani tartibga solish, haqiqiy jarimalar.",
+job:"Siz Toshkentda yo'l-patrul xizmati inspektorisiz. Shaharni patrul qilasiz, qoidabuzarni to'xtatasiz, qochganning ortidan quvasiz, hodisa joyida odamlarga yordam berasiz.",
+news:"Ratsiya",
+sal:0, salT:"Xizmat maoshi", lad:["Inspektor","Katta inspektor","Vzvod komandiri"],
+ms:[{k:"i",l:"Ishonch",i:"star"},{k:"x",l:"Xavfsizlik",i:"shield"},{k:"q",l:"Qonuniylik",i:"scale"},{k:"h",l:"Halollik",i:"coin"}],
+w:{diq:3,his:2,mul:2,hal:3,str:3,bil:2},
 tasks:[]
 });
