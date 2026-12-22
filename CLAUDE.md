@@ -61,3 +61,5 @@ Foydalanuvchi bilan o'zbek tilida (lotin yozuvida) gaplashing.
 ## Ko'rib chiqish uchun artefaktlar
 
 Claude'dagi «Bilga platformasi» va «Kasb sinovi» artefaktlari 1-akkauntga tegishli va ularni faqat shu akkaunt yangilaydi: `main` dan yig'ilgan fayllarni yuklaydi. Artefaktdagi `oyinlar/index.html` shriftlarni Google Fonts'dan oladi, repodagi versiya esa `docs/oyinlar/fonts/` dan; farqi faqat `<head>` dagi shrift qatorlarida.
+
+Artefaktni yangilashda `publish_files` 409 qaytarsa, avval `read_file` ni `paths: ["index.html"]` bilan chaqiring (fayl diskka saqlanadi, kontekstga tushmaydi), sha256 oxirgi yig'ilgan versiyaga tengligini tekshiring, keyin qayta yuboring.
