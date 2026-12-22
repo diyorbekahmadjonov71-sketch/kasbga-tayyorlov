@@ -15,7 +15,7 @@ export const YARD = {
   insult: { who: { ota: { t: "bobo", x: -1.02, z: -1.46, h: 0, lie: .16, pose: "rest" }, kelin: { t: "qiz", x: .30, z: -.92, h: -1.25, tint: [.92, 1, .95] } }, ill: "ota", talk: "kelin", eye: [.62, 1.12, .92], look: [-.72, .62, -1.34], f: 54, medic: [-.26, -1.30, -1.75, 1], eye2: [.98, 1.42, 1.25], look2: [-.42, .58, -1.22],
     steps: { yuz: { eye: [-.42, .98, -.52], look: [-1.02, .66, -1.78], f: 34, pose: "rest" }, qol: { eye: [.15, 1.12, .72], look: [-1.0, .62, -1.42], f: 46, pose: "restRaise" }, nutq: { eye: [-.20, .98, -.30], look: [-1.02, .62, -1.72], f: 38, pose: "rest" }, vaqt: { eye: [-.62, 1.32, .55], look: [.28, 1.34, -.95], f: 42, pose: "rest" } } },
   gaz: { who: { ota: { t: "bobo", x: -1.25, z: -1.48, h: 0, lie: .16 }, ona: { t: "qiz", x: .22, z: -.98, h: .35, tint: [.85, 1, .95], pose: "head" }, bola: { t: "bola", x: .98, z: -1.80, h: .1, sit: .47, pose: "tired" } }, ill: "ota", talk: "ona", eye: [.55, 1.36, 1.82], look: [.28, .84, -1.5], f: 60, medic: [.95, -.75, -.5], eye2: [.55, 1.36, 1.92], look2: [.1, .84, -1.4],
-    steps: { isitgich: { eye: [1.42, 1.22, -.12], look: [1.84, 1.10, -2.1], f: 58 }, qachon: { eye: [.1, 1.42, .62], look: [.24, 1.34, -.98], f: 44 }, hovli: { eye: [.1, 1.42, .62], look: [.24, 1.34, -.98], f: 44 }, ovqat: { eye: [.15, 1.2, .5], look: [.85, .82, -1.75], f: 46 } } },
+    steps: { isitgich: { eye: [1.42, 1.22, -.12], look: [1.84, 1.10, -2.1], f: 58 }, qachon: { eye: [.1, 1.42, .62], look: [.24, 1.34, -.98], f: 44 }, hovli: { eye: [.1, 1.42, .62], look: [.24, 1.34, -.98], f: 44 }, ovqat: { eye: [1.35, 1.34, .62], look: [.70, 1.02, -1.6], f: 56 } } },
 };
 
 export function buildYard(K) {
