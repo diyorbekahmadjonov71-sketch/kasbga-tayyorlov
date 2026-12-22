@@ -2,7 +2,7 @@
 #   python3 build.py SITE_DIR [SERVER_DIR]
 # SITE_DIR/index.html      the platform as a static demo (accounts live in the visitor's browser)
 # SERVER_DIR/              the Node server and the same page wired to its API (default SITE_DIR/server)
-# With GAMES=<folder holding kasb-sinovi.html, hokim.js, vazir.js, chegara.js, taksi.js> the games are copied to SITE_DIR/oyinlar.
+# With GAMES=<folder holding kasb-sinovi.html, hokim.js, vazir.js, chegara.js, taksi.js, ypx.js> the games are copied to SITE_DIR/oyinlar.
 import re, shutil, subprocess, os, sys, glob
 H = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else f"{H}/dist")
@@ -35,6 +35,6 @@ G = os.environ.get("GAMES")
 if G:
     os.makedirs(f"{OUT}/oyinlar/ovoz", exist_ok=True)
     shutil.copy(f"{G}/kasb-sinovi.html", f"{OUT}/oyinlar/index.html")
-    for f in ["hokim.js", "vazir.js", "chegara.js", "taksi.js"]: shutil.copy(f"{G}/{f}", f"{OUT}/oyinlar/{f}")
+    for f in ["hokim.js", "vazir.js", "chegara.js", "taksi.js", "ypx.js"]: shutil.copy(f"{G}/{f}", f"{OUT}/oyinlar/{f}")
     shutil.copy(f"{G}/ovoz/index.json", f"{OUT}/oyinlar/ovoz/index.json")
 print("built", OUT, SRV, len(page), "bytes")

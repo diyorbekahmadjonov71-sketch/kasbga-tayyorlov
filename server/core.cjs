@@ -6,7 +6,7 @@ function BilgaCore(env) {
  const DAY = 864e5;
  class BErr extends Error { constructor(m, code) { super(m); this.code = code || 400; } }
  const fail = (m, c) => { throw new BErr(m, c); };
- const fresh = () => ({ v: 6, users: {}, emails: {}, sessions: {}, firms: {}, programs: {}, enr: {}, certs: {}, notes: {}, reqs: [], jobs: {}, apps: {}, fails: {}, rounds: {}, exams: {}, pinv: {}, xc: {}, ads: {} });
+ const fresh = () => ({ v: 7, users: {}, emails: {}, sessions: {}, firms: {}, programs: {}, enr: {}, certs: {}, notes: {}, reqs: [], jobs: {}, apps: {}, fails: {}, rounds: {}, exams: {}, pinv: {}, xc: {}, ads: {}, xtasks: {} });
  // ---------- change tracking ----------
  const ARR = new Set(["reqs"]), dirty = new Set(), PX = new WeakMap(), RAW = new WeakMap(), CP = new WeakMap(); let gen = 0;
  const mark = t => { dirty.add(t); gen++; };
@@ -18,7 +18,7 @@ function BilgaCore(env) {
   p = new Proxy(o, { get: (t, id) => wrap(t[id], c + "/" + String(id)), set: (t, id, v) => { t[id] = unwrap(v); mark(c + "/" + String(id)); return true; }, deleteProperty: (t, id) => { delete t[id]; mark(c + "/" + String(id)); return true; } });
   CP.set(o, p); return p; };
  const track = raw => new Proxy(raw, { get: (t, c) => { const v = t[c]; if (!v || typeof v !== "object") return v; return ARR.has(c) ? wrap(v, c + "/*") : coll(c, v); }, set: (t, c, v) => { t[c] = unwrap(v); mark(c + "/*"); return true; } });
- const norm = () => { for (const k of ["jobs", "apps", "rounds", "exams", "pinv", "xc", "ads"]) if (!R[k]) R[k] = {}; };
+ const norm = () => { for (const k of ["jobs", "apps", "rounds", "exams", "pinv", "xc", "ads", "xtasks"]) if (!R[k]) R[k] = {}; };
  let R = env.load() || fresh(), S = track(R); norm();
  const save = () => { const d = new Set(dirty); dirty.clear(); env.save(R, d); };
  // read-only lookups by student and by program, rebuilt only after something changed (records here are raw: never write to them)
@@ -182,7 +182,7 @@ function BilgaCore(env) {
   return { amaliy: mean(prac), loyiha: fin.length ? Math.max(...fin) : 0, all: mean([...prac, ...fin]), intizom: on.length ? Math.round(on.filter(Boolean).length / on.length * 100) : 0, n: prac.length + fin.length };
  };
  const rst = r => r.status === "open" && now() > r.deadline ? "closed" : r.status;
- const roundPub = r => ({ id: r.id, field: r.field, fieldN: fieldN(r.field), lvl: r.lvl, deadline: r.deadline, seats: r.seats || null, status: rst(r) });
+ const roundPub = r => { const o = { id: r.id, field: r.field, fieldN: fieldN(r.field), lvl: r.lvl, deadline: r.deadline, seats: r.seats || null, status: rst(r) }; if (r.lvl === "pro") { const b = bankOf(r.field).length; o.tasks = b ? Math.min(b, BANK_MAX) : 3; o.bank = !!b; } return o; };
  const admitted = (uid, field, lvl) => (ix().examU.get(uid) || []).some(x => x.field === field && x.result === "otdi" && (lvl === "pro" || x.lvl === "advanced") && S.rounds[x.round] && S.rounds[x.round].status === "announced");
  const eligible = (u, field, lvl) => {
   if (lvl === "pro") return certsOf(u.id, field, "explorer", "program").length ? { ok: true, route: "explorer" } : { ok: false, why: "Avval shu yoʻnalishda Explorer dasturini sertifikat bilan yakunlang (kamida 60%)" };
@@ -197,7 +197,19 @@ function BilgaCore(env) {
   const g = D.EXAMS[x.field](r), n = x.lvl === "pro" ? 2 : 3;
   return { sit: g.sit, q: g.q.slice(0, n).map(q => ({ ...q, tol: Math.max(0.15, Math.abs(q.a) * 0.01) })), ex: g.ex[x.lvl === "pro" ? 0 : 1] }; };
  const TXT_MIN = { pro: 300, advanced: 600 };
+ // ---------- Pro entry exam: tasks from firms Bilga has a contract with (the admin enters them), otherwise Bilgaʼs own generator ----------
+ // Admission to Pro is one number: accuracy, the mean score over all tasks; at least RULES.pro.pass percent passes.
+ const BANK_MAX = 10, TEXT_MIN = 150;
+ const GEN_RUB = "Oʻz raqamlariga tayanadi\nHisob va mantiq toʻgʻri\nYangi shartga moslashtirilgan\nXulosa aniq";
+ const bankOf = field => Object.values(S.xtasks || {}).filter(t => t.field === field && t.lvl === "pro" && t.active).sort((a, b) => a.created - b.created);
+ const genTasks = x => { const v = variant(x); return [...v.q.map(q => ({ k: "num", p: q.p, a: q.a, tol: q.tol, unit: q.unit })), { k: "text", p: v.ex, min: TXT_MIN.pro, rub: GEN_RUB }]; };
+ const numOf = v => { const t = String(v ?? "").replace(/\s/g, "").replace(",", "."); const n = parseFloat(t); return t && Number.isFinite(n) ? n : null; };
+ const autoSc = (t, v) => t.k === "num" ? (numOf(v) != null && Math.abs(numOf(v) - t.a) <= t.tol + 1e-9 ? 100 : 0) : t.k === "choice" ? (v !== "" && v != null && Number(v) === t.ok ? 100 : 0) : null;
+ const proScores = x => (x.tasks || []).map((t, i) => t.k === "text" ? (x.g && x.g[i] ? x.g[i].sc : (x.sc || [])[i] ?? null) : (x.sc || [])[i] ?? 0);
  const comp = x => {
+  if (x.lvl === "pro") { const sc = proScores(x), open = sc.map((v, i) => v == null ? i : -1).filter(i => i >= 0), acc = open.length ? null : mean(sc);
+   const low = mean(sc.map(v => v ?? 0));   // a written answer left ungraded (it could not change the outcome) counts as 0
+   return { parts: { aniqlik: acc ?? low }, total: acc ?? low, potential: mean(sc.map(v => v ?? 100)), need: open.map(i => "t" + i), pass: acc != null && acc >= D.RULES.pro.pass }; }
   const u = user(x.uid) || { id: x.uid, cases: {} }, RL = D.RULES[x.lvl], p = {};
   if (x.lvl === "pro") { const fw = fieldWork(u, x.field, "explorer"); Object.assign(p, { amaliy: fw.amaliy, loyiha: fw.loyiha, tushuntirish: x.expl ? x.expl.sc : null, mustaqil: x.auto || 0, intizom: fw.intizom }); }
   else Object.assign(p, { pro: x.route === "pro" ? fieldWork(u, x.field, "pro").all : fieldWork(u, x.field, "explorer").amaliy, sinov: x.expl ? Math.round(((x.auto || 0) + x.expl.sc) / 2) : null, portfolio: x.port ? x.port.sc : null, himoya: x.def ? x.def.sc : null });
@@ -207,24 +219,31 @@ function BilgaCore(env) {
   return { parts: p, total: tot(p), potential: gates(best) ? tot(best) : 0, need, pass: gates(p) && tot(p) >= RL.pass };
  };
  const waiting = x => { if (x.status !== "sent" || x.result) return false; const c = comp(x); return c.need.length > 0 && c.potential >= D.RULES[x.lvl].pass; };
- const TIPS = { amaliy: "Explorer topshiriqlari va shu yoʻnalishdagi ochiq keyslarda aniqlikni oshiring: xato qilgan hisob topshiriqlaringizni qayta koʻrib chiqing.", loyiha: "Explorer dasturining yakuniy loyihasini toʻliq bajaring va mentor izohlarini hisobga oling.", tushuntirish: "Tushuntirishda oʻz raqamlaringizga tayaning: sabab, hisob va xulosani aniq bogʻlang.", mustaqil: "Yangi vaziyatdagi hisob-kitobni mashq qiling: shu yoʻnalishdagi keyslarni vaqtni belgilab ishlang.", intizom: "Topshiriqlarni belgilangan muddatda yuboring.", pro: "Pro dasturidagi natijalaringizni mustahkamlang: mentor izohlari boʻyicha ishlang.", sinov: "Kirish sinovidagi hisob va reja qismini mashq qiling.", portfolio: "Portfoliongizga yakunlangan loyihalaringiz va ularning natijalarini qoʻshing.", himoya: "Himoyada qaroringizni raqamlar bilan asoslang va savollarga qisqa, aniq javob bering." };
+ const TIPS = { aniqlik: "Explorer topshiriqlarini va shu yoʻnalishdagi ochiq keyslarni qayta ishlang: xato qilgan hisob va yozma javoblaringizni mezonlar bilan solishtiring.", amaliy: "Explorer topshiriqlari va shu yoʻnalishdagi ochiq keyslarda aniqlikni oshiring: xato qilgan hisob topshiriqlaringizni qayta koʻrib chiqing.", loyiha: "Explorer dasturining yakuniy loyihasini toʻliq bajaring va mentor izohlarini hisobga oling.", tushuntirish: "Tushuntirishda oʻz raqamlaringizga tayaning: sabab, hisob va xulosani aniq bogʻlang.", mustaqil: "Yangi vaziyatdagi hisob-kitobni mashq qiling: shu yoʻnalishdagi keyslarni vaqtni belgilab ishlang.", intizom: "Topshiriqlarni belgilangan muddatda yuboring.", pro: "Pro dasturidagi natijalaringizni mustahkamlang: mentor izohlari boʻyicha ishlang.", sinov: "Kirish sinovidagi hisob va reja qismini mashq qiling.", portfolio: "Portfoliongizga yakunlangan loyihalaringiz va ularning natijalarini qoʻshing.", himoya: "Himoyada qaroringizni raqamlar bilan asoslang va savollarga qisqa, aniq javob bering." };
  const feedbackOf = (x, c) => {
   const RL = D.RULES[x.lvl], n = tierN(x.lvl);
-  const msg = !c ? "Sinov yakunlanmagan: javoblar yuborilmagan. Keyingi qabul oqimida qayta topshirishingiz mumkin." : x.result === "otdi" ? (x.lvl === "pro" ? "Tabriklaymiz! Endi shu yoʻnalishdagi Pro dasturlarida qatnasha olasiz." : "Tabriklaymiz! Siz Advanced dasturiga qabul qilindingiz.") : x.result === "zaxira" ? "Siz oʻtish chegarasidan oʻtdingiz, lekin oʻrinlar toʻldi. Zaxiradasiz: oʻrin boʻshasa, birinchi navbatda sizga taklif qilinadi." : `Bu safar ${n} bosqichiga oʻtish uchun ball yetmadi. Keyingi qabul oqimida qayta topshirishingiz mumkin. Quyidagilar ustida ishlang.`;
+  const msg = !c ? "Sinov yakunlanmagan: javoblar yuborilmagan. Keyingi qabul oqimida qayta topshirishingiz mumkin." : x.result === "otdi" ? (x.lvl === "pro" ? "Tabriklaymiz! Endi shu yoʻnalishdagi Pro dasturlarida qatnasha olasiz." : "Tabriklaymiz! Siz Advanced dasturiga qabul qilindingiz.") : x.result === "zaxira" ? "Siz oʻtish chegarasidan oʻtdingiz, lekin oʻrinlar toʻldi. Zaxiradasiz: oʻrin boʻshasa, birinchi navbatda sizga taklif qilinadi." : (x.lvl === "pro" ? `Bu safar Pro bosqichiga oʻtish uchun aniqlik yetmadi: kamida ${RL.pass}% kerak. Keyingi qabul oqimida qayta topshirishingiz mumkin. Quyidagilar ustida ishlang.` : `Bu safar ${n} bosqichiga oʻtish uchun ball yetmadi. Keyingi qabul oqimida qayta topshirishingiz mumkin. Quyidagilar ustida ishlang.`);
   const gate = c ? RL.gates.filter(([k, m]) => (c.parts[k] ?? 0) < m).map(([k, m]) => `${RL.parts.find(p => p[0] === k)[1]}: kamida ${m}% kerak, sizda ${c.parts[k] ?? 0}%`) : [];
   const tips = c ? RL.parts.filter(([k]) => c.parts[k] != null && c.parts[k] < 70).map(([k, nm]) => ({ k, n: nm, v: c.parts[k], tip: TIPS[k] })) : [];
   const skipped = c && x.result === "otmadi" ? RL.parts.filter(([k]) => c.parts[k] == null).map(p => p[1]) : [];
-  return { msg, gate, tips, skipped };
+  const ung = x.lvl === "pro" && c ? c.need.map(k => Number(k.slice(1)) + 1) : [];
+  return { msg, gate, tips, skipped, ung };
  };
  const examCode = x => "N-" + String(x.id).slice(-5).toUpperCase();
  const canGrade = (a, x) => a.role === "admin" || (a.role === "firm" && !!S.firms[a.firmId] && S.firms[a.firmId].active && S.firms[a.firmId].fields.includes(x.field));
  const examView = (x, who) => {
-  const r = S.rounds[x.round], v = variant(x), shown = r.status === "announced", key = who !== "student" || shown;
-  const out = { id: x.id, code: examCode(x), lvl: x.lvl, field: x.field, fieldN: fieldN(x.field), round: roundPub(r), status: x.status, startedAt: x.startedAt, endsAt: x.endsAt, now: now(), late: !!x.late, txtMin: TXT_MIN[x.lvl],
-   sit: v.sit, ex: v.ex, txt: x.ans ? x.ans.txt : "", q: v.q.map((q, i) => ({ p: q.p, unit: q.unit, v: x.ans ? x.ans.n[i] : "", ...(key && x.ans ? { a: q.a, ok: !!x.ok[i] } : {}) })) };
+  const r = S.rounds[x.round], shown = r.status === "announced", key = who !== "student" || shown;
+  const out = { id: x.id, code: examCode(x), lvl: x.lvl, field: x.field, fieldN: fieldN(x.field), round: roundPub(r), status: x.status, startedAt: x.startedAt, endsAt: x.endsAt, now: now(), late: !!x.late };
+  if (x.lvl === "pro") { const sc = proScores(x), ans = x.ans ? x.ans.v : null;
+   Object.assign(out, { sit: x.sit || "", tasks: x.tasks.map((t, i) => { const o = { k: t.k, p: t.p, sit: t.sit || "", unit: t.unit || "", opts: t.opts || null, min: t.min || 0, v: ans ? ans[i] : "" };
+    if (key && ans) { o.sc = sc[i]; if (t.k === "num") o.a = t.a; if (t.k === "choice") o.ok = t.ok; }
+    if (who !== "student") { o.rub = t.rub || ""; o.g = x.g && x.g[i] ? x.g[i] : null; if (who === "admin" && t.firmId) o.firm = S.firms[t.firmId] ? S.firms[t.firmId].n : ""; }
+    else if (shown && x.g && x.g[i] && x.g[i].comment) o.comment = x.g[i].comment;
+    return o; }) }); }
+  else { const v = variant(x); Object.assign(out, { txtMin: TXT_MIN[x.lvl], sit: v.sit, ex: v.ex, txt: x.ans ? x.ans.txt : "", q: v.q.map((q, i) => ({ p: q.p, unit: q.unit, v: x.ans ? x.ans.n[i] : "", ...(key && x.ans ? { a: q.a, ok: !!x.ok[i] } : {}) })) }); }
   if (who !== "student") { const c = comp(x); Object.assign(out, { auto: x.auto ?? null, signals: x.signals || {}, pledge: !!x.pledge, expl: x.expl || null, port: x.port || null, def: x.def || null, need: c.need, potential: c.potential, route: x.route, links: x.links || [], motiv: x.motiv || "", result: x.result || null }); }
   if (who === "admin" || (who === "grader" && x.lvl === "advanced")) out.student = card(user(x.uid), false);
-  if ((who === "student" && shown) || who === "admin") Object.assign(out, { result: x.result || null, total: x.total ?? null, parts: x.parts || null, feedback: x.feedback || null, notes: ["expl", "port", "def"].map(k => x[k] && x[k].comment ? { k, sc: x[k].sc, comment: x[k].comment } : null).filter(Boolean) });
+  if ((who === "student" && shown) || who === "admin") Object.assign(out, { result: x.result || null, total: x.total ?? null, parts: x.parts || null, feedback: x.feedback || null, notes: x.lvl === "pro" ? [] : ["expl", "port", "def"].map(k => x[k] && x[k].comment ? { k, sc: x[k].sc, comment: x[k].comment } : null).filter(Boolean) });
   return out;
  };
  const tierPath = (u, f) => {
@@ -460,12 +479,26 @@ function BilgaCore(env) {
    if (admitted(a.id, r.field, r.lvl)) fail(`Siz ${tierN(r.lvl)} bosqichiga allaqachon qabul qilingansiz`);
    const el = eligible(a, r.field, r.lvl); if (!el.ok) fail(el.why); if (!x.pledge) fail("Sinov qoidalariga rozilik bering");
    const ex = { id: nid("x"), uid: a.id, round: r.id, field: r.field, lvl: r.lvl, route: el.route, seed: env.rnd(6), startedAt: now(), endsAt: now() + D.RULES[r.lvl].mins * 60e3, status: "started", pledge: true, ans: null };
+   if (r.lvl === "pro") { const bank = bankOf(r.field), rnd = seeded(ex.seed + ":t");
+    if (bank.length) { const pick = bank.map(t => [rnd(), t]).sort((p, q) => p[0] - q[0]).slice(0, BANK_MAX).map(([, t]) => t);
+     ex.tasks = pick.map(t => ({ xt: t.id, firmId: t.firmId, k: t.k, sit: t.sit || "", p: t.p, ...(t.k === "num" ? { a: t.a, tol: t.tol, unit: t.unit || "" } : t.k === "choice" ? { opts: [...t.opts], ok: t.ok } : { min: t.min || TEXT_MIN, rub: t.rub }) })); ex.src = "bank"; }
+    else { ex.tasks = genTasks(ex); ex.sit = variant(ex).sit; ex.src = "gen"; } }
    if (r.lvl === "advanced") { ex.motiv = str(x.motiv, 2000, 150, "Motivatsiya xati"); ex.links = (Array.isArray(x.links) ? x.links : []).map(l => str(l, 300)).filter(Boolean).slice(0, 3); if (ex.links.some(l => !/^https:\/\/[^\s/]+\.[a-z]{2,}/i.test(l))) fail("Portfolio havolalari https:// bilan boshlansin"); }
    S.exams[ex.id] = ex; ev(a, "exam", `${tierN(r.lvl)} kirish sinovini boshladi: ${fieldN(r.field)}`, `#/qabul/${ex.id}`, 5);
    return examView(ex, "student"); } },
   examSubmit: { r: ["student"], w: 1, fn: (a, x) => {
    const ex = S.exams[x.id]; if (!ex || ex.uid !== a.id) fail("Topilmadi", 404); if (ex.status !== "started") fail("Sinov javoblari allaqachon yuborilgan");
-   const v = variant(ex), late = now() > ex.endsAt + 120e3, min = TXT_MIN[ex.lvl];
+   const late = now() > ex.endsAt + 120e3;
+   if (ex.lvl === "pro") { const ts = ex.tasks, raw = Array.isArray(x.v) ? x.v : [];
+    const v = ts.map((t, i) => { const r = raw[i]; if (late) return ""; if (t.k === "num") { const n = numOf(r); return n == null ? "" : String(n).replace(".", ","); }
+     if (t.k === "choice") { const n = r === "" || r == null ? NaN : Number(r); return Number.isInteger(n) && n >= 0 && n < t.opts.length ? n : ""; } return str(r, 8000); });
+    if (!late && !x.auto) { const k = ts.findIndex((t, i) => t.k === "text" && v[i].length < t.min); if (k >= 0) fail(`${k + 1}-topshiriq: yozma javob kamida ${ts[k].min} belgidan iborat boʻlsin`); }
+    ex.ans = { v }; ex.sc = ts.map((t, i) => t.k === "text" ? (v[i] ? null : 0) : autoSc(t, v[i])); ex.g = {};
+    const au = ts.map((t, i) => t.k === "text" ? null : ex.sc[i]).filter(n => n != null); ex.auto = au.length ? mean(au) : null;
+    ex.signals = { blur: clamp(x.blur, 0, 999), paste: clamp(x.paste, 0, 99999) }; ex.status = "sent"; ex.sentAt = now(); ex.late = late;
+    ev(a, "exam", `${tierN(ex.lvl)} kirish sinovi yuborildi: ${fieldN(ex.field)}`, `#/qabul/${ex.id}`, 20);
+    return examView(ex, "student"); }
+   const v = variant(ex), min = TXT_MIN[ex.lvl];
    const nums = v.q.map((q, i) => { const raw = String((x.n || [])[i] ?? "").replace(/\s/g, "").replace(",", "."); const n = parseFloat(raw); return late || !raw || !Number.isFinite(n) ? null : n; });
    const txt = late ? "" : str(x.txt, 8000);
    if (!late && !x.auto && txt.length < min) fail(`Tushuntirish kamida ${min} belgidan iborat boʻlsin`);
@@ -481,7 +514,10 @@ function BilgaCore(env) {
    .map(x => { const c = comp(x); return { id: x.id, code: examCode(x), lvl: x.lvl, field: x.field, fieldN: fieldN(x.field), need: c.need, potential: c.potential, auto: x.auto, sentAt: x.sentAt, deadline: S.rounds[x.round].deadline, name: a.role === "admin" || x.lvl === "advanced" ? fullName(user(x.uid) || { ism: "?", fam: "" }) : null }; }) },
   examGrade: { r: ["firm", "admin"], w: 1, fn: (a, x) => {
    const ex = S.exams[x.id]; if (!ex || !canGrade(a, ex)) fail("Topilmadi", 404); if (ex.status !== "sent") fail("Ish hali yuborilmagan"); if (ex.result) fail("Natijalar hisoblangan: baholarni oʻzgartirib boʻlmaydi");
-   const part = oneOf(x.part, ex.lvl === "pro" ? ["expl"] : ["expl", "port", "def"], "Baholanadigan qism");
+   if (ex.lvl === "pro") { const i = /^t\d+$/.test(String(x.part)) ? Number(String(x.part).slice(1)) : -1, t = ex.tasks[i];
+    if (!t || t.k !== "text") fail("Baholanadigan qism roʻyxatdan tanlanishi kerak"); if (!ex.ans.v[i]) fail("Bu topshiriqqa javob yozilmagan");
+    ex.g[i] = { sc: int(x.score, 0, 100, "Baho"), comment: str(x.comment, 1500), by: fullName(a), at: now() }; return examView(ex, a.role === "admin" ? "admin" : "grader"); }
+   const part = oneOf(x.part, ["expl", "port", "def"], "Baholanadigan qism");
    ex[part] = { sc: int(x.score, 0, 100, "Baho"), comment: str(x.comment, 1500), by: fullName(a), at: now() };
    return examView(ex, a.role === "admin" ? "admin" : "grader"); } },
   roundsAdmin: { r: ["admin"], fn: () => Object.values(S.rounds).sort((a, b) => b.created - a.created).map(r => { const xs = Object.values(S.exams).filter(x => x.round === r.id);
@@ -514,6 +550,22 @@ function BilgaCore(env) {
    e.result = "otdi"; e.feedback = feedbackOf(e, comp(e)); const u = user(e.uid);
    if (u && r.status === "announced") { ev(u, "tier", `Bilga ${tierN(r.lvl)} bosqichiga qabul qilindi: ${fieldN(r.field)}`, `#/qabul/${e.id}`, 150); note(u.id, `Oʻrin boʻshadi: siz zaxiradan Bilga ${tierN(r.lvl)} bosqichiga qabul qilindingiz`, `#/qabul/${e.id}`); }
    return { ok: true }; } },
+  // Pro exam task bank: tasks firms give Bilga under contract, entered by the administrator
+  xtasksAdmin: { r: ["admin"], fn: () => ({ ai: env.ai || "", firms: Object.values(S.firms).filter(f => f.active).map(f => ({ id: f.id, n: f.n, demo: !!f.demo, fields: f.fields })),
+   list: Object.values(S.xtasks).sort((a, b) => a.field.localeCompare(b.field) || a.created - b.created).map(t => ({ ...t, firm: S.firms[t.firmId] ? S.firms[t.firmId].n : "", used: Object.values(S.exams).filter(e => (e.tasks || []).some(q => q.xt === t.id)).length })) }) },
+  xtaskSave: { r: ["admin"], w: 1, fn: (a, x) => {
+   const old = x.id ? S.xtasks[x.id] : null; if (x.id && !old) fail("Topilmadi", 404);
+   const f = S.firms[x.firmId]; if (!f) fail("Topshiriqni bergan firmani tanlang");
+   const k = oneOf(x.k, ["num", "choice", "text"], "Topshiriq turi"), t = { field: oneOf(x.field, fieldIds, "Yoʻnalish"), lvl: "pro", firmId: f.id, k, sit: str(x.sit, 2000), p: str(x.p, 600, 10, "Savol") };
+   if (k === "num") { const v = numOf(x.a); if (v == null) fail("Toʻgʻri javobni son bilan yozing"); const tl = x.tol === "" || x.tol == null ? null : numOf(x.tol);
+    if (tl != null && (tl < 0 || tl > Math.abs(v) + 1e6)) fail("Qabul qilinadigan farq notoʻgʻri"); Object.assign(t, { a: v, tol: tl != null ? tl : Math.max(Math.abs(v) * 0.01, 0.01), unit: str(x.unit, 30) }); }
+   else if (k === "choice") { const o = String(x.opts || "").split("\n").map(l => l.trim().slice(0, 200)).filter(Boolean); if (o.length < 2 || o.length > 6) fail("Variantlar 2 tadan 6 tagacha boʻlsin, har qatorda bittadan");
+    Object.assign(t, { opts: o, ok: int(x.ok, 1, o.length, "Toʻgʻri variant raqami") - 1 }); }
+   else Object.assign(t, { rub: str(x.rub, 2000, 20, "Baholash mezonlari"), min: int(x.min || TEXT_MIN, 50, 3000, "Javob uzunligi") });
+   const it = old || { id: nid("xt"), active: true, created: now() }; for (const z of ["a", "tol", "unit", "opts", "ok", "rub", "min"]) delete it[z]; Object.assign(it, t, { updated: now(), by: fullName(a) }); S.xtasks[it.id] = it;
+   return { id: it.id }; } },
+  xtaskToggle: { r: ["admin"], w: 1, fn: (a, x) => { const t = S.xtasks[x.id]; if (!t) fail("Topilmadi", 404); t.active = !t.active; return { active: t.active }; } },
+  xtaskDel: { r: ["admin"], w: 1, fn: (a, x) => { if (!S.xtasks[x.id]) fail("Topilmadi", 404); delete S.xtasks[x.id]; return { ok: true }; } },
   // talent pool: students who agreed to be found by employers
   pool: { r: ["firm", "admin"], fn: (a, x) => {
    const f = fieldIds.includes(x.field) ? x.field : null, lvl = TIER.includes(x.lvl) ? x.lvl : null, reg = D.REGIONS.includes(x.region) ? x.region : null, q = String(x.q || "").toLowerCase().trim();
@@ -598,6 +650,19 @@ function BilgaCore(env) {
   return out;
  }
 
+ // ---------- AI check of written Pro answers: the server calls these when an AI key is set (never in the browser) ----------
+ // Only answers that can still change the outcome are sent; after 3 failed tries an answer stays in the human grading queue.
+ const aiPending = max => { const out = [];
+  for (const x of Object.values(R.exams)) { if (x.lvl !== "pro" || !x.tasks || !waiting(x)) continue; const r = R.rounds[x.round]; if (!r || r.status === "announced") continue;
+   x.tasks.forEach((t, i) => { if (t.k !== "text" || (x.g && x.g[i]) || x.sc[i] != null || ((x.aiTry || {})[i] || 0) >= 3) return;
+    out.push({ id: x.id, i, field: fieldN(x.field), sit: t.sit || x.sit || "", p: t.p, rub: t.rub || "", min: t.min || 0, ans: x.ans.v[i] }); });
+   if (out.length >= max) break; }
+  return out.slice(0, max); };
+ const aiSet = (id, i, res) => { const x = S.exams[id]; if (!x || x.result || !x.tasks || !x.tasks[i] || x.tasks[i].k !== "text" || (x.g && x.g[i])) return false;
+  if (res && Number.isFinite(res.sc)) { if (!x.g) x.g = {}; x.g[i] = { sc: clamp(res.sc, 0, 100), comment: str(res.comment, 1500), by: "AI", ai: true, model: str(res.model, 60), at: now() }; }
+  else { if (!x.aiTry) x.aiTry = {}; x.aiTry[i] = ((x.aiTry || {})[i] || 0) + 1; }
+  save(); return true; };
+
  // ---------- sample data: fictional partner firms, demo accounts, a student with some history ----------
  function seedJobs() {
   (D.SEED_JOBS || []).forEach((dj, n) => { const id = "x_" + (n + 1); if (S.jobs[id]) return;
@@ -625,11 +690,15 @@ function BilgaCore(env) {
   add(by("nilufar@bilga.demo"), "ielts", "TRF 26UZ0000000", "", false, "pending", 2);
  }
  // older stores: drop the made-up sample vacancies (and applications to them), add the real ones once; then levels
- function upgrade() { const v = S.v || 1; if (v >= 6) return;
+ function upgrade() { const v = S.v || 1; if (v >= 7) return;
   if (v < 3) { for (const [k, j] of Object.entries(S.jobs)) if (j.demo) { delete S.jobs[k]; for (const [q, p] of Object.entries(S.apps)) if (p.jobId === k) delete S.apps[q]; } seedJobs(); }
   if (v < 4) for (const j of Object.values(S.jobs)) if (j.src !== "firm") j.pay = "";
   if (v < 5) { seedTiers(); for (const c of Object.values(S.certs)) { if (!c.lvl) c.lvl = certLvl(c); if (!c.field) c.field = certField(c); } }
-  seedCreds(); S.v = 6; save(); }
+  if (v < 6) seedCreds();
+  if (v < 7) { if (!R.xtasks) S.xtasks = {};
+   for (const ex of Object.values(S.exams)) { if (ex.lvl !== "pro" || ex.tasks) continue; const ts = genTasks(ex), n = ts.length - 1; ex.tasks = ts; ex.sit = variant(ex).sit; ex.src = "gen";
+    if (ex.ans) { const txt = ex.ans.txt || ""; ex.ans = { v: [...(ex.ans.n || []), txt] }; ex.sc = [...(ex.ok || []).map(b => b ? 100 : 0), txt ? null : 0]; ex.g = ex.expl ? { [n]: ex.expl } : {}; } } }
+  S.v = 7; save(); }
  async function seedDemo(opts) {
   R = fresh(); S = track(R); dirty.add("*");
   const mk = async (role, em, ism, fam, extra, pw) => { const u = { id: nid("u"), role, email: em, ism, fam, created: now() - 30 * DAY, ev: [], ...extra }; await setPass(u, pw || opts.pass); S.users[u.id] = u; S.emails[em] = u.id; return u; };
@@ -670,13 +739,13 @@ function BilgaCore(env) {
     const tk = session(s2), e2 = await call(tk, "apply", { id: "p_bank" }), ft = session(fu);
     for (let i = 0; i < p.tasks.length; i++) { t0 += DAY / 2; const q = p.tasks[i].q; await call(tk, "submit", { id: e2.id, i, v: q.k === "num" ? String(q.a) : q.k === "choice" ? q.o.findIndex(o => o.ok) : q.model }); if (q.k === "text") await call(ft, "review", { id: e2.id, i, score: 70 + good * 10, rub: q.rub.map(() => 1), comment: "Yaxshi ish." }); }
     t0 += DAY; const x2 = await call(tk, "examStart", { round: "r_bank_pro", pledge: true }), ex = S.exams[x2.id], vq = variant(ex).q;
-    t0 += 30 * 60e3; await call(tk, "examSubmit", { id: x2.id, n: vq.map((q, i) => i < good ? String(q.a).replace(".", ",") : "1"), txt: `Daromad kamaysa, qarz yuki koʻtariladi. Mening hisobimda yangi toʻlov bilan qarz yuki ${String(vq[0].a).replace(".", ",")}% edi; daromad kamayganda bu koʻrsatkich bank chegarasi boʻlgan 50% ga yaqinlashadi yoki undan oshadi. Shuning uchun kredit summasini kamaytirish yoki muddatini uzaytirish, qoʻshimcha garov soʻrash kerak. Qaror: daromad pasayishi tasdiqlansa, oylik toʻlovni chegaraga mos qilib qayta hisoblayman va mijozga shu variantni taklif qilaman.`, blur: good === 1 ? 3 : 0, paste: 0 });
+    t0 += 30 * 60e3; await call(tk, "examSubmit", { id: x2.id, v: [...vq.map((q, i) => i < good ? String(q.a).replace(".", ",") : "1"), `Daromad kamaysa, qarz yuki koʻtariladi. Mening hisobimda yangi toʻlov bilan qarz yuki ${String(vq[0].a).replace(".", ",")}% edi; daromad kamayganda bu koʻrsatkich bank chegarasi boʻlgan 50% ga yaqinlashadi yoki undan oshadi. Shuning uchun kredit summasini kamaytirish yoki muddatini uzaytirish, qoʻshimcha garov soʻrash kerak. Qaror: daromad pasayishi tasdiqlansa, oylik toʻlovni chegaraga mos qilib qayta hisoblayman va mijozga shu variantni taklif qilaman.`], blur: good === 1 ? 3 : 0, paste: 0 });
     delete S.sessions[tk]; delete S.sessions[ft]; }
   } finally { env.now = realNow; }
   seedCreds(); save();
  }
 
- return { call, seedDemo, upgrade, empty: () => Object.keys(R.users).length === 0, reload: () => { R = env.load() || fresh(); S = track(R); dirty.clear(); norm(); }, raw: () => R, keyOf: id => variant(R.exams[id]).q.map(q => q.a),
+ return { call, seedDemo, upgrade, empty: () => Object.keys(R.users).length === 0, reload: () => { R = env.load() || fresh(); S = track(R); dirty.clear(); norm(); }, raw: () => R, keyOf: id => R.exams[id].tasks ? R.exams[id].tasks.map(t => t.k === "num" ? t.a : t.k === "choice" ? t.ok : null) : variant(R.exams[id]).q.map(q => q.a), aiPending, aiSet,
   // test helper: true if no tracking proxy leaked into the stored data
   clean: () => { const seen = new Set(), walk = o => { if (!o || typeof o !== "object" || seen.has(o)) return true; if (RAW.has(o)) return false; seen.add(o); return Object.values(o).every(walk); }; return walk(R); }, BErr };
 }

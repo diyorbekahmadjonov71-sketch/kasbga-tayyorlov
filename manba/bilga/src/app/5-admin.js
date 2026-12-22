@@ -7,7 +7,7 @@ const taskPreview = (t, i) => { const q = t.q;
   ${q.k === "choice" ? `<ol class="small" style="margin:6px 0 0">${q.o.map(o => `<li>${o.ok ? "<b>" : ""}${esc(o.t)}${o.ok ? " (to'g'ri)</b>" : ""}</li>`).join("")}</ol>` : ""}
   ${q.k === "text" ? `<p class="small" style="margin:4px 0 0"><b>Mezonlar:</b> ${q.rub.map(esc).join("; ")}</p>${q.model ? `<details><summary class="small" style="cursor:pointer">Namuna javob</summary><div class="model small">${esc(q.model)}</div></details>` : ""}` : ""}</div>`; };
 
-V.admin = async (sub, a) => { if (need("admin")) return ""; if (sub === "qabul") return adminRounds(a);
+V.admin = async (sub, a) => { if (need("admin")) return ""; if (sub === "qabul") return adminRounds(a); if (sub === "topshiriqlar") return adminXTasks();
  const top = (t, s) => `<section class="band tight" style="background:var(--sf)"><div class="wrap"><h1 style="font-size:clamp(26px,3.6vw,38px);margin:0">${esc(t)}</h1>${s ? `<p class="muted" style="margin:6px 0 0">${s}</p>` : ""}</div></section>`;
  if (sub === "firmalar") { const fs = await api("firmsAdmin");
   return top("Hamkor firmalar", "Shartnoma tuzilgan firmani qo'shing: tizim firma xodimlari uchun kirish kodini beradi.") + `<section class="band tight"><div class="wrap two"><div>
@@ -59,7 +59,7 @@ const ROUTES = {
  profil: () => V.profil(), "biz-haqimizda": () => V.about(), sinov: () => V.sinov(), ishlar: () => V.ishlar(), vakansiya: s => V.vakansiya(s[1]), talaba: s => V.talaba(s[1]), xabarlar: () => V.xabarlar(), sozlamalar: () => V.sozlamalar(), boshqaruv: s => V.boshqaruv(s[1], s[2], s[3]), admin: s => V.admin(s[1], s[2])
 };
 const navOf = s => { const a = s[0] || ""; if (a === "biz-haqimizda") return "about"; if (a === "sertifikatlarim") return "bilim"; if (a === "admin" && s[1] === "reklama") return "sertifikatlar"; if (a === "vakansiya") return "ishlar"; if (a === "hamkorlar" || (a === "royxat" && s[1] === "ish-beruvchi")) return "hamkorlar"; if (a === "boshqaruv" && ["ishlar", "vakansiya", "arizalar"].includes(s[1])) return "fishlar"; if (a === "admin" && s[1] === "ishlar") return "aishlar"; if (a === "keys" || a === "soha" || a === "sohalar") return "keyslar"; if (a === "dastur" || a === "firma") return "firmalar";
- if (a === "boshqaruv") return s[1] === "dastur" ? (s[2] === "yangi" ? "dastur" : "boshqaruv") : s[1] || "boshqaruv"; if (a === "admin") return s[1] === "firmalar" ? "afirmalar" : s[1] || "admin"; if (a === "baholash") return ME && ME.role === "admin" ? "qabul" : "tekshiruv"; if (a === "qabul") return "kabinet"; return a; };
+ if (a === "boshqaruv") return s[1] === "dastur" ? (s[2] === "yangi" ? "dastur" : "boshqaruv") : s[1] || "boshqaruv"; if (a === "admin") return s[1] === "firmalar" ? "afirmalar" : s[1] === "topshiriqlar" ? "qabul" : s[1] || "admin"; if (a === "baholash") return ME && ME.role === "admin" ? "qabul" : "tekshiruv"; if (a === "qabul") return "kabinet"; return a; };
 const route = async () => {
  const my = ++seq, h = decodeURIComponent(location.hash.replace(/^#/, "")) || "/", [path, q] = h.split("?");
  qs = Object.fromEntries(new URLSearchParams(q || ""));

@@ -19,7 +19,7 @@ Foydalanuvchi bilan o'zbek tilida (lotin yozuvida) gaplashing.
 - Faqat Kasb sinovi menyusi: `python3 manba/kasb-sinovi/build.py`, keyin `cp manba/kasb-sinovi/kasb-sinovi.html docs/oyinlar/index.html`.
 - Faqat taksi o'yini: `cd manba/hokim && npm install && node build-taksi.mjs`, keyin `cp dist/taksi.js ../../docs/oyinlar/taksi.js`.
 - Faqat YPX o'yini: `cd manba/hokim && npm install && node build-ypx.mjs`, keyin `cp dist/ypx.js ../../docs/oyinlar/ypx.js`.
-- Bilga testlari (Playwright, Chrome): saytni `python3 -m http.server 8766` bilan oching, so'ng `manba/bilga/test/*.py`; mantiq testlari `node manba/bilga/test/tiers-core.cjs`, server testi `node manba/bilga/test/server-test.mjs`.
+- Bilga testlari (Playwright, Chrome): saytni `python3 -m http.server 8766` bilan oching, so'ng `manba/bilga/test/*.py`; mantiq testlari `node manba/bilga/test/tiers-core.cjs`, server testi `node manba/bilga/test/server-test.mjs .` (avval `server/data` ni o'chiring), AI tekshiruvi testi `node manba/bilga/test/ai-test.mjs .`.
 - 3D o'yinlarni sinash sahifalari `manba/hokim/test/pages/` da: ularni `manba/hokim/dist/` ga ko'chirib, o'sha yerda `python3 -m http.server 8777` ni oching.
 - Taksi o'yini testlari: `manba/hokim/test/tk/t2.py` (buyurtma, jarima, yoqilg'i, kun yakuni), `car.py`, `walk.py`.
 - Shahar harakati testi (brauzersiz): `cd manba/hokim && node test/tk/harakat.mjs 30`: to'qnashuv, piyodaning binoga kirishi, avtobusning yo'nalishdan chiqishi 0 bo'lishi kerak.
@@ -43,6 +43,12 @@ Foydalanuvchi bilan o'zbek tilida (lotin yozuvida) gaplashing.
 8. Ish beruvchilar sahifasidagi Bilga jamoasi emaili hali yo'q (`BILGA_EMAIL` bo'sh). Foydalanuvchi bergandan keyin qo'yiladi.
 9. O'yinlar uch tilda bo'ladi: o'zbek (lotin, asosiy), rus va ingliz. Til tanlovi Bilga bilan bir xil kalitda saqlanadi (`localStorage` dagi `bilga-lang`: `uz`, `ru`, `en`), shuning uchun Bilga'dan ochilgan o'yin o'sha tilda boshlanadi.
 10. O'yinlarda odamlar bino ichidan o'tmaydi, avtobus faqat o'z yo'nalishida yuradi va mahalla ko'chalariga kirmaydi, mashinalar bir-birining ichidan o'tmaydi.
+11. Bilga boshqa platforma va firmalarning dasturlarini ko'rsatmaydi va reklama qilmaydi (Forage, EPAM va shunga o'xshashlar), ulardan nusxa ham olinmaydi.
+12. Bilga menyusidagi «Dashboard» bosh sahifani ochadi (logotip bilan bir xil). «Menga mos» menyuda yo'q: u talabaning shaxsiy profilida turadi.
+13. Bilga modeli. Explorer dasturlarini Bilga o'zi tuzadi: har biri 5–6 topshiriqli, yoshlarga kasbni o'rgatadi. Pro bosqichiga imtihon orqali o'tiladi: imtihon topshiriqlari Bilga shartnoma tuzgan firmalardan olinadi, javoblarni AI tekshirib aniqlik foizini chiqaradi va shu foiz bo'yicha Pro'ga o'tkaziladi.
+    - Pro'ga o'tish faqat imtihon aniqligi bilan: kamida 70% (`RULES.pro.pass`, `manba/bilga/src/data.js`); Explorer sertifikati sharti qoladi. Firma topshiriqlarini admin `#/admin/topshiriqlar` sahifasida kiritadi (hisob, test, yozma). Yo'nalishda faol topshiriq bo'lmasa, Bilga'ning o'z `EXAMS` topshiriqlari beriladi.
+    - Yozma javoblarni server `ANTHROPIC_API_KEY` bo'lsa AI bilan tekshiradi (`AI_MODEL`, standart `claude-sonnet-5-5`); kalit bo'lmasa admin va firma mentorlari baholaydi. Foydalanuvchi kalitni keyin beradi.
+    - Hozircha keyslar va mavjud dasturlarga tegilmaydi (foydalanuvchi qarori, 2026-12-22).
 
 ## Ikki akkaunt bilan ishlash tartibi
 

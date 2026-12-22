@@ -159,8 +159,8 @@ const taskBox = (t, a, ctx) => { const q = t.q, d = `data-k="${ctx.kind}" data-i
 // ---------- header ----------
 let ME = null;
 const NAV = {
- guest: [["#/kabinet", "Dashboard", "kabinet"], ["#/firmalar", "Dasturlar", "firmalar"], ["#/bilim", "Bilim", "bilim"], ["#/hamkorlar", "Hamkorlar uchun", "hamkorlar"], ["#/biz-haqimizda", "Biz haqimizda", "about"]],
- student: [["#/kabinet", "Dashboard", "kabinet"], ["#/tavsiya", "Menga mos", "tavsiya"], ["#/firmalar", "Dasturlar", "firmalar"], ["#/keyslar", "Keyslar", "keyslar"], ["#/bilim", "Bilim", "bilim"], ["#/oyinlar", "O'yinlar", "oyinlar"]],
+ guest: [["#/", "Dashboard", ""], ["#/firmalar", "Dasturlar", "firmalar"], ["#/bilim", "Bilim", "bilim"], ["#/hamkorlar", "Hamkorlar uchun", "hamkorlar"], ["#/biz-haqimizda", "Biz haqimizda", "about"]],
+ student: [["#/", "Dashboard", ""], ["#/firmalar", "Dasturlar", "firmalar"], ["#/keyslar", "Keyslar", "keyslar"], ["#/bilim", "Bilim", "bilim"], ["#/oyinlar", "O'yinlar", "oyinlar"]],
  firm: [["#/boshqaruv", "Boshqaruv", "boshqaruv"], ["#/boshqaruv/nomzodlar", "Nomzodlar", "nomzodlar"], ["#/boshqaruv/tekshiruv", "Tekshiruv", "tekshiruv"], ["#/boshqaruv/ishlar", "Vakansiyalar", "fishlar"], ["#/boshqaruv/bazasi", "Iste'dodlar", "bazasi"], ["#/boshqaruv/firma", "Firma profili", "firma"]],
  admin: [["#/admin", "Umumiy", "admin"], ["#/admin/firmalar", "Firmalar", "afirmalar"], ["#/admin/moderatsiya", "Moderatsiya", "moderatsiya"], ["#/admin/qabul", "Qabul", "qabul"], ["#/admin/ishlar", "Ishlar", "aishlar"], ["#/admin/sertifikatlar", "Sertifikatlar", "sertifikatlar"], ["#/admin/foydalanuvchilar", "Foydalanuvchilar", "foydalanuvchilar"], ["#/admin/sorovlar", "So'rovlar", "sorovlar"]]
 };
