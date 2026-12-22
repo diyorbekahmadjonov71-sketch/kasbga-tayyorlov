@@ -1,0 +1,20 @@
+{
+  "name": "hokim",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/rubik": "^5.3.1",
+    "esbuild": "^0.24.0",
+    "inkjs": "^2.3.2",
+    "three": "^0.170.0"
+  },
+  "type": "module"
+}

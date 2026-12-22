@@ -1,0 +1,10 @@
+node_modules/
+manba/hokim/build/
+manba/hokim/dist/
+manba/kasb-sinovi/kasb-sinovi.html
+.DS_Store
+
+# Bilga server ma'lumotlari (foydalanuvchilar, parollar): repozitoriyga qo'shilmaydi
+server/data/
+.env
+server/node_modules/

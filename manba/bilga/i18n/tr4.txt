@@ -1,0 +1,260 @@
+780|Отклонено|Declined
+781|Отклонено {0#}|Declined {0#}
+782|Номер:|Number:
+783|Номер: образец|Number: sample
+784|Обосновано цифрами|Backed by numbers
+785|=|=
+786|=|=
+787|Учись на реальных задачах|Learn on real tasks
+788|План|Plan
+789|Составление плана|Planning
+790|Рекламный текст|Ad copy
+791|рейтинг, профиль и приглашение на собеседование одной кнопкой|ranking, profile and a one-click interview invitation
+792|Распечатать как резюме|Print as a CV
+793|Оценка рисков|Risk assessment
+794|Модель риска|Risk model
+795|Риск-аналитик|Risk analyst
+796|Анализ рисков: проект Advanced|Risk analysis: Advanced project
+797|Роль|Role
+798|=|=
+799|Зарегистрирован|Registered
+800|Зарегистрироваться и начать|Sign up and start
+801|Зарегистрируйтесь|Sign up
+802|Регистрация|Sign up
+803|Шаги регистрации|Sign-up steps
+804|Открывается без регистрации.|Opens without signing up.
+805|Выберите из списка или напишите|Choose from the list or type
+806|Допустимая погрешность|Allowed error
+807|Нет доступа|Access denied
+808|Поиск причины|Finding the cause
+809|Определение причины|Identifying the cause
+810|Страница не найдена|Page not found
+811|Уходы со страницы:|Left the page:
+812|Открыть страницу|View page
+813|Покажи свой потенциал|Show your potential
+814|Здравствуйте, {0}|Hello, {0}
+815|=|=
+816|=|=
+817|=|=
+818|Самаркандская область|Samarkand region
+819|Дата|Date
+820|Дата, время, адрес или онлайн-ссылка|Date, time, address or online link
+821|Дата: {0#}-{1#}-{2#}|Date: {0#}-{1#}-{2#}
+822|Сохранено|Saved
+823|Публикуется сразу после сохранения.|Published right after saving.
+824|Сохранить|Save
+825|Отбирайте|Shortlist
+826|=|=
+827|Заголовок|Heading
+828|Вопрос|Question
+829|Чётко отвечает на вопросы|Answers questions clearly
+830|Сертификат|Certificate
+831|Сертификат подлинный|The certificate is genuine
+832|Кейс с полученным сертификатом нельзя начать заново|A case with an earned certificate can't be restarted
+833|Номер сертификата|Certificate number
+834|Сертификат: «{0}»|Certificate: «{0}»
+835|Введите номер с сертификата, например BG-1A2B3C4D.|Enter the number from the certificate, for example BG-1A2B3C4D.
+836|Сертификаты|Certificates
+837|Открыть сертификат|Open certificate
+838|Проверить сертификат|Verify a certificate
+839|Условие|Condition
+840|Студентов по этим условиям не найдено.|No students match these filters.
+841|Договор|Contract
+842|Договор: образец, действует до {0#}-{1#}-{2#}|Contract: sample, valid until {0#}-{1#}-{2#}
+843|Номер договора|Contract number
+844|Дата договора|Contract date
+845|Анализ договора|Contract analysis
+846|Добавление компании с договором, выдача кода, приостановка|Add a contracted company, issue codes, suspend
+847|Личные данные|Personal details
+848|Личный вариант|Personal variant
+849|=|=
+850|Врач|Doctor
+851|Девиз|Motto
+852|По этим данным мы подберём подходящие вам компании.|We use these details to match you with companies.
+853|сигнал: {0#}/ {1#}|signal: {0#}/ {1#}
+854|Испытание начато|Test started
+855|Тестовые учётные записи|Test accounts
+856|Ответы на испытание уже отправлены|The test answers have already been sent
+857|Правила испытания|Test rules
+858|Подтвердите согласие с правилами испытания|Agree to the test rules
+859|От пробы — к выбору|From trial to selection
+860|Начать испытание|Start the test
+861|Выполню испытание сам(а), без ИИ и чужой помощи|I will do the test myself, without AI or help from others
+862|Сырдарьинская область|Syrdarya region
+863|Вы уже приняты на этот уровень.|You are already admitted to this level.
+864|Вы уже записаны на эту программу|You are already enrolled in this programme
+865|Вы готовы|You are ready
+866|Вы уже приняты на уровень {0}|You are already admitted to {0}
+867|Вы приняты на уровень {0}|You are admitted to {0}
+868|Подходящие вам компании|Companies that fit you
+869|Подходящие вам вакансии|Jobs that fit you
+870|Пригласил(а) вас на собеседование|Invited you to an interview
+871|Клиника «Соғлом Оила»|Sog'lom Oila Clinic
+872|Сфера|Field
+873|Отбор по сфере|Filter by field
+874|Широта интересов|Breadth of fields
+875|Сферы|Fields
+876|Налоговый инспектор|Tax inspector
+877|Следит, чтобы налоги платились правильно и честно.|Makes sure taxes are paid correctly and fairly.
+878|Настройки|Settings
+879|Последние действия|Recent activity
+880|заявка|request
+881|Заявок нет.|No requests.
+882|Отправить запрос|Send request
+883|Заявки|Requests
+884|Заявки сейчас не принимаются, попробуйте позже|Requests are not being accepted right now, try later
+885|Опрос|Survey
+886|=|=
+887|Стажировка|Internship
+888|Стажировка, удалённо|Internship, remote
+889|Стажировка, в офисе|Internship, on site
+890|Стажёр|Intern
+891|Судья|Judge
+892|На собеседование|To interview
+893|Приглашён(а) на собеседование|Invited to interview
+894|Приглашение на собеседование|Interview invitation
+895|приглашены на собеседование|invited to interview
+896|Пригласить на собеседование|Invite to interview
+897|Искусственный интеллект и честность|AI and honesty
+898|Сурхандарьинская область|Surkhandarya region
+899|Поздравляем! Вы приняты в программу Advanced.|Congratulations! You are admitted to the Advanced programme.
+900|Поздравляем! {0} принял(а) вас на должность «{1}»|Congratulations! {0} hired you as «{1}»
+901|Предприниматель|Entrepreneur
+902|Предприниматель, маркетолог, бизнес-аналитик|Entrepreneur, marketer, business analyst
+903|Предпринимательство и маркетинг|Business and marketing
+904|Редактировать|Edit
+905|Требуют опыт? Получите его здесь|Experience required? Gain it here
+906|Написание предложения|Writing a proposal
+907|Приглашение отправлено|Invitation sent
+908|Отправить приглашение|Send an invitation
+909|Студент|Student
+910|Студенческий билет|Student card
+911|Студент принят на работу|The student was hired
+912|Ответ студента|Student's answer
+913|Пример результатов студента|Sample student results
+914|чему научится студент и как будет работать|what the student will learn and how they will work
+915|Студент закрыл свой профиль|The student has hidden their profile
+916|Студент принят|Student accepted
+917|Студент не найден|Student not found
+918|студ. Зарегистрирован: {0#}|students. Registered: {0#}
+919|Студент: {0}|Student: {0}
+920|=|=
+921|Студенту отправлено приглашение на собеседование|Interview invitation sent to the student
+922|Бесплатно для студентов|Free for students
+923|Это платно для студентов?|Is it paid for students?
+924|Студентам|For students
+925|Знакомство со студентами|Introducing yourself to students
+926|Все работы студента|All of the student's work
+927|Требования|Requirements
+928|=|=
+929|Знакомьте|Introduce
+930|Презентация|Presentation
+931|Пароль для подтверждения|Password to confirm
+932|Организация|Organisation
+933|Название организации|Organisation name
+934|Добавить внешнюю вакансию|Add an external job
+935|Редактировать внешнюю вакансию|Edit external job
+936|Описание|Description
+937|Подготовительная программа|Preparation programme
+938|Подготовительная программа должна принадлежать вашей компании|The preparation programme must belong to your company
+939|Подготовительная программа не найдена|Preparation programme not found
+940|Подготовка: {0}|Preparation: {0}
+941|Ответов на проверку нет.|No answers to review.
+942|Проверить|Verify
+943|Нужно проверить: {0}, «{1}»|Needs review: {0}, «{1}»
+944|ждут проверки|awaiting review
+945|Очередь на проверку|Review queue
+946|Проверка:|Verify:
+947|Проверяемый сертификат|A certificate anyone can verify
+948|Проверка|Review
+949|На проверке|Under review
+950|Программ, ожидающих проверки, нет.|No programmes are waiting for review.
+951|Телефон|Phone
+952|Техническое проектирование|Technical design
+953|Скоро|Coming soon
+954|Скоро здесь|Coming soon here
+955|Быстрый отбор|Quick filters
+956|Коммерческий банк|Commercial bank
+957|Коммерческий банк, {0}|Commercial bank, {0}
+958|Окупится ли капельное орошение?|Will drip irrigation pay off?
+959|Не найдено|Not found
+960|Задание|Task
+961|заданий выполнено|tasks completed
+962|Неделя задания не должна превышать длительность программы|A task's week cannot exceed the programme length
+963|Задание пока закрыто|This task is still locked
+964|Пример окна задания|Sample task window
+965|Добавить задание|Add a task
+966|Задания|Tasks
+967|Отправляйте задания в срок.|Send tasks on time.
+968|=|=
+969|=|=
+970|=|=
+971|Ташкент|Tashkent city
+972|Ташкентская область|Tashkent region
+973|верно|correct
+974|Верно|Correct
+975|Правильный ответ|Right answer
+976|=|=
+977|правильный ответ: {0#}|right answer: {0#}
+978|Верный выбор|Right choice
+979|Верный вариант|Correct option
+980|отметьте верный; пояснение появится после ответа|mark the correct one; the explanation appears after answering
+981|Приостановить|Suspend
+982|=|=
+983|Дыра в 9 млрд в бюджете района|A 9-billion gap in the district budget
+984|Хоким района|District governor
+985|Тип|Type
+986|Объяснение|Explanation
+987|Объяснение должно содержать не менее {0} символов|The explanation must be at least {0} characters
+988|Общее|Overview
+989|Юнит-экономика|Unit economics
+990|Кофейня рядом с университетом|A coffee spot next to a university
+991|университет, институт или техникум|university, institute or college
+992|=|=
+993|=|=
+994|=|=
+995|Расстановка приоритетов|Setting priorities
+996|портал vacancy.gov.uz|the vacancy.gov.uz portal
+997|Вакансия|Job
+998|Разместить вакансию|Post a job
+999|Вакансия открыта|Job opened
+1000|Поиск вакансий|Job search
+1001|Вакансия сохранена|Job saved
+1002|Вакансия не найдена|Job not found
+1003|Вакансия не найдена или закрыта|The job was not found or is closed
+1004|Вакансия закрыта|Job closed
+1005|Вакансии|Jobs
+1006|Редактировать вакансию|Edit job
+1007|Время вышло: ответы отправлены|Time is up: answers sent
+1008|Текст варианта|Option text
+1009|Добавить вариант|Add option
+1010|Варианты|Options
+1011|Выберите один из вариантов|Choose one of the options
+1012|Удалить вариант|Delete option
+1013|Ситуация|Situation
+1014|Ситуация и что нужно сделать|The situation and what to do
+1015|через запятую, до {0#}|comma-separated, up to {0#}
+1016|Видео скоро|Video coming soon
+1017|Регион|Region
+1018|В вашем регионе|In your region
+1019|Уведомления|Notifications
+1020|Уведомления, новых: {0#}|Notifications, {0#} new
+1021|Показаны затраты и риски|Costs and risks are shown
+1022|Ошибка|Error
+1023|Анализ рисков|Risk analysis
+1024|Видит риски|Sees the risks
+1025|Выявление риска|Spotting risk
+1026|Служебная записка|Official memo
+1027|=|=
+1028|Сотрудники / программы|Staff / programmes
+1029|Хорезмская область|Khorezm region
+1030|Вывод ясен|The conclusion is clear
+1031|Частная клиника|Private clinic
+1032|Частная клиника, {0}|Private clinic, {0}
+1033|Частные школы|Private schools
+1034|Частные школы, {0}|Private schools, {0}
+1035|Итоговое|Final
+1036|Итоговый проект|Final project
+1037|Завершили|Finished
+1038|Завершили {0#}|Finished {0#}
+1039|Завершено|Completed

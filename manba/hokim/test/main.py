@@ -1,0 +1,15 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+    pg=b.new_page(viewport={'width':1280,'height':800})
+    errs=[]; pg.on('pageerror',lambda e: errs.append(str(e))); pg.on('console',lambda m: errs.append(m.text) if m.type=='error' else None)
+    pg.goto('file:///home/claude/game/kasb-sinovi.html'); pg.wait_for_timeout(800)
+    pg.screenshot(path='/home/claude/hokim/test/main_home.png')
+    pg.click('[data-a="pick"][data-v="hokim"]')
+    pg.wait_for_selector('.hk-ov .md [data-v]',timeout=90000); pg.wait_for_timeout(1200)
+    pg.screenshot(path='/home/claude/hokim/test/main_hokim.png')
+    pg.click('[data-v="exit"]'); pg.wait_for_timeout(800)
+    print('back home:', pg.locator('[data-a="pick"][data-v="hokim"]').count(), 'hk left:', pg.locator('.hk').count())
+    pg.click('[data-a="pick"][data-v="moliya"]'); pg.wait_for_timeout(500)
+    print('moliya brief ok:', pg.locator('[data-a="start"]').count())
+    b.close(); print(errs or 'no errors')

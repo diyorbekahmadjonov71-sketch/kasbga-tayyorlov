@@ -1,0 +1,1380 @@
+// Hokim: 5 yil — game engine. Runs the ink story (inkle) on top of the three.js district.
+import { Story } from "inkjs";
+import STORY from "../build/story.json";
+import CSS from "./style.css";
+import { createWorld } from "./world.js";
+import { createOffice, DOC_KIND } from "./office.js";
+import { createVoice, voiceParams } from "./voice.js";
+import { GROUPS, CHARS, CARDS, PLAN, STAJ, SEASONS, BUDGET_YEAR, ENDINGS, FOLLOW, HOT, MUST } from "./data.js";
+import { createHome } from "./home.js";
+import { MORE, MORE_FOLLOW, MORE_MUST, templateSpots, mustTemplates } from "./hot.js";
+import { siteFor, parkFor, homeSite } from "./map.js";
+const ALLHOT = [...HOT, ...MORE, ...templateSpots()], ALLFOL = { ...FOLLOW, ...MORE_FOLLOW }, ALLMUST = [...MUST, ...MORE_MUST], MUSTT = mustTemplates();
+// a month later the hokim comes back to check an order: what people say when it was done and when it was not
+const NZ_OK = ["Hokim, siz bergan topshiriq bajarildi. O'zingiz ko'ring: odamlar rozi.", "Bir oyda ish bitdi. Mas'ullar ikki marta kelib tekshirib ketishdi, rahmat.", "Hammasi joyida. Avval ishonmagandik, lekin bu safar so'z ustidan chiqishdi."];
+const NZ_NO = ["Bir oy o'tdi, hech narsa o'zgarmadi. Mas'ullar «mablag' yo'q» deyapti.", "Ishni boshlashdi-yu, yarmida tashlab ketishdi. Yana o'sha ahvol.", "Topshiriq qog'ozda qoldi. Bir marta ham hech kim kelmadi."];
+const short = (t, n = 70) => t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : t;
+import { mandYear } from "./sim.js";
+import { OY, seasonOfMonth, freshLife, freshEcon, freshDisc, lifeMonth, econMonth, netWorth, bet, trade, buyKomir, komirPrice, komirNeed, winterForecast, goodForecast, goodPrice, GOODS, OMBOR_CAP, SEV_T, taxPlan, taxExpected, fault, discRelief, auditRisk, SANCTION, ASSETS, SALARY, mulberry } from "./sim.js";
+
+const KEY = "kasb-hokim-v2";
+const VWHO = { v_chiroq: "raano", v_navbat: "dilnoza", v_migrant: "sardor", v_fermer_kanal: "qodir", v_pensiya: "tolqin", v_tekshiruv: "malika", v_sovga: "bahrom", v_rampa: "bahodir", v_gaz_ballon: "muqaddas", v_qarindosh: "jamshid", v_yoshlar_it: "zarina", v_qurilish_nizo: "ravshan", v_ayol_himoya: "saodat", v_avtobus: "talabalar", v_jurnalist: "madina", v_itlar: "otaona", v_sovuq_uy: "hamida", v_talaba: "ulugbek", v_fermer_urug: "qodir", v_direktor: "gulnora", v_park_ota_ona: "otaona", v_madina: "madina", v_startap: "otabek", v_suv_navbat: "qodir", v_tomorqa: "zulfiya", v_xursand: "raano", v_qaytgan_qiz: "nilufar", v_keksa_internet: "abdurahmon", v_fermer_tomchi: "qodir", v_nogiron_bola: "shahnoza", k_kompyuter: "kompyuterchi", o_orinbosar2: "akmal", l_bozor: "farrux", s_aquapark: "kamola", s_muz: "kamola", k_avtopark: "diler", k_tender_maktab: "davron", l_lunapark: "davron", t_maktab_avtobus: "gulnora", s_kech_hamid: "hamid", s_kech_hamid2: "hamid", s_kech_xodimlar: "jahongir", b_kamomad: "ilhom", l_oybarchin: "kamola" };
+const KIND = { uy: "Uyda", ziyofat: "Ziyofat", qabul: "Fuqarolar qabuli", masala: "Asosiy masala", inqiroz: "Inqiroz", qongiroq: "Qo'ng'iroq", oila: "Shaxsiy hayot", kengash: "Kengash", kechki: "Kechki soat", kirish: "Boshlanish", yangilik: "Yangilik", yakun: "Yakun", majlis: "Kengaytirilgan majlis", loyiha: "Katta loyiha", mavsum: "Mavsumiy biznes", bayram: "Bayram" };
+const MN = { viloyat: "Viloyat ishonchi", halol: "Halollik", bosim: "Bosim" };
+const KON = { mtt: ["Bog'cha qamrovi", "pp"], maktab: ["Maktab o'rinlari", ""], suv: ["Ichimlik suvi", "pp"], yol: ["Yomon yo'llar", "pp"], ishsiz: ["Ishsizlik", "pp"], kambag: ["Kambag'allik", "pp"], havo: ["Havo sifati", ""], migr: ["Migrantlar", ""] };
+const fmt = n => Math.round(n).toLocaleString("ru-RU").replace(/,/g, " ");
+const f1 = n => (Math.round(n * 10) / 10).toLocaleString("ru-RU");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const clamp = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const sgn = v => (v > 0 ? "+" : "−") + f1(Math.abs(v));
+
+function fresh(){
+  return {
+    v: 2, m: 0, qi: 0, step: 0, phase: "start", ayol: false, name: "", work: [], hk: {}, hkQ: [], seed: Math.floor(Math.random() * 1e9),
+    life: freshLife(), econ: freshEcon(Math.floor(Math.random() * 1e9)), disc: freshDisc(), pendJazo: 0, jazoWhy: [],
+    meters: { viloyat: 60, halol: 70, bosim: 20 },
+    groups: { oila: 55, yosh: 55, ishchi: 55, keksa: 55, fermer: 55, tadbir: 55 },
+    budget: 38, recur: [], overwork: 0, kechRecent: [],
+    ind: { aholi: 214600, kids: 18400, mtt: 71, orin: 34900, oquvchi: 41200, ishsiz: 5.4, kambag: 7.1, suv: 81, yol: 37, havo: 62, migr: 11300 },
+    prev: null, births: { 2024: 4690, 2025: 4520, 2026: 4310 }, yb: 0,
+    cards: [], cardYear: {}, sched: [], sites: {}, world: { smoke: true }, log: [], malaka: 0, maxBosim: 20,
+    panel: 0, sport: false, ended: null, ink: null, flags: {}
+  };
+}
+const trust = S => GROUPS.reduce((a, g) => a + S.groups[g.k] * g.w, 0) / GROUPS.reduce((a, g) => a + g.w, 0);
+
+export async function start(host, opts = {}){
+  // ---------- DOM ----------
+  if(!document.getElementById("hk-css")){ const st = document.createElement("style"); st.id = "hk-css"; st.textContent = CSS; document.head.appendChild(st); }
+  const root = document.createElement("div"); root.className = "hk"; root.setAttribute("role", "application"); root.setAttribute("aria-label", "Hokim: 5 yil");
+  root.innerHTML = `
+  <canvas class="hk-cv" tabindex="0" aria-label="Bog'iston tumanining 3D xaritasi. Sichqoncha yoki barmoq bilan aylantiring va yaqinlashtiring."></canvas>
+  <header class="hk-top">
+    <div class="hk-me"><img alt=""><div><b>Bog'iston tumani hokimi <em class="hk-jazo" hidden></em></b><span class="hk-date">Yuklanmoqda…</span></div></div>
+    <div class="hk-ms"></div>
+    <div class="hk-btns"><button class="hk-b" data-a="data" aria-pressed="false">Tuman</button><button class="hk-b" data-a="hamyon">Hamyon</button><button class="hk-b" data-a="budjet">Budjet</button><button class="hk-b" data-a="notes">Daftar</button><button class="hk-b vo" data-a="voice" aria-pressed="true" title="Ovozni yoqish yoki o'chirish">Ovoz</button><button class="hk-b" data-a="exit">Chiqish</button></div>
+  </header>
+  <aside class="hk-side" aria-label="Tuman ma'lumotlari"></aside>
+  <div class="hk-case" hidden><span class="chip"></span><div class="ct"><b></b><small></small></div><button class="hk-b2" data-a="doc" hidden>Hujjat</button><button class="hk-b2" data-a="hist">Tarix</button></div>
+  <div class="hk-walk" hidden></div>
+  <div class="hk-drive" hidden><div class="dv-l"><button data-k="left" aria-label="Chapga burish">◀</button><button data-k="right" aria-label="O'ngga burish">▶</button></div><div class="dv-c"><div class="dv-t" hidden><i class="r"></i><i class="y"></i><i class="g"></i><b>0</b></div><b class="dv-s">0</b><small>km/soat</small><span class="dv-h"></span></div><div class="dv-r"><button data-k="brake" aria-label="Tormoz">▼</button><button data-k="gas" aria-label="Gaz">▲</button></div></div>
+  <div class="hk-zone" hidden></div>
+  <div class="hk-sms" hidden></div>
+  <div class="hk-hit" hidden></div>
+  <div class="hk-ov2" hidden></div>
+  <div class="hk-fxs" aria-live="polite"></div>
+  <div class="hk-cards"></div>
+  <div class="hk-bub" hidden aria-live="polite"><div class="nm"><b></b><span></span></div><div class="tx"></div><i class="tl"></i></div>
+  <div class="hk-bot"><div class="hk-cap" hidden aria-live="polite"><p></p></div><div class="hk-ch" hidden></div></div>
+  <button class="hk-next" hidden>Davom etish</button>
+  <div class="hk-fade"></div>
+  <div class="hk-ov" hidden></div>`;
+  host.appendChild(root);
+  const $ = s => root.querySelector(s);
+  const cv = $(".hk-cv"), side = $(".hk-side"), ov = $(".hk-ov"), bub = $(".hk-bub"), bubTx = $(".hk-bub .tx"), tailEl = $(".hk-bub .tl"), cap = $(".hk-cap"), capP = $(".hk-cap p"), chEl = $(".hk-ch"), bot = $(".hk-bot"), nextBtn = $(".hk-next"), fadeEl = $(".hk-fade"), caseEl = $(".hk-case"), fxs = $(".hk-fxs"), cardsEl = $(".hk-cards"), topEl = $(".hk-top"), walkEl = $(".hk-walk"), ov2 = $(".hk-ov2"), driveEl = $(".hk-drive"), zoneEl = $(".hk-zone"), smsEl = $(".hk-sms"), hitEl = $(".hk-hit");
+  ov.hidden = false; ov.innerHTML = `<div class="md"><h2>Bog'iston yuklanmoqda…</h2><p class="sub">3D tuman va 5 yillik voqealar tayyorlanmoqda.</p></div>`;
+  try { await document.fonts.load("800 40px Rubik"); } catch(e){}
+  const setTopH = () => root.style.setProperty("--topH", topEl.offsetHeight + "px");
+  new ResizeObserver(setTopH).observe(topEl); setTopH();
+  const lowPower = window.innerWidth < 760;
+  const W = await createWorld(cv, { labelHost: root, lowPower, keep: !!opts.keep });
+  if(opts.keep) window.HK_W = W;
+  const O = createOffice(W, { lowPower });
+  const Hm = createHome(W, { lowPower });
+  const rnd = () => Math.random();
+  const voice = createVoice({ base: opts.voiceBase || "ovoz/" });
+
+  // ---------- state ----------
+  let S = fresh(); let dead = false;
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
+  const story = new Story(STORY);
+  let pending = [];
+  const ext = (name, fn) => story.BindExternalFunction(name, (...a) => { pending.push([name, a]); return 0; }, false);
+  ["m", "g", "pul", "ko", "qur", "keyin", "karta", "sahna", "hamyon", "baxt", "sogliq", "odat", "intizom", "xazina", "pora", "invest", "qarz", "tolov", "rejim", "ochish", "toy", "komir_gacha", "zaxira", "sotish", "soliq", "uyi", "ipoteka", "ijro", "vada_ber", "majburiyat", "tejash"].forEach(n => ext(n));
+  story.BindExternalFunction("stavka", v => { const r = bet(S.life, v, rnd); pending.push(["hamyon", [0]]); if(r) pending.push(["_bet", [r.win, r.v]]); return r && r.win ? 1 : 0; }, false);
+  const V = k => story.variablesState[k];
+  const save = () => { try { S.ink = story.state.toJson(); localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+
+  // ---------- top bar ----------
+  const meterDefs = [["trust", "Aholi ishonchi", "Aholi"], ["viloyat", "Viloyat ishonchi", "Viloyat"], ["halol", "Halollik", "Halol"], ["bosim", "Bosim", "Bosim"], ["budget", "Budjet", "Budjet"]];
+  $(".hk-ms").innerHTML = meterDefs.map(([k, n, sh]) => `<div class="hk-m" data-m="${k}" title="${n}"><small><span class="lg">${n}</span><span class="sh">${sh}</span><b></b></small><i><u></u></i></div>`).join("");
+  const last = {};
+  function drawTop(anim = true){
+    const vals = { trust: trust(S), viloyat: S.meters.viloyat, halol: S.meters.halol, bosim: S.meters.bosim, budget: S.budget };
+    for(const [k] of meterDefs){
+      const el = root.querySelector(`[data-m="${k}"]`); const v = vals[k];
+      el.querySelector("b").textContent = k === "budget" ? f1(v) + (window.innerWidth < 760 ? "" : " mlrd") : Math.round(v);
+      const w = k === "budget" ? clamp(v / 45 * 100) : clamp(v);
+      el.querySelector("u").style.width = w + "%";
+      const bad = k === "bosim" ? v >= 70 : (k === "budget" ? v < 0 : v < 35);
+      el.classList.toggle("bad", bad); el.classList.toggle("ok", !bad && (k === "bosim" ? v < 35 : v >= 65));
+      if(anim && last[k] !== undefined && Math.abs(last[k] - v) >= .5){
+        el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+        const em = document.createElement("em"); const d = v - last[k];
+        em.className = (k === "bosim" ? d < 0 : d > 0) ? "up" : "dn"; em.textContent = (d > 0 ? "+" : "−") + (k === "budget" ? f1(Math.abs(d)) : Math.round(Math.abs(d)));
+        el.appendChild(em); setTimeout(() => em.remove(), 1700);
+      }
+      last[k] = v;
+    }
+    const y = 2027 + Math.floor(S.m / 12);
+    const wx = wxFor(S.m);
+    $(".hk-date").textContent = `${OY[S.m % 12]}, ${y}${wx ? " (" + WX_TXT[wx] + ")" : ""} · Staj: ${Math.floor(S.m / 12) + 1}-yil · Hamyon: ${f1(S.life.cash)} mln`;
+    const jz = $(".hk-jazo"); jz.hidden = !S.disc.level; jz.textContent = SANCTION[S.disc.level] ? SANCTION[S.disc.level].split(":")[0] : "";
+    $(".hk-me img").src = W.portrait(meSpec(), "calm");
+  }
+  const meSpec = () => S.ayol ? { seed: 7, female: true, age: "adult", skin: "#efc9a8", suit: true, tie: "#0d6b74", hair: "#3b2414", scarf: null, eye: "#4a2c17" } : { seed: 8, female: false, age: "adult", skin: "#e0ac83", suit: true, tie: "#0d6b74", hair: "#2b211b", hat: "none", moustache: false, beard: false, eye: "#4a2c17" };
+
+  // ---------- data panel ----------
+  function drawSide(){
+    const I = S.ind, P = S.prev || I, y = 2027 + Math.floor(S.qi / 4);
+    const d = (k, inv) => { const x = I[k] - P[k]; if(Math.abs(x) < .05) return ""; const good = inv ? x < 0 : x > 0; return `<em class="${good ? "up" : "dn"}">${sgn(x)}</em>`; };
+    const load = I.oquvchi / I.orin;
+    const years = Object.keys(S.births).map(Number).sort();
+    const maxB = Math.max(...years.map(k => S.births[k]));
+    const pyr = [["0–2", 6.1], ["3–6", 8.4 - (y - 2027) * .15], ["7–17", 19.8 + (y - 2027) * .2], ["18–30", 20.6], ["31–59", 35.9], ["60+", 9.2 + (y - 2027) * .15]];
+    side.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>Bog'iston tumani</h3><button class="mbtn" data-a="data" style="min-height:40px;padding:6px 12px">Yopish</button></div>
+      <div class="kp">
+        <div><small>Aholi</small><b>${fmt(I.aholi)}</b>${d("aholi")}</div>
+        <div><small>Tug'ilish, ${y - 1}</small><b>${fmt(S.births[y - 1] || S.births[2026])}</b></div>
+        <div><small>Ishsizlik</small><b>${f1(I.ishsiz)}%</b>${d("ishsiz", 1)}</div>
+        <div><small>Kambag'allik</small><b>${f1(I.kambag)}%</b>${d("kambag", 1)}</div>
+        <div><small>Xorijda ishlaydi</small><b>${fmt(I.migr)}</b></div>
+        <div><small>Ichimlik suvi</small><b>${f1(I.suv)}%</b>${d("suv")}</div>
+      </div>
+      <h4>Yillik tug'ilishlar (tuman)</h4>
+      <div class="bars">${years.map(k => `<div><b>${fmt(S.births[k])}</b><i class="${k >= 2027 ? "sim" : ""}" style="height:${(S.births[k] / maxB * 70).toFixed(0)}px"></i>${k}</div>`).join("")}</div>
+      <h4>Yosh tarkibi, %</h4>
+      <div class="pyr">${pyr.map(([l, v]) => `<div><span>${l}</span><i style="width:${(v / 36 * 100).toFixed(0)}%"></i><span>${f1(v)}</span></div>`).join("")}</div>
+      <h4>Bog'cha va maktab</h4>
+      <div class="row"><span>Bog'cha qamrovi (3–6 yosh)</span><b>${f1(I.mtt)}%</b></div>
+      <div class="meter"><i style="width:${clamp(I.mtt)}%"></i><s style="left:80%" title="Maqsad 80%"></s></div>
+      <div class="row"><span>Maktab yuklamasi</span><b>${load.toFixed(2)} barobar</b></div>
+      <div class="meter"><i style="width:${clamp((load - .8) / 1 * 100)}%;background:${load > 1.2 ? "#c9372f" : "#0d6b74"}"></i></div>
+      <div class="row"><span>O'quvchilar / o'rinlar</span><b>${fmt(I.oquvchi)} / ${fmt(I.orin)}</b></div>
+      <h4>Infratuzilma</h4>
+      <div class="row"><span>Qoniqarsiz yo'llar</span><b>${f1(I.yol)}%</b></div>
+      <div class="meter"><i style="width:${clamp(I.yol)}%;background:#b37609"></i></div>
+      <div class="row"><span>Havo sifati indeksi</span><b>${Math.round(I.havo)}/100</b></div>
+      <div class="meter"><i style="width:${clamp(I.havo)}%;background:#3f8f6b"></i></div>
+      <h4>Aholi guruhlari (ishonch)</h4>
+      <div class="grp">${GROUPS.map(g => `<div><span>${g.n}</span><div class="meter"><i style="width:${clamp(S.groups[g.k])}%;background:${g.c}"></i></div><b>${Math.round(S.groups[g.k])}</b><small>${g.d} · ovoz vazni ${g.w}%</small></div>`).join("")}</div>
+      <h4>Respublika (rasmiy)</h4>
+      <div class="kp">
+        <div><small>Aholi, 1.01.2026</small><b>38,24 mln</b></div>
+        <div><small>Tug'ilish, 2025</small><b>879,6 ming</b></div>
+        <div><small>Ishsizlik, 2025 III ch.</small><b>4,9%</b></div>
+        <div><small>Bog'cha qamrovi</small><b>78%</b></div>
+      </div>
+      <p class="note">Bog'iston tumani o'yin uchun to'qilgan. Uning ko'rsatkichlari shartli, lekin respublika o'rtacha ko'rsatkichlari va tendensiyalariga (stat.uz, Bandlik vazirligi, Hisob palatasi) tayanadi. Shtrixlangan ustunlar o'yindagi prognoz.</p>`;
+  }
+  function toggleSide(on){
+    const v = on ?? !side.classList.contains("on");
+    side.classList.toggle("on", v); $('[data-a="data"]').setAttribute("aria-pressed", v);
+    if(v){ drawSide(); S.panel++; }
+  }
+
+  // ---------- effects ----------
+  function applyEvents(events, fxBox){
+    const chips = [];
+    for(const [n, a] of events){
+      if(n === "m"){ const k = a[0], v = a[1]; S.meters[k] = clamp(S.meters[k] + v); S.maxBosim = Math.max(S.maxBosim, S.meters.bosim); chips.push([MN[k], k === "bosim" ? -v : v, sgn(v)]); }
+      else if(n === "g"){ const g = GROUPS.find(x => x.k === a[0]); if(g){ S.groups[g.k] = clamp(S.groups[g.k] + a[1]); chips.push([g.n, a[1], sgn(a[1])]); } }
+      else if(n === "pul"){ S.budget = Math.round((S.budget + a[0]) * 100) / 100; chips.push(["Budjet", a[0], sgn(a[0]) + " mlrd"]); }
+      else if(n === "ko"){ const k = a[0], v = a[1]; if(k === "maktab") S.ind.orin += v; else if(k in S.ind) S.ind[k] += v; const L = KON[k]; if(L){ const good = ["yol", "ishsiz", "kambag", "migr"].includes(k) ? v < 0 : v > 0; chips.push([L[0], good ? 1 : -1, k === "maktab" ? "+" + fmt(v) + " o'rin" : sgn(v) + (L[1] ? " " + L[1] : "")]); } }
+      else if(n === "qur"){ const [joy, tur, q] = a; S.sites[joy] = { kind: tur, done: S.qi + q, stage: q <= 0 ? "done" : "build" }; W.setSite(joy, S.sites[joy].stage, tur, q <= 0); }
+      else if(n === "keyin"){ S.sched.push({ knot: a[0], at: a[1] <= 0 ? S.qi + .5 : S.qi + a[1] }); }
+      else if(n === "karta"){ showCard(a[0]); }
+      else if(n === "sahna"){ cue(a[0]); }
+      else if(life(n, a, chips)){ }
+    }
+    if(chips.length){ const row = document.createElement("div"); row.className = "fxr"; row.innerHTML = chips.map(([n, good, t]) => `<span class="${good >= 0 ? "up" : "dn"}">${esc(n)} <b>${esc(t)}</b></span>`).join(""); if(fxBox) fxBox.innerHTML = row.innerHTML; else { fxs.appendChild(row); setTimeout(() => row.remove(), 4200); while(fxs.children.length > 3) fxs.firstChild.remove(); } }
+    drawTop(); if(side.classList.contains("on")) drawSide();
+  }
+  function cue(c){
+    const p = String(c).split(":");
+    switch(p[0]){
+      case "crowd": W.crowd("c_" + p[1], p[1], p[2], +p[3] || 8, p[4] || null); if(mode === "office") O.tvLive(p[1]); break;
+      case "clear": W.clearCrowds(); break;
+      case "time": W.setTime(p[1]); O.setTOD(p[1]); break;
+      case "weather": W.setWeather(p[1] === "none" ? null : p[1]); break;
+      case "blackout": W.setBlackout(p[1], p[2] === "1"); break;
+      case "smoke": S.world.smoke = p[1] === "1"; W.setSmoke(S.world.smoke); break;
+      case "flood": W.setFlood(p[1] === "1"); break;
+      case "police": W.police(p[1] === "1"); break;
+      case "coins": W.coins(p[1]); break;
+      case "confetti": { const L = W.locs[p[1]] || W.locs.hokimiyat; W.burst(L.p[0], 1.6, L.p[2], "confetti", 90); if(mode === "office") O.tvLive(p[1] in W.locs ? p[1] : "hokimiyat"); break; }
+    }
+  }
+  function showCard(id){
+    const c = CARDS[id]; if(!c) return;
+    if(!S.cards.includes(id)){ S.cards.push(id); S.cardYear[id] = Math.floor(S.qi / 4); }
+    const el = document.createElement("div"); el.className = "card";
+    el.innerHTML = `<button class="x" aria-label="Yopish">×</button><b>${esc(c.t)}</b><div class="cx">${esc(c.x)}${c.src ? `<br><a href="${esc(c.src[1])}" target="_blank" rel="noopener">Manba: ${esc(c.src[0])}</a>` : ""}</div>`;
+    el.querySelector(".x").onclick = e => { e.stopPropagation(); el.remove(); };
+    el.querySelector("b").onclick = () => el.classList.toggle("open");
+    cardsEl.appendChild(el); while(cardsEl.children.length > 2) cardsEl.firstChild.remove();
+  }
+  const clearCards = () => { cardsEl.innerHTML = ""; };
+  function parseTags(tags){ const o = {}; (tags || []).forEach(t => { const i = t.indexOf(":"); const k = (i < 0 ? t : t.slice(0, i)).trim(); o[k] = i < 0 ? true : t.slice(i + 1).trim(); }); return o; }
+
+  // ---------- stage: office / field / town ----------
+  const FIELD = new Set(["inqiroz", "oila", "yakun", "ziyofat", "bayram"]);
+  const DOCK = new Set(["qabul", "masala", "kengash", "kirish", "inqiroz", "majlis", "loyiha", "mavsum"]);
+  let mode = "town", caller = null, kindNow = "masala", caseTitle = "", curDoc = null, hist = [];
+  const moodP = m => m === "sad" ? "worried" : (m || "calm");
+  async function fade(fn){ fadeEl.classList.add("on"); await sleep(opts.fast ? 0 : 240); fn(); await sleep(opts.fast ? 0 : 60); fadeEl.classList.remove("on"); }
+  async function setMode(m, loc){
+    if(m === "field" && mode === "field"){ W.stage(loc); return; }
+    if(m === mode) return;
+    await fade(() => {
+      if(mode === "walk"){ W.walk.stop(); walkEl.hidden = true; }
+      if(m === "office"){ W.clearStage(); W.setInset(0); W.setView(O); }
+      else if(m === "home"){ W.clearStage(); W.setInset(0); W.setView(Hm); }
+      else { W.setView(null); O.setBottomInset(0); Hm.setBottomInset(0); W.clearStage(); if(m === "field") W.stage(loc); }
+      mode = m; root.dataset.mode = m;
+    });
+  }
+  const room = () => mode === "home" ? Hm : O;
+  const isRoom = () => mode === "office" || mode === "home";
+  const resolveWho = w => w === "turmush" ? (S.ayol ? "rustam" : "feruza") : w;
+  // family seat and size at the table (children grow a little every year)
+  function famSeat(id){
+    const yr = Math.floor(S.m / 12);
+    return { bekzod: ["s1", 1], sevara: ["s2", Math.min(1, .9 + yr * .03)], jasur: ["s3", Math.min(.95, .74 + yr * .05)], mohinur: ["s4", Math.min(.85, .6 + yr * .05)], ona: ["ona", 1] }[id] || null;
+  }
+  function setupHomeCast(){
+    Hm.clear(); const yr = Math.floor(S.m / 12); Hm.setStyle(S.life.uy || "kv");
+    Hm.setActor("hokim", meSpec(), "hokim");
+    const sp = S.ayol ? "rustam" : "feruza";
+    if(S.lateNow){ Hm.setStanding(sp, CHARS[sp].spec, 2.3, 1.35, -1.6, .15); return; } // came home late: children in their rooms, the spouse does not sit down
+    Hm.setActor(sp, CHARS[sp].spec, "turmush");
+    for(const id of ["bekzod", "sevara", "jasur", "mohinur", "ona"]){ const f = famSeat(id); Hm.setActor(id, CHARS[id].spec, f[0], f[1]); }
+  }
+  function setupOfficeCast(){
+    O.setActor("hokim", meSpec(), "hokim");
+    O.setActor("nodira", CHARS.nodira.spec, "nodira");
+  }
+  function setCase(kind, title){
+    caseTitle = title || caseTitle;
+    caseEl.hidden = false; caseEl.className = "hk-case k-" + kind;
+    $(".hk-case .chip").textContent = KIND[kind] || "Masala";
+    $(".hk-case b").textContent = caseTitle;
+    const y = 2027 + Math.floor(S.qi / 4); $(".hk-case small").textContent = `${y}-yil · ${S.qi % 4 + 1}-chorak`;
+    $('[data-a="doc"]').hidden = !curDoc;
+  }
+  function buildDoc(knot, kind, head, lines){
+    const body = [];
+    for(const L of lines){
+      if(!L.text) continue;
+      if(!L.tags.who) body.push(L.text);
+      if(body.length >= 4) break;
+    }
+    const vis = VWHO[knot] && CHARS[VWHO[knot]];
+    const y = 2027 + Math.floor(S.qi / 4);
+    return { kind, title: head.tags.title || "", lines: body, date: `${y}-yil, ${S.qi % 4 + 1}-chorak`,
+      foot: kind === "qabul" && vis ? "Murojaatchi: " + vis.n : kind === "kengash" ? "Tuman xalq deputatlari Kengashi" : "Tayyorladi: N. Qosimova, iqtisodiyot bo'yicha o'rinbosar",
+      stamp: kind === "qabul" ? "KO'RIB CHIQILSIN" : kind === "inqiroz" ? "SHOSHILINCH" : "IJRO UCHUN" };
+  }
+  // ---------- speech bubble ----------
+  const bubV = new W.THREE.Vector3(); let bubWho = null, bubPos = null;
+  const vinfo = who => voiceParams(who, who && who !== "hokim" ? (CHARS[who] || {}).spec : null, S.ayol);
+  function showBubble(anchorId, name, role, cls){
+    bubWho = anchorId; bubPos = null;
+    bub.className = "hk-bub " + (cls || ""); bub.hidden = false;
+    bub.querySelector(".nm b").textContent = name; bub.querySelector(".nm span").textContent = role || "";
+    bubTx.textContent = ""; placeBubble(true);
+  }
+  function hideBubble(){ bub.hidden = true; bubWho = null; }
+  function placeBubble(snap){
+    if(bub.hidden || !bubWho) return;
+    let p = null, cam = null;
+    if(isRoom()){ p = room().anchor(bubWho, bubV); cam = room().camera; }
+    else if(mode === "field" || mode === "walk"){ p = mode === "walk" && bubWho === "hokim" ? W.walk.anchor(bubV) : W.anchorOf(bubWho, bubV); cam = W.camera; }
+    const w = root.clientWidth, h = root.clientHeight, bw = bub.offsetWidth, bh = bub.offsetHeight;
+    let x = w / 2, y = h * .32, tail = false;
+    if(p && cam){ p.project(cam); if(p.z < 1 && Math.abs(p.x) < 1.25 && Math.abs(p.y) < 1.25){ x = (p.x * .5 + .5) * w; y = (-p.y * .5 + .5) * h; tail = true; } }
+    const topMin = topEl.offsetHeight + (caseEl.hidden ? 8 : caseEl.offsetHeight + 16), botMax = h - bot.offsetHeight - 10;
+    let left = Math.max(8, Math.min(w - bw - 8, x - bw / 2));
+    let top = y - bh - 18; if(top < topMin){ top = topMin; } if(top + bh > botMax) top = Math.max(topMin, botMax - bh);
+    if(bubPos && !snap){ left = bubPos[0] + (left - bubPos[0]) * .25; top = bubPos[1] + (top - bubPos[1]) * .25; }
+    bubPos = [left, top];
+    bub.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)`;
+    const below = top + bh > y - 4;
+    tailEl.hidden = !tail || below || y - (top + bh) > 260;
+    tailEl.style.left = Math.max(14, Math.min(bw - 30, x - left - 8)) + "px";
+  }
+  W.onFrame(() => placeBubble(false));
+  function setTalk(id, on){ if(!id) return; if(isRoom()) room().talk(id, on); else W.actorTalk(id, on); }
+  function updateInset(){ const h = bot.offsetHeight; if(isRoom()) room().setBottomInset(h * .9); else W.setInset(h * .9); }
+  // ---------- typing + waiting ----------
+  let typingDone = null;
+  async function typeInto(el, text){
+    const reduce = opts.fast || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(reduce){ el.textContent = text; return; }
+    el.classList.add("typing"); let i = 0; let skip = false;
+    typingDone = () => { skip = true; };
+    const kd = e => { if((e.key === "Enter" || e.key === " ") && ov.hidden){ e.preventDefault(); skip = true; } };
+    document.addEventListener("keydown", kd);
+    while(i < text.length && !skip && !dead){ i = Math.min(text.length, i + 2); el.textContent = text.slice(0, i); await sleep(16); }
+    document.removeEventListener("keydown", kd);
+    el.textContent = text; el.classList.remove("typing"); typingDone = null;
+  }
+  function waitNext(o = {}){
+    return new Promise(res => {
+      let done = false, pd = null, tm = null;
+      nextBtn.hidden = !!o.hideBtn; nextBtn.textContent = o.label || "Davom etish";
+      const go = () => { if(done) return; done = true; cleanup(); if(!dead) res(); };
+      const kd = e => { if((e.key === "Enter" || e.key === " ") && ov.hidden){ e.preventDefault(); go(); } };
+      const down = e => { pd = { x: e.clientX, y: e.clientY, t: performance.now() }; };
+      const up = e => { if(pd && Math.hypot(e.clientX - pd.x, e.clientY - pd.y) < 8 && performance.now() - pd.t < 600) go(); pd = null; };
+      nextBtn.onclick = go; bub.onclick = go; cap.onclick = go;
+      cv.addEventListener("pointerdown", down); cv.addEventListener("pointerup", up);
+      document.addEventListener("keydown", kd);
+      if(o.until) o.until.then(() => { tm = setTimeout(go, 300); });
+      if(!opts.fast && !o.until) setTimeout(() => { if(!done) nextBtn.focus({ preventScroll: true }); }, 30);
+      function cleanup(){ nextBtn.hidden = true; nextBtn.onclick = null; bub.onclick = null; cap.onclick = null; cv.removeEventListener("pointerdown", down); cv.removeEventListener("pointerup", up); document.removeEventListener("keydown", kd); clearTimeout(tm); }
+    });
+  }
+  function waitChoice(choices, timer){
+    return new Promise(res => {
+      let tId = null, done = false;
+      const t = timer ? Math.round(timer * (S.meters.bosim >= 70 ? .8 : 1) * (1 + S.malaka * .1)) : 0;
+      chEl.hidden = false;
+      chEl.innerHTML = (t ? `<div class="tml"><span>Vaqt cheklangan</span><span class="tsec">${t} s</span></div><div class="tm"><i></i></div>` : `<div class="chh">Qaroringiz?</div>`) +
+        `<div class="ops n${choices.length}">${choices.map((c, i) => `<button class="op" data-i="${i}"><i>${String.fromCharCode(65 + i)}</i><span>${esc(c.text)}</span></button>`).join("")}</div>`;
+      updateInset();
+      const fin = (i, timeout) => { done = true; clearInterval(tId); document.removeEventListener("keydown", kd); chEl.hidden = true; chEl.innerHTML = ""; updateInset(); res({ i, timeout }); };
+      const pick = i => { if(done || dead) return; fin(i, false); };
+      chEl.querySelectorAll(".op").forEach(b => b.onclick = () => pick(+b.dataset.i));
+      const kd = e => { const n = parseInt(e.key, 10); if(ov.hidden && n >= 1 && n <= choices.length){ pick(n - 1); } };
+      document.addEventListener("keydown", kd);
+      if(!opts.fast) chEl.querySelector(".op").focus({ preventScroll: true });
+      if(t){
+        const t0 = performance.now(); const bar = chEl.querySelector(".tm i"), sec = chEl.querySelector(".tsec");
+        tId = setInterval(() => {
+          const k = (performance.now() - t0) / 1000 / t; bar.style.transform = `scaleX(${Math.max(0, 1 - k)})`; sec.textContent = Math.max(0, Math.ceil(t * (1 - k))) + " s";
+          if(k >= 1 && !done) fin(choices.length - 1, true);
+        }, 100);
+      }
+    });
+  }
+  function syncVars(){
+    const vs = story.variablesState;
+    vs["yil"] = Math.floor(S.qi / 4) + 1; vs["chorak"] = S.qi % 4 + 1; vs["budjet"] = Math.round(S.budget);
+    vs["ishonch"] = Math.round(trust(S)); vs["viloyat_ish"] = Math.round(S.meters.viloyat); vs["halollik"] = Math.round(S.meters.halol); vs["ayol"] = !!S.ayol;
+    const L = S.life, E = S.econ, mo = S.m % 12; ensurePrices();
+    vs["naqd"] = Math.round(L.cash); vs["boylik"] = Math.round(netWorth(L)); vs["jamgarma"] = Math.round(liquid(L)); vs["uy_turi"] = L.uy || "kv"; vs["chekadi"] = !!L.smoke; vs["grant"] = !!L.grant;
+    vs["k_bekzod"] = !!(S.kont && S.kont.b); vs["k_sevara"] = !!(S.kont && S.kont.s); vs["k_summa"] = S.kont ? S.kont.sum : 0;
+    const fc = winterForecast(E, S.m); vs["p_iliq"] = Math.round(fc.mild * 100); vs["p_odatiy"] = Math.round(fc.normal * 100); vs["p_qattiq"] = Math.round(fc.harsh * 100);
+    vs["komir_t"] = Math.round(E.komir); vs["komir_narx"] = Math.round(komirPrice(mo) * 1000); vs["komir_narx_t"] = somFmt(komirPrice(mo) * 1000);
+    vs["kart_narx"] = Math.round(E.price.kartoshka); vs["piyoz_narx"] = Math.round(E.price.piyoz); vs["ombor_k"] = Math.round(E.ombor.kartoshka); vs["ombor_p"] = Math.round(E.ombor.piyoz);
+    const [vn, vm] = vadaNow(); vs["vada_natija"] = vn; vs["vada_matn"] = vm;
+    vs["ish_ogir"] = Math.round(S.overwork || 0); vs["kech_keldi"] = !!S.firstLate; vs["majburiy"] = Math.round(mandYear(Math.floor(S.m / 12)) * 10) / 10;
+    vs["toy_tur"] = S.flags.toy || ""; const ar = S.arrive || 1110; vs["kech_vaqt"] = `${Math.floor(ar / 60)}:${String(Math.floor(ar % 60)).padStart(2, "0")}`; vs["kech_soni"] = S.lateStreak || 0; vs["jazo"] = S.curJazo || 0; vs["jazo_sabab"] = S.jazoWhy.slice(-3).join("; ");
+  }
+  // one line: narration in the caption, a character in a bubble above their head (and their own voice)
+  async function sayLine(L){
+    const T = L.tags; const w0 = resolveWho(T.who); const who = w0 && CHARS[w0] ? w0 : null;
+    voice.stop();
+    if(!who){
+      hideBubble(); cap.hidden = false; capP.textContent = ""; updateInset();
+      if(isRoom() && room().shotKey() === "who") room().shot("wide", null, 1.2);
+      hist.push({ n: "", t: L.text });
+      const vp = voice.say(L.text, vinfo(null));
+      await typeInto(capP, L.text);
+      return { vp, id: null };
+    }
+    cap.hidden = true; updateInset();
+    const c = CHARS[who]; const mood = moodP(T.mood);
+    let id = who, cls = "m-" + mood, role = c.r;
+    const phone = kindNow === "qongiroq" && who !== "nodira";
+    if(isRoom()){
+      const RM = room();
+      if(phone && mode === "office"){
+        if(caller !== who){ caller = who; O.ring(false); O.phonePose(true); O.tvCall(W.portrait(c.spec, mood), c.n, c.r); }
+        id = "tv"; cls += " call"; role = "Video qo'ng'iroq · " + c.r; O.lookAll("tv"); O.shot("tv", null, 1.0);
+      } else {
+        if(!RM.has(who)){ const fam = mode === "home" ? famSeat(who) : null; const pr = RM.enter(who, c.spec, fam ? fam[0] : null, fam ? fam[1] : 1); RM.shot("wide", null, 1.0); await Promise.race([pr, sleep(opts.fast ? 0 : 3600)]); }
+        RM.mood(who, mood); RM.lookAll(who); RM.shot("who", who, 1.0);
+      }
+    } else if(mode === "field"){
+      if(phone){ id = "hokim"; cls += " call"; role = "Telefonda · " + c.r; W.stageActor("hokim", meSpec()); }
+      else W.stageActor(who, c.spec, mood);
+    }
+    hist.push({ n: c.n, t: L.text });
+    showBubble(id, c.n, role, cls);
+    setTalk(id === "tv" ? null : id, true);
+    const vp = voice.say(L.text, vinfo(who));
+    await typeInto(bubTx, L.text);
+    const talkEnd = Promise.race([vp.then(ok => ok ? 0 : sleep(opts.fast ? 0 : Math.min(3500, L.text.length * 30))), sleep(60000)]);
+    talkEnd.then(() => setTalk(id === "tv" ? null : id, false));
+    return { vp, id };
+  }
+  async function hokimSays(text, timeout){
+    cap.hidden = true; updateInset(); voice.stop();
+    if(isRoom()){ room().lookAll("hokim"); room().shot("who", "hokim", .9); }
+    else if(mode === "field") W.stageActor("hokim", meSpec());
+    hist.push({ n: "Siz", t: text });
+    showBubble("hokim", "Siz", "Tuman hokimi", "me");
+    if(timeout) bub.querySelector(".nm span").textContent = "Vaqt tugadi · qaror sizsiz qabul qilindi";
+    setTalk("hokim", true);
+    const vp = voice.say(text, vinfo("hokim"));
+    await typeInto(bubTx, text);
+    const min = sleep(opts.fast ? 0 : 1100);
+    await waitNext({ until: Promise.all([vp, min]) });
+    voice.stop(); setTalk("hokim", false);
+  }
+  const batchLines = () => { const out = []; while(story.canContinue){ pending = []; const text = story.Continue().trim(); out.push({ text, tags: parseTags(story.currentTags), ev: pending }); } return out; };
+  // run one knot (or newspaper)
+  async function runKnot(knot){
+    if(dead) throw new Error("closed");
+    syncVars();
+    story.ChoosePathString(knot);
+    W.clearCrowds();
+    let lines = batchLines();
+    const head = lines.find(l => l.tags.kind) || { tags: {} };
+    const kind = head.tags.kind || "masala"; kindNow = kind; caseTitle = head.tags.title || ""; caller = null;
+    if(kind === "yangilik"){ caseEl.hidden = true; await setMode("town"); return newsModal(lines); }
+    const field = FIELD.has(kind);
+    let defB = null, visId = null;
+    clearCards(); hist = [];
+    const loc0 = head.tags.cam || "hokimiyat";
+    if(kind === "uy"){
+      await setMode("home"); setupHomeCast(); Hm.shot("wide", null, .01); curDoc = null;
+    } else if(field){
+      await setMode("field", loc0 === "qabul" ? "hokimiyat" : loc0);
+      W.stageActor("hokim", meSpec());
+      if(lines.some(l => l.tags.who === "nodira")) W.stageActor("nodira", CHARS.nodira.spec);
+      if(kind === "oila" && lines.some(l => l.tags.who === "turmush")){ const sp = resolveWho("turmush"); W.stageActor(sp, CHARS[sp].spec); }
+      curDoc = null;
+    } else {
+      await setMode("office");
+      O.leaveGuests(); O.phonePose(false);
+      O.tvLive(["qabul", "hokimiyat"].includes(loc0) ? "tuman" : loc0);
+      const vis = VWHO[knot];
+      // receptions have no paper: the visitor tells the problem himself
+      curDoc = DOCK.has(kind) && kind !== "qabul" ? buildDoc(knot, kind, head, lines) : null;
+      O.setDoc(curDoc);
+      if(vis && kind !== "qongiroq"){ visId = vis; O.enter(vis, CHARS[vis].spec); O.shot("wide", null, 1.1); }
+      else if(kind === "qongiroq"){ O.ring(true); O.shot("who", "hokim", 1.0); }
+      else O.shot(curDoc ? "desk" : "wide", null, 1.2);
+    }
+    setCase(kind, head.tags.title);
+    let lineNo = 0;
+    try {
+      while(true){
+        for(let li = 0; li < lines.length; li++){
+          const L = lines[li];
+          if(L.tags.kind && L.tags.kind !== kindNow){ kindNow = L.tags.kind; setCase(kindNow, L.tags.title || caseTitle); if(kindNow === "qongiroq" && mode === "office"){ O.ring(true); caller = null; } }
+          if(L.tags.cam && L !== head){ const c = L.tags.cam; if(mode === "office") O.tvLive(["qabul", "hokimiyat"].includes(c) ? "tuman" : c); else if(mode === "field") W.stage(c === "qabul" ? "hokimiyat" : c); }
+          if(!L.text){ applyEvents(splitDef(L.ev, defB)); if(L.tags.karta) showCard(L.tags.karta); continue; }
+          const r = await sayLine(L);
+          applyEvents(splitDef(L.ev, defB));
+          if(L.tags.karta) showCard(L.tags.karta);
+          if(li < lines.length - 1 || !story.currentChoices.length) await waitNext({ label: li < lines.length - 1 || story.currentChoices.length ? "Davom etish" : "Keyingisi" });
+          voice.stop(); lineNo++;
+        }
+        if(!story.currentChoices.length) break;
+        const timer = +([...lines].reverse().find(l => l.tags.timer)?.tags.timer || 0);
+        const ch = story.currentChoices;
+        lineNo++;
+        const { i, timeout } = await waitChoice(ch, timer);
+        if(timeout){ S.meters.bosim = clamp(S.meters.bosim + 5); drawTop(); flash("Vaqt tugadi: qaror sizsiz qabul qilindi"); }
+        S.log.push({ q: S.qi, k: knot, t: ch[i].text });
+        // a citizen's problem is not solved on the spot: the order is carried out later, and the result comes at the end of the month
+        if(kindNow === "qabul" && !defB) defB = { t: caseTitle, who: visId ? CHARS[visId].n : "", opt: ch[i].text, ev: [], keyin: false, spent: false };
+        story.ChooseChoiceIndex(i);
+        await hokimSays(ch[i].text, timeout);
+        lines = batchLines();
+      }
+    } finally {
+      voice.stop(); hideBubble(); cap.hidden = true; chEl.hidden = true; updateInset();
+      O.ring(false); O.phonePose(false); if(mode === "office"){ O.tvLive("tuman"); O.setDoc(null); } if(mode === "home") Hm.leaveGuests();
+      ["hokim", "nodira", caller].forEach(id => id && setTalk(id, false));
+      caseEl.hidden = true; curDoc = null; clearCards();
+      if(defB && defB.ev.length){
+        const p1 = defB.keyin ? 1 : Math.min(.97, (defB.spent ? .85 : .62) + (S.ijro || 0));
+        // half of the reception orders the hokim checks himself a month later, in the visitor's mahalla
+        if(!defB.keyin && visId && CHARS[visId] && rnd() < .5){ const MH = ["navbahor", "shorkol", "oqsoy", "bogishamol", "yangiobod", "dostlik", "guliston", "mustaqillik", "kokterak", "bunyodkor", "tinchlik", "paxtakor", "yangihayot", "chinor", "olmazor", "qorasuv"]; nazorat(defB.t, defB.opt, visId, MH[(knot.length * 7 + S.m) % MH.length], "qabul_" + knot, defB.ev, defB.spent ? .85 : .62, defB.ev.find(x => x[0] === "g")?.[1][0]); }
+        else defer(defB.t, defB.who, defB.opt, defB.ev, { p: p1 });
+      }
+      if(!dead && mode === "office" && visId && O.has(visId)){ O.shot("wide", null, .8); await Promise.race([O.leaveGuests(), sleep(opts.fast ? 50 : 2600)]); }
+    }
+  }
+  function splitDef(evs, B){
+    if(!B || !evs || !evs.length) return evs;
+    const now = [];
+    for(const x of evs){ if(x[0] === "pul" && x[1][0] < 0) B.spent = true; if(x[0] === "keyin") B.keyin = true; if(isLater(x)) B.ev.push(x); else now.push(x); }
+    return now;
+  }
+  function flash(msg){ const d = document.createElement("div"); d.className = "flashmsg"; d.textContent = msg; root.appendChild(d); setTimeout(() => d.remove(), 2500); }
+  async function docModal(){
+    if(!curDoc) return; const d = curDoc; const [kn, kc] = DOC_KIND[d.kind] || DOC_KIND.masala;
+    const md = modal(`<div class="docm" style="--kc:${kc}"><small class="dhd">O'zbekiston Respublikasi · Bog'iston tumani hokimligi</small><div class="dk"><span>${esc(kn)}</span><small>${esc(d.date)}</small></div><h2>${esc(d.title)}</h2><ul>${d.lines.map(l => `<li>${esc(l)}</li>`).join("")}</ul><p class="sub">${esc(d.foot)}</p></div><div class="acts"><button class="mbtn pri" data-v="1">Yopish</button></div>`, "doc");
+    if(mode === "office") O.shot("desk", null, .8);
+    await btnWait(md, "[data-v]"); closeModal();
+  }
+  async function histModal(){
+    const md = modal(`<h2>Suhbat tarixi</h2><p class="sub">${esc(caseTitle || "Joriy masala")}</p><div class="hist">${hist.length ? hist.map(h => `<p>${h.n ? `<b>${esc(h.n)}:</b> ` : ""}${esc(h.t)}</p>`).join("") : "<p>Hozircha bo'sh.</p>"}</div><div class="acts"><button class="mbtn pri" data-v="1">Yopish</button></div>`);
+    await btnWait(md, "[data-v]"); closeModal();
+  }
+  function currentPlan(){ const p = PLAN[S.qi]; return typeof p === "function" ? p({ buyruq: V("buyruq"), sotildi: V("sotildi") }) : (p || []); }
+
+  // ---------- modals ----------
+  function modal(html, cls = ""){ ov.hidden = false; ov.innerHTML = `<div class="md ${cls}">${html}</div>`; return ov.firstElementChild; }
+  function closeModal(){ ov.hidden = true; ov.innerHTML = ""; }
+  function btnWait(el, sel){ return new Promise(res => { el.querySelectorAll(sel).forEach(b => b.onclick = () => res(b.dataset.v)); const f = el.querySelector(sel); if(f) f.focus(); }); }
+  async function newsModal(lines){
+    const head = lines[0];
+    if(head.tags.cam) W.focus(head.tags.cam);
+    voice.say((head.tags.title || head.text), vinfo(null));
+    const body = (head.tags.title ? lines : lines.slice(1)).filter(l => l.text);
+    const all = lines.flatMap(l => l.ev);
+    const md = modal(`<div class="mast"><span>«Bog'iston haqiqati»</span><span>${2027 + Math.floor(S.qi / 4)}-yil</span></div><h2>${esc(head.tags.title || head.text)}</h2>${body.map(l => `<p>${esc(l.text)}</p>`).join("")}<div class="fx" style="margin-left:0"></div><div class="acts"><button class="mbtn pri" data-v="1">Davom etish</button></div>`, "news");
+    await sleep(500);
+    applyEvents(all, md.querySelector(".fx"));
+    await btnWait(md, "[data-v]"); voice.stop(); closeModal();
+  }
+  async function quarterReport(){
+    const y = 2027 + Math.floor(S.qi / 4), q = S.qi % 4, yr = Math.floor(S.qi / 4);
+    const items = currentPlan();
+    const nv = items.filter(k => VWHO[k]).length, nm = items.filter(k => !VWHO[k] && k !== "k_kengash").length;
+    const I = S.ind, load = I.oquvchi / I.orin;
+    const md = modal(`${q === 0 ? `<div class="yr">${yr + 1}-YIL · ${STAJ[yr].toUpperCase()}</div>` : ""}<h2>${y}-yil, ${q + 1}-chorak</h2>
+      <p class="sub">${q === 0 ? `Yangi yil budjeti: ${BUDGET_YEAR[yr]} mlrd so'm. Shundan taxminan ${f1(mandYear(yr))} mlrd majburiy xarajatlarga ketadi (kommunal to'lovlar, oshxonalar, yo'l, obodonlashtirish, avariyalar): qarorlar uchun ${f1(BUDGET_YEAR[yr] - mandYear(yr))} mlrd qoladi. ` : ""}${yr >= 2 ? "Endi qarorlar vaqt bilan cheklangan. " : ""}Bu chorakda: ${nv ? nv + " ta fuqaro qabuli" : "qabul yo'q"}${nm ? `, ${nm} ta katta masala` : ""}.</p>
+      <div class="kp"><div><small>Aholi</small><b>${fmt(I.aholi)}</b></div><div><small>Bog'cha qamrovi</small><b>${f1(I.mtt)}%</b></div><div><small>Maktab yuklamasi</small><b>${load.toFixed(2)}x</b></div><div><small>Ishsizlik</small><b>${f1(I.ishsiz)}%</b></div><div><small>Budjet qoldig'i</small><b>${f1(S.budget)} mlrd</b></div><div><small>Aholi ishonchi</small><b>${Math.round(trust(S))}</b></div></div>
+      <p class="note">Maslahat: qaror oldidan yuqoridagi «Tuman» tugmasini bosib, ma'lumotlarga qarang. Xaritani sichqoncha yoki barmoq bilan aylantirish mumkin.</p>
+      <div class="acts"><button class="mbtn pri" data-v="1">Chorakni boshlash</button></div>`, "rep");
+    await btnWait(md, "[data-v]"); closeModal();
+  }
+  async function restModal(){
+    const md = modal(`<h2>Chorak yakunlandi</h2><p class="sub">Bosim: ${Math.round(S.meters.bosim)}/100. Bosim 70 dan oshsa, qaror vaqti qisqaradi, 100 ga yetsa, majburiy dam olasiz.</p>
+      <div class="rest">
+        <button class="op" data-v="oila"><i>A</i><span><b>Oila bilan kechki ovqat.</b> Bosim −8</span></button>
+        <button class="op" data-v="sport"><i>B</i><span><b>Sport va sayr.</b> Bosim −6, keyingi chorakda bosim sekinroq o'sadi</span></button>
+        <button class="op" data-v="ish"><i>C</i><span><b>Shanba-yakshanba ham ishlayman.</b> Viloyat ishonchi +3, bosim +5</span></button>
+      </div>`);
+    const v = await btnWait(md, "[data-v]"); closeModal();
+    if(v === "oila") S.meters.bosim = clamp(S.meters.bosim - 8);
+    if(v === "sport"){ S.meters.bosim = clamp(S.meters.bosim - 6); S.sport = true; }
+    if(v === "ish"){ S.meters.bosim = clamp(S.meters.bosim + 5); S.meters.viloyat = clamp(S.meters.viloyat + 3); }
+    drawTop();
+  }
+  async function quiz(){
+    const yr = Math.floor(S.qi / 4);
+    const ids = S.cards.filter(id => S.cardYear[id] === yr && CARDS[id].q).slice(-3);
+    if(ids.length < 2) return;
+    let ok = 0;
+    for(let n = 0; n < ids.length; n++){
+      const c = CARDS[ids[n]], q = c.q; const order = [0, 1, 2].sort(() => Math.random() - .5);
+      const md = modal(`<div class="yr">MALAKA OSHIRISH · ${n + 1}/${ids.length}</div><h2>${esc(q.s)}</h2><div class="ops quiz">${order.map((o, i) => `<button class="op" data-v="${o}"><i>${String.fromCharCode(65 + i)}</i><span>${esc(q.o[o])}</span></button>`).join("")}</div><p class="res"></p><div class="acts"></div>`);
+      const v = +(await btnWait(md, "[data-v]"));
+      md.querySelectorAll(".op").forEach(b => { b.disabled = true; if(+b.dataset.v === q.a) b.classList.add("ok"); else if(+b.dataset.v === v) b.classList.add("no"); });
+      if(v === q.a) ok++;
+      md.querySelector(".res").innerHTML = `${v === q.a ? "<b>To'g'ri.</b> " : "<b>Noto'g'ri.</b> "}${esc(c.x)}`;
+      md.querySelector(".acts").innerHTML = `<button class="mbtn pri" data-v="n">Keyingi</button>`;
+      await btnWait(md, '[data-v="n"]');
+    }
+    const up = ok >= Math.ceil(ids.length * .66) && S.malaka < 3;
+    if(up) S.malaka++;
+    S.meters.bosim = clamp(S.meters.bosim - ok * 2);
+    const md = modal(`<h2>Malaka oshirish: ${ok}/${ids.length}</h2><p>${up ? `Malaka darajangiz oshdi (${S.malaka}/3): endi qaror vaqti 10% uzoqroq.` : "Bu safar malaka oshmadi. Daftardagi kartalarni qayta o'qing."}</p><div class="acts"><button class="mbtn pri" data-v="1">Davom etish</button></div>`);
+    await btnWait(md, "[data-v]"); closeModal(); drawTop();
+  }
+  async function notes(){
+    const md = modal(`<h2>Bilim daftari</h2><p class="sub">${S.cards.length} ta karta to'plandi. Yil oxirida ulardan savollar beriladi.</p>${S.cards.length ? S.cards.map(id => { const c = CARDS[id]; return `<div class="card" style="margin-left:0"><b>${esc(c.t)}</b>${esc(c.x)}${c.src ? `<br><a href="${esc(c.src[1])}" target="_blank" rel="noopener">Manba: ${esc(c.src[0])}</a>` : ""}</div>`; }).join("") : "<p>Hali kartalar yo'q. Qaror qabul qilganingizda «Bilasizmi?» kartalari shu yerga yig'iladi.</p>"}<div class="acts"><button class="mbtn pri" data-v="1">Yopish</button></div>`);
+    await btnWait(md, "[data-v]"); closeModal();
+  }
+
+  // ---------- simulation tick ----------
+  function tick(){
+    const I = S.ind; S.prev = { ...I };
+    const y = 2027 + Math.floor(S.qi / 4);
+    const rate = 20.1 - .45 * (y - 2027);
+    const b = I.aholi * rate / 1000 / 4, dth = I.aholi * 4.7 / 1000 / 4, mig = -I.aholi * (.0012 + Math.max(0, I.ishsiz - 5) * .0006) / 4;
+    I.aholi += b - dth + mig; S.yb += b;
+    I.mtt = clamp(I.mtt + .18); I.oquvchi *= y < 2030 ? 1.005 : 1.003;
+    I.yol = clamp(I.yol + .3); I.ishsiz = clamp(I.ishsiz - .04, 1.5, 15); I.kambag = clamp(I.kambag - .07, 1, 20);
+    I.migr = Math.round(I.migr * (I.ishsiz > 5 ? 1.01 : .99));
+    if(S.qi % 4 === 3){ S.births[y] = Math.round(S.yb); S.yb = 0; }
+    const yr = Math.floor(S.qi / 4); const base = (yr >= 2 ? 9 : 6) * (S.sport ? .5 : 1); S.sport = false;
+    S.meters.bosim = clamp(S.meters.bosim + base); S.maxBosim = Math.max(S.maxBosim, S.meters.bosim);
+    if(S.budget < 0){ S.meters.viloyat = clamp(S.meters.viloyat - 5); flash("Budjet kamomadi: viloyat ishonchi −5"); }
+    // trust slowly regresses to 50
+    GROUPS.forEach(g => { S.groups[g.k] += (50 - S.groups[g.k]) * .03; });
+  }
+  // the month's weather: seeded by the month (a reload gives the same sky), shaped by the season
+  function wxFor(m){
+    const r = ((m * 2654435761) >>> 0) % 1000 / 1000, mo = m % 12;
+    const T = { 11: [["snow", .5], ["fog", .18], ["cloudy", .17]], 0: [["snow", .62], ["fog", .15], ["cloudy", .13]], 1: [["snow", .45], ["rain", .15], ["cloudy", .2]],
+      2: [["rain", .38], ["cloudy", .22]], 3: [["rain", .42], ["cloudy", .2]], 4: [["rain", .25], ["cloudy", .15]],
+      5: [["rain", .06]], 6: [["rain", .04]], 7: [["rain", .05], ["cloudy", .08]],
+      8: [["rain", .15], ["cloudy", .2]], 9: [["rain", .3], ["cloudy", .25], ["fog", .1]], 10: [["rain", .32], ["fog", .18], ["cloudy", .22]] }[mo];
+    let acc = 0; for(const [k, p] of T){ acc += p; if(r < acc) return k; } return null;
+  }
+  // New Year promises: judged a year later by the indicator they name
+  const VADA = { yol: { t: "12 ta ko'cha asfaltlanadi", good: d => d <= -1.5 }, mtt: { t: "bog'cha navbati qisqaradi", good: d => d >= 2 }, ishsiz: { t: "ishsizlik kamayadi", good: d => d <= -.3 }, suv: { t: "suvsiz mahallalarga suv keladi", good: d => d >= 2 } };
+  function vadaNow(){
+    const v = S.vada; if(!v || !VADA[v.k] || S.m - v.m < 11) return ["", v && VADA[v.k] ? VADA[v.k].t : ""];
+    return [VADA[v.k].good(S.ind[v.k] - v.base) ? "bajarildi" : "bajarilmadi", VADA[v.k].t];
+  }
+  const WX_TXT = { snow: "qor yog'yapti", rain: "yomg'ir", fog: "tuman", cloudy: "bulutli" };
+  function seasonFor(qi){ return ["winter", "spring", "summer", "autumn"][qi % 4]; }
+  function applyWorld(){
+    const sea = seasonOfMonth(S.m % 12); W.setSeason(sea); W.setTime("day"); O.setSeason(sea); O.setTOD("day"); W.setSmoke(S.world.smoke !== false);
+    W.setWeather(wxFor(S.m)); W.setArcha(S.m % 12 === 11 || S.m % 12 === 0); W.setSchoolBuses(S.flags.maktab_avtobus ? 3 : 0);
+    W.setExtraTraffic((S.sites.yangi_bozor && S.sites.yangi_bozor.stage === "done" ? 8 : 0) + (S.sites.shifoxona && S.sites.shifoxona.stage === "done" ? 5 : 0));
+    for(const [joy, s] of Object.entries(S.sites)) W.setSite(joy, s.stage, s.kind);
+    S.life.uy = S.life.uy || "kv"; W.setHome(S.life.uy); Hm.setStyle(S.life.uy);
+  }
+
+  // ---------- personal life & economy events from the story ----------
+  // thousands of so'm as words: 860 -> "860 ming so'm", 1150 -> "1 million 150 ming so'm"
+  function somFmt(th){ th = Math.round(th / 10) * 10; const mln = Math.floor(th / 1000), k = th % 1000; return (mln ? mln + " million" + (k ? " " : " so'm") : "") + (k ? k + " ming so'm" : ""); }
+  function ensurePrices(){ const E = S.econ; for(const g in GOODS) if(!E.price[g]) E.price[g] = goodPriceNow(g); }
+  function goodPriceNow(g){ return goodPrice(S.econ, g, S.m); }
+  function addFault(why){ const lv = fault(S, why); S.jazoWhy.push(why); if(S.jazoWhy.length > 6) S.jazoWhy.shift(); if(lv) S.pendJazo = Math.max(S.pendJazo, lv); flash("Intizom: ogohlantirish bali (" + why + ")"); drawTop(); }
+  const liquid = L => Math.max(0, L.cash) + L.dep + L.usd + L.gold;
+  function life(n, a, chips){
+    const L = S.life;
+    switch(n){
+      case "hamyon": if(a[0]){ L.cash += a[0]; chips.push(["Hamyon", a[0], sgn(a[0]) + " mln"]); } return true;
+      case "uyi": { L.uy = a[0]; L.uyM = S.m; Hm.setStyle(L.uy); W.setHome(L.uy); chips.push([a[0] === "hovli" ? "Hovliga ko'chdingiz" : "Kvartira remont qilindi", 1, ""]); return true; }
+      case "ipoteka": { const P = a[0], r = .015, n = 240; L.ipo = P; L.ipoPay = Math.round(P * r / (1 - Math.pow(1 + r, -n)) * 100) / 100; chips.push(["Ipoteka", -1, `oyiga ${f1(L.ipoPay)} mln`]); return true; }
+      case "_bet": chips.push([a[0] ? "Stavka yutdi" : "Stavka yutqazdi", a[0] ? 1 : -1, (a[0] ? "+" + f1(a[1] * .9) : "−" + f1(a[1])) + " mln"]); return true;
+      case "baxt": L.happy = clamp(L.happy + a[0]); chips.push(["Oila baxti", a[0], sgn(a[0])]); return true;
+      case "sogliq": L.health = clamp(L.health + a[0]); chips.push(["Sog'liq", a[0], sgn(a[0])]); return true;
+      case "odat": { const [k, v] = a;
+        if(k === "chekish"){ const was = L.smoke; L.smoke = v > 0; if(v > 0 && !was) L.smokeM = S.m; if(was !== L.smoke) chips.push([v > 0 ? "Chekish boshlandi" : "Chekish tashlandi", v > 0 ? -1 : 1, v > 0 ? "−0,75 mln/oy" : "+0,75 mln/oy"]); }
+        else if(k === "ichish"){ L.drink += v; chips.push(["Ichkilik", -1, "+" + v + " qadah"]); }
+        else if(k === "qimor"){ L.gamble = clamp(L.gamble + v); chips.push(["Qimorga moyillik", -v, sgn(v)]); }
+        else if(k === "sport"){ L.sport = true; chips.push(["Sport", 1, "har kuni"]); }
+        return true; }
+      case "intizom": for(let i = 0; i < a[0]; i++) addFault(caseTitle || "tartib buzilishi"); return true;
+      case "xazina": L.cash += a[0]; if(L.taken <= 0) L.takenM = S.m; L.taken += a[0]; chips.push(["Budjetdan olindi", -1, "+" + f1(a[0]) + " mln"]); return true;
+      case "pora": L.pora = (L.pora || 0) + a[0]; return true;
+      case "invest": { const [k, v] = a; const amt = Math.max(0, Math.min(v, L.cash)); if(amt <= 0) return true; L.cash -= amt;
+        if(k === "pir"){ L.pir += amt; L.pirM = 0; L.pirLife = 3 + Math.floor(rnd() * 4); } else L[k] = (L[k] || 0) + amt;
+        chips.push([k === "pir" ? "«Loyiha»ga qo'yildi" : ASSETS[k].t, 0, f1(amt) + " mln"]); return true; }
+      case "qarz": L.debt += a[0]; L.cash += a[0]; chips.push(["Kredit", -1, "+" + f1(a[0]) + " mln qarz"]); return true;
+      case "tolov": L.rec.push({ t: a[0], v: a[1], n: a[2] }); chips.push([a[0], -1, f1(a[1]) + " mln/oy"]); return true;
+      case "rejim": L.rule = a[0]; return true;
+      case "ochish": { const k = a[0]; S.flags[k] = true; if(k === "bukmeker") L.bukmeker = true; if(k === "bukmeker_yop") L.bukmeker = false; if(k === "repetitor") L.tutor = true; if(k.startsWith("toy_")) S.flags.toy = k.slice(4); if(k === "eksport") S.econ.eksport = true; return true; }
+      case "toy": { const t = S.flags.toy || "kichik"; const cost = t === "katta" ? 140 : t === "homiy" ? 40 : 50; L.cash -= cost; if(t === "homiy") L.pora = (L.pora || 0) + 100; chips.push(["To'y xarajati", -1, "−" + cost + " mln"]); return true; }
+      case "komir_gacha": { const need = Math.max(0, a[0] - S.econ.komir); if(need > 0){ const r = buyKomir(S, need); if(r.ok) chips.push(["Ko'mir", 0, "+" + fmt(need) + " t, " + f1(-r.mlrd) + " mlrd"]); } return true; }
+      case "zaxira": { const r = trade(S, a[0], a[1], "buy"); if(r.ok) chips.push([GOODS[a[0]].t + " zaxiraga", 0, "+" + fmt(r.t) + " t, −" + f1(-r.mlrd) + " mlrd"]); return true; }
+      case "sotish": { for(const g in GOODS){ const r = trade(S, g, S.econ.ombor[g], a[1]); if(r.ok){ chips.push([GOODS[g].t + (a[1] === "export" ? " eksportga" : " bozorga"), 1, "+" + f1(r.mlrd) + " mlrd"]); if(r.trust){ S.groups.oila = clamp(S.groups.oila + r.trust * 2); S.groups.keksa = clamp(S.groups.keksa + r.trust * 2); chips.push(["Bozor narxi", r.trust > 0 ? 1 : -1, r.trust > 0 ? "pasaydi" : "baland qoldi"]); } } } return true; }
+      case "soliq": S.econ.koef = a[0]; return true;
+      case "majburiyat": (S.recur = S.recur || []).push({ t: a[0], v: a[1], n: a[2] }); chips.push(["Har oylik majburiyat", -1, `${f1(a[1])} mlrd × ${a[2]} oy`]); return true;
+      case "tejash": S.econ.tejash = a[0]; chips.push(["Tejash rejimi", 0, `${a[0]} oy`]); return true;
+      case "ijro": S.ijro = Math.max(-.2, Math.min(.25, (S.ijro || 0) + a[0])); chips.push(["Ijro intizomi", a[0] > 0 ? 1 : -1, a[0] > 0 ? "kuchaydi" : "susaydi"]); return true;
+      case "vada_ber": S.vada = a[0] ? { k: a[0], m: S.m, base: S.ind[a[0]] } : null; if(a[0]) chips.push(["Va'da berildi", 0, VADA[a[0]].t]); return true;
+    }
+    return false;
+  }
+  // ---------- month plan ----------
+  function monthItems(){
+    const items = currentPlan(); const n = items.length, mi = S.m % 3;
+    const sizes = [0, 1, 2].map(i => Math.floor(n / 3) + (i < n % 3 ? 1 : 0));
+    const st = sizes.slice(0, mi).reduce((x, y) => x + y, 0); return items.slice(st, st + sizes[mi]);
+  }
+  function econItems(){
+    if(S.life.out) return []; const mo = S.m % 12, out = [];
+    if(mo === 8) out.push("e_komir");
+    if(mo === 9) out.push("e_zaxira");
+    if(mo === 2 && S.m >= 12 && S.econ.ombor.kartoshka + S.econ.ombor.piyoz > 50) out.push("e_zaxira_sot");
+    if(S.m === 19) out.push("e_eksport");
+    const NEW = { 4: "k_kompyuter", 8: "t_maktab_avtobus", 9: "l_bozor", 10: "c_dacha", 12: "l_lunapark", 13: "o_orinbosar1", 14: "s_navroz", 15: "c_intervyu", 17: "s_aquapark", 20: "o_orinbosar2", 21: "l_oybarchin", 26: "l_shifoxona", 27: "c_konsert", 28: "k_tender_maktab", 32: "s_qovun", 34: "c_futbol", 40: "k_avtopark", 46: "c_kredit" };
+    if(NEW[S.m]) out.push(NEW[S.m]);
+    if([7, 19, 31, 43, 55].includes(S.m)) out.push("k_majlis");
+    if(mo === 11 && S.m < 59) out.unshift("n_yangi_yil");
+    return out;
+  }
+  function afterKnot(k){
+    if(k === "m_ishdan") S.life.out = true;
+    if(k === "m_oqlanish" && S.life.out){ S.life.out = false; const comp = SALARY * S.life.outMonths; S.life.cash += comp; flash(`Lavozimga tiklandingiz: ${S.life.outMonths} oylik maosh qoplandi (+${f1(comp)} mln)`); S.life.outMonths = 0; drawTop(); }
+  }
+  function monthBanner(){
+    const d = document.createElement("div"); d.className = "hk-month";
+    const sea = seasonOfMonth(S.m % 12); const wx = wxFor(S.m); d.innerHTML = `<small>${["Qish", "Bahor", "Yoz", "Kuz"][["winter", "spring", "summer", "autumn"].indexOf(sea)]}${wx ? " · " + WX_TXT[wx] : ""}</small><b>${OY[S.m % 12]}, ${2027 + Math.floor(S.m / 12)}</b>`;
+    root.appendChild(d); setTimeout(() => d.remove(), 2600); return sleep(opts.fast ? 0 : 1200);
+  }
+  // ---------- afternoon: walking through the district ----------
+  function pickSpots(){
+    S.season = seasonOfMonth(S.m % 12); ensurePrices(); S.priceHigh = S.econ.price.piyoz > 5200 || S.econ.price.kartoshka > 5600;
+    const done = S.hotDone || (S.hotDone = {}), off = S.hotOff || (S.hotOff = {}), tl = S.tplLast || (S.tplLast = {});
+    // deadlines that ran out come first: the hokim goes back to check
+    const fol0 = (S.due || []).filter(d => d.m <= S.m && ALLFOL[d.id]).map(d => { const F = ALLFOL[d.id], v = d.ok ? F.ok : F.no; return { ...F, id: d.id, say: v.say, ops: v.ops, follow: true }; });
+    const gen = (S.due || []).filter(d => d.m <= S.m && d.gen).sort((a, b) => a.m - b.m).map(d => {
+      const G = d.gen, again = G.tries > 0, k = (d.id.length + S.m) % 3;
+      const say = d.ok ? `«${short(G.opt)}» — ${NZ_OK[k]}` : `«${short(G.opt)}» — ${again ? "Kechirgan edingiz, ikki hafta muddat ham o'tdi. " : ""}${NZ_NO[k]}`;
+      const gk = G.grp || "oila";
+      const ops = d.ok ? [["Mas'ullarga rahmat, natija tuman kanalida e'lon qilinsin", { later: true, ijro: .01, g: { [gk]: 2 } }], ["Nazoratdan olaman", { later: true, g: { [gk]: 1 } }]]
+        : [[again ? "Mas'ulni intizomiy javobgarlikka tortaman va jarima, ish uning hisobidan" : "Mas'ulga ma'muriy jarima, ish bir haftada uning hisobidan", { later: true, jarima: "Mas'ul tashkilot", ijro: again ? .03 : .02, m: { halol: 1 }, g: { [gk]: 1 } }],
+           [again ? "Yana kechiraman, yana ikki hafta" : "Kechiraman: oxirgi marta, ikki hafta muddat", { kechir: true, g: { [G.grp || "oila"]: again ? -3 : -1 }, ijro: again ? -.02 : 0 }],
+           ["Hokimlik o'zi bajaradi, xarajat keyin undiriladi (0,03 mlrd)", { pul: -.03, later: true }]];
+      return { id: d.id, t: "Nazorat: " + G.t, vaqt: 20, ico: "✓", c: "#2a5ea8", who: G.who, loc: G.loc, siteKey: G.siteKey, follow: true, genRec: d, say, ops };
+    });
+    const fol = [...fol0, ...gen].slice(0, 3);
+    const ok = ALLHOT.filter(h => { if(done[h.id] !== undefined) return false; if(h.tpl && tl[h.tpl] !== undefined && S.m - tl[h.tpl] < 4) return false; try { return h.when(S); } catch(e){ return false; } });
+    const seasonal = h => { try { return !["winter", "spring", "summer", "autumn"].every(se => h.when({ ...S, season: se })); } catch(e){ return false; } };
+    const score = h => (off[h.id] !== undefined ? 8 - Math.min(8, S.m - off[h.id]) : 0) + (h.tpl ? 4 : 0) - (seasonal(h) ? 3 : 0) + rnd() * 6;
+    ok.sort((x, y) => score(x) - score(y));
+    const pick = []; let tpls = 0, perks = 0;
+    for(const h of ok){ if(pick.length >= (fol.length >= 2 || (S.work && S.work.length >= 2) ? 2 : 3)) break; if(h.tpl && tpls >= (ok.filter(x => !x.tpl).length < 25 ? 2 : 1)) continue; if(h.tpl && pick.some(x => x.tpl === h.tpl)) continue; if(h.perk && perks >= 1) continue; pick.push(h); if(h.tpl) tpls++; if(h.perk) perks++; }
+    pick.forEach(h => { off[h.id] = S.m; });
+    return [...fol, ...pick];
+  }
+  // what a decision changes right away (money, conscience, stress) and what only shows when the order is carried out
+  const goodKo = (k, v) => ["yol", "ishsiz", "kambag", "migr"].includes(k) ? v < 0 : v > 0;
+  const isLater = ([n, a]) => (n === "g" && a[1] > 0) || (n === "m" && a[0] === "viloyat" && a[1] > 0) || (n === "ko" && goodKo(a[0], a[1]));
+  function defer(t, who, opt, ev, o = {}){
+    if(!ev.length) return;
+    S.pending = S.pending || [];
+    S.pending.push({ t, who, opt, ev, p: o.p ?? .7, due: S.m + (o.lag || 0), okT: o.okT || null, noT: o.noT || null });
+    const row = document.createElement("div"); row.className = "fxr"; row.innerHTML = `<span class="pend">Topshiriq berildi <b>natijasi keyinroq</b></span>`; fxs.appendChild(row); setTimeout(() => row.remove(), 3400);
+  }
+  function nazorat(t, opt, who, loc, siteKey, ev, p, grp){
+    S.due = S.due || [];
+    S.due.push({ id: "nz_" + siteKey + "_" + S.m, m: S.m + 1, ok: rnd() < Math.min(.95, p + (S.ijro || 0)), gen: { t, opt, who, loc, siteKey, ev, p, grp: grp || "oila", tries: 0 } });
+    const row = document.createElement("div"); row.className = "fxr"; row.innerHTML = `<span class="pend">Nazoratga olindi <b>bir oydan keyin o'zingiz tekshirasiz</b></span>`; fxs.appendChild(row); setTimeout(() => row.remove(), 3400);
+  }
+  function applyHot(e, h, opt, whoN){
+    caseTitle = h.t; const ev = [];
+    if(e.pul) ev.push(["pul", [e.pul]]);
+    for(const [k, v] of Object.entries(e.g || {})) ev.push(["g", [k, v]]);
+    for(const [k, v] of Object.entries(e.m || {})) ev.push(["m", [k, v]]);
+    for(const [k, v] of Object.entries(e.ko || {})) ev.push(["ko", [k, v]]);
+    if(e.life && e.life.cash) ev.push(["hamyon", [e.life.cash]]);
+    if(e.pora) ev.push(["pora", [e.pora]]);
+    if(e.intizom) ev.push(["intizom", [e.intizom]]);
+    if(e.komir){ const r = buyKomir(S, e.komir); if(r.ok) ev.push(["pul", [0]]); }
+    if(e.flag) S.flags[e.flag] = true;
+    if(e.due){ S.due = S.due || []; S.due.push({ id: e.due, m: S.m + 1, ok: rnd() < (ALLFOL[e.due] ? ALLFOL[e.due].p : .5) + (S.ijro || 0) }); flash("Muddat belgilandi: bir oydan keyin shu yerga qaytib tekshirasiz"); }
+    if(e.jarima) flash(e.jarima + "ga ma'muriy jarima qo'llandi, ish uning hisobidan bajariladi");
+    if(e.ijro) ev.push(["ijro", [e.ijro]]);
+    const R0 = h.genRec;
+    if(R0 && e.later && R0.gen.ev && R0.gen.ev.length) ev.push(...R0.gen.ev);
+    if(R0 && e.kechir){ S.due.push({ ...R0, m: S.m + 1, ok: rnd() < Math.min(.95, (R0.gen.p || .6) + .25 + (S.ijro || 0)), gen: { ...R0.gen, tries: (R0.gen.tries || 0) + 1 } }); flash("Kechirildi: ikki haftadan keyin yana tekshirasiz"); }
+    // emergencies, celebrations and deadline checks happen in front of the hokim; ordinary orders are carried out later
+    const now = h.must || h.perk || h.follow || e.due ? ev : ev.filter(x => !isLater(x)), later = now === ev ? [] : ev.filter(isLater);
+    applyEvents(now);
+    // an order to a responsible body: the hokim comes back in a month to check it (fine or forgive)
+    const p0 = e.pul < 0 ? .85 : .62;
+    if(!h.follow && !e.due && (e.nz || (later.length && !h.perk && rnd() < .65))){ nazorat(h.t, opt, h.who, h.loc, h.siteKey || h.id, later, p0, later.find(x => x[0] === "g")?.[1][0]); }
+    else defer(h.t, whoN, opt, later, { p: p0, lag: e.pul <= -.1 ? 1 : 0 });
+  }
+  async function inspect(h){
+    const inl = typeof h.who !== "string"; const c = inl ? h.who : CHARS[h.who]; const wid = inl ? "hot_" + h.id.replace(/_tek$/, "") : h.who;
+    const st = h.site; const [nx, nz] = st.npc;
+    W.npc(wid, c.spec, nx, nz, st.x, st.z, "worried"); W.walk.face(nx, nz);
+    cap.hidden = true; updateInset();
+    showBubble(wid, c.n, h.t + " · " + c.r, "m-worried"); setTalk(wid, true);
+    hist.push({ n: c.n, t: h.say });
+    voice.say(h.say, voiceParams(wid, c.spec, S.ayol)); await typeInto(bubTx, h.say);
+    const { i } = await waitChoice(h.ops.map(o => ({ text: o[0] })), 0);
+    setTalk(wid, false); voice.stop(); hideBubble();
+    S.hotDone = S.hotDone || {}; if(!h.follow) S.hotDone[h.id] = S.m; if(h.tpl){ S.tplLast = S.tplLast || {}; S.tplLast[h.tpl] = S.m; } if(h.mtpl){ S.mtl = S.mtl || {}; S.mtl[h.mtpl] = S.m; }
+    const e = h.ops[i][1]; if(h.follow) S.due = (S.due || []).filter(d => d.id !== h.id); applyHot(e, h, h.ops[i][0], c.n);
+    showBubble("hokim", "Siz", "Tuman hokimi", "me"); await typeInto(bubTx, h.ops[i][0]); await sleep(opts.fast ? 0 : 1000); hideBubble();
+    if(e.open === "budjet") await budjetPanel();
+    W.npcRemove(wid); S.walkSeen = S.walkSeen || {}; S.walkSeen[h.id] = S.m;
+  }
+  const hm = m => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(Math.floor(m % 60)).padStart(2, "0")}`;
+  async function askChoice(text, options){
+    cap.hidden = false; capP.textContent = text; updateInset();
+    const { i } = await waitChoice(options.map(t => ({ text: t })), 0);
+    cap.hidden = true; updateInset(); return i;
+  }
+  // afternoon: the hokim tours the district in the service car and gets out at each place
+  // where each place stands in the district
+  const SPOT_LOC = { qor: "navbahor", qozonxona: "maktab", gaz: "shorkol", ariq: "oqsoy", narx: "bozor", hosil: "dala", navbat: "poli", chuqur: "sharqyol", chiqindi: "sanoat", maydon: "park", pandus: "dokon", lenta: "dokon2", konvert: "bogcha", noqonuniy: "navbahor", suvq: "shorkol", quvur: "navbahor", hisobot: "hokimiyat", boron: "sharqyol", yongin: "bozor" };
+  const FOL_BASE = { pandus_tek: "pandus", chiqindi_tek: "chiqindi", navbat_tek: "navbat", qurilish_tek: "noqonuniy" };
+  function spotSite(h, used){
+    const key = h.siteKey || FOL_BASE[h.id] || h.id; let st = siteFor(key, h.loc || SPOT_LOC[key] || "markaz");
+    for(let k = 1; k < 5 && used.some(u => Math.hypot(u.x - st.x, u.z - st.z) < .9); k++){ const fx = Math.sin(st.park.ry), fz = Math.cos(st.park.ry); const x = st.x + fx * 1.3 * k, z = st.z + fz * 1.3 * k; st = { ...st, x, z, park: parkFor(x, z) }; }
+    const ax = st.x - st.park.x, az = st.z - st.park.z, l = Math.hypot(ax, az) || 1;
+    st.npc = [st.x + ax / l * .3, st.z + az / l * .3]; used.push(st); return st;
+  }
+  // traffic jams: what blocks the road and what the hokim can order about it
+  const JAMS = [
+    { t: "Kunduzi yo'l ta'miri, aylanma yo'l belgisi yo'q", say: "Hokim, oldinda yo'l ta'miri. Pudratchi kunduzi, eng gavjum paytda asfaltni buzgan, aylanma yo'lni ham ko'rsatmagan.",
+      ops: [["Ta'mirni tungi soatlarga ko'chirish: pudratchiga yozma topshiriq", { g: { ishchi: 3 } }, "Pudratchi endi 22:00 dan keyin ishlaydi, kunduzi probka yo'q."], ["YHXX bilan aylanma yo'l va belgilar qo'yish", { g: { ishchi: 2 } }, "Aylanma yo'l belgilari qo'yildi, haydovchilar oldindan biladi."], ["Aralashmayman, ta'mir tugashi kerak", { g: { ishchi: -2 } }]] },
+    { t: "Chorrahada svetofor ishlamayapti", say: "Svetofor ertalabdan o'chgan. Hamma bir-biriga yo'l bermay, chorraha tiqilib qolgan.",
+      ops: [["Bugunoq ta'mirlash va inspektor qo'yish (0,01 mlrd)", { pul: -.01, g: { ishchi: 2, oila: 1 } }, "Svetofor kechqurungacha ishga tushdi."], ["Aqlli svetofor tizimi loyihasi (0,08 mlrd)", { pul: -.08, g: { ishchi: 3 }, ko: { yol: -.3 } }, "Asosiy chorrahalarga aqlli svetofor o'rnatildi, kutish vaqti kamaydi."]] },
+    { t: "Bozor oldida ikki qator to'xtab olgan mashinalar", say: "Bozor oldida mashinalar ikki qator to'xtab olgan, yo'lning yarmi yopiq. Har kuni shu ahvol.",
+      ops: [["Bozor yonida to'xtash joyi va evakuator xizmati", { g: { ishchi: 3, tadbir: -1 } }, "Bozor yonida 60 o'rinli to'xtash joyi ochildi, yo'l bo'shadi."], ["YHXX reydi o'tkazsin", { g: { ishchi: 1 } }, "Reyd o'tdi, bir hafta tartib bo'ldi."]] },
+    { t: "To'y korteji yo'lni to'sib qo'ygan", say: "To'y korteji yo'l o'rtasida to'xtab, yarim soatdan beri suratga tushyapti. Orqada o'nlab mashina.",
+      ops: [["Mahalla raislari orqali korteж qoidalarini tushuntirish", { g: { oila: 1, ishchi: 2 } }, "Mahallalarda kortej tartibi bo'yicha suhbatlar o'tdi, bunday holat kamaydi."], ["YHXX jarima qo'llasin", { g: { oila: -1, ishchi: 1 } }, "Kortej ishtirokchilariga jarima yozildi."]] },
+    { t: "Yo'l-transport hodisasi: ikki mashina to'qnashgan", say: "Oldinda ikki mashina to'qnashgan, YHXX hali kelmagan. Yo'l butunlay yopilgan.",
+      ops: [["Tez yordam va YHXXni chaqiraman, xavfli joyni qayta loyihalash (0,05 mlrd)", { pul: -.05, g: { ishchi: 2, oila: 1 } }, "Xavfli burilish qayta chizildi, to'siq va belgilar qo'yildi."], ["YHXX o'zi hal qiladi", {}]] },
+    { t: "Maktab oldida ota-onalar mashinalari", say: "Maktab tarqaldi: ota-onalar mashinalari yo'lni to'sib qo'ygan, bolalar mashinalar orasidan yuguradi.",
+      ops: [["Maktab oldida qisqa to'xtash joyi va navbatchi (0,02 mlrd)", { pul: -.02, g: { oila: 3 } }, "Maktab oldida to'xtash joyi chizildi, navbatchi o'qituvchi turadi."], ["Maktab avtobusi yo'lga qo'yish (0,04 mlrd)", { pul: -.04, g: { oila: 3, ishchi: 1 } }, "Maktab avtobusi qatnay boshladi, ertalab yo'l bo'shadi."]] }
+  ];
+  const BHM = 440; // ming so'm, 2026-yil 1-sentyabrdan
+  async function walkDay(){
+    await setMode("walk");
+    const spots = pickSpots();
+    // two or three urgent jobs every day: sometimes a big emergency, the rest from the mahallas
+    const nMust = 2 + (rnd() < .45 ? 1 : 0), chosen = [], done0 = S.hotDone || {}, mtl = S.mtl || {};
+    const big = ALLMUST.filter(h => { const d = done0[h.id]; if(d !== undefined && S.m - d < 18) return false; try { return h.when(S); } catch(e){ return false; } });
+    if(big.length && (rnd() < (S.season === "winter" ? .45 : .3) || opts.must)) chosen.push(big[Math.floor(rnd() * big.length)]);
+    const cap = chosen.length ? 2 : nMust; // a big emergency takes most of the afternoon: then one more urgent job, not two
+    const small = MUSTT.filter(h => done0[h.id] === undefined && (mtl[h.mtpl] === undefined || S.m - mtl[h.mtpl] >= 3) && (() => { try { return h.when(S); } catch(e){ return false; } })());
+    for(let k = small.length - 1; k > 0; k--){ const j = Math.floor(rnd() * (k + 1)); [small[k], small[j]] = [small[j], small[k]]; }
+    for(const h of small){ if(chosen.length >= cap) break; if(chosen.some(c => c.mtpl === h.mtpl || c.loc === h.loc)) continue; chosen.push({ ...h }); }
+    spots.unshift(...chosen);
+    if(!spots.length){ S.arrive = 18 * 60 + 20; return; }
+    const used = [siteFor("start", "hokimiyat")]; for(const h of spots) h.site = spotSite(h, used);
+    caseEl.hidden = true;
+    let clock = S.dbgClock || 14 * 60, done = false, busy = false, asked = false, target = null, jamDone = false, homeMode = null;
+    // during the day Hamid aka drives; the hokim may take the wheel only on the way home
+    const shof = () => homeMode !== "self"; S.dbgClock = 0; const END = 18 * 60, LIMIT = 23 * 60;
+    const left = new Set(spots.map(h => h.id)); let finish; const fin = new Promise(r => { finish = r; });
+    const mustLeft = () => spots.some(h => h.must && left.has(h.id));
+    const draw = () => {
+      const late = clock >= 20 * 60;
+      walkEl.innerHTML = `<div class="wk-h"><b>Tuman bo'ylab</b><span class="wk-c ${late ? "late" : clock >= END ? "over" : ""}">${hm(clock)}</span><small>${late ? "Uydagilar kutyapti: soat 20:00 dan keyin qaytsangiz, oila norozi bo'ladi." : homeMode === "self" ? "Uyga o'zingiz haydab ketyapsiz: chiziq bo'ylab boring va uy oldida to'xtang." : homeMode ? "Uyga ketyapsiz." : "Hamid aka olib boradi: joyni tanlang. Yo'lda probka bo'lishi mumkin."}</small></div>
+        <div class="wk-l">${spots.map(h => `<button data-w="${h.id}" ${left.has(h.id) ? "" : "disabled"} class="${h.must ? "must" : ""} ${target === h.id ? "sel" : ""}"><i style="background:${h.c}">${h.ico}</i><span>${esc(h.t)}${h.must ? " <em>majburiy</em>" : ""}${h.follow ? ` <em class="fl">nazorat</em>` : ""}<small>${esc(h.site.name)} · ${h.vaqt || 45} daqiqa${target === h.id && W.walk.dist() ? ` · ${Math.round(W.walk.dist() * 40)} m` : ""}</small></span></button>`).join("")}</div>
+        ${homeMode ? "" : `<div class="wk-a one"><button data-w="end" ${mustLeft() ? "disabled" : ""} title="${mustLeft() ? "Avval majburiy ishni tugating" : ""}">${mustLeft() ? "Majburiy ish bor" : "Uyga qaytish"}</button></div>`}
+        ${homeMode === "self" ? `<p class="wk-k">Boshqarish: ← → rul, ↑ gaz, ↓ tormoz va orqaga. O'rtadagi to'siqdan o'tib bo'lmaydi: orqaga «Qayrilish» belgisi yoki chorrahada buriling.</p>` : ""}`;
+    };
+    const end = () => { if(done) return; done = true; walkEl.hidden = true; driveEl.hidden = true; zoneEl.hidden = true; finish(); };
+    const tick = () => { const c = walkEl.querySelector(".wk-c"); if(c){ c.textContent = hm(clock); c.classList.toggle("over", clock >= END); c.classList.toggle("late", clock >= 20 * 60); } };
+    const after = async () => {
+      draw();
+      if(clock >= END && !asked){ asked = true; await sixOClock(); }
+      else if(clock >= LIMIT) await goHome(true);
+      else if(!done && !homeMode && !left.size){ flash("Bugungi joylar ko'rib chiqildi"); await goHome(); }
+    };
+    // going home: who takes him (bus, Hamid aka or himself); the evening starts when he is at the door
+    const goHome = async (forced) => {
+      if(done || homeMode) return; busy = true; W.walk.lock(true); clearCtl(); target = null; W.walk.target(null); W.walk.clearJam();
+      const home = homeSite(S.life.uy === "hovli" ? "hovli" : "kv");
+      W.walk.add({ id: "uy", x: home.x, z: home.z, park: home.park, lot: home.lot, npc: null, color: "#2f5d9a", icon: "⌂" });
+      const i = forced ? 1 : await askChoice(`Uyga ketasiz: ${home.name}. Kim olib boradi?`, ["Avtobusda ketaman", "Hamid aka tashlab qo'ysin", "O'zim haydab ketaman"]);
+      homeMode = ["bus", "hamid", "self"][i]; draw();
+      if(homeMode === "bus"){ flash("Yaqin bekatdan avtobusga chiqasiz, Hamid aka mashinani garajga olib ketadi"); const b = W.walk.takeBus("uy"); await b.done; clock += b.wait + 4 + b.len * 1.2 + b.walk * 2.5; tick(); return atHome(); }
+      if(homeMode === "hamid"){ W.walk.auto(true); W.walk.target("uy"); }
+      else { W.walk.auto(false); W.walk.target("uy"); driveEl.hidden = false; flash("Rul sizda: o'ng qatorda, svetoforga qarab yuring"); }
+      busy = false; W.walk.lock(false);
+    };
+    const atHome = () => { S.arrive = Math.max(clock, 16 * 60); S.arriveDay = S.m; end(); };
+    // 18:00: go home or keep working; urgent work does not let the hokim leave
+    const sixOClock = async () => {
+      busy = true; W.walk.lock(true);
+      if(mustLeft()){
+        const m = spots.find(h => h.must && left.has(h.id));
+        await askChoice(`Soat ${hm(clock)}. Ish kuni tugadi, lekin «${m.t}» hal bo'lmaguncha uyga keta olmaysiz.`, ["Ishni davom ettiraman"]);
+      } else {
+        const i = await askChoice(`Soat ${hm(clock)}. Ish kuni tugadi. Nodira: «Hokim, uyga qaytamizmi?»`, ["Uyga ketaman: oila kutyapti", "Ishni davom ettiraman: yana bir-ikki joyni ko'raman"]);
+        if(i === 0){ busy = false; await goHome(); return; }
+      }
+      busy = false; W.walk.lock(false); draw();
+    };
+    const pick = id => {
+      if(busy || done || homeMode || !left.has(id)) return; target = id; W.walk.target(id);
+      const h = spots.find(x => x.id === id);
+      // sometimes the road to the place is jammed (more often when it is urgent)
+      if(!jamDone && (rnd() < (h.must ? .6 : .22) || opts.jam)){ if(W.walk.placeJam(id)){ jamDone = true; } }
+      draw();
+    };
+    // at the place: talk, then back to the car (the driver brings it if the hokim came another way)
+    const atPlace = async (id, carLater) => {
+      if(done) return; busy = true; W.walk.lock(true); clearCtl();
+      const h = spots.find(x => x.id === id);
+      await inspect(h); left.delete(id); W.walk.done(id); clock += h.vaqt || 45; tick(); if(target === id) target = null;
+      if(carLater){ W.walk.clearJam(); W.walk.carTo(id); flash("Haydovchi Hamid aka mashinani shu yerga olib keldi"); }
+      await W.walk.backToCar(); clock += 3; busy = false; W.walk.lock(false);
+      const nx = spots.find(x => left.has(x.id) && x.must) || (opts.autodrive && spots.find(x => left.has(x.id)));
+      if(nx && !done) pick(nx.id);
+      await after();
+    };
+    const red = () => {
+      const sum = 3 * BHM; S.life.cash = Math.round((S.life.cash - sum / 1000) * 100) / 100; S.yhxx = (S.yhxx || 0) + 1;
+      sms(`<b>YHXX · jarima</b>Svetoforning qizil chirog'ida o'tdingiz (kamera). 3 BHM: ${somFmt(sum)}. Hamyondan yechildi.`);
+      if(S.yhxx % 3 === 0){ applyEvents([["g", ["yosh", -3]], ["m", ["halol", -2]]]); flash("Bloger videosi: «Hokimning mashinasi yana qizil chiroqdan o'tdi»"); }
+      drawTop();
+    };
+    // crashes: felt (shake, sound, vibration, red flash) and with consequences
+    const crash = async ({ kind, speed }) => {
+      if(busy || done) return; const sp = Math.round(speed); boom(kind === "ped" || sp > 25);
+      if(shof()){ flash("Hamid aka keskin tormoz berdi: «Kechirasiz, hokim!»"); return; }
+      if(kind === "car" && sp < 12){ flash("Urilib ketdingiz: ehtiyot bo'ling!"); S.meters.bosim = clamp(S.meters.bosim + 1); drawTop(); return; }
+      if(kind === "ped" && sp < 8){ flash("Piyodaga tegib ketdingiz. U yiqilmadi, kechirim so'radingiz."); S.meters.bosim = clamp(S.meters.bosim + 2); drawTop(); return; }
+      busy = true; W.walk.lock(true); clearCtl();
+      if(kind === "car"){
+        S.avariya = (S.avariya || 0) + 1;
+        const i = await askChoice(`Avariya! Oldingizdagi mashinaga ${sp} km/soat tezlikda urilib ketdingiz. Uning haydovchisi tushib keldi, YHXX chaqirildi.`, ["Aybimni tan olaman: zararni o'zim to'layman (2,4 mln so'm)", "Hokim ekanimni aytib, YHXX bilan «kelishaman»"]);
+        if(i === 0){ S.life.cash = Math.round((S.life.cash - 2.4) * 100) / 100; applyEvents([["m", ["bosim", 4]], ["m", ["halol", 1]]]); clock += 25; sms(`<b>YHXX · bayonnoma</b>Yo'l-transport hodisasi. Aybdor: siz. Zarar 2 million 400 ming so'm, hamyondan to'landi.`); }
+        else { applyEvents([["m", ["halol", -6]], ["m", ["bosim", 2]]]); clock += 10; if(rnd() < .5){ applyEvents([["g", ["yosh", -4]], ["m", ["viloyat", -3]]]); flash("Jabrlangan haydovchi voqeani telefonga yozib, internetga joyladi"); } }
+        if(S.avariya % 3 === 0) addFault("xizmat mashinasida ketma-ket avariyalar");
+      } else {
+        const i = await askChoice(`Siz piyodani urib yubordingiz (${sp} km/soat)! U yerda yotibdi, oyog'i jarohatlangan. Atrofga odamlar yig'ilyapti.`, ["Tez yordam chaqiraman, yonida qolaman va aybimni tan olaman", "Hokim ekanimni aytib, ishni yopdirishga harakat qilaman"]);
+        if(i === 0){ clock += 70; S.life.cash = Math.round((S.life.cash - 6) * 100) / 100; addFault("piyodani urib yuborish: yo'l-transport hodisasi"); applyEvents([["m", ["bosim", 10]], ["g", ["oila", -3]], ["m", ["viloyat", -3]], ["m", ["halol", 2]]]); sms(`<b>YHXX · tekshiruv</b>Piyoda urib yuborilgan hodisa bo'yicha tekshiruv boshlandi. Jabrlanuvchini davolash: 6 million so'm.`); }
+        else { clock += 20; applyEvents([["m", ["halol", -15]], ["m", ["bosim", 6]]]); if(rnd() < .65){ applyEvents([["g", ["oila", -8]], ["g", ["yosh", -8]], ["m", ["viloyat", -10]]]); addFault("piyodani urib, ishni yashirishga urinish"); flash("Guvohlar videoni tarqatdi: «Hokim piyodani urib, ishni yopdirmoqchi bo'ldi»"); } }
+      }
+      tick(); drawTop();
+      // the car stays with Hamid aka and the police; the hokim goes on home by bus
+      flash("Mashinani Hamid akaga qoldirib, avtobusda ketasiz");
+      homeMode = "bus"; driveEl.hidden = true; draw(); const b = W.walk.takeBus("uy"); await b.done; clock += b.wait + 4 + b.len * 1.2 + b.walk * 2.5; tick(); atHome(); return;
+      busy = false; W.walk.lock(false); await after();
+    };
+    const jam = async () => {
+      if(busy || done || !target) return; busy = true; W.walk.lock(true); clearCtl();
+      const h = spots.find(x => x.id === target); const J = JAMS[Math.floor(rnd() * JAMS.length)];
+      const i = await askChoice(`Probka: ${J.t}. Nodira: «${J.say}»`, J.ops.map(o => o[0]));
+      const [, e, okT] = J.ops[i]; const ev = [];
+      if(e.pul) ev.push(["pul", [e.pul]]);
+      for(const [k, v] of Object.entries(e.g || {})) ev.push(["g", [k, v]]);
+      for(const [k, v] of Object.entries(e.ko || {})) ev.push(["ko", [k, v]]);
+      applyEvents(ev.filter(x => !isLater(x))); defer("Probka: " + J.t, "Yo'lda", J.ops[i][0], ev.filter(isLater), { p: e.pul < 0 ? .85 : .6, okT });
+      const far = W.walk.dist() > 7;
+      const ways = ["Avtobusga o'taman: avtobus yo'lagi bo'sh", far ? null : "Piyoda boraman", "Ortga qaytib, aylanma yo'ldan boraman", "Probka tarqalishini kutaman (~35 daqiqa)"].filter(Boolean);
+      const w = ways[await askChoice(h.must ? `«${h.t}» kutib turmaydi. Qanday yetib borasiz?` : `Qanday yetib borasiz?`, ways)];
+      if(w.startsWith("Avtobus")){
+        const b = W.walk.takeBus(target); flash("Yaqin bekatga borasiz: avtobus o'z yo'lagida probkani chetlab o'tadi");
+        await b.done; clock += b.wait + b.len * .9 + b.walk * 2.5; tick(); await atPlace(target, true); return;
+      }
+      if(w.startsWith("Piyoda")){ const f = W.walk.walkOn(target); await f.done; clock += f.len * 2.5; tick(); await atPlace(target, true); return; }
+      if(w.startsWith("Ortga")){ W.walk.detour(); flash("Navigator boshqa yo'lni ko'rsatdi"); }
+      else { clock += 35; tick(); W.walk.clearJam(); W.walk.target(target); }
+      busy = false; W.walk.lock(false); await after();
+    };
+    W.walk.start({ spec: meSpec(), follower: CHARS.nodira.spec, start: siteFor("start", "hokimiyat").park, auto: true,
+      sites: spots.map(h => ({ id: h.id, x: h.site.x, z: h.site.z, park: h.site.park, npc: h.site.npc, color: h.c, icon: h.ico })),
+      onTick: (dt) => {
+        if(busy || done) return; clock += dt * (shof() ? 1.5 : .8); tick();
+        if(clock >= END && !asked && !homeMode){ asked = true; sixOClock(); }
+        if(clock >= LIMIT && !homeMode) goHome(true);
+      },
+      onArrive: id => { if(id === "uy"){ W.walk.lock(true); atHome(); } else atPlace(id, false); }, onPick: id => pick(id), onRed: red, onJam: jam, onCrash: c => crash(c),
+      onNear: () => { const hh = driveEl.querySelector(".dv-h"); hh.textContent = "Manzil yaqin: to'xtang"; clearTimeout(hh._t); hh._t = setTimeout(() => { hh.textContent = ""; }, 1500); },
+      onZone: m => { if(!m) return; zoneEl.textContent = m.n + " mahallasi"; zoneEl.hidden = false; clearTimeout(zoneEl._t); zoneEl._t = setTimeout(() => { zoneEl.hidden = true; }, 3200); } });
+    // controls: keyboard and on-screen pedals
+    const ctl = { steer: 0, gas: 0, brake: 0 }, keys = new Set();
+    const applyCtl = () => { ctl.steer = (keys.has("right") ? 1 : 0) - (keys.has("left") ? 1 : 0); ctl.gas = keys.has("gas") ? 1 : 0; ctl.brake = keys.has("brake") ? 1 : 0; W.walk.input(ctl); };
+    const clearCtl = () => { keys.clear(); applyCtl(); };
+    const KM = { ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right", ArrowUp: "gas", KeyW: "gas", ArrowDown: "brake", KeyS: "brake", Space: "brake" };
+    const kd = e => { const k = KM[e.code]; if(!k || done) return; if(e.target && /input|textarea/i.test(e.target.tagName)) return; e.preventDefault(); keys.add(k); applyCtl(); };
+    const ku = e => { const k = KM[e.code]; if(!k) return; keys.delete(k); applyCtl(); };
+    window.addEventListener("keydown", kd); window.addEventListener("keyup", ku); window.addEventListener("blur", clearCtl);
+    driveEl.querySelectorAll("[data-k]").forEach(b => {
+      const k = b.dataset.k; const on = e => { e.preventDefault(); keys.add(k); b.classList.add("on"); applyCtl(); }, off = () => { keys.delete(k); b.classList.remove("on"); applyCtl(); };
+      b.onpointerdown = on; b.onpointerup = off; b.onpointerleave = off; b.onpointercancel = off; b.oncontextmenu = e => e.preventDefault();
+    });
+    const spd = driveEl.querySelector(".dv-s"), dvT = driveEl.querySelector(".dv-t"); const spdT = setInterval(() => { spd.textContent = Math.round(Math.abs(W.walk.speed()) * 24);
+      const Lh = W.walk.nextLight(); dvT.hidden = !Lh; if(Lh){ dvT.dataset.st = Lh.st; dvT.querySelector("b").textContent = Lh.left; } const sel = walkEl.querySelector("button.sel small"); if(sel && target){ const h = spots.find(x => x.id === target); sel.textContent = `${h.site.name} · ${h.vaqt || 45} daqiqa · ${Math.round(W.walk.dist() * 40)} m`; } }, 250);
+    walkEl.hidden = false; driveEl.hidden = true; draw(); updateInset();
+    walkEl.onclick = e => { const b = e.target.closest("[data-w]"); if(!b || busy || done || b.disabled) return; const v = b.dataset.w;
+      if(v === "end"){ if(!mustLeft()) goHome(); }
+      else pick(v); };
+    const first = spots.find(h => h.must) || spots[0]; pick(first.id);
+    if(opts.fast) setTimeout(end, 50);
+    await fin;
+    window.removeEventListener("keydown", kd); window.removeEventListener("keyup", ku); window.removeEventListener("blur", clearCtl); clearInterval(spdT); clearCtl();
+    if(!S.arrive || S.arriveDay !== S.m){ S.arrive = Math.max(clock, END - 30) + 20; } S.arriveDay = -1; // (set at the door by atHome; fast mode estimates)
+    S.miss = S.miss || {};
+    for(const h of spots) if(left.has(h.id) && ["qozonxona", "qor", "ariq", "suvq"].includes(h.id)){ S.miss[h.id] = (S.miss[h.id] || 0) + 1; if(S.miss[h.id] >= 2){ S.miss[h.id] = 0; addFault(h.t + ": e'tiborsiz qoldi"); } }
+    if(spots.some(h => h.must && left.has(h.id))){ addFault("shoshilinch ish oxiriga yetkazilmadi"); }
+    W.clearStage();
+  }
+  // a crash you can hear and feel
+  let actx = null;
+  function boom(heavy){
+    hitEl.hidden = false; hitEl.classList.remove("on"); void hitEl.offsetWidth; hitEl.classList.add("on"); setTimeout(() => { hitEl.hidden = true; }, 900);
+    try { if(navigator.vibrate) navigator.vibrate(heavy ? [90, 40, 180] : 60); } catch(e){}
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const t0 = actx.currentTime;
+      const n = actx.sampleRate * (heavy ? .6 : .3), buf = actx.createBuffer(1, n, actx.sampleRate), d = buf.getChannelData(0);
+      for(let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, heavy ? 2.2 : 3);
+      const src = actx.createBufferSource(); src.buffer = buf; const f = actx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = heavy ? 1400 : 2200;
+      const g = actx.createGain(); g.gain.value = heavy ? .9 : .5; src.connect(f); f.connect(g); g.connect(actx.destination); src.start(t0);
+      const o = actx.createOscillator(), og = actx.createGain(); o.frequency.setValueAtTime(110, t0); o.frequency.exponentialRampToValueAtTime(40, t0 + .25); og.gain.setValueAtTime(heavy ? .8 : .4, t0); og.gain.exponentialRampToValueAtTime(.001, t0 + .3); o.connect(og); og.connect(actx.destination); o.start(t0); o.stop(t0 + .32);
+    } catch(e){}
+  }
+  function sms(html){ smsEl.innerHTML = html; smsEl.hidden = false; clearTimeout(smsEl._t); smsEl._t = setTimeout(() => { smsEl.hidden = true; }, 6000); }
+  // ---------- evening: home ----------
+  const HOME_FIXED = { 0: "h_tanishuv", 2: "h_sevara_repetitor", 3: "h_jamgarma", 5: "h_dam_olish", 6: "h_sevara_natija", 7: "h_mohinur_maktab", 14: "h_navroz", 15: "h_ona_kasal", 17: "h_dam_olish", 29: "h_dam_olish", 30: "h_bekzod_ish", 41: "h_toy_reja", 42: "h_dam_olish", 45: "h_toy", 53: "h_dam_olish" };
+  const KB = [1, 8, 13, 20, 25], KS = [8, 13, 20, 25, 32, 37, 44, 49, 56];
+  const POOL = [
+    ["h_jasur_telefon", () => S.m >= 4, 0], ["h_mohinur_tugilgan", () => S.m >= 9, 0], ["h_ziyofat", () => S.m >= 3, 8], ["h_sigaret", () => S.m >= 5, 14],
+    ["h_chekish_bolalar", () => S.life.smoke && S.m - (S.life.smokeM || 0) >= 3, 10], ["h_sherali_loyiha", () => S.m >= 9, 0], ["h_sherali_bukmeker", () => S.m >= 11, 0],
+    ["h_qimor_tun", () => S.life.gamble >= 40, 6], ["h_davron_uyda", () => S.m >= 16, 0], ["h_kredit_mashina", () => S.m >= 20, 0], ["h_haydovchi", () => S.m >= 6, 0],
+    ["h_sport", () => S.m >= 18 && S.life.health < 70, 0], ["h_toy_mehmon", () => S.m >= 10, 9], ["h_oylik_yetmadi", () => S.life.cash < 4 && S.m >= 2, 0],
+    ["h_gap", () => S.m >= 6, 10], ["h_baliq", () => S.m >= 8 && [3, 4, 5, 8, 9].includes(S.m % 12), 12], ["h_toy_taklif", () => S.m >= 12, 14], ["h_tugilgan", () => S.m >= 15, 15]
+  ];
+  function pickHomeKnot(){
+    S.kont = null;
+    if(S.life.out) return "h_ishsiz_uy";
+    if(S.hkQ.length) return S.hkQ.shift();
+    const f = HOME_FIXED[S.m]; if(f && S.hk[f] === undefined || (f === "h_dam_olish" && S.hk[f] !== S.m)) return f;
+    const kb = KB.includes(S.m), ks = KS.includes(S.m) && !!S.flags.sevara_kontrakt;
+    if(kb || ks){ S.kont = { b: kb, s: ks, sum: (kb ? 9 : 0) + (ks ? 8.5 : 0) }; return "h_kontrakt"; }
+    const ok = POOL.filter(([k, c, cd]) => c() && (S.hk[k] === undefined || (cd > 0 && S.m - S.hk[k] >= cd)));
+    const urgent = ok.find(x => x[0] === "h_oylik_yetmadi" || x[0] === "h_qimor_tun"); if(urgent) return urgent[0];
+    // the spouse brings up the home when savings allow: first a renovation, later a house with a yard
+    const Lq = liquid(S.life), uy = S.life.uy || "kv";
+    if(uy !== "hovli" && S.m >= 10 && Lq >= 100 && (S.hk.h_uy_hovli === undefined || S.m - S.hk.h_uy_hovli >= 12)) return "h_uy_hovli";
+    if(uy === "kv" && S.m >= 5 && Lq >= 40 && (S.hk.h_uy_remont === undefined || S.m - S.hk.h_uy_remont >= 9)) return "h_uy_remont";
+    if(ok.length && rnd() < .75) return ok[Math.floor(rnd() * ok.length)][0];
+    return rnd() < .5 ? "h_kechki" : null;
+  }
+  // late evenings: scenes by how overworked the hokim is; the last ones are not repeated
+  const STAFF_LATE = ["s_kech_nodira", "s_kech_hamid", "s_kech_xodimlar", "s_kech_nodira2", "s_kech_hamid2"];
+  function lateFamily(){
+    const ow = S.overwork || 0;
+    if(ow >= 7) return ["h_kech_ultimatum", "h_kech_onasinikiga", "h_kech_bolalar_qorqadi", "h_kech_janjal", "h_kech_jim"];
+    if(ow >= 3.5) return ["h_kech_janjal", "h_kech_tugilgan", "h_kech_majlis", "h_kech_jim", "h_kech_ona", "h_kech_telefon"];
+    return ["h_kech", "h_kech_konsert", "h_kech_telefon", "h_kech_ovqat", "h_kech_baho"];
+  }
+  function pickLate(list){
+    const ow = S.overwork || 0, rec = S.kechRecent || (S.kechRecent = []);
+    const ok = list.filter(k => !rec.includes(k) && !((k === "s_kech_nodira2" || k === "s_kech_hamid2") && ow < 4));
+    const k = (ok.length ? ok : list)[Math.floor(rnd() * (ok.length ? ok.length : list.length))];
+    rec.push(k); if(rec.length > 6) rec.shift(); return k;
+  }
+  async function homeEvening(){
+    if(S.m >= 6 && S.life.grant === null) S.life.grant = rnd() < (S.life.tutor ? .45 : .15);
+    const arrive = S.life.out ? 18 * 60 : (S.arrive || 18 * 60 + 20);
+    // the first day: however late the hokim comes, the family waits at the table
+    if(S.m === 0 && S.hk.h_tanishuv === undefined){ S.firstLate = arrive > 20 * 60; S.lateNow = false; S.lateStreak = 0; S.hk.h_tanishuv = S.m; await runKnot("h_tanishuv"); S.firstLate = false; return; }
+    S.lateNow = arrive > 20 * 60;
+    if(S.lateNow){
+      S.lateStreak = (S.lateStreak || 0) + 1;
+      // the more evenings at work, the faster the family's happiness falls
+      S.overwork = Math.min(12, (S.overwork || 0) + (arrive > 21 * 60 ? 1.5 : 1));
+      S.life.happy = clamp(S.life.happy - (4 + S.overwork * 1.4) - (arrive > 21 * 60 ? 3 : 0) - (arrive > 22 * 60 ? 4 : 0));
+      if(S.flags.vada){ S.flags.vada = false; S.life.happy = clamp(S.life.happy - 8); flash("Va'da buzildi: bu oy ham kech qoldingiz"); }
+      S.meters.bosim = clamp(S.meters.bosim + 2);
+      // the staff cannot leave before the hokim: Nodira, Hamid aka, the specialists
+      if(S.overwork >= 1.5 && rnd() < (S.flags.xodim_erkin ? .25 : .55)){ const sk = pickLate(STAFF_LATE); if(sk) await runKnot(sk); }
+      await runKnot(pickLate(lateFamily()));
+      if(S.lateStreak >= 3) S.lateStreak = 0;
+      // important family matters still happen (the children come out of their rooms); everyday ones wait
+      const f = HOME_FIXED[S.m], kb = KB.includes(S.m), ks = KS.includes(S.m) && !!S.flags.sevara_kontrakt;
+      if(S.hkQ.length || (f && S.hk[f] !== S.m && f !== "h_dam_olish") || kb || ks){ const k2 = pickHomeKnot(); if(k2){ S.hk[k2] = S.m; await runKnot(k2); } }
+      S.lateNow = false; return;
+    }
+    S.lateStreak = 0; if(S.flags.vada){ S.flags.vada = false; S.life.happy = clamp(S.life.happy + 4); flash("Va'dangizda turdingiz: oila xursand"); }
+    const owNow = S.overwork || 0; S.overwork = Math.max(0, owNow - .8);
+    // home on time after many late weeks: the cold is still there
+    if(owNow >= 4 && rnd() < .4){ const k0 = pickLate(["h_sovuq", "h_sovuq_bolalar"]); if(k0){ await runKnot(k0); return; } }
+    const k = pickHomeKnot();
+    if(!k){
+      await setMode("home"); setupHomeCast(); Hm.shot("wide", null, .01);
+      cap.hidden = false; capP.textContent = "Tinch kechki ovqat. Bolalar kun haqida gapirib berdi."; updateInset();
+      S.life.happy = clamp(S.life.happy + 1); await waitNext({ label: "Oy yakuni" }); cap.hidden = true; updateInset(); return;
+    }
+    S.hk[k] = S.m; await runKnot(k);
+  }
+  // ---------- month end ----------
+  async function monthEnd(){
+    await setMode("town"); W.setInset(0); W.setTime("eve"); W.focus("tuman", 1.4);
+    const E = econMonth(S, rnd);
+    if(E.flags.includes("soliq_kam")) addFault("soliq tushumi rejadan ancha kam");
+    if(E.flags.includes("komir_kam") && S.econ.faultW !== Math.floor((S.m + 1) / 12)){ S.econ.faultW = Math.floor((S.m + 1) / 12); addFault("maktab va bog'chalarda ko'mir yetmadi"); S.groups.oila = clamp(S.groups.oila - 4); S.groups.keksa = clamp(S.groups.keksa - 3); }
+    if(S.econ.eksport && S.m % 12 === 11){ if(rnd() < .8){ S.econ.eksportOk = (S.econ.eksportOk || 0) + 1; S.budget += .6; flash("Eksport kooperativi soliq to'ladi: +0,6 mlrd"); } else flash("Eksport bozori yo'qotildi: subsidiya qaytmadi"); }
+    const led = lifeMonth(S, rnd);
+    for(const ev of S.life.events.splice(0)){ if(ev === "piramida") S.hkQ.push("h_piramida_yopildi"); if(ev === "biz_kasod") flash("Do'stingizning biznesi kasod bo'ldi"); }
+    if(S.life.sport){ S.meters.bosim = clamp(S.meters.bosim - 2); S.life.health = clamp(S.life.health + 1); }
+    if(S.life.happy >= 70) S.meters.bosim = clamp(S.meters.bosim - 2); if(S.life.happy < 30) S.meters.bosim = clamp(S.meters.bosim + 3);
+    if(S.life.health < 22){ S.life.cash -= 6; S.life.health += 25; S.meters.bosim = clamp(S.meters.bosim - 15); flash("Kasalxonada bir hafta yotdingiz: davolanish 6 mln"); }
+    drawTop();
+    await resultsModal();
+    await ledgerModal(led, E);
+    await cashCrisis();
+    if(S.budget < 3 && (S.flags.kamM === undefined || S.m - S.flags.kamM >= 4)){ S.flags.kamM = S.m; await runKnot("b_kamomad"); }
+    if(rnd() < auditRisk(S)){ await runKnot("m_xazina_fosh"); S.ended = "xazina"; return; }
+    if((S.life.pora || 0) > 0 && rnd() < .01 + S.life.pora / 600){ await runKnot("m_pora_fosh"); S.ended = "pora"; return; }
+    if(S.life.debt > 170 && S.life.cash < 5){ await runKnot("m_qarz_yakun"); S.ended = "qarz"; return; }
+    if(S.pendJazo) await jazoFlow(); if(S.ended) return;
+    if(discRelief(S, trust(S))) flash("Intizomiy jazo muddati o'tdi: yaxshi ish uchun");
+    drawTop();
+  }
+  const FAILS = ["Ijrochi muddatni o'tkazib yubordi, ish boshlanmadi.", "Mablag' o'z vaqtida yetib bormadi, ish yarim yo'lda qoldi.", "Mas'ul xodim hisobotda «bajarildi» deb yozgan, aslida o'zgarish yo'q.", "Pudratchi sifatsiz ishladi, aholi yana shikoyat qilmoqda.", "Tashkilotlar bir-biriga ishni yuklab, hech kim bajarmadi."];
+  async function resultsModal(){
+    const due = (S.pending || []).filter(p => p.due <= S.m); if(!due.length) return;
+    S.pending = S.pending.filter(p => p.due > S.m);
+    const rows = due.map((p, i) => { const ok = rnd() < p.p; return { p, ok, ev: ok ? p.ev : p.ev.filter(x => x[0] === "g").map(x => ["g", [x[1][0], -Math.ceil(x[1][1] / 2)]]), why: FAILS[(S.m + i) % FAILS.length] }; });
+    const md = modal(`<h2>Topshiriqlar natijasi</h2><p class="sub">Bu oy bergan topshiriqlaringiz qanday bajarildi. Ba'zilari bajarilmaydi: ijro nazoratini kuchaytiring.</p>
+      <div class="res">${rows.map((r, i) => `<div class="rs ${r.ok ? "ok" : "no"}"><div class="rh"><b>${esc(r.p.t)}</b><em>${r.ok ? "Bajarildi" : "Bajarilmadi"}</em></div><small>${esc(r.p.who || "")}${r.p.opt ? ` · «${esc(r.p.opt)}»` : ""}</small><p>${esc(r.ok ? (r.p.okT || "Topshiriq bajarildi, aholi natijani ko'rdi.") : r.why)}</p><div class="fx" data-i="${i}"></div></div>`).join("")}</div>
+      <div class="acts"><button class="mbtn pri" data-v="1">Davom etish</button></div>`, "resm");
+    rows.forEach((r, i) => applyEvents(r.ev, md.querySelector(`.fx[data-i="${i}"]`)));
+    await btnWait(md, "[data-v]"); closeModal();
+  }
+  async function jazoFlow(){
+    const lv = S.pendJazo; S.pendJazo = 0; S.curJazo = lv;
+    if(lv >= 3){ await runKnot("m_intizom_ozod"); S.ended = "intizom"; return; }
+    await runKnot("m_hayfsan"); if(lv === 2) S.hkQ.push("h_jarima_uyda");
+  }
+  async function cashCrisis(){
+    const L = S.life; let guard = 0;
+    while(L.cash < -0.05 && guard++ < 6 && !dead){
+      const need = -L.cash, liquid = L.dep + L.gold + L.usd + L.aksiya; const ops = [];
+      if(liquid > .5) ops.push(["sell", `Jamg'armadan yopaman (omonat, dollar, oltin): ${f1(Math.min(liquid, need))} mln`]);
+      if(L.debt < 150) ops.push(["bank", `Bank krediti: ${f1(need + 2)} mln, oyiga 2,8%`]);
+      if(!S.flags.qq || S.m - S.flags.qq >= 12) ops.push(["rel", `Qarindoshlardan qarz: ${f1(need + 1)} mln (oila baxti −6, 6 oyda qaytariladi)`]);
+      ops.push(["xazina", `Tuman budjetidan «vaqtincha» olaman: ${f1(need + 5)} mln`]);
+      const md = modal(`<h2>Pul yetmadi</h2><p class="sub">Oy yakunida hamyon: <b class="neg">${f1(L.cash)} mln so'm</b>. To'lovlar kutib turmaydi.</p><div class="rest">${ops.map((o, i) => `<button class="op" data-v="${o[0]}"><i>${"ABCD"[i]}</i><span>${esc(o[1])}</span></button>`).join("")}</div>`);
+      const v = await btnWait(md, "[data-v]"); closeModal();
+      if(v === "sell"){ let n = need; for(const k of ["dep", "usd", "gold", "aksiya"]){ const t = Math.min(L[k], n); L[k] -= t; L.cash += t; n -= t; if(n <= 0) break; } }
+      if(v === "bank"){ L.debt += need + 2; L.cash += need + 2; showCard("kredit"); }
+      if(v === "rel"){ L.cash += need + 1; L.happy = clamp(L.happy - 6); S.flags.qq = S.m; L.rec.push({ t: "Qarindoshlarga qarz qaytarish", v: (need + 1) / 6, n: 6 }); }
+      if(v === "xazina"){ L.cash += need + 5; if(L.taken <= 0) L.takenM = S.m; L.taken += need + 5; S.meters.halol = clamp(S.meters.halol - 10); }
+      drawTop();
+    }
+  }
+  async function ledgerModal(led, E){
+    const L = S.life, y = 2027 + Math.floor(S.m / 12);
+    const row = ([t, v]) => `<tr><td>${esc(t)}</td><td class="${v > 0 ? "pos" : v < 0 ? "neg" : ""}">${v > 0 ? "+" : v < 0 ? "−" : ""}${f1(Math.abs(v))}</td></tr>`;
+    const tax = E.tax, pct = Math.round(tax.fact / tax.plan * 100);
+    const md = modal(`<div class="yr">${OY[S.m % 12].toUpperCase()} ${y} · OY YAKUNI</div><h2>Oy yakuni</h2>
+      <div class="lg2"><section><h3>Hamyoningiz, mln so'm</h3><table class="tb">${led.lines.map(row).join("")}</table>${led.wealth.length ? `<h4>Jamg'arma va qarz o'zgarishi</h4><table class="tb">${led.wealth.map(row).join("")}</table>` : ""}
+        <p class="tot">Naqd: <b class="${L.cash < 0 ? "neg" : ""}">${f1(L.cash)}</b> · Jami boylik: <b>${f1(netWorth(L))}</b>${L.debt > .5 ? ` · Qarz: <b class="neg">${f1(L.debt)}</b>` : ""}</p>
+        <p class="note">Oila baxti ${Math.round(L.happy)} · Sog'liq ${Math.round(L.health)}${L.smoke ? " · chekasiz" : ""}${L.gamble >= 20 ? ` · qimorga moyillik ${Math.round(L.gamble)}` : ""}${L.taken > 0 ? ` · <span class="neg">budjetdan olingan ${f1(L.taken)} mln qaytarilmagan</span>` : ""}</p></section>
+      <section><h3>Tuman budjeti, mlrd so'm</h3><table class="tb"><tr><td>Mahalliy soliq rejasi</td><td>${f1(tax.plan)}</td></tr><tr><td>Haqiqiy tushum</td><td class="${pct >= 95 ? "pos" : pct < 88 ? "neg" : ""}">${f1(tax.fact)} (${pct}%)</td></tr>
+        ${E.komir ? `<tr><td>Qozonxonalar ko'miri</td><td>${fmt(E.komir.need)} t sarflandi${E.komir.short ? `<br><span class="neg">${fmt(E.komir.short)} t yetmadi: shoshilinch xarid ${f1(E.komir.cost)} mlrd</span>` : ""}</td></tr>` : ""}
+        ${(E.mand || []).map(([t, v]) => `<tr><td>${esc(t)}</td><td class="neg">−${f1(v)}</td></tr>`).join("")}${E.mand ? `<tr><td><b>Majburiy xarajatlar jami</b></td><td class="neg"><b>−${f1(E.mandTot)}</b></td></tr><tr><td>Shu sur'atda budjet yetadi</td><td class="${S.budget / E.mandTot < 4 ? "neg" : ""}">${S.budget <= 0 ? "tugadi" : "~" + Math.floor(S.budget / E.mandTot) + " oy"}</td></tr>` : ""}
+        <tr><td>Ko'mir zaxirasi</td><td>${fmt(S.econ.komir)} t</td></tr>${E.ombor ? `<tr><td>Ombor: saqlash va chirish</td><td>−${f1(E.ombor.cost)}</td></tr>` : ""}<tr><td>Budjet qoldig'i</td><td><b>${f1(S.budget)}</b></td></tr></table>
+        <p class="note">Intizom: <b>${S.disc.level ? SANCTION[S.disc.level] : "jazo yo'q"}</b> · ogohlantirish ballari ${S.disc.pts}/3</p></section></div>
+      <div class="acts"><button class="mbtn pri" data-v="1">Keyingi oy</button><button class="mbtn" data-v="h">Hamyon</button><button class="mbtn" data-v="b">Budjet</button></div>`, "ledger");
+    for(;;){ const v = await btnWait(md, "[data-v]"); if(v === "h") await hamyonPanel(); else if(v === "b") await budjetPanel(); else break; }
+    closeModal();
+  }
+  // ---------- panels: wallet and district budget ----------
+  function chart(series, o = {}){
+    const w = o.w || 560, h = o.h || 170, pl = 44, pr = 10, pt = 10, pb = 22;
+    const xs = series.flatMap(s => s.pts.map(p => p[0])).concat((o.band || []).map(p => p[0])), ys = series.flatMap(s => s.pts.map(p => p[1])).concat((o.band || []).flatMap(p => [p[1], p[2]]));
+    const x0 = Math.min(...xs), x1 = Math.max(...xs, x0 + 1), y0 = Math.min(0, ...ys) * (o.zero ? 1 : 0) || Math.min(...ys) * .9, y1 = Math.max(...ys) * 1.06;
+    const X = v => pl + (v - x0) / (x1 - x0) * (w - pl - pr), Y = v => pt + (1 - (v - y0) / (y1 - y0 || 1)) * (h - pt - pb);
+    let g = `<svg viewBox="0 0 ${w} ${h}" class="ch" role="img" aria-label="${esc(o.label || "")}">`;
+    for(let i = 0; i <= 3; i++){ const v = y0 + (y1 - y0) * i / 3; g += `<line x1="${pl}" x2="${w - pr}" y1="${Y(v)}" y2="${Y(v)}" class="gr"/><text x="${pl - 5}" y="${Y(v) + 4}" text-anchor="end">${o.fmtY ? o.fmtY(v) : f1(v)}</text>`; }
+    for(let m = Math.ceil(x0); m <= x1; m++) if((m - Math.ceil(x0)) % Math.max(1, Math.round((x1 - x0) / 6)) === 0) g += `<text x="${X(m)}" y="${h - 6}" text-anchor="middle">${["Yan", "Fev", "Mar", "Apr", "May", "Iyn", "Iyl", "Avg", "Sen", "Okt", "Noy", "Dek"][((m % 12) + 12) % 12]}</text>`;
+    if(o.band && o.band.length){ const up = o.band.map(p => `${X(p[0])},${Y(p[2])}`).join(" "), dn = o.band.slice().reverse().map(p => `${X(p[0])},${Y(p[1])}`).join(" "); g += `<polygon points="${up} ${dn}" class="band"/>`; }
+    for(const s of series) g += `<polyline points="${s.pts.map(p => `${X(p[0])},${Y(p[1])}`).join(" ")}" fill="none" stroke="${s.c}" stroke-width="2.4" ${s.dash ? 'stroke-dasharray="5 4"' : ""}/>`;
+    if(o.now !== undefined) g += `<line x1="${X(o.now)}" x2="${X(o.now)}" y1="${pt}" y2="${h - pb}" class="now"/>`;
+    return g + `</svg>`;
+  }
+  function panel(html, cls = ""){ ov2.hidden = false; ov2.innerHTML = `<div class="md pn ${cls}"><button class="pn-x" data-p="close" aria-label="Yopish">×</button>${html}</div>`; return ov2.firstElementChild; }
+  async function panelLoop(render, onAct){
+    for(;;){
+      const md = panel(render());
+      const v = await new Promise(res => { md.querySelectorAll("[data-p]").forEach(b => b.onclick = () => res(b.dataset.p)); });
+      if(v === "close" || dead) break; onAct(v); drawTop();
+    }
+    ov2.hidden = true; ov2.innerHTML = "";
+  }
+  function hamyonPanel(){
+    let msg = "";
+    return panelLoop(() => {
+      const L = S.life;
+      const asset = k => `<div class="as"><b>${esc(ASSETS[k].t)}</b><span>${f1(L[k])} mln</span><small>${esc(ASSETS[k].d)}</small><div><button data-p="in:${k}">+5 mln</button><button data-p="out:${k}" ${L[k] < .1 ? "disabled" : ""}>−5 mln</button></div></div>`;
+      const bar = (t, v, bad) => `<div class="br"><span>${t}</span><i><u style="width:${clamp(v)}%" class="${bad ? "bad" : ""}"></u></i><b>${Math.round(v)}</b></div>`;
+      return `<h2>Hamyon</h2><p class="sub">Shaxsiy pulingiz (mln so'm). Oylik: ${SALARY} mln. Har oy oxirida hisob-kitob chiqadi.</p>
+        <div class="kp"><div><small>Naqd</small><b class="${L.cash < 0 ? "neg" : ""}">${f1(L.cash)}</b></div><div><small>Jami boylik</small><b>${f1(netWorth(L))}</b></div><div><small>Qarz</small><b class="${L.debt > .5 ? "neg" : ""}">${f1(L.debt)}</b></div><div><small>Uy</small><b>${L.uy === "hovli" ? "Hovli" : L.uy === "kvr" ? "Kvartira (remont)" : "Kvartira"}</b></div>${L.ipo > .5 ? `<div><small>Ipoteka qoldig'i</small><b class="neg">${f1(L.ipo)}</b></div>` : ""}</div>
+        ${msg ? `<p class="pmsg">${esc(msg)}</p>` : ""}
+        <div class="ass">${["dep", "gold", "usd", "aksiya", "biz"].map(asset).join("")}</div>
+        ${L.pir > 0 ? `<p class="note">«Silk Profit» loyihasida: ${f1(L.pir)} mln. Oyiga 10% to'layapti... hozircha.</p>` : ""}
+        <div class="row2">${L.debt > .5 ? `<button data-p="debt">Qarzdan 5 mln to'lash</button>` : ""}${L.taken > 0 ? `<button data-p="repay" class="warn">Budjetdan olingan ${f1(L.taken)} mln ni qaytarish</button>` : ""}${L.smoke ? `<button data-p="quit">Chekishni tashlash (bosim +6)</button>` : ""}</div>
+        <h3>Oila va sog'liq</h3>${bar("Oila baxti", L.happy, L.happy < 35)}${bar("Sog'liq", L.health, L.health < 35)}${L.gamble > 0 ? bar("Qimorga moyillik", L.gamble, true) : ""}
+        ${L.bukmeker ? `<h3>Bukmeker ilovasi</h3><p class="note">Yutish ehtimoli taxminan 45%, yutuq 1,9 baravar: o'rtacha har stavkadan 15% yo'qotasiz.</p><div class="row2"><button data-p="bet:1">1 mln tikish</button><button data-p="bet:5">5 mln tikish</button><button data-p="uninstall">Ilovani o'chirish</button></div>` : ""}
+        ${L.ledger ? `<h3>O'tgan oy</h3><table class="tb">${L.ledger.lines.map(([t, v]) => `<tr><td>${esc(t)}</td><td class="${v > 0 ? "pos" : v < 0 ? "neg" : ""}">${v > 0 ? "+" : v < 0 ? "−" : ""}${f1(Math.abs(v))}</td></tr>`).join("")}</table>` : ""}`;
+    }, v => {
+      const L = S.life; const [a, k] = v.split(":"); msg = "";
+      if(a === "in"){ const t = Math.min(5, L.cash); if(t <= 0) msg = "Naqd pul yo'q"; else { L.cash -= t; L[k] += t; } }
+      if(a === "out"){ const t = Math.min(5, L[k]); L[k] -= t; L.cash += t * (k === "biz" ? .92 : 1); if(k === "biz") msg = "Biznesdan erta chiqish: 8% yo'qotish"; }
+      if(a === "debt"){ const t = Math.min(5, L.debt, Math.max(0, L.cash)); L.debt -= t; L.cash -= t; if(!t) msg = "Naqd pul yo'q"; }
+      if(a === "repay"){ const t = Math.min(L.taken, Math.max(0, L.cash)); L.taken -= t; L.cash -= t; if(L.taken <= .01){ L.taken = 0; L.repaidM = S.m; msg = "Pul qaytarildi. Xavf kamaydi, lekin hujjatlar izi qoldi."; } else msg = `Qisman qaytarildi, yana ${f1(L.taken)} mln qoldi`; }
+      if(a === "quit"){ L.smoke = false; S.meters.bosim = clamp(S.meters.bosim + 6); msg = "Chekishni tashladingiz. Oyiga 0,75 mln tejaladi."; }
+      if(a === "bet"){ const r = bet(L, +k, rnd); msg = !r ? "Naqd pul yo'q" : r.win ? `Yutdingiz: +${f1(r.v * .9)} mln. Yana tikkingiz keladi...` : `Yutqazdingiz: −${f1(r.v)} mln.`; if(r && L.gamble >= 60) msg += " Qaramlik kuchaymoqda."; }
+      if(a === "uninstall"){ L.bukmeker = false; L.gamble = clamp(L.gamble - 15); msg = "Ilova o'chirildi."; }
+    });
+  }
+  function budjetPanel(){
+    let msg = "", tab = "soliq";
+    return panelLoop(() => {
+      const E = S.econ, m = S.m; ensurePrices();
+      const hist = E.hist.slice(-12);
+      const fut = [1, 2, 3].map(k => { const e = taxExpected(E, m + k, S.groups.tadbir); return [m + k, e * .93, e * 1.07]; });
+      const tabs = `<div class="tabs">${[["soliq", "Soliqlar"], ["komir", "Ko'mir"], ["ombor", "Ombor va eksport"]].map(([k, t]) => `<button data-p="tab:${k}" aria-pressed="${tab === k}">${t}</button>`).join("")}</div>`;
+      let body = "";
+      if(tab === "soliq"){
+        body = `<p class="sub">Tumanning o'z daromadlari (yer, mol-mulk solig'i, daromad solig'i ulushi), mlrd so'm/oy. Kulrang: reja, yashil: haqiqiy tushum, soya: keyingi 3 oy prognozi.</p>
+          ${hist.length ? chart([{ pts: hist.map(h => [h[0], h[1]]), c: "#9aa3ad", dash: true }, { pts: hist.map(h => [h[0], h[2]]), c: "#0d6b74" }], { band: fut, now: m, label: "Soliq tushumi" }) : `<p class="note">Birinchi oy yakunidan keyin grafik paydo bo'ladi.</p>`}
+          <h3>Soliq nazorati</h3><div class="row3">${[["0", "Yumshoq", "Qochish ~22%. Tadbirkorlar mamnun."], ["1", "Me'yoriy", "Qochish ~15%."], ["2", "Qattiq", "Qochish ~10%. Tadbirkorlar norozi, tekshiruvchilarda pora xavfi."]].map(([k, t, d]) => `<button data-p="naz:${k}" aria-pressed="${E.nazorat === +k}"><b>${t}</b><small>${d}</small></button>`).join("")}</div>
+          <p class="note">Yer solig'i koeffitsiyenti: <b>${E.koef === "prog" ? "tabaqalashgan (0,7–2,5)" : E.koef === "chek" ? "tabaqalashgan, 1,3x chegara bilan" : E.koef === "flat" ? "hammaga bir xil" : "hali Kengashda ko'rilmagan"}</b>. Tushum rejadan 13% dan ko'p kam bo'lsa, viloyat ogohlantirish beradi.</p>`;
+      }
+      if(tab === "komir"){
+        const fc = winterForecast(E, m), mo = m % 12; const need = [11, 0, 1, 10, 2].reduce((a, k) => a + komirNeed({ ...E }, m - mo + k + (k < mo && k <= 2 ? 12 : 0)), 0);
+        body = `<p class="sub">Maktab, bog'cha va poliklinika qozonxonalari qishda oyiga 800 tonnagacha ko'mir yoqadi. Yozda arzon, qishda qimmat.</p>
+          <div class="kp"><div><small>Zaxira</small><b>${fmt(E.komir)} t</b></div><div><small>Hozirgi narx</small><b>${somFmt(komirPrice(mo) * 1000)}</b><small>1 tonna uchun</small></div><div><small>Kelgusi qish prognozi</small><b>${Math.round(fc.mild * 100)}/${Math.round(fc.normal * 100)}/${Math.round(fc.harsh * 100)}%</b><small>iliq/odatiy/qattiq</small></div></div>
+          <p class="note">Odatiy qishga 2 400 t, qattiq qishga 3 100 t kerak. Ko'mir tugasa, qishda 1,5 baravar narxda shoshilinch olinadi va viloyat ogohlantiradi.</p>
+          <div class="row2"><button data-p="komir:300">+300 t (${f1(300 * komirPrice(mo) / 1000)} mlrd)</button><button data-p="komir:600">+600 t (${f1(600 * komirPrice(mo) / 1000)} mlrd)</button></div>`;
+      }
+      if(tab === "ombor"){
+        const used = E.ombor.kartoshka + E.ombor.piyoz;
+        body = `<p class="sub">Narxni barqarorlashtirish zaxirasi: sovutgichli ombor ${fmt(OMBOR_CAP)} t, band: ${fmt(used)} t. Mahsulot oyiga 2,5-3,5% chiriydi. Narx so'm/kg; soya: 6 oylik prognoz oralig'i.</p>` +
+          Object.keys(GOODS).map(g => { const ph = E.priceHist[g].slice(-12); const fut2 = [1, 2, 3, 4, 5, 6].map(k => { const f = goodForecast(E, g, m, k); return [m + k, f.lo, f.hi]; });
+            return `<div class="gd"><h3>${GOODS[g].t}: ${fmt(E.price[g])} so'm/kg · omborda ${fmt(E.ombor[g])} t</h3>${chart([{ pts: (ph.length ? ph : [[m, E.price[g]]]), c: "#9a6a12" }, { pts: fut2.map(p => [p[0], (p[1] + p[2]) / 2]), c: "#9a6a12", dash: true }], { band: fut2, now: m, h: 140, label: GOODS[g].t + " narxi", fmtY: v => fmt(v) })}
+              <div class="row3"><button data-p="buy:${g}">Sotib olish 100 t (${f1(100 * E.price[g] * 1.02 / 1e6)} mlrd)</button><button data-p="sell:${g}" ${E.ombor[g] < 1 ? "disabled" : ""}>Ichki bozorga 100 t</button><button data-p="export:${g}" ${E.ombor[g] < 1 ? "disabled" : ""}>Eksportga 100 t (+20%, logistika)</button></div></div>`; }).join("");
+      }
+      return `<h2>Tuman budjeti</h2><div class="kp"><div><small>Budjet qoldig'i</small><b class="${S.budget < 0 ? "neg" : ""}">${f1(S.budget)} mlrd</b></div><div><small>Shu oy soliq rejasi</small><b>${f1(taxPlan(E, m))} mlrd</b></div><div><small>Kutilayotgan tushum</small><b>${f1(taxExpected(E, m, S.groups.tadbir))} mlrd</b></div></div>${tabs}${msg ? `<p class="pmsg">${esc(msg)}</p>` : ""}${body}`;
+    }, v => {
+      const [a, k] = v.split(":"); msg = "";
+      if(a === "tab") tab = k;
+      if(a === "naz"){ S.econ.nazorat = +k; msg = ["Yumshoq nazorat: tadbirkorlar ishonchi oshadi, tushum kamayadi.", "Me'yoriy nazorat.", "Qattiq nazorat: tushum oshadi, tadbirkorlar har oy norozi bo'ladi."][+k]; }
+      if(a === "komir"){ const r = buyKomir(S, +k); msg = r.ok ? `${k} t ko'mir olindi: ${f1(-r.mlrd)} mlrd` : r.msg; }
+      if(a === "buy" || a === "sell" || a === "export"){ const r = trade(S, k, 100, a); msg = r.ok ? `${GOODS[k].t}: ${fmt(r.t)} t, ${r.mlrd > 0 ? "+" : "−"}${f1(Math.abs(r.mlrd))} mlrd` : r.msg; if(r.ok && r.trust){ S.groups.oila = clamp(S.groups.oila + r.trust * 2); msg += r.trust > 0 ? ". Bozorda narx biroz tushdi." : ". Narx baland paytda eksport: odamlar norozi."; } }
+    });
+  }
+
+  // ---------- main loop ----------
+  async function monthLoop(){
+    while(S.m < 60 && !S.ended){
+      S.qi = Math.floor(S.m / 3); const mi = S.m % 3;
+      if(S.phase === "start"){
+        applyWorld(); drawTop(false);
+        if(mi === 0){
+          if(S.qi % 4 === 0 && S.qi > 0) S.budget = Math.round((S.budget + BUDGET_YEAR[S.qi / 4]) * 10) / 10;
+          for(const [joy, s] of Object.entries(S.sites)) if(s.stage === "build" && s.done <= S.qi){ s.stage = "done"; W.setSite(joy, "done", s.kind, s.kind !== "savdo"); flash(s.kind === "savdo" ? "Savdo markazi qurib bitkazildi" : "Qurilish yakunlandi"); }
+          await setMode("town"); W.setInset(0); W.focus("tuman", 1.4);
+          await quarterReport();
+          const due = S.sched.filter(x => x.at <= S.qi); S.sched = S.sched.filter(x => x.at > S.qi);
+          for(const n of due){ await runKnot(n.knot); afterKnot(n.knot); }
+          if(S.flags.charchoq){ S.flags.charchoq = false; await runKnot("m_charchoq"); }
+        } else { await setMode("town"); W.setInset(0); W.focus("tuman", 1.4); await monthBanner(); }
+        S.work = [...econItems(), ...monthItems()]; S.phase = "work"; S.step = 0; save();
+      }
+      if(S.phase === "work"){
+        while(S.step < S.work.length){ const k = S.work[S.step]; await runKnot(k); afterKnot(k); S.step++; save(); const yk = V("yakun"); if(yk){ S.ended = yk; break; } }
+        if(S.ended) break;
+        S.phase = S.life.out ? "home" : "walk"; save();
+      }
+      if(S.phase === "walk"){ await walkDay(); S.phase = "home"; save(); }
+      if(S.phase === "home"){ await homeEvening(); const yk = V("yakun"); if(yk){ S.ended = yk; break; } S.phase = "end"; save(); }
+      if(S.phase === "end"){
+        await monthEnd(); if(S.ended) break;
+        if(mi === 2){
+          const due = S.sched.filter(x => x.at <= S.qi + .5); S.sched = S.sched.filter(x => x.at > S.qi + .5);
+          for(const n of due){ await runKnot(n.knot); afterKnot(n.knot); }
+          await setMode("town"); W.setInset(0); W.focus("tuman", 1.4);
+          tick();
+          const arc = V("buyruq") === "rad" && S.qi >= 11 && S.qi <= 14;
+          if(!arc && S.meters.viloyat < 30) addFault("viloyat topshiriqlari bajarilmadi");
+          if(S.budget < 0) addFault("tuman budjeti kamomadda");
+          if(trust(S) < 15){ await runKnot("m_istefo"); S.ended = "istefo"; break; }
+          if(S.meters.viloyat < 3 && !arc){ await runKnot("m_ozod"); S.ended = "ozod"; break; }
+          if(S.pendJazo){ await jazoFlow(); if(S.ended) break; }
+          if(S.meters.bosim >= 100) S.flags.charchoq = true;
+          await restModal();
+          if(S.qi % 4 === 3) await quiz();
+        }
+        if(S.ijro) S.ijro = Math.abs(S.ijro) < .012 ? 0 : S.ijro - Math.sign(S.ijro) * .01;
+        S.m++; S.phase = "start"; S.step = 0; save();
+      }
+    }
+    await ending();
+  }
+
+  async function ending(){
+    const key = S.ended || V("yakun") || "qayta"; const E = ENDINGS[key] || ENDINGS.qayta;
+    await setMode("town"); W.setInset(0); W.setTime("eve"); W.focus("tuman", 2);
+    const t = trust(S), I = S.ind;
+    if(["yuksalish", "qayta"].includes(key)) W.crowd("end", "hokimiyat", "happy", 16, "RAHMAT!"); else W.crowd("end", "hokimiyat", "angry", 10);
+    const ach = [];
+    if(S.panel >= 8) ach.push("Raqam bilan ishlovchi");
+    if(S.meters.halol >= 75) ach.push("Halol rahbar");
+    if(S.maxBosim < 80) ach.push("Bosimga chidamli");
+    if(V("buyruq") === "rad" && !V("sotildi")) ach.push("Nomi oqlangan");
+    if(t >= 65) ach.push("Xalq ishonchi");
+    if(S.cards.length >= 12) ach.push("Bilimdon");
+    const stars = ["yuksalish"].includes(key) ? 3 : key === "qayta" ? (t >= 55 ? 2 : 1) : 0;
+    const keyLog = S.log.filter(l => /^m_|^k_/.test(l.k)).slice(-8);
+    const md = modal(`<div class="yr">BESH YILLIK YAKUN</div><h2>${esc(E.t)}</h2><p>${esc(E.d)}</p>
+      <div class="kp"><div><small>Aholi ishonchi</small><b>${Math.round(t)}</b></div><div><small>Halollik</small><b>${Math.round(S.meters.halol)}</b></div><div><small>Bog'cha qamrovi</small><b>${f1(I.mtt)}%</b></div><div><small>Maktab yuklamasi</small><b>${(I.oquvchi / I.orin).toFixed(2)}x</b></div><div><small>Ishsizlik</small><b>${f1(I.ishsiz)}%</b></div><div><small>Ichimlik suvi</small><b>${f1(I.suv)}%</b></div></div>
+      ${ach.length ? `<div class="ach">${ach.map(a => `<span>${esc(a)}</span>`).join("")}</div>` : ""}
+      ${keyLog.length ? `<h3 style="margin-top:12px;font-size:16px">Sizning so'nggi katta qarorlaringiz</h3><ul class="log">${keyLog.map(l => `<li>${2027 + Math.floor(l.q / 4)}: ${esc(l.t)}</li>`).join("")}</ul>` : ""}
+      <div class="acts"><button class="mbtn pri" data-v="again">Qaytadan boshlash</button><button class="mbtn" data-v="exit">Kasblarga qaytish</button></div>`, "end");
+    md.style.setProperty("--ec", E.c);
+    try { localStorage.removeItem(KEY); } catch(e){}
+    if(opts.onFinish) opts.onFinish({ stars, score: Math.round(t), ending: key });
+    const v = await btnWait(md, "[data-v]");
+    if(v === "again"){ closeModal(); W.clearCrowds(); S = fresh(); story.ResetState(); await setup(); }
+    else exit();
+  }
+
+  // ---------- start screen ----------
+  async function setup(){
+    if(opts.scene){
+      closeModal(); S = fresh(); S.ayol = !!opts.ayol; S.qi = opts.qi || 0; drawTop(false); applyWorld(); setupOfficeCast();
+      window.HK = { runKnot, O, W, story, get S(){ return S; } };
+      S.m = opts.m || 0; S.qi = Math.floor(S.m / 3); applyWorld(); drawTop(false);
+      (async () => { try { for(const k of String(opts.scene).split(",")){
+        if(k === "@late"){ S.lateNow = true; S.arrive = 21 * 60 + 10; S.lateStreak = 1; continue; }
+        if(k.startsWith("@ow")){ S.overwork = +k.slice(3); S.lateNow = true; S.arrive = 21 * 60 + 30; continue; }
+        if(k.startsWith("@b=")){ S.budget = +k.slice(3); continue; }
+        if(k === "@nz"){ S.due = [{ id: "nz_test", m: S.m, ok: false, gen: { t: "Ko'cha chiroqlari yonmaydi", opt: "Elektr tarmoqlariga ta'mir topshirig'i", who: "raano", loc: "chinor", siteKey: "nz_test", ev: [["g", ["oila", 2]]], p: .6, grp: "oila", tries: 0 } }]; continue; }
+        if(k === "@due"){ S.due = [{ id: "pandus_tek", m: S.m, ok: false }]; continue; }
+        if(k === "@17"){ S.dbgClock = 17 * 60 + 35; continue; }
+        if(k === "@walk") await walkDay(); else if(k === "@end") await monthEnd(); else if(k === "@hamyon") await hamyonPanel(); else if(k === "@budjet") await budjetPanel(); else if(k === "@home") await homeEvening(); else await runKnot(k);
+      } } catch(e){ if(!dead) console.error(e); } window.SCENE_DONE = 1; })();
+      return;
+    }
+    drawTop(false);
+    const can = saved && saved.v === 2 && !saved.ended && saved.ink;
+    const pm = W.portrait({ seed: 8, female: false, age: "adult", skin: "#e0ac83", suit: true, tie: "#0d6b74", hair: "#2b211b", hat: "none", moustache: false, beard: false, eye: "#4a2c17" }, "happy");
+    const pf = W.portrait({ seed: 7, female: true, age: "adult", skin: "#efc9a8", suit: true, tie: "#0d6b74", hair: "#3b2414", scarf: null, eye: "#4a2c17" }, "happy");
+    W.focus("tuman", 2.5);
+    const md = modal(`<div class="yr">KARYERA REJIMI · 5 YIL · 60 OY</div><h2>Hokim: 5 yil</h2>
+      <p class="lead">Siz Bog'iston tumanining yangi hokimisiz. Oddiy arizalardan boshlaysiz, staj ortgan sari masalalar murakkablashadi: ikki zarur yo'l orasida tanlov, inqirozlar, vaqt bosimi va yuqoridan kelgan buyruqlar.</p>
+      <div class="feat"><div><b>Real ma'lumotlar</b>Demografiya, bog'cha, maktab, migratsiya: stat.uz va rasmiy manbalar asosida</div><div><b>Vijdon sinovi</b>Buyruqni bajarasizmi yoki xalq manfaatini himoya qilasizmi?</div><div><b>Bosimga chidamlilik</b>Taymerli qarorlar, qo'ng'iroqlar, inqirozlar</div><div><b>Bilim daftari</b>Har qarordan keyin qonun va raqam bilan izoh</div><div><b>Shaxsiy hayot</b>Oila, 4 farzand, oylik, kredit, odatlar va vasvasalar</div><div><b>Tuman iqtisodi</b>Soliq, prognoz, qish ko'miri, zaxira va eksport</div></div>
+      <p class="sub">Hokimni tanlang:</p>
+      <div class="gsel"><button data-g="m" aria-pressed="true"><img alt="" src="${pm}">Erkak</button><button data-g="f" aria-pressed="false"><img alt="" src="${pf}">Ayol</button></div>
+      <div class="acts">${can ? `<button class="mbtn pri" data-v="resume">Davom ettirish (${OY[(saved.m || 0) % 12]}, ${2027 + Math.floor((saved.m || 0) / 12)})</button><button class="mbtn" data-v="new">Yangidan boshlash</button>` : `<button class="mbtn pri" data-v="new">Boshlash</button>`}<button class="mbtn" data-v="exit">Orqaga</button></div>`, "st");
+    let g = "m";
+    md.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { g = b.dataset.g; md.querySelectorAll("[data-g]").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+    const v = await btnWait(md, "[data-v]"); closeModal();
+    if(v === "exit") return exit();
+    if(v === "resume"){
+      S = Object.assign(fresh(), saved);
+      try { story.state.LoadJson(S.ink); } catch(e){ S = fresh(); }
+    } else { S = fresh(); S.ayol = g === "f"; story.ResetState(); }
+    saved = null;
+    drawTop(false); applyWorld();
+    setupOfficeCast();
+    monthLoop().catch(e => { if(!dead) console.error(e); });
+  }
+
+  // ---------- controls ----------
+  root.addEventListener("click", e => {
+    const a = e.target.closest("[data-a]"); if(!a) return;
+    if(a.dataset.a === "data") toggleSide();
+    if(a.dataset.a === "notes") notes();
+    if(a.dataset.a === "exit") exit();
+    if(a.dataset.a === "hist") histModal();
+    if(a.dataset.a === "hamyon" && ov2.hidden) hamyonPanel();
+    if(a.dataset.a === "budjet" && ov2.hidden) budjetPanel();
+    if(a.dataset.a === "doc") docModal();
+    if(a.dataset.a === "voice"){
+      if(voice.mode() === "none"){ flash("O'zbekcha ovoz topilmadi: Microsoft Edge'da oching yoki ovoz fayllarini qo'shing"); voice.on = !voice.on; }
+      else voice.on = !voice.on;
+      try { localStorage.setItem("kasb-hokim-voice", voice.on ? "1" : "0"); } catch(e){}
+      drawVoice();
+    }
+  });
+  [bub, cap].forEach(el => el.addEventListener("click", () => { if(typingDone) typingDone(); }));
+  cv.addEventListener("pointerup", () => { if(typingDone) typingDone(); });
+  const vb = $('[data-a="voice"]');
+  const drawVoice = () => { const m = voice.mode(); vb.setAttribute("aria-pressed", voice.on && m !== "none"); vb.title = m === "none" ? "Bu brauzerda o'zbekcha ovoz topilmadi. Microsoft Edge'da oching yoki ovoz fayllarini qo'shing." : voice.on ? "Ovoz yoqilgan" : "Ovoz o'chirilgan"; vb.classList.toggle("na", m === "none"); };
+  voice.onChange(drawVoice); drawVoice();
+  try { const vs = localStorage.getItem("kasb-hokim-voice"); if(vs === "0") voice.on = false; drawVoice(); } catch(e){}
+  function exit(){ if(dead) return; dead = true; save(); voice.stop(); O.dispose(); Hm.dispose(); W.dispose(); root.remove(); if(opts.onExit) opts.onExit(); }
+
+  await setup();
+  return { exit };
+}
+
+if(typeof window !== "undefined") window.HokimGame = { start };

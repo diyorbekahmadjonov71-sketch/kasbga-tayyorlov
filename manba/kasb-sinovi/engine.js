@@ -1,0 +1,497 @@
+{
+const P = window.PROFS || [];
+const BY = {}; P.forEach(p => { BY[p.id] = p; const h = HOME[p.id] || ["office","desk"]; p.home = h[0]; p.desk = h[1]; });
+const spec = ti => ((SC[S.pid] || [])[ti]) || {};
+const TR = {diq:"Diqqat", his:"Hisob", mul:"Muloqot", hal:"Halollik", str:"Strategiya", bil:"Bilim"};
+const TK = Object.keys(TR);
+const KEY = "kasb-sinovi-v1";
+const N = 5;
+const KIND = {doc:"Hujjat tekshirish", ch:"Qaror qabul qilish", al:"Mablag' taqsimlash", ca:"Hisob-kitob", rk:"Ustuvorlikni belgilash"};
+const VERD = {g:"To'g'ri qaror", m:"Qisman to'g'ri", b:"Xato qaror"};
+const PAL = ["#0d6b74","#e0483e","#f0b429","#5e548e","#2a9d8f","#9a5b2e"];
+const PERM = [2,4,0,3,1];
+const app = document.getElementById("app");
+const ov = document.getElementById("ov");
+
+const IC = {
+ coin:"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.2 1.6 3 2 3 .9 3 2.1-1.3 1.9-3 1.9c-1.4 0-2.6-.6-3.1-1.6M12 6.5V8M12 16v1.5\"/>",
+ people:"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 19c.6-3.4 3-5.3 6-5.3s5.4 1.9 6 5.3\"/><circle cx=\"17\" cy=\"9\" r=\"2.6\"/><path d=\"M16.5 13.7c2.4.2 4 1.8 4.5 4.6\"/>",
+ scale:"<path d=\"M12 4v16M7 20h10M5 7h14\"/><path d=\"M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z\"/>",
+ brief:"<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18\"/>",
+ chart:"<path d=\"M4 20V4M4 20h16\"/><path d=\"M7 15l4-4 3 3 5-6\"/>",
+ tag:"<path d=\"M3 12V4h8l9 9-8 8z\"/><circle cx=\"7.5\" cy=\"8.5\" r=\"1.3\"/>",
+ heart:"<path d=\"M12 20s-7-4.4-9-9.2C1.7 7.4 3.8 4 7.2 4c2 0 3.4 1.1 4.8 2.8C13.4 5.1 14.8 4 16.8 4c3.4 0 5.5 3.4 4.2 6.8C19 15.6 12 20 12 20z\"/>",
+ shield:"<path d=\"M12 3l8 3v6c0 4.8-3.4 8-8 9-4.6-1-8-4.2-8-9V6z\"/><path d=\"M8.5 12l2.5 2.5 4.5-5\"/>",
+ book:"<path d=\"M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1V19c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1z\"/><path d=\"M12 6.5V20\"/>",
+ star:"<path d=\"M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z\"/>",
+ bolt:"<path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/>",
+ code:"<path d=\"M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14\"/>",
+ flow:"<path d=\"M3 8h13M13 4l4 4-4 4M21 16H8M11 12l-4 4 4 4\"/>",
+ home:"<path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/>",
+ clock:"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>",
+ phone:"<path d=\"M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z\"/>",
+ news:"<rect x=\"3\" y=\"5\" width=\"14\" height=\"15\" rx=\"1\"/><path d=\"M17 9h3v9a2 2 0 0 1-4 0M6 9h8M6 13h8M6 16h5\"/>",
+ up:"<path d=\"M6 15l6-6 6 6\"/>",
+ down:"<path d=\"M6 9l6 6 6-6\"/>",
+ award:"<circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"M8.5 14l-1.5 7 5-3 5 3-1.5-7\"/><path d=\"M10 9l1.5 1.5L14.5 7.5\"/>"
+};
+const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k] || ""}</svg>`;
+const STAR = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="${on ? "#f0b429" : "none"}" stroke="${on ? "#f0b429" : "currentColor"}" stroke-width="1.6" stroke-linejoin="round" opacity="${on ? 1 : .35}"/></svg>`;
+const stars = (n, cls) => `<span class="stars ${cls || ""}" role="img" aria-label="${n} yulduz">${[0,1,2].map(i => STAR(i < n)).join("")}</span>`;
+const fmt = n => Math.round(n).toLocaleString("ru-RU");
+const num = v => (Math.round(v * 100) / 100).toLocaleString("ru-RU");
+const sgn = x => (x > 0 ? "+" : "") + x;
+const clamp = v => Math.max(0, Math.min(100, v));
+const top = () => window.scrollTo({top:0, behavior:"auto"});
+
+/* ---------- avatars ---------- */
+let AVN = 0;
+function ava(o){
+ const id = "av" + (AVN++);
+ const sk = o.sk || "#d9a77c", hc = o.hc || "#2a211d", out = o.out || "#34495e", ac = o.ac || "#c33";
+ const acc = (o.acc || "").split("+");
+ let back = "", front = "", extra = "";
+ const fringe = `<path d="M39 48c0-14 9-22 21-22s21 8 21 22c-5-7-12-10-21-10s-16 3-21 10z" fill="${hc}"/>`;
+ switch(o.hair){
+  case "long": back = `<path d="M35 52c-3-21 9-31 25-31s28 10 25 31c1 13 4 24 9 34-11 4-19 2-23-4H49c-4 6-12 8-23 4 5-10 8-21 9-34z" fill="${hc}"/>`; front = fringe; break;
+  case "bun": front = fringe + `<circle cx="60" cy="25" r="9" fill="${hc}"/>`; break;
+  case "scarf": back = `<path d="M33 58c0-24 12-37 27-37s27 13 27 37c0 12-2 22-6 30H39c-4-8-6-18-6-30z" fill="${hc}"/><path d="M60 21c15 0 27 13 27 37 0 12-2 22-6 30H60z" fill="#000" opacity=".08"/>`; front = `<path d="M38 50c1-16 10-25 22-25s21 9 22 25c-6-8-13-11-22-11s-16 3-22 11z" fill="${hc}"/>`; break;
+  case "grey": front = `<path d="M38 54c-2-9 0-16 5-20 1 7 1 13 0 20zM82 54c2-9 0-16-5-20-1 7-1 13 0 20z" fill="${hc}"/><path d="M45 31c5-4 10-5 15-5s10 1 15 5" stroke="${hc}" stroke-width="3" fill="none" stroke-linecap="round"/>`; break;
+  case "curly": front = [[42,40],[48,32],[56,28],[64,28],[72,32],[78,40],[40,48],[80,48]].map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="7.5" fill="${hc}"/>`).join(""); break;
+  case "cap": front = `<path d="M39 52c0-5 1-9 3-12h36c2 3 3 7 3 12-3-4-6-6-9-6H48c-3 0-6 2-9 6z" fill="${hc}"/><path d="M37 42c0-13 10-21 23-21s23 8 23 21z" fill="${out}"/><path d="M37 42c0-13 10-21 23-21v21z" fill="#fff" opacity=".08"/><path d="M33 41h54l-5 7H38z" fill="#1c2414"/><circle cx="60" cy="32" r="4.5" fill="${ac}"/>`; break;
+  default: front = `<path d="M38 50c-2-16 8-26 22-26s25 9 22 26c-2-7-6-12-10-13-6 4-18 5-28 1-3 3-5 7-6 12z" fill="${hc}"/>`;
+ }
+ if(acc.includes("tie")) extra += `<path d="M47 87l13 13 13-13-5-3-8 8-8-8z" fill="#fff"/><path d="M57 92h6l2.5 19-5.5 7-5.5-7z" fill="${ac}"/>`;
+ if(acc.includes("brooch")) extra += `<path d="M45 88l15 22 15-22-6-3-9 14-9-14z" fill="#fff" opacity=".92"/><circle cx="76" cy="101" r="4" fill="${ac}"/>`;
+ if(acc.includes("steth")) extra += `<path d="M47 87l13 17 13-17" stroke="#cfd8dc" stroke-width="2.5" fill="none"/><path d="M46 90c0 17 6 23 14 23M74 90c0 17-6 23-14 23" stroke="${ac}" stroke-width="3" fill="none"/><circle cx="60" cy="113" r="4.5" fill="${ac}"/>`;
+ if(acc.includes("badge")) extra += `<path d="M48 87l12 9 12-9" stroke="#2c3a1c" stroke-width="3" fill="none"/><rect x="70" y="99" width="12" height="7" rx="1.5" fill="${ac}"/><rect x="38" y="99" width="12" height="3" rx="1" fill="${ac}"/>`;
+ if(acc.includes("folder")) extra += `<rect x="18" y="98" width="30" height="22" rx="2" fill="${ac}" transform="rotate(-8 33 109)"/><rect x="20" y="96" width="12" height="5" rx="1.5" fill="${ac}" transform="rotate(-8 33 109)"/>`;
+ if(acc.includes("scarf")) extra += `<path d="M48 85q12 9 24 0l-2 11q-10 6-20 0z" fill="${ac}"/><path d="M66 93l6 16-6 2-3-15z" fill="${ac}"/>`;
+ if(acc.includes("apron")) extra += `<path d="M44 97h32v30H44z" fill="${ac}"/><path d="M44 97l-6-9M76 97l6-9" stroke="${ac}" stroke-width="3"/><rect x="53" y="106" width="14" height="8" rx="2" fill="#000" opacity=".12"/>`;
+ if(acc.includes("headset")) extra += `<path d="M37 53a23 26 0 0 1 46 0" stroke="#222" stroke-width="4" fill="none"/><rect x="32" y="48" width="9" height="15" rx="4" fill="#222"/><rect x="79" y="48" width="9" height="15" rx="4" fill="#222"/><path d="M84 62q0 11-13 13" stroke="#222" stroke-width="2.2" fill="none"/><circle cx="70" cy="75" r="2.6" fill="${ac}"/><path d="M53 88v12M67 88v12" stroke="${ac}" stroke-width="2.4"/>`;
+ const glasses = acc.includes("glasses") ? `<g fill="none" stroke="#1f1f1f" stroke-width="2"><circle cx="52" cy="54" r="6.5"/><circle cx="68" cy="54" r="6.5"/><path d="M58.5 54h3M45.5 53l-5-2M74.5 53l5-2"/></g>` : "";
+ const brow = o.hair === "grey" ? "#8a8f94" : (o.hair === "scarf" ? "#3a2a20" : hc);
+ const worry = o.mo === "worry";
+ const mouth = worry ? `<path d="M54 67q6-4 12 0" stroke="#7a3b2e" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M82 36q5 8 0 11q-5-3 0-11z" fill="#7cc7f0" class="sweat"/>` : `<path d="M54 64.5q6 5 12 0" stroke="#7a3b2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+ const brows = worry ? `<path d="M47.5 46l9 3M72.5 46l-9 3" stroke="${brow}" stroke-width="2.2" fill="none" stroke-linecap="round"/>` : `<path d="M47.5 47.5q4.5-3 9 0M63.5 47.5q4.5-3 9 0" stroke="${brow}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+ return `<svg class="ava" ${o.pos || ""} viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="${id}"><rect width="120" height="120" rx="0"/></clipPath></defs><g clip-path="url(#${id})"><rect width="120" height="120" fill="${o.bg || "transparent"}"/>${back}<path d="M14 126c2-25 20-40 46-40s44 15 46 40z" fill="${out}"/><path d="M60 86c26 0 44 15 46 40H60z" fill="#000" opacity=".12"/><rect x="52" y="66" width="16" height="22" rx="6" fill="${sk}"/><rect x="52" y="66" width="16" height="10" fill="#000" opacity=".13"/>${extra}<ellipse cx="60" cy="52" rx="21" ry="24" fill="${sk}"/><path d="M60 28a21 24 0 0 1 0 48z" fill="#000" opacity=".07"/><ellipse cx="38.5" cy="55" rx="3" ry="5" fill="${sk}"/><ellipse cx="81.5" cy="55" rx="3" ry="5" fill="${sk}"/>${front}<g class="eyes" style="animation-delay:-${(AVN * 1.7 % 5).toFixed(1)}s"><circle cx="52" cy="54.5" r="2.4" fill="#1d1b1a"/><circle cx="68" cy="54.5" r="2.4" fill="#1d1b1a"/></g>${brows}${mouth}<circle cx="46" cy="61" r="3.6" fill="#e77" opacity=".22"/><circle cx="74" cy="61" r="3.6" fill="#e77" opacity=".22"/>${glasses}</g></svg>`;
+}
+const SK = ["#f0c8a4","#e0b08a","#cf9a72","#b97f58","#9c6644"];
+const HC = ["#1d1714","#3a2a20","#5b3b26","#8a8f94","#24201e"];
+const OUT = ["#3d5a80","#7d4e57","#2a6f4e","#5e548e","#8a5a2b","#34495e","#9c4f3c"];
+function hash(s){ let h = 7; for(const ch of s) h = (h * 31 + ch.codePointAt(0)) % 2147483647; return h; }
+function folk(fr){
+ if(fr.ic) return `<span class="ica">${icon(fr.ic)}</span>`;
+ const h = hash(fr.n), f = !!fr.f;
+ const hair = f ? ["long","scarf","bun"][(h >> 4) % 3] : ["short","curly","grey"][(h >> 4) % 3];
+ return ava({sk:SK[h % 5], hc: hair === "scarf" ? OUT[(h >> 2) % 7] : (hair === "grey" ? "#9aa0a6" : HC[(h >> 3) % 3]), out:OUT[(h >> 6) % 7], hair, bg:"var(--card)"});
+}
+
+/* ---------- state ---------- */
+function freshG(){ const z = {}; TK.forEach(k => { z[k] = 0; }); return {tr:{...z}, pos:{...z}, best:{}, cert:{}, hints:{}, runs:0}; }
+function loadG(){ try { const g = JSON.parse(localStorage.getItem(KEY)); if(g && g.tr) return Object.assign(freshG(), g); } catch(e){} return freshG(); }
+function saveG(){ try { localStorage.setItem(KEY, JSON.stringify(G)); } catch(e){} }
+let G = loadG();
+let S = {scr:"home"};
+let TIMER = null;
+const cur = () => BY[S.pid].tasks[S.ti];
+const dead = () => { const p = BY[S.pid]; return p.ms.some(m => S.m[m.k] <= 0); };
+
+/* ---------- views ---------- */
+function vHome(){
+ const ms = matches();
+ return `<section class="band"><svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#girih)"/></svg><div class="wrap hero"><h1>Bir oy kim bo'lib ishlab ko'rasiz?</h1><p>11 ta muhim kasbdan birini tanlang. Arizalar va hujjatlarni tekshiring, qaror qabul qiling va natijasini darhol ko'ring. Oylik maoshingiz qarorlaringizga qarab oshadi yoki tushadi, xatolar esa bir necha oydan keyin yangilik bo'lib qaytishi mumkin.</p>${ms.length ? `<button class="tbtn" data-a="prof">Sizga eng mos kasb: ${ms[0].p.n} · ${ms[0].v}%</button>` : ""}</div></section>
+ <div class="wrap"><div class="grid">${P.map(card).join("")}</div><p class="note">Demo versiya. Barcha holatlar, ismlar, raqamlar va maoshlar shartli; qonun-qoidalar o'yin uchun soddalashtirilgan.</p></div>`;
+}
+function card(p){
+ const b = G.best[p.id];
+ return `<button class="pc" style="--c:${p.c}" data-a="pick" data-v="${p.id}"><span class="pv">${ava({...p.av})}</span><span class="pn">${p.n}</span><span class="pd">${p.d}</span><span class="pm"><b>${p.salT || fmt(p.sal) + " so'm"}</b>${b ? stars(b.st) : ""}</span>${G.cert[p.id] ? `<span class="cbadge">Sertifikat</span>` : ""}</button>`;
+}
+function vBrief(){
+ const p = BY[S.pid], c = G.cert[p.id], b = G.best[p.id];
+ return `<div class="wrap brief" style="--c:${p.c}"><div class="portrait">${ava({...p.av})}</div><div class="bi"><div><button class="back" data-a="home">← Barcha kasblar</button><h1>${p.n}</h1><p class="lead">${p.job}</p></div>
+ <div class="kpis"><div class="kpi"><span>Boshlang'ich ${(p.salL || "oylik maosh").toLowerCase()}</span><b>${fmt(p.sal * (c ? 1.15 : 1))} so'm</b></div><div class="kpi"><span>Ish muddati</span><b>5 oy, 5 topshiriq</b></div><div class="kpi"><span>${b ? "Eng yaxshi natija" : "Malaka"}</span><b>${b ? stars(b.st) + " " + b.sc + " ball" : (c ? "Sertifikat bor" : "Sertifikat yo'q")}</b></div></div>
+ <h3>Sizni nima baholaydi</h3><div class="mlist">${p.ms.map(m => `<span>${icon(m.i)}${m.l}</span>`).join("")}</div>
+ <p class="small">Har bir ko'rsatkich 60 dan boshlanadi. Biror ko'rsatkich nolga tushsa, lavozimdan ozod etilasiz.</p>
+ <h3>Lavozim zinapoyasi</h3><div class="ladder">${p.lad.map((l, i) => `<span class="${i === 0 ? "cur" : ""}">${l}</span>`).join("<i>→</i>")}</div>
+ <div class="acts"><button class="btn pri" data-a="start">Ishni boshlash</button><button class="btn" data-a="course">${c ? "Malaka kursini ko'rish" : "Avval malaka oshirish: +15% maosh"}</button></div>${p.note ? `<p class="small">${p.note}</p>` : ""}</div></div>`;
+}
+function meters(p){
+ const dm = S.scr === "res" && S.res ? S.res.dm : {};
+ return `<div class="meters">${p.ms.map(m => { const v = Math.round(S.m[m.k]), d = dm[m.k] || 0; return `<div class="mt ${v <= 25 ? "low" : ""} ${d ? (d > 0 ? "gup" : "gdn") : ""}"><div class="mh">${icon(m.i)}<span class="ml">${m.l}</span>${d ? `<em class="${d > 0 ? "up" : "dn"}">${sgn(d)}</em>` : ""}<b>${v}</b></div><div class="bar"><i style="width:${clamp(v - d)}%" data-w="${v}"></i></div></div>`; }).join("")}</div>`;
+}
+function vGame(inner){
+ const p = BY[S.pid];
+ const done = i => i < S.ti || (i === S.ti && S.scr === "res");
+ return `<section class="band ghead" style="background:${p.c};--c:${p.c}"><svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#girih)"/></svg><div class="wrap"><div class="gh">${ava({...p.av, bg:"rgba(255,255,255,.2)"})}<div class="who"><b>${p.n}</b><span>${S.ti + 1}-oy · ${S.scr === "res" ? "natija" : KIND[cur().ty]}</span></div><div class="months" role="img" aria-label="${S.ti + 1}-oy, jami 5 oy">${[0,1,2,3,4].map(i => `<i class="${done(i) ? "d" : (i === S.ti ? "c" : "")}"></i>`).join("")}</div><div class="pay"><small>${p.salL || "Oylik maosh"}</small><b>${S.scr === "res" && S.res ? `<span class="cnt" data-from="${Math.round(S.res.sal0)}" data-to="${Math.round(S.sal)}">${fmt(S.sal)}</span>` : fmt(S.sal)} so'm</b></div><button class="tbtn" data-a="quit">Chiqish</button></div>${meters(p)}</div></section><div class="wrap" style="--c:${p.c}">${inner}</div>`;
+}
+function req(t){ const fr = t.fr; return `<div class="req">${folk(fr)}<div class="bub"><b>${fr.n}</b><small>${fr.r}</small><p>${t.msg}</p></div></div>`; }
+function vTask(){
+ const p = BY[S.pid], t = cur();
+ const body = t.ty === "doc" ? vDoc(t) : t.ty === "ch" ? vCh(t) : t.ty === "al" ? vAl(t) : t.ty === "ca" ? vCa(t) : vRk(t);
+ return `<div class="desk"><div class="task"><span class="kind">${KIND[t.ty]}</span><h2>${t.tt}</h2>${scene(spec(S.ti).i, p, "", S.ti + 1)}${req(t)}${S.hint ? `<div class="hintb"><b>Maslahat:</b> ${t.hint}</div>` : ""}${body}</div><aside class="side">${side(p, t)}</aside></div>`;
+}
+function side(p, t){
+ let s = "";
+ if(S.scr === "task" && t.tm) s += `<div class="box"><div class="timer" id="tmr">${ring(S.tl, t.tm)}<span><b id="tml">${S.tl}</b> soniya qoldi</span></div><p class="small" style="margin:8px 0 0">Navbat kutmoqda. Vaqt tugasa, qaror qabul qilinmagan hisoblanadi.</p></div>`;
+ if(p.rules) s += `<div class="box"><h3>Kun qoidalari</h3><ol>${p.rules.map(r => `<li>${r}</li>`).join("")}</ol></div>`;
+ if(S.scr === "task"){
+  const h = G.hints[p.id] || 0;
+  s += `<div class="box"><h3>Maslahat</h3>${G.cert[p.id] ? `<button class="btn" data-a="hint" ${h < 1 || S.hint ? "disabled" : ""}>Maslahatni ochish (${h} ta qoldi)</button>` : `<p class="small" style="margin:0">Maslahatlar malaka oshirish kursini tamomlaganingizdan keyin ochiladi.</p>`}</div>`;
+ }
+ s += `<div class="box"><h3>Ish tarixi</h3>${S.log.length ? `<ul class="hist">${S.log.map(l => `<li><span class="chip ${l.t}">${l.ti + 1}-oy</span><span>${l.tt}</span></li>`).join("")}</ul>` : `<p class="small" style="margin:0">Hali qaror qabul qilinmagan.</p>`}${S.seen.length ? `<h3 style="margin-top:14px">Yangiliklar</h3><ul class="hist">${S.seen.map(n => `<li>${icon("news")}<span>${n}</span></li>`).join("")}</ul>` : ""}</div>`;
+ return s;
+}
+function paper(t, d, di, rev){
+ return `<article class="paper ${t.code ? "code" : ""}"><header><b>${d.t}</b><span>${d.no || ""}</span></header>${d.f.map((f, fi) => {
+  const k = di + "." + fi, on = !!S.fl[k];
+  let cls = "fld" + (on ? " on" : "");
+  if(rev){ cls = "fld" + (f[2] ? " bad" : (on ? " okfl" : "")); }
+  const btn = `<button class="${cls}" ${rev ? "disabled" : `data-a="flag" data-v="${k}" aria-pressed="${on}"`}><span>${f[0]}</span><b>${f[1]}</b></button>`;
+  const why = rev && f[2] ? `<div class="why"><b>${on ? "Siz buni topdingiz." : "Siz buni o'tkazib yubordingiz."}</b> ${f[3]}</div>` : (rev && on ? `<div class="why" style="background:var(--card)">Bu qator to'g'ri edi.</div>` : "");
+  return btn + why; }).join("")}</article>`;
+}
+function vDoc(t){ return `<p class="tip">Shubhali qatorlarni bosib belgilang, keyin qaror qabul qiling. Belgilash qarorga ta'sir qilmaydi, lekin diqqatingiz baholanadi.</p><div class="docs">${t.docs.map((d, di) => paper(t, d, di, false)).join("")}</div><div class="acts">${t.acts.map(a => `<button class="btn" data-a="decide" data-v="${a[0]}">${a[1]}</button>`).join("")}</div>`; }
+function vCh(t){ const pc = spec(S.ti).pic || [], c = BY[S.pid].c; return `${t.ctx ? `<div class="ctx">${t.ctx.map(x => `<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join("")}</div>` : ""}<div class="ops">${t.ops.map((o, i) => `<button class="op ${pc[i] ? "hp" : ""}" data-a="decide" data-v="${i}">${pc[i] ? `<span class="opp">${pic(pc[i], c)}<i>${"ABCD"[i]}</i></span>` : `<i>${"ABCD"[i]}</i>`}<span>${o.l}</span></button>`).join("")}</div>`; }
+function sbar(t){ return t.it.map((it, i) => `<i style="width:${S.al[i]}%;background:${PAL[i % 6]}" title="${it[0]}"></i>`).join(""); }
+function amt(t, p){ return `${num(t.tot * p / 100)} ${t.u}`; }
+function asum(t){
+ const s = S.al.reduce((a, b) => a + b, 0), left = 100 - s;
+ return `<span>Taqsimlandi: <b class="${left === 0 ? "ok" : (left < 0 ? "over" : "")}">${num(t.tot * s / 100)} / ${num(t.tot)} ${t.u}</b>${left !== 0 ? ` · ${left > 0 ? "qoldiq" : "ortiqcha"}: ${num(Math.abs(t.tot * left / 100))} ${t.u}` : ""}</span><button class="btn pri" data-a="decide" data-v="al" ${left !== 0 ? "disabled" : ""}>Taqsimotni tasdiqlash</button>`;
+}
+function vAl(t){ return `<p class="tip">Slayderlarni suring: jami mablag' to'liq taqsimlanganda tasdiqlash tugmasi ochiladi.</p><div class="sbar" id="sbar">${sbar(t)}</div><div>${t.it.map((it, i) => `<div class="ai"><div class="al"><b><i style="background:${PAL[i % 6]}"></i>${it[0]}</b><small>${it[1]}</small></div><input type="range" id="al${i}" min="0" max="100" step="5" value="${S.al[i]}" data-in="al" data-v="${i}" aria-label="${it[0]}"><output id="ao${i}" for="al${i}">${amt(t, S.al[i])}</output></div>`).join("")}</div><div class="asum" id="asum">${asum(t)}</div>`; }
+function vCa(t){ return `<table class="facts"><tbody>${t.data.map(d => `<tr><td>${d[0]}</td><td>${d[1]}</td></tr>`).join("")}</tbody></table><div class="cin"><label for="cin">${t.q}</label><input id="cin" inputmode="decimal" autocomplete="off" value="${S.ci}" data-in="ci" placeholder="Javob"><span class="u">${t.u}</span><button class="btn pri" id="cbtn" data-a="decide" data-v="ca" ${S.ci.trim() ? "" : "disabled"}>Javob berish</button></div><p class="small">Kasr sonni vergul yoki nuqta bilan yozish mumkin.</p>`; }
+function vRk(t){ return `<p class="tip">Strelkalar bilan tartibni o'zgartiring: eng muhimi eng tepada bo'lsin.</p><ol class="rk">${S.rk.map((ix, pos) => { const it = t.its[ix]; return `<li><span class="n">${pos + 1}</span><span class="tx"><b>${it[0]}</b><small>${it[1]}</small></span><span class="mv"><button data-a="up" data-v="${pos}" id="up${pos}" ${pos === 0 ? "disabled" : ""} aria-label="${it[0]}: yuqoriga">${icon("up")}</button><button data-a="dn" data-v="${pos}" id="dn${pos}" ${pos === S.rk.length - 1 ? "disabled" : ""} aria-label="${it[0]}: pastga">${icon("down")}</button></span></li>`; }).join("")}</ol><div class="acts"><button class="btn pri" data-a="decide" data-v="rk">Tartibni tasdiqlash</button></div>`; }
+function ring(v, max){ const c = 2 * Math.PI * 19, f = Math.max(0, v) / max; return `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="24" cy="24" r="19" fill="none" stroke="${v <= 15 ? "var(--b)" : "var(--c)"}" stroke-width="5" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - f)).toFixed(1)}" transform="rotate(-90 24 24)" stroke-linecap="round"/></svg>`; }
+
+function vRes(){
+ const p = BY[S.pid], t = cur(), r = S.res, o = r.o, ex = r.ex;
+ let rev = "";
+ if(t.ty === "doc"){
+  const nb = ex.bad.length;
+  rev = `<h3>Hujjatlar tahlili</h3><p class="small">${ex.timeout ? "Vaqt tugadi. " : ""}Hujjatlarda ${nb} ta muammoli qator bor edi${nb ? `, siz ulardan ${ex.hit} tasini belgiladingiz` : ""}${ex.miss ? `. ${ex.miss} ta to'g'ri qatorni ortiqcha belgiladingiz` : ""}.</p><div class="docs">${t.docs.map((d, di) => paper(t, d, di, true)).join("")}</div><h3>Boshqa qarorlar natijasi</h3><div class="ops">${t.acts.map(a => `<div class="op ${a[0] === ex.choice ? "me" : ""}"><span>${a[1]}<small><span class="chip ${t.out[a[0]].t}">${VERD[t.out[a[0]].t]}</span>${a[0] === ex.choice ? " · sizning tanlovingiz" : ""}</small></span></div>`).join("")}</div>`;
+ } else if(t.ty === "ch"){
+  rev = `<h3>Barcha variantlar</h3><div class="ops">${t.ops.map((op, i) => `<div class="op ${i === ex.choice ? "me" : ""}"><i>${"ABCD"[i]}</i><span>${op.l}<small><span class="chip ${op.o.t}">${VERD[op.o.t]}</span>${i === ex.choice ? " · sizning tanlovingiz" : ""}</small></span></div>`).join("")}</div>`;
+ } else if(t.ty === "al"){
+  rev = `<h3>Sizning taqsimotingiz va tavsiya</h3><div class="scroll"><table class="facts"><thead><tr><th>Yo'nalish</th><th>Siz</th><th>Tavsiya</th></tr></thead><tbody>${t.it.map((it, i) => `<tr><td>${it[0]}</td><td>${num(t.tot * ex.al[i] / 100)}</td><td>${num(t.tot * it[2] / 100)}</td></tr>`).join("")}</tbody></table></div><p class="small">Taqsimot bahosi: ${ex.score} / 100. Raqamlar: ${t.u}.</p>`;
+ } else if(t.ty === "ca"){
+  rev = `<h3>Yechim</h3><div class="kpis" style="margin-bottom:10px"><div class="kpi"><span>Sizning javobingiz</span><b>${String(ex.val).replace(".", ",")} ${t.u}</b></div><div class="kpi"><span>To'g'ri javob</span><b>${num(t.ans)} ${t.u}</b></div></div><p style="margin:0">${t.sol}</p>`;
+ } else {
+  rev = `<h3>To'g'ri tartib va sababi</h3><ol class="rk">${t.its.map((it, i) => { const mp = ex.order.indexOf(i); return `<li><span class="n">${i + 1}</span><span class="tx"><b>${it[0]}</b><small>${it[2]}</small></span><span class="chip ${mp === i ? "g" : (Math.abs(mp - i) === 1 ? "m" : "b")}">Sizda: ${mp + 1}</span></li>`; }).join("")}</ol>`;
+ }
+ const dls = p.ms.filter(m => r.dm[m.k]).map(m => `<span class="dl">${icon(m.i)}${m.l} <b class="${r.dm[m.k] > 0 ? "up" : "dn"}">${sgn(r.dm[m.k])}</b></span>`).join("");
+ const ds = Math.round((r.sal1 / r.sal0 - 1) * 100);
+ const last = S.ti >= N - 1 || dead();
+ return `<div class="res"><div class="verdict ${o.t}"><div class="scw">${scene(r.sc, p, o.t, S.ti + 3)}<span class="stamp">${VERD[o.t]}</span></div><p>${o.txt}</p><div class="deltas">${dls}<span class="dl">${icon("coin")}${p.salL || "Oylik"}: <b class="${ds > 0 ? "up" : (ds < 0 ? "dn" : "")}"><span class="cnt" data-from="${Math.round(r.sal0)}" data-to="${Math.round(r.sal1)}">${fmt(r.sal1)}</span> so'm${ds ? ` (${sgn(ds)}%)` : ""}</b></span></div>${o.later ? `<p class="small">Bu qarorning oqibatlari hali oldinda bo'lishi mumkin.</p>` : ""}</div><div class="lesson">${icon("book")}<div><b>Saboq</b>${t.les}</div></div><div class="acts"><button class="btn pri" data-a="next">${last ? "Yakuniy hisobot" : `${S.ti + 2}-oyga o'tish →`}</button></div><div class="rev">${rev}</div></div>`;
+}
+
+function vFin(){
+ const p = BY[S.pid], f = S.fin;
+ const good = S.log.filter(l => l.t === "g").length;
+ const verdict = f.fired ? `Lavozimdan ozod etildingiz: «${f.fired}» ko'rsatkichi nolga tushdi.` : f.st === 3 ? `Tabriklaymiz! Lavozimingiz ko'tarildi: endi siz ${p.lad[1].toLowerCase()}siz.` : f.st === 2 ? "Yaxshi natija: lavozimingizda qoldingiz va mukofot oldingiz." : f.st === 1 ? "Hayfsan oldingiz: qarorlaringiz sifatini oshirish kerak." : "Natija past: rahbariyat sizni boshqa lavozimga o'tkazishga qaror qildi.";
+ const fsc = f.fired || f.st === 0 ? {me:"worry", pr:"box", fx:"rain", say:[["Ish yakunlandi...","m"]]} : (f.st === 1 ? {me:"worry", fx:"cross", say:[["Hayfsan","x"]]} : {me:"tribune", cr:"h6", fx:"confetti,hearts" + (f.st === 3 ? ",fireworks" : ""), say:[[f.st === 3 ? "Lavozim ko'tarildi!" : "Mukofot!","x"],["Barakalla!","r"]]});
+ return `<div class="wrap fin" style="--c:${p.c}">${scene(fsc, p, f.st >= 2 ? "g" : "b", 99)}<div class="cert"><div class="portrait">${ava({...p.av})}</div><div><span class="kind">Yakuniy hisobot · ${p.n}</span><h1>${f.fired ? "Ish muddatidan oldin yakunlandi" : (f.st >= 2 ? "Besh oy muvaffaqiyatli yakunlandi" : "Besh oy yakunlandi")}</h1>${stars(f.st, "big-stars")}<p class="lead" style="margin:10px 0 0">${verdict}</p></div></div>
+ <div class="kpis"><div class="kpi"><span>Umumiy ball</span><b>${f.sc} / 100</b></div><div class="kpi"><span>To'g'ri qarorlar</span><b>${good} / ${N}</b></div><div class="kpi"><span>Oxirgi ${(p.salL || "oylik").toLowerCase()}</span><b>${fmt(S.sal)} so'm</b></div><div class="kpi"><span>Jami ishlab topildi</span><b>${fmt(S.earned)} so'm</b></div></div>
+ <div class="two"><div><h2>Ko'rsatkichlar</h2>${p.ms.map(m => `<div class="mrow2"><span>${icon(m.i)}${m.l}</span><div class="bar"><i style="width:${S.m[m.k]}%"></i></div><b>${Math.round(S.m[m.k])}</b></div>`).join("")}${S.late.length ? `<h3 style="margin-top:16px">Keyinroq ma'lum bo'ldi</h3>${S.late.map(n => `<div class="lnews"><b>${n.h}</b><p>${n.txt}</p></div>`).join("")}` : ""}</div>
+ <div><h2>Qarorlar va saboqlar</h2><ul class="log">${S.log.map(l => `<li><span class="chip ${l.t}">${l.ti + 1}-oy</span><b>${l.tt}</b><small>${l.les}</small></li>`).join("")}</ul></div></div>
+ <div class="acts">${G.cert[p.id] ? "" : `<button class="btn pri" data-a="course">Malaka oshirish: +15% maosh</button>`}<button class="btn ${G.cert[p.id] ? "pri" : ""}" data-a="start">Qayta o'ynash</button><button class="btn" data-a="home">Boshqa kasbni tanlash</button><button class="btn" data-a="prof">Kasbiy profilim</button></div></div>`;
+}
+
+function vCourse(){
+ const p = BY[S.pid], c = p.course, done = S.cdone;
+ const right = c.q.filter((q, i) => S.cq[i] === q[2]).length;
+ const res = !done ? `<div class="acts"><button class="btn pri" data-a="check" ${S.cq.includes(-1) ? "disabled" : ""}>Javoblarni tekshirish</button></div>` : (right >= 2 ? `<div class="certc">${icon("award")}<div><b>Sertifikat berildi: ${right} / 3</b><p>«${c.t}» kursi muvaffaqiyatli yakunlandi. Endi bu kasbda maoshingiz 15% yuqori va o'yin davomida maslahatlardan foydalana olasiz.</p></div></div><div class="acts"><button class="btn pri" data-a="start">Ishni boshlash</button><button class="btn" data-a="home">Barcha kasblar</button></div>` : `<div class="certc fail">${icon("book")}<div><b>${right} / 3: sertifikat uchun yetarli emas</b><p>Darslarni qayta o'qib, testni yana topshiring. Kamida 2 ta to'g'ri javob kerak.</p></div></div><div class="acts"><button class="btn pri" data-a="retry">Qayta topshirish</button><button class="btn" data-a="brief">Orqaga</button></div>`);
+ return `<div class="wrap course" style="--c:${p.c}"><div><button class="back" data-a="brief">← ${p.n}</button><span class="kind" style="display:table">Malaka oshirish markazi</span><h1>${c.t}</h1></div><p class="lead" style="margin:0">Uchta qisqa darsni o'qing va testdan o'ting. 3 ta savoldan kamida 2 tasiga to'g'ri javob bersangiz, sertifikat olasiz: maosh 15% oshadi va 2 ta maslahat ochiladi.</p>
+ <div class="lessons">${c.les.map((l, i) => `<div class="les">${icon(["book","scale","shield"][i])}<h3>${l[0]}</h3><p>${l[1]}</p></div>`).join("")}</div>
+ <h2>Test</h2><div class="qz">${c.q.map((q, qi) => `<div class="qq"><p>${qi + 1}. ${q[0]}</p><div class="qo">${q[1].map((o, oi) => { let cl = S.cq[qi] === oi ? "sel" : ""; if(done){ if(oi === q[2]) cl = "right"; else if(S.cq[qi] === oi) cl = "wrong"; } return `<button class="${cl}" data-a="ans" data-v="${qi}.${oi}" ${done ? "disabled" : ""} aria-pressed="${S.cq[qi] === oi}">${o}</button>`; }).join("")}</div></div>`).join("")}</div>${res}</div>`;
+}
+
+function matches(){
+ const r = {}; TK.forEach(k => { r[k] = G.pos[k] ? Math.min(1, G.tr[k] / G.pos[k]) : null; });
+ const known = TK.filter(k => r[k] !== null);
+ if(!known.length || !Object.keys(G.best).length) return [];
+ return P.map(p => { let a = 0, w = 0; known.forEach(k => { a += p.w[k] * r[k]; w += p.w[k]; }); return {p, v:Math.round(a / w * 100)}; }).sort((a, b) => b.v - a.v);
+}
+function radar(r){
+ const W = 500, H = 330, cx = 250, cy = 165, R = 112;
+ const pt = (i, s) => { const a = -Math.PI / 2 + i * Math.PI / 3; return [cx + Math.cos(a) * R * s, cy + Math.sin(a) * R * s]; };
+ const poly = s => TK.map((k, i) => pt(i, typeof s === "function" ? s(i) : s).map(v => v.toFixed(1)).join(",")).join(" ");
+ const grid = [.25, .5, .75, 1].map(s => `<polygon points="${poly(s)}" fill="none" stroke="var(--line)"/>`).join("");
+ const axes = TK.map((k, i) => { const e = pt(i, 1); return `<line x1="${cx}" y1="${cy}" x2="${e[0].toFixed(1)}" y2="${e[1].toFixed(1)}" stroke="var(--line)"/>`; }).join("");
+ const lab = TK.map((k, i) => { const e = pt(i, 1.14); const anc = Math.abs(e[0] - cx) < 4 ? "middle" : (e[0] > cx ? "start" : "end"); return `<text x="${e[0].toFixed(1)}" y="${(e[1] + (i === 0 ? -4 : (i === 3 ? 6 : 0))).toFixed(1)}" text-anchor="${anc}" dominant-baseline="middle">${TR[k]} ${Math.round(r[i] * 100)}%</text>`; }).join("");
+ const dots = TK.map((k, i) => { const e = pt(i, Math.max(.04, r[i])); return `<circle cx="${e[0].toFixed(1)}" cy="${e[1].toFixed(1)}" r="4.5" fill="#0d6b74"/>`; }).join("");
+ return `<svg class="radar" viewBox="0 0 ${W} ${H}" role="img" aria-label="Ko'nikmalar diagrammasi">${grid}${axes}<polygon points="${poly(i => Math.max(.04, r[i]))}" fill="#14a3ad" fill-opacity=".28" stroke="#0d6b74" stroke-width="2.5" stroke-linejoin="round"/>${dots}${lab}</svg>`;
+}
+function vProf(){
+ const ms = matches();
+ const r = TK.map(k => G.pos[k] ? Math.min(1, G.tr[k] / G.pos[k]) : 0);
+ const rows = P.filter(p => G.best[p.id] || G.cert[p.id]);
+ const strong = TK.map((k, i) => [k, r[i]]).filter(x => G.pos[x[0]]).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => TR[x[0]].toLowerCase());
+ return `<div class="wrap" style="padding-top:20px"><button class="back" data-a="home">← Barcha kasblar</button><h1 class="ph">Kasbiy profilim</h1><p class="lead" style="margin:0">Profil har bir o'yindagi qarorlaringizdan yig'iladi: qaysi ko'nikmalarda kuchli ekaningiz va qaysi kasblar sizga mos kelishi. Qancha ko'p kasb o'ynasangiz, natija shuncha aniq bo'ladi.</p>
+ ${ms.length ? `<div class="prof"><div class="box">${radar(r)}<p class="small" style="margin:6px 0 0">Har bir o'q bitta ko'nikma: shu ko'nikma talab qilingan topshiriqlardagi to'g'ri qarorlar ulushi.${strong.length ? ` Eng kuchli tomonlaringiz: ${strong.join(" va ")}.` : ""}</p></div><div><h2>Sizga mos kasblar</h2><div class="match">${ms.slice(0, 5).map(m => `<button class="mrow" style="--c:${m.p.c}" data-a="pick" data-v="${m.p.id}">${ava({...m.p.av})}<span><b>${m.p.n}</b><span class="bar"><i style="width:${m.v}%"></i></span></span><b>${m.v}%</b></button>`).join("")}</div><h2 style="margin-top:24px">Natijalarim</h2><div class="scroll"><table class="facts"><thead><tr><th>Kasb</th><th>Baho</th><th>Ball</th><th>Sertifikat</th></tr></thead><tbody>${rows.map(p => { const b = G.best[p.id]; return `<tr><td>${p.n}</td><td>${b ? stars(b.st) : "—"}</td><td>${b ? b.sc : "—"}</td><td>${G.cert[p.id] ? "bor" : "—"}</td></tr>`; }).join("")}</tbody></table></div><div class="acts"><button class="btn" data-a="reset">Natijalarni o'chirish</button></div></div></div>` : `<div class="empty box"><p>Hali birorta kasb oxirigacha o'ynalmagan. Bitta kasbni 5 oy davomida o'ynang, profilingiz shu yerda paydo bo'ladi.</p><button class="btn pri" data-a="home">Kasb tanlash</button></div>`}</div>`;
+}
+
+/* ---------- modal ---------- */
+function modal(){
+ const m = S.modal;
+ if(!m){ ov.hidden = true; ov.innerHTML = ""; return; }
+ const p = S.pid ? BY[S.pid] : null, c = p ? p.c : "#0d6b74";
+ if(m.k === "news"){
+  const n = m.n;
+  const dls = p.ms.filter(x => n.dm[x.k]).map(x => `<span class="dl">${icon(x.i)}${x.l} <b class="${n.dm[x.k] > 0 ? "up" : "dn"}">${sgn(n.dm[x.k])}</b></span>`).join("");
+  ov.innerHTML = `<div class="news" role="dialog" aria-modal="true" aria-labelledby="nh" style="--c:${c}"><div class="mast"><span>${p.news}</span><span>${n.mo}-oy</span></div><div class="photo">${scene(n.sc, p, "b", n.at + 11)}</div><h3 id="nh">${n.h}</h3><p>${n.txt}</p><p class="small">Bu ${n.from}-oydagi qaroringizning oqibati.</p><div class="deltas">${dls}${n.pay ? `<span class="dl">${icon("coin")}${p.salL || "Oylik"} <b class="dn">${n.pay}%</b></span>` : ""}</div><div class="acts"><button class="btn pri" data-a="closeNews">Davom etish</button></div></div>`;
+ } else if(m.k === "quit"){
+  ov.innerHTML = `<div class="news" role="dialog" aria-modal="true" aria-labelledby="qh" style="--c:${c}"><h3 id="qh">O'yindan chiqasizmi?</h3><p>Joriy o'yindagi natijalar saqlanmaydi.</p><div class="acts"><button class="btn pri" data-a="quitYes">Ha, chiqish</button><button class="btn" data-a="close">Davom etish</button></div></div>`;
+ } else if(m.k === "reset"){
+  ov.innerHTML = `<div class="news" role="dialog" aria-modal="true" aria-labelledby="rh" style="--c:${c}"><h3 id="rh">Barcha natijalarni o'chirasizmi?</h3><p>Profil, eng yaxshi natijalar va sertifikatlar shu brauzerdan o'chiriladi.</p><div class="acts"><button class="btn pri" data-a="resetYes">Ha, o'chirish</button><button class="btn" data-a="close">Bekor qilish</button></div></div>`;
+ }
+ ov.hidden = false;
+ const b = ov.querySelector(".btn.pri"); if(b) b.focus();
+}
+
+/* ---------- game logic ---------- */
+function prep(){
+ const t = cur();
+ S.fl = {}; S.hint = false; S.ci = ""; S.tl = t.tm || null; S.res = null;
+ if(t.ty === "al"){ const e = Math.floor(100 / t.it.length / 5) * 5; S.al = t.it.map(() => e); }
+ if(t.ty === "rk") S.rk = PERM.slice(0, t.its.length);
+}
+function startRun(){
+ const p = BY[S.pid], c = G.cert[p.id] ? 1.15 : 1;
+ const m = {}; p.ms.forEach(x => { m[x.k] = 60; });
+ S = {scr:"task", pid:p.id, ti:0, m, sal:p.sal * c, earned:0, log:[], q:[], seen:[], late:[], fl:{}, al:[], rk:[], ci:"", tl:null, hint:false, modal:null, res:null};
+ prep(); render(); top();
+}
+function applyM(o){ const dm = {}; for(const k in (o.m || {})){ if(!(k in S.m)) continue; const b = S.m[k]; S.m[k] = clamp(b + o.m[k]); dm[k] = Math.round(S.m[k] - b); } return dm; }
+function decide(v){
+ const p = BY[S.pid], t = cur();
+ stopTimer();
+ let o, ex = {};
+ if(t.ty === "doc"){
+  const to = v === "__timeout";
+  o = to ? t.timeout : t.out[v];
+  const bad = [];
+  t.docs.forEach((d, di) => d.f.forEach((f, fi) => { if(f[2]) bad.push(di + "." + fi); }));
+  const fl = Object.keys(S.fl).filter(k => S.fl[k]);
+  const hit = fl.filter(k => bad.includes(k)).length;
+  ex = {bad, hit, miss:fl.length - hit, choice:to ? null : v, timeout:to};
+ } else if(t.ty === "ch"){
+  o = t.ops[+v].o; ex = {choice:+v};
+ } else if(t.ty === "al"){
+  const d = t.it.reduce((a, it, i) => a + Math.abs(S.al[i] - it[2]), 0);
+  const score = Math.max(0, 100 - d);
+  const k = score >= 70 ? "g" : (score >= 45 ? "m" : "b");
+  o = {t:k, ...t.tiers[k]}; ex = {score, al:S.al.slice()};
+ } else if(t.ty === "ca"){
+  const val = parseFloat(S.ci.replace(/\s/g, "").replace(",", "."));
+  if(isNaN(val)) return;
+  const ok = Math.abs(val - t.ans) <= t.tol + 1e-9;
+  o = ok ? {t:"g", ...t.g} : {t:"b", ...t.b}; ex = {val, ok};
+ } else {
+  const d = S.rk.reduce((a, ix, pos) => a + Math.abs(ix - pos), 0);
+  const sc = 1 - d / 12;
+  const k = sc >= .8 ? "g" : (sc >= .5 ? "m" : "b");
+  o = {t:k, ...t.tiers[k]}; ex = {order:S.rk.slice(), score:Math.round(sc * 100)};
+ }
+ const key = t.ty === "doc" ? v : (t.ty === "ch" ? String(+v) : (t.ty === "ca" ? (ex.ok ? "g" : "b") : o.t));
+ const so = (spec(S.ti).o || {})[key];
+ const sc = so || (v === "__timeout" ? {cr:"a4", fx:"clock", say:[["Navbat cho'zilib ketdi!","l"]]} : {cr:o.t === "g" ? "h4" : (o.t === "b" ? "s3" : "c3"), fx:o.t === "g" ? "check,confetti" : (o.t === "b" ? "cross,rain" : "")});
+ const dm = applyM(o);
+ const sal0 = S.sal;
+ S.sal = Math.max(p.sal * .3, S.sal * (1 + (o.pay || 0) / 100));
+ S.earned += S.sal;
+ const gain = o.t === "g" ? 2 : (o.t === "m" ? 1 : 0);
+ (t.tg || []).forEach(k => { G.pos[k] += 2; G.tr[k] += gain; });
+ if(ex.bad && ex.bad.length){ G.pos.diq += ex.bad.length; G.tr.diq += Math.max(0, ex.hit - ex.miss * .5); }
+ if(t.eth && o.t === "b") G.tr.hal = Math.max(0, G.tr.hal - 1);
+ if(o.later) S.q.push({...o.later, at:S.ti + o.later.n, from:S.ti + 1, sc:so && so.L ? so.L : {cr:"a4", fx:"cross"}});
+ S.log.push({ti:S.ti, t:o.t, tt:t.tt, les:t.les});
+ S.res = {o, ex, dm, sal0, sal1:S.sal, sc};
+ S.scr = "res"; saveG(); render();
+ const d = document.querySelector(".ghead"); if(d) window.scrollTo({top:0});
+}
+function showNews(n){
+ const p = BY[S.pid];
+ n.dm = applyM(n);
+ if(n.pay) S.sal = Math.max(p.sal * .3, S.sal * (1 + n.pay / 100));
+ n.done = 1; n.mo = S.ti + 1;
+ S.seen.push(n.h);
+ S.modal = {k:"news", n};
+}
+function next(){
+ if(dead()) return finish();
+ S.ti++;
+ if(S.ti >= N) return finish();
+ prep(); S.scr = "task";
+ const due = S.q.find(n => !n.done && n.at <= S.ti);
+ if(due) showNews(due);
+ render(); top();
+}
+function closeNews(){
+ S.modal = null;
+ if(dead()) return finish();
+ const due = S.q.find(n => !n.done && n.at <= S.ti);
+ if(due) showNews(due);
+ render();
+}
+function finish(){
+ const p = BY[S.pid];
+ const late = S.q.filter(n => !n.done);
+ late.forEach(n => { applyM(n); if(n.pay) S.sal = Math.max(p.sal * .3, S.sal * (1 + n.pay / 100)); n.done = 1; });
+ S.late = late.map(n => ({h:n.h, txt:n.txt}));
+ const fired = p.ms.find(m => S.m[m.k] <= 0);
+ const acc = S.log.reduce((a, l) => a + (l.t === "g" ? 1 : (l.t === "m" ? .5 : 0)), 0) / N * 100;
+ const avg = p.ms.reduce((a, m) => a + S.m[m.k], 0) / p.ms.length;
+ const sc = Math.round(acc * .55 + avg * .45);
+ let st = sc >= 80 ? 3 : (sc >= 62 ? 2 : (sc >= 45 ? 1 : 0));
+ if(fired) st = 0;
+ S.fin = {sc, st, fired:fired ? fired.l : null};
+ const b = G.best[p.id];
+ if(!b || sc > b.sc) G.best[p.id] = {sc, st};
+ G.runs = (G.runs || 0) + 1; saveG();
+ S.scr = "fin"; S.modal = null; render(); top();
+}
+
+/* ---------- timer ---------- */
+function startTimer(){
+ if(TIMER) return;
+ TIMER = setInterval(() => {
+  if(S.scr !== "task"){ stopTimer(); return; }
+  if(S.modal) return;
+  S.tl--;
+  const el = document.getElementById("tmr");
+  if(el) el.innerHTML = `${ring(S.tl, cur().tm)}<span><b id="tml">${Math.max(0, S.tl)}</b> soniya qoldi</span>`;
+  if(S.tl <= 0){ stopTimer(); decide("__timeout"); }
+ }, 1000);
+}
+function stopTimer(){ if(TIMER){ clearInterval(TIMER); TIMER = null; } }
+
+/* ---------- render ---------- */
+function render(){
+ stopTimer();
+ const s = S.scr;
+ if(s === "home") app.innerHTML = vHome();
+ else if(s === "brief") app.innerHTML = vBrief();
+ else if(s === "task") app.innerHTML = vGame(vTask());
+ else if(s === "res") app.innerHTML = vGame(vRes());
+ else if(s === "fin") app.innerHTML = vFin();
+ else if(s === "course") app.innerHTML = vCourse();
+ else if(s === "prof") app.innerHTML = vProf();
+ document.title = S.pid && s !== "home" && s !== "prof" ? `${BY[S.pid].n} · Kasb sinovi` : "Kasb sinovi";
+ if(s === "task" && cur().tm && S.tl > 0) startTimer();
+ modal();
+ motion();
+}
+
+function motion(){
+ const red = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+ requestAnimationFrame(() => requestAnimationFrame(() => { document.querySelectorAll(".bar i[data-w]").forEach(b => { b.style.width = b.dataset.w + "%"; }); }));
+ document.querySelectorAll(".cnt").forEach(el => {
+  const a = +el.dataset.from, b = +el.dataset.to;
+  if(red || a === b){ el.textContent = fmt(b); return; }
+  const t0 = performance.now(), dur = 1100;
+  const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(a + (b - a) * e); if(k < 1) requestAnimationFrame(step); };
+  el.textContent = fmt(a); requestAnimationFrame(step);
+ });
+}
+
+/* ---------- actions ---------- */
+function launchVazir(){
+ const go = () => { document.documentElement.style.overflow = "hidden"; window.VazirGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.moliya; if(!b || r.score > b.sc){ G.best.moliya = {sc: r.score, st: r.stars}; saveG(); } } }); };
+ if(window.VazirGame) return go();
+ const ld = document.createElement("div"); ld.setAttribute("role", "status");
+ ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(40,52,110,.94);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
+ ld.textContent = "Vazir rejimi yuklanmoqda: 3D vazirlik binosi va 5 yillik budjet…"; document.body.appendChild(ld);
+ const s = document.createElement("script"); s.src = "vazir.js"; s.onload = () => { ld.remove(); go(); };
+ s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Vazir rejimini yuklab boʻlmadi. Sahifani yangilang."; app.prepend(m); };
+ document.head.appendChild(s);
+}
+function launchChegara(){
+ const go = () => { document.documentElement.style.overflow = "hidden"; window.ChegaraGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.chegarachi; if(!b || r.score > b.sc){ G.best.chegarachi = {sc: r.score, st: r.stars}; saveG(); } } }); };
+ if(window.ChegaraGame) return go();
+ const ld = document.createElement("div"); ld.setAttribute("role", "status");
+ ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(48,70,30,.94);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
+ ld.textContent = "Chegarachi rejimi yuklanmoqda: 3D chegara posti va 5 yillik xizmat…"; document.body.appendChild(ld);
+ const s = document.createElement("script"); s.src = "chegara.js"; s.onload = () => { ld.remove(); go(); };
+ s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Chegarachi rejimini yuklab bo'lmadi. Sahifani yangilang."; app.prepend(m); };
+ document.head.appendChild(s);
+}
+function launchTaksi(){
+ const go = () => { document.documentElement.style.overflow = "hidden"; window.TaksiGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.taksi; if(!b || r.score > b.sc){ G.best.taksi = {sc: r.score, st: r.stars}; saveG(); } } }); };
+ if(window.TaksiGame) return go();
+ const ld = document.createElement("div"); ld.setAttribute("role", "status");
+ ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(24,56,98,.94);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
+ ld.textContent = "Taksi rejimi yuklanmoqda: 3D shahar va 5 kunlik ish haftasi…"; document.body.appendChild(ld);
+ const s = document.createElement("script"); s.src = "taksi.js"; s.onload = () => { ld.remove(); go(); };
+ s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Taksi rejimini yuklab bo'lmadi. Sahifani yangilang."; app.prepend(m); };
+ document.head.appendChild(s);
+}
+function launchHokim(){
+ const go = () => { document.documentElement.style.overflow = "hidden"; window.HokimGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.hokim; if(!b || r.score > b.sc){ G.best.hokim = {sc: r.score, st: r.stars}; saveG(); } } }); };
+ if(window.HokimGame) return go();
+ const ld = document.createElement("div"); ld.setAttribute("role", "status");
+ ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(10,82,89,.92);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
+ ld.textContent = "Hokim rejimi yuklanmoqda: 3D tuman va 5 yillik voqealar…"; document.body.appendChild(ld);
+ const s = document.createElement("script"); s.src = "hokim.js"; s.onload = () => { ld.remove(); go(); };
+ s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Hokim rejimini yuklab bo'lmadi. Sahifani yangilang."; app.prepend(m); };
+ document.head.appendChild(s);
+}
+const A = {
+ home:() => { S = {scr:"home"}; render(); top(); },
+ pick:v => { if(v === "hokim") return launchHokim(); if(v === "moliya") return launchVazir(); if(v === "chegarachi") return launchChegara(); if(v === "taksi") return launchTaksi(); S = {scr:"brief", pid:v}; render(); top(); },
+ brief:() => { S = {scr:"brief", pid:S.pid}; render(); top(); },
+ start:() => startRun(),
+ course:() => { S = {scr:"course", pid:S.pid, cq:[-1,-1,-1], cdone:false}; render(); top(); },
+ prof:() => { S = {scr:"prof", pid:S.pid}; render(); top(); },
+ flag:(v, b) => { S.fl[v] = !S.fl[v]; b.classList.toggle("on", !!S.fl[v]); b.setAttribute("aria-pressed", String(!!S.fl[v])); },
+ decide:v => decide(v),
+ next:() => next(),
+ hint:() => { const id = S.pid; if((G.hints[id] || 0) > 0 && !S.hint){ G.hints[id]--; S.hint = true; saveG(); render(); } },
+ up:v => { const i = +v; [S.rk[i - 1], S.rk[i]] = [S.rk[i], S.rk[i - 1]]; render(); const f = document.getElementById(i - 1 > 0 ? "up" + (i - 1) : "dn0"); if(f) f.focus(); },
+ dn:v => { const i = +v; [S.rk[i + 1], S.rk[i]] = [S.rk[i], S.rk[i + 1]]; render(); const f = document.getElementById(i + 1 < S.rk.length - 1 ? "dn" + (i + 1) : "up" + (i + 1)); if(f) f.focus(); },
+ closeNews:() => closeNews(),
+ quit:() => { S.modal = {k:"quit"}; modal(); },
+ quitYes:() => { const pid = S.pid; S = {scr:"brief", pid}; render(); top(); },
+ close:() => { S.modal = null; modal(); },
+ ans:v => { const [q, o] = v.split(".").map(Number); S.cq[q] = o; render(); const f = document.querySelector(`[data-v="${q}.${o}"]`); if(f) f.focus(); },
+ check:() => {
+  const p = BY[S.pid], c = p.course;
+  S.cdone = true;
+  const right = c.q.filter((q, i) => S.cq[i] === q[2]).length;
+  if(right >= 2 && !G.cert[p.id]){ G.cert[p.id] = 1; G.hints[p.id] = (G.hints[p.id] || 0) + 2; G.pos.bil += 2; G.tr.bil += 2; }
+  saveG(); render();
+ },
+ retry:() => { S.cq = [-1,-1,-1]; S.cdone = false; render(); top(); },
+ reset:() => { S.modal = {k:"reset"}; modal(); },
+ resetYes:() => { G = freshG(); saveG(); S = {scr:"home"}; render(); top(); }
+};
+document.addEventListener("click", e => {
+ const b = e.target.closest("[data-a]");
+ if(!b || b.disabled) return;
+ const f = A[b.dataset.a];
+ if(f) f(b.dataset.v, b);
+});
+document.addEventListener("input", e => {
+ const el = e.target;
+ if(el.dataset.in === "al"){
+  const t = cur(), i = +el.dataset.v;
+  S.al[i] = +el.value;
+  document.getElementById("ao" + i).textContent = amt(t, S.al[i]);
+  document.getElementById("sbar").innerHTML = sbar(t);
+  document.getElementById("asum").innerHTML = asum(t);
+ } else if(el.dataset.in === "ci"){
+  S.ci = el.value;
+  const b = document.getElementById("cbtn"); if(b) b.disabled = !el.value.trim();
+ }
+});
+document.addEventListener("keydown", e => {
+ if(e.key === "Enter" && e.target.id === "cin" && S.ci.trim()){ e.preventDefault(); decide("ca"); }
+ else if(e.key === "Escape" && S.modal && S.modal.k !== "news"){ S.modal = null; modal(); }
+});
+
+window.claude?.hot?.snapshot?.(() => ({S, G}));
+// opened from the Bilga platform: a link back to it, and straight into one profession (#p&kasb=id)
+const deepLink = () => { const hp = new URLSearchParams(location.hash.slice(1)); if(hp.has("p") && !document.getElementById("toPlat")){ const nav = document.querySelector(".tnav"); if(nav){ const a = document.createElement("a"); a.id = "toPlat"; a.className = "tbtn"; a.href = "../index.html#/oyinlar"; a.textContent = "Platformaga qaytish"; nav.prepend(a); } } const k = hp.get("kasb"); if(k && window.PROFS.some(p => p.id === k)){ history.replaceState(null, "", location.pathname + location.search + "#p"); A.pick(k); } };
+const boot = d => { if(d && d.S && d.S.scr){ S = d.S; if(d.G) G = d.G; } render(); deepLink(); };
+if(window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data ?? {});
+}

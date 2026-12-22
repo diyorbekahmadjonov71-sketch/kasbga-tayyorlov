@@ -1,0 +1,20 @@
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import cm from '../assets/colormap.png';
+import cmr from '../assets/colormap-race.png';
+const names = ['building-small-a','building-small-b','building-small-c','building-small-d','building-garage','grass-trees','grass-trees-tall','pavement-fountain','road-straight-lightposts','character','vehicle-truck-red','cloud','flag'];
+const files = {};
+names.forEach(n=>files[n]=require('../assets/'+n+'.glb'));
+const r = new THREE.WebGLRenderer({antialias:true}); r.setSize(1200,700); document.body.appendChild(r.domElement);
+r.shadowMap.enabled=true;
+const sc = new THREE.Scene(); sc.background=new THREE.Color('#bcd8e8');
+const cam = new THREE.PerspectiveCamera(35,1200/700,0.1,200); cam.position.set(8,9,14); cam.lookAt(5,0,0);
+sc.add(new THREE.HemisphereLight('#fff','#889',1.2)); const d=new THREE.DirectionalLight('#fff',2); d.position.set(5,10,6); d.castShadow=true; sc.add(d);
+const b64=s=>{const bin=atob(s);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer};
+let done=0;
+names.forEach((n,i)=>{
+  const mgr=new THREE.LoadingManager(); mgr.setURLModifier(u=>u.endsWith('colormap.png')?(n.startsWith('vehicle')?cmr:cm):u);
+  new GLTFLoader(mgr).parse(b64(files[n]),'',g=>{const o=g.scene; o.position.set((i%7)*1.6,0,Math.floor(i/7)*2); o.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true}}); sc.add(o);
+   const bb=new THREE.Box3().setFromObject(o); console.log(n, JSON.stringify(bb.getSize(new THREE.Vector3())));
+   if(++done===names.length){r.render(sc,cam); window.DONE=1}}, e=>console.log('ERR',n,e));
+});

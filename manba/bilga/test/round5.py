@@ -1,0 +1,43 @@
+import re, sys
+from playwright.sync_api import sync_playwright
+B="http://127.0.0.1:8766/"; S="/home/claude/bilga/test/shots"; errs=[]
+with sync_playwright() as p:
+    br=p.chromium.launch(executable_path="/usr/bin/google-chrome")
+    pg=br.new_page(viewport={"width":1360,"height":900})
+    pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: m.type=="error" and errs.append(m.text))
+    pg.goto(B); pg.wait_for_selector(".hs")
+    print("h1:", pg.locator("h1").first.inner_text())
+    print("bilga letters:", pg.locator(".bw li").count(), "| footer:", pg.locator(".fbw").inner_text())
+    pg.screenshot(path=f"{S}/r5-home.png", full_page=True)
+    def weeks(name):
+        t=pg.locator("#app").inner_text()
+        hits=re.findall(r"[^\n]{0,30}\bhafta[^\n]{0,30}", t, re.I)
+        print(name, "week mentions:", hits[:4])
+    weeks("home")
+    pg.goto(B+"#/firmalar"); pg.wait_for_selector(".soon2"); weeks("catalog"); print("guest sees no sample programmes:", pg.locator(".pc").count() == 0); print("duration filter:", pg.locator("#ff_d").count())
+    pg.goto(B+"#/dastur/p_moliya"); pg.wait_for_selector("#s-tasks"); weeks("program")
+    pg.goto(B+"#/ishlar"); pg.wait_for_selector(".jr"); t=pg.locator("#app").inner_text(); print("jobs:", pg.locator(".jr").count(), "| salary text:", re.findall(r"[^\n]{0,20}mln[^\n]{0,10}", t))
+    pg.goto(B+"#/vakansiya/x_3"); pg.wait_for_timeout(400); t=pg.locator("#app").inner_text(); print("job page salary:", re.findall(r"mln", t)); weeks("job")
+    pg.goto(B+"#/biz-haqimizda"); pg.wait_for_timeout(300); print("about has acronym:", "Believe" in pg.locator("#app").inner_text())
+    pg.goto(B+"#/hamkorlar"); pg.wait_for_selector(".pil"); print("partners page:", pg.locator(".pil h3").all_inner_texts(), "| form on it:", pg.locator("#req").count())
+    pg.click("a[href='#/royxat/ish-beruvchi']"); pg.wait_for_selector("#req"); t=pg.locator("#app").inner_text()
+    print("emp h1:", pg.locator("h1").first.inner_text(), "| code/contract words:", [w for w in ["kirish kodi","BLG-","Shartnoma"] if w in t])
+    pg.screenshot(path=f"{S}/r5-emp.png", full_page=True)
+    pg.click("#req button[type=submit]"); pg.wait_for_timeout(300); print("empty form error:", pg.locator("#er").inner_text())
+    pg.fill("#p_n","Aziz Karimov"); pg.fill("#p_pos","HR menejer"); pg.fill("#p_org","Test MChJ"); pg.fill("#p_em","hr@test.uz")
+    pg.fill("#p_txt","Moliya yo\u0027nalishida dastur")
+    pg.click("#req button[type=submit]"); pg.wait_for_timeout(500); print("sent:", pg.locator(".fb.ok").inner_text().replace("\n"," "))
+    # admin sees it
+    pg.goto(B+"#/sinov"); pg.click("[data-em='admin@bilga.demo']"); pg.wait_for_timeout(700)
+    pg.goto(B+"#/admin/sorovlar"); pg.wait_for_timeout(500); t=pg.locator("#app").inner_text(); print("admin sees request:", "Test MChJ" in t and "hr@test.uz" in t)
+    pg.goto(B+"#/admin/ishlar"); pg.wait_for_timeout(400)
+    b=pg.locator("text=Tashqi vakansiya qo'shish")
+    if b.count(): b.first.click(); pg.wait_for_timeout(300)
+    print("ext form salary field:", pg.locator("#jb_p").count())
+    m=br.new_page(viewport={"width":390,"height":844}); m.on("pageerror", lambda e: errs.append(str(e)))
+    for r in ["", "#/hamkorlar", "#/biz-haqimizda"]:
+        m.goto(B+r); m.wait_for_timeout(500); print("mobile", r or "home", m.evaluate("document.documentElement.scrollWidth"))
+    m.goto(B+"#/hamkorlar"); m.wait_for_timeout(400); m.screenshot(path=f"{S}/r5-emp-m.png", full_page=True)
+    m.goto(B+"#/ishlar"); m.wait_for_timeout(400); print("mobile jobs", m.evaluate("document.documentElement.scrollWidth")); m.screenshot(path=f"{S}/r5-jobs-m.png", full_page=False)
+    m.goto(B); m.wait_for_timeout(400); m.locator(".bw").screenshot(path=f"{S}/r5-bw-m.png")
+    print("ERRORS:", errs or "none")

@@ -1,0 +1,31 @@
+# Bilga with PostgreSQL: copy .env.example to .env, fill it in, then: docker compose up -d
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: bilga
+      POSTGRES_USER: bilga
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD ni .env faylida bering}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bilga -d bilga"]
+      interval: 5s
+      retries: 12
+    restart: unless-stopped
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgres://bilga:${DB_PASSWORD}@db:5432/bilga
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?ADMIN_EMAIL ni .env faylida bering}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?ADMIN_PASSWORD ni .env faylida bering}
+      DEMO: ${DEMO:-0}
+      TRUST_PROXY: "1"
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  db: {}

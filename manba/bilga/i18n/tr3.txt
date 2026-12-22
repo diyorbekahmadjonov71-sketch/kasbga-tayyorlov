@@ -1,0 +1,260 @@
+520|Например, Рассчитайте кредитную нагрузку|For example, Calculate the debt load
+521|Например, {0#} сотрудников|For example, {0#} employees
+522|Например, {0}|For example, {0}
+523|Например: вижу людей за цифрами|For example: I see the people behind the numbers
+524|Консультирование|Giving advice
+525|Удалённо, в удобное время|Remote, at a time that suits you
+526|Удалённо|Remote
+527|Материалы|Materials
+528|Текущий платёж по кредиту|Current loan payment
+529|Сведения|Details
+530|Анализ данных|Data analysis
+531|База данных|Database
+532|Аналитик данных|Data analyst
+533|Изменить данные|Edit details
+534|Подходит мне|For me
+535|Подходящие мне программы|Programmes that fit me
+536|Мой путь|My path
+537|Ментор|Mentor
+538|Ментор оценивает|A mentor grades it
+539|Оценка ментора: {0#}%|Mentor score: {0#}%
+540|Оценка ментора: «Заключение для кредитного комитета» {0#}%|Mentor score: «Memo for the credit committee» {0#}%
+541|Оценка ментора: «{0}» {1}%|Mentor score: «{0}» {1}%
+542|С ментором, удалённо|With a mentor, remote
+543|=|=
+544|=|=
+545|Комментарий ментора|Mentor's comment
+546|=|=
+547|Похвала ментора|Mentor's praise
+548|=|=
+549|=|=
+550|Ментор Oltinsoy, {0#}|Mentor Oltinsoy, {0#}
+551|=|=
+552|Проверка ментором|Mentor review
+553|На проверке у ментора|With the mentor for review
+554|для ментора, студент увидит после оценки|for the mentor; the student sees it after grading
+555|=|=
+556|=|=
+557|Ментор {0}|Mentor {0}
+558|Ментор оценил ваше задание «{0}»: {1}%|A mentor graded your task «{0}»: {1}%
+559|Ментор: {0} (учебная компания)|Mentor: {0} (training company)
+560|Получите оценку ментора {0#}+|Get a mentor score of {0#}+
+561|Отправить ментору|Send to the mentor
+562|Отзывы менторов|What mentors say
+563|Комментарий ментора к каждой вашей письменной работе|A mentor comment on every written answer
+564|Методист|Methodologist
+565|=|=
+566|Общение с клиентом|Talking to the client
+567|Переписка с клиентом|Writing to the client
+568|Клиентский менеджер|Client manager
+569|Минимальный курс|Minimum year
+570|млн сумов|mln soum
+571|млн сумов, %|mln soum, %
+572|млрд сумов|bn soum
+573|Модерация|Moderation
+574|Министр финансов|Minister of finance
+575|=|=
+576|Финансовый анализ|Financial analysis
+577|Финансовый аналитик|Financial analyst
+578|Мониторинг|Monitoring
+579|Подходящие профессии|Matching careers
+580|Программу рекомендуют подходящим студентам|The programme is recommended to matching students
+581|Совпадение|Match
+582|Мотивационное письмо|Motivation letter
+583|Проблема ясна и относится к компании|The problem is clear and relevant to the company
+584|Срок|Deadline
+585|срок {0#}|due {0#}
+586|срок {0}|due {0}
+587|Регулярность|Consistency
+588|Регулярность и ответственность|Consistency and responsibility
+589|Самостоятельно|Independent
+590|Самостоятельный проект|Independent project
+591|Новая самостоятельная задача|New independent task
+592|Специалист|Specialist
+593|=|=
+594|=|=
+595|=|=
+596|=|=
+597|=|=
+598|Наманганская область|Namangan region
+599|Образец|Sample
+600|Заполнить по образцу|Fill in from a template
+601|Образец ответа|Model answer
+602|Ценообразование|Pricing
+603|Результат|Result
+604|показывается вместе с результатом|shown with the result
+605|Результат рассчитан.|Result calculated.
+606|Результат и пересдача|Results and retakes
+607|Отчёт о результатах|Results report
+608|Результаты объявлены|Results announced
+609|Результаты объявлены|Results announced
+610|Результаты рассчитаны: оценки менять нельзя|Results are calculated: scores can no longer be changed
+611|Результаты показаны в цифрах|Results are shown in numbers
+612|Анализ результатов|Results analysis
+613|Посмотреть результат|See the result
+614|Очередь|Queue
+615|Расчёт очереди|Queue calculation
+616|Навоийская область|Navoi region
+617|Почему вас интересует именно эта работа|Why this job interests you
+618|Почему верно или неверно|Why it is right or wrong
+619|=|=
+620|Что интересует|What interests you
+621|Что получилось и что улучшить|What went well and what to improve
+622|Чего вы добьётесь|What you will achieve
+623|Значки|Badges
+624|Неизвестное действие|Unknown action
+625|Название|Name
+626|О названии|About the name
+627|Кандидат|Candidate
+628|Кандидат A.|Candidate A.
+629|Кандидат D.|Candidate D.
+630|Кандидат принят|Candidate accepted
+631|Кандидат S.|Candidate S.
+632|Комментарий кандидату|Comment for the candidate
+633|Кандидаты|Candidates
+634|Как я вижу данные кандидатов?|How do I see candidates' details?
+635|Неверно. Правильный ответ: {0} {1}|Not quite. The right answer: {0} {1}
+636|Кредит пекарне: дадите или нет?|A loan for a bakery: yes or no?
+637|Открыто|Open
+638|Открытые кейсы|Open cases
+639|Открытый поток приёма не найден|No open admission round found
+640|Открыть|Open
+641|В офисе|On site
+642|Семейный врач|Family doctor
+643|Семейный врач, менеджер поликлиники, медсестра|Family doctor, clinic manager, nurse
+644|Отправьте задания предыдущего этапа|Send the previous stage's tasks
+645|Прошлая попытка: не прошли.|Previous attempt: not passed.
+646|Убрать|Remove
+647|=|=
+648|Специалист по системе управления складом (WMS), стажёр|Warehouse management system (WMS) specialist, intern
+649|Онлайн-практика|Online internship
+650|Стажёр операционного отдела и логистики|Operations and logistics intern
+651|Анализ потока|Flow analysis
+652|Открыть поток|Open the round
+653|Назад|Back
+654|Последний шаг: интересы и согласие.|Last step: interests and consent.
+655|Последние {0#} {0#|неделя|недели|недель}. Каждая клетка — один день.|The last {0#} weeks. Each square is one day.
+656|Активность за последние {0#} нед.: {1#} {1#|действие|действия|действий}|Activity in the last {0#} weeks: {1#} {1#|action|actions}
+657|Месячный доход|Monthly income
+658|Производитель продуктов питания|Food producer
+659|Производитель продуктов питания, {0}|Food producer, {0}
+660|Удалённый пользователь|Deleted user
+661|Удалённая учётная запись|Deleted account
+662|Удалить|Delete
+663|Измеряйте|Measure
+664|Учёба|Studies
+665|Место учёбы|Place of study
+666|Введите место учёбы|Enter your place of study
+667|Учитель|Teacher
+668|Учитель, методист|Teacher, methodologist
+669|Учитель, методист, менеджер {0}|Teacher, methodologist, {0} manager
+670|Учебная компания|Training company
+671|Учись|Learn
+672|мест|places
+673|Много мест|Many places
+674|Мест нет|No places left
+675|Места|Places
+676|Количество мест|Number of places
+677|Средний|Intermediate
+678|Средний, с {0}|Intermediate, from {0}
+679|средний результат|average result
+680|Расти|Grow
+681|прошёл|passed
+682|Вы прошли: открыт уровень Pro|You passed: the Pro level is open
+683|Проходной балл: {0#}.|Pass mark: {0#}.
+684|Для прохождения нужно набрать не менее|To pass you need at least
+685|не прошёл|not passed
+686|Не прошли: ждите следующего потока|Not passed: wait for the next round
+687|Игрок|Player
+688|Попробуйте в игре|Try it in a game
+689|Игры|Games
+690|Играть|Play
+691|Опирается на свои цифры|Relies on own numbers
+692|Превзойди себя|Rise above yourself
+693|Найди подходящую профессию|Find the career that suits you
+694|Верь в себя и свои силы|Believe in yourself and your strengths
+695|Открой себя|Discover yourself
+696|Пароль|Password
+697|Пароль должен содержать не менее {0#} символов|The password must be at least {0#} characters
+698|Неверный пароль|Wrong password
+699|Пароль обновлён|Password updated
+700|Показать пароль|Show password
+701|Сменить пароль|Change password
+702|Сбросить пароль|Reset password
+703|Выдайте временный пароль тем, кто забыл свой.|Give a temporary password to anyone who forgot theirs.
+704|Обновить пароль|Update password
+705|Скрыть пароль|Hide password
+706|Вниз|Down
+707|=|=
+708|Платформа|Platform
+709|Управление платформой|Platform administration
+710|Менеджер поликлиники|Clinic manager
+711|Менеджер поликлиники, семейный врач|Clinic manager, family doctor
+712|Утренняя очередь в поликлинике|Morning queue at a clinic
+713|Анализ портфеля|Portfolio analysis
+714|Портфолио|Portfolio
+715|Анализ портфолио|Portfolio review
+716|Переход на уровень Pro|Moving up to Pro
+717|Вступительное испытание Pro: {0}|Pro entry test: {0}
+718|Результаты Pro|Pro results
+719|Нужно пройти отбор Pro|You need to pass Pro selection
+720|Отбор на Pro и Advanced: оценка, расчёт, объявление|Pro and Advanced selection: grading, calculation, announcement
+721|=|=
+722|Pro: {0}|Pro: {0}
+723|Профиль|Profile
+724|Вид профиля|Profile appearance
+725|Профиль, работы и сертификаты будут удалены полностью.|Your profile, work and certificates will be deleted completely.
+726|=|=
+727|Профиль: {0}|Profile: {0}
+728|Опыт работы и навыки в вашем профиле|Work experience and skills in your profile
+729|в профиле показывается в кавычках, до {0#} символов|shown in quotes on your profile, up to {0#} characters
+730|Редактировать профиль|Edit profile
+731|=|=
+732|QA-инженер|QA engineer
+733|Приём|Admission
+734|Приём открыт|Admission open
+735|Поток приёма открыт|Admission round opened
+736|Поток приёма закрыт или не найден|The admission round is closed or not found
+737|Потоки приёма|Admission rounds
+738|Приём снова открыт|Admission reopened
+739|Вы приняты|You are admitted
+740|Не принят(а)|Not accepted
+741|Дата окончания приёма должна быть в будущем|The closing date must be in the future
+742|Приём заканчивается|Admission closes
+743|Приём закрыт|Admission closed
+744|Закрыть приём? Новые кандидаты не смогут начать испытание.|Close admission? New candidates will not be able to start the test.
+745|Приём открыт до {0#}|Admission open until {0#}
+746|Приём открыт до {0#}, {1#} {1#|место|места|мест}.|Admission open until {0#}, {1#} {1#|place|places}.
+747|Приём открыт до {0#}.|Admission open until {0#}.
+748|Приём до {0#}, {1#} {1#|место|места|мест}. Проходной балл {2#}.|Admission until {0#}, {1#} {1#|place|places}. Pass mark {2#}.
+749|Приём до {0#}. Проходной балл {1#}.|Admission until {0#}. Pass mark {1#}.
+750|Закрыть приём сейчас|Close admission now
+751|Закрыть приём|Close admission
+752|Когда получено|When it was collected
+753|Рассчитайте охват, Выберите место, Обоснуйте решение|Calculate coverage, Choose the site, Justify the decision
+754|Как оценивается|How it is graded
+755|Как мы работаем|How we work
+756|Как сдаётся|How to submit
+757|Принятие решений|Decision making
+758|Решение: выбор варианта|Decision: choose an option
+759|Умеет обосновать решение|Can justify the decision
+760|Кашкадарьинская область|Kashkadarya region
+761|Строгий отбор, защита и ограниченные места|Strict selection, defence and limited places
+762|Открыть снова|Reopen
+763|Пересдать|Retake
+764|Повторить|Try again
+765|Возвращено|Returned
+766|Искать|Search
+767|Поиск и сброс пароля|Search and password reset
+768|Сельское хозяйство и экология|Agriculture and ecology
+769|Краткое описание|Short description
+770|Интересующие сферы|Fields of interest
+771|Соответствует вашим интересам: {0}|Matches your interests: {0}
+772|Интересы|Interests
+773|Правила|Rules
+774|осталось: готовьтесь отправить ответы|left: get ready to send your answers
+775|Черновик|Draft
+776|Республика Каракалпакстан|Republic of Karakalpakstan
+777|Набейте руку|Get some practice
+778|Дополнительные сигналы|Extra signals
+779|Расчёт мощности и очереди|Capacity and queue calculation

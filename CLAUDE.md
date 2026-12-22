@@ -1,0 +1,52 @@
+# Loyiha qoidalari (Claude uchun)
+
+Bu repoda ikkita Claude akkaunti ishlaydi. Chatlar va Claude xotirasi akkauntlar o'rtasida o'tmaydi, shuning uchun loyiha haqida bilish kerak bo'lgan hamma narsa shu faylda, `HOLAT.md` da (nima tayyor, 3D o'yinlar qanday tuzilgan, 2D kasbni 3D qilish yo'li) va `README.md` da. Ishni boshlashdan oldin uchalasini ham o'qing.
+
+Foydalanuvchi bilan o'zbek tilida (lotin yozuvida) gaplashing.
+
+## Tuzilma qisqacha
+
+- `docs/` — tayyor sayt: `index.html` (Bilga platformasi), `oyinlar/` (Kasb sinovi o'yinlari). Bu yig'ilgan natija, qo'lda tahrirlanmaydi.
+- `manba/bilga/` — Bilga platformasi manbasi (`src/`, `i18n/`, `test/`, `build.py`).
+- `manba/kasb-sinovi/` — Kasb sinovi menyusi va 2D kasb sinovlari (`src.html`, `d1.js`–`d3.js`, `engine.js`, `sc.js`, `scenes.js`). `kasb-sinovi.html` shulardan yig'iladi, uni qo'lda tahrirlamang.
+- `manba/hokim/` — 3D o'yinlar: hokim, vazir, chegarachi (`build.mjs`) va taksi haydovchisi (`build-taksi.mjs`; manbasi `src/taksi.js`, `tkcity.js`, `tkcar.js`, `tkdata.js`).
+- `server/` — Bilga serveri (yig'ilgan).
+
+## Yig'ish va tekshirish
+
+- Hammasini yig'ish: `./build.sh` (Bilga, Kasb sinovi, 3D o'yinlar, keyin `docs/` yangilanadi).
+- Faqat Bilga: `python3 manba/bilga/build.py docs server`.
+- Faqat Kasb sinovi menyusi: `python3 manba/kasb-sinovi/build.py`, keyin `cp manba/kasb-sinovi/kasb-sinovi.html docs/oyinlar/index.html`.
+- Faqat taksi o'yini: `cd manba/hokim && npm install && node build-taksi.mjs`, keyin `cp dist/taksi.js ../../docs/oyinlar/taksi.js`.
+- Bilga testlari (Playwright, Chrome): saytni `python3 -m http.server 8766` bilan oching, so'ng `manba/bilga/test/*.py`; mantiq testlari `node manba/bilga/test/tiers-core.cjs`, server testi `node manba/bilga/test/server-test.mjs`.
+- 3D o'yinlarni sinash sahifalari `manba/hokim/test/pages/` da: ularni `manba/hokim/dist/` ga ko'chirib, o'sha yerda `python3 -m http.server 8777` ni oching.
+- Taksi o'yini testlari: `manba/hokim/test/tk/t2.py` (buyurtma, jarima, yoqilg'i, kun yakuni), `car.py`, `walk.py`.
+
+## Kod qoidalari
+
+- Bilga JS kodida bitta tirnoq (`'`) ishlatilmaydi: build matndagi `'` belgisini o'zbekcha ʻ va ʼ ga aylantiradi. Satrlar uchun `"..."` yoki `` `...` `` ishlating.
+- Bilga'ga yangi matn qo'shsangiz, ruscha va inglizcha tarjimasini `manba/bilga/i18n/extra.txt` ga `uz|ru|en` qatori qilib qo'shing. Son uchun `{0#}`, ko'plik shakllari uchun `{0#|bir|ikki|besh}`.
+- `docs/` dagi fayllarni qo'lda o'zgartirmang, manbani o'zgartirib qayta yig'ing.
+
+## Mazmun qoidalari
+
+1. O'ylab topilgan narsa haqiqiy deb ko'rsatilmaydi. Misol yoki namuna bo'lsa, «namuna» deb belgilanadi.
+2. Real firmalar «hamkor» deb ko'rsatilmaydi. O'quv firmalari «o'quv firmasi» deb yozilgan; namuna dasturlar ommaga ko'rinmaydi (faqat administrator va `@bilga.demo` hisoblari ko'radi).
+3. Dastur necha hafta davom etishi yozilmaydi. Tashqi vakansiyalarda maosh ko'rsatilmaydi.
+4. BILGA: Believe, Identify, Learn, Grow, Achieve. Shior: «Sinovdan — tanlovga».
+5. O'yinlarda real amaldorlarning ismi ishlatilmaydi.
+6. Jarima, tarif, narx va statistika faqat manbasi va sanasi bilan beriladi; taxminiy raqam «taxminiy» deb yoziladi. Taksi o'yinining raqamlari manbalari bilan `manba/hokim/src/tkdata.js` da va o'yindagi «Qoidalar» oynasida.
+7. Foydalanuvchi so'ramagan bo'lim, ustun yoki element qo'shilmaydi. Taklif bo'lsa, chatda aytiladi.
+8. Ish beruvchilar sahifasidagi Bilga jamoasi emaili hali yo'q (`BILGA_EMAIL` bo'sh). Foydalanuvchi bergandan keyin qo'yiladi.
+
+## Ikki akkaunt bilan ishlash tartibi
+
+- Ishni boshlashdan oldin `git pull`.
+- 1-akkaunt: Bilga (`manba/bilga`). 2-akkaunt: o'yinlar (`manba/hokim`, `manba/kasb-sinovi`). Boshqa qismga tegish kerak bo'lsa, avval foydalanuvchi bilan kelishiladi.
+- Har bir ish alohida branch'da (`bilga/...` yoki `oyin/...`), tugagach `main` ga pull request.
+- Ikkala branch ham `docs/` ni o'zgartirgan bo'lsa, birlashtirishda ziddiyat chiqadi: `main` da `./build.sh` ni qayta ishga tushirib, natijani commit qiling.
+- Muhim qaror yoki yangi qoida chiqsa, shu faylga yozing, aks holda ikkinchi akkaunt uni bilmaydi.
+
+## Ko'rib chiqish uchun artefaktlar
+
+Claude'dagi «Bilga platformasi» va «Kasb sinovi» artefaktlari 1-akkauntga tegishli va ularni faqat shu akkaunt yangilaydi: `main` dan yig'ilgan fayllarni yuklaydi. Artefaktdagi `oyinlar/index.html` shriftlarni Google Fonts'dan oladi, repodagi versiya esa `docs/oyinlar/fonts/` dan; farqi faqat `<head>` dagi shrift qatorlarida.

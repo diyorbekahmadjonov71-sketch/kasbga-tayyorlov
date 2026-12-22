@@ -1,0 +1,4 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vazir play</title></head>
+<body style="margin:0"><script src="vazir.js"></script><script>
+window.addEventListener("error",e=>console.error("ERR",e.message));
+localStorage.clear(); VazirGame.start(document.body,{fast:true,keep:true,onExit:()=>{}}).then(()=>{window.READY=1})</script></body></html>

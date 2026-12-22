@@ -1,0 +1,260 @@
+1040|Из завершённой программы выйти нельзя|You can't leave a completed programme
+1041|Завершённые программы|Completed programmes
+1042|Новое|New
+1043|Новая заявка: {0}, «{1}»|New application: {0}, «{1}»
+1044|Новые заявки|New applications
+1045|Новые заявки {0#}|New applications {0#}
+1046|В какой махалле нужен новый детский сад?|Which neighbourhood needs the new kindergarten?
+1047|Новая программа|New programme
+1048|Связь с новыми компаниями|Getting in touch with new companies
+1049|Новая компания-партнёр|New partner company
+1050|Новая заявка на сотрудничество: {0}|New partnership request: {0}
+1051|Новичок|Newcomer
+1052|Новый код|New code
+1053|Какой будет долговая нагрузка с новым кредитом, в процентах?|What will the debt load be with the new loan, in percent?
+1054|Платёж по новому кредиту|New loan payment
+1055|Новый пароль|New password
+1056|Новый пароль должен содержать не менее {0#} символов|The new password must be at least {0#} characters
+1057|Новый поток приёма|New admission round
+1058|Применено к новому условию|Applied to the new condition
+1059|Новая вакансия|New job
+1060|Отправить обновлённый ответ|Send the updated answer
+1061|=|=
+1062|Скрыть|Hide
+1063|Решение выполнимо|The solution is workable
+1064|Пояснение к решению|Explanation of the solution
+1065|Решение|Solution
+1066|Объяснение решения|Explaining the solution
+1067|Закрыто|Closed
+1068|Закрыт, идёт оценивание|Closed, grading in progress
+1069|Закрыто|Locked
+1070|Закрыть|Close
+1071|Молодой специалист|Junior specialist
+1072|Программа «Молодой учитель»|Young teacher programme
+1073|Первые задания откроются сразу после записи.|The first tasks open as soon as you join.
+1074|Письменная работа|Written work
+1075|Письменная работа: оценивает ментор|Written work: graded by a mentor
+1076|Ваши письменные работы оценивает и комментирует ментор {0}|Your written work is graded and commented on by a {0} mentor
+1077|Вы оцениваете письменные ответы, расчёты и выбор проверяются автоматически|You grade written answers; calculations and choices are checked automatically
+1078|Письменная коммуникация|Written communication
+1079|Путь|Path
+1080|Путь: Explorer, Pro, Advanced и предложение о работе|The path: Explorer, Pro, Advanced and a job offer
+1081|Направление|Major
+1082|Подходит по направлению|Fits your major
+1083|Подходит вашему направлению: {0}|Fits your major: {0}
+1084|Напишите направление или выберите из списка|Type your major or choose from the list
+1085|нет|no
+1086|Нет, для студентов Bilga бесплатна.|No, Bilga is free for students.
+1087|Нет.|None.
+1088|Отправлено|Sent
+1089|Отправлено|Sent
+1090|Рассчитайте нагрузку, Количество серверов|Calculate the load, Number of servers
+1091|Вверх|Up
+1092|Юридическая практика|Legal internship
+1093|Стажёр юридического отдела|Legal department intern
+1094|Юридическая фирма|Law firm
+1095|Юридическая фирма, {0}|Law firm, {0}
+1096|Юрист|Lawyer
+1097|Юрист, адвокат|Lawyer, attorney
+1098|Юрист, адвокат, юрист компании|Lawyer, attorney, in-house counsel
+1099|Кандидат в резерве не найден|No waitlisted candidate found
+1100|Вы в резерве|You are on the waiting list
+1101|Вы в резерве: если место освободится, первое предложение — вам|Waiting list: if a place opens, you get the first offer
+1102|Сеть школ «Зиёкор»|Ziyokor school network
+1103|{0#} {0#|балл|балла|баллов}|{0#} {0#|point|points}
+1104|начали {0#}, отправили {1#}|{0#} started, {1#} sent
+1105|около {0#} мин|about {0#} min
+1106|Выполняйте задания {0#} дня подряд|Do tasks {0#} days in a row
+1107|{0#} {0#|день|дня|дней} назад|{0#} {0#|day|days} ago
+1108|серия {0#} дн.|{0#}-day streak
+1109|{0#} млн сумов|{0#} mln soum
+1110|{0#} {0#|сертификат|сертификата|сертификатов}|{0#} {0#|certificate|certificates}
+1111|{0#}|{0#}
+1112|{0#} заявок и участников|{0#} applications and participants
+1113|{0#} ждут оценки|{0#} awaiting grading
+1114|{0#} {0#|свободное место|свободных места|свободных мест}|{0#} {0#|place|places} left
+1115|{0#} {0#|программа|программы|программ}|{0#} {0#|programme|programmes}
+1116|{0#} {0#|компания|компании|компаний}, {1#} {1#|сотрудник|сотрудника|сотрудников}|{0#} {0#|company|companies}, {1#} {1#|employee|employees}
+1117|Правильно решите {0#} расчётных заданий|Solve {0#} calculation tasks correctly
+1118|{0#} {0#|кейс|кейса|кейсов}, {1#} {1#|игра|игры|игр}|{0#} {0#|case|cases}, {1#} {1#|game|games}
+1119|ожидают: {0#}|{0#} waiting
+1120|открыто: {0#}, ждут оценки: {1#}|{0#} open, {1#} awaiting grading
+1121|{0#} {0#|место|места|мест}|{0#} {0#|place|places}
+1122|{0#} {0#|сертификат|сертификата|сертификатов}, практический результат {1#}%|{0#} {0#|certificate|certificates}, practical score {1#}%
+1123|Найдено студентов: {0#}.|{0#} {0#|student|students} found.
+1124|{0#} {0#|задание|задания|заданий}|{0#} {0#|task|tasks}
+1125|{0#} {0#|вакансия|вакансии|вакансий}|{0#} {0#|job|jobs}
+1126|до {0#}|up to {0#}
+1127|до {0#}, влияет на рекомендации|up to {0#}, affects recommendations
+1128|Выполните задания в {0#} разных сферах|Do tasks in {0#} different fields
+1129|{0#} сотрудников|{0#} employees
+1130|До уровня «Специалист» осталось {0#} XP|{0#} XP to go: Specialist
+1131|совпадение {0#}%|{0#}% match
+1132|{0#}, {1#} симв. Искусственный интеллект:|{0#}, {1#} characters. AI use:
+1133|Этап {0#}|Stage {0#}
+1134|Этап {0#}, срок {1#} (опоздание {2#} дн.)|Stage {0#}, due {1#} ({2#} days late)
+1135|Этап {0#}, задание {1#}|Stage {0#}, task {1#}
+1136|Уровень {0#}: молодой специалист|Level {0#}: junior specialist
+1137|Неделя {0#}, задание {1#}|Week {0#}, task {1#}
+1138|Вопрос {0#}|Question {0#}
+1139|Задание {0#}|Task {0#}
+1140|Задание {0#}, этап {1#}|Task {0#}, stage {1#}
+1141|до {0#}-{1#}-{2#}|until {0#}-{1#}-{2#}
+1142|{0#}/ не менее {1#} символов|{0#}/ at least {1#} characters
+1143|{0#}/ {1#} свободно|{0#}/ {1#} free
+1144|Отправлено заданий: {0#}/ {1#}|{0#}/ {1#} tasks sent
+1145|Отправлено заданий: {0#}/ {1#}. Средний результат:|{0#}/ {1#} tasks sent. Average result:
+1146|{0#}: {1#} {1#|действие|действия|действий}|{0#}: {1#} {1#|action|actions}
+1147|{0#}–{1#} мин|{0#}–{1#} min
+1148|{0#}–{1#} млн сумов|{0#}–{1#} mln soum
+1149|{0} / не менее {1} символов|{0} / at least {1} characters
+1150|{0} мин|{0} min
+1151|{0} мин назад|{0} min ago
+1152|{0} отправил(а) приглашение через базу талантов|{0} sent an invitation through the talent pool
+1153|Вступительное испытание {0} отправлено: {1}|{0} entry test sent: {1}
+1154|Начал(а) вступительное испытание {0}: {1}|Started the {0} entry test: {1}
+1155|компания {0}|{0} company
+1156|компания {0}, {1}|{0} company, {1}
+1157|опоздание {0} дн.|{0} days late
+1158|{0} дн. назад|{0} days ago
+1159|осталось {0} дн.|{0} days left
+1160|менеджер {0}|{0} manager
+1161|Менеджер {0}, таможенный инспектор, пограничник|{0} manager, customs inspector, border guard
+1162|Нужно пройти отбор {0}|You need to pass {0} selection
+1163|{0}: выберите из списка|{0}: choose from the list
+1164|{0} приглашает вас на собеседование!|{0} invites you to an interview!
+1165|{0} ч работы|{0} h of work
+1166|{0} ч назад|{0} h ago
+1167|{0} пригласил(а) на собеседование: «{1}»|{0} invited you to an interview: «{1}»
+1168|{0} пригласил(а) на собеседование|{0} invited you to an interview
+1169|{0} заявок и участников|{0} applications and participants
+1170|{0} свободных мест|{0} places left
+1171|{0} отправил(а) приглашение: «{1}». Контакт: {2}|{0} sent an invitation: «{1}». Contact: {2}
+1172|министр {0}|minister of {0}
+1173|{0} подал(а) заявку на программу «{1}»|{0} applied to the «{1}» programme
+1174|{0} присоединился(ась) к программе «{1}»|{0} joined the «{1}» programme
+1175|{0} завершил(а) программу «{1}»: {2}%|{0} completed the «{1}» programme: {2}%
+1176|{0}, Bilga Explorer: «{1}», {2#}%, {3#}.|{0}, Bilga Explorer: «{1}», {2#}%, {3#}.
+1177|{0}, Bilga Explorer: «{1}», {2#}%, {3#}. Компания-партнёр: {4}.|{0}, Bilga Explorer: «{1}», {2#}%, {3#}. Partner company: {4}.
+1178|{0}, финансы|{0}, finance
+1179|{0}, учебная компания|{0}, training company
+1180|{0}, {1#} нед.|{0}, {1#} weeks
+1181|Неделя задания {0}|Task {0} week
+1182|Минимальный объём задания {0}|Task {0} minimum length
+1183|Название задания {0}|Task {0} title
+1184|Вопрос задания {0}|Task {0} question
+1185|Условие задания {0}|Task {0} brief
+1186|Тип задания {0}|Task {0} type
+1187|Задание {0}: отметьте один верный вариант|Task {0}: mark one correct option
+1188|Задание {0}: напишите хотя бы один критерий оценки|Task {0}: write at least one grading criterion
+1189|Задание {0}: нужно не менее {0#} вариантов|Task {0}: at least {0#} options are needed
+1190|Задание {0}: правильный ответ должен быть числом|Task {0}: the right answer must be a number
+1191|{0}. Расчётная часть: —. Возможный максимум: {1#} баллов.|{0}. Calculation part: —. Possible maximum: {1#} points.
+1192|{0}. Расчётная часть {1#}%. Возможный максимум: {2#} баллов.|{0}. Calculation part {1#}%. Possible maximum: {2#} points.
+1193|{0}: нужно не менее {1} символов|{0}: at least {1} characters needed
+1194|{0}: нужно не менее {1}%, у вас {2}%|{0}: at least {1}% needed, you have {2}%
+1195|{0}: зарегистрировался новый сотрудник ({1})|{0}: a new employee signed up ({1})
+1196|{0}: введите число от {1} до {2}|{0}: enter a number from {1} to {2}
+1197|{0}: вступительное испытание {1}|{0}: {1} entry test
+1198|{0}: ваша заявка на «{1}» рассмотрена|{0}: your application for «{1}» was reviewed
+1199|с {0}|from {0}
+1200|=|=
+1201|{0}Приём открыт до {1}|{0}Admission open until {1}
+1202|{0}Подготовительная программа выполнена|{0}Preparation programme completed
+1203|© {0#} Bilga|© {0#} Bilga
+1204|Видео «Кто мы»|“Who we are” video
+1205|«Оцените риски в документах»: {0#}%|«Assess the risks in the documents»: {0#}%
+1206|«Заключение для кредитного комитета» отправлено ментору на проверку|«Memo for the credit committee» sent to the mentor for review
+1207|«Рассчитайте денежный поток с печью»: {0#}%|«Calculate the cash flow with the oven»: {0#}%
+1208|«Денежный поток посчитан верно. Опишите и риски.»|«You calculated the cash flow correctly. Describe the risks too.»
+1209|«Вижу людей за цифрами»|«I see the people behind the numbers»
+1210|«Вывод ясен, цифры верны»|«Clear conclusion, correct numbers»
+1211|Ваша заявка на «{0}» в этот раз не принята|Your application for «{0}» was not accepted this time
+1212|Программа «{0}» опубликована|The «{0}» programme is published
+1213|Программа «{0}» возвращена: {1}|The «{0}» programme was returned: {1}
+1214|Принят(а) в программу «{0}»|Admitted to the «{0}» programme
+1215|Принят(а) в программу «{0}» ({1})|Admitted to the «{0}» programme ({1})
+1216|Завершил(а) программу «{0}»: {1#}%|Completed the «{0}» programme: {1#}%
+1217|Завершил(а) программу «{0}»: {1}%|Completed the «{0}» programme: {1}%
+1218|Кейс «{0}»: {1}%|Case «{0}»: {1}%
+1219|Выполнил(а) кейс «{0}».|Completed the «{0}» case.
+1220|«{0}» отправлено ментору на проверку|«{0}» sent to the mentor for review
+1221|Откликнулся(ась) на вакансию «{0}»|Applied for the «{0}» job
+1222|«{0}», завершено|«{0}», completed
+1223|«{0}»: {1}% (самооценка)|«{0}»: {1}% (self-assessed)
+1224|, «Вступительное испытание» — не менее {0#}% и «Защита (собеседование)» — не менее {1#}%. Места ограничены: прошедшие порог ранжируются по баллам, кому не хватило места, попадает в резерв и первым получает предложение, если место освободится.|, «Entry test» at least {0#}% and «Defence (interview)» at least {1#}%. Places are limited: those above the bar are ranked by score; anyone left without a place goes on the waiting list and gets the first offer when a place opens.
+1225|. Кроме того, «Практические задания Explorer» — не менее {0#}% и «Новая самостоятельная задача» — не менее {1#}%: красивым отчётом всё не закрыть.|. Also, «Explorer practical tasks» must be at least {0#}% and «New independent task» at least {1#}%: a polished report can't cover everything.
+1226|: прошёл(ла) профессиональную пробу и выполнил(а) начальные практические задания.|: explored the profession and completed beginner practical tasks.
+1227|: прошёл(ла) отбор и оценку по профессиональным заданиям.|: passed selection and assessment on professional tasks.
+1228|Для Advanced нужен сертификат Pro в этом направлении. Быстрый путь: не менее {0#} сертификатов Explorer и практические задания выше {1#}%|Advanced needs a Pro certificate in this field. Fast track: at least {0#} Explorer certificates and practical tasks above {1#}%
+1229|ИИ — часть будущей работы, поэтому в заданиях Explorer пользоваться им как помощником не запрещено: в письменном ответе вы отмечаете, как его использовали, и ментор это учитывает.|AI is part of tomorrow's work, so using it as an assistant in Explorer tasks is allowed: you note how you used it in your written answer, and the mentor takes that into account.
+1230|ИИ, чужая помощь и готовые ответы не используются. Уходы со страницы и вставка текста фиксируются.|No AI, outside help or ready-made answers. Leaving the page and pasting text are recorded.
+1231|Ваша заявка принята: «{0}». Открыты задания первой недели|Your application was accepted: «{0}». First-week tasks are open
+1232|Автоматический приём: студент начинает сразу после записи. Если не отмечено, каждую заявку подтверждаете вы|Automatic admission: students start as soon as they join. If unchecked, you approve every application
+1233|На автомобильном пункте пропуска вечером в очереди стоят сотни грузовиков. Рассчитайте очередь, выберите меру с самым быстрым эффектом и напишите предложение.|Hundreds of trucks queue at a road border crossing every evening. Calculate the queue, choose the fastest-acting measure and write a proposal.
+1234|Сначала выполните связанную программу: вашу заявку рассмотрят первой.|Complete the linked programme first: your application will be reviewed first.
+1235|Сначала завершите программу Explorer в этом направлении с сертификатом (не менее {0#}%)|First complete an Explorer programme in this field with a certificate (at least {0#}%)
+1236|Практика в отделе маркетинга и клиентского опыта банка: кампании, изучение мнения клиентов и улучшение качества сервиса.|An internship in the bank's marketing and customer experience team: campaigns, customer research and better service quality.
+1237|Студенты всех курсов, магистранты и выпускники. Опыт в сфере не нужен: всё необходимое дано в каждом задании.|Students of any year, master's students and graduates. No experience needed: everything you need is in each task.
+1238|Студенты, добавленные в базу по собственному согласию. Уровень и направление — по результатам в Bilga.|Students who joined the pool with their consent. Level and field come from their Bilga results.
+1239|Расчёт потока пациентов и очереди, выбор меры и план опроса пациентов.|Calculating patient flow and the queue, choosing a measure and planning a patient survey.
+1240|Bilga — платформа онлайн-практики, которая даёт молодым людям реальный опыт работы ещё во время учёбы.|Bilga is an online internship platform that gives young people real work experience while they are still studying.
+1241|В Bilga начать может каждый. А уровни Pro и Advanced открываются только по результатам: поэтому у каждого сертификата есть вес.|Anyone can start on Bilga. Pro and Advanced open only with results, so every certificate carries weight.
+1242|В Bilga студенты выполняют программу на основе реальных задач вашей компании. Вы выбираете не по резюме, а по готовому результату работы.|On Bilga, students complete a programme built on your company's real tasks. You choose by finished work, not by CV.
+1243|Программы Bilga «Региональное развитие» и «Анализ бюджета» готовят задачами, близкими к работе в госорганах.|Bilga's Regional development and Budget analysis programmes prepare you with tasks close to government work.
+1244|Открыть бизнес, назначить цену и найти клиентов: от точки безубыточности до маркетингового плана.|Starting a business, pricing and finding customers: from break-even to a marketing plan.
+1245|Напишите для главного врача план из {0#} мер: стоимость, риск и как вы измерите результат каждой.|Write the chief doctor a {0#}-measure plan: the cost and risk of each, and how you will measure the result.
+1246|Учётная запись с этой почтой уже есть. Воспользуйтесь страницей входа|An account with this email already exists. Use the sign-in page
+1247|Это объявление размещено на hh.uz. Требования, условия и отклик — на той странице. Bilga поможет заранее подготовиться с подходящей программой практики.|This posting is on hh.uz. Requirements, conditions and the application are on that page. Bilga helps you prepare in advance with a matching internship programme.
+1248|В этом потоке одна попытка. Результат объявят после закрытия приёма.|One attempt per round. Results are announced after the round closes.
+1249|В этот раз баллов для перехода на уровень {0} не хватило. Вы можете пересдать в следующем потоке. Поработайте над пунктами ниже.|This time your score wasn't enough for {0}. You can retake in the next round. Work on the points below.
+1250|Этой страницы нет в меню. Она нужна, чтобы показать платформу глазами студента, ментора и администратора.|This page is not in the menu. It shows the platform through the eyes of a student, a mentor and an administrator.
+1251|Этого направления нет в вашем профиле: добавьте его в интересы в настройках.|This field is not in your profile: add it to your interests in settings.
+1252|Это программа {0}: сначала пройдите отбор {2} по направлению «{1}»|This is a {0} programme: first pass {2} selection in «{1}»
+1253|Бюджет, налоги и инвестиции: как государство и компании планируют и считают деньги.|Budgets, taxes and investment: how governments and companies plan and count money.
+1254|Расчёт очереди на пограничном посту, выбор меры и профессиональное письмо клиенту.|Calculating a border-post queue, choosing a measure and a professional letter to the client.
+1255|Профиль и результаты студента, который участвовал в программе или откликнулся на вашу вакансию, видны в вашем кабинете. Контакты — с согласия студента.|The profile and results of students who joined your programme or applied for your job appear in your dashboard. Contact details are shared with the student's consent.
+1256|Выйти из программы? Отправленные ответы сохранятся, но продолжить будет нельзя.|Leave the programme? Answers you sent are kept, but you won't be able to continue.
+1257|На программу уже записались студенты: задания менять нельзя, меняются только описание, число мест и порядок приёма. Для новых заданий создайте новую программу.|Students have already joined: tasks can't be changed, only the description, number of places and admission mode. Create a new programme for new tasks.
+1258|Проверка качества ПО: ручные и автоматизированные тесты. Можно работать удалённо.|Software quality testing: manual and automated tests. Remote work possible.
+1259|Вакансии государственной гражданской службы публикуются на едином открытом портале, и конкурс проходит там же.|Civil service vacancies are published on a single open portal, and selection happens there.
+1260|Чтобы продолжить, дайте согласие на обработку ваших данных|To continue, agree to the processing of your data
+1261|Напишите план для директора: кому и какая помощь, сколько это стоит и как вы проверите результат.|Write a plan for the principal: who gets what help, what it costs and how you will check the result.
+1262|Для самых сильных кандидатов: вместе с ментором банка вы анализируете риск-показатели кредитного портфеля, готовите итоговый проект для руководства и защищаете его.|For the strongest candidates: with a bank mentor you analyse the credit portfolio's risk indicators, prepare a final project for management and defend it.
+1263|Утром пациенты стоят в очереди до {0#} часов. Рассчитайте поток пациентов, выберите самую эффективную меру и напишите план для главного врача.|In the mornings patients queue for up to {0#} hours. Calculate the patient flow, choose the most effective measure and write a plan for the chief doctor.
+1264|Полностью выполните итоговый проект программы Explorer и учтите комментарии ментора.|Complete the Explorer programme's final project in full and act on the mentor's comments.
+1265|Повышайте точность в заданиях Explorer и открытых кейсах этого направления: пересмотрите расчётные задания, где ошиблись.|Be more accurate in Explorer tasks and open cases in this field: go back over the calculation tasks you got wrong.
+1266|Explorer, Pro и Advanced: каждый уровень открывается по результатам.|Explorer, Pro and Advanced: each level opens with results.
+1267|Объявление взято с hh.uz по состоянию на {0#}. Полные условия и отклик — там.|Posting taken from hh.uz as of {0#}. Full conditions and the application are there.
+1268|В очередь попадают только кандидаты, у которых ещё есть шанс пройти. Работы Pro оцениваются анонимно, по шифру.|Only candidates who can still pass enter the queue. Pro work is graded anonymously, by code.
+1269|Напишите план для фермера: с какого участка начать, источник средств, риски и как измерить результат.|Write a plan for the farmer: which plot to start with, the source of funds, the risks and how to measure the result.
+1270|Фермер хочет поставить капельное орошение на {0#} га виноградника. Рассчитайте срок окупаемости, найдите главный риск и дайте фермеру рекомендацию.|A farmer wants drip irrigation on {0#} ha of vineyard. Calculate the payback period, find the main risk and advise the farmer.
+1271|Оказывает фермерам услуги капельного орошения, удобрений и консультации агронома.|Provides farmers with drip irrigation, fertiliser and agronomist advice.
+1272|Если вы компания, госорганизация или вуз и хотите разместить программу или подготовить своих выпускников, оставьте заявку.|If you are a company, government body or university and want to post a programme or prepare your graduates, leave a request.
+1273|Программы, присланные компаниями. Перед публикацией проверьте задания, ответы и критерии.|Programmes sent by companies. Check the tasks, answers and criteria before publishing.
+1274|Покажите студентам свою компанию и профессии через реальные задачи.|Show students your company and its jobs through real tasks.
+1275|Программа практики на основе задач вашей компании, отобранные кандидаты и приглашение на собеседование в одном месте.|An internship programme built on your company's tasks, shortlisted candidates and interview invitations in one place.
+1276|Вы пока не участвуете ни в одной программе компании. Выберите одну из рекомендаций ниже: первые задания откроются сразу после записи.|You are not in any company programme yet. Choose one of the recommendations below: the first tasks open as soon as you join.
+1277|Вакансии компаний-партнёров и из внешних источников.|Jobs from partner companies and external sources.
+1278|Открыто для всех. Вы пробуете профессию на реальных задачах, делаете первый проект и получаете сертификат.|Open to everyone. You try the profession on real tasks, do your first project and earn a certificate.
+1279|Каждый кандидат видит состав баллов и что нужно улучшить. Не прошедшие пересдают в следующем потоке, а не прошедшие на Advanced продолжают расти на уровне Pro.|Every candidate sees their score breakdown and what to improve. Those who don't pass retake in the next round; those who miss Advanced keep growing at Pro.
+1280|Каждый сертификат можно проверить по номеру. Сертификат программы учебной компании не делает студента официальным сотрудником или стажёром компании.|Every certificate can be checked by its number. A training-company certificate does not make the student an official employee or intern of the company.
+1281|Каждый студент работает со своими числами: условия одинаковые, цифры у всех разные. Ответ друга вам не подойдёт.|Every student works with their own numbers: same conditions, different figures. A friend's answer won't fit yours.
+1282|Почему каждый вариант верен или неверен, прочитайте выше.|Read above why each option is right or wrong.
+1283|В каждом потоке одна попытка. Результаты объявляются всем одновременно после закрытия приёма.|One attempt per round. Results are announced to everyone at once after the round closes.
+1284|Каждый год тысячи выпускников выходят на рынок труда, но большинство вакансий требует опыта. Мы закрываем этот разрыв: студент выполняет задачи на основе реальных рабочих процессов, ментор оценивает, а результат становится доказательством, которому доверяет работодатель.|Every year thousands of graduates enter the job market, but most vacancies ask for experience. We close that gap: students do tasks based on real work processes, a mentor grades them, and the result becomes evidence employers trust.
+1285|Добавьте объявление с hh.uz, сайта компании или другого источника со ссылкой и привяжите подготовительную программу. Студент откликается на сайте источника. Не копируйте текст: короткое описание напишите сами.|Add a posting from hh.uz, a company website or another source with its link and attach a preparation programme. Students apply at the source. Don't copy the text: write a short description yourself.
+1286|На защите обосновывайте решение цифрами и отвечайте коротко и чётко.|In the defence, back your decision with numbers and answer briefly and clearly.
+1287|Помимо расчётов есть вопрос на объяснение с изменённым условием: вы применяете свой расчёт к новой ситуации.|Besides calculations there is an explanation question with a changed condition: you apply your own calculation to the new situation.
+1288|Расчётные задания и решения проверяются сразу, письменные работы ментор оценивает по критериям и комментирует.|Calculation and decision tasks are checked instantly; a mentor grades written work against criteria and comments.
+1289|Расчётные задания и решения проверяются сразу после отправки, с пояснением правильного ответа. Письменные работы ментор {0} оценивает по критериям от {1#} до {2#} баллов и комментирует. Если средний результат по всем заданиям {3#}% и выше, выдаётся сертификат.|Calculation and decision tasks are checked as soon as you send them, with an explanation of the right answer. A {0} mentor grades written work against criteria from {1#} to {2#} points and comments. With an average of {3#}% or more across all tasks you receive a certificate.
+1290|расчёты и выбор проверяются автоматически, письменные работы оценивает ваш ментор|calculations and choices are checked automatically, your mentor grades written work
+1291|Расчёты, анализ и письменные выводы: навыки, нужные на работе каждый день.|Calculation, analysis and written conclusions: skills you need at work every day.
+1292|Напишите для хокима план закрытия дефицита: {0#} пункта, сколько средств даёт каждый, какие риски и как вы измерите результат.|Write the governor a plan to close the deficit: {0#} points, how much each brings in, the risks and how you will measure the result.
+1293|Специалист хокимията, аналитик регионального развития, госслужащий|District administration specialist, regional development analyst, civil servant
+1294|Напишите план для хокимията: с каких махаллей начать, источники средств, главные риски и как измерить результат.|Write a plan for the district administration: which neighbourhoods first, funding sources, key risks and how to measure the result.
+1295|Если арендатор предложит сразу оплатить половину долга, что вы посоветуете клиенту? Объясните на своих цифрах.|If the tenant offers to pay half the debt at once, what would you advise the client? Explain with your own numbers.
+1296|Во второй четверти результаты класса по математике резко упали. Проанализируйте баллы по темам, найдите главную причину и напишите план восстановления на {0#} {0#|неделю|недели|недель}.|In the second quarter the class's math results dropped sharply. Analyse scores by topic, find the main cause and write a {0#}-week recovery plan.
+1297|Создаёт приложения и сервисы, отвечает за качество и безопасность кода.|Builds apps and services and is responsible for code quality and security.
+1298|Приложения, платёжные системы и данные: найти ошибку, доказать причину и объяснить её.|Apps, payment systems and data: find the bug, prove the cause and explain it.
+1299|Работодатели могут найти вас по направлению и уровню и отправить приглашение. Контакты видны, только если вы разрешили это в настройках.|Employers can find you by field and level and send an invitation. Your contact details show only if you allow it in settings.

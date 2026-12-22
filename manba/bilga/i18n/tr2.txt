@@ -1,0 +1,260 @@
+260|Компания рассмотрит вашу заявку.|The company will review your application.
+261|программ компаний завершено|company programmes completed
+262|Поступите в программу компании|Get accepted into a company programme
+263|Завершите программу компании до конца|Complete a company programme
+264|Программы компаний|Company programmes
+265|О компании|About the company
+266|Ваша учётная запись сотрудника будет удалена, данные компании останутся.|Your employee account will be deleted; the company's data stays.
+267|Пример кабинета компании|Sample view of the company dashboard
+268|Вход в кабинет компании|Company sign-in
+269|Название компании|Company name
+270|Профиль компании|Company profile
+271|Профиль компании сохранён|Company profile saved
+272|Когда компания примет решение, придёт уведомление.|You will be notified once the company decides.
+273|Цвет компании|Company colour
+274|Страница компании|Company page
+275|Страница компании и ваши вакансии|Company page and your job postings
+276|Сайт компании|Company website
+277|Договор компании не действует|The company's contract is not active
+278|Компания работает и в вашей сфере|The company also works in your field
+279|Компания не найдена|Company not found
+280|сотрудник компании|company employee
+281|Войти как сотрудник компании|Sign in as a company employee
+282|Получите приглашение на собеседование от компании|Get an interview invitation from a company
+283|Возможность получить приглашение на собеседование|A chance to be invited to an interview
+284|Компании|Companies
+285|Компании видят мою почту и телефон и могут связаться|Companies can see my email and phone and contact me
+286|Проверка программ, присланных компаниями|Review programmes sent by companies
+287|Запросы, отправленные компаниями со страницы «Для работодателей».|Requests sent by companies from the employers page.
+288|на основе реальных задач вашей компании|based on your company's real tasks
+289|Добавить компанию и получить код|Add the company and get a code
+290|Другие программы компании|Other programmes by this company
+291|Формат|Format
+292|Пользователь|User
+293|Пользователи|Users
+294|Full stack инженер по тестированию (trainee)|Full stack test engineer (trainee)
+295|=|=
+296|=|=
+297|=|=
+298|Цвет удостоверения|Card colour
+299|для идеи и плана|for ideas and planning
+300|Неделя|Week
+301|Размер|Size
+302|Программ компаний пока нет.|No company programmes yet.
+303|Вакансий пока нет.|No job postings yet.
+304|Стать партнёром|Become a partner
+305|Компания-партнёр|Partner company
+306|Компании-партнёры|Partner companies
+307|Компании-партнёры могут видеть мой профиль (поиск талантов)|Partner companies can see my profile (talent search)
+308|Компании-партнёры и коды доступа|Partner companies and access codes
+309|Сотрудничество|Partnership
+310|Каковы условия сотрудничества?|What are the partnership terms?
+311|Заявка на сотрудничество|Partnership request
+312|Оставьте заявку на сотрудничество|Leave a partnership request
+313|Заявки на сотрудничество|Partnership requests
+314|Что входит в сотрудничество|What the partnership includes
+315|Начинают все, выше поднимаются те, кто показал результат|Everyone starts; those with results move up
+316|Все ответы проверены.|All answers are reviewed.
+317|Открыто для всех|Open to everyone
+318|Все|All
+319|Все {0#}|All {0#}
+320|Медсестра|Nurse
+321|Реальный опыт работы|Real work experience
+322|После каждой оценки становись сильнее|Get stronger after every assessment
+323|Каждая строка отдельно|One per line
+324|Любая|Any
+325|по одной в строке|one per line
+326|В жизни|In real life
+327|Никто не теряется: любой студент может войти в|Nobody gets lost: any student can join the
+328|объявление hh.uz|hh.uz posting
+329|Откликнуться на hh.uz|Apply on hh.uz
+330|Защита|Defence
+331|Защита (собеседование)|Defence (interview)
+332|Учётная запись|Account
+333|Учётная запись удалена|Account deleted
+334|Расчётная часть|Calculation part
+335|Расчёт и логика верны|Calculation and logic are correct
+336|Расчёты|Calculation
+337|Расчёт: ответ числом|Calculation: numeric answer
+338|Уже есть учётная запись?|Already have an account?
+339|Нет учётной записи?|No account yet?
+340|Войдите в свою учётную запись и продолжайте работу.|Sign in and pick up where you left off.
+341|Рассчитано, ожидает объявления|Calculated, waiting to be announced
+342|Удалить учётную запись|Delete account
+343|Отчёт|Report
+344|=|=
+345|Специалист хокимията|District administration specialist
+346|Специалист хокимията, аналитик регионального развития|District administration specialist, regional development analyst
+347|Статус|Status
+348|По статусу|By status
+349|Сейчас начать нельзя|You can't start right now
+350|работают сейчас|working now
+351|Компании, которые сейчас нанимают молодых специалистов|Companies hiring young professionals right now
+352|Практика по региональному развитию|Regional development internship
+353|Аналитик регионального развития|Regional development analyst
+354|Добавить текст документа|Add document text
+355|Право|Law
+356|=|=
+357|=|=
+358|Опасные пункты договора аренды|Risky clauses in a rental contract
+359|Две минуты: сначала расчёт, потом ваша учёба.|Two minutes: the calculation first, then your studies.
+360|В приложении деньги списываются дважды|The app charges people twice
+361|=|=
+362|=|=
+363|=|=
+364|Дисциплина|Discipline
+365|Расчёт инвестиций|Investment calculation
+366|Экономист|Economist
+367|Экономист, специалист по бюджету, финансовый аналитик|Economist, budget specialist, financial analyst
+368|Экономика и финансы|Economics and finance
+369|Работа|Job
+370|Работодатель|Employer
+371|Встреча с работодателем|Meeting employers
+372|Добейся выбора работодателя|Get chosen by an employer
+373|Навыки, которые ищут работодатели|Skills employers ask for
+374|Работодателям|For employers
+375|Работодателям: выбирайте будущих сотрудников по реальной работе|For employers: choose future staff by their actual work
+376|Вы работодатель?|Are you an employer?
+377|Рабочая почта|Work email
+378|Формат работы|Work format
+379|Работа ещё не отправлена|The work has not been sent yet
+380|О работе|About the job
+381|Смотреть вакансии|See jobs
+382|Опыт работы|Work experience
+383|Предложение о работе|Job offer
+384|Порядок работы|How it works
+385|Больше шансов получить работу|Better chances of getting hired
+386|Принят(а) на работу|Hired
+387|Принят(а) на работу: «{0}»|Hired: «{0}»
+388|Посмотреть работу|View the work
+389|Вакансии|Jobs
+390|Работают|Working
+391|Работают {0#}|Working {0#}
+392|Продолжить работу|Continue working
+393|Верь|Believe
+394|Имя|First name
+395|Имя и фамилия|Full name
+396|Имя или эл. почта|Name or email
+397|Имя, вуз или направление|Name, university or major
+398|Введите имя|Enter your first name
+399|Таланты|Talent
+400|База талантов|Talent pool
+401|Быть видимым в базе талантов|Appear in the talent pool
+402|Вы вышли из базы талантов|You left the talent pool
+403|базу талантов|talent pool
+404|Вы добавлены в базу талантов|You joined the talent pool
+405|IT-компания|IT company
+406|IT-компания, {0}|IT company, {0}
+407|IT и данные|IT and data
+408|=|=
+409|см. комментарий|see the comment
+410|Оценка без комментария|Score without a comment
+411|Таблица|Table
+412|Добавить таблицу|Add a table
+413|Команда|Team
+414|Набор в команду|Team hiring
+415|Процесс|Process
+416|В процессе|In progress
+417|Перестройка процесса|Process redesign
+418|Ответ|Answer
+419|Ответ должен содержать не менее {0} символов|The answer must be at least {0} characters
+420|Ответ отправлен ментору|Answer sent to the mentor
+421|нет ответа|no answer
+422|видно после ответа|shown after you answer
+423|Напишите ответ здесь|Write your answer here
+424|Ответы отправлены|Answers sent
+425|Ответы отправлены: результат объявят после закрытия приёма|Answers sent: results are announced after the round closes
+426|Отправить ответы? Изменить их потом будет нельзя.|Send your answers? You won't be able to change them.
+427|Отправить ответы|Send answers
+428|Оценка ответа|Grade the answer
+429|Напишите ответ числом, например {0#}|Write the answer as a number, for example {0#}
+430|Отправить ответ|Send answer
+431|большая часть ответа написана с ИИ|most of the answer written with AI
+432|Джизакская область|Jizzakh region
+433|Мои текущие задачи|My current work
+434|Текущий пароль|Current password
+435|Текущий пароль неверен|The current password is wrong
+436|Журнал|Log
+437|Кабинет|Dashboard
+438|Пример вида кабинета|Sample dashboard view
+439|Минимум символов|Minimum characters
+440|Выберите хотя бы одну сферу|Choose at least one field
+441|Добавьте хотя бы одно задание|Add at least one task
+442|не менее {0#} симв.|at least {0#} characters
+443|Требуется не ниже {0}-го курса|Year {0} or above is required
+444|=|=
+445|=|=
+446|Игры о профессиях|Career games
+447|Пробы профессий|Career tests
+448|Профессиональное общение|Professional communication
+449|Сначала попробуйте профессию в игре|Try the profession in a game first
+450|Попробуйте профессию: начните с программы или открытого кейса|Try the profession: start with a programme or an open case
+451|Старший специалист|Senior specialist
+452|Выбирайте будущих сотрудников по реальной работе|Choose future staff by their actual work
+453|Следующий этап откроется после сдачи предыдущего.|The next stage opens once the previous one is submitted.
+454|Следующий поток приёма будет объявлен|The next admission round will be announced
+455|Следующее задание|Next task
+456|Кейс|Case
+457|Этапы кейса|Case stages
+458|сертификат за кейс|case certificate
+459|Кейс не найден|Case not found
+460|Завершите кейс или программу на {0#}%|Finish a case or a programme with {0#}%
+461|Кейсы|Cases
+462|Начать кейс|Start the case
+463|Для кого|Who it is for
+464|Войдите|Sign in
+465|Войти|Sign in
+466|Код доступа|Access code
+467|Вступительное испытание|Entry test
+468|Как проходит вступительное испытание|How the entry test works
+469|По итогам вступительного испытания и результатов Explorer|Based on the entry test and Explorer results
+470|Потренируйте расчёты и план из вступительного испытания.|Practise the calculation and planning parts of the entry test.
+471|Вступительные испытания|Entry tests
+472|Оценка вступительных испытаний|Grading entry tests
+473|Практика по управлению клиникой|Clinic management internship
+474|=|=
+475|Войдите с кодом|Sign in with a code
+476|Нет кода?|No code?
+477|Юрист компании|Company lawyer
+478|Навыки|Skills
+479|Частые вопросы|Frequently asked questions
+480|Разносторонний|Versatile
+481|Выберите не более {0} сфер|Choose at most {0} fields
+482|Рассмотрено|Reviewed
+483|Просмотрено|Viewed
+484|Смотреть|View
+485|Показать|Show
+486|Оцените кредитную заявку|Assess the loan application
+487|Кредитный специалист|Credit specialist
+488|Кредитный специалист, риск-аналитик|Credit specialist, risk analyst
+489|Кредитный специалист, риск-аналитик, клиентский менеджер|Credit specialist, risk analyst, client manager
+490|Кредитный риск|Credit risk
+491|Кредитный риск: программа Pro|Credit risk: Pro programme
+492|Практика кредитного аналитика|Credit analyst internship
+493|Кредитное заключение|Credit memo
+494|самая длинная серия дней|longest daily streak
+495|Курс|Year
+496|С курса|From year
+497|Ожидается|Pending
+498|Должность|Position
+499|Название должности|Job title
+500|Должность или компания|Job title or company
+501|=|=
+502|Практика по логистике и таможне|Logistics and customs internship
+503|Логистика, таможня и граница|Logistics, customs and borders
+504|=|=
+505|Анализ логов|Log analysis
+506|Анализ логов|Analysing logs
+507|Паспорт проекта|Project charter
+508|Проекты завершены|Projects completed
+509|Магистратура|Master's
+510|Источник|Source
+511|Название в источнике|Title at the source
+512|Название в источнике: {0}|Title at the source: {0}
+513|Адрес неверный или страница удалена.|The address is wrong or the page was removed.
+514|Зарплата|Salary
+515|Практика по маркетингу|Marketing internship
+516|Маркетолог|Marketer
+517|Дошёл(ла) до финиша|Reached the finish
+518|раз. Вставленный текст:|times. Pasted text:
+519|Например, HR-менеджер|For example, HR manager

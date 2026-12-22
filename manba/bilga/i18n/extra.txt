@@ -1,0 +1,293 @@
+Taʼlim|Образование|Education
+Sogʻliqni saqlash|Здравоохранение|Healthcare
+Taʼlim vaziri|Министр образования|Minister of education
+Taʼlim menejeri|Менеджер в образовании|Education manager
+Oʻqituvchi, Metodist, Taʼlim menejeri|Учитель, методист, менеджер в образовании|Teacher, methodologist, education manager
+Logistika menejeri|Менеджер по логистике|Logistics manager
+Logistika menejeri, Bojxona inspektori, Chegarachi|Менеджер по логистике, таможенный инспектор, пограничник|Logistics manager, customs inspector, border guard
+{0#}-kurs|{0#} курс|Year {0#}
+Topshiriq matnlari hozircha oʻzbek tilida.|Тексты заданий пока доступны только на узбекском языке.|Task texts are in Uzbek only for now.
+Tanqislikni hisoblang|Рассчитайте дефицит|Calculate the deficit
+Teshikni yopish yoʻlini tanlang|Выберите способ закрыть дыру|Choose how to close the gap
+Hokimga xizmat xati yozing|Напишите служебную записку хокиму|Write a memo to the governor
+Pech bilan pul oqimini hisoblang|Рассчитайте денежный поток с печью|Calculate the cash flow with the oven
+Hujjatlardagi xavflarni baholang|Оцените риски в документах|Assess the risks in the documents
+Kredit qoʻmitasiga xulosa|Заключение для кредитного комитета|Memo for the credit committee
+Qamrovni hisoblang|Рассчитайте охват|Calculate coverage
+Joyni tanlang|Выберите место|Choose the site
+Qaroringizni asoslang|Обоснуйте решение|Justify your decision
+Oʻzgarishni hisoblang|Рассчитайте изменение|Calculate the change
+Asosiy sababni toping|Найдите главную причину|Find the main cause
+3 haftalik tiklash rejasi|План восстановления на 3 недели|A 3-week recovery plan
+Navbatni hisoblang|Рассчитайте очередь|Calculate the queue
+Eng samarali chorani tanlang|Выберите самую эффективную меру|Choose the most effective measure
+Bosh shifokorga reja|План для главного врача|A plan for the chief doctor
+Taʼsir koʻlamini hisoblang|Оцените масштаб|Estimate the impact
+Sababni toping|Найдите причину|Find the cause
+Incident hisoboti|Отчёт об инциденте|Incident report
+Kun oxiridagi navbatni hisoblang|Рассчитайте очередь к концу дня|Calculate the end-of-day queue
+Eng tez taʼsir qiladigan chorani tanlang|Выберите меру с самым быстрым эффектом|Choose the fastest-acting measure
+Taklif yozing|Напишите предложение|Write a proposal
+Zararsizlik nuqtasi|Точка безубыточности|Break-even point
+Narxni tanlang|Выберите цену|Choose a price
+Birinchi oy uchun marketing rejasi|Маркетинговый план на первый месяц|First-month marketing plan
+Xavfli bandlarni toping|Найдите опасные пункты|Find the risky clauses
+Garov bandini qayta yozing|Перепишите пункт о залоге|Rewrite the deposit clause
+Uchta tuzatish yozing|Напишите три правки|Write three fixes
+Oʻzini oqlash muddatini hisoblang|Рассчитайте срок окупаемости|Calculate the payback period
+Asosiy xavfni toping|Найдите главный риск|Find the main risk
+Fermerga tavsiya|Рекомендация фермеру|Advice to the farmer
+Tanishuv: motivatsion xat|Знакомство: мотивационное письмо|Introduction: motivation letter
+Mustaqil loyiha: soliqsiz daromad gʻoyasi|Самостоятельный проект: идея неналогового дохода|Independent project: a non-tax revenue idea
+Mustaqil loyiha: talabalar uchun kredit mahsuloti|Самостоятельный проект: кредитный продукт для студентов|Independent project: a loan product for students
+Mustaqil loyiha: mahalla muammosi pasporti|Самостоятельный проект: паспорт проблемы махалли|Independent project: a neighbourhood problem charter
+Mustaqil loyiha: oʻyin orqali dars|Самостоятельный проект: урок через игру|Independent project: a lesson through play
+Mustaqil loyiha: bemorlar fikrini oʻlchash|Самостоятельный проект: измерение мнения пациентов|Independent project: measuring patient feedback
+Mustaqil loyiha: idempotentlik kaliti dizayni|Самостоятельный проект: дизайн ключа идемпотентности|Independent project: designing an idempotency key
+Mustaqil loyiha: mijozga kechikish haqida xat|Самостоятельный проект: письмо клиенту о задержке|Independent project: a delay letter to the client
+Mustaqil loyiha: yangi mahsulot reklamasi|Самостоятельный проект: реклама нового продукта|Independent project: an ad for a new product
+Mustaqil loyiha: mijozga oddiy tilda xat|Самостоятельный проект: письмо клиенту простым языком|Independent project: a plain-language letter to the client
+Mustaqil loyiha: fermerlar uchun eslatma|Самостоятельный проект: памятка для фермеров|Independent project: a note for farmers
+Biznes mijozning qarz yuki|Долговая нагрузка бизнес-клиента|Business client debt load
+Qaror|Решение|Decision
+Kredit qoʻmitasi uchun xulosa|Заключение для кредитного комитета|Memo for the credit committee
+Yuklamani hisoblang|Рассчитайте нагрузку|Calculate the load
+Server soni|Количество серверов|Number of servers
+Texnik qaror hujjati|Документ технического решения|Technical decision document
+Kutilayotgan yoʻqotish|Ожидаемые потери|Expected loss
+Rahbariyat uchun loyiha|Проект для руководства|A project for management
+IT transformatsiya boʻyicha intern|Стажёр по IT-трансформации|IT transformation intern
+qoldi|осталось|left
+hozirgina|только что|just now
+bugun|сегодня|today
+{0#} kun qoldi|осталось {0#} дн.|{0#} {0#|day|days} left
+{0#} kun kechikdi|опоздание {0#} дн.|{0#} {0#|day|days} late
+{0#} daqiqa oldin|{0#} мин назад|{0#} min ago
+{0#} soat oldin|{0#} ч назад|{0#} h ago
+{0#} kun oldin|{0#} дн. назад|{0#} {0#|day|days} ago
+{0#} daqiqa|{0#} мин|{0#} min
+{0#} soat ish|{0#} ч работы|{0#} h of work
+Qabul {0#} da yopiladi|Приём закрывается {0#}|Admission closes on {0#}
+Mentorlar tushuntirishlarni baholagach, natijalar hamma nomzodlarga bir vaqtda eʼlon qilinadi va sizga xabar keladi.|Когда менторы оценят объяснения, результаты объявят всем кандидатам одновременно, и вам придёт уведомление.|Once mentors grade the explanations, results are announced to all candidates at once and you will get a notification.
+Vaqt tugaganidan keyin yuborilgani uchun javoblar hisobga olinmadi|Ответы отправлены после окончания времени, поэтому не учитываются|The answers were sent after time ran out, so they were not counted
+{0#} ta ish baholanmagan|Не оценено работ: {0#}|{0#} {0#|work|works} not graded
+{0#} ta ish hali baholanmagan. Avval «Baholash» boʻlimida baholang|Ещё не оценено работ: {0#}. Сначала оцените их в разделе «Оценивание»|{0#} {0#|work is|works are} not graded yet. Grade them first in the Grading section
+Hisoblandi: {0#} oʻtdi, {1#} oʻtmadi|Рассчитано: прошли {0#}, не прошли {1#}|Calculated: {0#} passed, {1#} did not
+Hisoblandi: {0#} oʻtdi, {1#} zaxira, {2#} oʻtmadi|Рассчитано: прошли {0#}, в резерве {1#}, не прошли {2#}|Calculated: {0#} passed, {1#} waitlisted, {2#} did not
+Javoblaringiz qabul qilindi|Ваши ответы приняты|Your answers were received
+{0#} ta oʻrin qoldi|осталось мест: {0#}|{0#} {0#|place|places} left
+Real keyslar, real amaliyot|Реальные кейсы, реальная практика|Real cases, real practice
+100% onlayn va bepul|100% онлайн и бесплатно|100% online and free
+Real ish vazifalari|Реальные рабочие задачи|Real work tasks
+Mentor bahosi va sertifikat|Оценка ментора и сертификат|Mentor review and certificate
+Talabalar Bilga topshiriqlarini bajarmoqda: keys tanlash, topshiriq, mentor bahosi va sertifikat|Студенты выполняют задания Bilga: выбор кейса, задание, оценка ментора и сертификат|Students working on Bilga tasks: choosing a case, the task, mentor review and the certificate
+100% onlayn va uydan turib|100% онлайн, не выходя из дома|100% online, from home
+Bilim|Знания|Knowledge
+Firmalar talab qiladigan sertifikatlar, ularni qanday tasdiqlash va qayerda tayyorlanish mumkinligi.|Сертификаты, которые требуют компании: как их подтвердить и где к ним подготовиться.|Certificates that companies ask for, how to get them verified and where to prepare.
+Reklamalarni boshqarish|Управление рекламой|Manage ads
+Sertifikat tekshiruvi|Проверка сертификатов|Certificate review
+Kim talab qiladi|Кто требует|Who asks for it
+Hozircha Bilga dasturlarida talab qilinmagan|Пока не требуется в программах Bilga|Not required in Bilga programmes yet
+Qanday tasdiqlanadi|Как подтверждается|How it is verified
+Rasmiy sayt|Официальный сайт|Official website
+Menda bor: qo'shish|У меня есть: добавить|I have it: add
+Reklama namunasi|Образец рекламы|Sample ad
+Reklama|Реклама|Ad
+Tasdiqlangan|Подтверждён|Verified
+Tekshirilmoqda|На проверке|Under review
+Rad etildi|Отклонён|Rejected
+Qo'shilmagan|Не добавлен|Not added
+ACCA malakasining birinchi, Applied Knowledge bosqichidagi imtihon. Biznes qanday ishlashi, boshqaruv, buxgalteriya va auditning vazifasi.|Экзамен первого уровня квалификации ACCA (Applied Knowledge): как работает бизнес, управление, роль бухгалтерии и аудита.|An exam at the first, Applied Knowledge level of the ACCA qualification: how businesses work, management, and the role of accounting and audit.
+Applied Knowledge bosqichidagi imtihon: tannarx, budjet, rejalashtirish va natijani nazorat qilish.|Экзамен уровня Applied Knowledge: себестоимость, бюджет, планирование и контроль результатов.|An Applied Knowledge exam: costing, budgeting, planning and performance control.
+Applied Knowledge bosqichidagi imtihon: operatsiyalarni hisobga olish va moliyaviy hisobot tayyorlash.|Экзамен уровня Applied Knowledge: учёт операций и подготовка финансовой отчётности.|An Applied Knowledge exam: recording transactions and preparing financial statements.
+Xalqaro moliyaviy hisobot standartlari (MHXS) bo'yicha diplom. Bitta imtihon, o'tish bali 50%, sessiyalar iyun va dekabrda.|Диплом по международным стандартам финансовой отчётности (МСФО). Один экзамен, проходной балл 50%, сессии в июне и декабре.|A diploma in International Financial Reporting Standards (IFRS). One exam, pass mark 50%, sessions in June and December.
+Investitsiya tahlilchilari uchun uch bosqichli dasturning birinchisi: asosiy tushunchalar, etika va moliyaviy tahlil.|Первый уровень трёхуровневой программы для инвестиционных аналитиков: базовые понятия, этика и финансовый анализ.|The first of three levels in a programme for investment analysts: core concepts, ethics and financial analysis.
+Ingliz tili darajasini baholovchi xalqaro imtihon. Firmalar odatda kerakli umumiy ballni ko'rsatadi.|Международный экзамен по английскому языку. Компании обычно указывают нужный общий балл.|An international English language test. Companies usually state the overall band they need.
+Bulutli texnologiyalar bo'yicha boshlang'ich sertifikat: asosiy AWS xizmatlari, xavfsizlik va narxlar.|Начальный сертификат по облачным технологиям: основные сервисы AWS, безопасность и цены.|An entry-level cloud certificate: core AWS services, security and pricing.
+Imtihon natijasi hujjati va ACCA ro'yxat raqami bilan.|По документу о результате экзамена и регистрационному номеру ACCA.|With the exam result document and the ACCA registration number.
+Diplom yoki imtihon natijasi va ACCA ro'yxat raqami bilan.|По диплому или результату экзамена и регистрационному номеру ACCA.|With the diploma or exam result and the ACCA registration number.
+CFA Institute natija xati bilan.|По письму с результатом от CFA Institute.|With the result letter from CFA Institute.
+Test Report Form (TRF) raqami bilan: tashkilotlar uni IELTS natijalar xizmatida tekshiradi.|По номеру Test Report Form (TRF): организации проверяют его в сервисе результатов IELTS.|With the Test Report Form (TRF) number: organisations check it in the IELTS Results Service.
+Credly'dagi raqamli nishon havolasi bilan.|По ссылке на цифровой бейдж в Credly.|With the link to the digital badge on Credly.
+Namuna o'quv markazi|Образец учебного центра|Sample training centre
+Namuna til markazi|Образец языкового центра|Sample language centre
+Toshkent|Ташкент|Tashkent
+Samarqand|Самарканд|Samarkand
+Bu yerda ACCA va DipIFR'ga tayyorlaydigan o'quv markazining e'loni turadi.|Здесь будет объявление учебного центра, готовящего к ACCA и DipIFR.|An ad from a training centre that prepares for ACCA and DipIFR goes here.
+Bu yerda IELTS'ga tayyorlaydigan til markazining e'loni turadi.|Здесь будет объявление языкового центра, готовящего к IELTS.|An ad from a language centre that prepares for IELTS goes here.
+Sertifikatlarim|Мои сертификаты|My certificates
+ACCA, IELTS kabi tashqi sertifikatlaringiz. Bilga tekshirib tasdiqlagach, ular firma talablarida hisobga olinadi va profilingizda ko'rinadi.|Ваши внешние сертификаты, например ACCA или IELTS. После проверки Bilga они учитываются в требованиях компаний и видны в профиле.|Your outside certificates, such as ACCA or IELTS. Once Bilga verifies them, they count towards company requirements and show on your profile.
+, QR koddan|, из QR-кода|, from the QR code
+Sabab: {0}|Причина: {0}|Reason: {0}
+Hali sertifikat qo'shmadingiz. Qaysi sertifikatlar kerakligini|Вы ещё не добавили сертификаты. Какие сертификаты нужны, смотрите в разделе|You have not added any certificates yet. See which ones are needed in the
+bo'limida ko'ring.|.|section.
+Sertifikat qo'shish|Добавить сертификат|Add a certificate
+Sertifikat|Сертификат|Certificate
+Sertifikat rasmi|Фото сертификата|Certificate photo
+ixtiyoriy; QR kod bo'lsa, havola o'zi o'qiladi|необязательно; если есть QR-код, ссылка считается сама|optional; if there is a QR code, the link is read from it
+Tekshirish havolasi|Ссылка для проверки|Verification link
+masalan, Credly yoki rasmiy sayt|например, Credly или официальный сайт|for example, Credly or the official website
+Sertifikat yoki ro'yxat raqami|Номер сертификата или регистрационный номер|Certificate or registration number
+Tekshiruvga yuborish|Отправить на проверку|Send for review
+Bilga havola rasmiy saytga olib borishini va ma'lumotlar mosligini tekshiradi. Natija haqida xabar keladi.|Bilga проверит, что ссылка ведёт на официальный сайт и данные совпадают. О результате придёт уведомление.|Bilga checks that the link leads to the official website and that the details match. You will be notified of the result.
+Faqat rasm (JPG, PNG). PDF bo'lsa, havolani o'zingiz yozing|Только изображение (JPG, PNG). Для PDF впишите ссылку сами|Images only (JPG, PNG). For a PDF, type the link yourself
+Rasm o'qilmoqda...|Читаем изображение...|Reading the image...
+QR kod o'qildi: {0}|QR-код считан: {0}|QR code read: {0}
+QR kodda havola yo'q. Raqamni yozing|В QR-коде нет ссылки. Впишите номер|The QR code has no link. Type the number
+QR kod topilmadi. Havola yoki raqamni o'zingiz yozing|QR-код не найден. Впишите ссылку или номер сами|No QR code found. Type the link or the number yourself
+Rasmni o'qib bo'lmadi|Не удалось прочитать изображение|Could not read the image
+QR o'quvchi yuklanmadi|Не удалось загрузить считыватель QR|The QR reader did not load
+Talabalar qo'shgan tashqi sertifikatlar. Tasdiqlanganlari firma talablarida hisobga olinadi.|Внешние сертификаты, добавленные студентами. Подтверждённые учитываются в требованиях компаний.|Outside certificates added by students. Verified ones count towards company requirements.
+Kutilmoqda|Ожидают|Waiting
+Ko'rib chiqilgan|Рассмотренные|Reviewed
+Raqam|Номер|Number
+Havola|Ссылка|Link
+Avtomatik tekshiruv|Автоматическая проверка|Automatic check
+Havola QR koddan o'qilgan.|Ссылка считана из QR-кода.|The link was read from a QR code.
+Havola yo'q: raqam bo'yicha qo'lda tekshiriladi|Ссылки нет: проверяется вручную по номеру|No link: checked by hand using the number
+Havola rasmiy saytga olib boradi: {0}|Ссылка ведёт на официальный сайт: {0}|The link leads to the official website: {0}
+Havola rasmiy saytga olib bormaydi: {0}|Ссылка не ведёт на официальный сайт: {0}|The link does not lead to the official website: {0}
+noto'g'ri havola|неверная ссылка|invalid link
+Izoh (rad etilsa, majburiy)|Комментарий (обязателен при отказе)|Comment (required when rejecting)
+Tasdiqlash|Подтвердить|Approve
+Rad etish|Отклонить|Reject
+Izoh: {0}|Комментарий: {0}|Comment: {0}
+Hali ko'rib chiqilgan sertifikat yo'q.|Рассмотренных сертификатов пока нет.|No reviewed certificates yet.
+Tekshiruvni kutayotgan sertifikat yo'q.|Нет сертификатов, ожидающих проверки.|No certificates waiting for review.
+Bilim bo'limidagi reklama|Реклама в разделе «Знания»|Ads in the Knowledge section
+O'quv markazlari e'lonlari tegishli sertifikat kartasida «Reklama» belgisi bilan chiqadi.|Объявления учебных центров показываются на карточке нужного сертификата с пометкой «Реклама».|Training centre ads appear on the matching certificate card, marked as an ad.
+Bilim sahifasi|Страница «Знания»|Knowledge page
+Faol|Активно|Active
+O'chirilgan|Выключено|Off
+Namuna|Образец|Sample
+Hali e'lon yo'q.|Объявлений пока нет.|No ads yet.
+E'lonni tahrirlash|Редактировать объявление|Edit ad
+Yangi e'lon|Новое объявление|New ad
+Markaz nomi|Название центра|Centre name
+Shahar|Город|City
+E'lon matni|Текст объявления|Ad text
+Qaysi sertifikatlar kartasida chiqadi|На карточках каких сертификатов показывать|Show on these certificate cards
+Firma talabi|Требование компании|Company requirement
+Bu Advanced dasturiga ariza berish uchun quyidagi sertifikatlar Bilga tomonidan tasdiqlangan bo'lishi kerak.|Чтобы подать заявку на эту программу Advanced, эти сертификаты должны быть подтверждены Bilga.|To apply to this Advanced programme, these certificates must be verified by Bilga.
+Bilim bo'limi|Раздел «Знания»|Knowledge section
+Firma talabi: {0}|Требование компании: {0}|Company requirement: {0}
+Advanced'ga ariza berishdan oldin tasdiqlangan bo'lishi kerak, ixtiyoriy|должны быть подтверждены до заявки на Advanced, необязательно|must be verified before applying to Advanced, optional
+Sertifikatlar haqida|О сертификатах|About the certificates
+Tashqi sertifikatlar|Внешние сертификаты|Outside certificates
+Bilga tasdiqlagan|Подтверждён Bilga|Verified by Bilga
+ACCA, IELTS kabi sertifikatlaringizni qo'shing: ba'zi firmalar Advanced'dan oldin talab qiladi.|Добавьте сертификаты вроде ACCA или IELTS: некоторые компании требуют их перед Advanced.|Add certificates such as ACCA or IELTS: some companies require them before Advanced.
+{0#} ta tasdiqlangan|{0#} подтверждено|{0#} verified
+Talabalar qo'shgan ACCA, IELTS kabi tashqi sertifikatlar|Внешние сертификаты студентов, например ACCA или IELTS|Outside certificates added by students, such as ACCA or IELTS
+{0#} ta kutmoqda|{0#} ожидают|{0#} waiting
+Navbat bo'sh|Очередь пуста|Queue is empty
+Sertifikat tekshiruvga yuborildi|Сертификат отправлен на проверку|Certificate sent for review
+E'lon saqlandi|Объявление сохранено|Ad saved
+Sertifikat tasdiqlandi|Сертификат подтверждён|Certificate approved
+Sertifikat rad etildi|Сертификат отклонён|Certificate rejected
+Sertifikat o'chirildi|Сертификат удалён|Certificate deleted
+E'lon o'chirildi|Объявление удалено|Ad deleted
+Sertifikat ro'yxatdan o'chirilsinmi?|Удалить сертификат из списка?|Remove the certificate from the list?
+E'lon o'chirilsinmi?|Удалить объявление?|Delete the ad?
+Sertifikat turini tanlang|Выберите тип сертификата|Choose the certificate type
+Bu sertifikat allaqachon qo'shilgan|Этот сертификат уже добавлен|This certificate has already been added
+Sertifikatlar soni chegarasiga yetdingiz|Вы достигли лимита сертификатов|You have reached the certificate limit
+Sertifikat raqami yoki tekshirish havolasini yozing|Укажите номер сертификата или ссылку для проверки|Enter the certificate number or a verification link
+Havola https:// bilan boshlansin|Ссылка должна начинаться с https://|The link must start with https://
+Rasm juda katta yoki formati noto'g'ri|Изображение слишком большое или в неверном формате|The image is too large or in the wrong format
+Bu sertifikat allaqachon ko'rib chiqilgan|Этот сертификат уже рассмотрен|This certificate has already been reviewed
+Rad etish sababini yozing|Укажите причину отказа|Write the reason for rejecting
+Kamida bitta sertifikatni belgilang|Отметьте хотя бы один сертификат|Tick at least one certificate
+Firma talabi: {0}. Sertifikatni «Sertifikatlarim» bo'limiga qo'shing, Bilga tasdiqlagach ariza bera olasiz|Требование компании: {0}. Добавьте сертификат в раздел «Мои сертификаты»: после проверки Bilga вы сможете подать заявку|Company requirement: {0}. Add the certificate under My certificates: once Bilga verifies it, you can apply
+Sertifikat tekshiruvi: {0}|Проверка сертификата: {0}|Certificate review: {0}
+{0} sertifikatingiz tasdiqlandi|Ваш сертификат {0} подтверждён|Your {0} certificate has been verified
+{0} sertifikati tasdiqlanmadi: {1}|Сертификат {0} не подтверждён: {1}|Your {0} certificate was not verified: {1}
+Moliya va buxgalteriya|Финансы и бухгалтерия|Finance and accounting
+Til|Язык|Language
+Sertifikatlar|Сертификаты|Certificates
+Bu {0} dasturi: avval shu yo'nalishda {1} qabulidan o'ting.|Это программа {0}: сначала пройдите отбор {1} по этому направлению.|This programme is at the {0} level: first pass {1} selection in this field.
+E'lon qilingan dasturni saqlasangiz, u qayta moderatsiyaga tushadi.|Если сохранить опубликованную программу, она снова уйдёт на модерацию.|If you save a published programme, it goes back to moderation.
+Vaziyat va nima qilish kerakligi|Ситуация и что нужно сделать|The situation and what needs to be done
+Hovli va ayvon: ochiq kitob, choynak va noutbuk|Двор и айван: открытая книга, чайник и ноутбук|A courtyard and veranda: an open book, a teapot and a laptop
+{0}: o'ynash|{0}: играть|{0}: play
+Yosh mutaxassislarni izlayotgan firmalar|Компании, которые ищут молодых специалистов|Companies looking for young professionals
+Ko'p vakansiya ish tajribasini so'raydi. Bilga'da uni o'qish davridayoq orttirasiz.|Многие вакансии требуют опыта работы. В Bilga вы получаете его ещё во время учёбы.|Many vacancies ask for work experience. With Bilga you gain it while you are still studying.
+Mentordan o'rganasiz|Учитесь у ментора|You learn from a mentor
+Yozma ishlaringizga mentor izoh yozadi: nimani yaxshilash kerakligini aniq bilasiz.|Ментор комментирует ваши письменные работы: вы точно знаете, что улучшить.|A mentor comments on your written work, so you know exactly what to improve.
+Ish beruvchi diplomingizdan tashqari bajargan ishingizni ham ko'radi.|Работодатель видит не только диплом, но и выполненную вами работу.|Employers see the work you have done, not just your diploma.
+Bilga — yoshlar uchun onlayn amaliyot platformasi.|Bilga — онлайн-платформа стажировок для молодёжи.|Bilga is an online internship platform for young people.
+Har yili minglab bitiruvchi mehnat bozoriga chiqadi, lekin vakansiyalar ish tajribasini talab qiladi. Biz shu bo'shliqni yopamiz: talaba real ish tajribasini diplom bilan birga qo'lga kiritadi.|Каждый год тысячи выпускников выходят на рынок труда, но вакансии требуют опыта работы. Мы закрываем этот разрыв: студент получает реальный опыт работы вместе с дипломом.|Every year thousands of graduates enter the job market, but vacancies ask for work experience. We close that gap: students gain real work experience alongside their diploma.
+Hamkor firmalarning amaliyot dasturlari tez orada shu yerda chiqadi.|Программы стажировок компаний-партнёров скоро появятся здесь.|Internship programmes from partner companies will appear here soon.
+Hamkor firmalarning amaliyot dasturlari tez orada shu yerda chiqadi. Hozircha|Программы стажировок компаний-партнёров скоро появятся здесь. А пока загляните в|Internship programmes from partner companies will appear here soon. Meanwhile, see the
+ish o'rinlari|вакансии|jobs
+va|и|and
+bo'limi bilan tanishing.|.|section.
+Ish beruvchilarga: kelajakdagi xodimlarni ish ustida tanlang|Работодателям: выбирайте будущих сотрудников по работе|For employers: choose your future staff by their work
+Talabalar firmangiz vazifalari asosidagi dasturni bajaradi. Siz rezyume emas, tayyor ish natijasini ko'rib tanlaysiz.|Студенты выполняют программу на основе задач вашей компании. Вы выбираете не по резюме, а по готовому результату работы.|Students complete a programme built on your company’s tasks. You choose by finished work, not by CV.
+Tayyor kadr|Готовые кадры|Job-ready talent
+ishni birinchi kundan biladigan nomzodlar|кандидаты, которые знают работу с первого дня|candidates who know the job from day one
+Ish ustida tanlov|Отбор по работе|Selection by real work
+natija va mentor bahosi bo'yicha reyting|рейтинг по результатам и оценке ментора|ranked by results and mentor scores
+Vaqt tejaladi|Экономия времени|Time saved
+saralash avtomatik, eng yaxshilari bir tugma bilan suhbatga|отбор автоматический, лучших — на собеседование одной кнопкой|screening is automatic; invite the best to interview with one click
+Brendingiz|Ваш бренд|Your brand
+talabalar firmangizni vazifalari orqali taniydi|студенты узнают вашу компанию через её задачи|students get to know your company through its tasks
+Saralangan nomzodlar|Отобранные кандидаты|Screened candidates
+Talabalar orasida brend|Бренд среди студентов|Brand among students
+Namuna dastur|Образец программы|Sample programme
+Bu namuna dastur: Bilga qanday ishlashini ko'rsatadi, ariza qabul qilinmaydi.|Это образец программы: он показывает, как работает Bilga, заявки не принимаются.|This is a sample programme: it shows how Bilga works and takes no applications.
+Bu namuna dastur: ariza qabul qilinmaydi|Это образец программы: заявки не принимаются|This is a sample programme: no applications are accepted
+Avval yo'l top, keyin yo'l qoldir|Сначала найди путь, потом оставь свой след|First find your path, then leave your mark
+Uch bosqich, har birining o'z sertifikati bor.|Три уровня, у каждого свой сертификат.|Three levels, each with its own certificate.
+Batafsil|Подробнее|Learn more
+Bank ishi va audit|Банковское дело и аудит|Banking and audit
+Moliya|Финансы|Finance
+Iqtisodiyot|Экономика|Economics
+Magistratura|Магистратура|Master’s
+Nomzod {0}|Кандидат {0}|Candidate {0}
+Firma dashboardi|Дашборд компании|Company dashboard
+Firma dashboardi: namuna ko'rinish|Дашборд компании: образец|Company dashboard: sample view
+Arizalar|Заявки|Applications
+shu oy|в этом месяце|this month
+O'rtacha natija|Средний результат|Average result
+dastur bo'yicha|по программе|across the programme
+Suhbatga taklif|Приглашения на собеседование|Interview invitations
+eng yaxshilari|лучшие|the best ones
+Natijalar taqsimoti|Распределение результатов|Score distribution
+Eng yaxshi nomzodlar|Лучшие кандидаты|Top candidates
+Dashboard|Дашборд|Dashboard
+arizalar, natijalar va takliflar bir ekranda|заявки, результаты и приглашения на одном экране|applications, results and invitations on one screen
+Firma va aloqa ma'lumotlari.|Данные компании и контакты.|Company and contact details.
+Dasturingiz ishga tushadi|Ваша программа запускается|Your programme goes live
+Talabalar vazifalaringizni bajaradi, siz eng yaxshilarini tanlaysiz.|Студенты выполняют ваши задачи, а вы выбираете лучших.|Students work on your tasks and you choose the best.
+Bilga jamoasi bilan bog'lanish|Связаться с командой Bilga|Contact the Bilga team
+Email tez orada qo'shiladi|Email скоро появится|Email coming soon
+Hamkorlar uchun|Партнёрам|For partners
+Kadr tayyorlash|Подготовка кадров|Training talent
+Tayyor kadrni ishga olish|Найм готовых специалистов|Hiring job-ready talent
+Yoshlarni sohangizga ilhomlantirish|Вдохновлять молодёжь на вашу сферу|Inspiring young people into your field
+Firmangiz Bilga'da o'z vazifalari asosida amaliyot dasturi ochadi.|Ваша компания открывает на Bilga программу практики на основе своих задач.|Your company opens an internship programme on Bilga based on its own tasks.
+Kadrni o'zingiz tayyorlaysiz|Вы сами готовите кадры|You train your own talent
+Yosh mutaxassislar firmangizning real vazifalari ustida ishlab, kasbga sizga kerakli darajada tayyorlanadi.|Молодые специалисты работают над реальными задачами вашей компании и готовятся к профессии на нужном вам уровне.|Young specialists work on your company's real tasks and get ready for the job to the standard you need.
+Tayyor kadrni ishga olasiz|Вы нанимаете готовых специалистов|You hire job-ready talent
+Dasturdan o'tganlar ichidan eng yaxshilarini ish natijasiga qarab tanlaysiz.|Из тех, кто прошёл программу, вы выбираете лучших по результатам работы.|From those who completed the programme, you choose the best by the results of their work.
+Yoshlarni sohangizga ilhomlantirasiz|Вы вдохновляете молодёжь на вашу сферу|You inspire young people into your field
+Talabalar ishingiz bilan yaqindan tanishadi va kelajagini sizning sohangizda ko'radi.|Студенты близко знакомятся с вашей работой и видят своё будущее в вашей сфере.|Students get to know your work up close and see their future in your field.
+Hamkor bo'lish|Стать партнёром|Become a partner
+Yo'nalishingiz va qiziqishlaringiz bo'yicha tanlandi. Sohalarni o'zgartirib ko'rishingiz mumkin.|Подобрано по вашему направлению и интересам. Сферы можно изменить.|Picked for your major and interests. You can change the fields.
+Qiziqqan sohalaringizni tanlang: shu sohalardagi stajirovka va ish o'rinlari tavsiya etiladi.|Выберите интересные вам сферы: мы порекомендуем стажировки и вакансии в них.|Choose the fields you are interested in and we will recommend internships and jobs in them.
+Qiziqqan sohalar|Интересные сферы|Fields of interest
+{0#} ta mos vakansiya|{0#} {0#|подходящая вакансия|подходящие вакансии|подходящих вакансий}|{0#} {0#|matching job|matching jobs}
+Tanlangan sohalarda hozircha vakansiya yo'q. Boshqa sohani ham tanlab ko'ring.|В выбранных сферах пока нет вакансий. Попробуйте добавить другую сферу.|There are no jobs in the chosen fields yet. Try adding another field.
+Yo'nalishingiz va qiziqishlaringiz bo'yicha tanlandi.|Подобрано по вашему направлению и интересам.|Picked for your major and interests.
+Hammasini ko'rish|Смотреть все|See all
+Qiziqishlaringizga mos vakansiya hozircha yo'q.|Подходящих вашим интересам вакансий пока нет.|No jobs match your interests yet.
+Qiziqishlarni o'zgartirish|Изменить интересы|Change interests
+Sertifikat va natijalar profilda turadi. Qiziqishlaringizga mos vakansiyalar kabinetingizda tavsiya etiladi.|Сертификаты и результаты хранятся в профиле. Вакансии по вашим интересам рекомендуются в личном кабинете.|Certificates and results stay in your profile. Jobs that match your interests are recommended in your dashboard.
+Ish beruvchi sifatida ro'yxatdan o'tish|Регистрация работодателя|Sign up as an employer
+So'rov qoldiring: Bilga jamoasi siz bilan bog'lanadi, platformani ko'rsatadi va firmangiz uchun hisob ochib beradi.|Оставьте заявку: команда Bilga свяжется с вами, покажет платформу и откроет аккаунт для вашей компании.|Leave a request: the Bilga team will contact you, show you the platform and open an account for your company.
+So'rov qoldirasiz|Вы оставляете заявку|You leave a request
+Bilga jamoasi bog'lanadi|Команда Bilga связывается с вами|The Bilga team gets in touch
+Bilga jamoasiga so'rov qoldiring|Оставьте заявку команде Bilga|Leave a request for the Bilga team
+Bu sohada hozircha firma dasturi yo'q.|В этой сфере пока нет программ компаний.|There are no company programmes in this field yet.
+Taksi haydovchisi|Таксист|Taxi driver
+5 kunlik ish haftasi: 3D shahar, yo'lovchi va taom yetkazish, haqiqiy tarif, yoqilg'i va jarimalar.|Рабочая неделя из 5 дней: 3D-город, пассажиры и доставка еды, реальный тариф, топливо и штрафы.|A 5-day working week: a 3D city, passengers and food delivery, the real fare, fuel and fines.

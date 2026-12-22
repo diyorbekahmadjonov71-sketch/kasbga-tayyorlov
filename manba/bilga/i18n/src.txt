@@ -1,0 +1,1486 @@
+0|(aniqla),
+1|(erish).
+2|(ishon),
+3|(oʻrgan),
+4|(oʻsib bor),
+5|, Amaliyot rahbari
+6|. Firma xodimimisiz?
+7|1C:Buxgalteriyani joriy qilish boʻyicha stajyor
+8|3D karyera oʻyinlari
+9|8-B sinf: matematika natijasi nega tushdi?
+10|: Advanced dasturini barcha bosqichlari bilan yakunlagani.
+11|Achieve
+12|admin@bilga.demo
+13|Administrator
+14|Administrator hisobini oʻchirib boʻlmaydi
+15|Administrator tekshirib eʼlon qiladi
+16|Advanced bosqichiga oʻtish
+17|Advanced dasturini boshlang: firma mentori bilan ishlaysiz.
+18|Advanced kirish sinovi: {0}
+19|Advanced nomzodlari mentor bilan jonli himoyadan oʻtadi.
+20|Advanced qabulidan oʻtish kerak
+21|Advanced: {0}
+22|Advokat
+23|agro@bilga.demo
+24|Agronom
+25|Agronom, Fermer xoʻjaligi iqtisodchisi
+26|Agronom, Fermer xoʻjaligi iqtisodchisi, Ekolog
+27|Agronom-iqtisodchi amaliyoti
+28|Agroxizmat markazi
+29|Agroxizmat markazi, {0}
+30|Aholi va biznesga kredit berish boʻyicha xulosa tayyorlaydi.
+31|Aliyev
+32|Aloqa
+33|Amal qiladi
+34|Amal qiladi: {0#}-{1#}-{2#} gacha
+35|Amal qilish muddati
+36|Amaliyot dasturi
+37|Amaliyot dasturlari
+38|Amaliyot rahbari
+39|amaliyot sertifikati
+40|Andersen
+41|Andijon viloyati
+42|Android dasturchi (trainee)
+43|Aniq hisob
+44|Aniqla
+45|application/json
+46|Aralash
+47|Ariza allaqachon koʻrib chiqilgan
+48|Ariza muddati
+49|Ariza rad etildi
+50|Ariza topilmadi
+51|Ariza yuborildi
+52|Ariza yuborish
+53|Arizalar
+54|Arizangiz hali koʻrib chiqilmagan
+55|asl tilida, ixtiyoriy
+56|Asosiy menyu
+57|Asoslash
+58|Avval javobni yuboring
+59|Avval natijalarni hisoblang
+60|Avval oldingi bosqich topshiriqlarini yuboring.
+61|Avval oldingi topshiriqni bajaring
+62|Avval oʻyinda sinab koʻring
+63|Avval qabulni yoping
+64|Avval tayyorlaning
+65|Avval tizimga kiring
+66|Backend dasturchi amaliyoti
+67|Backend: Pro dasturi
+68|Baho
+69|Baho saqlandi
+70|Baho yuborildi
+71|Baho, %
+72|Baholanadi
+73|Baholanadigan qism
+74|Baholangan: {0#}%
+75|Baholash
+76|baholash kutilmoqda
+77|Baholash mezonlari
+78|Baholash navbati
+79|Baholash tartibi
+80|Bahoni saqlash
+81|Bajarilgan topshiriqlar boʻyicha avtomatik hisoblanadi.
+82|Ball qanday hisoblanadi
+83|Balton Trading Asia
+84|Bandlar roʻyxati
+85|Bank ishi
+86|Bank kredit mutaxassisi
+87|Bank, davlat tashkiloti
+88|bank@bilga.demo
+89|Barcha dasturlar
+90|Barcha ishlar
+91|Barcha keyslar
+92|Barcha kurs talabalari, magistrantlar va bitiruvchilar.
+93|Barcha oʻyinlar
+94|Barcha tavsiyalar
+95|Batafsil
+96|Bearer
+97|Bekor qilish
+98|belgi. Halollik vaʼdasi: berilgan.
+99|Belgilandi: koʻrib chiqildi
+100|Believe
+101|Believe, Identify, Learn, Grow, Achieve
+102|Bepul boshlash
+103|Bilga Advanced sertifikati
+104|Bilga bilan nima qilasiz
+105|Bilga bosh sahifasi
+106|Bilga bosqichlari
+107|Bilga Explorer
+108|Bilga Explorer sertifikati
+109|Bilga orqali ariza
+110|Bilga Pro sertifikati
+111|Bilga {0} bosqichiga qabul qilindi: {1}
+112|BILGA: Believe, Identify, Learn, Grow, Achieve
+113|Bilga: biz kimmiz
+114|Bilgaʼga qoʻshildi
+115|Bir vaqtda koʻpi bilan {0#} ta dasturda qatnashish mumkin
+116|Birinchi qadam
+117|Birinchi qator ustun nomlari. Kataklarni ; bilan ajrating
+118|Birinchi topshiriqni yuboring
+119|Birlik
+120|Bitiruvchi
+121|Bitta kasb oʻyinini oxirigacha oʻynang
+122|Biz haqimizda
+123|Biz kimmiz
+124|Biznes mijozning qarz yuki, Qaror
+125|Biznes tahlilchi
+126|biznes@bilga.demo
+127|Bodomzor Foods
+128|Bogʻiston tumani hokimligi
+129|Bogʻiston tumani moliya boʻlimi
+130|Bogʻlaning
+131|Bogʻlanmagan
+132|bogʻlanmagan
+133|Bojxona inspektori
+134|Bosh sahifa
+135|Bosh sahifaga qaytish
+136|Boshlangan: {0#}
+137|Boshlangʻich
+138|Boshlangʻich holat tiklandi
+139|Boshlangʻich holatga qaytarish
+140|Boshlash
+141|Boshlash uchun roʻyxatdan oʻting
+142|Boshqa nomzodlardan ajralib turasiz
+143|Boshqaruv qarori
+144|Bosqich
+145|Bosqich kamida
+146|Bosqichlar
+147|Bosqichlar va baholash tartibi
+148|boʻlimiga oʻting.
+149|Boʻlimlar
+150|Boʻsh kodlar
+151|Boʻsh oʻrin qolmagan
+152|Brauzer xotirasi toʻldi: maʼlumot saqlanmadi
+153|Brend
+154|Bu amal uchun ruxsat yoʻq
+155|Bu brauzerda hali oʻyin yakunlanmagan.
+156|Bu dastur kamida {0}-kurs talabalari uchun
+157|Bu dasturda boʻsh oʻrin qolmagan.
+158|Bu eng yaxshi variant emas
+159|Bu javob tekshirishni kutmayapti
+160|Bu kasb oʻyini tayyorlanmoqda.
+161|Bu oqimda hali nomzod yoʻq.
+162|Bu qabul oqimida sinovni allaqachon boshlagansiz
+163|Bu qabul oqimida sinovni allaqachon boshlagansiz.
+164|Bu safar oʻtmadingiz
+165|Bu talabaga yaqinda taklif yuborgansiz
+166|Bu topshiriq allaqachon baholangan
+167|Bu topshiriq hali ochilmagan: avval oldingi haftani bajaring
+168|Bu topshiriqqa javob berilgan
+169|Bu vakansiyaga ariza manba saytida beriladi
+170|Bu vakansiyaga ariza yuborgansiz
+171|Bu yoʻnalish va bosqich uchun ochiq qabul oqimi bor
+172|Budjet mutaxassisi
+173|Budjet mutaxassisi, Iqtisodchi
+174|Budjet tahlili
+175|Budjet tahlili amaliyoti
+176|Buxgalter-stajyor (TMZ, asosiy vositalar va xizmatlar)
+177|Buxgalteriya mutaxassisi (intern)
+178|Buxoro viloyati
+179|Chegara postida yuk mashinalari navbati
+180|Chegarachi
+181|Chiqib ketgan
+182|Chiqish
+183|Chop etish yoki PDF
+184|Chora tanlash
+185|collection/id
+186|color-mix(in srgb,#2ec4b6 {0#}%,transparent)
+187|Content-Type
+188|Daraja
+189|Darhol boshlanadi
+190|Darhol tekshiriladi
+191|Dars loyihalash
+192|Daryo, {0#}-{1#}-{2#}
+193|Dastur
+194|Dastur allaqachon yuborilgan
+195|Dastur boshlandi: {0#}-bosqich topshiriqlari ochildi
+196|Dastur eʼlon qilindi
+197|Dastur faol emas
+198|Dastur firmaga qaytarildi
+199|Dastur haqida
+200|Dastur moderatsiyaga yuborildi
+201|Dastur nomi
+202|Dastur qanday oʻtadi
+203|Dastur sahifasiga
+204|Dastur saqlandi. Endi uni moderatsiyaga yuboring
+205|Dastur tekshiruvda emas
+206|Dastur topilmadi
+207|Dastur tuzasiz va moderatsiyaga yuborasiz
+208|Dastur yakunlandi
+209|Dastur yakunlandi! Sertifikat tayyor
+210|Dasturchi
+211|Dasturchi, QA muhandisi
+212|Dasturchi, QA muhandisi, Maʼlumotlar tahlilchisi
+213|Dasturda boʻsh oʻrin qolmagan
+214|Dasturdan chiqdingiz
+215|Dasturga talaba hisobi bilan yoziladi.
+216|dasturga yozilish
+217|Dasturlar
+218|Dasturlarni koʻrish
+219|Dasturni boshlash
+220|Dasturni kim tayyorlaydi?
+221|Dasturni tahrirlash
+222|Davlat boshqaruvi va hududlar
+223|Davlat tashkiloti
+224|Davlat tashkiloti, {0}
+225|Davlat xizmatchisi
+226|Davlat xizmatida ishlash
+227|Davom etish
+228|Davom ettirish
+229|Davomiyligi (hafta)
+230|Discover yourself
+231|Doimiy ish
+232|Eastline General Services Group
+233|Ekolog
+234|Ekspert
+235|Email
+236|Email notoʻgʻri yozilgan
+237|Email yoki parol notoʻgʻri
+238|Eng yaxshilarini suhbatga taklif qilasiz
+239|Eng yuqori daraja
+240|Erish
+241|Eslatma
+242|Excel
+243|Excel yourself
+244|Explorer amaliy topshiriqlari
+245|Explorer ✓
+246|Explorerʼdan boshlash
+247|Eʼlon havolasi
+248|Eʼlon qilingan
+249|eʼlon qilingan dastur
+250|Familiya
+251|Familiyangizni yozing
+252|faol hamkor firma
+253|Faollashtirish
+254|Faollik
+255|Faqat dastur ishtirokchisini taklif qilish mumkin
+256|Fargʻona viloyati
+257|Fermer xoʻjaligi iqtisodchisi
+258|Fermerga maslahat
+259|Firma
+260|Firma arizangizni koʻrib chiqadi.
+261|firma dasturi yakunlangan
+262|Firma dasturiga qabul qilining
+263|Firma dasturini oxirigacha bajaring
+264|Firma dasturlari
+265|Firma haqida
+266|Firma hisobingiz oʻchadi, firma maʼlumotlari qoladi.
+267|Firma kabinetidan namuna koʻrinish
+268|Firma kabinetiga kirish
+269|Firma nomi
+270|Firma profili
+271|Firma profili saqlandi
+272|Firma qaror qilgach, xabar keladi.
+273|Firma rangi
+274|Firma sahifasi
+275|Firma sahifasi va vakansiyalaringiz
+276|Firma sayti
+277|Firma shartnomasi faol emas
+278|Firma sohangizda ham ishlaydi
+279|Firma topilmadi
+280|firma xodimi
+281|Firma xodimi sifatida kirish
+282|Firmadan suhbatga taklif oling
+283|Firmadan suhbatga taklif olish imkoni
+284|Firmalar
+285|Firmalar email va telefonimni koʻrib, bogʻlana oladi
+286|Firmalar yuborgan dasturlarni tekshirish
+287|Firmalar «Firmalar uchun» sahifasidan yuborgan soʻrovlar.
+288|firmangizning real vazifalari asosida
+289|Firmani qoʻshish va kod olish
+290|Firmaning boshqa dasturlari
+291|Format
+292|Foydalanuvchi
+293|Foydalanuvchilar
+294|Full stack test muhandisi (trainee)
+295|GFS Trucking
+296|Green White Solutions
+297|Grow
+298|Guvohnoma rangi
+299|gʻoya va reja uchun
+300|Hafta
+301|Hajmi
+302|Hali firma dasturi yoʻq.
+303|Hali vakansiya yoʻq.
+304|Hamkor boʻlish
+305|Hamkor firma
+306|Hamkor firmalar
+307|Hamkor firmalar profilimni koʻra oladi (talent qidiruvi)
+308|Hamkor firmalar va kirish kodlari
+309|Hamkorlik
+310|Hamkorlik shartlari qanday?
+311|Hamkorlik soʻrovi
+312|Hamkorlik soʻrovini qoldiring
+313|Hamkorlik soʻrovlari
+314|Hamkorlikka nimalar kiradi
+315|Hamma boshlaydi, natija koʻrsatgan yuqoriga chiqadi
+316|Hamma javoblar tekshirilgan.
+317|Hamma uchun ochiq
+318|Hammasi
+319|Hammasi {0#}
+320|Hamshira
+321|Haqiqiy ish tajribasi
+322|Har bir bahodan keyin kuchliroq boʻl
+323|Har bir qator alohida
+324|Har qanday
+325|har qatorda bittadan
+326|Hayotda
+327|Hech kim yoʻqolib ketmaydi: istagan talaba
+328|hh.uz eʼloni
+329|hh.uz saytida ariza berish
+330|Himoya
+331|Himoya (suhbat)
+332|Hisob
+333|Hisob oʻchirildi
+334|Hisob qismi
+335|Hisob va mantiq toʻgʻri
+336|Hisob-kitob
+337|Hisob: javob son
+338|Hisobingiz bormi?
+339|Hisobingiz yoʻqmi?
+340|Hisobingizga kiring va ishni davom ettiring.
+341|Hisoblangan, eʼlon kutilmoqda
+342|Hisobni oʻchirish
+343|Hisobot
+344|hokim@bilga.demo
+345|Hokimlik mutaxassisi
+346|Hokimlik mutaxassisi, Hududiy rivojlanish tahlilchisi
+347|Holat
+348|Holat boʻyicha
+349|Hozir boshlab boʻlmaydi
+350|hozir ishlayapti
+351|Hozir yosh mutaxassislarni ishga olayotgan firmalar
+352|Hududiy rivojlanish amaliyoti
+353|Hududiy rivojlanish tahlilchisi
+354|Hujjat matni qoʻshish
+355|Huquq
+356|huquq@bilga.demo
+357|Identify
+358|Ijara shartnomasidagi xavfli bandlar
+359|Ikki daqiqa: avval hisob, keyin oʻqishingiz.
+360|Ilovada pul ikki marta yechilyapti
+361|InFinBank
+362|International Beverages Tashkent
+363|IntersectionObserver
+364|Intizom
+365|Investitsiya hisobi
+366|Iqtisodchi
+367|Iqtisodchi, Budjet mutaxassisi, Moliyaviy tahlilchi
+368|Iqtisodiyot va moliya
+369|Ish
+370|Ish beruvchi
+371|Ish beruvchi bilan uchrashuv
+372|Ish beruvchi tanloviga erish
+373|Ish beruvchilar soʻragan koʻnikmalar
+374|Ish beruvchilarga
+375|Ish beruvchilarga: kelajakdagi xodimlarni ish ustida tanlang
+376|Ish beruvchimisiz?
+377|Ish emaili
+378|Ish formati
+379|Ish hali yuborilmagan
+380|Ish haqida
+381|Ish oʻrinlarini koʻrish
+382|Ish tajribasi
+383|Ish taklifi
+384|Ish tartibi
+385|Ishga kirish imkoniyatingiz oshadi
+386|Ishga qabul qilindi
+387|Ishga qabul qilindi: «{0}»
+388|Ishini koʻrish
+389|Ishlar
+390|Ishlayapti
+391|Ishlayapti {0#}
+392|Ishni davom ettirish
+393|Ishon
+394|Ism
+395|Ism va familiya
+396|Ism yoki email
+397|Ism, OTM yoki yoʻnalish
+398|Ismingizni yozing
+399|Isteʼdodlar
+400|Isteʼdodlar bazasi
+401|Isteʼdodlar bazasida koʻrinish
+402|Isteʼdodlar bazasidan chiqdingiz
+403|isteʼdodlar bazasiga
+404|Isteʼdodlar bazasiga qoʻshildingiz
+405|IT kompaniya
+406|IT kompaniya, {0}
+407|IT va maʼlumotlar
+408|it@bilga.demo
+409|izohni koʻring
+410|Izohsiz baho
+411|Jadval
+412|Jadval qoʻshish
+413|Jamoa
+414|Jamoaga qabul
+415|Jarayon
+416|Jarayonda
+417|Jarayonni qayta qurish
+418|Javob
+419|Javob kamida {0} belgidan iborat boʻlsin
+420|Javob mentorga yuborildi
+421|javob yoʻq
+422|javobdan keyin koʻrinadi
+423|Javobingizni shu yerga yozing
+424|Javoblar yuborildi
+425|Javoblar yuborilgan: natija qabul yopilgach eʼlon qilinadi
+426|Javoblar yuborilsinmi? Keyin oʻzgartirib boʻlmaydi.
+427|Javoblarni yuborish
+428|Javobni baholash
+429|Javobni son koʻrinishida yozing, masalan {0#}
+430|Javobni yuborish
+431|javobning katta qismi AI bilan
+432|Jizzax viloyati
+433|Joriy ishlarim
+434|Joriy parol
+435|Joriy parol notoʻgʻri
+436|Jurnal
+437|Kabinet
+438|Kabinetdagi koʻrinish namunasi
+439|Kamida belgi
+440|Kamida bitta soha tanlang
+441|Kamida bitta topshiriq qoʻshing
+442|kamida {0#} belgi
+443|Kamida {0}-kurs talab qilinadi
+444|Karimova
+445|Karvon Logistik
+446|Kasb oʻyinlari
+447|Kasb sinovlari
+448|Kasbiy muloqot
+449|Kasbni avval oʻyinda sinab koʻring
+450|Kasbni sinab koʻring: dastur yoki ochiq keys bilan boshlang
+451|Katta mutaxassis
+452|Kelajakdagi xodimlaringizni ish ustida tanlang
+453|Keyingi bosqich oldingisi topshirilgach ochiladi.
+454|Keyingi qabul oqimi eʼlon qilinadi
+455|Keyingi topshiriq
+456|Keys
+457|Keys bosqichlari
+458|keys sertifikati
+459|Keys topilmadi
+460|Keys yoki dasturni {0#}% bilan yakunlang
+461|Keyslar
+462|Keysni boshlash
+463|Kimlar uchun
+464|Kiring
+465|Kirish
+466|Kirish kodi
+467|Kirish sinovi
+468|Kirish sinovi qanday oʻtadi
+469|Kirish sinovi va Explorer natijalari asosida
+470|Kirish sinovidagi hisob va reja qismini mashq qiling.
+471|Kirish sinovlari
+472|Kirish sinovlarini baholash
+473|Klinika menejmenti amaliyoti
+474|klinika@bilga.demo
+475|Kod bilan kiring
+476|Kodingiz yoʻqmi?
+477|Kompaniya huquqshunosi
+478|Koʻnikmalar
+479|Koʻp beriladigan savollar
+480|Koʻp qirrali
+481|Koʻpi bilan {0} ta soha tanlang
+482|Koʻrib chiqildi
+483|Koʻrildi
+484|Koʻrish
+485|Koʻrsatish
+486|Kredit arizasini baholang
+487|Kredit mutaxassisi
+488|Kredit mutaxassisi, Risk tahlilchisi
+489|Kredit mutaxassisi, Risk tahlilchisi, Mijozlar menejeri
+490|Kredit riski
+491|Kredit riski: Pro dasturi
+492|Kredit tahlilchisi amaliyoti
+493|Kredit xulosasi
+494|kunlik eng uzun seriya
+495|Kurs
+496|Kursdan
+497|Kutilmoqda
+498|Lavozim
+499|Lavozim nomi
+500|Lavozim yoki firma nomi
+501|Learn
+502|Logistika va bojxona amaliyoti
+503|Logistika, bojxona va chegara
+504|logistika@bilga.demo
+505|Loglar tahlili
+506|Loglarni tahlil qilish
+507|Loyiha pasporti
+508|Loyihalar yakunlangan
+509|Magistratura
+510|Manba
+511|Manbadagi nomi
+512|Manbadagi nomi: {0}
+513|Manzil notoʻgʻri yoki sahifa oʻchirilgan.
+514|Maosh
+515|Marketing amaliyoti
+516|Marketolog
+517|Marraga yetdi
+518|marta. Joylashtirilgan matn:
+519|Masalan, HR menejer
+520|Masalan, Kredit yukini hisoblang
+521|Masalan, {0#} xodim
+522|Masalan, {0}
+523|Masalan: Raqamlar ortidagi odamlarni koʻraman
+524|Maslahat berish
+525|Masofadan, oʻzingizga qulay vaqtda
+526|Masofaviy
+527|Materiallar
+528|Mavjud kredit toʻlovi
+529|Maʼlumot
+530|Maʼlumot tahlili
+531|Maʼlumotlar bazasi
+532|Maʼlumotlar tahlilchisi
+533|Maʼlumotlarni oʻzgartirish
+534|Menga mos
+535|Menga mos dasturlar
+536|Mening yoʻlim
+537|Mentor
+538|Mentor baholaydi
+539|Mentor bahosi: {0#}%
+540|Mentor bahosi: «Kredit qoʻmitasiga xulosa» {0#}%
+541|Mentor bahosi: «{0}» {1}%
+542|Mentor bilan, masofadan
+543|Mentor Bodomzor
+544|Mentor Bogʻiston
+545|Mentor izohi
+546|Mentor Karvon
+547|Mentor maqtovi
+548|Mentor Mezon
+549|Mentor Oltinsoy
+550|Mentor Oltinsoy, {0#}
+551|Mentor Sogʻlom
+552|Mentor tekshiruvi
+553|Mentor tekshiruvida
+554|mentor uchun, talabaga baholangandan keyin koʻrinadi
+555|Mentor Yashil
+556|Mentor Ziyokor
+557|Mentor {0}
+558|Mentor «{0}» topshirigʻingizni baholadi: {1}%
+559|Mentor: {0} (oʻquv firmasi)
+560|Mentordan {0#}+ baho oling
+561|Mentorga yuborish
+562|Mentorlar fikri
+563|Mentorning har bir yozma ishingizga izohi
+564|Metodist
+565|Mezon Legal
+566|Mijoz bilan muloqot
+567|Mijoz bilan yozishma
+568|Mijozlar menejeri
+569|Minimal kurs
+570|mln soʻm
+571|mln soʻm, %
+572|mlrd soʻm
+573|Moderatsiya
+574|Moliya vaziri
+575|moliya@bilga.demo
+576|Moliyaviy tahlil
+577|Moliyaviy tahlilchi
+578|Monitoring
+579|Mos kasblar
+580|Mos talabalarga dastur tavsiya qilinadi
+581|Moslik
+582|Motivatsiya xati
+583|Muammo aniq va firmaga tegishli
+584|Muddat
+585|muddat {0#}
+586|muddat {0}
+587|Muntazamlik
+588|Muntazamlik va masʼuliyat
+589|Mustaqil
+590|Mustaqil loyiha
+591|Mustaqil yangi vazifa
+592|Mutaxassis
+593|N-8877F, Toshkent moliya instituti
+594|N-8877F: Pro kirish sinovi
+595|N-C001D: Pro kirish sinovi
+596|N-FACD5, Samarqand iqtisodiyot va servis instituti
+597|N-FACD5: Pro kirish sinovi
+598|Namangan viloyati
+599|Namuna
+600|Namuna asosida toʻldirish
+601|Namuna javob
+602|Narx belgilash
+603|Natija
+604|natija bilan koʻrsatiladi
+605|Natija hisoblangan.
+606|Natija va qayta topshirish
+607|Natijalar boʻyicha hisobot
+608|Natijalar eʼlon qilindi
+609|Natijalar eʼlon qilingan
+610|Natijalar hisoblangan: baholarni oʻzgartirib boʻlmaydi
+611|Natijalar raqamda koʻrsatilgan
+612|Natijalar tahlili
+613|Natijani koʻrish
+614|Navbat
+615|Navbat hisobi
+616|Navoiy viloyati
+617|Nega aynan shu ish sizni qiziqtiradi
+618|Nega toʻgʻri yoki notoʻgʻri
+619|nilufar@bilga.demo
+620|Nima qiziqtiradi
+621|Nima yaxshi chiqdi va nimani yaxshilash kerak
+622|Nimalarga erishasiz
+623|Nishonlar
+624|Nomaʼlum amal
+625|Nomi
+626|Nomi haqida
+627|Nomzod
+628|Nomzod A.
+629|Nomzod D.
+630|Nomzod qabul qilindi
+631|Nomzod S.
+632|Nomzodga izoh
+633|Nomzodlar
+634|Nomzodlar maʼlumotini qanday koʻraman?
+635|Notoʻgʻri. Toʻgʻri javob: {0} {1}
+636|Novvoyxonaga kredit: berasizmi?
+637|Ochiq
+638|Ochiq keyslar
+639|Ochiq qabul oqimi topilmadi
+640|Ochish
+641|Ofisda
+642|Oilaviy shifokor
+643|Oilaviy shifokor, Poliklinika menejeri, Hamshira
+644|Oldingi bosqich topshiriqlarini yuboring
+645|Oldingi urinish: oʻtmadingiz.
+646|Olib tashlash
+647|Oltinsoy Bank
+648|Ombor boshqaruvi tizimi (WMS) mutaxassisi, stajyor
+649|Onlayn amaliyot
+650|Operatsion boʻlim va logistika stajyori
+651|Oqim tahlili
+652|Oqimni ochish
+653|Orqaga
+654|Oxirgi qadam: qiziqishlaringiz va rozilik.
+655|Oxirgi {0#} hafta. Har bir katak bir kun.
+656|Oxirgi {0#} haftadagi faollik: {1#} ta harakat
+657|Oylik daromad
+658|Oziq-ovqat ishlab chiqaruvchi
+659|Oziq-ovqat ishlab chiqaruvchi, {0}
+660|Oʻchirilgan
+661|Oʻchirilgan hisob
+662|Oʻchirish
+663|Oʻlchang
+664|Oʻqish
+665|Oʻqish joyi
+666|Oʻqish joyingizni yozing
+667|Oʻqituvchi
+668|Oʻqituvchi, Metodist
+669|Oʻqituvchi, Metodist, {0} menejeri
+670|Oʻquv firmasi
+671|Oʻrgan
+672|oʻrin
+673|Oʻrin koʻp
+674|Oʻrin qolmagan
+675|Oʻrinlar
+676|Oʻrinlar soni
+677|Oʻrta
+678|Oʻrta, {0}dan
+679|oʻrtacha natija
+680|Oʻsib bor
+681|oʻtdi
+682|Oʻtdingiz: Pro bosqichi ochildi
+683|Oʻtish chegarasi: {0#} ball.
+684|Oʻtish uchun jami kamida
+685|oʻtmadi
+686|Oʻtmadingiz: keyingi qabul oqimini kuting
+687|Oʻyinchi
+688|Oʻyinda sinab koʻring
+689|Oʻyinlar
+690|Oʻynash
+691|Oʻz raqamlariga tayanadi
+692|Oʻzingdan yuqoriga chiq
+693|Oʻzingga mos kasbni top
+694|Oʻzingga va kuchingga ishon
+695|Oʻzingni kashf et
+696|Parol
+697|Parol kamida {0#} belgidan iborat boʻlsin
+698|Parol notoʻgʻri
+699|Parol yangilandi
+700|Parolni koʻrsatish
+701|Parolni oʻzgartirish
+702|Parolni tiklash
+703|Parolni unutganlarga vaqtinchalik parol bering.
+704|Parolni yangilash
+705|Parolni yashirish
+706|Pastga
+707|PepsiCo
+708|Platforma
+709|Platforma boshqaruvi
+710|Poliklinika menejeri
+711|Poliklinika menejeri, Oilaviy shifokor
+712|Poliklinikada ertalabki navbat
+713|Portfel tahlili
+714|Portfolio
+715|Portfolio tahlili
+716|Pro bosqichiga oʻtish
+717|Pro kirish sinovi: {0}
+718|Pro natijalari
+719|Pro qabulidan oʻtish kerak
+720|Pro va Advanced saralashi: baholash, hisoblash, eʼlon qilish
+721|Pro ✓
+722|Pro: {0}
+723|Profil
+724|Profil koʻrinishi
+725|Profil, ishlar va sertifikatlar butunlay oʻchadi.
+726|Profil: Mentor Oltinsoy
+727|Profil: {0}
+728|Profilingizda ish tajribasi va koʻnikmalar
+729|profilingizda qoʻshtirnoq ichida chiqadi, {0#} belgigacha
+730|Profilni tahrirlash
+731|Prove yourself
+732|QA muhandisi
+733|Qabul
+734|Qabul ochiq
+735|Qabul oqimi ochildi
+736|Qabul oqimi yopilgan yoki topilmadi
+737|Qabul oqimlari
+738|Qabul qayta ochildi
+739|Qabul qilindingiz
+740|Qabul qilinmadi
+741|Qabul tugash sanasi kelajakdagi sana boʻlsin
+742|Qabul tugaydi
+743|Qabul yopildi
+744|Qabul yopilsinmi? Yangi nomzodlar sinovni boshlay olmaydi.
+745|Qabul {0#} gacha ochiq
+746|Qabul {0#} gacha ochiq, {1#} ta oʻrin.
+747|Qabul {0#} gacha ochiq.
+748|Qabul {0#} gacha, {1#} ta oʻrin. Oʻtish chegarasi {2#} ball.
+749|Qabul {0#} gacha. Oʻtish chegarasi {1#} ball.
+750|Qabulni hozir yopish
+751|Qabulni yopish
+752|Qachon olingan
+753|Qamrovni hisoblang, Joyni tanlang, Qaroringizni asoslang
+754|Qanday baholanadi
+755|Qanday ishlaymiz
+756|Qanday topshiriladi
+757|Qaror qabul qilish
+758|Qaror: variant tanlash
+759|Qarorini asoslay oladi
+760|Qashqadaryo viloyati
+761|Qatʼiy saralash, himoya va cheklangan oʻrinlar
+762|Qayta ochish
+763|Qayta topshirish
+764|Qayta urinish
+765|Qaytarilgan
+766|Qidirish
+767|Qidirish va parolni tiklash
+768|Qishloq xoʻjaligi va ekologiya
+769|Qisqa tavsif
+770|Qiziq sohalar
+771|Qiziqishingizga mos: {0}
+772|Qiziqishlar
+773|Qoidalar
+774|qoldi: javoblarni yuborishga tayyorlaning
+775|Qoralama
+776|Qoraqalpogʻiston Respublikasi
+777|Qoʻlni mashq qiling
+778|Qoʻshimcha signallar
+779|Quvvat va navbat hisobi
+780|Rad etilgan
+781|Rad etilgan {0#}
+782|Raqam:
+783|Raqam: Namuna
+784|Raqamlar bilan asoslangan
+785|Raqamtech
+786|Rashidova
+787|Real vazifalar ustida oʻrgan
+788|Reja
+789|Reja tuzish
+790|Reklama matni
+791|reyting, profil va bitta tugma bilan suhbatga taklif
+792|Rezyume sifatida chop etish
+793|Risk baholash
+794|Risk modeli
+795|Risk tahlilchisi
+796|Risk tahlili: Advanced loyihasi
+797|Rol
+798|rotate({0#})
+799|Roʻyxatdan oʻtgan
+800|Roʻyxatdan oʻtib boshlash
+801|Roʻyxatdan oʻting
+802|Roʻyxatdan oʻtish
+803|Roʻyxatdan oʻtish bosqichlari
+804|Roʻyxatdan oʻtmasdan ochiladi.
+805|Roʻyxatdan tanlang yoki yozing
+806|Ruxsat etilgan xato
+807|Ruxsat yoʻq
+808|Sabab topish
+809|Sababni aniqlash
+810|Sahifa topilmadi
+811|Sahifadan chiqish:
+812|Sahifasini koʻrish
+813|Salohiyatingni koʻrsat
+814|Salom, {0}
+815|Samarqand iqtisodiyot va servis instituti
+816|Samarqand iqtisodiyot va servis instituti, {0}
+817|Samarqand iqtisodiyot va servis instituti, {0}, {1}
+818|Samarqand viloyati
+819|Sana
+820|Sana, vaqt, manzil yoki onlayn havola
+821|Sana: {0#}-{1#}-{2#}
+822|Saqlandi
+823|Saqlangach darhol eʼlon qilinadi.
+824|Saqlash
+825|Saralang
+826|sardor@bilga.demo
+827|Sarlavha
+828|Savol
+829|Savollarga aniq javob beradi
+830|Sertifikat
+831|Sertifikat haqiqiy
+832|Sertifikat olingan keysni qayta boshlab boʻlmaydi
+833|Sertifikat raqami
+834|Sertifikat: «{0}»
+835|Sertifikatdagi raqamni kiriting, masalan BG-1A2B3C4D.
+836|Sertifikatlar
+837|Sertifikatni ochish
+838|Sertifikatni tekshirish
+839|Shart
+840|Shartlarga mos talaba topilmadi.
+841|Shartnoma
+842|Shartnoma Namuna, {0#}-{1#}-{2#} gacha amal qiladi
+843|Shartnoma raqami
+844|Shartnoma sanasi
+845|Shartnoma tahlili
+846|Shartnoma tuzilgan firmani qoʻshish, kod berish, toʻxtatish
+847|Shaxsiy maʼlumotlar
+848|Shaxsiy variant
+849|Shaxsiy variant N-C001D. Qabul {0#} gacha.
+850|Shifokor
+851|Shior
+852|Shu maʼlumotga qarab sizga mos firmalarni tanlaymiz.
+853|signal: {0#}/ {1#}
+854|Sinov boshlangan
+855|Sinov hisoblari
+856|Sinov javoblari allaqachon yuborilgan
+857|Sinov qoidalari
+858|Sinov qoidalariga rozilik bering
+859|Sinovdan — tanlovga
+860|Sinovni boshlash
+861|Sinovni oʻzim, AI va boshqalar yordamisiz bajaraman
+862|Sirdaryo viloyati
+863|Siz bu bosqichga allaqachon qabul qilingansiz.
+864|Siz bu dasturga allaqachon yozilgansiz
+865|Siz tayyorsiz
+866|Siz {0} bosqichiga allaqachon qabul qilingansiz
+867|Siz {0} bosqichiga qabul qilingansiz
+868|Sizga mos firmalar
+869|Sizga mos ishlar
+870|Sizni suhbatga taklif qildi
+871|Sogʻlom Oila klinikasi
+872|Soha
+873|Soha boʻyicha saralash
+874|Soha kengligi
+875|Sohalar
+876|Soliq inspektori
+877|Soliqlar toʻgʻri va adolatli toʻlanishini nazorat qiladi.
+878|Sozlamalar
+879|Soʻnggi harakatlar
+880|soʻrov
+881|Soʻrov yoʻq.
+882|Soʻrov yuborish
+883|Soʻrovlar
+884|Soʻrovlar qabul qilinmayapti, keyinroq urinib koʻring
+885|Soʻrovnoma
+886|Spot, {0#}-{1#}-{2#}
+887|Stajirovka
+888|Stajirovka, masofaviy
+889|Stajirovka, ofisda
+890|Stajyor
+891|Sudya
+892|Suhbatga
+893|Suhbatga chaqirildi
+894|Suhbatga taklif
+895|suhbatga taklif qilingan
+896|Suhbatga taklif qilish
+897|Sunʼiy intellekt va halollik
+898|Surxondaryo viloyati
+899|Tabriklaymiz! Siz Advanced dasturiga qabul qilindingiz.
+900|Tabriklaymiz! {0} sizni «{1}» lavozimiga qabul qildi
+901|Tadbirkor
+902|Tadbirkor, Marketolog, Biznes tahlilchi
+903|Tadbirkorlik va marketing
+904|Tahrirlash
+905|Tajriba talab qilinadimi? Shu yerda orttiring
+906|Taklif yozish
+907|Taklif yuborildi
+908|Taklif yuborish
+909|Talaba
+910|Talaba guvohnomasi
+911|Talaba ishga qabul qilindi
+912|Talaba javobi
+913|Talaba natijalari namunasi
+914|talaba nimani oʻrganadi, qanday ishlaydi
+915|Talaba profilini yopib qoʻygan
+916|Talaba qabul qilindi
+917|Talaba topilmadi
+918|talaba. Roʻyxatdan oʻtgan: {0#}
+919|Talaba: {0}
+920|talaba@bilga.demo
+921|Talabaga suhbat taklifi yuborildi
+922|Talabalar uchun bepul
+923|Talabalar uchun pullikmi?
+924|Talabalarga
+925|Talabalarga tanishtirish
+926|Talabaning barcha ishlari
+927|Talablar
+928|talim@bilga.demo
+929|Tanishtiring
+930|Taqdimot
+931|Tasdiqlash uchun parol
+932|Tashkilot
+933|Tashkilot nomi
+934|Tashqi vakansiya qoʻshish
+935|Tashqi vakansiyani tahrirlash
+936|Tavsif
+937|Tayyorlov dasturi
+938|Tayyorlov dasturi firmangizniki boʻlishi kerak
+939|Tayyorlov dasturi topilmadi
+940|Tayyorlov: {0}
+941|Tekshiriladigan javob yoʻq.
+942|Tekshirish
+943|Tekshirish kerak: {0}, «{1}»
+944|tekshirish kutmoqda
+945|Tekshirish navbati
+946|Tekshirish:
+947|Tekshirsa boʻladigan sertifikat
+948|Tekshiruv
+949|Tekshiruvda
+950|Tekshiruvni kutayotgan dastur yoʻq.
+951|Telefon
+952|Texnik dizayn
+953|Tez orada
+954|Tez orada shu yerda
+955|Tezkor saralash
+956|Tijorat banki
+957|Tijorat banki, {0}
+958|Tomchilatib sugʻorish oʻzini oqlaydimi?
+959|Topilmadi
+960|Topshiriq
+961|topshiriq bajarilgan
+962|Topshiriq haftasi dastur davomiyligidan katta boʻlmasin
+963|Topshiriq hali yopiq
+964|Topshiriq oynasi namunasi
+965|Topshiriq qoʻshish
+966|Topshiriqlar
+967|Topshiriqlarni belgilangan muddatda yuboring.
+968|Toshkent moliya instituti
+969|Toshkent moliya instituti, {0}
+970|Toshkent moliya instituti, {0}, {1}
+971|Toshkent shahri
+972|Toshkent viloyati
+973|toʻgʻri
+974|Toʻgʻri
+975|Toʻgʻri javob
+976|toʻgʻri javob: NaN
+977|toʻgʻri javob: {0#}
+978|Toʻgʻri tanlov
+979|Toʻgʻri variant
+980|toʻgʻrisini belgilang; izoh javobdan keyin koʻrinadi
+981|Toʻxtatish
+982|translate({0#}{1#})
+983|Tuman budjetida 9 milliardlik teshik
+984|Tuman hokimi
+985|Turi
+986|Tushuntirish
+987|Tushuntirish kamida {0} belgidan iborat boʻlsin
+988|Umumiy
+989|Unit-iqtisodiyot
+990|Universitet yonida kofe nuqtasi
+991|universitet, institut yoki texnikum
+992|url(#lgB)
+993|url(#lgT)
+994|url(#rtG)
+995|Ustuvorlik belgilash
+996|vacancy.gov.uz portali
+997|Vakansiya
+998|Vakansiya joylash
+999|Vakansiya ochildi
+1000|Vakansiya qidirish
+1001|Vakansiya saqlandi
+1002|Vakansiya topilmadi
+1003|Vakansiya topilmadi yoki yopilgan
+1004|Vakansiya yopildi
+1005|Vakansiyalar
+1006|Vakansiyani tahrirlash
+1007|Vaqt tugadi: javoblar yuborildi
+1008|Variant matni
+1009|Variant qoʻshish
+1010|Variantlar
+1011|Variantlardan birini tanlang
+1012|Variantni oʻchirish
+1013|Vaziyat
+1014|Vaziyat va nima qilish kerakligi
+1015|vergul bilan, {0#} tagacha
+1016|Video tez orada
+1017|Viloyat
+1018|Viloyatingizda
+1019|Xabarlar
+1020|Xabarlar, {0#} ta yangi
+1021|Xarajat va xavf koʻrsatilgan
+1022|Xatolik
+1023|Xavf tahlili
+1024|Xavflarni koʻradi
+1025|Xavfni aniqlash
+1026|Xizmat xati
+1027|xMidYMid slice
+1028|Xodim / dastur
+1029|Xorazm viloyati
+1030|Xulosa aniq
+1031|Xususiy klinika
+1032|Xususiy klinika, {0}
+1033|Xususiy maktablar
+1034|Xususiy maktablar, {0}
+1035|Yakuniy
+1036|Yakuniy loyiha
+1037|Yakunlagan
+1038|Yakunlagan {0#}
+1039|Yakunlangan
+1040|Yakunlangan dasturdan chiqib boʻlmaydi
+1041|Yakunlangan dasturlar
+1042|Yangi
+1043|Yangi ariza: {0}, «{1}»
+1044|Yangi arizalar
+1045|Yangi arizalar {0#}
+1046|Yangi bogʻcha qaysi mahallaga kerak?
+1047|Yangi dastur
+1048|Yangi firmalar bilan bogʻlanish
+1049|Yangi hamkor firma
+1050|Yangi hamkorlik soʻrovi: {0}
+1051|Yangi kelgan
+1052|Yangi kod
+1053|Yangi kredit bilan qarz yuki necha foiz boʻladi?
+1054|Yangi kredit toʻlovi
+1055|Yangi parol
+1056|Yangi parol kamida {0#} belgi boʻlsin
+1057|Yangi qabul oqimi
+1058|Yangi shartga moslashtirilgan
+1059|Yangi vakansiya
+1060|Yangilangan javobni yuborish
+1061|Yashil Vodiy Agro
+1062|Yashirish
+1063|Yechim amalga oshiriladigan
+1064|Yechim izohi
+1065|Yechimni
+1066|Yechimni tushuntirish
+1067|Yopilgan
+1068|Yopilgan, baholanmoqda
+1069|Yopiq
+1070|Yopish
+1071|Yosh mutaxassis
+1072|Yosh oʻqituvchi dasturi
+1073|Yozilishingiz bilan birinchi topshiriqlar ochiladi.
+1074|Yozma ish
+1075|Yozma ish: mentor baholaydi
+1076|Yozma ishlaringizni {0} mentori baholab, izoh yozadi
+1077|Yozma javoblarni baholaysiz, hisob va tanlov avtomatik
+1078|Yozma muloqot
+1079|Yoʻl
+1080|Yoʻl: Explorer, Pro, Advanced va ish taklifi
+1081|Yoʻnalish
+1082|Yoʻnalishga mos
+1083|Yoʻnalishingizga mos: {0}
+1084|Yoʻnalishingizni yozing yoki roʻyxatdan tanlang
+1085|yoʻq
+1086|Yoʻq, talabalar uchun Bilga bepul.
+1087|Yoʻq.
+1088|Yuborildi
+1089|Yuborilgan
+1090|Yuklamani hisoblang, Server soni
+1091|Yuqoriga
+1092|Yuridik amaliyot
+1093|Yuridik boʻlim stajyori
+1094|Yuridik firma
+1095|Yuridik firma, {0}
+1096|Yurist
+1097|Yurist, Advokat
+1098|Yurist, Advokat, Kompaniya huquqshunosi
+1099|Zaxiradagi nomzod topilmadi
+1100|Zaxiradasiz
+1101|Zaxiradasiz: oʻrin boʻshasa birinchi taklif sizga
+1102|Ziyokor maktablari tarmogʻi
+1103|{0#} ball
+1104|{0#} boshlagan, {1#} yuborgan
+1105|{0#} daqiqacha
+1106|{0#} kun ketma-ket topshiriq bajaring
+1107|{0#} kun oldin
+1108|{0#} kunlik seriya
+1109|{0#} mln soʻm
+1110|{0#} sertifikat
+1111|{0#} ta
+1112|{0#} ta ariza va ishtirokchi
+1113|{0#} ta baholash kutmoqda
+1114|{0#} ta boʻsh oʻrin
+1115|{0#} ta dastur
+1116|{0#} ta firma, {1#} ta xodim
+1117|{0#} ta hisob topshirigʻini toʻgʻri yeching
+1118|{0#} ta keys, {1#} ta oʻyin
+1119|{0#} ta kutmoqda
+1120|{0#} ta ochiq, {1#} ta baholash kutmoqda
+1121|{0#} ta oʻrin
+1122|{0#} ta sertifikat, amaliy natija {1#}%
+1123|{0#} ta talaba topildi.
+1124|{0#} ta topshiriq
+1125|{0#} ta vakansiya
+1126|{0#} tagacha
+1127|{0#} tagacha, tavsiyalarga taʼsir qiladi
+1128|{0#} xil sohada topshiriq bajaring
+1129|{0#} xodim
+1130|{0#} XP qoldi: Mutaxassis
+1131|{0#}% mos
+1132|{0#}, {1#} belgi. Sunʼiy intellekt:
+1133|{0#}-bosqich
+1134|{0#}-bosqich, muddat {1#} ({2#} kun kechikdi)
+1135|{0#}-bosqich, {1#}-topshiriq
+1136|{0#}-daraja: Yosh mutaxassis
+1137|{0#}-hafta, {1#}-topshiriq
+1138|{0#}-savol
+1139|{0#}-topshiriq
+1140|{0#}-topshiriq, {1#}-bosqich
+1141|{0#}-{1#}-{2#} gacha
+1142|{0#}/ {1#} belgidan kam emas
+1143|{0#}/ {1#} boʻsh
+1144|{0#}/ {1#} topshiriq yuborildi
+1145|{0#}/ {1#} topshiriq yuborildi. Oʻrtacha natija:
+1146|{0#}: {1#} ta harakat
+1147|{0#}–{1#} daqiqa
+1148|{0#}–{1#} mln soʻm
+1149|{0} / {1} belgidan kam emas
+1150|{0} daqiqa
+1151|{0} daqiqa oldin
+1152|{0} isteʼdodlar bazasi orqali taklif yubordi
+1153|{0} kirish sinovi yuborildi: {1}
+1154|{0} kirish sinovini boshladi: {1}
+1155|{0} kompaniyasi
+1156|{0} kompaniyasi, {1}
+1157|{0} kun kechikdi
+1158|{0} kun oldin
+1159|{0} kun qoldi
+1160|{0} menejeri
+1161|{0} menejeri, Bojxona inspektori, Chegarachi
+1162|{0} qabulidan oʻtish kerak
+1163|{0} roʻyxatdan tanlanishi kerak
+1164|{0} sizni suhbatga taklif qildi!
+1165|{0} soat ish
+1166|{0} soat oldin
+1167|{0} suhbatga chaqirdi: «{1}»
+1168|{0} suhbatga taklif qildi
+1169|{0} ta ariza va ishtirokchi
+1170|{0} ta boʻsh oʻrin
+1171|{0} taklif yubordi: «{1}». Aloqa: {2}
+1172|{0} vaziri
+1173|{0} «{1}» dasturiga ariza berdi
+1174|{0} «{1}» dasturiga qoʻshildi
+1175|{0} «{1}» dasturini yakunladi: {2}%
+1176|{0}, Bilga Explorer: «{1}», {2#}%, {3#}.
+1177|{0}, Bilga Explorer: «{1}», {2#}%, {3#}. Hamkor firma: {4}.
+1178|{0}, Moliya
+1179|{0}, oʻquv firmasi
+1180|{0}, {1#} hafta
+1181|{0}-topshiriq haftasi
+1182|{0}-topshiriq minimal hajmi
+1183|{0}-topshiriq nomi
+1184|{0}-topshiriq savoli
+1185|{0}-topshiriq sharti
+1186|{0}-topshiriq turi
+1187|{0}-topshiriq: bitta toʻgʻri variantni belgilang
+1188|{0}-topshiriq: kamida bitta baholash mezoni yozing
+1189|{0}-topshiriq: kamida {0#} ta variant kerak
+1190|{0}-topshiriq: toʻgʻri javob son boʻlishi kerak
+1191|{0}. Hisob qismi null%. Oʻtish imkoniyati: {1#} ballgacha.
+1192|{0}. Hisob qismi {1#}%. Oʻtish imkoniyati: {2#} ballgacha.
+1193|{0}: kamida {1} belgi kerak
+1194|{0}: kamida {1}% kerak, sizda {2}%
+1195|{0}: yangi xodim roʻyxatdan oʻtdi ({1})
+1196|{0}: {1} dan {2} gacha son kiriting
+1197|{0}: {1} kirish sinovi
+1198|{0}: «{1}» boʻyicha arizangiz koʻrib chiqildi
+1199|{0}dan
+1200|{0}iy yozuv
+1201|{0}Qabul {1} gacha ochiq
+1202|{0}Tayyorlov dasturi bajarilgan
+1203|© {0#} Bilga
+1204|«Biz kimmiz» videosi
+1205|«Hujjatlardagi xavflarni baholang»: {0#}%
+1206|«Kredit qoʻmitasiga xulosa» mentor tekshiruviga yuborildi
+1207|«Pech bilan pul oqimini hisoblang»: {0#}%
+1208|«Pul oqimini toʻgʻri hisoblagansiz. Xavflarni ham yozing.»
+1209|«Raqamlar ortidagi odamlarni koʻraman»
+1210|«Xulosa aniq, raqamlar toʻgʻri»
+1211|«{0}» boʻyicha arizangiz bu safar qabul qilinmadi
+1212|«{0}» dasturi eʼlon qilindi
+1213|«{0}» dasturi qaytarildi: {1}
+1214|«{0}» dasturiga qabul qilindi
+1215|«{0}» dasturiga qabul qilindi ({1})
+1216|«{0}» dasturini yakunladi: {1#}%
+1217|«{0}» dasturini yakunladi: {1}%
+1218|«{0}» keysi: {1}%
+1219|«{0}» keysini bajardi.
+1220|«{0}» mentor tekshiruviga yuborildi
+1221|«{0}» vakansiyasiga ariza yubordi
+1222|«{0}», yakunlangan
+1223|«{0}»: {1}% (oʻz bahosi)
+1224|, «Kirish sinovi» kamida {0#}% va «Himoya (suhbat)» kamida {1#}%. Oʻrinlar cheklangan: chegaradan oʻtganlar ball boʻyicha joylashadi, oʻrin yetmaganlar zaxiraga yoziladi va oʻrin boʻshasa birinchi taklif oladi.
+1225|. Bundan tashqari, «Explorer amaliy topshiriqlari» kamida {0#}% va «Mustaqil yangi vazifa» kamida {1#}% boʻlishi shart: chiroyli hisobot bilan hamma narsani yopib boʻlmaydi.
+1226|: kasbiy izlanish va boshlangʻich amaliy topshiriqlarni bajargani.
+1227|: kasbiy topshiriqlar boʻyicha saralash va baholashdan oʻtgani.
+1228|Advanced uchun shu yoʻnalishda Pro sertifikati kerak. Tezkor yoʻl: kamida {0#} ta Explorer sertifikati va amaliy topshiriqlarda {1#}% dan yuqori natija
+1229|AI kelajakdagi ishning bir qismi, shuning uchun Explorer topshiriqlarida undan yordamchi sifatida foydalanish taqiqlanmaydi: yozma javobda qanday foydalanganingizni belgilaysiz va mentor buni hisobga oladi.
+1230|AI, boshqa odam yordami va tayyor javoblardan foydalanilmaydi. Sahifadan chiqishlar va matn joylashtirish soni yoziladi.
+1231|Arizangiz qabul qilindi: «{0}». Birinchi hafta topshiriqlari ochildi
+1232|Avtomatik qabul: talaba yozilishi bilan boshlaydi. Belgilanmasa, har bir arizani oʻzingiz tasdiqlaysiz
+1233|Avtomobil oʻtkazish punktida kechqurun yuzlab yuk mashinasi navbatda qolmoqda. Navbatni hisoblang, eng tez taʼsir qiladigan chorani tanlang va taklif yozing.
+1234|Avval bogʻlangan dasturni bajaring: arizangiz birinchi koʻriladi.
+1235|Avval shu yoʻnalishda Explorer dasturini sertifikat bilan yakunlang (kamida {0#}%)
+1236|Bankning marketing va mijozlar tajribasi boʻlimida amaliyot: kampaniyalar, mijozlar fikrini oʻrganish va xizmat sifatini yaxshilash.
+1237|Barcha kurs talabalari, magistrantlar va bitiruvchilar. Soha boʻyicha tajriba talab qilinmaydi: kerakli maʼlumot har bir topshiriq ichida beriladi.
+1238|Bazaga oʻz roziligi bilan qoʻshilgan talabalar. Bosqich va yoʻnalish Bilga natijalari asosida.
+1239|Bemorlar oqimi va navbatni hisoblash, chora tanlash va bemorlar fikrini oʻlchash rejasi.
+1240|Bilga yoshlarga oʻqish davridayoq haqiqiy ish tajribasini beradigan onlayn amaliyot platformasi.
+1241|Bilgaʼda hamma boshlay oladi. Pro va Advanced bosqichlari esa faqat natija bilan ochiladi: shunda har bir sertifikatning qadri bor.
+1242|Bilgaʼda talabalar firmangizning real vazifalari asosidagi dasturni bajaradi. Siz rezyume emas, tayyor ish natijasini koʻrib tanlaysiz.
+1243|Bilgaʼdagi «Hududiy rivojlanish» va «Budjet tahlili» dasturlari davlat organlaridagi ishga yaqin vazifalar bilan tayyorlaydi.
+1244|Biznes ochish, narx belgilash va mijoz topish: zararsizlik nuqtasidan marketing rejasigacha.
+1245|Bosh shifokor uchun {0#} chorali reja yozing: har birining xarajati, xavfi va natijani qanday oʻlchaysiz.
+1246|Bu email bilan hisob allaqachon bor. Kirish sahifasidan foydalaning
+1247|Bu eʼlon hh.uz saytida joylashgan. Talablar, ish sharoiti va ariza oʻsha sahifada. Bilga sizga shu ishga mos amaliyot dasturi bilan oldindan tayyorlanishga yordam beradi.
+1248|Bu qabul oqimida bitta urinish. Natija qabul yopilgach eʼlon qilinadi.
+1249|Bu safar {0} bosqichiga oʻtish uchun ball yetmadi. Keyingi qabul oqimida qayta topshirishingiz mumkin. Quyidagilar ustida ishlang.
+1250|Bu sahifa menyuda yoʻq. Platformani talaba, mentor va administrator koʻzi bilan koʻrsatish uchun.
+1251|Bu yoʻnalish profilingizda yoʻq: sozlamalarda qiziqishlaringizga qoʻshing.
+1252|Bu {0} dasturi: avval «{1}» yoʻnalishida {2} qabulidan oʻting
+1253|Budjet, soliqlar va investitsiyalar: davlat va kompaniyalar pulni qanday rejalashtiradi va hisoblaydi.
+1254|Chegara postidagi navbatni hisoblash, chora tanlash va mijozga professional xat.
+1255|Dasturda qatnashgan yoki vakansiyangizga ariza bergan talabaning profili va natijalari kabinetingizda koʻrinadi. Aloqa maʼlumotlari talabaning roziligi bilan beriladi.
+1256|Dasturdan chiqasizmi? Yuborilgan javoblar saqlanadi, lekin davom ettirib boʻlmaydi.
+1257|Dasturga talabalar yozilgan: topshiriqlarni oʻzgartirib boʻlmaydi, faqat tavsif, oʻrinlar soni va qabul tartibi oʻzgaradi. Yangi topshiriqlar uchun yangi dastur tuzing.
+1258|Dasturiy taʼminot sifatini tekshirish: qoʻlda va avtomatlashtirilgan testlar. Masofadan ishlash mumkin.
+1259|Davlat fuqarolik xizmatidagi boʻsh lavozimlar yagona ochiq portalda eʼlon qilinadi va tanlov oʻsha yerda oʻtadi.
+1260|Davom etish uchun maʼlumotlaringizni qayta ishlashga rozilik bering
+1261|Direktor uchun reja yozing: kimga qanday yordam beriladi, qancha xarajat ketadi va natijani qanday tekshirasiz.
+1262|Eng kuchli nomzodlar uchun: bank mentori bilan kredit portfelining xavf koʻrsatkichlarini tahlil qilasiz va rahbariyat uchun yakuniy loyiha tayyorlab, uni himoya qilasiz.
+1263|Ertalab bemorlar {0#} soatgacha navbatda turibdi. Bemorlar oqimini hisoblang, eng samarali chorani tanlang va bosh shifokorga reja yozing.
+1264|Explorer dasturining yakuniy loyihasini toʻliq bajaring va mentor izohlarini hisobga oling.
+1265|Explorer topshiriqlari va shu yoʻnalishdagi ochiq keyslarda aniqlikni oshiring: xato qilgan hisob topshiriqlaringizni qayta koʻrib chiqing.
+1266|Explorer, Pro va Advanced: har bir bosqich natija bilan ochiladi.
+1267|Eʼlon hh.uz saytidan olingan, {0#} holatiga. Toʻliq shartlar va ariza oʻsha yerda.
+1268|Faqat oʻtish imkoni qolgan nomzodlar navbatga tushadi. Pro ishlari nomsiz, shifr boʻyicha baholanadi.
+1269|Fermer uchun reja yozing: qaysi maydondan boshlash, mablagʻ manbai, xavflar va natijani qanday oʻlchash.
+1270|Fermer {0#} gektar uzumzorga tomchilatib sugʻorish oʻrnatmoqchi. Oʻzini oqlash muddatini hisoblang, asosiy xavfni toping va fermerga tavsiya yozing.
+1271|Fermerlarga tomchilatib sugʻorish, oʻgʻit va agronom maslahati xizmatlarini koʻrsatadi.
+1272|Firma, davlat tashkiloti yoki oliy taʼlim muassasasi sifatida dastur joylashtirmoqchi boʻlsangiz yoki bitiruvchilaringizni tayyorlashni xohlasangiz, soʻrov qoldiring.
+1273|Firmalar yuborgan dasturlar. Eʼlon qilishdan oldin topshiriq, javob va mezonlarni tekshiring.
+1274|Firmangiz va kasblaringizni talabalarga real vazifalar orqali koʻrsating.
+1275|Firmangiz vazifalari asosidagi amaliyot dasturi, saralangan nomzodlar va suhbatga taklif bir joyda.
+1276|Hali birorta firma dasturida qatnashmayapsiz. Quyidagi tavsiyalardan birini tanlang: yozilishingiz bilan birinchi topshiriqlar ochiladi.
+1277|Hamkor firmalar eʼlonlari va tashqi manbalardagi vakansiyalar.
+1278|Hamma uchun ochiq. Kasbni real vazifalarda sinab koʻrasiz, birinchi loyihangizni qilasiz va sertifikat olasiz.
+1279|Har bir nomzod ball tarkibini va nimani yaxshilash kerakligini koʻradi. Oʻtolmaganlar keyingi qabul oqimida qayta topshiradi, Advancedʼga oʻtolmaganlar Pro darajasida rivojlanishni davom ettiradi.
+1280|Har bir sertifikatni raqami boʻyicha tekshirish mumkin. Oʻquv firmasi dasturi sertifikati talabani firmaning rasmiy xodimi yoki stajyori deb koʻrsatmaydi.
+1281|Har bir talaba oʻz raqamlari bilan ishlaydi: shartlar bir xil, sonlar har kimda boshqacha. Doʻstingizning javobi sizga toʻgʻri kelmaydi.
+1282|Har bir variant nega toʻgʻri yoki notoʻgʻri ekanini yuqorida oʻqing.
+1283|Har qabul oqimida bitta urinish. Natijalar qabul yopilgach, hammaga bir vaqtda eʼlon qilinadi.
+1284|Har yili minglab bitiruvchi mehnat bozoriga chiqadi, lekin vakansiyalarning koʻpi ish tajribasini soʻraydi. Biz shu boʻshliqni yopamiz: talaba real ish jarayonlari asosidagi vazifalarni bajaradi, mentor baholaydi, natija esa ish beruvchi ishonadigan dalilga aylanadi.
+1285|hh.uz, firma sayti yoki boshqa manbadagi eʼlonni havolasi bilan qoʻshing va tayyorlov dasturiga bogʻlang. Talaba ariza berish uchun manbaga oʻtadi. Matnni nusxalamang: qisqa tavsifni oʻzingiz yozing.
+1286|Himoyada qaroringizni raqamlar bilan asoslang va savollarga qisqa, aniq javob bering.
+1287|Hisob qismidan tashqari, yangi shartga moslashtirilgan tushuntirish savoli bor: oʻz hisobingizni oʻzgargan vaziyatga qoʻllaysiz.
+1288|Hisob va qaror topshiriqlari darhol tekshiriladi, yozma ishlarni mentor mezonlar boʻyicha baholab, izoh yozadi.
+1289|Hisob va qaror topshiriqlari yuborilishi bilan tekshiriladi va toʻgʻri javob izohi koʻrsatiladi. Yozma ishlarni {0} mentori mezonlar boʻyicha {1#}–{2#} ball bilan baholab, izoh yozadi. Barcha topshiriqlar boʻyicha oʻrtacha natija {3#}% va undan yuqori boʻlsa, sertifikat beriladi.
+1290|hisob va tanlov avtomatik, yozma ishlarni mentoringiz baholaydi
+1291|Hisob-kitob, tahlil va yozma xulosa: har kuni ishda kerak boʻladigan koʻnikmalar.
+1292|Hokim uchun tanqislikni yopish rejasini yozing: {0#} band, har biri qancha mablagʻ beradi, qanday xavf bor va natijani qanday oʻlchaysiz.
+1293|Hokimlik mutaxassisi, Hududiy rivojlanish tahlilchisi, Davlat xizmatchisi
+1294|Hokimlik uchun reja yozing: qaysi mahallalardan boshlaysiz, mablagʻ manbalari, asosiy xavflar va natijani qanday oʻlchaysiz.
+1295|Ijarachi qarzning yarmini darhol toʻlashni taklif qilsa, mijozga nima maslahat berasiz? Oʻz raqamlaringiz bilan tushuntiring.
+1296|Ikkinchi chorakda sinfning matematika natijasi keskin tushdi. Mavzular boʻyicha ballarni tahlil qiling, asosiy sababni toping va {0#} haftalik tiklash rejasini yozing.
+1297|Ilova va xizmatlar yaratadi, kod sifati va xavfsizligi uchun javob beradi.
+1298|Ilovalar, toʻlov tizimlari va maʼlumotlar: xatoni topish, sababini isbotlash va tushuntirish.
+1299|Ish beruvchilar sizni yoʻnalish va bosqich boʻyicha topib, taklif yubora oladi. Aloqa maʼlumotlaringiz faqat sozlamalarda ruxsat bersangiz koʻrinadi.
+1300|Ish oʻrganuvchi (Intern): marketing va mijozlar tajribasi departamenti
+1301|Ish va stajirovka eʼlonlari. Talabalar ariza bilan birga profilini va dastur natijasini yuboradi.
+1302|Ishlab chiqaruvchi kompaniyaning yuridik boʻlimida shartnomalar va hujjatlar bilan ishlash boʻyicha amaliyot.
+1303|Isteʼdodlar bazasida koʻrinaman: ish beruvchilar meni yoʻnalish va bosqich boʻyicha topib, taklif yubora oladi
+1304|Javoblaringiz shu brauzerda avtomatik saqlanib boradi: sahifa yangilansa ham yoʻqolmaydi. Vaqt tugasa, yozilganlar oʻzi yuboriladi.
+1305|Kasbingizni real ish vazifalarida sinab koʻring: mentor baholaydi, natijangiz sertifikat bilan profilingizga yoziladi. Yaxshi natija ish beruvchi tanloviga yoʻl ochadi.
+1306|Kasbni ichidan koʻring: real muammolar, qarorlar va ularning oqibati. Roʻyxatdan oʻtish shart emas.
+1307|Kichik biznes krediti: pul oqimini hisoblash, hujjatlardagi xavfni topish va kredit qoʻmitasiga xulosa. Oxirida oʻz mahsulot gʻoyangiz.
+1308|Kichik biznes va aholiga kredit beradigan tijorat banki. Har yili {0#} ga yaqin bitiruvchini kredit va risk boʻlimlariga oladi.
+1309|Kichik biznes va jismoniy shaxslarga shartnoma, mehnat va isteʼmolchi huquqlari boʻyicha maslahat beradi.
+1310|Kichik kofe nuqtasi qachon xarajatini qoplaydi? Zararsizlik nuqtasini hisoblang, narxni tanlang va birinchi oy uchun marketing rejasini tuzing.
+1311|Kirish kodi firmangiz Bilga bilan shartnoma tuzgach beriladi. Har bir kod bitta xodim uchun.
+1312|Kirish kodi notoʻgʻri yoki ishlatilgan. Kod shartnoma tuzilgach platforma jamoasidan olinadi
+1313|Kirish sharti: shu yoʻnalishda kamida bitta Explorer dasturini sertifikat bilan yakunlash. Qabul oqimi davomida kirish sinovini topshirasiz, ball quyidagicha yigʻiladi:
+1314|Kirish sharti: shu yoʻnalishda Pro sertifikati. Tezkor yoʻl: kamida {0#} ta Explorer sertifikati va amaliy topshiriqlarda {1#}% dan yuqori natija. Ball tarkibi:
+1315|Kirish sinovi va Explorer natijalari asosida. Firma mentori bilan murakkabroq vazifalar, professional portfolio.
+1316|Kirish sinovida AI ishlatilmaydi. Biz AI-detektorlarga ishonmaymiz: ular xato qiladi. Oʻrniga bilimni tekshiradigan sinov tuzamiz: shaxsiy raqamlar, vaqt chegarasi, yangi shartga tushuntirish va himoya.
+1317|Kofe nuqtasi iqtisodi, narx tanlash, marketing rejasi va yangi mahsulot reklamasi.
+1318|Kommunal toʻlov ilovasida ayrim foydalanuvchilardan pul ikki marta yechildi. Taʼsir koʻlamini hisoblang, loglardan sababni toping va incident hisobotini yozing.
+1319|Koʻnikmalar: Hisob-kitob {0#}%, Qaror qabul qilish {1#}%, Yozma muloqot {2#}%, Maʼlumot tahlili {3#}%, Soha kengligi {4#}%, Intizom {5#}%
+1320|Koʻp notoʻgʻri urinish. {0#} daqiqadan keyin qayta urinib koʻring
+1321|Koʻp vakansiya ish tajribasini soʻraydi. Bilgaʼdagi dasturlar oʻsha tajribani oʻqish davridayoq beradi va ish beruvchi uni sertifikat va natijalaringizda koʻradi.
+1322|Kredit qoʻmitasi uchun xulosa yozing: muammoli kreditlar ulushini pasaytirishning {0#} yoʻli, har birining xavfi va qaysi koʻrsatkich bilan kuzatiladi.
+1323|Kredit tahlilchisi ishini chuqurroq bajarasiz: biznes mijozning moliyaviy holatini baholaysiz, portfel xavfini hisoblaysiz va kredit qoʻmitasi uchun xulosa yozasiz.
+1324|Kredit, risk va mijozlar: bank kimga, qancha va qanday shartlarda pul berishini hal qiladi.
+1325|Kun oxiridagi navbatni hisoblang, Eng tez taʼsir qiladigan chorani tanlang, Taklif yozing
+1326|Mahallalar maʼlumotini tahlil qilish, ijtimoiy obyekt joyini tanlash va oʻz mahallangiz uchun loyiha pasporti.
+1327|Mahsulot narxi {0#}% ga tushsa, xulosangiz qanday oʻzgaradi? Oʻz raqamlaringiz bilan tushuntiring.
+1328|Maktabda matematikadan dars beradi va sinf rahbarligini olib boradi.
+1329|Maktabgacha va maktab taʼlimi, oʻqituvchilar va darsliklar siyosati.
+1330|Markaziy Osiyo boʻylab yuk tashiydi va bojxona rasmiylashtiruvini qiladi. Chegara postlari bilan kundalik ishlaydi.
+1331|Mashq uchun keyslar: platforma jamoasi real muammolar asosida, oʻquv raqamlari bilan tayyorlagan. Natija profilingizga yoziladi. Firma bilan ishlash uchun
+1332|Maʼlumotlaringizni qoldiring: jamoamiz siz bilan bogʻlanib, platformani koʻrsatadi va firmangizga mos yoʻlni taklif qiladi.
+1333|Men iqtisodiyot yoʻnalishida {0}da oʻqiyman va bu sohada real ish qanday boʻlishini koʻrmoqchiman. Kurs ishimda mahalliy budjet daromadla…
+1334|Mentor bahosi: «Mustaqil loyiha: talabalar uchun kredit mahsuloti» {0#}%
+1335|Mentor «Kredit qoʻmitasiga xulosa» topshirigʻingizni baholadi: {0#}%
+1336|Mentor «Mustaqil loyiha: talabalar uchun kredit mahsuloti» topshirigʻingizni baholadi: {0#}%
+1337|Mentor «Tanishuv: motivatsion xat» topshirigʻingizni baholadi: {0#}%
+1338|Mijoz korxonalarda buxgalteriya dasturini sozlash va xodimlarga oʻrgatish boʻyicha amaliyot.
+1339|Mijoz uchun yuridik xulosa yozing: talab, dalillar, xavflar va keyingi qadamlar.
+1340|Mijozning daromadi {0#}% ga kamaysa, kredit boʻyicha qaroringiz qanday oʻzgaradi? Hisob bilan tushuntiring.
+1341|Mijozning oylik daromadi {0#} mln soʻm, mavjud kredit toʻlovi oyiga {1#} mln soʻm. U yangi kredit soʻramoqda: oylik toʻlov {2#} mln soʻm. Bank qoidasi: barcha kredit toʻlovlari daromadning {3#}% idan oshmasligi kerak.
+1342|Moslik foizi yoʻnalishingiz, qiziqishlaringiz ({0}), kursingiz, viloyatingiz va boʻsh oʻrinlarga qarab hisoblanadi.
+1343|Natijalar barcha nomzodlarga eʼlon qilinsinmi? Keyin baholarni oʻzgartirib boʻlmaydi.
+1344|Navbatni hisoblang, Eng samarali chorani tanlang, Bosh shifokorga reja
+1345|Nomzodlar dastur natijasi va mentor bahosi boʻyicha tartiblanadi.
+1346|Nomzodlar kabineti: arizalar, javoblarni baholash va suhbatga taklif
+1347|Oilaviy novvoyxona yangi pech uchun {0#} mln soʻm soʻramoqda. Pul oqimini hisoblang, hujjatlardagi xavflarni toping va kredit qoʻmitasiga xulosa yozing.
+1348|Oilaviy poliklinika va diagnostika markazi. Bemorlar oqimi va xizmat sifatini boshqarish boʻyicha yosh menejerlarni tayyorlaydi.
+1349|Oilaviy poliklinikada aholiga birlamchi tibbiy yordam koʻrsatadi.
+1350|Ombor hisobini yurituvchi dasturiy tizim bilan ishlash: qoldiqlar, kirim-chiqim va hisobotlar.
+1351|Onlayn navbat bemorlarning {0#}% ini kunning ikkinchi yarmiga oʻtkazsa, xulosangiz qanday oʻzgaradi? Oʻz raqamlaringiz bilan tushuntiring.
+1352|Oʻquv firmalari: Bilga real ish jarayonlari asosida yaratgan virtual kompaniyalar. Hamkor firmalar qoʻshilgani sari roʻyxat kengayadi.
+1353|Oʻquv firmalarining nomlari shartli. Tashqi vakansiyalar manba havolasi bilan beriladi.
+1354|Oʻquv firmasi: Bilga real ish jarayonlari asosida yaratgan virtual kompaniya. Vazifalar haqiqiy ishga yaqin, firma nomi shartli.
+1355|Oʻquvchilar natijasi, dars sifati va maktab boshqaruvi: raqamlardan sabab topib, reja tuzish.
+1356|Oʻrin boʻshadi: siz zaxiradan Bilga {0} bosqichiga qabul qilindingiz
+1357|Oʻrtacha {0#}% dan yuqori natija sertifikat beradi, firma suhbatga taklif qilishi mumkin
+1358|Oʻz biznesini boshlaydi: kafe ochadi, jamoa yigʻadi, mijoz topadi.
+1359|Oʻzbekiston–Qozogʻiston chegarasidagi postlar orqali sutkasiga oʻtadigan yuk mashinalari {0#}-yildagi {1#} tadan {2#}-yil noyabrida {3#} taga yetdi.
+1360|Oʻzgarishni hisoblang, Asosiy sababni toping, {0#} haftalik tiklash rejasi
+1361|Oʻzini oqlash muddatini hisoblang, Asosiy xavfni toping, Fermerga tavsiya
+1362|Parol hammasida: bilga2026. Firma kodi bilan roʻyxatdan oʻtishni sinash uchun: BLG-MOLI-DEMO. Bu versiyada hisoblar shu brauzerda saqlanadi; haqiqiy foydalanish uchun Bilga serveri ishga tushiriladi.
+1363|Parolni unutgan boʻlsangiz, platforma administratoriga yozing: u vaqtinchalik parol beradi.
+1364|Pech bilan pul oqimini hisoblang, Hujjatlardagi xavflarni baholang, Kredit qoʻmitasiga xulosa
+1365|PepsiCo Go stajyori: taʼminot zanjirida talabni rejalashtirish
+1366|Poliklinika va shifoxonalar ishi: bemorlar oqimi, navbat va xizmat sifati.
+1367|Portfoliongizga yakunlangan loyihalaringiz va ularning natijalarini qoʻshing.
+1368|Post rahbariyati uchun {0#} chorali reja yozing: har birining narxi, xavfi va natijani qanday oʻlchaysiz.
+1369|Post sigʻimi {0#}% ga oshirilsa, navbat qanday oʻzgaradi? Oʻz raqamlaringiz bilan tushuntiring.
+1370|Pro dasturidagi natijalaringizni mustahkamlang: mentor izohlari boʻyicha ishlang.
+1371|Pro dasturlariga yozilishingiz mumkin. Ularni yakunlasangiz, Advanced qabuliga yoʻl ochiladi.
+1372|Pro ishlarini shu yoʻnalishdagi hamkor firmalar mentorlari ham baholaydi. Yuk taqsimlanadi, nomzodlar nomsiz koʻrinadi.
+1373|Pro va Advanced bosqichlariga saralash. Oqim muddati tugagach yoki qoʻlda yopilgach, ishlar baholanadi va natijalar bir vaqtda eʼlon qilinadi.
+1374|Pro va Advanced dasturlariga faqat shu yoʻnalishda Bilga qabulidan oʻtgan talabalar yoziladi.
+1375|Pro va Advanced qabuliga nomzodlar ishlari: yoʻnalishingiz boʻyicha, nomsiz baholanadi
+1376|Profil, ishlar va sertifikatlar butunlay oʻchadi. Buni qaytarib boʻlmaydi.
+1377|Qancha talaba qatnashgani, oʻrtacha natija va takliflar soni kabinetda koʻrinadi.
+1378|Qatʼiy saralash: kuchli sinov, portfolio tahlili va himoya. Oʻrinlar cheklangan, ish beruvchilar uchun eng tayyor nomzodlar.
+1379|Qoidadan oshmaslik uchun yangi kreditning oylik toʻlovi koʻpi bilan necha mln soʻm boʻlishi mumkin?
+1380|qoʻshilishi mumkin. Ish beruvchilar u yerda yoʻnalish va bosqich boʻyicha nomzod qidiradi va taklif yuboradi.
+1381|Qoʻshimcha darslarga past natijali oʻquvchilarning faqat yarmi qatnasha olsa, natija qanday oʻzgaradi? Oʻz raqamlaringiz bilan tushuntiring.
+1382|Quritilgan meva va yongʻoq mahsulotlari ishlab chiqaradi, oʻz doʻkonlari va kofe nuqtalari bor.
+1383|Real ish jarayonlari asosida tuzilgan amaliyot dasturlari va ochiq keyslar. Raqamlar va hujjatlar haqiqiy ishdagidek.
+1384|Real ish jarayonlari asosidagi dasturlar: masofadan, oʻzingizga qulay vaqtda ishlaysiz, mentor baholaydi, natija sertifikat bilan profilingizga yoziladi.
+1385|Real ish jarayonlari asosidagi vazifalar va haqiqiy muddatlar.
+1386|Rezyumeda faqat diplom emas, bajarilgan ish va mentor bahosi turadi.
+1387|Saqlangach, moderatsiyaga yuboring: administrator tekshirib eʼlon qiladi.
+1388|Sertifikat va natijalar profilda turadi. «Ishlar» boʻlimida yosh mutaxassislar uchun ochiq vakansiyalar jamlangan.
+1389|Sertifikat, mentor izohlari va dastur natijasi profilingizda turadi.
+1390|Server javob bermadi. Internetni tekshirib, qayta urinib koʻring
+1391|Shartlar firma ehtiyojiga qarab alohida kelishiladi. Soʻrov qoldiring, jamoamiz siz bilan bogʻlanadi.
+1392|Shartnoma oʻquv uchun tuzilgan. Haqiqiy shartnoma boʻyicha yuristga murojaat qiling.
+1393|Shartnoma tuzilgan firmani qoʻshing: tizim firma xodimlari uchun kirish kodini beradi.
+1394|Shartnomadagi xavfli bandlarni topish, adolatli tuzatishlar va mijozga tushunarli maslahat xati.
+1395|Shartnomalar va isteʼmolchi huquqlari: hujjatdagi xavfni imzodan oldin koʻrish.
+1396|Shu dasturni tugatganlarning arizasi firmaga birinchi koʻrsatiladi.
+1397|Shu lavozimdagi ishga yaqin vazifalar. Sertifikatni arizangizga ilova qilishingiz mumkin.
+1398|Signallar oʻzi ayb emas: javob sifatiga qarab baholang, shubha boʻlsa nomzod himoyada tushuntiradi.
+1399|Sinf natijalarini tahlil qilish, sababni topish, tiklash rejasi va oʻz dars rejangiz.
+1400|Sinov paytida sahifadan chiqishlar va matn joylashtirish soni yoziladi. Bu faqat baholovchi uchun qoʻshimcha signal: hech kim faqat shu signal sababli ayblanmaydi.
+1401|Sinov yakunlanmagan: javoblar yuborilmagan. Keyingi qabul oqimida qayta topshirishingiz mumkin.
+1402|Siz oʻtish chegarasidan oʻtdingiz, lekin oʻrinlar toʻldi. Zaxiradasiz: oʻrin boʻshasa, birinchi navbatda sizga taklif qilinadi.
+1403|Sohani tanlang: unda keyslar, shu sohaga oid kasblar va oʻyinlar bor.
+1404|Sonlarni vergul yoki nuqta bilan yozishingiz mumkin: {0#} yoki {1#}.
+1405|Sugʻorish tizimining iqtisodi, asosiy xavf va fermerlar uchun amaliy eslatma.
+1406|Tabriklaymiz! Endi shu yoʻnalishdagi Pro dasturlarida qatnasha olasiz.
+1407|Tabriklaymiz! Siz «{0}» yoʻnalishida Bilga {1} bosqichiga qabul qilindingiz
+1408|Tabriklaymiz! «{0}» dasturi boʻyicha sertifikat oldingiz ({1#}%)
+1409|Tabriklaymiz! «{0}» dasturi boʻyicha sertifikat oldingiz ({1}%)
+1410|Tajribasiz yoshlar uchun ochiq stajirovka va ish oʻrinlari. Har biriga mos amaliyot dasturi bor: avval tayyorlaning, keyin ariza bering.
+1411|Talaba aloqa maʼlumotini ochmagan. Taklif platforma orqali yetkaziladi.
+1412|Talaba kvartira ijarasi shartnomasini imzolashdan oldin maslahat soʻradi. Xavfli bandlarni toping va ularni adolatli qilib qayta yozing.
+1413|Talabalar firma sahifasida va tavsiyalarda shu maʼlumotni koʻradi.
+1414|Tanishuv, real keys va mustaqil loyiha: har bir ishni mentor baholaydi.
+1415|Tanqislikni hisoblang, Teshikni yopish yoʻlini tanlang, Hokimga xizmat xati yozing
+1416|Tashkilotlarning ish jarayonlarini raqamlashtirish loyihalarida yordamchi rolida amaliyot.
+1417|Tashqi saytlardan olingan eʼlonlar oʻsha sayt havolasi bilan beriladi, ariza ham oʻsha yerda topshiriladi. Eʼlon yopilgan boʻlishi mumkin: sanasi har bir eʼlonda koʻrsatilgan.
+1418|Taʼsir koʻlamini hisoblang, Sababni toping, Incident hisoboti
+1419|Texnik rahbar uchun reja yozing: xato sababini topish, monitoring va mijozlarga taʼsirni kamaytirish, natijani oʻlchash.
+1420|Topshiriq yoʻq. «Namuna asosida toʻldirish» tanlangan soha boʻyicha {0#} haftalik tayyor reja qoʻyadi: tanishuv xati, soha keysi va mustaqil loyiha. Keyin oʻzingizga moslab oʻzgartirasiz.
+1421|Tovar-moddiy zaxiralar, asosiy vositalar va xizmatlar hisobini yuritishda buxgalterga yordam.
+1422|Toʻlov va kommunal xizmatlar uchun mobil ilovalar ishlab chiqaradi. Har chorakda backend va QA yoʻnalishlariga stajyor oladi.
+1423|Toʻlov xatosini loglardan topish, sababni isbotlash, incident hisoboti va texnik yechim dizayni.
+1424|Toʻlov xizmatining haqiqiy muammolari ustida ishlaysiz: soʻrovlar yuklamasini hisoblaysiz, maʼlumotlar bazasi xatosini topasiz va texnik qaror hujjatini yozasiz.
+1425|Tranzaksiyalar soni ikki baravar oshsa va xato ulushi oʻzgarmasa, nima qilasiz? Oʻz raqamlaringiz bilan tushuntiring.
+1426|Tuman budjetini tuzadi, daromad va xarajatlar ijrosini kuzatadi, mahalliy soliqlar boʻyicha tahlil tayyorlaydi.
+1427|Tuman budjetining real masalalari: tanqislikni hisoblash, uni yopish yoʻlini tanlash va mustaqil gʻoya.
+1428|Tuman va mahalla muammolari: bogʻcha, yoʻl, suv, ish oʻrinlari. Cheklangan budjetni eng zarur joyga yoʻnaltirish.
+1429|Tumanda bitta yangi bogʻcha qurishga pul bor. Toʻrt mahalla maʼlumotlarini solishtiring, joyni tanlang va qaroringizni hokim yigʻilishida asoslang.
+1430|Tumandagi ijtimoiy obyektlar, mahallalar muammolari va investitsiya loyihalari bilan shugʻullanadi.
+1431|Tushuntirish kamida {0#} belgi. Vaqt tugasa, yozganlaringiz oʻzi yuboriladi.
+1432|Tushuntirishda oʻz raqamlaringizga tayaning: sabab, hisob va xulosani aniq bogʻlang.
+1433|Tushuntirishni mentorlar nomzod nomini koʻrmasdan, faqat shifr boʻyicha baholaydi.
+1434|Uch bosqich, har birining oʻz sertifikati bor. Yuqori bosqich faqat natija bilan ochiladi.
+1435|Vakansiya joylang va eng yaxshilarini bir tugma bilan suhbatga chaqiring.
+1436|Vakansiyangizni Bilgaʼga joylang: nomzodlar ariza bilan birga dastur natijasini yuboradi.
+1437|Vakansiyani dasturingizga bogʻlang: shu dasturni tugatganlar arizalar roʻyxatida birinchi turadi.
+1438|Vaqt cheklangan: Pro sinovi {0#} daqiqa, Advanced sinovi {1#} daqiqa.
+1439|Vaqt tugaganidan keyin yuborilgani uchun javoblar hisobga olinmadi.
+1440|Vaqt: {0#} daqiqa. Taymer boshlash tugmasini bosganingizda ishga tushadi va toʻxtamaydi.
+1441|Vazifalaringiz asosidagi amaliyot dasturi: Bilga jamoasi bilan birga tayyorlanadi
+1442|Vazifalarni firmangiz beradi, ularni dastur koʻrinishiga keltirishda Bilga jamoasi yordam beradi. Dastur eʼlon qilinishidan oldin tekshiriladi.
+1443|Xalqaro IT kompaniyada mobil ilovalar yaratish boʻyicha boshlangʻich lavozim. Masofadan ishlash mumkin.
+1444|Xalqaro kompaniyaning yosh mutaxassislar dasturi: mahsulotga boʻlgan talabni rejalashtirish va taʼminot zanjiri bilan ishlash boʻyicha stajirovka.
+1445|Xaridga oʻtish ulushi {0#} punktga tushsa, reklamani davom ettirasizmi? Oʻz raqamlaringiz bilan tushuntiring.
+1446|Xavfli bandlarni toping, Garov bandini qayta yozing, Uchta tuzatish yozing
+1447|Yangi kredit bilan qarz yuki (barcha toʻlovlar daromadga nisbatan) necha foiz boʻladi?
+1448|Yangi vaziyatdagi hisob-kitobni mashq qiling: shu yoʻnalishdagi keyslarni vaqtni belgilab ishlang.
+1449|Yangi xodim qoʻshish uchun platforma jamoasidan qoʻshimcha kirish kodi soʻrang.
+1450|Yer, suv va hosil: texnologiya oʻzini oqlaydimi, suvni qanday tejash mumkin.
+1451|Yoshlar uchun onlayn amaliyot platformasi: real ish vazifalari, mentor bahosi va ish oʻrinlari bir joyda.
+1452|Yozma javoblar kelgan tartibda. Talabalar har bir bahoni va izohingizni koʻradi.
+1453|Yoʻnalishingiz, qiziqishlaringiz, kursingiz va viloyatingiz boʻyicha saralangan.
+1454|Yuk oqimi, chegara postlari va bojxona: navbatni qisqartirish va xavfsizlikni saqlash.
+1455|Yuk tashish kompaniyasining moliya boʻlimida hisob-kitob va hujjatlar bilan ishlash.
+1456|Yuklarni rejalashtirish, hujjatlar va operatsion jarayonlarda amaliyot.
+1457|Yuqori budjetdan keladigan transfert qisqardi. Tuman budjetidagi tanqislikni hisoblang, uni yopish yoʻlini tanlang va hokimga xizmat xati yozing.
+1458|Zararsizlik nuqtasi, Narxni tanlang, Birinchi oy uchun marketing rejasi
+1459|{0#} ta hisob savoli va tushuntirish savoli. Raqamlar faqat sizga tegishli.
+1460|{0#} yillik karyera: 3D tuman, real masalalar, vijdon sinovi.
+1461|{0#} yillik karyera: 3D vazirlik, real budjet, qarz va gʻazna.
+1462|{0#} yillik karyera: har yili yangi punkt, 3D kabina, pasport va baza.
+1463|{0#}. Qoidadan oshmaslik uchun yangi kreditning oylik toʻlovi koʻpi bilan necha mln soʻm boʻlishi mumkin?
+1464|{0#}. Yangi kredit bilan qarz yuki (barcha toʻlovlar daromadga nisbatan) necha foiz boʻladi?
+1465|{0} (oʻquv firmasi) mentori, «Kredit qoʻmitasiga xulosa», {1#}%
+1466|{0} (oʻquv firmasi) mentori, «Mustaqil loyiha: talabalar uchun kredit mahsuloti», {1#}%
+1467|{0} (oʻquv firmasi) mentori, «Tanishuv: motivatsion xat», {1#}%
+1468|{0} faoliyatidagi bitta real muammoni tanlang va uni hal qilish taklifini yozing: muammo, raqamlar bilan asos, yechim, xarajat va xavf.
+1469|{0} rahbari uchun reja yozing: {1#} kanal, byudjet taqsimoti, xavflar va qaysi koʻrsatkich bilan oʻlchanadi.
+1470|{0} sizni «{1}» lavozimi boʻyicha suhbatga chaqirdi. Aloqa: {2}
+1471|{0} ta ariza. Tayyorlov dasturini tugatganlar birinchi turadi.
+1472|{0} ta ish hali baholanmagan. Avval «Baholash» boʻlimida baholang
+1473|{0} uchun vaqtinchalik parol yaratilsinmi? Eski parol ishlamay qoladi.
+1474|{0} va undan yuqori talabalar, magistrantlar va bitiruvchilar. Soha boʻyicha tajriba talab qilinmaydi: kerakli maʼlumot har bir topshiriq ichida beriladi.
+1475|{0}dagi oltita xususiy maktab. Yosh oʻqituvchilarni ustoz-shogird tizimida tayyorlaydi.
+1476|«Bilga» qadimgi turkiy tilda «dono, bilimdon» degani. Har bir harfi esa yoʻlimizdagi bir qadam:
+1477|«Birinchi noutbuk» krediti: {0#}–{1} talabalari uchun {2#} mln soʻmgacha, {3#} oyga. Pul doʻkonga toʻgʻridan-toʻgʻri oʻtadi, naqd berilmaydi. Sha…
+1478|«Gʻishtkoʻprik» posti taʼmirdan keyin {0#}-yil {1#}-noyabrda yangilangan holda qayta ochildi.
+1479|«Mustaqil loyiha: talabalar uchun kredit mahsuloti» mentor tekshiruviga yuborildi
+1480|«Non uyi» oilaviy korxonasiga {0#} mln soʻm, {1#} oyga kredit berishni shartli maʼqullashni taklif qilaman. Hozirgi pul oqimi ({2#} mln) toʻlov…
+1481|«{0}» amaliyot dasturini Bilga mentorlari nazoratida bajardi.
+1482|«{0}» dasturi boʻyicha arizangiz bu safar qabul qilinmadi. Boshqa dasturlarni koʻrib chiqing
+1483|«{0}» dasturi yakunlandi: {1}%. Sertifikat uchun {0#}% kerak edi
+1484|«{0}»: Bilga {1} saralashidan oʻtdingiz, lekin oʻrinlar toʻlgan. Siz zaxiradasiz
+1485|«{0}»: {1} kirish sinovi natijasi tayyor. Nimani yaxshilash kerakligini koʻring

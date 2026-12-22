@@ -1,0 +1,12 @@
+import { THREE } from "../../build/src/kit.js";
+import { makeVehicle } from "../../build/src/cars.js";
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(innerWidth, innerHeight); r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; document.body.appendChild(r.domElement);
+const sc = new THREE.Scene(); sc.background = new THREE.Color("#b9d7e8");
+sc.add(new THREE.HemisphereLight("#ffffff", "#8a7a6a", 1.6)); const d = new THREE.DirectionalLight("#fff4e0", 2.2); d.position.set(2, 5, 4); d.castShadow = true; sc.add(d);
+const fl = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ color: "#5b5f66" })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; sc.add(fl);
+const row1 = ["malibu", "gentra", "cobalt", "taxi", "tracker", "nexia", "matiz"], row2 = ["zhiguli", "damas", "labo", "truck"], row3 = ["bus", "ebus", "school"];
+row1.forEach((k, i) => { const g = makeVehicle(k, .2); g.position.set(-1.9 + i * .62, 0, .9); g.rotation.y = .6; sc.add(g); });
+row2.forEach((k, i) => { const g = makeVehicle(k, .7); g.position.set(-1.2 + i * .7, 0, 0); g.rotation.y = .6; sc.add(g); });
+row3.forEach((k, i) => { const g = makeVehicle(k, .1); g.position.set(-1.4 + i * 1.3, 0, -1.1); g.rotation.y = .9; sc.add(g); });
+const cam = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, .05, 100); cam.position.set(0, 2.6, 4.6); cam.lookAt(0, 0, 0);
+r.render(sc, cam); window.READY = 1;

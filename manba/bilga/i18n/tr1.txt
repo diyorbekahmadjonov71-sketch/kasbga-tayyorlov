@@ -1,0 +1,260 @@
+0|(определи),|(identify),
+1|(достигай).|(achieve).
+2|(верь),|(believe),
+3|(учись),|(learn),
+4|(расти),|(grow),
+5|, руководитель практики|, internship lead
+6|. Вы сотрудник компании?|. Are you a company employee?
+7|Стажёр по внедрению 1С:Бухгалтерии|1C:Accounting implementation intern
+8|3D-игры о профессиях|3D career games
+9|8-Б класс: почему упали результаты по математике?|Class 8-B: why did math results drop?
+10|: успешно завершил(а) все этапы программы Advanced.|: completed every stage of the Advanced programme.
+11|=|=
+12|=|=
+13|Администратор|Administrator
+14|Учётную запись администратора удалить нельзя|The administrator account cannot be deleted
+15|Администратор проверяет и публикует|The administrator reviews and publishes it
+16|Переход на уровень Advanced|Moving up to Advanced
+17|Начните программу Advanced: вы будете работать с ментором компании.|Start the Advanced programme: you will work with a company mentor.
+18|Вступительное испытание Advanced: {0}|Advanced entry test: {0}
+19|Кандидаты Advanced проходят живую защиту с ментором.|Advanced candidates go through a live defence with a mentor.
+20|Нужно пройти отбор Advanced|You need to pass Advanced selection
+21|Advanced: {0}|Advanced: {0}
+22|Юрист|Lawyer
+23|=|=
+24|Агроном|Agronomist
+25|Агроном, экономист фермерского хозяйства|Agronomist, farm economist
+26|Агроном, экономист фермерского хозяйства, эколог|Agronomist, farm economist, ecologist
+27|Практика агронома-экономиста|Agronomist-economist internship
+28|Центр агроуслуг|Agro-services centre
+29|Центр агроуслуг, {0}|Agro-services centre, {0}
+30|Готовит заключения по кредитам для населения и бизнеса.|Prepares credit assessments for households and businesses.
+31|=|=
+32|Контакты|Contact
+33|Действует до|Valid until
+34|Действует до {0#}-{1#}-{2#}|Valid until {0#}-{1#}-{2#}
+35|Срок действия|Valid until
+36|Программа практики|Internship programme
+37|Программы практики|Internship programmes
+38|Руководитель практики|Internship lead
+39|сертификат о практике|internship certificate
+40|=|=
+41|Андижанская область|Andijan region
+42|Android-разработчик (trainee)|Android developer (trainee)
+43|Точный расчёт|Accurate calculation
+44|Определи|Identify
+45|=|=
+46|Смешанный|Hybrid
+47|Заявка уже рассмотрена|The application has already been reviewed
+48|Срок подачи заявок|Application deadline
+49|Заявка отклонена|Application declined
+50|Заявка не найдена|Application not found
+51|Заявка отправлена|Application sent
+52|Отправить заявку|Apply
+53|Заявки|Applications
+54|Ваша заявка ещё не рассмотрена|Your application has not been reviewed yet
+55|на языке оригинала, необязательно|in the original language, optional
+56|Главное меню|Main menu
+57|Обоснование|Justification
+58|Сначала отправьте ответ|Send your answer first
+59|Сначала рассчитайте результаты|Calculate the results first
+60|Сначала отправьте задания предыдущего этапа.|Send the previous stage's tasks first.
+61|Сначала выполните предыдущее задание|Complete the previous task first
+62|Сначала попробуйте в игре|Try it in a game first
+63|Сначала закройте приём|Close the admission round first
+64|Сначала подготовьтесь|Prepare first
+65|Сначала войдите в систему|Sign in first
+66|Практика backend-разработчика|Backend developer internship
+67|Backend: программа Pro|Backend: Pro programme
+68|Оценка|Score
+69|Оценка сохранена|Score saved
+70|Оценка отправлена|Score sent
+71|Оценка, %|Score, %
+72|Оценивается|To be graded
+73|Оцениваемая часть|Part to grade
+74|Оценено: {0#}%|Graded: {0#}%
+75|Оценивание|Grading
+76|ожидает оценки|awaiting grading
+77|Критерии оценки|Grading criteria
+78|Очередь на оценку|Grading queue
+79|Порядок оценивания|How grading works
+80|Сохранить оценку|Save score
+81|Рассчитывается автоматически по выполненным заданиям.|Calculated automatically from completed tasks.
+82|Как считаются баллы|How the score is calculated
+83|=|=
+84|Список пунктов|List of clauses
+85|Банковское дело|Banking
+86|Кредитный специалист банка|Bank credit specialist
+87|Банк, государственная организация|Bank, government agency
+88|=|=
+89|Все программы|All programmes
+90|Все вакансии|All jobs
+91|Все кейсы|All cases
+92|Студенты всех курсов, магистранты и выпускники.|Students of any year, master's students and graduates.
+93|Все игры|All games
+94|Все рекомендации|All recommendations
+95|Подробнее|Learn more
+96|=|=
+97|Отмена|Cancel
+98|симв. Обещание честности: дано.|characters. Honesty pledge: given.
+99|Отмечено: просмотрено|Marked as reviewed
+100|=|=
+101|=|=
+102|Начать бесплатно|Start for free
+103|Сертификат Bilga Advanced|Bilga Advanced certificate
+104|Что вы делаете с Bilga|What you do with Bilga
+105|Главная страница Bilga|Bilga home page
+106|Уровни Bilga|Bilga levels
+107|=|=
+108|Сертификат Bilga Explorer|Bilga Explorer certificate
+109|Заявка через Bilga|Apply through Bilga
+110|Сертификат Bilga Pro|Bilga Pro certificate
+111|Принят(а) на уровень Bilga {0}: {1}|Admitted to Bilga {0}: {1}
+112|=|=
+113|Bilga: кто мы|Bilga: who we are
+114|Присоединился(ась) к Bilga|Joined Bilga
+115|Одновременно можно участвовать не более чем в {0#|программе|программах|программах}|You can take part in at most {0#} {0#|programme|programmes} at a time
+116|Первый шаг|First step
+117|Первая строка — названия столбцов. Ячейки разделяйте знаком ;|The first row holds column names. Separate cells with ;
+118|Отправьте первое задание|Send your first task
+119|Единица|Unit
+120|Выпускник|Graduate
+121|Пройдите одну игру о профессии до конца|Finish one career game
+122|О нас|About us
+123|Кто мы|Who we are
+124|Долговая нагрузка бизнес-клиента, Решение|Business client debt load, Decision
+125|Бизнес-аналитик|Business analyst
+126|=|=
+127|=|=
+128|Хокимият Богистонского района|Bog'iston District Administration
+129|Финансовый отдел Богистонского района|Bog'iston District Finance Department
+130|Связывайтесь|Connect
+131|Не связана|Not linked
+132|не связана|not linked
+133|Таможенный инспектор|Customs inspector
+134|Главная|Home
+135|Вернуться на главную|Back to the home page
+136|Начато: {0#}|Started: {0#}
+137|Начальный|Beginner
+138|Исходное состояние восстановлено|Starting state restored
+139|Вернуть исходное состояние|Reset to the starting state
+140|Начать|Start
+141|Чтобы начать, зарегистрируйтесь|Sign up to start
+142|Вы выделяетесь среди других кандидатов|You stand out from other candidates
+143|Управленческое решение|Management decision
+144|Уровень|Level
+145|Уровень не ниже|Minimum level
+146|Уровни|Levels
+147|Уровни и порядок оценивания|Levels and how we assess
+148|раздел.|section.
+149|Разделы|Sections
+150|Свободные коды|Unused codes
+151|Свободных мест нет|No places left
+152|Память браузера заполнена: данные не сохранены|Browser storage is full: data was not saved
+153|Бренд|Employer brand
+154|Нет прав на это действие|You are not allowed to do this
+155|В этом браузере ещё нет завершённых игр.|No games finished in this browser yet.
+156|Программа для студентов не ниже {0}-го курса|This programme is for students in year {0} or above
+157|В этой программе нет свободных мест.|This programme has no places left.
+158|Это не лучший вариант|This is not the best option
+159|Этот ответ не ждёт проверки|This answer is not waiting for review
+160|Эта игра о профессии готовится.|This career game is in the works.
+161|В этом потоке пока нет кандидатов.|No candidates in this round yet.
+162|Вы уже начали испытание в этом потоке|You have already started the test in this round
+163|Вы уже начали испытание в этом потоке.|You have already started the test in this round.
+164|В этот раз не прошли|Not this time
+165|Вы недавно отправляли приглашение этому студенту|You recently sent this student an invitation
+166|Это задание уже оценено|This task has already been graded
+167|Это задание ещё закрыто: сначала выполните предыдущую неделю|This task is still locked: finish the previous stage first
+168|На это задание уже дан ответ|This task has already been answered
+169|Заявка на эту вакансию подаётся на сайте источника|Applications for this job are made on the source website
+170|Вы уже откликнулись на эту вакансию|You have already applied for this job
+171|Для этого направления и уровня уже есть открытый поток|There is already an open round for this field and level
+172|Специалист по бюджету|Budget specialist
+173|Специалист по бюджету, экономист|Budget specialist, economist
+174|Анализ бюджета|Budget analysis
+175|Практика по анализу бюджета|Budget analysis internship
+176|Бухгалтер-стажёр (ТМЗ, основные средства и услуги)|Accounting intern (inventory, fixed assets and services)
+177|Специалист по бухгалтерии (intern)|Accounting specialist (intern)
+178|Бухарская область|Bukhara region
+179|Очередь грузовиков на пограничном посту|Truck queue at a border post
+180|Пограничник|Border guard
+181|Вышел(ла)|Left
+182|Выйти|Sign out
+183|Печать или PDF|Print or PDF
+184|Выбор меры|Choosing a measure
+185|=|=
+186|=|=
+187|=|=
+188|Сложность|Difficulty
+189|Начинается сразу|Starts right away
+190|Проверяется сразу|Checked instantly
+191|Планирование урока|Lesson planning
+192|=|=
+193|Программа|Programme
+194|Программа уже отправлена|The programme has already been submitted
+195|Программа началась: открыты задания {0#}-го этапа|Programme started: stage {0#} tasks are open
+196|Программа опубликована|Programme published
+197|Программа неактивна|The programme is not active
+198|Программа возвращена компании|Programme returned to the company
+199|О программе|About the programme
+200|Программа отправлена на модерацию|Programme sent for moderation
+201|Название программы|Programme title
+202|Как проходит программа|How the programme works
+203|К странице программы|To the programme page
+204|Программа сохранена. Теперь отправьте её на модерацию|Programme saved. Now send it for moderation
+205|Программа не на проверке|The programme is not under review
+206|Программа не найдена|Programme not found
+207|Вы составляете программу и отправляете на модерацию|You build a programme and send it for moderation
+208|Программа завершена|Programme completed
+209|Программа завершена! Сертификат готов|Programme completed! Your certificate is ready
+210|Программист|Programmer
+211|Программист, QA-инженер|Programmer, QA engineer
+212|Программист, QA-инженер, аналитик данных|Programmer, QA engineer, data analyst
+213|В программе нет свободных мест|The programme has no places left
+214|Вы вышли из программы|You left the programme
+215|На программу записываются со студенческой учётной записью.|Programmes are joined with a student account.
+216|запись на программу|joining a programme
+217|Программы|Programmes
+218|Смотреть программы|See programmes
+219|Начать программу|Start the programme
+220|Кто готовит программу?|Who prepares the programme?
+221|Редактирование программы|Edit programme
+222|Госуправление и регионы|Public administration and regions
+223|Государственная организация|Government agency
+224|Государственная организация, {0}|Government agency, {0}
+225|Госслужащий|Civil servant
+226|Работа на госслужбе|Working in the civil service
+227|Продолжить|Continue
+228|Продолжить|Continue
+229|Длительность (недели)|Duration (weeks)
+230|=|=
+231|Постоянная работа|Permanent job
+232|=|=
+233|Эколог|Ecologist
+234|Эксперт|Expert
+235|Эл. почта|Email
+236|Адрес эл. почты указан неверно|The email address is not valid
+237|Неверная эл. почта или пароль|Wrong email or password
+238|Лучших приглашаете на собеседование|You invite the best to an interview
+239|Высший уровень|Top level
+240|Достигай|Achieve
+241|Памятка|Note
+242|=|=
+243|=|=
+244|Практические задания Explorer|Explorer practical tasks
+245|=|=
+246|Начать с Explorer|Start with Explorer
+247|Ссылка на объявление|Link to the posting
+248|Опубликовано|Published
+249|опубликованных программ|published programmes
+250|Фамилия|Last name
+251|Введите фамилию|Enter your last name
+252|активных компаний-партнёров|active partner companies
+253|Активировать|Activate
+254|Активность|Activity
+255|Пригласить можно только участника программы|Only a programme participant can be invited
+256|Ферганская область|Fergana region
+257|Экономист фермерского хозяйства|Farm economist
+258|Совет фермеру|Advice to a farmer
+259|Компания|Company

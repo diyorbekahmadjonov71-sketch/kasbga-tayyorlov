@@ -1,0 +1,186 @@
+1300|Стажёр (Intern): департамент маркетинга и клиентского опыта|Intern: marketing and customer experience department
+1301|Вакансии и стажировки. Вместе с заявкой студент отправляет профиль и результат программы.|Jobs and internships. Students apply with their profile and programme results.
+1302|Практика в юридическом отделе производственной компании: работа с договорами и документами.|An internship in a manufacturer's legal department: working with contracts and documents.
+1303|Я виден(на) в базе талантов: работодатели могут найти меня по направлению и уровню и отправить приглашение|Show me in the talent pool: employers can find me by field and level and send an invitation
+1304|Ваши ответы автоматически сохраняются в этом браузере и не пропадут при обновлении страницы. Когда время выйдет, написанное отправится само.|Your answers are saved in this browser automatically and survive a page reload. When time runs out, what you wrote is sent automatically.
+1305|Попробуйте профессию на реальных рабочих задачах: ментор оценивает, а результат с сертификатом попадает в ваш профиль. Хороший результат открывает дорогу к выбору работодателя.|Try your profession on real work tasks: a mentor grades them and the result goes into your profile with a certificate. Good results open the way to being chosen by an employer.
+1306|Посмотрите на профессию изнутри: реальные проблемы, решения и их последствия. Регистрация не нужна.|See a profession from the inside: real problems, decisions and their consequences. No sign-up needed.
+1307|Кредит малому бизнесу: расчёт денежного потока, поиск рисков в документах и заключение для кредитного комитета. В конце — ваша идея продукта.|A small business loan: cash flow, spotting risks in the documents and a memo for the credit committee. At the end, your own product idea.
+1308|Коммерческий банк, кредитующий малый бизнес и население. Ежегодно берёт около {0#} выпускников в кредитный и риск-отделы.|A commercial bank lending to small businesses and households. Hires about {0#} graduates a year into its credit and risk teams.
+1309|Консультирует малый бизнес и частных лиц по договорному, трудовому праву и правам потребителей.|Advises small businesses and individuals on contract, labour and consumer law.
+1310|Когда маленькая кофейня окупит расходы? Рассчитайте точку безубыточности, выберите цену и составьте маркетинговый план на первый месяц.|When will a small coffee spot cover its costs? Find the break-even point, choose a price and draft a first-month marketing plan.
+1311|Код доступа выдаётся после заключения договора вашей компании с Bilga. Один код — на одного сотрудника.|An access code is issued once your company signs a contract with Bilga. One code per employee.
+1312|Код доступа неверный или уже использован. Код выдаёт команда платформы после заключения договора|The access code is wrong or already used. The platform team issues codes after a contract is signed
+1313|Условие: завершить хотя бы одну программу Explorer в этом направлении с сертификатом. Во время потока приёма вы сдаёте вступительное испытание, баллы складываются так:|Requirement: complete at least one Explorer programme in this field with a certificate. During the admission round you take the entry test; the score adds up like this:
+1314|Условие: сертификат Pro в этом направлении. Быстрый путь: не менее {0#} сертификатов Explorer и практические задания выше {1#}%. Состав баллов:|Requirement: a Pro certificate in this field. Fast track: at least {0#} Explorer certificates and practical tasks above {1#}%. Score breakdown:
+1315|По итогам вступительного испытания и результатов Explorer. Более сложные задачи с ментором компании, профессиональное портфолио.|Based on the entry test and Explorer results. Harder tasks with a company mentor, a professional portfolio.
+1316|На вступительном испытании ИИ не используется. Мы не доверяем ИИ-детекторам: они ошибаются. Вместо этого испытание проверяет знания: личные цифры, ограничение по времени, объяснение по новому условию и защита.|No AI in the entry test. We don't trust AI detectors: they make mistakes. Instead the test checks knowledge: personal numbers, a time limit, an explanation under a new condition and a defence.
+1317|Экономика кофейни, выбор цены, маркетинговый план и реклама нового продукта.|Coffee spot economics, pricing, a marketing plan and an ad for a new product.
+1318|В приложении коммунальных платежей у части пользователей деньги списались дважды. Оцените масштаб, найдите причину в логах и напишите отчёт об инциденте.|A utility payments app charged some users twice. Estimate the impact, find the cause in the logs and write an incident report.
+1319|Навыки: расчёты {0#}%, принятие решений {1#}%, письменная коммуникация {2#}%, анализ данных {3#}%, широта интересов {4#}%, дисциплина {5#}%|Skills: calculation {0#}%, decision making {1#}%, written communication {2#}%, data analysis {3#}%, breadth {4#}%, discipline {5#}%
+1320|Слишком много неудачных попыток. Попробуйте через {0#} мин|Too many failed attempts. Try again in {0#} minutes
+1321|Многие вакансии требуют опыта. Программы Bilga дают этот опыт ещё во время учёбы, и работодатель видит его в ваших сертификатах и результатах.|Many vacancies ask for experience. Bilga programmes give you that experience while you study, and employers see it in your certificates and results.
+1322|Напишите заключение для кредитного комитета: {0#} способа снизить долю проблемных кредитов, риск каждого и по какому показателю его отслеживать.|Write a memo for the credit committee: {0#} ways to cut the share of bad loans, the risk of each and the indicator to track it.
+1323|Глубже работа кредитного аналитика: оцениваете финансовое состояние бизнес-клиента, считаете риск портфеля и пишете заключение для кредитного комитета.|The credit analyst's job in more depth: assess a business client's finances, calculate portfolio risk and write a memo for the credit committee.
+1324|Кредиты, риски и клиенты: банк решает, кому, сколько и на каких условиях дать деньги.|Loans, risk and clients: a bank decides who gets money, how much and on what terms.
+1325|Рассчитайте очередь к концу дня, Выберите меру с самым быстрым эффектом, Напишите предложение|Calculate the end-of-day queue, Choose the fastest-acting measure, Write a proposal
+1326|Анализ данных махаллей, выбор места для социального объекта и паспорт проекта для вашей махалли.|Analysing neighbourhood data, choosing a site for a public facility and a project charter for your own neighbourhood.
+1327|Если цена продукции упадёт на {0#}%, как изменится ваш вывод? Объясните на своих цифрах.|If the product price falls by {0#}%, how does your conclusion change? Explain with your own numbers.
+1328|Преподаёт математику в школе и ведёт классное руководство.|Teaches mathematics at school and acts as a class teacher.
+1329|Дошкольное и школьное образование, политика в отношении учителей и учебников.|Preschool and school education, policy on teachers and textbooks.
+1330|Перевозит грузы по Центральной Азии и занимается таможенным оформлением. Каждый день работает с пограничными постами.|Moves freight across Central Asia and handles customs clearance. Works with border posts every day.
+1331|Кейсы для практики: команда платформы подготовила их на основе реальных проблем с учебными цифрами. Результат попадает в ваш профиль. Чтобы работать с компанией, перейдите в|Practice cases: the platform team built them on real problems with training figures. The result goes into your profile. To work with a company, go to the
+1332|Оставьте свои данные: наша команда свяжется с вами, покажет платформу и предложит подходящий вашей компании путь.|Leave your details: our team will get in touch, show you the platform and suggest the right path for your company.
+1333|=|=
+1334|Оценка ментора: «Самостоятельный проект: кредитный продукт для студентов» {0#}%|Mentor score: «Independent project: a loan product for students» {0#}%
+1335|Ментор оценил ваше задание «Заключение для кредитного комитета»: {0#}%|A mentor graded your task «Memo for the credit committee»: {0#}%
+1336|Ментор оценил ваше задание «Самостоятельный проект: кредитный продукт для студентов»: {0#}%|A mentor graded your task «Independent project: a loan product for students»: {0#}%
+1337|Ментор оценил ваше задание «Знакомство: мотивационное письмо»: {0#}%|A mentor graded your task «Introduction: motivation letter»: {0#}%
+1338|Практика по настройке бухгалтерской программы на предприятиях-клиентах и обучению сотрудников.|An internship setting up accounting software at client companies and training their staff.
+1339|Напишите юридическое заключение для клиента: требование, доказательства, риски и следующие шаги.|Write a legal opinion for the client: the claim, the evidence, the risks and next steps.
+1340|Если доход клиента снизится на {0#}%, как изменится ваше решение по кредиту? Объясните расчётом.|If the client's income drops by {0#}%, how does your loan decision change? Explain with a calculation.
+1341|Месячный доход клиента {0#} млн сумов, текущий платёж по кредиту {1#} млн сумов в месяц. Он просит новый кредит: платёж {2#} млн сумов в месяц. Правило банка: все платежи по кредитам не должны превышать {3#}% дохода.|The client earns {0#} mln soum a month and already pays {1#} mln soum a month on a loan. They ask for a new loan with a {2#} mln soum monthly payment. Bank rule: all loan payments must not exceed {3#}% of income.
+1342|Процент совпадения считается по вашему направлению, интересам ({0}), курсу, региону и свободным местам.|The match is based on your major, interests ({0}), year, region and places left.
+1343|Объявить результаты всем кандидатам? После этого оценки менять нельзя.|Announce results to all candidates? Scores can't be changed afterwards.
+1344|Рассчитайте очередь, Выберите самую эффективную меру, План для главного врача|Calculate the queue, Choose the most effective measure, A plan for the chief doctor
+1345|Кандидаты упорядочены по результату программы и оценке ментора.|Candidates are ranked by programme result and mentor score.
+1346|Кабинет кандидатов: заявки, оценка ответов и приглашения на собеседование|A candidate dashboard: applications, grading and interview invitations
+1347|Семейная пекарня просит {0#} млн сумов на новую печь. Рассчитайте денежный поток, найдите риски в документах и напишите заключение для кредитного комитета.|A family bakery asks for {0#} mln soum for a new oven. Calculate the cash flow, find the risks in the documents and write a memo for the credit committee.
+1348|Семейная поликлиника и диагностический центр. Готовит молодых менеджеров по управлению потоком пациентов и качеством услуг.|A family clinic and diagnostic centre. Trains young managers in patient flow and service quality.
+1349|Оказывает первичную медицинскую помощь населению в семейной поликлинике.|Provides primary care in a family clinic.
+1350|Работа с программной системой складского учёта: остатки, приход и расход, отчёты.|Working with warehouse accounting software: stock levels, receipts, issues and reports.
+1351|Если онлайн-запись перенесёт {0#}% пациентов на вторую половину дня, как изменится ваш вывод? Объясните на своих цифрах.|If online booking moves {0#}% of patients to the afternoon, how does your conclusion change? Explain with your own numbers.
+1352|Учебные компании: виртуальные компании, которые Bilga создала на основе реальных рабочих процессов. С приходом компаний-партнёров список будет расти.|Training companies: virtual companies Bilga built on real work processes. The list grows as partner companies join.
+1353|Названия учебных компаний условные. Внешние вакансии даются со ссылкой на источник.|Training company names are fictional. External jobs are listed with a link to their source.
+1354|Учебная компания: виртуальная компания, созданная Bilga на основе реальных рабочих процессов. Задачи близки к настоящей работе, название условное.|Training company: a virtual company Bilga built on real work processes. The tasks are close to real work; the name is fictional.
+1355|Результаты учеников, качество уроков и управление школой: найти причину в цифрах и составить план.|Pupil results, lesson quality and school management: find the cause in the numbers and make a plan.
+1356|Освободилось место: вы приняты из резерва на уровень Bilga {0}|A place opened: you are admitted from the waiting list to Bilga {0}
+1357|Средний результат выше {0#}% даёт сертификат, компания может пригласить на собеседование|An average above {0#}% earns a certificate, and the company may invite you to interview
+1358|Открывает своё дело: кафе, команда, клиенты.|Starts their own business: a café, a team, customers.
+1359|Через посты на узбекско-казахстанской границе за сутки проходило {1#} грузовиков в {0#} году, а в ноябре {2#} года — уже {3#}.|Trucks crossing the Uzbekistan–Kazakhstan border posts per day rose from {1#} in {0#} to {3#} in November {2#}.
+1360|Рассчитайте изменение, Найдите главную причину, План восстановления на {0#} нед.|Calculate the change, Find the main cause, A {0#}-week recovery plan
+1361|Рассчитайте срок окупаемости, Найдите главный риск, Рекомендация фермеру|Calculate the payback period, Find the main risk, Advice to the farmer
+1362|Пароль у всех: bilga2026. Чтобы проверить регистрацию компании по коду: BLG-MOLI-DEMO. В этой версии учётные записи хранятся в этом браузере; для реальной работы запускается сервер Bilga.|Password for all: bilga2026. To try company sign-up with a code: BLG-MOLI-DEMO. In this version accounts are stored in this browser; for real use the Bilga server is launched.
+1363|Если вы забыли пароль, напишите администратору платформы: он выдаст временный пароль.|If you forgot your password, write to the platform administrator: they will give you a temporary one.
+1364|Рассчитайте денежный поток с печью, Оцените риски в документах, Заключение для кредитного комитета|Calculate the cash flow with the oven, Assess the risks in the documents, Memo for the credit committee
+1365|Стажёр PepsiCo Go: планирование спроса в цепочке поставок|PepsiCo Go intern: demand planning in the supply chain
+1366|Работа поликлиник и больниц: поток пациентов, очереди и качество услуг.|How clinics and hospitals work: patient flow, queues and service quality.
+1367|Добавьте в портфолио завершённые проекты и их результаты.|Add your finished projects and their results to your portfolio.
+1368|Напишите для руководства поста план из {0#} мер: стоимость, риск и как вы измерите результат каждой.|Write the post management a {0#}-measure plan: the cost and risk of each, and how you will measure the result.
+1369|Если пропускную способность поста увеличить на {0#}%, как изменится очередь? Объясните на своих цифрах.|If the post's capacity rises by {0#}%, how does the queue change? Explain with your own numbers.
+1370|Закрепите результаты в программе Pro: работайте по комментариям ментора.|Strengthen your Pro programme results: work on the mentor's comments.
+1371|Вы можете записаться на программы Pro. Завершив их, вы откроете путь к отбору на Advanced.|You can join Pro programmes. Completing them opens the way to Advanced selection.
+1372|Работы Pro оценивают и менторы компаний-партнёров этого направления. Нагрузка распределяется, кандидаты анонимны.|Mentors from partner companies in the field also grade Pro work. The load is shared and candidates stay anonymous.
+1373|Отбор на уровни Pro и Advanced. После окончания срока или ручного закрытия потока работы оцениваются, и результаты объявляются одновременно.|Selection for Pro and Advanced. When a round ends or is closed by hand, the work is graded and results are announced at once.
+1374|На программы Pro и Advanced записываются только студенты, прошедшие отбор Bilga в этом направлении.|Only students who passed Bilga selection in this field can join Pro and Advanced programmes.
+1375|Работы кандидатов на отбор Pro и Advanced: по вашему направлению, оцениваются анонимно|Entry-test work from Pro and Advanced candidates in your field, graded anonymously
+1376|Профиль, работы и сертификаты будут удалены полностью. Это нельзя отменить.|Your profile, work and certificates will be deleted completely. This cannot be undone.
+1377|Сколько студентов участвовало, средний результат и число приглашений видны в кабинете.|How many students took part, the average result and the number of invitations appear in your dashboard.
+1378|Строгий отбор: сложное испытание, анализ портфолио и защита. Места ограничены, это самые подготовленные кандидаты для работодателей.|Strict selection: a tough test, a portfolio review and a defence. Places are limited; these are the best-prepared candidates for employers.
+1379|Каким может быть максимальный ежемесячный платёж по новому кредиту, чтобы не нарушить правило, в млн сумов?|What is the highest monthly payment on the new loan that keeps within the rule, in mln soum?
+1380|. Там работодатели ищут кандидатов по направлению и уровню и отправляют приглашения.|. Employers search it by field and level and send invitations.
+1381|Если на дополнительные занятия сможет ходить только половина отстающих учеников, как изменится результат? Объясните на своих цифрах.|If only half of the low-scoring pupils can attend extra lessons, how does the result change? Explain with your own numbers.
+1382|Производит сухофрукты и орехи, есть свои магазины и кофейни.|Makes dried fruit and nut products and runs its own shops and coffee spots.
+1383|Программы практики и открытые кейсы, построенные на реальных рабочих процессах. Цифры и документы — как в настоящей работе.|Internship programmes and open cases built on real work processes. Numbers and documents as in a real job.
+1384|Программы на основе реальных рабочих процессов: работаете удалённо, в удобное время, ментор оценивает, а результат с сертификатом попадает в ваш профиль.|Programmes based on real work processes: work remotely at a time that suits you, a mentor grades you, and the result goes into your profile with a certificate.
+1385|Задачи на основе реальных рабочих процессов и настоящие сроки.|Tasks based on real work processes and real deadlines.
+1386|В резюме не только диплом, но и выполненная работа и оценка ментора.|Your CV shows not just a diploma but finished work and a mentor's score.
+1387|После сохранения отправьте на модерацию: администратор проверит и опубликует.|After saving, send it for moderation: the administrator reviews and publishes it.
+1388|Сертификаты и результаты хранятся в профиле. В разделе «Вакансии» собраны открытые вакансии для молодых специалистов.|Certificates and results live in your profile. The Jobs section collects openings for young professionals.
+1389|Сертификат, комментарии ментора и результат программы хранятся в вашем профиле.|Your certificate, mentor comments and programme result stay in your profile.
+1390|Сервер не ответил. Проверьте интернет и попробуйте снова|The server did not respond. Check your connection and try again
+1391|Условия обсуждаются отдельно под потребности компании. Оставьте заявку, и наша команда свяжется с вами.|Terms are agreed individually for each company. Leave a request and our team will get in touch.
+1392|Договор составлен для обучения. По реальному договору обратитесь к юристу.|This contract is for training. For a real contract, consult a lawyer.
+1393|Добавьте компанию, с которой заключён договор: система выдаст код доступа для её сотрудников.|Add a company with a signed contract: the system issues an access code for its staff.
+1394|Поиск опасных пунктов договора, справедливые правки и понятное письмо-консультация клиенту.|Finding risky clauses in a contract, fair fixes and a clear advice letter to the client.
+1395|Договоры и права потребителей: увидеть риск в документе до подписи.|Contracts and consumer rights: spotting the risk in a document before signing.
+1396|Заявки тех, кто завершил эту программу, компания видит первыми.|Applications from those who finished this programme are shown to the company first.
+1397|Задачи, близкие к работе на этой должности. Сертификат можно приложить к заявке.|Tasks close to the work in this role. You can attach the certificate to your application.
+1398|Сигналы сами по себе не вина: оценивайте по качеству ответа, а при сомнении кандидат объяснит на защите.|Signals are not proof of anything: grade the quality of the answer; if in doubt, the candidate explains at the defence.
+1399|Анализ результатов класса, поиск причины, план восстановления и ваш собственный план урока.|Analysing class results, finding the cause, a recovery plan and your own lesson plan.
+1400|Во время испытания фиксируется число уходов со страницы и вставок текста. Это лишь дополнительный сигнал для проверяющего: никого не обвиняют только из-за него.|During the test, leaving the page and pasting text are counted. This is only an extra signal for the grader: nobody is accused because of it alone.
+1401|Испытание не завершено: ответы не отправлены. Вы можете пересдать в следующем потоке.|The test was not finished: no answers were sent. You can retake in the next round.
+1402|Вы прошли порог, но места закончились. Вы в резерве: если место освободится, его первым предложат вам.|You cleared the bar, but the places are taken. You are on the waiting list: if a place opens, you get the first offer.
+1403|Выберите сферу: там кейсы, профессии этой сферы и игры.|Choose a field: it has cases, careers in that field and games.
+1404|Числа можно писать через запятую или точку: {0#} или {1#}.|You can write numbers with a comma or a dot: {0#} or {1#}.
+1405|Экономика системы орошения, главный риск и практическая памятка для фермеров.|The economics of an irrigation system, the main risk and a practical note for farmers.
+1406|Поздравляем! Теперь вы можете участвовать в программах Pro этого направления.|Congratulations! You can now join Pro programmes in this field.
+1407|Поздравляем! Вы приняты на уровень Bilga {1} по направлению «{0}»|Congratulations! You are admitted to Bilga {1} in «{0}»
+1408|Поздравляем! Вы получили сертификат по программе «{0}» ({1#}%)|Congratulations! You earned a certificate for «{0}» ({1#}%)
+1409|Поздравляем! Вы получили сертификат по программе «{0}» ({1}%)|Congratulations! You earned a certificate for «{0}» ({1}%)
+1410|Стажировки и вакансии, открытые для молодёжи без опыта. К каждой есть подходящая программа практики: сначала подготовьтесь, потом откликайтесь.|Internships and jobs open to young people without experience. Each has a matching internship programme: prepare first, then apply.
+1411|Студент не открыл контакты. Приглашение придёт через платформу.|The student hasn't shared contact details. The invitation is delivered through the platform.
+1412|Студент попросил совета перед подписанием договора аренды квартиры. Найдите опасные пункты и перепишите их справедливо.|A student asked for advice before signing a flat rental contract. Find the risky clauses and rewrite them fairly.
+1413|Студенты видят эти сведения на странице компании и в рекомендациях.|Students see this on the company page and in recommendations.
+1414|Знакомство, реальный кейс и самостоятельный проект: каждую работу оценивает ментор.|An introduction, a real case and an independent project: a mentor grades every piece of work.
+1415|Рассчитайте дефицит, Выберите способ закрыть дыру, Напишите служебную записку хокиму|Calculate the deficit, Choose how to close the gap, Write a memo to the governor
+1416|Практика в роли помощника в проектах цифровизации рабочих процессов организаций.|An internship as an assistant on projects digitising organisations' work processes.
+1417|Объявления с внешних сайтов даются со ссылкой на тот сайт, и отклик подаётся там же. Объявление может быть уже закрыто: дата указана у каждого.|Postings from external sites come with a link to that site, and you apply there. A posting may have closed: each shows its date.
+1418|Оцените масштаб, Найдите причину, Отчёт об инциденте|Estimate the impact, Find the cause, Incident report
+1419|Напишите план для технического руководителя: поиск причины ошибки, мониторинг, снижение влияния на клиентов и измерение результата.|Write a plan for the technical lead: finding the cause of the bug, monitoring, reducing the impact on customers and measuring the result.
+1420|Заданий нет. «Заполнить по образцу» добавит готовый план на {0#} {0#|неделю|недели|недель} для выбранной сферы: знакомственное письмо, кейс сферы и самостоятельный проект. Потом вы адаптируете его под себя.|No tasks yet. «Fill in from a template» adds a ready {0#}-week plan for the chosen field: an introduction letter, a field case and an independent project. Then you adapt it to your needs.
+1421|Помощь бухгалтеру в учёте товарно-материальных запасов, основных средств и услуг.|Helping the accountant with inventory, fixed assets and services.
+1422|Разрабатывает мобильные приложения для платежей и коммунальных услуг. Каждый квартал берёт стажёров в backend и QA.|Builds mobile apps for payments and utilities. Takes backend and QA interns every quarter.
+1423|Найти ошибку платежа по логам, доказать причину, отчёт об инциденте и техническое решение.|Finding a payment bug in the logs, proving the cause, an incident report and a technical design.
+1424|Вы работаете над реальными проблемами платёжного сервиса: считаете нагрузку запросов, находите ошибку базы данных и пишете документ технического решения.|You work on real problems of a payment service: calculate request load, find a database bug and write a technical decision document.
+1425|Если число транзакций удвоится, а доля ошибок не изменится, что вы будете делать? Объясните на своих цифрах.|If transactions double and the error rate stays the same, what will you do? Explain with your own numbers.
+1426|Составляет бюджет района, следит за исполнением доходов и расходов, готовит анализ местных налогов.|Drafts the district budget, tracks revenue and spending, analyses local taxes.
+1427|Реальные задачи бюджета района: расчёт дефицита, выбор способа его закрыть и своя идея.|Real district budget problems: calculating the deficit, choosing how to close it and your own idea.
+1428|Проблемы района и махалли: детский сад, дорога, вода, рабочие места. Направить ограниченный бюджет туда, где он нужнее всего.|District and neighbourhood problems: a kindergarten, a road, water, jobs. Directing a limited budget where it matters most.
+1429|В районе есть деньги на один новый детский сад. Сравните данные четырёх махаллей, выберите место и обоснуйте решение на совещании у хокима.|The district has money for one new kindergarten. Compare data from four neighbourhoods, choose the site and defend your decision at the governor's meeting.
+1430|Занимается социальными объектами района, проблемами махаллей и инвестиционными проектами.|Works on the district's public facilities, neighbourhood problems and investment projects.
+1431|Объяснение — не менее {0#} символов. Когда время выйдет, написанное отправится само.|The explanation must be at least {0#} characters. When time runs out, what you wrote is sent automatically.
+1432|В объяснении опирайтесь на свои цифры: чётко свяжите причину, расчёт и вывод.|Build your explanation on your own numbers: link cause, calculation and conclusion clearly.
+1433|Объяснение менторы оценивают, не видя имени кандидата, только по шифру.|Mentors grade the explanation without seeing the candidate's name, only a code.
+1434|Три уровня, у каждого свой сертификат. Следующий уровень открывается только по результатам.|Three levels, each with its own certificate. The next level opens only with results.
+1435|Размещайте вакансии и приглашайте лучших на собеседование одной кнопкой.|Post jobs and invite the best to interview with one click.
+1436|Разместите вакансию в Bilga: кандидаты откликаются вместе с результатом программы.|Post your job on Bilga: candidates apply with their programme results.
+1437|Привяжите вакансию к своей программе: те, кто её завершил, будут первыми в списке откликов.|Link the job to your programme: those who finished it appear first among applicants.
+1438|Время ограничено: испытание Pro — {0#} мин, Advanced — {1#} мин.|Time is limited: {0#} minutes for the Pro test, {1#} for Advanced.
+1439|Ответы отправлены после окончания времени, поэтому не учитываются.|The answers were sent after time ran out, so they were not counted.
+1440|Время: {0#} мин. Таймер запускается при нажатии кнопки «Начать» и не останавливается.|Time: {0#} minutes. The timer starts when you press start and does not stop.
+1441|Программа практики на основе ваших задач: готовится вместе с командой Bilga|An internship programme based on your tasks, prepared together with the Bilga team
+1442|Задачи даёт ваша компания, команда Bilga помогает оформить их в программу. Перед публикацией программа проверяется.|Your company provides the tasks; the Bilga team helps turn them into a programme. It is reviewed before publishing.
+1443|Начальная позиция по разработке мобильных приложений в международной IT-компании. Можно работать удалённо.|An entry-level mobile development role at an international IT company. Remote work possible.
+1444|Программа для молодых специалистов международной компании: стажировка по планированию спроса и работе с цепочкой поставок.|An international company's young professionals programme: an internship in demand planning and the supply chain.
+1445|Если доля перешедших к покупке снизится на {0#} п. п., продолжите ли вы рекламу? Объясните на своих цифрах.|If the conversion rate falls by {0#} percentage points, would you keep the ads running? Explain with your own numbers.
+1446|Найдите опасные пункты, Перепишите пункт о залоге, Напишите три правки|Find the risky clauses, Rewrite the deposit clause, Write three fixes
+1447|Какой будет долговая нагрузка с новым кредитом (все платежи к доходу), в процентах?|What will the debt load be with the new loan (all payments to income), in percent?
+1448|Тренируйте расчёты в новой ситуации: решайте кейсы этого направления на время.|Practise calculating in new situations: do cases in this field against the clock.
+1449|Чтобы добавить сотрудника, запросите у команды платформы дополнительный код доступа.|To add an employee, ask the platform team for an extra access code.
+1450|Земля, вода и урожай: окупится ли технология и как сэкономить воду.|Land, water and harvest: will the technology pay off and how to save water.
+1451|Платформа онлайн-практики для молодёжи: реальные рабочие задачи, оценка ментора и вакансии в одном месте.|An online internship platform for young people: real work tasks, mentor feedback and jobs in one place.
+1452|Письменные ответы в порядке поступления. Студенты видят каждую оценку и ваш комментарий.|Written answers in the order they arrived. Students see every score and your comment.
+1453|Отсортировано по вашему направлению, интересам, курсу и региону.|Sorted by your major, interests, year and region.
+1454|Грузопоток, пограничные посты и таможня: сократить очереди и сохранить безопасность.|Freight flow, border posts and customs: shorter queues without losing security.
+1455|Работа с расчётами и документами в финансовом отделе транспортной компании.|Working with calculations and documents in a haulage company's finance department.
+1456|Практика по планированию грузов, документам и операционным процессам.|An internship in freight planning, documents and operations.
+1457|Трансферт из вышестоящего бюджета сократился. Рассчитайте дефицит бюджета района, выберите способ его закрыть и напишите служебную записку хокиму.|The transfer from the higher-level budget shrank. Calculate the district budget deficit, choose how to close it and write a memo to the governor.
+1458|Точка безубыточности, Выберите цену, Маркетинговый план на первый месяц|Break-even point, Choose a price, First-month marketing plan
+1459|{0#} {0#|расчётный вопрос|расчётных вопроса|расчётных вопросов} и вопрос на объяснение. Цифры только ваши.|{0#} calculation {0#|question|questions} and an explanation question. The numbers are yours alone.
+1460|Карьера на {0#} лет: 3D-район, реальные задачи, испытание совестью.|A {0#}-year career: a 3D district, real problems, a test of conscience.
+1461|Карьера на {0#} лет: 3D-министерство, реальный бюджет, долг и казна.|A {0#}-year career: a 3D ministry, a real budget, debt and the treasury.
+1462|Карьера на {0#} лет: каждый год новый пункт, 3D-кабина, паспорта и база.|A {0#}-year career: a new post every year, a 3D booth, passports and the database.
+1463|{0#}. Каким может быть максимальный ежемесячный платёж по новому кредиту, чтобы не нарушить правило, в млн сумов?|{0#}. What is the highest monthly payment on the new loan that keeps within the rule, in mln soum?
+1464|{0#}. Какой будет долговая нагрузка с новым кредитом (все платежи к доходу), в процентах?|{0#}. What will the debt load be with the new loan (all payments to income), in percent?
+1465|Ментор {0} (учебная компания), «Заключение для кредитного комитета», {1#}%|{0} (training company) mentor, «Memo for the credit committee», {1#}%
+1466|Ментор {0} (учебная компания), «Самостоятельный проект: кредитный продукт для студентов», {1#}%|{0} (training company) mentor, «Independent project: a loan product for students», {1#}%
+1467|Ментор {0} (учебная компания), «Знакомство: мотивационное письмо», {1#}%|{0} (training company) mentor, «Introduction: motivation letter», {1#}%
+1468|Выберите одну реальную проблему в работе {0} и напишите предложение по её решению: проблема, обоснование цифрами, решение, затраты и риски.|Pick one real problem in {0}'s work and write a proposal to solve it: the problem, the numbers behind it, the solution, the cost and the risks.
+1469|Напишите план для руководителя {0}: {1#} канала, распределение бюджета, риски и по какому показателю измерять.|Write a plan for the head of {0}: {1#} channels, the budget split, the risks and the indicator to measure.
+1470|{0} приглашает вас на собеседование на должность «{1}». Контакт: {2}|{0} invites you to an interview for «{1}». Contact: {2}
+1471|{0} заявок. Завершившие подготовительную программу — первыми.|{0} applications. Those who finished the preparation programme come first.
+1472|{0} работ ещё не оценены. Сначала оцените их в разделе «Оценивание»|{0} works are not graded yet. Grade them first in the Grading section
+1473|Создать временный пароль для {0}? Старый пароль перестанет работать.|Create a temporary password for {0}? The old password will stop working.
+1474|Студенты {0} и старше, магистранты и выпускники. Опыт в сфере не нужен: всё необходимое дано в каждом задании.|Students from {0} up, master's students and graduates. No experience needed: everything you need is in each task.
+1475|Шесть частных школ в {0}. Готовит молодых учителей по системе наставничества.|Six private schools in {0}. Trains young teachers through mentoring.
+1476|«Bilga» на древнетюркском означает «мудрый, знающий». А каждая буква — шаг на нашем пути:|“Bilga” means “wise, learned” in Old Turkic. And each letter is a step on our path:
+1477|=|=
+1478|Пост «Гиштку́прик» после ремонта вновь открылся {1#} ноября {0#} года.|The Gʻishtkoʻprik post reopened after renovation on {1#} November {0#}.
+1479|«Самостоятельный проект: кредитный продукт для студентов» отправлен ментору на проверку|«Independent project: a loan product for students» sent to the mentor for review
+1480|=|=
+1481|Выполнил(а) программу практики «{0}» под руководством менторов Bilga.|Completed the «{0}» internship programme under the supervision of Bilga mentors.
+1482|Ваша заявка на программу «{0}» в этот раз не принята. Посмотрите другие программы|Your application to «{0}» was not accepted this time. Have a look at other programmes
+1483|Программа «{0}» завершена: {1}%. Для сертификата нужно было {0#}%|The «{0}» programme is finished: {1}%. A certificate needed {0#}%
+1484|«{0}»: вы прошли отбор Bilga {1}, но места заполнены. Вы в резерве|«{0}»: you passed Bilga {1} selection, but the places are full. You are on the waiting list
+1485|«{0}»: результат вступительного испытания {1} готов. Посмотрите, что улучшить|«{0}»: your {1} entry test result is ready. See what to improve
