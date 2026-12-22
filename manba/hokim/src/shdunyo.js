@@ -10,6 +10,7 @@ import { createGround, createDrive } from "./shfizika.js";
 import { createPatrolCar } from "./shpatrul.js";
 import { createParking } from "./shpark.js";
 import { addStatue } from "./shjoy.js";
+import { cutTo } from "./shdaraxt.js";
 export { QUALITY, KIND };
 
 export async function createWorld({ scene, renderer, q = QUALITY.high, packs, on = {} }) {
@@ -38,7 +39,7 @@ export async function createWorld({ scene, renderer, q = QUALITY.high, packs, on
     W.walkers.update(dt, T, pv); traffic.update(dt, T, pv); fdt = dt; };
   /** draws everything that moves; call once per frame before rendering */
   const drawn = []; W.draw = (cam, dt, t, T) => {
-    S.stream(cam.position.x, cam.position.z, W.budget ?? 4, Math.sin(drive.h) * Math.min(1, Math.abs(drive.u) / 12), Math.cos(drive.h) * Math.min(1, Math.abs(drive.u) / 12)); S.look(cam, T, t); env.follow(cam); drawn.length = 0; for (const c of traffic.cars) drawn.push(c); for (const c of W.extraCars) drawn.push(c); for (const c of W.parking.near(cam.position.x, cam.position.z, ...PARK)) drawn.push(c); if (W.cars) W.cars.update(drawn, cam); if (W.people) W.people.update(dt, cam); };
+    S.stream(cam.position.x, cam.position.z, W.budget ?? 4, Math.sin(drive.h) * Math.min(1, Math.abs(drive.u) / 12), Math.cos(drive.h) * Math.min(1, Math.abs(drive.u) / 12)); S.look(cam, T, t); cutTo(cam, W.focus || null); env.follow(cam); drawn.length = 0; for (const c of traffic.cars) drawn.push(c); for (const c of W.extraCars) drawn.push(c); for (const c of W.parking.near(cam.position.x, cam.position.z, ...PARK)) drawn.push(c); if (W.cars) W.cars.update(drawn, cam); if (W.people) W.people.update(dt, cam); };
   /** patrol cars take their places; before the camera is set */
   W.pose = (dt, t) => { pat.update(drive, dt, t); mate.group.visible = mateP.on; if (mateP.on) { mate.siren = true; mate.update(mateP, dt, t + .3); } };
   W.pv = pv; return W;

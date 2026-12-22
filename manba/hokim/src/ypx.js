@@ -545,6 +545,7 @@ export async function start(host, opts = {}){
     cam.position.copy(camPos); if(up) cam.up.copy(up); else cam.up.set(0, 1, 0); cam.lookAt(camLook); if(opts.test && window.YPG && window.YPG.camAt){ const [a, b, f] = window.YPG.camAt; cam.position.set(...a); cam.lookAt(...b); if(f) fov = f; }
     const w = cv.clientWidth, h = cv.clientHeight, near = inside ? .05 : .25; if(w && h){ const as = w / h; fov = fov * (as < 1 ? (shot ? 1.46 : 1.28) : 1); fovNow = jump || Math.abs(cam.aspect - as) > .001 ? fov : fovNow + (fov - fovNow) * Math.min(1, dt * 5); cam.aspect = as; cam.fov = fovNow; cam.near = near; }
     const ph = shot && !talkEl.hidden ? Math.min(talkEl.offsetHeight, h * .62) * .46 * (shot.lift ?? 1) : 0; lift = jump ? ph : lift + (ph - lift) * Math.min(1, dt * 6); if(lift > 1 && w && h) cam.setViewOffset(w, h, 0, lift, w, h); else if(cam.view && cam.view.enabled) cam.clearViewOffset(); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    W.focus = inside ? null : foot.on && me && !shot ? [me.x, me.y + 1.1, me.z, .9] : shot ? [camLook.x, camLook.y, camLook.z, 1.2] : [car.x, car.y + .8, car.z, 1.75]; // trees and posts do not hide him
   }
 
   // ---------- quality: less detail when frames are slow ----------

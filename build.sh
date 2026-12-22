@@ -13,4 +13,6 @@ cp manba/hokim/dist/vazir.js docs/oyinlar/vazir.js
 cp manba/hokim/dist/chegara.js docs/oyinlar/chegara.js
 cp manba/hokim/dist/taksi.js docs/oyinlar/taksi.js
 cp manba/hokim/dist/ypx.js docs/oyinlar/ypx.js
+rm -f docs/oyinlar/shahar-*.js
+cp manba/hokim/dist/shahar-*.js docs/oyinlar/   # YPX: haqiqiy Toshkent xaritasi, rasmlar va modellar
 echo "Tayyor: docs/ yangilandi"

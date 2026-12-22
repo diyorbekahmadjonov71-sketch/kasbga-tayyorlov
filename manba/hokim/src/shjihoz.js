@@ -1,5 +1,6 @@
 // Ko'cha jihozlari: chiroq ustunlari, svetoforlar (vaqt sanog'i bilan), belgilar, bekatlar, panjaralar. Hammasi nusxali (instanced), faqat yaqindagilari chiziladi.
 import * as THREE from "three";
+import { cutIn } from "./shdaraxt.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { YK } from "./shxarita.js";
 
@@ -66,6 +67,7 @@ class Field {
 }
 export function createFurniture(S, scene) {
   const { M, q, env } = S, sig = (S.signals = createSignals(M)), k = q.name === "high" ? 1 : q.name === "mid" ? .75 : .5, mat = new THREE.MeshLambertMaterial({ vertexColors: true }), F = {}, sheet = signSheet(), o = {};
+  mat.onBeforeCompile = (s) => cutIn(s, false);
   for (const [n, max, R, sh] of [["lamp", 420, 330, 1], ["lamp2", 160, 140, 1], ["sigpole", 120, 200, 1], ["sigarm", 80, 260, 1], ["signpole", 300, 110, 1], ["stop", 24, 220, 1], ["fence", 700, 130, 0], ["bench", 80, 90, 1], ["bin", 80, 80, 0]]) { const g = SHAPES[n](); F[n] = new Field(scene, g, mat, Math.ceil(max * (.4 + .6 * k)), R * k, !!sh && q.hi, 5); }
   // plates of the signs: one quad each side, picture by number
   const pg = new THREE.PlaneGeometry(.7, .7), pm = new THREE.MeshLambertMaterial({ map: sheet, alphaTest: .5 }); pg.setAttribute("aN", new THREE.InstancedBufferAttribute(new Float32Array(400), 1)); pm.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute float aN;").replace("#include <uv_vertex>", "#include <uv_vertex>\n vMapUv=(vec2(uv.x,uv.y)+vec2(mod(aN,8.),3.-floor(aN/8.)))*vec2(.125,.25);"); };
