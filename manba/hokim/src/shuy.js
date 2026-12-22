@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import { createRoom, SEATS as HOME_SEATS } from "./shxona.js";
 import { createPeople } from "./shodam.js";
+import { headlight } from "./shchiroq.js";
 const V = (x, y, z) => new THREE.Vector3(x, y, z), ease = (u) => u * u * (3 - 2 * u), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const LOOK = { wife: ["qiz", 1], husband: ["man", 1], son: ["yigit", .93], girl: ["qizcha", 1], mother: ["opa", 1] }, OUT = V(5.6, 0, 2.6), IN = V(3.8, 0, 2.6);
 
@@ -14,7 +15,7 @@ export async function createHome(renderer, cv, files, data, { lowPower = false }
   const make = (id, kind) => { const p = new P.Odam(type(kind), { k: LOOK[kind] ? LOOK[kind][1] : 1, far: true }), a = { id, p, yaw: 0, want: null, sad: 0, sadT: 0, g: 0, gT: 0, t: Math.random() * 9, state: "idle", path: null }; p.pose = pose(a); A[id] = a; return a; };
   const sit = (a) => { const S = HOME_SEATS[a.seat], p = a.p; p.play("otir", .5); a.state = "seated"; a.sit = 0; const c = p.clip, o = p.old, f = p.f, pz = p.pose; p.clip = "otir"; p.old = null; p.f = 1; p.pose = null; const x = p.x, y = p.y, z = p.z, h = p.h; p.x = p.y = p.z = p.h = 0; const j = p.joint("Hips", V(0, 0, 0)); Object.assign(p, { x, y, z, h, clip: c, old: o, f, pose: pz }); const s = Math.sin(S.ry), k = Math.cos(S.ry); a.from = [x, y, z, h]; a.to = [S.p[0] - (j.x * k + j.z * s), .565 - j.y, S.p[2] - (-j.x * s + j.z * k), S.ry]; };
   const S = {
-    clear() { for (const k in A) { A[k].p.remove(); delete A[k]; } },
+    clear() { headlight(0, -99, 0, 0, 0); for (const k in A) { A[k].p.remove(); delete A[k]; } },
     setActor(id, kind, seat) { if (A[id]) A[id].p.remove(); const a = make(id, kind); a.seat = seat; sit(a); a.sit = 1; [a.p.x, a.p.y, a.p.z, a.p.h] = a.to; a.p.old = null; a.p.clip = "otir"; a.p.f = 1; },
     enter(id, kind, seat) { const a = make(id, kind), q = HOME_SEATS[seat]; a.seat = seat; a.state = "walk"; a.p.x = OUT.x; a.p.z = OUT.z; a.p.h = -Math.PI / 2; a.path = [IN, V(2.2, 0, 2.2), V(q.p[0] - Math.sin(q.ry) * .15, 0, q.p[2] + 1.15), V(q.p[0] + Math.sin(q.ry) * .02, 0, q.p[2] + .5)]; return new Promise((r) => { a.res = r; }); },
     talk(id, on, how) { const a = A[id]; if (!a) return; a.gT = on ? 1 : 0; if (on) a.sadT = how === "sad" ? 1 : 0; }, lookAll(id) { for (const k in A) A[k].want = k === id ? (id === "me" ? null : "me") : id; }, setBottomInset(v) { insetT = v; },

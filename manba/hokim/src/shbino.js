@@ -90,7 +90,7 @@ vec3 wallc(){ gGlass=0.; gLit=vec3(0.); float L=vB.x, sd=vB.y; vec2 dx=dFdx(vU),
     if(L>9.5&&L<10.5){ vec2 o=vec2(floor(h*4.),floor(h2*2.)); t=textureGrad(tF,vec3((o+f)*vec2(.25,.5),L),dx*vec2(.25,.5),dy*vec2(.25,.5)); }
     else { float top=vB.z-1.; float col=mod(id.x+floor(sd*.37),4.); if(L>3.5&&L<4.5||L>6.5) col=floor(h*4.); float row=id.y<.5?0.:id.y>top-.5?3.:1.+floor(h2*2.); if(L<1.5||L>3.5) row=id.y<.5?0.:floor(h2*4.); if(L>10.5){ col=mod(id.x,4.); row=L<11.5?mod(id.y,4.):id.y>top-.5?3.:id.y<.5?0.:1.+mod(id.y,2.); } vec2 o=vec2(col,row); t=textureGrad(tF,vec3((o+f)*.25,L),dx*.25,dy*.25); }
     c=t.rgb; gGlass=t.a; bool sh=L>9.5&&L<10.5; float on=step(1.-uNight*(sh?.92:.52),hash12(id*1.37+sd)); vec3 warm=mix(vec3(1.,.72,.38),vec3(.92,.94,1.),step(.72,h2)); gLit=warm*gGlass*on*uNight*(sh?1.7:1.15)*(.5+.5*h)*(L>3.5&&L<4.5?.5:1.);
-    if(sh) gLit+=c*uNight*.5*step(.72,f.y); if(L>10.5) gLit+=c*uNight*(L>11.5?.20:.09);
+    if(sh) gLit=(c*c*2.5+c*.55+.05)*mix(vec3(1.,.90,.74),vec3(.95,.98,1.),step(.6,h2))*gGlass*on*uNight*(.75+.4*h)+c*uNight*.5*step(.72,f.y); else gLit*=.42+1.5*dot(c,vec3(.3,.59,.11)); if(L>10.5) gLit+=c*uNight*(L>11.5?.20:.09);
   } else if(L<9.5){ vec4 t=textureGrad(tF,vec3(vU,L),dx,dy); c=t.rgb; gGlass=t.a; gLit=vec3(1.,.72,.4)*gGlass*step(.45,hash12(vec2(sd,floor(vU.y*2.))))*uNight; }
   else if(L<20.5) c=vec3(.76,.735,.69)*(.86+n1.r*.24);
   else if(L<21.5){ vec4 q=texture2D(tNz,vW.xz*.03); c=vec3(1.)*(.62+q.g*.3); float ln=smoothstep(.0,.06,abs(fract(vW.x*.33)-.5)); c*=.9+.1*ln; }

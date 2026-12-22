@@ -1,5 +1,6 @@
 // Patrul mashinasi: haqiqiy ko'rinishdagi tana (YPX bo'yog'i bilan), aylanadigan g'ildiraklar, yaltiroq chiroqlar va haydovchi ko'zidan kabina: panel, rul, qo'llar, oyna.
 import * as THREE from "three";
+import { headlight } from "./shchiroq.js";
 import { createCabin, createHands, HINGE } from "./shkabina.js";
 
 export function createPatrolCar(scene, C, env, { hi = true, plate = "01 104 YPX", glow, soft, cabin: withCabin = true } = {}) {
@@ -17,7 +18,6 @@ export function createPatrolCar(scene, C, env, { hi = true, plate = "01 104 YPX"
   const flash = new THREE.PointLight("#3c6cff", 0, 26, 1.6); flash.position.set(0, 2.1, -.1); if (hi && withCabin) g.add(flash);
   const spr = [-1, 1].map((s) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: s < 0 ? "#2f66ff" : "#ff2a1c", transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })); m.position.set(s * .36, 1.53, -.12); m.scale.set(1.5, 1.1, 1); g.add(m); return m; });
   const heads = [-1, 1].map((s) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: "#fff1d6", transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })); m.position.set(s * .66, .7, c.L / 2 - .1); m.scale.set(.9, .9, 1); g.add(m); return m; });
-  const beam = hi && withCabin ? new THREE.SpotLight("#fff0d2", 0, 62, .52, .55, 1.3) : null; if (beam) { beam.position.set(0, .8, c.L / 2 - .3); beam.target.position.set(0, -.6, c.L / 2 + 14); g.add(beam, beam.target); }
 
   // ---- the cabin, drawn only when one looks from inside
   const cabin = withCabin ? createCabin(C, { hi }) : { cab: new THREE.Group(), pivot: new THREE.Group(), update() {}, gauges() {}, setMap() {}, mirrors() {} }, cab = cabin.cab; cab.visible = false; g.add(cab); if (cabin.rc) g.add(cabin.rc); const hands = withCabin ? createHands(C, cabin, { hi }) : { g: new THREE.Group(), update() {} };
@@ -28,7 +28,7 @@ export function createPatrolCar(scene, C, env, { hi = true, plate = "01 104 YPX"
     inside_(on) { S.eyes = on; hands.g.visible = on; cab.visible = on || S.open > .01; sh.visible = !on; for (const q of [...spr, ...heads]) q.visible = !on; },
     update(d, dt, t) { // d: the physics
       g.position.set(d.x, d.y, d.z); g.rotation.set(d.pitch, d.h, d.roll); for (let i = 0; i < 4; i++) { const w = wheels[i]; w.p.position.y = c.R + d.sus[i]; w.p.rotation.set(0, (w.f ? d.steer : 0) + (w.sd < 0 ? Math.PI : 0), 0); w.m.rotation.x = d.spin * w.sd % 6.2832; } cabin.update(d, dt); u.uB.value.z = d.brk > .05 && d.u > -.3 ? 1 : 0;
-      const nt = env.night.value; u.uB.value.w = Math.max(nt, .12); for (const h of heads) h.material.opacity = nt * .9; if (beam) beam.intensity = nt * 170 * (S.dim ?? 1); if (S.siren) { const q = t % .9, b = (q < .08 || (q > .16 && q < .24)) ? 1 : 0, r = (q > .45 && q < .53) || (q > .61 && q < .69) ? 1 : 0; u.uB.value.x = b; u.uB.value.y = r; spr[0].material.opacity = b * (.5 + nt * .5); spr[1].material.opacity = r * (.5 + nt * .5); flash.color.set(r ? "#ff2a1c" : "#2f66ff"); flash.intensity = (b || r) * (14 + nt * 42); } else { u.uB.value.x = u.uB.value.y = 0; spr[0].material.opacity = spr[1].material.opacity = 0; flash.intensity = 0; } if (S.eyes) hands.update(); g.updateMatrixWorld(true); },
+      const nt = env.night.value; u.uB.value.w = Math.max(nt, .12); for (const h of heads) h.material.opacity = nt * .9; if (withCabin) { const f = c.L / 2 - .15; headlight(d.x + Math.sin(d.h) * f, d.y, d.z + Math.cos(d.h) * f, d.h, nt * 14 * (S.dim ?? 1)); } if (S.siren) { const q = t % .9, b = (q < .08 || (q > .16 && q < .24)) ? 1 : 0, r = (q > .45 && q < .53) || (q > .61 && q < .69) ? 1 : 0; u.uB.value.x = b; u.uB.value.y = r; spr[0].material.opacity = b * (.5 + nt * .5); spr[1].material.opacity = r * (.5 + nt * .5); flash.color.set(r ? "#ff2a1c" : "#2f66ff"); flash.intensity = (b || r) * (14 + nt * 42); } else { u.uB.value.x = u.uB.value.y = 0; spr[0].material.opacity = spr[1].material.opacity = 0; flash.intensity = 0; } if (S.eyes) hands.update(); g.updateMatrixWorld(true); },
     mirror(r, sc, dt) { if (S.eyes) cabin.mirrors(r, sc, dt, hide); } };
   return S;
 }

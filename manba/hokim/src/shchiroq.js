@@ -1,11 +1,14 @@
 // Kechki ko'cha chirog'i: fonarlar yorug'ligi kamera atrofidagi kichik rasmga (yuqoridan ko'rinish) yoziladi, hamma sirtlar (yo'l, devor, daraxt, mashina, odam) shu rasmdan yorug'lik oladi.
 import * as THREE from "three";
 const N = 128, SIZE = 320, STEP = SIZE / N, H = 8.6, R = 26, IN = Symbol(), OUT = Symbol();
-const U = { tChiroq: { value: null }, uChiroq: { value: new THREE.Vector4(0, 0, 1 / SIZE, 0) }, uChiroqC: { value: new THREE.Color("#ffd2a0") } };
-const DECL = "\nuniform sampler2D tChiroq; uniform vec4 uChiroq; uniform vec3 uChiroqC;\n";
+const U = { tChiroq: { value: null }, uChiroq: { value: new THREE.Vector4(0, 0, 1 / SIZE, 0) }, uChiroqC: { value: new THREE.Color("#ffd2a0") }, uFara: { value: new THREE.Vector4() }, uFaraK: { value: new THREE.Vector2() } };
+/** headlights of the player's car: front bumper, heading, strength; they light the road evenly far ahead */
+export const headlight = (x, y, z, h, k) => { U.uFara.value.set(x, z, Math.sin(h), Math.cos(h)); U.uFaraK.value.set(k, y); };
+const DECL = "\nuniform sampler2D tChiroq; uniform vec4 uChiroq; uniform vec3 uChiroqC; uniform vec4 uFara; uniform vec2 uFaraK;\n";
 const BODY = `
 #if defined( RE_IndirectDiffuse )
   if (uChiroq.w > .001) { vec3 cwp = cameraPosition - vViewPosition * mat3(viewMatrix); float ce = texture2D(tChiroq, (cwp.xz - uChiroq.xy) * uChiroq.z + .5).r * uChiroq.w, cny = dot(geometryNormal, viewMatrix[1].xyz); irradiance += uChiroqC * ce * (.66 + .34 * cny) * smoothstep(17., 6., cwp.y); }
+  if (uFaraK.x > .001) { vec3 cwp = cameraPosition - vViewPosition * mat3(viewMatrix); vec2 fr = cwp.xz - uFara.xy; float al = dot(fr, uFara.zw); if (al > 0. && al < 80.) { float sd = abs(fr.x * uFara.w - fr.y * uFara.z), wd = 1.5 + al * .19, y = cwp.y - uFaraK.y; vec3 nw = geometryNormal * mat3(viewMatrix); irradiance += vec3(1., .93, .80) * uFaraK.x * smoothstep(.0, 3.5, al) * exp(-al * .030) * smoothstep(80., 40., al) * exp(-pow(sd / wd, 2.6)) * mix(max(0., -dot(nw.xz, uFara.zw)), .66, max(0., nw.y)) * smoothstep(.9 + al * .06, .35 + al * .02, y); } }
 #endif
 `;
 // every lit material of the game gets the lamp light, whatever else its own hook changes
