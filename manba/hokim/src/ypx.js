@@ -289,7 +289,7 @@ export async function start(host, opts = {}){
     } else if(!S.body){ setBody(true); eff({ q: -5 }); toast(t_(UI.camOff), "", "w"); }
     let step = cs, res = null, bribe = 0;
     while(step){
-      mood(w, ""); mood(drv, step === cs ? "talk" : "angry"); const list = mix(step.opts), k = await ask(cs.name === "?" ? "—" : cs.name, step.say, list.map(o => o.t), step.base ? `<div class="doc"><b>${t_(UI.papers)}</b>${esc(t_(step.base))}</div>` : "");
+      mood(w, ""); mood(drv, step === cs ? "talk" : "angry"); const list = mix(step.opts), k = await ask(cs.name === "?" ? "—" : cs.name, S.ayol && step.sayF ? step.sayF : step.say, list.map(o => o.t), step.base ? `<div class="doc"><b>${t_(UI.papers)}</b>${esc(t_(step.base))}</div>` : "");
       const op = list[k]; res = op; const out = eff(op.d); if(op.f){ D.reps.push(op.f); } if(op.bribe){ bribe = 1; S.bribe++; }
       mood(w, "talk"); mood(drv, (op.d.i || 0) < -3 ? "angry" : ""); await ask("", op.r, [UI.next], chips(out, op.f)); step = op.next ? { ...op.next } : null;
     }
@@ -613,7 +613,7 @@ export async function start(host, opts = {}){
   }
 
   // small pictures of the inspector for the top bar and the choice at the start
-  function portrait(type){ const w = 256, y = 420, p = new P(type, { x: car.x, y, z: car.z, h: .28, far: true, clip: "tur", t: .3, sh: false }), c = new THREE.PerspectiveCamera(24, 1, .1, 900), hy = p.joint("Head").y, a = cam.aspect; W.setTime(11); c.position.set(car.x + .16, hy + .16, car.z + 1.22); c.lookAt(car.x, hy + .115, car.z); c.updateMatrixWorld(); W.S.env.follow(c); people.update(0, c); W.S.light(car.x, car.z); const s = renderer.getSize(new THREE.Vector2()), r = renderer.getPixelRatio(), sh = renderer.shadowMap.enabled; renderer.shadowMap.enabled = false; renderer.setPixelRatio(1); renderer.setSize(w, w, false); renderer.render(scene, c); const u = cv.toDataURL("image/jpeg", .85); p.remove(); renderer.shadowMap.enabled = sh; renderer.setPixelRatio(r); renderer.setSize(s.x, s.y, false); lightH = -1; void a; return u; }
+  function portrait(type){ const w = 256, y = 420, p = new P(type, { x: car.x, y, z: car.z, h: .28, far: true, clip: "tur", t: .3, sh: false }), c = new THREE.PerspectiveCamera(18.5, 1, .1, 900), a = cam.aspect; p.pose = t => { t.aim("neck", 0, 1, .16, 1); t.aim("Head", 0, 1, type === "ypxf" ? .05 : .10, 1); }; const hy = p.joint("Head").y; W.setTime(11); c.position.set(car.x + .30, hy + .04, car.z + 1.24); c.lookAt(car.x + .012, hy + .10, car.z); c.updateMatrixWorld(); W.S.env.follow(c); people.update(0, c); W.S.light(car.x, car.z); const s = renderer.getSize(new THREE.Vector2()), r = renderer.getPixelRatio(), sh = renderer.shadowMap.enabled; renderer.shadowMap.enabled = false; renderer.setPixelRatio(1); renderer.setSize(w, w, false); renderer.render(scene, c); const u = cv.toDataURL("image/jpeg", .85); p.remove(); renderer.shadowMap.enabled = sh; renderer.setPixelRatio(r); renderer.setSize(s.x, s.y, false); lightH = -1; void a; return u; }
   async function setup(){
     const pm = portrait("ypx"), pf = portrait("ypxf"); newDay(); running = true; busy = true; D.gap = 1e9; W.pose(.01, 0); { const a = side(4.6, 1.5, 5.2); setShot(a, side(0, .9, 0), 44); cut = true; } radio(UI.wait, UI.patrol); prog(1);
     if(opts.test) window.YPG = { sim(sec, inp = {}, fps = 30){ Object.assign(keys, inp); for(let k = 0; k < Math.round(sec * fps); k++){ step(1 / fps, simT + 1 / fps); if(people && k % 3 === 0) people.update(3 / fps, cam); } for(const k of Object.keys(inp)) keys[k] = false; if(D && running) navigate(sec); },
