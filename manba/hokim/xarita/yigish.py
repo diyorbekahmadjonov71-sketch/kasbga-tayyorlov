@@ -25,10 +25,12 @@ def order(i, *A):
 def mesh(pk, p, n, u, i, S, extra=()):
     i, (p, n, u, *ex) = order(i, p, n, u, *extra); e = delta(np.round(p/S*4095).astype(np.int16).reshape(-1), 3).reshape(-1, 3).T.reshape(-1).view(np.uint8); pk.add(e[0::2].copy()); pk.add(e[1::2].copy())      # low and high bytes apart
     pk.add(delta(np.round(n*31).astype(np.int8).reshape(-1), 3).reshape(-1, 3).T.reshape(-1).copy()); e = delta(np.round(np.clip(u, 0, 1)*2047).astype(np.uint16).reshape(-1), 2).reshape(-1, 2).T.reshape(-1).copy().view(np.uint8); pk.add(e[0::2].copy()); pk.add(e[1::2].copy()); e = delta(i.astype(np.uint16), 1).view(np.uint8); pk.add(e[0::2].copy()); pk.add(e[1::2].copy()); [pk.add(e) for e in ex]; return [len(p), len(i)]
-def tex(f, out, z, q, ref=None):
-    """the empty places between the pieces take the nearest colour: smaller file and no dark seams from afar"""
+def tex(f, out, z, q, ref=None, uv=None):
+    """the empty places between the pieces take the nearest colour: smaller file and no dark seams from afar; uv=(coordinates, triangles): the pieces are known exactly, so black hair is not taken for an empty place"""
     import cv2
-    a = cv2.imread(f); m = ((cv2.imread(ref or f)).sum(2) > 9).astype(np.uint8); m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)); _, lb = cv2.distanceTransformWithLabels(1-m, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); y, x = np.nonzero(m); lut = np.zeros((lb.max()+1, 3), np.uint8); lut[lb[y, x]] = a[y, x]; b = lut[lb]; b = np.where(m[..., None] > 0, a, cv2.GaussianBlur(b, (0, 0), 6))
+    a = cv2.imread(f); m = ((cv2.imread(ref or f)).sum(2) > 9).astype(np.uint8); m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+    if uv is not None: h, w = a.shape[:2]; t = np.round(np.stack([uv[0][:, 0]*w-.5, (1-uv[0][:, 1])*h-.5], 1)*16).astype(np.int32)[uv[1].reshape(-1, 3)]; m[:] = 0; [cv2.fillConvexPoly(m, k, 1, cv2.LINE_8, 4) for k in t]
+    _, lb = cv2.distanceTransformWithLabels(1-m, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); y, x = np.nonzero(m); lut = np.zeros((lb.max()+1, 3), np.uint8); lut[lb[y, x]] = a[y, x]; b = lut[lb]; b = np.where(m[..., None] > 0, a, cv2.GaussianBlur(b, (0, 0), 6))
     b = cv2.resize(b, (z, z), interpolation=cv2.INTER_AREA); Image.fromarray(b[..., ::-1]).save(out, quality=q, method=6); return os.path.getsize(out)
 # ---- cars in the traffic
 if "mashina" in ALL:
@@ -62,7 +64,7 @@ for PART in [q for q in ("odam", "shifokor") if q in ALL]:
             for b in range(4): np.add.at(M, (np.arange(len(p)), wj[ii[:, a], b]), w[:, a]*ww[ii[:, a], b])
         top = np.argsort(-M, 1)[:, :4]; tw = np.take_along_axis(M, top, 1); tw[:, 3] = 0; tw = tw/tw.sum(1, keepdims=True); q8 = np.round(tw*15).astype(int)*17; q8[:, 0] += 255-q8.sum(1); top[q8 == 0] = 0
         S = float(np.abs(p).max()*1.02); cnt = mesh(pk, p, d["bn"], d["bu"], d["bi"], S, tuple(x[:, e].astype(np.uint8).copy() for x in (top, q8) for e in range(3))); pk.add(np.concatenate([T, Q], 1).astype(np.float32)); pk.h.append(dict(name=n, S=round(S, 4), h=round(h, 3), n=cnt)); print(n, "far", round(float(dd[:, 0].max()), 3))
-        tot += tex(f"{P}/{n}_c.png", f"{O}/o_{n}.webp", 768, 52)
+        tot += tex(f"{P}/{n}_c.png", f"{O}/o_{n}.webp", 768, 80 if PART == "shifokor" else 52, uv=(d["bu"], d["bi"]) if PART == "shifokor" else None)
         if clip:
             a = j["animations"][0]; ch = {(N[q["target"]["node"]]["name"], q["target"]["path"]): a["samplers"][q["sampler"]] for q in a["channels"]}; dur = max(j["accessors"][q["input"]]["max"][0] for q in a["samplers"]); fps = 20 if clip in WALK else 15 if clip in ONCE else 10; nf = int(round(dur*fps))+1; ts = np.linspace(0, dur, nf); R = np.zeros((nf, 24, 4)); H = np.zeros((nf, 3))
             for k, b in enumerate(names):

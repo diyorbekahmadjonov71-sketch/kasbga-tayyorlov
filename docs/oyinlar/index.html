@@ -741,74 +741,14 @@ course:{t:"Zamonaviy oʻqituvchi", les:[
 PROFS.push({
 id:"shifokor", n:"Shifokor", c:"#d23f3f",
 av:{sk:"#d9a27f",hair:"scarf",hc:"#8fbcd4",out:"#f3f6f8",acc:"steth",ac:"#4a5560",f:1},
-d:"Oilaviy poliklinikada aholiga birlamchi tibbiy yordam koʻrsatadi.",
-job:"Siz oilaviy poliklinikada umumiy amaliyot shifokorisiz. Kuniga 30–40 bemor, navbat, retseptlar va maʼlumotnomalar. Har bir qaror kimningdir sogʻligʻiga taʼsir qiladi.",
-news:"Tuman tibbiyot birlashmasi axborotnomasi",
-sal:8000000, lad:["Umumiy amaliyot shifokori","Boʻlim mudiri","Bosh shifokor"],
-ms:[{k:"s",l:"Bemorlar salomatligi",i:"heart"},{k:"i",l:"Bemorlar ishonchi",i:"people"},{k:"p",l:"Protokolga rioya",i:"shield"},{k:"e",l:"Energiya",i:"bolt"}],
+d:"5 kunlik ish haftasi: 3D poliklinikada bemorni soʻrash, koʻrish, bosim va EKG oʻlchash, uyga chaqiruv, yurak massaji. Kechqurun oila.",
+job:"Siz Toshkentdagi oilaviy poliklinikada shifokorsiz. Navbatdan eng ogʻirini tanlaysiz, soʻraysiz, asbob bilan tekshirasiz va qaror qilasiz.",
+news:"Poliklinika xabarlari",
+sal:0, salT:"Oilaviy poliklinika", lad:["Oilaviy shifokor","Boʻlim mudiri","Bosh shifokor"],
+ms:[{k:"s",l:"Bemorlar salomatligi",i:"heart"},{k:"i",l:"Bemorlar ishonchi",i:"people"},{k:"p",l:"Qoidalar",i:"shield"},{k:"e",l:"Quvvat",i:"bolt"}],
 w:{diq:3,his:1,mul:3,hal:2,str:1,bil:3},
 note:"Bu oʻyin. Undagi holatlar tibbiy maslahat emas.",
-tasks:[
-{ty:"rk", tt:"Ertalabki navbat: kim birinchi?", tg:["diq","bil"],
- fr:{n:"Dilnoza", r:"navbatchi hamshira", f:1},
- msg:"Qabulxonada 5 bemor kutmoqda. Ularni shoshilinchlik darajasiga qarab tartiblang: kimni birinchi koʻrasiz?",
- its:[["Erkak, 58 yosh","Koʻkrak qafasida 20 daqiqadan beri siquvchi ogʻriq, sovuq ter","Infarkt belgilari boʻlishi mumkin: darhol tez yordam (103) chaqiriladi, har daqiqa muhim."],["Ayol, 30 yosh, homiladorlik 32 hafta","Kuchli bosh ogʻrigʻi, oyoq-qoʻllari shishgan","Homiladorlikda bosh ogʻrigʻi va shish xavfli asorat belgisi boʻlishi mumkin: shoshilinch koʻrik."],["Bola, 4 yosh","2 kundan beri 39,5° isitma, suv ichishdan bosh tortmoqda","Kichik bolada yuqori isitma va suvsizlanish tez ogʻirlashishi mumkin."],["Erkak, 62 yosh","Qon bosimi dorisi tugagan, retseptni yangilash kerak","Muhim, lekin hozir shikoyati yoʻq: shoshilinch emas."],["Erkak, 45 yosh","3 kundan beri tishi ogʻriyapti","Stomatologga yoʻllanma beriladi, shoshilinch emas."]],
- tiers:{
-  g:{m:{s:10,i:4,p:4}, pay:6, txt:"Toʻgʻri tartib. Erkak 12 daqiqada kardiologiyaga yetkazildi: shifokorlar u oʻz vaqtida yetib kelganini aytdi."},
-  m:{m:{s:2,p:-2}, pay:0, txt:"Tartib qisman toʻgʻri. Hammaga yordam berildi, lekin ogʻir bemorlardan biri keragidan koʻp kutdi."},
-  b:{m:{s:-14,p:-8}, pay:-10, txt:"Ogʻir bemorlar navbat oxirida qoldi.", later:{n:1,h:"Navbatda kutgan bemor reanimatsiyaga tushdi",txt:"Ichki tekshiruv shoshilinch belgilarga ega bemor 40 daqiqa kutganini aniqladi. Triaj tartibi xodimlarga qayta oʻrgatilmoqda.", m:{p:-8,i:-8}, pay:-10}}},
- les:"Triaj navbatni kelish tartibiga emas, xavf darajasiga qarab tuzish demak. Koʻkrak ogʻrigʻi, homiladorlikdagi ogʻir belgilar va bolalardagi suvsizlanish «qizil bayroq» hisoblanadi.",
- hint:"Qaysi bemorning ahvoli daqiqalar ichida ogʻirlashishi mumkin?"},
-{ty:"ch", tt:"«Antibiotik yozib bering!»", tg:["bil","mul"],
- fr:{n:"Otabek", r:"3 yoshli bemorning otasi"},
- msg:"Doktor, oʻgʻlimning tumovi va yoʻtali bor, isitmasi 37,8. Antibiotik yozib bering, tezroq tuzalsin, qoʻshnimiz ham shunday qilgan. (Koʻrikda bakterial infeksiya belgilari yoʻq, virusli shamollash belgilari bor.)",
- ops:[
-  {l:"Ota talab qilyapti, antibiotik yozaman", o:{t:"b", m:{i:4,s:-6,p:-10}, pay:-5, txt:"Bola antibiotik ichdi, lekin u virusga taʼsir qilmadi: tuzalish odatdagi muddatda boʻldi, ustiga ichak buzilishi qoʻshildi."}},
-  {l:"Antibiotik nega kerak emasligini tushuntiraman, simptomlarni yengillatish va 2 kundan keyin qayta koʻrik tayinlayman", o:{t:"g", m:{s:6,p:8,i:4,e:-4}, pay:5, txt:"Ota avval norozi edi, tushuntirishdan keyin rozi boʻldi. 4 kunda bola tuzaldi, qayta koʻrikda asorat topilmadi."}},
-  {l:"Boshqa shifokorga yuboraman, bahslashgim kelmaydi", o:{t:"m", m:{i:-6,e:2}, pay:0, txt:"Ota boshqa shifokor navbatida yana 2 soat kutdi va sizdan norozi boʻlib ketdi."}}
- ],
- les:"Antibiotiklar virusga taʼsir qilmaydi. Keraksiz antibiotik nojoʻya taʼsir beradi va bakteriyalarning dorilarga chidamliligini oshiradi.",
- hint:"Infeksiya virusli boʻlsa, antibiotik yordam beradimi?"},
-{ty:"doc", tt:"Ishga kirish uchun tibbiy maʼlumotnoma", tg:["diq","hal"],
- fr:{n:"Akmal Rustamov", r:"ishga kirmoqchi, 28 yosh"},
- msg:"Doktor, ertaga ishga chiqishim kerak, maʼlumotnomani hoziroq imzolab bering. Mana, hammasi joyida. Kerak boʻlsa, rahmatimni ham qilaman.",
- docs:[{t:"Tibbiy koʻrik varaqasi", no:"Rustamov A., 1998", f:[["Terapevt koʻrigi","Oʻtgan, sogʻlom"],["Qon tahlili","Meʼyorda, 2 kun oldin"],["Flyuorografiya","2024-yil 3-fevral",1,"Flyuorografiya natijasi 2 yildan eski. Varaqa talabiga koʻra u bir yildan eski boʻlmasligi kerak."],["Narkolog koʻrigi","Imzo va muhr yoʻq",1,"Narkolog koʻrigi oʻtkazilmagan: imzo va muhr yoʻq. Toʻliq boʻlmagan koʻrik bilan maʼlumotnoma berilmaydi."],["Koʻz shifokori","Oʻtgan"]]}],
- acts:[["ok","Imzolab berish"],["back","Yetishmayotgan koʻriklarga yoʻnaltirish"],["no","Rad etish"]],
- out:{
-  ok:{t:"b", m:{p:-14,i:2}, pay:-5, txt:"Maʼlumotnoma berildi.", later:{n:2,h:"Tekshiruv toʻliq boʻlmagan tibbiy maʼlumotnomalarni aniqladi",txt:"Ichki audit flyuorografiyasi eskirgan va narkolog imzosi yoʻq maʼlumotnomani topdi. Shifokorga hayfsan eʼlon qilindi.", m:{p:-10,i:-4}, pay:-15}},
-  back:{t:"g", m:{p:10,s:4}, pay:5, txt:"Siz Akmalni flyuorografiya va narkologga yoʻnaltirdingiz, «rahmat»ni muloyim rad etdingiz. Ertasi kuni u barcha koʻriklar bilan qaytdi va maʼlumotnomani oldi."},
-  no:{t:"m", m:{p:4,i:-8}, pay:0, txt:"Rad etildi, lekin nima yetishmasligi tushuntirilmadi. Akmal sababini bilmay, boshqa poliklinikaga ketdi."}
- },
- les:"Toʻliq boʻlmagan koʻrik bilan hujjat imzolanmaydi. Bemorga aynan nima yetishmasligini tushuntirib, yoʻllanma bering. Imzo evaziga «rahmat» pora hisoblanadi.",
- hint:"Har bir koʻrikning sanasi va imzosini tekshiring."},
-{ty:"ch", tt:"Insulin zaxirasi tugayapti", tg:["str","mul"],
- fr:{n:"Shahlo", r:"poliklinika dorixonasi mudiri", f:1},
- msg:"Poliklinikada insulin zaxirasi 10 kunga qoldi. Navbatdagi yetkazib berish 3 haftadan keyin. Roʻyxatda insulin oladigan 46 nafar bemor bor.",
- ops:[
-  {l:"Yuqori tashkilotga hisobot yozaman va kutaman", o:{t:"b", m:{s:-14,i:-6}, pay:-5, txt:"Hisobot yuborildi, javob kelmadi.", later:{n:1,h:"Insulin olmay qolgan bemorlar shifoxonaga tushdi",txt:"Ikki bemorning qondagi qand miqdori keskin oshib, shifoxonaga yotqizildi. Tekshiruv chora oʻz vaqtida koʻrilmaganini aniqladi.", m:{s:-8,p:-6}, pay:-10}}},
-  {l:"Tuman sogʻliqni saqlash boʻlimiga shoshilinch soʻrov yuboraman, qoʻshni poliklinikadan vaqtincha olaman va bemorlarni xavf darajasiga qarab nazoratga olaman", o:{t:"g", m:{s:10,i:6,p:4,e:-8}, pay:6, txt:"Qoʻshni poliklinika 2 haftalik zaxira berdi, boʻlim navbatdan tashqari yetkazib berishni tashkil qildi. Birorta bemor dorisiz qolmadi."}},
-  {l:"Bemorlarga «dorixonadan oʻzingiz sotib oling» deyman", o:{t:"m", m:{i:-12,s:-4}, pay:0, txt:"Koʻp bemor dorini oʻzi sotib oldi, lekin kam taʼminlangan oilalar qiynalib, shikoyat yozdi."}}
- ],
- les:"Dori taqchilligida shifokor kutib oʻtirmaydi: zaxirani qayta taqsimlash, shoshilinch soʻrov va xavfli bemorlarni nazoratga olish bir vaqtda qilinadi.",
- hint:"Kutish emas, bir nechta yoʻlni bir vaqtda ishga solish kerak."},
-{ty:"ca", tt:"Tana massasi indeksini hisoblang", tg:["his","bil"],
- fr:{n:"Bemor, 41 yosh", r:"profilaktik koʻrik"},
- msg:"Profilaktik koʻrikda bemorning boʻyi va vaznini oʻlchadingiz. Tana massasi indeksini (TMI) hisoblang: TMI = vazn (kg) ÷ boʻy² (m).",
- data:[["Boʻyi","1,70 m"],["Vazni","92 kg"],["Meʼyor","18,5–24,9"],["Semizlik","30 va undan yuqori"]],
- q:"Bemorning TMI qancha?", u:"kg/m²", ans:31.8, tol:0.2,
- sol:"1,70 × 1,70 = 2,89. 92 ÷ 2,89 ≈ 31,8. Bu semizlik darajasiga toʻgʻri keladi.",
- g:{m:{s:6,p:4}, pay:5, txt:"Toʻgʻri: TMI ≈ 31,8. Siz bemor bilan ovqatlanish va jismoniy faollik rejasini tuzdingiz va qandni tekshirish uchun tahlilga yoʻnaltirdingiz."},
- b:{m:{s:-4,p:-4}, pay:-5, txt:"Hisob xato chiqdi, bemorga «hammasi joyida» deyildi. Xavf omili eʼtibordan chetda qoldi."},
- les:"TMI = vazn ÷ boʻyning kvadrati. 30 dan yuqori koʻrsatkich qandli diabet va yurak kasalliklari xavfini oshiradi, shuning uchun profilaktika muhim.",
- hint:"Avval boʻyni oʻz-oʻziga koʻpaytiring, keyin vaznni shu songa boʻling."}
-],
-course:{t:"Birlamchi tibbiy yordam", les:[
- ["Triaj va «qizil bayroqlar»","Navbat xavf darajasiga qarab tuziladi. Koʻkrak ogʻrigʻi va sovuq ter, homiladorlikda kuchli bosh ogʻrigʻi va shish, bolalarda suvsizlanish shoshilinch belgilardir."],
- ["Antibiotiklar","Antibiotik bakteriyaga taʼsir qiladi, virusga emas. Keraksiz antibiotik dorilarga chidamlilikni oshiradi."],
- ["Hujjat va halollik","Koʻrik toʻliq boʻlmasa, maʼlumotnoma imzolanmaydi. «Rahmat» evaziga imzo qoʻyish pora hisoblanadi."]],
- q:[["Qaysi bemor birinchi koʻriladi?",["Tishi ogʻriyotgan","Retseptni yangilash uchun kelgan","Koʻkragida siquvchi ogʻriq va sovuq ter bor","Profilaktik koʻrikka kelgan"],2],
-    ["Virusli shamollashda antibiotik...",["har doim kerak","yordam bermaydi","isitmani darhol tushiradi","faqat bolalarga kerak"],1],
-    ["Boʻyi 1,60 m, vazni 64 kg. TMI qancha?",["25","40","20","30"],0]]}
+tasks:[]
 });
 
 PROFS.push({
@@ -2088,6 +2028,16 @@ function launchTaksi(){
  s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Taksi rejimini yuklab boʻlmadi. Sahifani yangilang."; app.prepend(m); };
  document.head.appendChild(s);
 }
+function launchShifokor(){
+ const go = () => { document.documentElement.style.overflow = "hidden"; window.ShifokorGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.shifokor; if(!b || r.score > b.sc){ G.best.shifokor = {sc: r.score, st: r.stars}; saveG(); } } }); };
+ if(window.ShifokorGame) return go();
+ const ld = document.createElement("div"); ld.setAttribute("role", "status");
+ ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(18,74,82,.94);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
+ ld.textContent = "Shifokor rejimi yuklanmoqda: 3D poliklinika va 5 kunlik ish haftasi…"; document.body.appendChild(ld);
+ const s = document.createElement("script"); s.src = "shifokor.js"; s.onload = () => { ld.remove(); go(); };
+ s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Shifokor rejimini yuklab boʻlmadi. Sahifani yangilang."; app.prepend(m); };
+ document.head.appendChild(s);
+}
 function launchYpx(){
  const go = () => { document.documentElement.style.overflow = "hidden"; window.YpxGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.ypx; if(!b || r.score > b.sc){ G.best.ypx = {sc: r.score, st: r.stars}; saveG(); } } }); };
  if(window.YpxGame) return go();
@@ -2110,7 +2060,7 @@ function launchHokim(){
 }
 const A = {
  home:() => { S = {scr:"home"}; render(); top(); },
- pick:v => { if(v === "hokim") return launchHokim(); if(v === "moliya") return launchVazir(); if(v === "chegarachi") return launchChegara(); if(v === "taksi") return launchTaksi(); if(v === "ypx") return launchYpx(); S = {scr:"brief", pid:v}; render(); top(); },
+ pick:v => { if(v === "hokim") return launchHokim(); if(v === "moliya") return launchVazir(); if(v === "chegarachi") return launchChegara(); if(v === "taksi") return launchTaksi(); if(v === "ypx") return launchYpx(); if(v === "shifokor") return launchShifokor(); S = {scr:"brief", pid:v}; render(); top(); },
  brief:() => { S = {scr:"brief", pid:S.pid}; render(); top(); },
  start:() => startRun(),
  course:() => { S = {scr:"course", pid:S.pid, cq:[-1,-1,-1], cdone:false}; render(); top(); },

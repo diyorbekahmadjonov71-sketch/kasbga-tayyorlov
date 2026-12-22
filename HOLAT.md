@@ -1,6 +1,6 @@
 # Loyiha holati va o'yinlar bo'yicha topshirish
 
-Holat: 2026-yil 22-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar dizaynini tuzatadi va 2D kasblarni 3D qiladi. Avval `CLAUDE.md` ni o'qing (qoidalar), keyin shu faylni.
+Holat: 2026-yil 23-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar dizaynini tuzatadi va 2D kasblarni 3D qiladi. Avval `CLAUDE.md` ni o'qing (qoidalar), keyin shu faylni.
 
 ## Nima tayyor
 
@@ -15,15 +15,16 @@ Holat: 2026-yil 22-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar di
 | Chegarachi (`chegarachi`) | 3D, «Chegarachi: 5 yil» | `cgame.js`, `checkpoint.js`, `cdata.js`, hikoya `cstory/` |
 | Taksi haydovchisi (`taksi`) | 3D, haqiqiy Toshkent markazi (YPX shahri), Chevrolet Cobalt, «5 kunlik ish haftasi», uch tilda | `taksi.js`, `taksidata.js`, `shtaksi.js` va shahar `sh*.js`; fayllari `docs/oyinlar/taksi.js` va `shahar-*.js` |
 | YPX xodimi (`ypx`) | 3D, haqiqiy Toshkent markazi, «5 kunlik smena», uch tilda | `ypx.js`, `ypxdata.js`, `ypxhome.js` va shahar: `sh*.js` (quyida «YPX o'yini» bo'limida); fayllari `docs/oyinlar/ypx.js` va `shahar-*.js` |
-| Ta'lim vaziri, O'qituvchi, Shifokor, Soliq inspektori, Bank kredit mutaxassisi, Tadbirkor | 2D: hujjat va vaziyat bo'yicha vazifalar | `manba/kasb-sinovi`: vazifalar `d1.js`–`d3.js` (`PROFS`), sahnalar `scenes.js`, `sc.js`, dvigatel `engine.js`, sahifa `src.html` |
+| Shifokor (`shifokor`) | 3D poliklinika va mahalla uyi, «5 kunlik ish haftasi», uch tilda | `shifokor.js`, `shifdata.js`, `shifdata2.js`, `shifhome.js` va boshqalar (quyida «Shifokor o'yini» bo'limida); fayllari `docs/oyinlar/shifokor*.js`, `shahar-odam.js`, `shahar-uy.js` |
+| Ta'lim vaziri, O'qituvchi, Soliq inspektori, Bank kredit mutaxassisi, Tadbirkor | 2D: hujjat va vaziyat bo'yicha vazifalar | `manba/kasb-sinovi`: vazifalar `d1.js`–`d3.js` (`PROFS`), sahnalar `scenes.js`, `sc.js`, dvigatel `engine.js`, sahifa `src.html` |
 
-Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yxatdan olib tashlandi, boshqa yangi kasb qo'shilmaydi. Hokim o'yinidagi avtobus va piyodalar 3-pull requestda tuzatilgan. YPX haqiqiy Toshkentga 8-pull requestda ko'chirilgan (4-sini ham o'z ichiga oladi). Taksi o'yinini shu Toshkent shahriga foydalanuvchi qarori bilan (2026-yil 22-dekabr) 1-akkaunt ko'chirdi: branch `oyin/taksi-toshkent`, 9-pull request, mashina Chevrolet Cobalt. Eski katakli shahar (`tkcity.js`, `tkcar.js`, `tkgrid.js`, `tktraffic.js`, `tkdata.js`) va uning testlari olib tashlandi. Pull request `main` ga qo'shilguncha 2-akkaunt taksi fayllariga (`taksi.js`, `taksidata.js`, `shtaksi.js`, `build-taksi.mjs`, `test/tk/`) tegmasin, umumiy shahar fayllarini o'zgartirsa, avval foydalanuvchiga aytsin. Keyingi ish (2-akkaunt): qolgan 2D kasblarni bittadan 3D qilish, avval Shifokor (har biri alohida branch va pull request).
+Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yxatdan olib tashlandi, boshqa yangi kasb qo'shilmaydi. Hokim o'yinidagi avtobus va piyodalar 3-pull requestda tuzatilgan. YPX haqiqiy Toshkentga 8-pull requestda ko'chirilgan (4-sini ham o'z ichiga oladi). Taksi o'yinini shu Toshkent shahriga foydalanuvchi qarori bilan (2026-yil 22-dekabr) 1-akkaunt ko'chirdi: branch `oyin/taksi-toshkent`, 9-pull request, mashina Chevrolet Cobalt. Eski katakli shahar (`tkcity.js`, `tkcar.js`, `tkgrid.js`, `tktraffic.js`, `tkdata.js`) va uning testlari olib tashlandi. 9-pull request 2026-yil 22-dekabrda `main` ga qo'shildi. Shifokor 3D qilindi (branch `oyin/shifokor`). Keyingi ish (2-akkaunt): qolgan beshta 2D kasbni bittadan 3D qilish (har biri alohida branch va pull request).
 
 3D fayllarning hammasi `manba/hokim/src/` da.
 
 ## 3D qanday ishlaydi
 
-- three.js 0.170. Har bir 3D o'yin esbuild bilan bitta IIFE faylga yig'iladi va `window` ga bitta obyekt chiqaradi: `HokimGame`, `VazirGame`, `ChegaraGame` (`build.mjs`), `TaksiGame` (`build-taksi.mjs`), `YpxGame` (`build-ypx.mjs`).
+- three.js 0.170. Har bir 3D o'yin esbuild bilan bitta IIFE faylga yig'iladi va `window` ga bitta obyekt chiqaradi: `HokimGame`, `VazirGame`, `ChegaraGame` (`build.mjs`), `TaksiGame` (`build-taksi.mjs`), `YpxGame` (`build-ypx.mjs`), `ShifokorGame` (`build-shifokor.mjs`).
 - Menyuda karta bosilganda `engine.js` dagi `launchHokim`, `launchVazir`, `launchChegara` yoki `launchTaksi` faylni yuklaydi va `X.start(document.body, { onExit, onFinish })` ni chaqiradi. `onFinish({ score, stars })` natijani menyudagi profilga yozadi.
 - Bilga'dan to'g'ridan-to'g'ri ochish: `oyinlar/index.html#p&kasb=<id>` (`engine.js` dagi `deepLink`).
 - Umumiy qismlar: `people.js` (odamlar: o'zbek kiyimlari, yurish, o'tirish), `cars.js` (mashinalar), `kit.js` va uning yengil nusxasi `tkkit.js` (materiallar, matn teksturalari, geometriyani birlashtirish), `voice.js` (ovoz), `style.css` (o'yin interfeysi, `hk-` klasslari).
@@ -34,7 +35,7 @@ Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yx
 
 ## 2D kasbni 3D qilish: tavsiya etilgan yo'l
 
-1. Namuna sifatida taksi yoki YPX o'yinini oling: ikkalasi ham haqiqiy Toshkent shahri (`shdunyo.js`) ustida qurilgan, taksi soddaroq (o'yin fayli ≈1 MB, shahar fayllari umumiy).
+1. Namunani tanlang. Ish bino ichida bo'lsa (o'qituvchi, bank, soliq, vazir), Shifokor o'yinini oling: xona asbobi `shichki.js`, odam va kamera `shichyur.js`, interfeys `shui.js` + `ichki.css` umumiy, faqat xona, matn va asboblar yangi yoziladi. Ish ko'chada bo'lsa, taksi yoki YPX o'yinini oling (haqiqiy Toshkent shahri, `shdunyo.js`).
 2. Yangi fayllar: `src/<kasb>.js` (o'yin: sahna, kamera, interfeys, kunlar), `src/<kasb>data.js` (raqamlar, matnlar, manbalar), `build-<kasb>.mjs` (`build-taksi.mjs` nusxasi), natija `dist/<kasb>.js` va `window.<Kasb>Game`.
 3. Menyuga ulash (`manba/kasb-sinovi/engine.js`): `launch<Kasb>()` funksiyasi (`launchTaksi` nusxasi) va `pick` dagi `if(v === "<id>") return launch<Kasb>();`. Kasbning `d*.js` dagi yozuvi qoladi: karta matni, avatar (`av`), ko'rsatkichlar (`ms`).
 4. `build.sh` ga yig'ish va `docs/oyinlar/` ga nusxa ko'chirish qatorlarini qo'shing.
@@ -90,6 +91,29 @@ Foydalanuvchi so'rovi (2026-yil 22-dekabr): grafika va haydash GTA 6 ga imkon qa
 - `test/yp/shahar.py papka "v1:x,y,z,h,qiyalik,soat"`: shaharning istalgan joyidan rasm (`npx esbuild src/shtest.js --bundle --format=iife --target=es2020 --outfile=dist/shtest.js` va `test/pages/shahar.html`).
 
 **Tekshirilmagan:** haqiqiy telefon va videokartali kompyuterdagi tezlik (bu muhitda videokarta yo'q). Kadr sekin bo'lsa, o'yin sifatni o'zi pasaytiradi (`tuneQuality`).
+
+## Shifokor o'yini: bilish kerak bo'lganlar
+
+Foydalanuvchi topshirig'i: 2D kasblarni bittadan 3D qilish, real hayotga maksimal yaqin, kechqurun oila bilan. Yangi kasb qo'shilmaydi.
+
+| Fayl (`manba/hokim/src/`) | Vazifasi |
+|---|---|
+| `shifokor.js` | o'yin: kun tartibi, qabul (`consult`, `exam`, `decide`, `result`), shok, yurak massaji, uyga chaqiruv, bemorlarning og'riq holatlari (`HURT`), kamera nuqtalari (`SHOT`), saqlash (`bilga-shifokor`) |
+| `shifdata.js`, `shifdata2.js`, `shifhome.js` | 20 vaziyat, manbalar (`SRC`), kun rejasi (`DAYS`), interfeys matnlari (`UI`), 5 kechqurun: hammasi `[uz, ru, en]` |
+| `shifasbob.js`, `shifovoz.js`, `shifnarsa.js` | tonometr, o'pka, EKG, massaj paneli; ovozlar (yurak urishi va nafas bilan); eshik, navbat ekrani, zambil, defibrillyator, manjeta, gul, isitgich |
+| `shklinika.js`, `shmahalla.js`, `shklrasm.js` | poliklinika va mahalla uyi (xona, jihoz, plakatlar) |
+| `shichki.js` | xona asbobi: devor, deraza, jihozdan bitta yengil model va uning soyasi; `shichyur.js`: to'siq kataklari, yo'l topish, odam (yurish, o'tirish, yotish, tiz cho'kish), kamera; `shui.js`, `ichki.css`: interfeys |
+| `kltest.js` | xonani o'yinsiz ko'rish (`test/pages/kl.html`, mahalla uchun `?xona=mahalla`) |
+
+**Yorug'lik oldindan hisoblangan.** Xona yoki jihoz joyi o'zgarsa, qayta hisoblash shart, aks holda soya eski joyida qoladi (o'yin buni konsolda aytadi). `manba/hokim` ichida: `node ichki/eksport.mjs klinika /tmp/k.bin && gcc -O3 -march=native -ffast-math -fopenmp ichki/yorit.c -lm -o /tmp/yorit && /tmp/yorit /tmp/k.bin /tmp/k.out 480 && python3 ichki/yig.py /tmp/k.out /tmp/k.bin assets/klinika/yorug` (2 yadroda ≈8 daqiqa). Mahalla uyi: `klinika` o'rniga `mahalla`, 640 nuqta (≈2 daqiqa).
+
+**Odamlar.** Beshta yangi model (shifokor erkak va ayol, hamshira, tez yordam xodimi, homilador bemor) shahar odamlari bilan bir xil 24 suyakda (`assets/klinika/shifokor.bin`, `xarita/yigish.py ... shifokor`). Higgsfield skelet xizmati 300 mingdan ko'p uchburchakli modelda xato beradi: avval `xarita/yengil.py` bilan 40 mingtaga kamaytiring. Boshqa odamning suyagini holat (`pose`) funksiyasi ichida o'qimang: umumiy xotira buziladi, oldindan `D.tick` da hisoblang.
+
+**Yig'ish va sinash.** `node build-shifokor.mjs` (faqat o'yin: `--faqat`). `test/pages/sf.html` ni `dist/` ga ko'chirib, o'sha yerda `python3 -m http.server 8777`. Parametrlar: `?kun=2`, `?lang=ru`, `?touch`, `?order` (javoblar aralashmaydi), `?fast`. Test rejimida `window.SFG`: `run("infarkt")` (bitta vaziyat), `evening(kun)`, `turbo`, `mute`, `snap()`.
+- `test/sf/hafta.py`: bot butun haftani o'ynaydi (≈4 daqiqa): `YAXSHI=1` hammasi to'g'ri (3 yulduz), `0.6` aralash, `0` hammasi xato (ishdan chetlatiladi); `TIL=ru`, `AYOL=1`, `O=390x844`.
+- `test/sf/korinish.py`: 18 ta ekran rasmi (`O=844x390`, `TIL`, `PAPKA`).
+
+**Tekshirilmagan:** haqiqiy telefon va videokartali kompyuterdagi tezlik. Bir kadrda 30–115 chizish buyrug'i, 40–110 ming uchburchak; kadr sekin bo'lsa, sifat o'zi pasayadi.
 
 ## Ochiq takliflar (foydalanuvchi hali javob bermagan)
 

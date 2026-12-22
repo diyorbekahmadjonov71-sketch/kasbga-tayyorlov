@@ -12,8 +12,8 @@ with sync_playwright() as p:
         g = b.new_context(viewport={"width": W, "height": H}, has_touch=T, is_mobile=T).new_page(); g.on("pageerror", lambda e: (err.append(str(e)), print("XATO", str(e)[:600]))); g.on("console", lambda m: (err.append(m.text), print(m.type, m.text[:400])) if m.type in ("error", "warning") and "GPU stall" not in m.text and "404" not in m.text else None); g.goto(f"http://localhost:{E('PORT', '8777')}/sf.html?order&kun={kun}&lang={E('TIL', 'uz')}" + ("&touch" if T else "")); g.wait_for_selector(".md.start", timeout=90000); g.add_script_tag(path=os.path.join(HERE, "bot.js")); return g
     def rasm(g, n, snap=True):
         g.wait_for_timeout(350)
-        if snap: g.evaluate("()=>SFG.snap()")
-        g.screenshot(path=f"{P}/{n}.png"); print(n, g.evaluate("()=>{const e=[...document.querySelectorAll('.ik-top,.ik-talk,.ik-tool,.md,.ik-goal')].filter(x=>x.offsetParent&&x.scrollWidth>x.clientWidth+1).map(x=>x.className);return e.length?'KENGAYGAN: '+e:'ok'}"), flush=True)
+        c = g.evaluate("()=>{const r=SFG.snap();return `${r.calls} chizish, ${Math.round(r.triangles/1000)} ming uchburchak`}") if snap else ""
+        g.screenshot(path=f"{P}/{n}.png"); print(n, g.evaluate("()=>{const e=[...document.querySelectorAll('.ik-top,.ik-talk,.ik-tool,.md,.ik-goal')].filter(x=>x.offsetParent&&x.scrollWidth>x.clientWidth+1).map(x=>x.className);return e.length?'KENGAYGAN: '+e:'ok'}"), c, flush=True)
     def bosh(g):
         if E("AYOL"): g.eval_on_selector('[data-v="gf"]', "e=>e.click()"); g.wait_for_timeout(300)
         g.eval_on_selector('[data-v="new"]', "e=>e.click()"); g.wait_for_selector('.md [data-v="go"]')
