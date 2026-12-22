@@ -65,6 +65,34 @@ Talablar: real amaldorlarning ismi ishlatilmaydi; jarima, maosh, narx kabi raqam
 - Sinov sahifasi `test/pages/yp.html` (`dist/` ga ko'chiriladi), test rejimida `window.YPG`: `sim(soniya)`, `jump(kun, tartib)`, `mute`, `camAt`.
 - Senat 2026-yil 27-noyabrda ma'qullagan qattiqroq jarimalar o'yinga kiritilmagan: kuchga kirgani tasdiqlansa, `FINES` yangilanadi.
 
+## YPX haqiqiy Toshkent ko'chalarida (branch `oyin/toshkent`, 2026-yil 22-dekabr, hali `main` da va saytda emas)
+
+Foydalanuvchi so'rovi: o'yin grafikasi va haydash GTA 6 ga imkon qadar yaqin, shahar esa haqiqiy Toshkentga maksimal o'xshash bo'lsin. Higgsfield'dan foydalanishga ruxsat bergan. Shu branch'da YPX o'yini to'liq qayta yozildi va butun hafta boshidan oxirigacha o'ynaladi. `docs/` hali yangilanmagan, pull request ochilmagan.
+
+**Tayyor:**
+- Shahar: OpenStreetMap'dan markaziy Toshkent (taxminan 5,4 × 5,6 km, 20 mingdan ortiq bino, haqiqiy ko'cha nomlari). Manba yozuvi kichik xarita ostida turadi (ODbL talabi, o'chirilmasin).
+- Haydash fizikasi (`shfizika.js`), kabina va qo'llar (`shkabina.js`), eshigi ochiladigan patrul mashinasi (`shpatrul.js`), navigator (`shyol.js`), ovozlar (`shovoz.js`), haqiqiy ko'rinishdagi odamlar (`shodam.js`) va mashinalar (`shmashina.js`).
+- Harakat (`shharakat.js`): 60 mashina bilan 2 soatlik sinovda to'qnashuv 0, binoga kirish 0, avtobusning yo'nalishdan chiqishi 0. Sirena yoqilsa, oldindagilar o'ngga chiqadi, chorraha bo'shatiladi.
+- Hamma chaqiruvlar ko'chirilgan: to'xtatish, ta'qib, YTH, chorraha, maktab, tug'uruqxonaga kuzatuv, posta, uydagi kechqurun.
+- Butun hafta sinovi: yaxshi (uz, en), yomon (ru), pora (en), telefon o'lchami. Konsolda xato yo'q.
+
+**Qolgan ishlar (tartib bilan):**
+1. Tun va kech juda qorong'i. O'rta va past sifatda (telefon) tungi suhbatda odamlar deyarli ko'rinmaydi: `shosmon.js` (`env.set`), `ypx.js` dagi `face` chirog'i faqat yuqori sifatda ishlaydi.
+2. Telefon ekrani: «Bodikamera» yorlig'i ratsiya ostida qoladi, ko'cha nomi osmonda turadi, xabarlar ratsiyani yopadi, suhbat kamerasi juda yaqin.
+3. Uy: xona eski uslubda, burun ostida qattiq soya, sana yozuvi suhbatda «08:00» ga qaytadi.
+4. Ko'rinish: mahalla devorlari va darvozalari, Toshkentning taniqli binolari (MIT litsenziyali `diy0r/tashkent-3d`), chetda turgan mashinalar.
+5. Fayl hajmi: `shahar-rasm.js` 2,4 MB va `shahar-mashina.js` 1,6 MB, har biri 1,5 MB dan oshmasligi kerak.
+6. «Qoidalar» oynasidagi manba matni: «shahar xaritasi to'qima» degan joy noto'g'ri bo'lib qoldi, xarita OpenStreetMap'dan (`ypxdata.js`, `SOURCES`).
+7. `build.sh` ga `shahar-*.js` fayllarini qo'shish, `docs/` ni yig'ish, `LICENSES.txt` (OpenStreetMap ODbL, CC0 teksturalar, MIT qismlar, Higgsfield modellari), eski sinovlar (`sahna.py`, `tugma.py`, `yangi.py`, `ypxcar.js`) ni olib tashlash yoki yangilash.
+8. Haqiqiy telefon va videokartali kompyuterda tezlikni tekshirish: bu muhitda videokarta yo'q.
+9. Pull request (o'zbekcha, rasmlar bilan). `main` ga faqat foydalanuvchi aytganda birlashtiriladi.
+
+**Yig'ish va sinash:** `cd manba/hokim && npm install && node build-ypx.mjs` (faqat o'yin: `--faqat`, siqilmagan: `--ochiq`), `test/pages/yp.html` ni `dist/` ga ko'chirib, o'sha yerda `python3 -m http.server 8777`. Sinovlar: `test/yp/hafta.py` (butun hafta), `test/yp/qadam.py` (bitta sahna), `test/yp/uy.py` (uy), `node test/yp/harakat2.mjs 10` (harakat).
+
+**Xom materiallar repoda yo'q** (600 MB): Higgsfield'da yaratilgan 3D modellar foydalanuvchining Higgsfield tarixida (22-dekabr, 3D bo'limi), siqilgan holati `assets/shahar/` da. Xarita `xarita/xarita.py` bilan yig'ilgan, natijasi `assets/shahar/xarita.bin`. O'yinni yig'ish uchun repodagi fayllar yetarli.
+
+**Ochiq pull requestlar:** 3 (hokim harakati) va 4 (YPX, eski shahar) foydalanuvchining «birlashtir» degan javobini kutmoqda.
+
 ## Ochiq takliflar (foydalanuvchi hali javob bermagan)
 
 - Taksi: Toshkentning taniqli joylari (teleminora, Amir Temur xiyoboni), mashina tanlash.

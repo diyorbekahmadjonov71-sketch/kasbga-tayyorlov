@@ -1,0 +1,10 @@
+import { createDrive } from "/tmp/shfizika.mjs";
+const S={M:{inB:()=>-1,wallD:()=>99,tileAt:()=>-1},structures:{walls:[]}}, g=()=>({y:0,k:"r"}), mk=()=>{const d=createDrive(S,g); d.set(0,0,0); return d;}, dt=1/60;
+{ const d=mk(); let t=0,t50=0,t100=0,m=0; while(t<20){ d.update(dt,{gas:1}); t+=dt; if(!t50&&d.u*3.6>=50)t50=t; if(!t100&&d.u*3.6>=100)t100=t; } console.log("0-50",t50.toFixed(1),"0-100",t100.toFixed(1),"20 s:",(d.u*3.6).toFixed(0),"gear",d.gear,"rpm",d.rpm.toFixed(0)); }
+for(const v0 of [40,60,90]){ const d=mk(); d.u=v0/3.6; const z0=d.z; let t=0; while(d.u>.05&&t<9){ d.update(dt,{brake:1}); t+=dt; } console.log("tormoz",v0,"km/h:",(d.z-z0).toFixed(1),"m",t.toFixed(1),"s"); }
+{ const d=mk(); let mx=0; for(let i=0;i<60*14;i++){ d.update(dt,{gas:d.u<2.4?.4:0,steer:1}); mx=Math.max(mx,Math.abs(d.x)); } console.log("burilish diametri",mx.toFixed(1),"m"); }
+for(const v of [30,50,70,100]){ const d=mk(); d.u=v/3.6; let ms=0,r=0; for(let i=0;i<60*3;i++){ d.update(dt,{gas:d.u<v/3.6?.6:0,steer:1}); ms=Math.max(ms,d.slip); r=d.r; } console.log("to'liq rul",v,"km/h: yaw",(d.r*57.3).toFixed(0),"deg/s, radius",(d.u/d.r).toFixed(1),"lat g",(d.u*d.r/9.81).toFixed(2),"slip",ms.toFixed(2),"v",(d.u*3.6).toFixed(0),"beta",(Math.atan2(d.v,d.u)*57.3).toFixed(0)); }
+{ const d=mk(); d.u=55/3.6; let b=0; for(let i=0;i<60*1.6;i++){ d.update(dt,{steer:1,hand:i<50?1:0}); b=Math.max(b,Math.abs(Math.atan2(d.v,d.u)*57.3)); } console.log("qo'l tormozi: burildi",(d.h*57.3).toFixed(0),"yon surilish",b.toFixed(0),"v",(d.u*3.6).toFixed(0)); }
+{ const d=mk(); for(let i=0;i<60*3;i++) d.update(dt,{brake:1}); console.log("orqaga 3 s:",(d.u*3.6).toFixed(1)); }
+{ const d=mk(); d.u=60/3.6; for(let i=0;i<60*6;i++) d.update(dt,{}); console.log("gazsiz 6 s: 60 ->",(d.u*3.6).toFixed(0)); }
+{ const d=mk(); d.u=50/3.6; const x=[]; for(let i=0;i<60*4;i++){ d.update(dt,{gas:.35,steer:i<30?1:0}); if(i%30===29)x.push((d.h*57.3).toFixed(0)+"/"+(d.r*57.3).toFixed(0)); } console.log("yarim sekund rul, keyin qo'yib yuborish:",x.join(" ")); }
