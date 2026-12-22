@@ -102,7 +102,11 @@ Yoqilg'i sarfi va yetkazish to'lovi o'yin uchun taxminiy; shahar xaritasi shartl
 
 ## YPX xodimi rejimi: «5 kunlik smena»
 
-Kasblar ro'yxatida «YPX xodimi» kartasi bosilganda ochiladi (`docs/oyinlar/ypx.js`, manbasi `manba/hokim/src/ypx.js`, `ypxdata.js`; yig'ish: `node build-ypx.mjs`). O'yin uch tilda, til boshlash oynasida tanlanadi. Inspektor har kuni postdan chiqib patrul mashinasiga o'tiradi, chaqiruvlar ratsiyaga keladi: qoidabuzarni to'xtatish va suhbat, qochgan haydovchini quvish, maktab oldida bolalarni o'tkazish, YTH joyi, buzuq svetoforda harakatni tartibga solish, tez yordam mashinasini kuzatib borish, pora taklifi. Qarorlar Ishonch, Xavfsizlik, Qonuniylik va Halollik ko'rsatkichlariga ta'sir qiladi; kun oxirida hisobot, hafta oxirida yulduzlar.
+Kasblar ro'yxatida «YPX xodimi» kartasi bosilganda ochiladi (`docs/oyinlar/ypx.js` va shahar fayllari `docs/oyinlar/shahar-*.js`; manbasi `manba/hokim/src/ypx.js`, `ypxdata.js`, `ypxhome.js` va `sh*.js`; yig'ish: `node build-ypx.mjs`). O'yin uch tilda, til boshlash oynasida tanlanadi.
+
+Voqealar Toshkent markazining haqiqiy ko'chalarida bo'ladi: xarita OpenStreetMap'dan (© OpenStreetMap contributors, ODbL), taxminan 5,4 × 5,6 km, ko'cha nomlari haqiqiy. Binolarning ko'rinishi va chiroqlar taxminiy, odamlar, vaziyatlar va YPX posti to'qima. Inspektor har kuni postdan chiqib patrul mashinasiga o'tiradi, chaqiruvlar ratsiyaga keladi: qoidabuzarni to'xtatish va suhbat, qochgan haydovchini quvish, maktab oldida bolalarni o'tkazish, YTH joyi, buzuq svetoforda harakatni tartibga solish, tez yordam mashinasini kuzatib borish, pora taklifi. Qarorlar Ishonch, Xavfsizlik, Qonuniylik va Halollik ko'rsatkichlariga ta'sir qiladi; kun oxirida hisobot, hafta oxirida yulduzlar.
+
+Mashinani tashqaridan yoki kabinadan haydash mumkin («Kamera» tugmasi). Ish kuni tugagach inspektor uyiga, oilasi yoniga qaytadi.
 
 Jarimalar BHM 440 000 so'm bo'yicha, moddasi bilan (`ypxdata.js`); manbalar va sanalari fayl boshida va o'yindagi «Qoidalar» oynasida.
 
@@ -169,7 +173,8 @@ docs/                     tayyor sayt (GitHub Pages shu yerdan ko'rsatadi)
   oyinlar/vazir.js        «Vazir: 5 yil» rejimi (3D vazirlik binosi + budjet), «Moliya vaziri» kartasi bosilganda yuklanadi
   oyinlar/chegara.js      «Chegarachi: 5 yil» rejimi (3D o'tkazish punkti + hujjat tekshiruvi), «Chegarachi» kartasi bosilganda yuklanadi
   oyinlar/taksi.js        «Taksi haydovchisi» rejimi (3D shahar, yo'lovchi va taom yetkazish), «Taksi haydovchisi» kartasi bosilganda yuklanadi
-  oyinlar/ypx.js          «YPX xodimi» rejimi (3D shaharda patrul, ta'qib, YTH, chorraha), «YPX xodimi» kartasi bosilganda yuklanadi
+  oyinlar/ypx.js          «YPX xodimi» rejimi (haqiqiy Toshkent ko'chalarida patrul, ta'qib, YTH, chorraha), «YPX xodimi» kartasi bosilganda yuklanadi
+  oyinlar/shahar-*.js     YPX o'yinining shahri: xarita (OpenStreetMap), rasmlar, mashina va odam modellari; o'yin o'zi yuklaydi
   oyinlar/fonts/          Inter va Rubik shriftlari
   oyinlar/ovoz/           ovoz fayllari (index.json va mp3), yaratilgandan keyin
 server/                   Bilga serveri (yig'ilgan): server.mjs, core.cjs, data.cjs, public/index.html; ma'lumot server/data/ da

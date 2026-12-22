@@ -14,10 +14,10 @@ Holat: 2026-yil 22-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar di
 | Moliya vaziri (`moliya`) | 3D, «Vazir: 5 yil» | `vgame.js`, `ministry.js`, `trip.js`, `airport.js`, `vstage.js`, `vsim.js`, `vdata.js`, hikoya `vstory/` |
 | Chegarachi (`chegarachi`) | 3D, «Chegarachi: 5 yil» | `cgame.js`, `checkpoint.js`, `cdata.js`, hikoya `cstory/` |
 | Taksi haydovchisi (`taksi`) | 3D, «5 kunlik ish haftasi» | `taksi.js`, `tkcity.js`, `tkcar.js`, `tkdata.js`, `tkkit.js` |
-| YPX xodimi (`ypx`) | 3D, «5 kunlik smena», uch tilda | `ypx.js`, `ypxdata.js`, `tkgrid.js`, `tktraffic.js`, `tkui.css`; shahar va mashina taksi bilan umumiy |
+| YPX xodimi (`ypx`) | 3D, haqiqiy Toshkent markazi, «5 kunlik smena», uch tilda | `ypx.js`, `ypxdata.js`, `ypxhome.js` va shahar: `sh*.js` (quyida «YPX o'yini» bo'limida); fayllari `docs/oyinlar/ypx.js` va `shahar-*.js` |
 | Ta'lim vaziri, O'qituvchi, Shifokor, Soliq inspektori, Bank kredit mutaxassisi, Tadbirkor | 2D: hujjat va vaziyat bo'yicha vazifalar | `manba/kasb-sinovi`: vazifalar `d1.js`–`d3.js` (`PROFS`), sahnalar `scenes.js`, `sc.js`, dvigatel `engine.js`, sahifa `src.html` |
 
-Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yxatdan olib tashlandi, boshqa yangi kasb qo'shilmaydi. Keyingi ish: hokim o'yinidagi avtobus va piyodalarni tuzatish, so'ng qolgan 2D kasblarni bittadan 3D qilish (har biri alohida branch va pull request).
+Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yxatdan olib tashlandi, boshqa yangi kasb qo'shilmaydi. Hokim o'yinidagi avtobus va piyodalar 3-pull requestda tuzatilgan. YPX haqiqiy Toshkentga 8-pull requestda ko'chirilgan (4-sini ham o'z ichiga oladi). Keyingi ish: foydalanuvchi YPX ni sinab ko'rgach, taksi o'yinini shu shaharga ko'chirish, so'ng qolgan 2D kasblarni bittadan 3D qilish, avval Shifokor (har biri alohida branch va pull request).
 
 3D fayllarning hammasi `manba/hokim/src/` da.
 
@@ -57,10 +57,37 @@ Talablar: real amaldorlarning ismi ishlatilmaydi; jarima, maosh, narx kabi raqam
 
 ## YPX o'yini: bilish kerak bo'lganlar
 
-- Matnlar `ypxdata.js` da `[uz, ru, en]` ko'rinishida; yangi vaziyat `CASES` ga, kun rejasi `DAYS` ga yoziladi.
-- `tktraffic.js`: mashinalar bo'lakda yuradi, chorrahani band qilib o'tadi, avtobus faqat o'z halqasida; `kind: "flee"` qochayotgan mashina. Piyodalar `tkcity.js` da, faqat yashil chiroqda va mashina yo'q paytda o'tadi.
-- Sinov sahifasi `test/pages/yp.html` (`dist/` ga ko'chiriladi), test rejimida `window.YPG`: `sim(soniya)`, `jump(kun, tartib)`, `mute`, `camAt`.
+Foydalanuvchi so'rovi (2026-yil 22-dekabr): grafika va haydash GTA 6 ga imkon qadar yaqin, shahar esa haqiqiy Toshkentga maksimal o'xshash bo'lsin; Higgsfield'dan foydalanishga ruxsat bergan. Shuning uchun o'yin qayta yozildi va haqiqiy xaritaga ko'chirildi.
+
+**Shahar.** OpenStreetMap'dan markaziy Toshkent (taxminan 5,4 × 5,6 km, 20 mingdan ortiq bino, haqiqiy ko'cha nomlari). Kichik xarita ostidagi «© OpenStreetMap contributors» yozuvi ODbL talabi, o'chirilmasin. Binolarning ko'rinishi, balandligi va chiroqlar taxminiy, YPX posti to'qima: bu o'yindagi «Qoidalar» oynasida yozilgan (`ypxdata.js`, `SOURCES`).
+
+| Fayl (`manba/hokim/src/`) | Vazifasi |
+|---|---|
+| `shdunyo.js` | hammasini yig'adi (`createWorld`), quvib boruvchi kamera. Taksi o'yini ham keyin shu orqali shu shaharga ko'chiriladi |
+| `shahar.js`, `shxarita.js` | xarita bo'laklarini o'yinchi atrofida quradi; sifat darajalari `QUALITY` (high, mid, low) |
+| `shyer.js`, `shkoprik.js`, `shbino.js`, `shjoy.js`, `shdevor.js`, `shpark.js` | yer va yo'l, ko'prik va tunnel, binolar, taniqli joylar (mehmonxona, muzey, Chorsu, sirk...), mahalla devorlari, turgan mashinalar |
+| `shdaraxt.js`, `shjihoz.js`, `shchiroq.js`, `shosmon.js`, `shtex.js` | daraxtlar, svetofor, fonar va belgilar, tungi yorug'lik, osmon va vaqt, teksturalar |
+| `shharakat.js`, `shpiyoda.js`, `shfizika.js` | mashinalar va avtobuslar, piyodalar, o'yinchi mashinasining fizikasi |
+| `shpatrul.js`, `shkabina.js`, `shmashina.js`, `shodam.js`, `shmodel.js` | patrul mashinasi va kabinasi, boshqa mashinalar, odamlar, modellarni ochish |
+| `shyol.js`, `shovoz.js` | navigator va kichik xarita, ovozlar |
+| `shuy.js`, `shxona.js`, `ypxhome.js` | uydagi kechqurun: odamlar, xona va jihozlar, suhbat matnlari |
+
+**Fayllar.** O'yin `ypx.js` va `shahar-*.js` larga bo'lingan, har biri 1,5 MB dan kichik (`build-shahar.mjs` kattasini ogohlantiradi). `shahar-uy.js` faqat birinchi ish kuni oxirida yuklanadi, `rasm-k*` yoki `rasm-s` sifatga qarab tanlanadi. Rasm va modellar `assets/shahar/` da siqilgan holda; ularni tayyorlaydigan skriptlar `xarita/` da. Asl 3D modellar (600 MB) repoda yo'q, ular foydalanuvchining Higgsfield tarixida.
+
+**O'yin.**
+- Tartibga soluvchi ishoralari: qo'l tepada bo'lsa, hamma to'xtaydi; qo'llar yonga yozilsa, yelkasi tomondagilar yuradi, ko'kragi va orqasi tomondagilar kutadi. Yo'nalish almashganda 2 soniya qo'l tepada turadi.
+- Sirena yoqilsa, oldindagi mashinalar o'ngga chiqadi, chorraha bo'shatiladi. Mashinalar hech qachon bir-biriga kirmaydi; juda uzoq turib qolganlari ko'rinmaydigan joyda olib tashlanadi.
+- Kamera oldidagi daraxt va ustun shaffoflashadi (`shdaraxt.js`, `cutIn`), kamera uy ichiga kirmaydi.
+- Matnlar `ypxdata.js` da `[uz, ru, en]` ko'rinishida; yangi vaziyat `CASES` ga, kun rejasi `DAYS` ga yoziladi. Kechqurunlar `ypxhome.js` da (5 kechqurun, 2 tadan suhbat), «Oila» ko'rsatkichi hafta yakunida ko'rinadi.
 - Senat 2026-yil 27-noyabrda ma'qullagan qattiqroq jarimalar o'yinga kiritilmagan: kuchga kirgani tasdiqlansa, `FINES` yangilanadi.
+
+**Yig'ish va sinash.** `cd manba/hokim && npm install && node build-ypx.mjs` (faqat o'yin: `--faqat`, siqilmagan: `--ochiq`). `test/pages/yp.html` ni `dist/` ga ko'chirib, o'sha yerda `python3 -m http.server 8777`. Test rejimida `window.YPG`: `sim(soniya)`, `jump(kun, tartib)`, `shotNow()`, `mute`. Sinovlar:
+- `test/yp/hafta.py [good|bad|bribe] [uz|ru|en] [papka] [phone]`: bot butun haftani o'ynaydi (6–8 daqiqa).
+- `test/yp/tugma.py [papka]`: haqiqiy klaviatura va telefon tugmalari. `test/yp/qadam.py`: bitta sahna. `test/yp/uy.py <kun>`: uy.
+- `node test/yp/harakat2.mjs 40`: harakat (brauzersiz); `tegish`, `binoda`, `avtobus_chiqdi`, `piyoda_binoda` 0 bo'lishi kerak. `fizika.mjs`, `navigator.mjs`.
+- `test/yp/shahar.py papka "v1:x,y,z,h,qiyalik,soat"`: shaharning istalgan joyidan rasm (`npx esbuild src/shtest.js --bundle --format=iife --target=es2020 --outfile=dist/shtest.js` va `test/pages/shahar.html`).
+
+**Tekshirilmagan:** haqiqiy telefon va videokartali kompyuterdagi tezlik (bu muhitda videokarta yo'q). Kadr sekin bo'lsa, o'yin sifatni o'zi pasaytiradi (`tuneQuality`).
 
 ## Ochiq takliflar (foydalanuvchi hali javob bermagan)
 

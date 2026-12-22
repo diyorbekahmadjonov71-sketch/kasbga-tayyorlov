@@ -232,7 +232,7 @@ tasks:[]
 PROFS.push({
 id:"ypx", n:"YPX xodimi", c:"#1c3f7a",
 av:{sk:"#e3b48e",hair:"cap",hc:"#16264a",out:"#16264a",acc:"",ac:"#c9f24a"},
-d:"5 kunlik smena: 3D shaharda patrul, qochgan haydovchini quvish, YTH va chorrahani tartibga solish, haqiqiy jarimalar.",
+d:"5 kunlik smena: Toshkent markazining haqiqiy ko'chalarida patrul, qochgan haydovchini quvish, YTH va chorrahani tartibga solish, haqiqiy jarimalar.",
 job:"Siz Toshkentda yo'l-patrul xizmati inspektorisiz. Shaharni patrul qilasiz, qoidabuzarni to'xtatasiz, qochganning ortidan quvasiz, hodisa joyida odamlarga yordam berasiz.",
 news:"Ratsiya",
 sal:0, salT:"Xizmat maoshi", lad:["Inspektor","Katta inspektor","Vzvod komandiri"],
