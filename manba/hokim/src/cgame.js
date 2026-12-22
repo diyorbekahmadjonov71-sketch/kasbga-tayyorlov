@@ -4,14 +4,19 @@
 import { Story } from "inkjs";
 import STORY from "../build/cstory.json";
 import CSS from "./style.css";
-import { createStage } from "./vstage.js";
-import { createCheckpoint, SITES } from "./checkpoint.js";
-import { createHome } from "./home.js";
+import * as THREE from "three";
+import { createStage } from "./chstage.js";
+import { createCheckpoint, SITES } from "./chpost.js";
+import { createHome } from "./chuy.js";
+import { openPeople, openCars } from "./shmodel.js";
+import { loadImage } from "./shtex.js";
+import { addUniforms } from "./chodam.js";
 import CAST0 from "../build/ccast.json";
 const CAST = typeof CAST0 === "string" ? JSON.parse(CAST0) : CAST0;
 import { Y0, OY, POSTS, RANKS, LIVING, CHARS, STAFF, BOSS, KIND, STAGE, PLAN, FAMILY, CARDS, ENDINGS, COUNTRIES, rulesText, makeTraveler, mrzLines, dstr, fullName } from "./cdata.js";
 
 const KEY = "kasb-chegarachi-v1";
+const BASE = (() => { try { return document.currentScript.src.replace(/[^/]*$/, ""); } catch(e){ return ""; } })();
 const clamp = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
 const f1 = n => (Math.round(n * 10) / 10).toLocaleString("ru-RU");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -48,6 +53,7 @@ export async function start(host, opts = {}){
   const extra = document.createElement("style");
   extra.textContent = `.cg{--cg:#1f4a2e}.cg .hk-top{background:linear-gradient(180deg,rgba(24,52,34,.95),rgba(24,52,34,.82))}
   .cg-desk{position:absolute;right:12px;top:calc(var(--topH,64px) + 10px);bottom:12px;width:min(440px,calc(100% - 24px));z-index:5;background:#f7f5ef;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;font:14px Inter,system-ui,sans-serif;color:#1b2a22}
+  .cg-load{height:8px;border-radius:5px;background:#e3e8e4;overflow:hidden;margin-top:12px}.cg-load u{display:block;height:100%;width:0;background:#1f4a2e;transition:width .25s}
   .cg-desk[hidden]{display:none}.cg-dh{display:flex;gap:8px;align-items:center;padding:10px 12px;background:#1f4a2e;color:#fff;flex-wrap:wrap}.cg-dh b{font:700 15px Rubik,sans-serif}.cg-dh .ln{background:#e2b33c;color:#1b2a22;border-radius:8px;padding:2px 8px;font:800 12px Rubik,sans-serif}.cg-dh .ck{margin-left:auto;font:700 14px Rubik,monospace}.cg-dh .qn{font-size:12.5px;opacity:.9}
   .cg-dh button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:9px;padding:4px 9px;font:600 12.5px Inter,sans-serif}
   .cg-tabs{display:flex;gap:4px;padding:8px 10px 0;flex-wrap:wrap}.cg-tabs button{border:1px solid #c9d3cc;background:#fff;border-radius:9px 9px 0 0;padding:6px 10px;font:600 12.5px Inter,sans-serif;color:#2c4a38}.cg-tabs button[aria-selected=true]{background:#e8efe9;border-bottom-color:#e8efe9;font-weight:800}
@@ -68,16 +74,25 @@ export async function start(host, opts = {}){
   root.appendChild(extra);
   const $ = s => root.querySelector(s);
   const cv = $(".hk-cv"), ov = $(".hk-ov"), bub = $(".hk-bub"), bubTx = $(".hk-bub .tx"), tailEl = $(".hk-bub .tl"), cap = $(".hk-cap"), capP = $(".hk-cap p"), chEl = $(".hk-ch"), bot = $(".hk-bot"), nextBtn = $(".hk-next"), fadeEl = $(".hk-fade"), caseEl = $(".hk-case"), fxs = $(".hk-fxs"), cardsEl = $(".hk-cards"), topEl = $(".hk-top"), desk = $(".cg-desk");
-  ov.hidden = false; ov.innerHTML = `<div class="md"><h2>Chegara posti yuklanmoqda…</h2><p class="sub">3D o'tkazish punkti va besh yillik xizmat tayyorlanmoqda.</p></div>`;
+  ov.hidden = false; ov.innerHTML = `<div class="md"><h2>Chegara posti yuklanmoqda…</h2><p class="sub">O'tkazish punkti, odamlar va besh yillik xizmat tayyorlanmoqda.</p><div class="cg-load"><u></u></div></div>`;
   try { await document.fonts.load("800 40px Rubik"); } catch(e){}
+  const lowPower = window.innerWidth < 760 || /Android|iPhone|iPad/i.test(navigator.userAgent);
+  const barU = ov.querySelector(".cg-load u"), prog = v => { if(barU) barU.style.width = Math.round(v * 100) + "%"; };
+  const FILES = ["odam", "mashina", "mashina2", "rasm", lowPower ? "rasm-s" : "rasm-k1", "uy"], got = window.ShFayl || (window.ShFayl = {});
+  const file = f => got[f] ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = BASE + "shahar-" + f + ".js"; sc.onload = res; sc.onerror = () => { sc.remove(); rej(new Error("shahar-" + f + ".js")); }; document.head.appendChild(sc); }).then(() => { got[f] = 1; });
+  try { let k = 0; for(const f of FILES){ await file(f); prog(++k / FILES.length * .6); } }
+  catch(e){ ov.innerHTML = `<div class="md"><h2>Faylni yuklab bo'lmadi</h2><p class="sub">${esc(e.message)}. Sahifani yangilang.</p><div class="acts"><button class="mbtn pri" data-v="x">Chiqish</button></div></div>`; ov.querySelector("button").onclick = () => { root.remove(); if(opts.onExit) opts.onExit(); }; return { exit(){} }; }
+  const R0 = window.ShRasm, U0 = window.ShUy, tex = {};
+  await Promise.all(["tuproq", "maysa", "asfalt", "bordyur", "plita", "yolak", "daraxt", "buta"].map(async k => { tex[k] = await loadImage(R0[k]); }).concat([["u_pol", "pol"], ["u_stenka", "stenka"], ["ficus", "ficus"]].map(async ([k, n]) => { tex[k] = await loadImage(U0[n]); })));
+  for(const k of ["osmon", "shom"]){ const t = new THREE.Texture(await loadImage(R0[k])); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.needsUpdate = true; tex[k] = t; }
+  prog(.72); const PD = addUniforms(await openPeople(window.ShOdam)); prog(.84); const CP = await openCars(window.ShMashina); prog(.92); await new Promise(r => setTimeout(r, 0));
   const setTopH = () => root.style.setProperty("--topH", topEl.offsetHeight + "px");
   new ResizeObserver(setTopH).observe(topEl); setTopH();
-  const lowPower = window.innerWidth < 760;
   const W = createStage(cv, { lowPower, keep: !!opts.keep });
   const rnd = () => Math.random();
   let S = fresh(); let dead = false;
-  const C = createCheckpoint(W, { lowPower });
-  const Hm = createHome(W, { lowPower });
+  const C = createCheckpoint(W, { lowPower, tex, people: PD, cars: CP }); W.setPortrait(spec => C.portrait(spec));
+  const Hm = await createHome(W.renderer, cv, U0, PD, { lowPower }); prog(1);
   if(opts.keep) window.CG = { W, C, Hm, get S(){ return S; } };
   // ---------- state ----------
   let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
@@ -247,7 +262,7 @@ export async function start(host, opts = {}){
     if(mode === "home") return;
     const ids = [...new Set([...lines.map(l => l.tags.who), ...(CAST[knot] || [])].map(resolveWho).filter(w => w && CHARS[w] && w !== "hokim" && !isFamily(w) && !C.has(w)))].slice(0, 4);
     if(!ids.length) return;
-    const all = []; for(const id of ids){ all.push(C.enter(id, CHARS[id].spec, STAFF.has(id), id === BOSS[site()])); if(!opts.fast) await sleep(420); }
+    const all = []; for(const id of ids){ all.push(C.enter(id, CHARS[id].spec, STAFF.has(id), id === BOSS[site()], true)); if(!opts.fast && C.cur() === "kabina") await sleep(420); }
     await Promise.race([Promise.all(all), sleep(opts.fast ? 0 : 4200)]);
   }
   const batchLines = () => { const out = []; while(story.canContinue){ pending = []; const text = story.Continue().trim(); out.push({ text, tags: parseTags(story.currentTags), ev: pending }); } return out; };
@@ -306,7 +321,7 @@ export async function start(host, opts = {}){
   // ---------- the inspection shift ----------
   let lane = "kirish";
   const fmtT = min => `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(Math.floor(min % 60)).padStart(2, "0")}`;
-  function photoSpec(t){ return t.doc.photo === t.spec.seed ? t.spec : { ...t.spec, seed: t.doc.photo, female: t.female }; }
+  function photoSpec(t){ return t.doc.photo === t.spec.seed ? t.spec : { ...t.spec, seed: t.doc.photo, female: t.female, not: t.spec }; }
   function passportHTML(t){
     const ctry = COUNTRIES[t.cit].n.toUpperCase().replace(/'/g, "ʻ"); const [l1, l2] = mrzLines(t);
     return `<div class="pp ${t.cit}"><div class="pph"><span>${esc(ctry)}</span><span>PASPORT · PASSPORT</span></div>

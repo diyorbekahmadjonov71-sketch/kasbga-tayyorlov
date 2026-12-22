@@ -12,7 +12,7 @@ Holat: 2026-yil 22-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar di
 |---|---|---|
 | Tuman hokimi (`hokim`) | 3D, «Hokim: 5 yil» | `game.js`, `world.js`, `office.js`, `home.js`, `hot.js`, `map.js`, `sim.js`, `data.js`, hikoya `story/*.ink` |
 | Moliya vaziri (`moliya`) | 3D, «Vazir: 5 yil» | `vgame.js`, `ministry.js`, `trip.js`, `airport.js`, `vstage.js`, `vsim.js`, `vdata.js`, hikoya `vstory/` |
-| Chegarachi (`chegarachi`) | 3D, «Chegarachi: 5 yil» | `cgame.js`, `checkpoint.js`, `cdata.js`, hikoya `cstory/` |
+| Chegarachi (`chegarachi`) | 3D, «Chegarachi: 5 yil», YPX grafikasi va odamlari bilan | `cgame.js` (o'yin), `chpost.js` (post), `chuy.js` (uy va yotoqxona), `chodam.js` (odamlar, forma), `chstage.js`, `cdata.js`, hikoya `cstory/`; YPX ning `shahar-*.js` fayllaridan foydalanadi |
 | Taksi haydovchisi (`taksi`) | 3D, «5 kunlik ish haftasi» | `taksi.js`, `tkcity.js`, `tkcar.js`, `tkdata.js`, `tkkit.js` |
 | YPX xodimi (`ypx`) | 3D, haqiqiy Toshkent markazi, «5 kunlik smena», uch tilda | `ypx.js`, `ypxdata.js`, `ypxhome.js` va shahar: `sh*.js` (quyida «YPX o'yini» bo'limida); fayllari `docs/oyinlar/ypx.js` va `shahar-*.js` |
 | Ta'lim vaziri, O'qituvchi, Shifokor, Soliq inspektori, Bank kredit mutaxassisi, Tadbirkor | 2D: hujjat va vaziyat bo'yicha vazifalar | `manba/kasb-sinovi`: vazifalar `d1.js`–`d3.js` (`PROFS`), sahnalar `scenes.js`, `sc.js`, dvigatel `engine.js`, sahifa `src.html` |
@@ -20,6 +20,16 @@ Holat: 2026-yil 22-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar di
 Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yxatdan olib tashlandi, boshqa yangi kasb qo'shilmaydi. Hokim o'yinidagi avtobus va piyodalar 3-pull requestda tuzatilgan. YPX haqiqiy Toshkentga 8-pull requestda ko'chirilgan (4-sini ham o'z ichiga oladi). Keyingi ish: foydalanuvchi YPX ni sinab ko'rgach, taksi o'yinini shu shaharga ko'chirish, so'ng qolgan 2D kasblarni bittadan 3D qilish, avval Shifokor (har biri alohida branch va pull request).
 
 3D fayllarning hammasi `manba/hokim/src/` da.
+
+Foydalanuvchi qarori (2026-yil 23-dekabr): chegarachi o'yini YPX dagi grafika va odamlar bilan qayta qilindi. Foydalanuvchi buni to'g'ridan-to'g'ri 1-akkauntdan so'ragani uchun bu ishni 1-akkaunt qildi (`oyin/chegara-real` branch). Ruscha va inglizcha tarjima keyingi alohida ish.
+
+## Chegarachi o'yini: bilish kerak bo'lganlar
+
+- Grafika YPX bilan bir xil: osmon (`shosmon.js`), odamlar (`shodam.js`, `shahar-odam.js`), mashinalar (`shmashina.js`), rasmlar (`shahar-rasm*.js`), uy (`shxona.js`, `shahar-uy.js`). `cgame.js` bu fayllarni o'yin boshida `chegara.js` yonidan yuklaydi: `shahar-odam.js`, `shahar-mashina.js`, `shahar-mashina2.js`, `shahar-rasm.js`, `shahar-rasm-k1.js` (telefonda `shahar-rasm-s.js`), `shahar-uy.js`. Artefaktga ham shular yuklanadi.
+- `chodam.js`: chegarachi (yashil, `chg`/`chgf`) va bojxonachi (to'q ko'k, `boj`/`bojf`) formasi YPX xodimi modelidan bo'yab olinadi; qiz, erkak va yigit modellariga yana 5, 5 va 4 xil kiyim rangi qo'shiladi (`qiz1`… `yigit4`). `lookOf(spec)` eski o'yindagi odam tavsifidan model, kiyim va bo'yni tanlaydi. Soxta pasportdagi surat har doim boshqa yuzli modeldan olinadi.
+- `chpost.js`: zal (beshta kabina, ilonsimon navbat, bojxona), smena boshlig'i xonasi (T shaklidagi stol, hamma o'tiradi), qo'shimcha tekshiruv xonasi (tik turib ishlanadigan stol, oltita joy) va besh punktning tashqi manzarasi. Xonalarda yaqin kadr odamlar orasidan to'siqsiz burchakni o'zi tanlaydi (`roomShot`). Pasport va panel rasmlari shu sahnaning uzoqdagi studiyasida chiziladi (`portrait`).
+- `chuy.js`: oila YPX uyida o'tiradi. Dovut-ota yili inspektor postdagi yotoqxonada, oila bilan planshetda video qo'ng'iroq. YPX dagi kabi, ishdan formada keladi.
+- Sinash: `cscene.html#scene=@shift&m=12&fast=1` (smena), `#scene=cg_attest,ct_kinolog&m=11` (xonalar), `#scene=@eve&m=24` (yotoqxona). Sinov sahifasida `window.ChegaraDebug` bor: kim qayerda turgani, `shot(...)`, `setSite(...)`. Odam va kiyim ro'yxati: `test/ch/odamtest.js` (`dist/odamtest.html`). Hikoya sahnalarini bosib o'tib, xatolarni yig'adigan test: `python3 test/ch/sahna.py <knotlar> <oy> <nom>`.
 
 ## 3D qanday ishlaydi
 
@@ -47,7 +57,7 @@ Talablar: real amaldorlarning ismi ishlatilmaydi; jarima, maosh, narx kabi raqam
 - Kompyuterda GPU bo'lmasa, Chrome'ni dasturiy grafika bilan ishga tushiring: `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`. Sekin (4–5 kadr/s), lekin to'g'ri ishlaydi.
 - Sinov sahifalari `manba/hokim/test/pages/` da. Ularni `dist/` ga ko'chirib, `dist` ichida `python3 -m http.server 8777` ni ishga tushiring. Taksi uchun `tk.html` (`?fast` animatsiyalarni o'tkazib yuboradi, `?touch` telefon tugmalarini ko'rsatadi). Test rejimida `window.TKG` bor: `sim(soniya)`, `D` (kun), `S` (saqlangan holat), `car`, `camAt` (kamerani qo'lda qo'yish).
 - Taksi testlari: `test/tk/t2.py` (to'liq kun: buyurtma, yo'lovchi, jarima, yoqilg'i, kun yakuni), `car.py` (mashina to'rt tomondan), `walk.py` (haydovchi uydan chiqib mashinaga o'tirishi).
-- Hokim, vazir va chegarachi uchun eski test skriptlari `test/` da.
+- Hokim va vazir uchun eski test skriptlari `test/` da. Chegarachi hikoyasining mantiq testi: `node test/cwalk.mjs` (200 ta avtomatik o'yin).
 
 ## Foydalanuvchi talab qilgan va bajarilgan narsalar (taksi)
 

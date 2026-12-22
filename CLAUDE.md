@@ -9,7 +9,7 @@ Foydalanuvchi bilan o'zbek tilida (lotin yozuvida) gaplashing.
 - `docs/` — tayyor sayt: `index.html` (Bilga platformasi), `oyinlar/` (Kasb sinovi o'yinlari). Bu yig'ilgan natija, qo'lda tahrirlanmaydi.
 - `manba/bilga/` — Bilga platformasi manbasi (`src/`, `i18n/`, `test/`, `build.py`).
 - `manba/kasb-sinovi/` — Kasb sinovi menyusi va 2D kasb sinovlari (`src.html`, `d1.js`–`d3.js`, `engine.js`, `sc.js`, `scenes.js`). `kasb-sinovi.html` shulardan yig'iladi, uni qo'lda tahrirlamang.
-- `manba/hokim/` — 3D o'yinlar: hokim, vazir, chegarachi (`build.mjs`) va taksi haydovchisi (`build-taksi.mjs`; manbasi `src/taksi.js`, `tkcity.js`, `tkcar.js`, `tkdata.js`), YPX xodimi (`build-ypx.mjs`; `src/ypx.js`, `ypxdata.js`, `ypxhome.js` va haqiqiy Toshkent shahri `src/sh*.js`; rasm va modellari `assets/shahar/`, tushuntirish `HOLAT.md` da). Taksining shahri (`tkgrid.js`, `tktraffic.js`, `tkcity.js`, `tkcar.js`) hozircha alohida, keyin YPX shahriga ko'chiriladi.
+- `manba/hokim/` — 3D o'yinlar: hokim, vazir, chegarachi (`build.mjs`; faqat chegarachi: `node build.mjs --chegara`; chegarachi YPX ning `shahar-*.js` fayllarini ishlatadi, batafsil `HOLAT.md` da) va taksi haydovchisi (`build-taksi.mjs`; manbasi `src/taksi.js`, `tkcity.js`, `tkcar.js`, `tkdata.js`), YPX xodimi (`build-ypx.mjs`; `src/ypx.js`, `ypxdata.js`, `ypxhome.js` va haqiqiy Toshkent shahri `src/sh*.js`; rasm va modellari `assets/shahar/`, tushuntirish `HOLAT.md` da). Taksining shahri (`tkgrid.js`, `tktraffic.js`, `tkcity.js`, `tkcar.js`) hozircha alohida, keyin YPX shahriga ko'chiriladi.
 - `server/` — Bilga serveri (yig'ilgan).
 
 ## Yig'ish va tekshirish
