@@ -54,7 +54,7 @@ const avaFig = o => {
  const brows = worry ? `<path d="M47.5 46l9 3M72.5 46l-9 3" stroke="${brow}" stroke-width="2.2" fill="none" stroke-linecap="round"/>` : `<path d="M47.5 47.5q4.5-3 9 0M63.5 47.5q4.5-3 9 0" stroke="${brow}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
  return `<svg class="gfig" viewBox="0 0 120 300" aria-hidden="true"><defs><clipPath id="${id}"><rect width="120" height="300" rx="0"/></clipPath></defs><g clip-path="url(#${id})"><rect width="120" height="300" fill="${o.bg || "transparent"}"/>${back}<path d="M14 300V126c2-25 20-40 46-40s44 15 46 40V300z" fill="${out}"/><path d="M60 86c26 0 44 15 46 40V300H60z" fill="#000" opacity=".12"/><rect x="52" y="66" width="16" height="22" rx="6" fill="${sk}"/><rect x="52" y="66" width="16" height="10" fill="#000" opacity=".13"/>${extra}<ellipse cx="60" cy="52" rx="21" ry="24" fill="${sk}"/><path d="M60 28a21 24 0 0 1 0 48z" fill="#000" opacity=".07"/><ellipse cx="38.5" cy="55" rx="3" ry="5" fill="${sk}"/><ellipse cx="81.5" cy="55" rx="3" ry="5" fill="${sk}"/>${front}<g class="eyes"><circle cx="52" cy="54.5" r="2.4" fill="#1d1b1a"/><circle cx="68" cy="54.5" r="2.4" fill="#1d1b1a"/></g>${brows}${mouth}<circle cx="46" cy="61" r="3.6" fill="#e77" opacity=".22"/><circle cx="74" cy="61" r="3.6" fill="#e77" opacity=".22"/>${glasses}</g></svg>`;
 };
-const RANKS = [["moliya"], ["hokim", "talim"], ["chegarachi", "soliq"], ["bank", "shifokor"], ["oqituvchi", "dasturchi"]];
+const RANKS = [["moliya"], ["hokim", "talim"], ["chegarachi", "soliq"], ["bank", "shifokor"], ["oqituvchi", "ypx"]];
 const SQ_W = [21, 18, 15.6, 13.6, 12], SQ_H = 0.32;
 const gameSquad = () => { let x = 0; const xs = SQ_W.map((w, i) => (x += i ? (SQ_W[i - 1] + w) / 2 * 0.56 : 0));
  const figs = RANKS.flatMap((r, i) => r.map((id, j) => { const g = GB(id); if (!g || !g.av) return ""; const w = SQ_W[i], side = i === 0 ? "c" : j === 0 ? "l" : "r";
@@ -162,7 +162,7 @@ V.dastur = async id => { const p = await api("program", { id }), f = p.firm, fl 
  </div></section>
  <section class="band" id="s-firma"><div class="wrap dsb">
   <div><h2>${esc(f.n)}</h2><ul class="meta wide"><li>${IC.tag}${esc(f.kind)}</li><li>${IC.pin}${esc(f.region)}</li></ul><p>${esc(f.about)}</p>${f.demo ? `<p class="small muted">O'quv firmasi: Bilga real ish jarayonlari asosida yaratgan virtual kompaniya. Vazifalar haqiqiy ishga yaqin, firma nomi shartli.</p>` : ""}<a class="btn" href="#/firma/${f.id}">Firmaning boshqa dasturlari</a></div>
-  <aside class="side"><div class="sc2"><h3>Avval o'yinda sinab ko'ring</h3><div style="display:grid;gap:10px">${fl.games.map(g => { const x = GB(g); return x ? `<a class="cs" style="padding:10px 12px" href="${gameUrl(g)}"><div><b>${esc(x.n)}</b>${x.big ? ` <span class="tag3d">3D</span>` : ""}</div><span class="go">O'ynash</span></a>` : ""; }).join("")}</div></div></aside>
+  ${fl.games.length ? `<aside class="side"><div class="sc2"><h3>Avval o'yinda sinab ko'ring</h3><div style="display:grid;gap:10px">${fl.games.map(g => { const x = GB(g); return x ? `<a class="cs" style="padding:10px 12px" href="${gameUrl(g)}"><div><b>${esc(x.n)}</b>${x.big ? ` <span class="tag3d">3D</span>` : ""}</div><span class="go">O'ynash</span></a>` : ""; }).join("")}</div></div></aside>` : ""}
  </div></section>`; };
 
 // ---------- open practice cases ----------
@@ -178,7 +178,7 @@ V.soha = async id => { const f = FB(id); if (!FIELDS.includes(f)) return V.nf();
  return `<section class="band fhead" style="--c:${f.c}"><div class="wrap"><a class="crumb" href="#/sohalar">Sohalar</a><h1>${esc(f.n)}</h1><p>${esc(f.d)}</p><div class="pills">${f.jobs.map(j => `<span class="pill">${esc(j)}</span>`).join("")}</div></div></section>
  <section class="band"><div class="wrap"><h2>Firma dasturlari</h2><div class="firms">${ps.map(p => progCard(p, FM[p.firmId])).join("") || `<div class="empty">Bu sohada hozircha firma dasturi yo'q.</div>`}</div></div></section>
  <section class="band" style="background:var(--sf)"><div class="wrap"><h2>Ochiq keyslar</h2><div class="cases">${CASES.filter(c => c.f === id).map(caseRow).join("") || `<div class="empty">Keyslar tayyorlanmoqda.</div>`}</div></div></section>
- <section class="band"><div class="wrap"><h2>O'yinda sinab ko'ring</h2><div class="games">${f.games.map(g => gameCard(g)).join("")}${(f.soon || []).map(soonCard).join("")}</div></div></section>`; };
+ ${f.games.length || (f.soon || []).length ? `<section class="band"><div class="wrap"><h2>O'yinda sinab ko'ring</h2><div class="games">${f.games.map(g => gameCard(g)).join("")}${(f.soon || []).map(soonCard).join("")}</div></div></section>` : ""}`; };
 
 V.keys = async id => { const c = CB(id); if (!c) return V.nf(); const f = FB(c.f);
  let cv = null; if (ME && ME.role === "student") cv = await api("caseView", { id });
@@ -196,7 +196,7 @@ V.keys = async id => { const c = CB(id); if (!c) return V.nf(); const f = FB(c.f
    ${c.note ? `<p class="note" style="margin-top:18px">${esc(c.note)}</p>` : ""}</div>
   <aside><div class="panel">${cta}</div>
    <div class="panel"><h3>Mos kasblar</h3><p class="small" style="margin:0">${esc(c.jobs.join(", "))}</p></div>
-   <div class="panel"><h3>Avval o'yinda sinab ko'ring</h3><div style="display:grid;gap:10px">${f.games.map(g => { const x = GB(g); return x ? `<a class="cs" style="padding:10px 12px" href="${gameUrl(g)}"><div><b>${esc(x.n)}</b>${x.big ? ` <span class="tag3d">3D</span>` : ""}</div><span class="go">O'ynash</span></a>` : ""; }).join("")}</div></div>
+   ${f.games.length ? `<div class="panel"><h3>Avval o'yinda sinab ko'ring</h3><div style="display:grid;gap:10px">${f.games.map(g => { const x = GB(g); return x ? `<a class="cs" style="padding:10px 12px" href="${gameUrl(g)}"><div><b>${esc(x.n)}</b>${x.big ? ` <span class="tag3d">3D</span>` : ""}</div><span class="go">O'ynash</span></a>` : ""; }).join("")}</div></div>` : ""}
   </aside></div></section>`; };
 
 // case player: step 0 situation, 1..n tasks, n+1 result
