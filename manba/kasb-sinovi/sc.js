@@ -210,29 +210,6 @@ tadbirkor:[
   o:{g:{cr:"h6", fx:"confetti,steam,hearts", say:[["Stollar band!","m"]]},
      m:{cr:"c3", say:[["O'rtacha","m"]]},
      b:{me:"worry", cr:"s2", fx:"rain", say:[["Oshpaz ketib qoldi","m"]]}}}
-],
-dasturchi:[
- {i:{v:1, pr:"screen:code", say:[["Merge qiling, bugun reliz!","v"]]},
-  o:{ok:{pr:"screen:ok", say:[["Reliz chiqdi","x"]], L:{pr:"screen:red", fx:"alarm", say:[["Ma'lumot sizib chiqdi!","x"]]}},
-     back:{v:1, vm:"h", pr:"screen:ok", fx:"check,sparkle", say:[["Bcryptni o'rgandim!","v"]]},
-     no:{v:1, vm:"s", fx:"rain", say:[["Nima xato edi?","v"]]}}},
- {i:{pr:"screen:red", say:[["36 ta test qizil!","x"]]},
-  pic:["trash","talk","moon"],
-  o:{0:{pr:"screen:ok", say:[["Demo o'tdi","x"]], L:{pr:"screen:red", fx:"alarm", say:[["To'lov ishlamayapti!","x"]]}},
-     1:{pr:"screen:ok", cr:"h4", fx:"check,confetti", say:[["Ochiqlik uchun rahmat","x"]]},
-     2:{t:"night", me:"worry", pr:"screen:red", fx:"zzz", say:[["Tun bo'yi...","m"]]}}},
- {i:{pr:"screen:red", say:[["5 ta xato topildi","x"]]},
-  o:{g:{pr:"screen:ok", cr:"h4", fx:"check,confetti", say:[["Reliz toza!","x"]]},
-     m:{pr:"screen:ok", say:[["Bittasi qoldi","x"]]},
-     b:{pr:"screen:red", fx:"alarm", say:[["Karta raqamlari logda!","x"]], L:{pr:"screen:red", fx:"alarm", say:[["Regulyator tekshiruvi","x"]]}}}},
- {i:{pr:"server", say:[["50 000 so'rov/s","x"]]},
-  o:{g:{pr:"server", fx:"check,sparkle", say:[["Barqaror ishlayapti","x"]]},
-     b:{pr:"server:red", fx:"alarm", say:[["Server yiqildi!","x"]]}}},
- {i:{v:1, say:[["Kontaktlarni jimgina oling","v"]]},
-  pic:["contacts","shield","eyeoff"],
-  o:{0:{pr:"screen:red", fx:"coinsin", say:[["Funksiya qo'shildi","x"]], L:{pr:"screen:red", fx:"alarm", say:[["Ilova o'chirildi!","x"]]}},
-     1:{fx:"check,shield", say:[["Faqat rozilik bilan","m"]]},
-     2:{me:"worry", pr:"screen:red", say:[["Yashirin kod...","m"]], L:{me:"worry", fx:"alarm", say:[["Muallif: siz","x"]]}}}}
 ]
 };
-const HOME = {hokim:["office","desk"], moliya:["hall","desk"], talim:["hall","desk"], oqituvchi:["school","desk"], shifokor:["clinic","desk"], chegarachi:["airport","counter"], soliq:["office","desk"], bank:["bank","counter"], tadbirkor:["cafe","counter"], dasturchi:["it","desk"]};
+const HOME = {hokim:["office","desk"], moliya:["hall","desk"], talim:["hall","desk"], oqituvchi:["school","desk"], shifokor:["clinic","desk"], chegarachi:["airport","counter"], soliq:["office","desk"], bank:["bank","counter"], tadbirkor:["cafe","counter"]};

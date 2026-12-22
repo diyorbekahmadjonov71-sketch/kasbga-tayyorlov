@@ -100,6 +100,12 @@ Raqamlar haqiqiy va manbasi o'yin ichidagi «Qoidalar» oynasida keltirilgan:
 
 Yoqilg'i sarfi va yetkazish to'lovi o'yin uchun taxminiy; shahar xaritasi shartli, ko'cha nomlari Toshkentdan olingan. Kun oxirida hisobot: yo'l haqi, komissiya, sarflangan yoqilg'i (bakda qolgani ertangi kunga o'tadi), jarimalar va kunlik reja. Besh kundan keyin haftalik natija va yulduzlar.
 
+## YPX xodimi rejimi: «5 kunlik smena»
+
+Kasblar ro'yxatida «YPX xodimi» kartasi bosilganda ochiladi (`docs/oyinlar/ypx.js`, manbasi `manba/hokim/src/ypx.js`, `ypxdata.js`; yig'ish: `node build-ypx.mjs`). O'yin uch tilda, til boshlash oynasida tanlanadi. Inspektor har kuni postdan chiqib patrul mashinasiga o'tiradi, chaqiruvlar ratsiyaga keladi: qoidabuzarni to'xtatish va suhbat, qochgan haydovchini quvish, maktab oldida bolalarni o'tkazish, YTH joyi, buzuq svetoforda harakatni tartibga solish, tez yordam mashinasini kuzatib borish, pora taklifi. Qarorlar Ishonch, Xavfsizlik, Qonuniylik va Halollik ko'rsatkichlariga ta'sir qiladi; kun oxirida hisobot, hafta oxirida yulduzlar.
+
+Jarimalar BHM 440 000 so'm bo'yicha, moddasi bilan (`ypxdata.js`); manbalar va sanalari fayl boshida va o'yindagi «Qoidalar» oynasida.
+
 ## Chegarachi rejimi: «Chegarachi: 5 yil»
 
 Kasblar ro'yxatida «Chegarachi» kartasi bosilganda 3D rejim ochiladi. Siz DXX Chegara qo'shinlarining yosh leytenantisiz (erkak yoki ayol), o'tkazish punktida pasport nazoratida ishlaysiz. O'yin 60 oy (2027–2031). Har yili buyruq bilan boshqa punktga o'tkazilasiz, oila ham siz bilan ko'chadi:
@@ -163,6 +169,7 @@ docs/                     tayyor sayt (GitHub Pages shu yerdan ko'rsatadi)
   oyinlar/vazir.js        «Vazir: 5 yil» rejimi (3D vazirlik binosi + budjet), «Moliya vaziri» kartasi bosilganda yuklanadi
   oyinlar/chegara.js      «Chegarachi: 5 yil» rejimi (3D o'tkazish punkti + hujjat tekshiruvi), «Chegarachi» kartasi bosilganda yuklanadi
   oyinlar/taksi.js        «Taksi haydovchisi» rejimi (3D shahar, yo'lovchi va taom yetkazish), «Taksi haydovchisi» kartasi bosilganda yuklanadi
+  oyinlar/ypx.js          «YPX xodimi» rejimi (3D shaharda patrul, ta'qib, YTH, chorraha), «YPX xodimi» kartasi bosilganda yuklanadi
   oyinlar/fonts/          Inter va Rubik shriftlari
   oyinlar/ovoz/           ovoz fayllari (index.json va mp3), yaratilgandan keyin
 server/                   Bilga serveri (yig'ilgan): server.mjs, core.cjs, data.cjs, public/index.html; ma'lumot server/data/ da

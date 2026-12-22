@@ -14,13 +14,16 @@ Holat: 2026-yil 22-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar di
 | Moliya vaziri (`moliya`) | 3D, «Vazir: 5 yil» | `vgame.js`, `ministry.js`, `trip.js`, `airport.js`, `vstage.js`, `vsim.js`, `vdata.js`, hikoya `vstory/` |
 | Chegarachi (`chegarachi`) | 3D, «Chegarachi: 5 yil» | `cgame.js`, `checkpoint.js`, `cdata.js`, hikoya `cstory/` |
 | Taksi haydovchisi (`taksi`) | 3D, «5 kunlik ish haftasi» | `taksi.js`, `tkcity.js`, `tkcar.js`, `tkdata.js`, `tkkit.js` |
-| Ta'lim vaziri, O'qituvchi, Shifokor, Soliq inspektori, Bank kredit mutaxassisi, Tadbirkor, Dasturchi | 2D: hujjat va vaziyat bo'yicha vazifalar | `manba/kasb-sinovi`: vazifalar `d1.js`–`d3.js` (`PROFS`), sahnalar `scenes.js`, `sc.js`, dvigatel `engine.js`, sahifa `src.html` |
+| YPX xodimi (`ypx`) | 3D, «5 kunlik smena», uch tilda | `ypx.js`, `ypxdata.js`, `tkgrid.js`, `tktraffic.js`, `tkui.css`; shahar va mashina taksi bilan umumiy |
+| Ta'lim vaziri, O'qituvchi, Shifokor, Soliq inspektori, Bank kredit mutaxassisi, Tadbirkor | 2D: hujjat va vaziyat bo'yicha vazifalar | `manba/kasb-sinovi`: vazifalar `d1.js`–`d3.js` (`PROFS`), sahnalar `scenes.js`, `sc.js`, dvigatel `engine.js`, sahifa `src.html` |
+
+Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yxatdan olib tashlandi, boshqa yangi kasb qo'shilmaydi. Keyingi ish: hokim o'yinidagi avtobus va piyodalarni tuzatish, so'ng qolgan 2D kasblarni bittadan 3D qilish (har biri alohida branch va pull request).
 
 3D fayllarning hammasi `manba/hokim/src/` da.
 
 ## 3D qanday ishlaydi
 
-- three.js 0.170. Har bir 3D o'yin esbuild bilan bitta IIFE faylga yig'iladi va `window` ga bitta obyekt chiqaradi: `HokimGame`, `VazirGame`, `ChegaraGame` (`build.mjs`), `TaksiGame` (`build-taksi.mjs`).
+- three.js 0.170. Har bir 3D o'yin esbuild bilan bitta IIFE faylga yig'iladi va `window` ga bitta obyekt chiqaradi: `HokimGame`, `VazirGame`, `ChegaraGame` (`build.mjs`), `TaksiGame` (`build-taksi.mjs`), `YpxGame` (`build-ypx.mjs`).
 - Menyuda karta bosilganda `engine.js` dagi `launchHokim`, `launchVazir`, `launchChegara` yoki `launchTaksi` faylni yuklaydi va `X.start(document.body, { onExit, onFinish })` ni chaqiradi. `onFinish({ score, stars })` natijani menyudagi profilga yozadi.
 - Bilga'dan to'g'ridan-to'g'ri ochish: `oyinlar/index.html#p&kasb=<id>` (`engine.js` dagi `deepLink`).
 - Umumiy qismlar: `people.js` (odamlar: o'zbek kiyimlari, yurish, o'tirish), `cars.js` (mashinalar), `kit.js` va uning yengil nusxasi `tkkit.js` (materiallar, matn teksturalari, geometriyani birlashtirish), `voice.js` (ovoz), `style.css` (o'yin interfeysi, `hk-` klasslari).
@@ -51,6 +54,13 @@ Talablar: real amaldorlarning ismi ishlatilmaydi; jarima, maosh, narx kabi raqam
 - Ikki xil buyurtma: yo'lovchi (orqa o'rindiqqa o'tiradi) va taom yetkazish (haydovchi oshxonaga kirib sumkani oladi).
 - Benzin va metan shoxobchalari, haqiqiy narxlar, jarimalar BHM bo'yicha, 15 kun ichida to'lansa 50% chegirma.
 - Kun oxirida sarflangan yoqilg'i hisoblanadi (bakda qolgani ertangi kunga o'tadi).
+
+## YPX o'yini: bilish kerak bo'lganlar
+
+- Matnlar `ypxdata.js` da `[uz, ru, en]` ko'rinishida; yangi vaziyat `CASES` ga, kun rejasi `DAYS` ga yoziladi.
+- `tktraffic.js`: mashinalar bo'lakda yuradi, chorrahani band qilib o'tadi, avtobus faqat o'z halqasida; `kind: "flee"` qochayotgan mashina. Piyodalar `tkcity.js` da, faqat yashil chiroqda va mashina yo'q paytda o'tadi.
+- Sinov sahifasi `test/pages/yp.html` (`dist/` ga ko'chiriladi), test rejimida `window.YPG`: `sim(soniya)`, `jump(kun, tartib)`, `mute`, `camAt`.
+- Senat 2026-yil 27-noyabrda ma'qullagan qattiqroq jarimalar o'yinga kiritilmagan: kuchga kirgani tasdiqlansa, `FINES` yangilanadi.
 
 ## Ochiq takliflar (foydalanuvchi hali javob bermagan)
 

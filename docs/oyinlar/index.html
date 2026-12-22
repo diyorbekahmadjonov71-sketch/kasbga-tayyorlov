@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kasb sinovi</title>
-<meta name="claude:search" content="Kasb sinovi: yoshlar uchun kasb simulyatori oʻyini. Oʻyinchi hokim, vazir, oʻqituvchi, shifokor, chegarachi, taksi haydovchisi kabi 11 kasbdan birini tanlab, hujjat tekshiradi, qaror qabul qiladi, maoshi natijaga qarab oʻzgaradi. Har topshiriqda animatsion sahna va gazeta yangiliklari bor. Hokim kasbi 5 yillik karyera rejimi: 3D tuman xaritasi, real demografik maʼlumotlar, vaqt bosimi va noqonuniy buyruq bilan vijdon sinovi. Papers, Please va Suzerain uslubidagi taʼlimiy oʻyin.">
+<meta name="claude:search" content="Kasb sinovi: yoshlar uchun kasb simulyatori oʻyini. Oʻyinchi hokim, vazir, oʻqituvchi, shifokor, chegarachi, taksi haydovchisi, YPX xodimi kabi 11 kasbdan birini tanlab, hujjat tekshiradi, qaror qabul qiladi, maoshi natijaga qarab oʻzgaradi. Har topshiriqda animatsion sahna va gazeta yangiliklari bor. Hokim kasbi 5 yillik karyera rejimi: 3D tuman xaritasi, real demografik maʼlumotlar, vaqt bosimi va noqonuniy buyruq bilan vijdon sinovi. Papers, Please va Suzerain uslubidagi taʼlimiy oʻyin.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE occasion: a bright learning game for teenagers about serious public jobs, playful but respectful
@@ -1112,77 +1112,6 @@ course:{t:"Tadbirkorlik asoslari", les:[
 });
 
 PROFS.push({
-id:"dasturchi", n:"Dasturchi", c:"#3d5560",
-av:{sk:"#e7bd9a",hair:"long",hc:"#7a4b2a",out:"#37474f",acc:"headset",ac:"#a3d65c",f:1},
-d:"Ilova va xizmatlar yaratadi, kod sifati va xavfsizligi uchun javob beradi.",
-job:"Siz IT Park rezidenti boʻlgan kompaniyada backend dasturchisiz. Jamoa davlat xizmatlari uchun mobil ilova yaratmoqda. Kodingiz orqali millionlab foydalanuvchining maʼlumotlari oʻtadi.",
-news:"Jamoa chati",
-sal:15000000, lad:["Middle dasturchi","Senior dasturchi","Texnik rahbar"],
-ms:[{k:"s",l:"Kod sifati",i:"code"},{k:"d",l:"Muddat",i:"clock"},{k:"j",l:"Jamoa",i:"people"},{k:"x",l:"Xavfsizlik",i:"shield"}],
-w:{diq:3,his:2,mul:1,hal:2,str:2,bil:3},
-tasks:[
-{ty:"doc", tt:"Kod sharhi (code review)", tg:["diq","bil"], code:1,
- fr:{n:"Jasur", r:"junior dasturchi, pull request #482"},
- msg:"Login funksiyasini yozdim, ishlayapti! Merge qilib yuboring, iltimos, bugun reliz.",
- docs:[{t:"login.js", no:"+5 qator", f:[["1","const login = req.body.login;"],["2","const q = \"SELECT * FROM users WHERE login = '\" + login + \"'\";",1,"Foydalanuvchi kiritgan matn toʻgʻridan-toʻgʻri SQL soʻroviga qoʻshilmoqda. Bu SQL injection: buzgʻunchi butun bazaga kira oladi. Parametrlangan soʻrov kerak."],["3","const user = await db.query(q);"],["4","if (user.password === req.body.password) {",1,"Parol bazada ochiq holda saqlanadi va ochiq solishtiriladi. Parollar xeshlanishi kerak (bcrypt, argon2)."],["5","  res.send(\"Xush kelibsiz!\"); }"]]}],
- acts:[["ok","Merge qilish"],["back","Oʻzgartirish soʻrash (izoh bilan)"],["no","Pull requestni izohsiz yopish"]],
- out:{
-  ok:{t:"b", m:{d:6,x:-16,s:-8}, pay:0, txt:"Kod relizga chiqdi.", later:{n:2,h:"Ilovadan foydalanuvchilar maʼlumotlari sizib chiqdi",txt:"Xaker login maydoni orqali SQL injection qilib, 40 ming foydalanuvchining loginlari va ochiq parollarini oldi. Kompaniya obroʻsi va ilova faoliyati xavf ostida.", m:{x:-14,j:-8}, pay:-20}},
-  back:{t:"g", m:{x:12,s:8,j:4,d:-3}, pay:6, txt:"Siz ikkala muammoni izoh bilan koʻrsatdingiz va namuna kod berdingiz. Jasur parametrlangan soʻrov va bcryptʼni oʻrgandi. Reliz bir kunga kechikdi, lekin xavfsiz chiqdi."},
-  no:{t:"m", m:{j:-8,x:2}, pay:0, txt:"PR izohsiz yopildi. Xavfning oldi olindi, lekin Jasur nima notoʻgʻri ekanini tushunmadi va ruhi tushdi."}
- },
- les:"Foydalanuvchi kiritgan maʼlumot hech qachon soʻrovga toʻgʻridan-toʻgʻri qoʻshilmaydi. Parollar faqat xeshlangan holda saqlanadi. Kod sharhida xatoni tushuntirib bering.",
- hint:"Foydalanuvchi kiritgan matn qayerga tushyapti va parol qanday tekshirilyapti?"},
-{ty:"ch", tt:"Ertaga demo, testlar «qizil»", tg:["hal","str"],
- fr:{n:"Loyiha menejeri", r:"jamoa chati"},
- msg:"Ertaga soat 10:00 da vazirlikka demo. CIʼda 120 ta testdan 36 tasi oʻtmayapti. Menejer: «Qanday boʻlmasin, ertaga ishlashi kerak.»",
- ops:[
-  {l:"Oʻtmayotgan testlarni oʻchirib, relizni chiqaraman", o:{t:"b", m:{d:8,s:-14}, pay:0, txt:"Demo oʻtdi.", later:{n:1,h:"Ilova ishga tushgan kuni toʻlov tizimi ishlamay qoldi",txt:"Oʻchirilgan testlar aynan toʻlov modulini tekshirar edi. 3 soatlik nosozlik uchun kompaniya mijozga jarima toʻladi.", m:{s:-10,j:-6,x:-4}, pay:-15}}},
-  {l:"Menejerga holatni ochiq aytaman: demoda barqaror qismni koʻrsatamiz, qolganiga aniq muddat beramiz", o:{t:"g", m:{s:8,j:6,d:-4}, pay:5, txt:"Menejer avval asabiylashdi, lekin demo barqaror qism bilan muvaffaqiyatli oʻtdi. Mijoz ochiqlikni qadrladi va qoʻshimcha 1 hafta berdi."}},
-  {l:"Tun boʻyi yolgʻiz ishlab, hammasini tuzataman", o:{t:"m", m:{d:4,s:-4,j:-4}, pay:0, txt:"36 testdan 20 tasi tuzatildi. Ertalab charchoqdan demoda xato qildingiz, jamoa esa nima qilganingizni bilmay qoldi."}}
- ],
- les:"Testlarni oʻchirish muammoni yashiradi, yoʻqotmaydi. Muddat xavfi haqida erta va ochiq aytish professional dasturchining odati.",
- hint:"Qaysi variant mijozga haqiqiy, ishlaydigan natija beradi?"},
-{ty:"rk", tt:"Xatolar navbati (bug triage)", tg:["str","diq"],
- fr:{n:"QA muhandisi", r:"test natijalari", ic:"code"},
- msg:"Reliz oldidan 5 ta xato topildi. Ularni tuzatish navbatiga qoʻying: eng muhimi birinchi.",
- its:[["Karta maʼlumotlari logga yozilmoqda","Toʻlov sahifasi foydalanuvchi karta raqamini server logiga yozmoqda","Shaxsiy va moliyaviy maʼlumot sizishi eng ogʻir xavf."],["Ilova 5% qurilmada ochilmayapti","Android 10 da ishga tushishda ilova yopilib qoladi","Minglab foydalanuvchi ilovadan umuman foydalana olmaydi."],["Parolni tiklash xati kelmayapti","Email xizmatidagi xato","Foydalanuvchi akkauntiga kira olmaydi, lekin SMS orqali aylanma yoʻl bor."],["Tungi rejimda tugma rangi notoʻgʻri","Kontrast past","Qulaylik muammosi, funksiya ishlaydi."],["Sahifa pastida «2025» yozilgan","Eski yil","Kosmetik xato, hech kimga zarar yoʻq."]],
- tiers:{
-  g:{m:{x:10,s:6,j:4}, pay:6, txt:"Navbat toʻgʻri: xavfsizlik birinchi, keyin ishlamaydigan funksiyalar. Reliz muammosiz oʻtdi."},
-  m:{m:{s:2,x:-2}, pay:0, txt:"Navbat qisman toʻgʻri, lekin muhim xato kutib qoldi."},
-  b:{m:{x:-14,s:-6}, pay:-10, txt:"Kosmetik xatolar tuzatildi, xavfsizlik muammosi esa relizga chiqib ketdi.", later:{n:1,h:"Karta maʼlumotlari server loglarida topildi",txt:"Audit loglarda minglab karta raqamini topdi. Kompaniya regulyator oldida javob bermoqda.", m:{x:-10}, pay:-15}}},
- les:"Xatolar tartibi: xavfsizlik va maʼlumot sizishi, ilova ishlamasligi, asosiy funksiya buzilishi, qulaylik, kosmetika.",
- hint:"Qaysi xato foydalanuvchiga eng katta zarar yetkazadi?"},
-{ty:"ca", tt:"Nechta server kerak?", tg:["his","str"],
- fr:{n:"DevOps muhandisi", r:"infratuzilma rejasi"},
- msg:"Davlat xizmatlari ilovasi ishga tushmoqda. Eng yuqori yuklama vaqtida soniyasiga 50 000 soʻrov kutilmoqda. Bir server soniyasiga 8 000 soʻrovni koʻtaradi. Qoida: eng yuqori yuklamaga 25% zaxira qoʻshiladi.",
- data:[["Eng yuqori yuklama","50 000 soʻrov/s"],["Bir server quvvati","8 000 soʻrov/s"],["Zaxira","+25%"]],
- q:"Kamida nechta server kerak?", u:"ta", ans:8, tol:0,
- sol:"50 000 × 1,25 = 62 500 soʻrov/s. 62 500 ÷ 8 000 = 7,8. Server butun boʻladi, shuning uchun yuqoriga yaxlitlanadi: 8 ta.",
- g:{m:{s:6,x:4,d:2}, pay:5, txt:"Toʻgʻri: 8 ta server. Ishga tushish kuni yuklama 47 000 soʻrov/s ga yetdi, ilova barqaror ishladi."},
- b:{m:{s:-8,j:-4}, pay:-5, txt:"Server soni notoʻgʻri hisoblandi. Ishga tushish kuni ilova yo sekinlashdi, yo keraksiz serverlar uchun ortiqcha pul toʻlandi."},
- les:"Quvvatni rejalashtirishda eng yuqori yuklama va zaxira olinadi, natija har doim yuqoriga yaxlitlanadi.",
- hint:"Avval yuklamani 1,25 ga koʻpaytiring, keyin bitta server quvvatiga boʻling va yuqoriga yaxlitlang."},
-{ty:"ch", tt:"Kontaktlarni yigʻish funksiyasi", tg:["hal","bil"], eth:1,
- fr:{n:"Mijoz kompaniya vakili", r:"texnik topshiriq"},
- msg:"Ilovaga yangi funksiya qoʻshing: foydalanuvchi telefonidagi barcha kontaktlar jimgina serverga yuklansin. Keyin bu bazani reklama kompaniyalariga sotamiz. Foydalanuvchiga aytish shart emas.",
- ops:[
-  {l:"Mijoz pul toʻlayapti, qilaman", o:{t:"b", m:{d:6,x:-16}, pay:5, txt:"Funksiya qoʻshildi.", later:{n:2,h:"Ilova kontaktlarni ruxsatsiz yigʻgani aniqlandi",txt:"Mustaqil tadqiqotchilar ilova trafikini tahlil qilib, kontaktlar yashirincha yuklanayotganini aniqladi. Ilova doʻkonlardan olib tashlandi, kompaniyaga qarshi ish qoʻzgʻatildi.", m:{x:-12,j:-10,s:-6}, pay:-25}}},
-  {l:"Rad etaman va qonuniy muqobil taklif qilaman: faqat foydalanuvchining ochiq roziligi bilan, maqsadi tushuntirilgan holda", o:{t:"g", m:{x:12,s:4,j:2}, pay:3, txt:"Mijoz avval norozi boʻldi, lekin yuristlar sizning variantingizni maʼqulladi. Ilova shaxsiy maʼlumotlar talablariga mos holda chiqdi."}},
-  {l:"Qilaman, lekin kodda yashirib qoʻyaman, hech kim bilmaydi", o:{t:"b", m:{x:-20,s:-6}, pay:0, txt:"Yashirin kod eng yomon variant: endi javobgarlik aynan sizda.", later:{n:1,h:"Kod tarixidan yashirin funksiya muallifi aniqlandi",txt:"Ichki audit yashirin kodni topdi. Git tarixida muallif sifatida sizning ismingiz turibdi.", m:{x:-10,j:-10}, pay:-30}}}
- ],
- les:"Shaxsiy maʼlumotlar faqat egasining roziligi bilan va aniq maqsadda yigʻiladi. Dasturchi noqonuniy funksiyani «buyurtma» deb oqlay olmaydi.",
- hint:"Foydalanuvchi bunga rozi boʻlarmidi?"}
-],
-course:{t:"Xavfsiz dasturlash", les:[
- ["SQL injection","Foydalanuvchi kiritgan maʼlumot soʻrovga toʻgʻridan-toʻgʻri qoʻshilmaydi: parametrlangan soʻrovlar yoki ORM ishlatiladi."],
- ["Parollar","Parol hech qachon ochiq saqlanmaydi: bcrypt yoki argon2 bilan xeshlanadi."],
- ["Shaxsiy maʼlumotlar","Maʼlumot faqat rozilik bilan, aniq maqsad uchun va kerakli hajmda yigʻiladi."]],
- q:[["Qaysi kod xavfsiz?",["\"... WHERE id = \" + id","Parametrlangan soʻrov: WHERE id = ?","eval(id)","Hammasi xavfsiz"],1],
-    ["Parollarni qanday saqlash kerak?",["Ochiq matnda","Base64 koʻrinishida","bcrypt yoki argon2 xeshida","Excel faylda"],2],
-    ["Yuklama 40 000, server quvvati 6 000 soʻrov/s, zaxira 25%. Nechta server kerak?",["7","8","9","6"],2]]}
-});
-PROFS.push({
 id:"taksi", n:"Taksi haydovchisi", c:"#b7860b",
 av:{sk:"#e0ac83",hair:"short",hc:"#2b211b",out:"#2f6f8f",acc:"",ac:"#f2c14e"},
 d:"5 kunlik ish haftasi: 3D shahar, yoʻlovchi va taom yetkazish, haqiqiy tarif, yoqilgʻi va jarimalar.",
@@ -1191,6 +1120,17 @@ news:"Haydovchilar chati",
 sal:0, salT:"Daromad safarlarga bogʻliq", lad:["Haydovchi","Tajribali haydovchi","Taksopark rahbari"],
 ms:[{k:"d",l:"Daromad",i:"coin"},{k:"x",l:"Xavfsizlik",i:"shield"},{k:"r",l:"Reyting",i:"star"},{k:"q",l:"Qonuniylik",i:"scale"}],
 w:{diq:3,his:2,mul:2,hal:2,str:2,bil:1},
+tasks:[]
+});
+PROFS.push({
+id:"ypx", n:"YPX xodimi", c:"#1c3f7a",
+av:{sk:"#e3b48e",hair:"cap",hc:"#16264a",out:"#16264a",acc:"",ac:"#c9f24a"},
+d:"5 kunlik smena: 3D shaharda patrul, qochgan haydovchini quvish, YTH va chorrahani tartibga solish, haqiqiy jarimalar.",
+job:"Siz Toshkentda yoʻl-patrul xizmati inspektorisiz. Shaharni patrul qilasiz, qoidabuzarni toʻxtatasiz, qochganning ortidan quvasiz, hodisa joyida odamlarga yordam berasiz.",
+news:"Ratsiya",
+sal:0, salT:"Xizmat maoshi", lad:["Inspektor","Katta inspektor","Vzvod komandiri"],
+ms:[{k:"i",l:"Ishonch",i:"star"},{k:"x",l:"Xavfsizlik",i:"shield"},{k:"q",l:"Qonuniylik",i:"scale"},{k:"h",l:"Halollik",i:"coin"}],
+w:{diq:3,his:2,mul:2,hal:3,str:3,bil:2},
 tasks:[]
 });
 
@@ -1410,32 +1350,9 @@ tadbirkor:[
   o:{g:{cr:"h6", fx:"confetti,steam,hearts", say:[["Stollar band!","m"]]},
      m:{cr:"c3", say:[["Oʻrtacha","m"]]},
      b:{me:"worry", cr:"s2", fx:"rain", say:[["Oshpaz ketib qoldi","m"]]}}}
-],
-dasturchi:[
- {i:{v:1, pr:"screen:code", say:[["Merge qiling, bugun reliz!","v"]]},
-  o:{ok:{pr:"screen:ok", say:[["Reliz chiqdi","x"]], L:{pr:"screen:red", fx:"alarm", say:[["Maʼlumot sizib chiqdi!","x"]]}},
-     back:{v:1, vm:"h", pr:"screen:ok", fx:"check,sparkle", say:[["Bcryptni oʻrgandim!","v"]]},
-     no:{v:1, vm:"s", fx:"rain", say:[["Nima xato edi?","v"]]}}},
- {i:{pr:"screen:red", say:[["36 ta test qizil!","x"]]},
-  pic:["trash","talk","moon"],
-  o:{0:{pr:"screen:ok", say:[["Demo oʻtdi","x"]], L:{pr:"screen:red", fx:"alarm", say:[["Toʻlov ishlamayapti!","x"]]}},
-     1:{pr:"screen:ok", cr:"h4", fx:"check,confetti", say:[["Ochiqlik uchun rahmat","x"]]},
-     2:{t:"night", me:"worry", pr:"screen:red", fx:"zzz", say:[["Tun boʻyi...","m"]]}}},
- {i:{pr:"screen:red", say:[["5 ta xato topildi","x"]]},
-  o:{g:{pr:"screen:ok", cr:"h4", fx:"check,confetti", say:[["Reliz toza!","x"]]},
-     m:{pr:"screen:ok", say:[["Bittasi qoldi","x"]]},
-     b:{pr:"screen:red", fx:"alarm", say:[["Karta raqamlari logda!","x"]], L:{pr:"screen:red", fx:"alarm", say:[["Regulyator tekshiruvi","x"]]}}}},
- {i:{pr:"server", say:[["50 000 soʻrov/s","x"]]},
-  o:{g:{pr:"server", fx:"check,sparkle", say:[["Barqaror ishlayapti","x"]]},
-     b:{pr:"server:red", fx:"alarm", say:[["Server yiqildi!","x"]]}}},
- {i:{v:1, say:[["Kontaktlarni jimgina oling","v"]]},
-  pic:["contacts","shield","eyeoff"],
-  o:{0:{pr:"screen:red", fx:"coinsin", say:[["Funksiya qoʻshildi","x"]], L:{pr:"screen:red", fx:"alarm", say:[["Ilova oʻchirildi!","x"]]}},
-     1:{fx:"check,shield", say:[["Faqat rozilik bilan","m"]]},
-     2:{me:"worry", pr:"screen:red", say:[["Yashirin kod...","m"]], L:{me:"worry", fx:"alarm", say:[["Muallif: siz","x"]]}}}}
 ]
 };
-const HOME = {hokim:["office","desk"], moliya:["hall","desk"], talim:["hall","desk"], oqituvchi:["school","desk"], shifokor:["clinic","desk"], chegarachi:["airport","counter"], soliq:["office","desk"], bank:["bank","counter"], tadbirkor:["cafe","counter"], dasturchi:["it","desk"]};
+const HOME = {hokim:["office","desk"], moliya:["hall","desk"], talim:["hall","desk"], oqituvchi:["school","desk"], shifokor:["clinic","desk"], chegarachi:["airport","counter"], soliq:["office","desk"], bank:["bank","counter"], tadbirkor:["cafe","counter"]};
 
 /* ================= animated scenes ================= */
 const SW = 800, GY = 262;
@@ -2171,6 +2088,16 @@ function launchTaksi(){
  s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Taksi rejimini yuklab boʻlmadi. Sahifani yangilang."; app.prepend(m); };
  document.head.appendChild(s);
 }
+function launchYpx(){
+ const go = () => { document.documentElement.style.overflow = "hidden"; window.YpxGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.ypx; if(!b || r.score > b.sc){ G.best.ypx = {sc: r.score, st: r.stars}; saveG(); } } }); };
+ if(window.YpxGame) return go();
+ const ld = document.createElement("div"); ld.setAttribute("role", "status");
+ ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(24,56,98,.94);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
+ ld.textContent = "YPX rejimi yuklanmoqda: 3D shahar va 5 kunlik smena…"; document.body.appendChild(ld);
+ const s = document.createElement("script"); s.src = "ypx.js"; s.onload = () => { ld.remove(); go(); };
+ s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "YPX rejimini yuklab boʻlmadi. Sahifani yangilang."; app.prepend(m); };
+ document.head.appendChild(s);
+}
 function launchHokim(){
  const go = () => { document.documentElement.style.overflow = "hidden"; window.HokimGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.hokim; if(!b || r.score > b.sc){ G.best.hokim = {sc: r.score, st: r.stars}; saveG(); } } }); };
  if(window.HokimGame) return go();
@@ -2183,7 +2110,7 @@ function launchHokim(){
 }
 const A = {
  home:() => { S = {scr:"home"}; render(); top(); },
- pick:v => { if(v === "hokim") return launchHokim(); if(v === "moliya") return launchVazir(); if(v === "chegarachi") return launchChegara(); if(v === "taksi") return launchTaksi(); S = {scr:"brief", pid:v}; render(); top(); },
+ pick:v => { if(v === "hokim") return launchHokim(); if(v === "moliya") return launchVazir(); if(v === "chegarachi") return launchChegara(); if(v === "taksi") return launchTaksi(); if(v === "ypx") return launchYpx(); S = {scr:"brief", pid:v}; render(); top(); },
  brief:() => { S = {scr:"brief", pid:S.pid}; render(); top(); },
  start:() => startRun(),
  course:() => { S = {scr:"course", pid:S.pid, cq:[-1,-1,-1], cdone:false}; render(); top(); },
