@@ -9,7 +9,7 @@ Foydalanuvchi bilan o'zbek tilida (lotin yozuvida) gaplashing.
 - `docs/` — tayyor sayt: `index.html` (Bilga platformasi), `oyinlar/` (Kasb sinovi o'yinlari). Bu yig'ilgan natija, qo'lda tahrirlanmaydi.
 - `manba/bilga/` — Bilga platformasi manbasi (`src/`, `i18n/`, `test/`, `build.py`).
 - `manba/kasb-sinovi/` — Kasb sinovi menyusi va 2D kasb sinovlari (`src.html`, `d1.js`–`d3.js`, `engine.js`, `sc.js`, `scenes.js`). `kasb-sinovi.html` shulardan yig'iladi, uni qo'lda tahrirlamang.
-- `manba/hokim/` — 3D o'yinlar: hokim, vazir, chegarachi (`build.mjs`) va taksi haydovchisi (`build-taksi.mjs`; manbasi `src/taksi.js`, `tkcity.js`, `tkcar.js`, `tkdata.js`), YPX xodimi (`build-ypx.mjs`; `src/ypx.js`, `ypxdata.js`). Shahar, mashinalar va harakat (`tkgrid.js`, `tktraffic.js`, `tkcity.js`, `tkcar.js`) taksi va YPX uchun umumiy: o'zgartirsangiz, ikkala o'yinni ham yig'ib sinang.
+- `manba/hokim/` — 3D o'yinlar: hokim, vazir, chegarachi (`build.mjs`) va taksi haydovchisi (`build-taksi.mjs`; manbasi `src/taksi.js`, `tkcity.js`, `tkcar.js`, `tkdata.js`), YPX xodimi (`build-ypx.mjs`; `src/ypx.js`, `ypxdata.js`, `ypxhome.js` va haqiqiy Toshkent shahri `src/sh*.js`; rasm va modellari `assets/shahar/`, tushuntirish `HOLAT.md` da). Taksining shahri (`tkgrid.js`, `tktraffic.js`, `tkcity.js`, `tkcar.js`) hozircha alohida, keyin YPX shahriga ko'chiriladi.
 - `server/` — Bilga serveri (yig'ilgan).
 
 ## Yig'ish va tekshirish
@@ -18,13 +18,13 @@ Foydalanuvchi bilan o'zbek tilida (lotin yozuvida) gaplashing.
 - Faqat Bilga: `python3 manba/bilga/build.py docs server`.
 - Faqat Kasb sinovi menyusi: `python3 manba/kasb-sinovi/build.py`, keyin `cp manba/kasb-sinovi/kasb-sinovi.html docs/oyinlar/index.html`.
 - Faqat taksi o'yini: `cd manba/hokim && npm install && node build-taksi.mjs`, keyin `cp dist/taksi.js ../../docs/oyinlar/taksi.js`.
-- Faqat YPX o'yini: `cd manba/hokim && npm install && node build-ypx.mjs`, keyin `cp dist/ypx.js ../../docs/oyinlar/ypx.js`.
+- Faqat YPX o'yini: `cd manba/hokim && npm install && node build-ypx.mjs`, keyin `cp dist/ypx.js dist/shahar-*.js ../../docs/oyinlar/`.
 - Bilga testlari (Playwright, Chrome): saytni `python3 -m http.server 8766` bilan oching, so'ng `manba/bilga/test/*.py`; mantiq testlari `node manba/bilga/test/tiers-core.cjs`, server testi `node manba/bilga/test/server-test.mjs`.
 - 3D o'yinlarni sinash sahifalari `manba/hokim/test/pages/` da: ularni `manba/hokim/dist/` ga ko'chirib, o'sha yerda `python3 -m http.server 8777` ni oching.
 - Taksi o'yini testlari: `manba/hokim/test/tk/t2.py` (buyurtma, jarima, yoqilg'i, kun yakuni), `car.py`, `walk.py`.
 - Shahar harakati testi (brauzersiz): `cd manba/hokim && node test/tk/harakat.mjs 30`: to'qnashuv, piyodaning binoga kirishi, avtobusning yo'nalishdan chiqishi 0 bo'lishi kerak.
-- Hokim o'yini harakati: `node test/hokim/yol.mjs` (yo'l topish) va `python3 test/hokim/avtobus.py 14` (avtobus sayohatlari, piyodalar): hamma xato 0 bo'lishi kerak.
-- YPX testlari: `manba/hokim/test/yp/hafta.py` (butun hafta), `sahna.py` (bitta sahna), `tugma.py` (klaviatura va telefon tugmalari).
+- YPX testlari: `manba/hokim/test/yp/hafta.py` (butun hafta), `tugma.py` (klaviatura va telefon tugmalari), `qadam.py` (bitta sahna), `uy.py` (uydagi kechqurun), `node test/yp/harakat2.mjs 40` (harakat: to'qnashuv 0 bo'lishi kerak); batafsil `HOLAT.md` da.
+- Hokim o'yini harakati: `cd manba/hokim && node test/hokim/yol.mjs` (yo'l topish) va `python3 test/hokim/avtobus.py 14` (avtobus sayohatlari, piyodalar): hamma xato 0 bo'lishi kerak.
 
 ## Kod qoidalari
 
@@ -44,6 +44,7 @@ Foydalanuvchi bilan o'zbek tilida (lotin yozuvida) gaplashing.
 8. Ish beruvchilar sahifasidagi Bilga jamoasi emaili hali yo'q (`BILGA_EMAIL` bo'sh). Foydalanuvchi bergandan keyin qo'yiladi.
 9. O'yinlar uch tilda bo'ladi: o'zbek (lotin, asosiy), rus va ingliz. Til tanlovi Bilga bilan bir xil kalitda saqlanadi (`localStorage` dagi `bilga-lang`: `uz`, `ru`, `en`), shuning uchun Bilga'dan ochilgan o'yin o'sha tilda boshlanadi.
 10. O'yinlarda odamlar bino ichidan o'tmaydi, avtobus faqat o'z yo'nalishida yuradi va mahalla ko'chalariga kirmaydi, mashinalar bir-birining ichidan o'tmaydi.
+11. YPX o'yinidagi Toshkent xaritasi OpenStreetMap'dan: «© OpenStreetMap contributors» yozuvi o'yinda qoladi. Yandex yoki Google xaritalaridan ko'chirilmaydi (litsenziyasi ruxsat bermaydi). Yangi model yoki rasm faqat ochiq litsenziyali yoki shu loyiha uchun yaratilgan bo'ladi va `LICENSES.txt` ga yoziladi.
 
 ## Ikki akkaunt bilan ishlash tartibi
 
@@ -55,4 +56,4 @@ Foydalanuvchi bilan o'zbek tilida (lotin yozuvida) gaplashing.
 
 ## Ko'rib chiqish uchun artefaktlar
 
-Claude'dagi «Bilga platformasi» va «Kasb sinovi» artefaktlari 1-akkauntga tegishli va ularni faqat shu akkaunt yangilaydi: `main` dan yig'ilgan fayllarni yuklaydi. Artefaktdagi `oyinlar/index.html` shriftlarni Google Fonts'dan oladi, repodagi versiya esa `docs/oyinlar/fonts/` dan; farqi faqat `<head>` dagi shrift qatorlarida.
+Claude'dagi «Bilga platformasi» va «Kasb sinovi» artefaktlari 1-akkauntga tegishli va ularni faqat shu akkaunt yangilaydi: `main` dan yig'ilgan fayllarni yuklaydi. YPX o'yini uchun `oyinlar/ypx.js` bilan birga `oyinlar/shahar-*.js` fayllarining hammasi yuklanadi, aks holda o'yin ochilmaydi. Artefaktdagi `oyinlar/index.html` shriftlarni Google Fonts'dan oladi, repodagi versiya esa `docs/oyinlar/fonts/` dan; farqi faqat `<head>` dagi shrift qatorlarida.

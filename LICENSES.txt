@@ -5,6 +5,11 @@ inkjs (ink, inkle) — MIT License. Copyright (c) 2017 inkle Ltd. https://github
 Kenney 3D modellari (City Builder, Racing, Platformer starter kitlari) — MIT License, Copyright (c) 2025 Kenney; modellar CC0 1.0. https://kenney.nl
 Inter va Rubik shriftlari — SIL Open Font License 1.1.
 
+YPX o'yinidagi Toshkent (docs/oyinlar/shahar-*.js, manba/hokim/assets/shahar/):
+Xarita (ko'chalar, binolar, bog'lar, nomlar) — © OpenStreetMap contributors, Open Database License (ODbL) 1.0. https://www.openstreetmap.org/copyright. Qayta ishlangan xarita (xarita.bin, shahar-xarita.js) ham shu ODbL 1.0 litsenziyasi bilan tarqatiladi. OSM nusxasi (Geofabrik, O'zbekiston) https://github.com/mendauuu/toshkent-gta reposidagi data/ papkasidan olingan.
+Maysa, tuproq, bordyur va plita teksturalari — ambientCG (Grass004, Ground037, Concrete034, PavingStones070), CC0 1.0. https://ambientcg.com. Tuproq rangi o'zgartirilgan.
+Bino fasadlari, asfalt va yo'lak rasmlari, osmon, daraxtlar, mashinalar, odamlar, patrul mashinasi, maydondagi haykal, uydagi rasm va buyumlar — shu loyiha uchun Higgsfield (sun'iy intellekt) yordamida yaratilgan; haqiqiy firma belgilari yo'q. Taniqli binolar (mehmonxona, muzey, forumlar saroyi, soat minorasi, Chorsu, sirk, teleminora) loyihaning o'z kodida soddalashtirib chizilgan.
+
 MIT litsenziyasi matni:
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
