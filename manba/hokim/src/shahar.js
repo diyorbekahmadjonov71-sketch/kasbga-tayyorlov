@@ -1,5 +1,6 @@
 // Shahar: xarita bo'laklarini o'yinchi atrofida quradi va olib tashlaydi, osmon, daraxt va jihozlarni birga boshqaradi.
 import * as THREE from "three";
+import { createLampLight } from "./shchiroq.js";
 import { openMap, YK } from "./shxarita.js";
 import { groundMaterial, buildGround, paintMask, layRoads, fill, Mesh3 } from "./shyer.js";
 import { buildStructures } from "./shkoprik.js";
@@ -72,7 +73,8 @@ export async function createShahar({ scene, renderer, map, pack, q = QUALITY.hig
   S.light = (x, z, fx = 0, fz = 0) => { const r = q.shadowR, px = r * 2 / q.shadow; let cx = x + fx * r * .55, cz = z + fz * r * .55; cx = Math.round(cx / px / 8) * px * 8; cz = Math.round(cz / px / 8) * px * 8; sun.target.position.set(cx, 0, cz); sun.position.copy(env.dir).multiplyScalar(210).add(sun.target.position); sun.target.updateMatrixWorld(); };
   S.furn = createFurniture(S, scene); S.trees = createTrees(S, scene);
   /** things that depend on where one looks from; t = seconds of the game world */
-  S.look = (cam, t = 0) => { S.trees.update(cam.position.x, cam.position.z, t); S.furn.update(cam.position.x, cam.position.z, t); };
+  S.lampLight = createLampLight(() => S.furn.F.lamp.t.values(), env); S.onTile.push({ add: () => { S.lampLight.dirty = true; } });
+  S.look = (cam, t = 0) => { S.trees.update(cam.position.x, cam.position.z, t); S.furn.update(cam.position.x, cam.position.z, t); S.lampLight.update(cam.position.x, cam.position.z); };
   S.names = (i) => (i < 0 ? "" : M.names[i].replace(/([oOgG])['’ʻ‘`]/g, "$1ʻ").replace(/['’‘`]/g, "ʼ"));
   return S;
 }

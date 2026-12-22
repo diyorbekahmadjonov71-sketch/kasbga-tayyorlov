@@ -1,0 +1,23 @@
+// Kechki ko'cha chirog'i: fonarlar yorug'ligi kamera atrofidagi kichik rasmga (yuqoridan ko'rinish) yoziladi, hamma sirtlar (yo'l, devor, daraxt, mashina, odam) shu rasmdan yorug'lik oladi.
+import * as THREE from "three";
+const N = 128, SIZE = 320, STEP = SIZE / N, H = 8.6, R = 26, IN = Symbol(), OUT = Symbol();
+const U = { tChiroq: { value: null }, uChiroq: { value: new THREE.Vector4(0, 0, 1 / SIZE, 0) }, uChiroqC: { value: new THREE.Color("#ffd2a0") } };
+const DECL = "\nuniform sampler2D tChiroq; uniform vec4 uChiroq; uniform vec3 uChiroqC;\n";
+const BODY = `
+#if defined( RE_IndirectDiffuse )
+  if (uChiroq.w > .001) { vec3 cwp = cameraPosition - vViewPosition * mat3(viewMatrix); float ce = texture2D(tChiroq, (cwp.xz - uChiroq.xy) * uChiroq.z + .5).r * uChiroq.w, cny = dot(geometryNormal, viewMatrix[1].xyz); irradiance += uChiroqC * ce * (.66 + .34 * cny) * smoothstep(17., 6., cwp.y); }
+#endif
+`;
+// every lit material of the game gets the lamp light, whatever else its own hook changes
+{
+  const P = THREE.Material.prototype; Object.defineProperty(P, "onBeforeCompile", { configurable: true, get() { return this[OUT] || (this[OUT] = function (s, r) { const f = this[IN]; if (f) f.call(this, s, r); if (!s.fragmentShader.includes("#include <lights_fragment_maps>") || !/vViewPosition|lights_lambert_pars_fragment/.test(s.fragmentShader)) return; Object.assign(s.uniforms, U); s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>" + DECL).replace("#include <lights_fragment_maps>", "#include <lights_fragment_maps>" + BODY); }); }, set(f) { this[IN] = f; } });
+  P.customProgramCacheKey = function () { return String(this[IN] || ""); };
+}
+/** lamps: () => lists of [x, z, heading, scale, y] in one flat array each; extra: [x, z, strength] added by a scene */
+export function createLampLight(lamps, env) {
+  const data = new Uint8Array(N * N), F = new Float32Array(N * N), t = new THREE.DataTexture(data, N, N, THREE.RedFormat, THREE.UnsignedByteType); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; U.tChiroq.value = t; let cx = 1e9, cz = 1e9; const L = { extra: [], k: 1, off: false, dirty: true };
+  const splat = (x, z, p) => { const u = (x - cx) / STEP + N / 2 - .5, v = (z - cz) / STEP + N / 2 - .5, r = R / STEP; if (u < -r || v < -r || u > N + r || v > N + r) return; const i0 = Math.max(1, Math.ceil(u - r)), i1 = Math.min(N - 2, Math.floor(u + r)), j0 = Math.max(1, Math.ceil(v - r)), j1 = Math.min(N - 2, Math.floor(v + r)); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const d2 = ((i - u) ** 2 + (j - v) ** 2) * STEP * STEP; if (d2 > R * R) continue; const q = 1 + d2 / (H * H), w = 1 - d2 / (R * R); F[j * N + i] += p * w / (q * Math.sqrt(q)); } };
+  L.update = (x, z) => {
+    const n = env.night.value; U.uChiroq.value.w = L.off ? 0 : Math.min(1, n * 1.6) * 3.3 * L.k; if (n < .02) return; const a = Math.round(x / 10) * 10, b = Math.round(z / 10) * 10; if (a === cx && b === cz && !L.dirty) return; cx = a; cz = b; L.dirty = false; F.fill(0); for (const l of lamps()) for (let i = 0; i < l.length; i += 5) splat(l[i] + Math.cos(l[i + 2]) * 2.35, l[i + 1] - Math.sin(l[i + 2]) * 2.35, 1); for (const e of L.extra) splat(e[0], e[1], e[2]); for (let i = 0; i < N * N; i++) data[i] = Math.min(255, F[i] * 170); t.needsUpdate = true; U.uChiroq.value.x = cx; U.uChiroq.value.y = cz; };
+  return L;
+}

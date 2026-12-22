@@ -70,8 +70,14 @@ export async function start(host, opts = {}){
   .yp .yp-reg small{display:block;font:600 11.5px Inter,sans-serif;opacity:.8}.yp-load{height:12px;border-radius:7px;background:#dfe5ea;overflow:hidden;margin:14px 0 4px}.yp-load u{display:block;height:100%;width:3%;background:#1b2a4a;border-radius:7px;transition:width .4s}
   .yp.cb .yp-str,.yp.cb .yp-osm,.yp.ft .yp-str,.yp.ft .yp-osm,.yp.hm .yp-str,.yp.hm .yp-osm,.yp.sc .yp-str,.yp.sc .yp-osm{display:none}
   .yp.sc .tk-map,.yp.sc .tk-dash,.yp.sc .tk-phone,.yp.sc .tk-nav,.yp.sc .tk-touch,.yp.sc .tk-act{display:none}
-  @media (max-width:900px),(pointer:coarse){.yp-ms .hk-m{min-width:76px;padding:4px 7px}.yp-talk{bottom:8px;padding:11px 12px}.yp-talk .s{font-size:15px}.yp-talk .os button{font-size:13.5px;min-height:44px}.yp .tk-map{width:148px;height:148px}.yp .yp-str,.yp .yp-osm{width:148px}.yp .yp-str{top:calc(var(--topH,64px) + 162px);font-size:11px}.yp .yp-osm{top:calc(var(--topH,64px) + 177px);font-size:8px}.yp .tk-phone{top:calc(var(--topH,64px) + 196px)}}
-  @media (max-width:620px){.yp .hk-me div{display:none}.yp .hk-top{gap:6px;padding:6px 8px;flex-wrap:wrap}.yp-ms{grid-template-columns:repeat(4,minmax(0,1fr))}.yp-ms .hk-m{min-width:0;flex:1}.yp-ms .hk-m small{font-size:10px}.yp .hk-btns{width:100%;justify-content:space-between}.yp .tk-phone{top:calc(var(--topH,64px) + 10px);left:8px;right:168px;width:auto}.yp .tk-dash{max-width:none}}`;
+  @media (max-width:900px),(pointer:coarse){.yp-ms .hk-m{min-width:76px;padding:4px 7px}.yp-talk{bottom:8px;padding:11px 12px}.yp-talk .s{font-size:15px}.yp-talk .os button{font-size:13.5px;min-height:44px}
+    .yp .tk-map{width:132px;height:132px;right:8px;bottom:100px;top:auto}.yp .yp-str,.yp .yp-osm{width:auto;max-width:200px;right:8px;top:auto;text-align:right}.yp .yp-str{bottom:236px;font-size:11.5px}.yp .yp-osm{bottom:252px;font-size:8.5px}
+    .yp .tk-phone{left:8px;right:auto;top:calc(var(--topH,64px) + 8px);width:min(262px,calc(100vw - 16px))}.yp .tk-ph-b{min-height:0}.yp .tk-dash{left:8px;bottom:100px;top:auto;max-width:none;flex-wrap:nowrap}.yp .tk-spd{width:62px;height:62px}.yp .tk-spd b{font-size:22px}.yp .yp-bar{display:none}
+    .yp .tk-nav{left:8px;bottom:172px;top:auto;transform:none;max-width:calc(100vw - 164px);white-space:normal;font-size:12px;padding:6px 10px;line-height:1.25}.yp .tk-act{bottom:276px}.yp .tk-toasts{top:calc(var(--topH,64px) + 178px)}.yp .tk-fine{font-size:12.5px;max-width:min(420px,calc(100vw - 24px))}}
+  .yp .hk-me{flex:none}.yp .hk-me img,.yp .hk-me .hk-av{flex:none}
+  @media (max-width:620px){.yp .hk-me div{display:none}.yp .hk-top{gap:6px;padding:6px 8px;flex-wrap:wrap}.yp-ms{grid-template-columns:repeat(4,minmax(0,1fr))}.yp-ms .hk-m{min-width:0;flex:1}.yp-ms .hk-m small{font-size:10px}.yp .hk-btns{width:100%;justify-content:space-between}}
+  @media (max-height:500px) and (pointer:coarse),(max-height:500px) and (max-width:1000px){.yp .hk-top{padding:4px 8px;min-height:0;flex-wrap:nowrap}.yp .hk-me div{display:none}.yp-ms{flex-wrap:nowrap}.yp-ms .hk-m{min-width:66px;padding:2px 6px}.yp .tk-map{top:calc(var(--topH,64px) + 6px);bottom:auto;width:116px;height:116px}.yp .yp-str{bottom:auto;top:calc(var(--topH,64px) + 126px)}.yp .yp-osm{bottom:auto;top:calc(var(--topH,64px) + 141px)}
+    .yp .tk-phone{width:226px}.yp .tk-ph-b .st{font-size:12.5px}.yp .tk-ph-b{padding:7px 9px;font-size:12px}.yp .tk-nav{left:50%;transform:translateX(-50%);bottom:auto;top:calc(var(--topH,64px) + 6px);max-width:none;white-space:nowrap}.yp .tk-dash{left:50%;transform:translateX(-50%);bottom:10px}.yp .tk-act{bottom:86px;min-height:44px}.yp .tk-toasts{top:calc(var(--topH,64px) + 44px)}.yp-talk{max-height:calc(100% - 20px)}.yp-talk .s{margin:2px 0 7px;font-size:14px}.yp-talk .os{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.yp-talk .os button{min-height:40px;font-size:13px}.yp-reg button{min-height:44px}}`;
   root.appendChild(extra);
   const $ = s => root.querySelector(s);
   const cv = $(".hk-cv"), ov = $(".hk-ov"), topEl = $(".hk-top"), msEl = $(".yp-ms"), phone = $(".tk-phone"), phoneB = $(".tk-ph-b"), phoneS = $(".tk-ph-s"), toasts = $(".tk-toasts"), actBtn = $(".tk-act"), mapCv = $(".tk-map"), navEl = $(".tk-nav"), fadeEl = $(".hk-fade"), talkEl = $(".yp-talk");
@@ -170,7 +176,7 @@ export async function start(host, opts = {}){
     for(const f of extras.splice(0)) f(); W.extraCars.length = 0; W.mateAt.on = false; traffic.obst.length = 3; // the first three are the player's own car
     if(mark){ traffic.remove(mark); mark = null; } for(const c of traffic.cars) if(c.frozen && !c.keep) c.frozen = false;
     if(D && D.nd){ D.nd.hold = false; D.nd.over = null; D.nd.dead = false; D.nd = null; } if(D && D.zeb){ D.zeb.hold = false; D.zeb = null; }
-    setGoal(null); arrow.visible = false; phone.classList.remove("hot"); face.intensity = 0;
+    setGoal(null); arrow.visible = false; phone.classList.remove("hot"); face.intensity = 0; lampAt(0, 0, 0);
   }
   function nextCall(){ D.k++; const id = DAYS[S.day].calls[D.k]; if(!id){ D.over = true; dayEnd(); return; }
     D.call = id; D.hint = D.near = false; D.pullT = 0;
@@ -262,6 +268,8 @@ export async function start(host, opts = {}){
     tween(.5, u => pat.setDoor(1 - ease(u))); await wait(.3); foot.on = true; foot.h = me.h; shot = null; cut = true; return me; }
   async function getIn(){ const b = doorPt(); await walkTo(me, b.x, b.z, 2.3); foot.on = false; setShot(side(3.9, 1.55, 2.4), side(.75, .95, -.1), 46); cut = true; me.h = car.h + Math.PI * .5; await tween(.45, u => pat.setDoor(ease(u))); const a = [me.x, me.y, me.z, me.h], k = {}; { const p = me, s = [p.clip, p.old, p.f, p.t]; seatIn(p); Object.assign(k, { x: p.x, y: p.y, z: p.z }); [p.clip, p.old, p.f, p.t] = s; [p.x, p.y, p.z, p.h] = a; } me.play("otir", .8); await tween(.9, u => { const e = ease(u); me.x = lerp(a[0], k.x, e); me.z = lerp(a[2], k.z, e); me.y = lerp(a[1], k.y, Math.max(0, e * 1.25 - .25)); me.h = a[3] + (car.h - a[3]) * ease(Math.max(0, u * 1.4 - .4)); }); await tween(.45, u => pat.setDoor(1 - ease(u))); offFoot(); busy = false; shot = null; chase.first = true; cut = true; }
   const offFoot = () => { if(me){ const i = traffic.obst.indexOf(me.ob); if(i > 2) traffic.obst.splice(i, 1); me.remove(); me = null; } foot.on = false; pat.setDoor(0); };
+  /** some street light on the place of a scene in the evening and at night */
+  const lampAt = (x, z, k) => { const L = W.S.lampLight; L.extra = k ? [[x, z, k]] : []; L.dirty = true; pat.dim = k ? .3 : 1; };
   const setShot = (p, l, fov = 42) => { shot = { p, l, lift: 1, fov }; };
   /** a view of a point from somewhere free: the first of the wanted places that is not in a wall, a tree or a car */
   const clearView = (l, list) => { const T = tk => { const t = M.tileAt(l.x, l.z), a = W.S.trunks.get(t); if(!a) return true; for(let i = 0; i < a.length; i += 5){ const vx = tk.x - l.x, vz = tk.z - l.z, L = vx * vx + vz * vz || 1, u = clamp(((a[i] - l.x) * vx + (a[i + 1] - l.z) * vz) / L, 0, 1); if(Math.hypot(l.x + vx * u - a[i], l.z + vz * u - a[i + 1]) < .55) return false; } return true; }, B = boxes(); let bad = null; for(const [x, y, z] of list){ const p = { x, z }; if(M.inB(x, z) >= 0 || M.wallD(x, z, .5) < .5){ continue; } bad = bad || V3(x, y, z); if(T(p) && !B.some(b => crosses({ ...b, a: b.a - .1, b: b.b - .1 }, x, z, l.x + (x - l.x) * .35, l.z + (z - l.z) * .35))) return V3(x, y, z); } return bad || V3(...list[0]); };
@@ -272,7 +280,7 @@ export async function start(host, opts = {}){
     // the driver gets out and they talk behind his car (or before it, if there is no room)
     const B = boxes().filter(b => Math.hypot(b.x - c.x, b.z - c.z) > .5), room = f => { const p = off(c, 0, f); return !B.some(b => Math.abs((p.x - b.x) * b.s + (p.z - b.z) * b.c) < b.a + .75 && Math.abs((p.x - b.x) * b.c - (p.z - b.z) * b.s) < b.b + .75); }, back = c.L / 2 + 1.45, f0 = room(-back) ? -back : room(back) ? back : -back, A = off(c, .62, f0), Z = off(c, -.62, f0), mid = off(c, 0, f0);
     await walkTo(w, Z.x, Z.z, 2.5); await turnTo(w, A.x, A.z); const drv = person(figure(cs.who), A.x, A.z, Math.atan2(Z.x - A.x, Z.z - A.z)), ob = obst(mid.x, mid.z, 1.1), sg = f0 < 0 ? -1 : 1, V = (u, f, y) => { const p = off(c, u, f0 + sg * f); return [p.x, y, p.z]; };
-    setShot(clearView(mid, [V(1.9, 3.0, 1.62), V(-1.9, 3.0, 1.62), V(3.2, 1.2, 1.6), V(-3.2, 1.2, 1.6), V(.4, 3.6, 1.7)]), V3(mid.x, gy(mid.x, mid.z) + 1.36, mid.z), 40); cut = true; foot.on = false; if(W.env.night.value > .2){ face.position.set(shot.p.x, 2.2, shot.p.z); face.intensity = 9; }
+    setShot(clearView(mid, [V(1.9, 3.0, 1.62), V(-1.9, 3.0, 1.62), V(3.2, 1.2, 1.6), V(-3.2, 1.2, 1.6), V(.4, 3.6, 1.7)]), V3(mid.x, gy(mid.x, mid.z) + 1.36, mid.z), 40); cut = true; foot.on = false; lampAt(mid.x, mid.z, 1.1); if(W.env.night.value > .2){ face.position.set(shot.p.x, 2.2, shot.p.z); face.intensity = 2.6; }
     if(!cs.flee){
       mood(w, "talk"); const g = await ask(UI.duty, UI.greetQ, [UI.greetA, UI.greetB]);
       mood(w, ""); mood(drv, "talk"); const o = eff(g === 0 ? { i: 3, q: 2 } : { i: -6, q: -5 }); await ask(cs.name === "?" ? "" : cs.name, g === 0 ? UI.greetAr : UI.greetBr, [UI.next], chips(o));
@@ -284,7 +292,7 @@ export async function start(host, opts = {}){
       const op = list[k]; res = op; const out = eff(op.d); if(op.f){ D.reps.push(op.f); } if(op.bribe){ bribe = 1; S.bribe++; }
       mood(w, "talk"); mood(drv, (op.d.i || 0) < -3 ? "angry" : ""); await ask("", op.r, [UI.next], chips(out, op.f)); step = op.next ? { ...op.next } : null;
     }
-    closeTalk(); mood(w, ""); face.intensity = 0; drv.remove(); traffic.obst.splice(traffic.obst.indexOf(ob), 1); foot.on = true; foot.h = w.h; shot = null; cut = true;
+    closeTalk(); mood(w, ""); face.intensity = 0; lampAt(0, 0, 0); drv.remove(); traffic.obst.splice(traffic.obst.indexOf(ob), 1); foot.on = true; foot.h = w.h; shot = null; cut = true;
     if(res.end === "escort") return escort(c);
     if(res.end === "tow") await fade(async () => { offFoot(); busy = false; traffic.remove(c); mark = null; }); else await getIn();
     if(D.stay){ D.stay.frozen = false; D.stay = null; }
@@ -326,7 +334,7 @@ export async function start(host, opts = {}){
   async function doCrash(){
     const C = D.cr, c = C.c, at = C.at, w0 = C.w, qd = CRASH[C.id]; D.phase = "scene"; setGoal(null); for(const f of [-6, -10]){ const p = at(0, f); obst(p.x, p.z, 1.3); } // the closed lane: nobody drives in between the patrol car and the crash
     const w = await getOut(), p1 = at(-1.6, -5.2), l = at(.2, -.6); await walkTo(w, p1.x, p1.z, 2.7); await turnTo(w, c.x, c.z); const V = (u, f, y) => { const p = at(u, f); return [p.x, y, p.z]; };
-    setShot(clearView({ x: l.x, z: l.z }, [V(-4.6, -8.2, 3.0), V(-6.2, -3.5, 3.0), V(w0 + 3.4, -8.5, 2.8), V(-4.6, 7.5, 3.0)]), V3(l.x, .85, l.z), 44); cut = true; foot.on = false;
+    lampAt(c.x, c.z, 1.2); setShot(clearView({ x: l.x, z: l.z }, [V(-4.6, -8.2, 3.0), V(-6.2, -3.5, 3.0), V(w0 + 3.4, -8.5, 2.8), V(-4.6, 7.5, 3.0)]), V3(l.x, .85, l.z), 44); cut = true; foot.on = false;
     const rank = { cones: 0, call: 0, aid: 1, photo: 2, clear: 3 }; let rest = qd.hurt ? ["cones", "call", "aid", "photo", "clear"] : ["cones", "photo", "clear"], first = true;
     while(rest.length){
       const list = rest.length === 1 ? rest : mix(rest), k = list[await ask(UI.duty, first ? UI.crashQ : UI.crashN, list.map(s => CRASH.steps[s]))]; first = false;
@@ -371,7 +379,7 @@ export async function start(host, opts = {}){
     // the view: from a corner between two roads, high enough to see his arms and the queues; C gives the view from above
     const dirs = c.app.map(a => Math.atan2(-a.dx, -a.dz)).sort((a, b) => a - b), corners = dirs.map((a, i) => { const b = i + 1 < dirs.length ? dirs[i + 1] : dirs[0] + Math.PI * 2; return [b - a, (a + b) / 2]; }).filter(k => k[0] > .6).sort((a, b) => b[0] - a[0]).map(k => k[1]), eye = clearView({ x, z }, corners.map(a => { let r = 8; while(r < 34 && M.onRoad(x + sin(a) * r, z + cos(a) * r, .8)) r += .7; return [x + sin(a) * (r + .6), 3.4, z + cos(a) * (r + .6)]; }));
     let high = false; const view = () => { const tall = cv.clientWidth < cv.clientHeight; if(high){ const a = Math.atan2(eye.x - x, eye.z - z); setShot(V3(x + sin(a) * 13, tall ? 34 : 24, z + cos(a) * 13), V3(x, 0, z), 52); } else { setShot(eye.clone(), V3(x, 1.15, z), clamp(2 * Math.atan(3.3 / Math.hypot(eye.x - x, eye.z - z)) * 57.3, 20, 46)); shot.lift = .55; } shot.k = 1.5; }; view(); cut = true; D.view = () => { high = !high; view(); };
-    D.sign = sg; root.classList.add("sc"); talkEl.hidden = false; let T = 60, cur = null, want = null, wt = 0, passed = 0, worst = 0, amb = null, ambW = 0, refill = 2; const last = new Set(), held2 = [0, 0];
+    lampAt(x, z, 1.5); D.sign = sg; root.classList.add("sc"); talkEl.hidden = false; let T = 60, cur = null, want = null, wt = 0, passed = 0, worst = 0, amb = null, ambW = 0, refill = 2; const last = new Set(), held2 = [0, 0];
     talkEl.innerHTML = `<div class="w">${t_(UI.regT)}</div><div class="yp-st"><span>${t_(UI.left)}: <b class="a"></b></span><span>${t_(UI.passed)}: <b class="b"></b></span><span>${t_(UI.longest)}: <b class="c"></b></span></div><div class="yp-sg"></div><div class="yp-reg">${[0, 1].map(g => `<button data-x="${g}"><span>${esc(street(g) || t_(g ? UI.ew : UI.ns))}</span> <b></b><small></small></button>`).join("")}</div>`;
     const bs = talkEl.querySelectorAll("[data-x]"), sgEl = talkEl.querySelector(".yp-sg"), say = k => { sgEl.textContent = t_(HUI[k]); }; say("sgUp"); if(street(0) === street(1)) bs.forEach((b, g) => { b.querySelector("span").textContent = (street(g) + " " + (g ? "2" : "1")).trim(); });
     const set = g => { g = +g; if(g === want) return; want = g; c.hold = true; c.over = null; wt = 2; sg.mode = "up"; sg.t = 0; say("sgUp"); bs.forEach(b => b.setAttribute("aria-pressed", +b.dataset.x === g));
@@ -533,7 +541,7 @@ export async function start(host, opts = {}){
     if(k && !cut && camPos.distanceTo(p) < 70){ camPos.lerp(p, 1 - Math.exp(-dt * k)); camLook.lerp(l, 1 - Math.exp(-dt * k * 1.4)); } else { camPos.copy(p); camLook.copy(l); } const jump = cut; cut = false;
     if(inside && (gT -= dt) <= 0){ gT = .05; pat.gauges({ rpm: car.rpm, kmh: Math.abs(car.u) * 3.6, gear: car.gear, rev: car.u < -.3, limit: D && D.limit || 60, siren, t: simT, unit: t_(UI.kmh) }); }
     cam.position.copy(camPos); if(up) cam.up.copy(up); else cam.up.set(0, 1, 0); cam.lookAt(camLook); if(opts.test && window.YPG && window.YPG.camAt){ const [a, b, f] = window.YPG.camAt; cam.position.set(...a); cam.lookAt(...b); if(f) fov = f; }
-    const w = cv.clientWidth, h = cv.clientHeight, near = inside ? .05 : .25; if(w && h){ const as = w / h; fov = fov * (as < 1 ? 1.28 : 1); fovNow = jump || Math.abs(cam.aspect - as) > .001 ? fov : fovNow + (fov - fovNow) * Math.min(1, dt * 5); cam.aspect = as; cam.fov = fovNow; cam.near = near; }
+    const w = cv.clientWidth, h = cv.clientHeight, near = inside ? .05 : .25; if(w && h){ const as = w / h; fov = fov * (as < 1 ? (shot ? 1.46 : 1.28) : 1); fovNow = jump || Math.abs(cam.aspect - as) > .001 ? fov : fovNow + (fov - fovNow) * Math.min(1, dt * 5); cam.aspect = as; cam.fov = fovNow; cam.near = near; }
     const ph = shot && !talkEl.hidden ? Math.min(talkEl.offsetHeight, h * .62) * .46 * (shot.lift ?? 1) : 0; lift = jump ? ph : lift + (ph - lift) * Math.min(1, dt * 6); if(lift > 1 && w && h) cam.setViewOffset(w, h, 0, lift, w, h); else if(cam.view && cam.view.enabled) cam.clearViewOffset(); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   }
 

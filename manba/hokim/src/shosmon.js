@@ -7,10 +7,10 @@ const KEY = [ // hour, sun height deg, sun colour, sun power, sky light, ground 
   [9, 36, "#ffe6c4", 3.1, "#bcd4f5", "#8c7b62", 1.12, "#cfd8de", 0, 0, 1.05],
   [13, 62, "#fff3e0", 3.5, "#bfd8fa", "#94846a", 1.2, "#cddae3", 0, 0, 1.12],
   [16.5, 36, "#ffe2b8", 3.1, "#bcd3f2", "#8f7b5f", 1.12, "#d6d6cc", 0, 0, 1.05],
-  [18.4, 14, "#ffb871", 2.3, "#b0b9dc", "#7f6750", .98, "#e0bf98", .45, .06, .92],
-  [19.5, 5, "#ff8f4c", 1.1, "#8e8fc0", "#5a4a44", .8, "#cf9478", .95, .45, .72],
-  [20.6, -4, "#7f8fd0", .16, "#5a64a2", "#2f2c33", .62, "#4d4a68", 1, 1, .34],
-  [24, -30, "#7f8fd0", .14, "#46528c", "#262530", .55, "#262a40", 1, 1, .16],
+  [18.4, 14, "#ffb871", 2.4, "#b8c0e0", "#8a7058", 1.16, "#e0bf98", .45, .06, .92],
+  [19.5, 5, "#ff8f4c", 1.25, "#9a9cc8", "#6a5850", 1.06, "#cf9478", .95, .45, .72],
+  [20.6, -4, "#8f9cd8", .3, "#6f7ab4", "#4a4346", .95, "#3d4262", 1, 1, .34],
+  [24, -30, "#8f9cd8", .26, "#5c68a2", "#3c3840", .86, "#20253c", 1, 1, .18],
 ];
 export function createSky(scene, tex, hi) {
   const env = { sky: tex.osmon, night: { value: 0 }, skyK: { value: 1 }, dusk: 0, haze: new THREE.Color(), dir: new THREE.Vector3(0, 1, 0) }, A = new THREE.Color(), B = new THREE.Color();
@@ -19,7 +19,7 @@ export function createSky(scene, tex, hi) {
     fragmentShader: `uniform sampler2D a; uniform sampler2D b; uniform float k; uniform float p; uniform vec3 haze; uniform vec3 sun; uniform vec3 sc; uniform float night; uniform float rot; varying vec3 v;
       float h1(vec3 q){ q=fract(q*.1031); q+=dot(q,q.zyx+31.32); return fract((q.x+q.y)*q.z); }
       void main(){ vec3 d=normalize(v); float el=asin(clamp(d.y,-1.,1.))/1.5708; vec2 u=vec2(atan(d.x,d.z)*.15915+.5,clamp(el*.97+.012,.012,.985)); float dx=fwidth(u.x); vec2 us=vec2(fract(u.x-(atan(sun.x,sun.z)*.15915+.5)+.5+0.),u.y);
-        vec3 c=mix(textureLod(a,u,0.).rgb,textureLod(b,us,0.).rgb,k)*p*.92; float s=max(0.,dot(d,sun)); c+=sc*(pow(s,900.)*6.+pow(s,60.)*.35+pow(s,7.)*.10)*(1.-night); vec3 g=floor(d*170.); float st=step(.9965,h1(g))*night*smoothstep(.05,.4,d.y); c+=st*.5;
+        vec3 c=mix(textureLod(a,u,0.).rgb,textureLod(b,us,0.).rgb,k)*p*.92; float s=max(0.,dot(d,sun)); float ly=dot(c,vec3(.3,.5,.2)); c=mix(c,ly*vec3(.42,.55,1.05),night*.86); c+=sc*(pow(s,900.)*6.+pow(s,60.)*.35+pow(s,7.)*.10)*(1.-night); vec3 g=floor(d*170.); float st=step(.9965,h1(g))*night*smoothstep(.05,.4,d.y); c+=st*.5;
         float hz=exp(-max(0.,d.y)*(k>.5?11.:13.)); vec3 hc=haze+sc*pow(s,8.)*.16*(1.-night);
         #if defined( TONE_MAPPING )
           hc=toneMapping(hc);
