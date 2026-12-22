@@ -30,7 +30,7 @@ export async function createWorld({ scene, renderer, q = QUALITY.high, packs, on
   /** one moment of the game: inp = what the player presses (null while he is on foot) */
   W.step = (dt, T, inp) => {
     const d = drive, list = traffic.cars; if (inp) d.update(dt, inp, W.extraCars.length ? list.concat(W.extraCars) : list); else { d.u *= Math.exp(-dt * 6); d.v = d.r = 0; d.brk = 1; d.skid = 0; d.hit = 0; }
-    pv.x = d.x; pv.z = d.z; pv.h = d.h; pv.v = d.u; const fx = Math.sin(d.h), fz = Math.cos(d.h); plObs.forEach((o, i) => { const f = (1 - i) * 1.55; o.x = Math.abs(d.y) > 1.5 ? 1e6 : d.x + fx * f; o.z = d.z + fz * f; o.v = Math.abs(d.u); o.vx = fx * Math.sign(d.u); o.vz = fz * Math.sign(d.u); });
+    pv.x = d.x; pv.z = d.z; pv.h = d.h; pv.v = d.u; pv.y = d.y; pv.siren = pat.siren && !!inp; const fx = Math.sin(d.h), fz = Math.cos(d.h); plObs.forEach((o, i) => { const f = (1 - i) * 1.55; o.x = Math.abs(d.y) > 1.5 ? 1e6 : d.x + fx * f; o.z = d.z + fz * f; o.v = Math.abs(d.u); o.vx = fx * Math.sign(d.u); o.vz = fz * Math.sign(d.u); });
     W.walkers.update(dt, T, pv); traffic.update(dt, T, pv); fdt = dt; };
   /** draws everything that moves; call once per frame before rendering */
   const drawn = []; W.draw = (cam, dt, t, T) => {

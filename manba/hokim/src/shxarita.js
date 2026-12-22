@@ -57,6 +57,8 @@ export function openMap(b64) {
   });
   // the first 30 cm of a ramp stay flat: there the ordinary ground still lies around it
   M.height = (e, s) => { const q = e.prof; if (!q) return 0; const a = Math.abs(q.H), h = a * (s < q.lo ? smooth((s - q.lo + q.L) / q.L) : s > q.hi ? smooth((q.hi + q.L - s) / q.L) : 1); return h <= .3 ? 0 : Math.sign(q.H) * (h - .3) / (a - .3) * a; };
+  /** lanes of the old quarters that touch a house on the map: nobody drives there (found when first asked) */
+  M.shut = (e) => { if (e.shut === undefined) { e.shut = false; if (e.cls === 2) { const o = {}; for (let s = .5; s < e.len && !e.shut; s += 1) { at(e, s, o); for (const u of [-1.6, 0, 1.6]) if (M.inB(o.x - o.dz * u, o.z + o.dx * u) >= 0) { e.shut = true; break; } } } } return e.shut; };
   // grid of road pieces for "which road is here"
   const G = 25, gx = Math.ceil((M.R1[2] - M.R1[0]) / G) + 1, gz = Math.ceil((M.R1[3] - M.R1[1]) / G) + 1, cell = new Map(), gk = (x, z) => Math.floor((x - M.R1[0]) / G) + Math.floor((z - M.R1[1]) / G) * gx;
   for (const e of E) for (let k = 1; k < e.c.length; k++) { const p = e.p, i = k * 2, h = e.w / 2 + 6, x0 = Math.min(p[i], p[i - 2]) - h, x1 = Math.max(p[i], p[i - 2]) + h, z0 = Math.min(p[i + 1], p[i - 1]) - h, z1 = Math.max(p[i + 1], p[i - 1]) + h; for (let z = Math.floor((z0 - M.R1[1]) / G); z <= Math.floor((z1 - M.R1[1]) / G); z++) for (let x = Math.floor((x0 - M.R1[0]) / G); x <= Math.floor((x1 - M.R1[0]) / G); x++) { const q = x + z * gx; if (!cell.has(q)) cell.set(q, []); cell.get(q).push(e.i, k); } }

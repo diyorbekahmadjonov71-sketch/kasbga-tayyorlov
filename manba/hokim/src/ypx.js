@@ -173,7 +173,7 @@ export async function start(host, opts = {}){
     setGoal(null); arrow.visible = false; phone.classList.remove("hot"); face.intensity = 0;
   }
   function nextCall(){ D.k++; const id = DAYS[S.day].calls[D.k]; if(!id){ D.over = true; dayEnd(); return; }
-    D.call = id; D.hint = false; D.pullT = 0;
+    D.call = id; D.hint = D.near = false; D.pullT = 0;
     if(CASES[id]) beginStop(id); else if(id === "accident" || id === "accident2") beginCrash(id === "accident" ? "a" : "b"); else if(id === "lights") beginLights(); else if(id === "school") beginSchool(); else if(id === "father") beginFather(); }
   function done(){ // back on patrol
     clearScene(); D.phase = "patrol"; D.gap = 6; D.t += 38; radio(UI.wait, UI.patrol); running = true; busy = false; shot = null; closeTalk(); cv.focus();
@@ -206,7 +206,9 @@ export async function start(host, opts = {}){
     if(c.gone || !c.seg){ // it reached the edge of the map: it comes back into play nearer
       const pl = lanePlace(70, 210, (L, t, p) => (traffic.clearOf(p.x, p.z, 8) ? 0 : false)); if(pl){ c.gone = false; traffic.put(c, pl.L, pl.t, 8); } }
     if(D.phase === "find"){
-      D.findT += dt; c.pace = (D.findT > 90 ? .4 : D.findT > 45 ? .58 : .82) * (cs.over && D.findT < 30 ? Math.min(1.35, cs.over) : 1); // the longer the search, the slower it goes: nobody should have to circle for minutes
+      D.findT += dt;
+      if(D.findT > 38 && !D.near && d > 130 && route && route.len > 380){ // it went the wrong way round: the next report about it comes from a nearer street, out of sight
+        const fx = sin(car.h), fz = cos(car.h), pl = lanePlace(60, 190, (L, t, p) => { const dx = p.x - car.x, dz = p.z - car.z, m = Math.hypot(dx, dz); return (dx * fx + dz * fz > m * .45 && m < 150) || !traffic.freeAt(L, t, 11, 13) || !traffic.clearOf(p.x, p.z, 8) ? false : 0; }); if(pl){ D.near = true; traffic.put(c, pl.L, pl.t, 8); navT = 0; } } c.pace = (D.findT > 90 ? .4 : D.findT > 45 ? .58 : .82) * (cs.over && D.findT < 30 ? Math.min(1.35, cs.over) : 1); // the longer the search, the slower it goes: nobody should have to circle for minutes
       const back = (car.x - c.x) * sin(c.h) + (car.z - c.z) * cos(c.h);
       if(siren && (d < 17 || (d < 24 && back < 2))) D.tail += dt; else D.tail = Math.max(0, D.tail - dt * .5);
       if(D.tail > 1.1){
@@ -219,7 +221,7 @@ export async function start(host, opts = {}){
     if(D.phase === "pull"){ D.pullT = (D.pullT || 0) + dt; if(D.pullT > 32 && c.v < 1.5 && c.seg.lane) c.parked = true; if(c.parked){ c.frozen = true; D.phase = "walk"; radio(UI.parkB, UI.duty); } }
   }
   function chaseFlow(dt, c, d){
-    D.chT += dt; D.prog = clamp(D.prog + dt * (d < 36 && siren ? .075 : d < 70 ? .03 : d > 110 ? -.03 : 0) * (D.helpT >= 0 ? 1.7 : 1), 0, 1);
+    D.chT += dt; D.prog = clamp(D.prog + dt * (d < 36 && siren ? .046 : d < 70 ? .02 : d > 110 ? -.03 : 0) * (D.helpT >= 0 ? 1.6 : 1), 0, 1);
     if(D.helpT >= 0) D.helpT += dt; D.far = d > 210 ? D.far + dt : 0; const u = phoneB.querySelector(".bar u"); if(u) u.style.width = D.prog * 100 + "%";
     if(schoolNear || W.walkers.list.some(p => p.st === "c" && dist(p, car) < 16)) D.risk = 14; D.risk = Math.max(0, D.risk - dt);
     // he hits somebody: the chase is over
@@ -603,9 +605,9 @@ export async function start(host, opts = {}){
   function portrait(type){ const w = 256, y = 420, p = new P(type, { x: car.x, y, z: car.z, h: .28, far: true, clip: "tur", t: .3, sh: false }), c = new THREE.PerspectiveCamera(24, 1, .1, 900), hy = p.joint("Head").y, a = cam.aspect; W.setTime(11); c.position.set(car.x + .16, hy + .16, car.z + 1.22); c.lookAt(car.x, hy + .115, car.z); c.updateMatrixWorld(); W.S.env.follow(c); people.update(0, c); W.S.light(car.x, car.z); const s = renderer.getSize(new THREE.Vector2()), r = renderer.getPixelRatio(), sh = renderer.shadowMap.enabled; renderer.shadowMap.enabled = false; renderer.setPixelRatio(1); renderer.setSize(w, w, false); renderer.render(scene, c); const u = cv.toDataURL("image/jpeg", .85); p.remove(); renderer.shadowMap.enabled = sh; renderer.setPixelRatio(r); renderer.setSize(s.x, s.y, false); lightH = -1; void a; return u; }
   async function setup(){
     const pm = portrait("ypx"), pf = portrait("ypxf"); newDay(); running = true; busy = true; D.gap = 1e9; W.pose(.01, 0); { const a = side(4.6, 1.5, 5.2); setShot(a, side(0, .9, 0), 44); cut = true; } radio(UI.wait, UI.patrol); prog(1);
-    if(opts.test) window.YPG = { sim(sec, inp = {}, fps = 30){ Object.assign(keys, inp); for(let k = 0; k < Math.round(sec * fps); k++){ step(1 / fps, simT + 1 / fps); if(people && k % 3 === 0) people.update(3 / fps, cam); } for(const k of Object.keys(inp)) keys[k] = false; },
+    if(opts.test) window.YPG = { sim(sec, inp = {}, fps = 30){ Object.assign(keys, inp); for(let k = 0; k < Math.round(sec * fps); k++){ step(1 / fps, simT + 1 / fps); if(people && k % 3 === 0) people.update(3 / fps, cam); } for(const k of Object.keys(inp)) keys[k] = false; if(D && running) navigate(sec); },
       shotNow(all = true){ W.pose(.016, simT); for(let k = 0; k < 90; k++) updateCam(.05); if(D){ drawHud(); navT = 0; navigate(.01); map.draw(car, { all: true }); drawMap(); } if(all) W.S.fill(cam.position.x, cam.position.z); pat.gauges({ rpm: car.rpm, kmh: Math.abs(car.u) * 3.6, gear: car.gear, limit: D.limit, siren, t: simT }); gT = -1; updateCam(.01); W.pose(.016, simT); drawWorld(.016, simT); drawWorld(.016, simT); return renderer.info.render; },
-      jump(d, k){ S.day = d; newDay(); D.k = k - 1; D.gap = 0; S.body = true; busy = false; shot = null; offFoot(); running = true; }, get S(){ return S; }, get D(){ return D; }, get mark(){ return mark; }, get busy(){ return busy; }, get me(){ return me; }, get shot(){ return shot; }, get siren(){ return siren; }, get running(){ return running; }, homeEvening, setCam: v => { camMode = v; }, get goal(){ return goal; }, get route(){ return route; }, car, W, M, nav, net, traffic, people, keys, act, action, setSiren, setBody, nextCall, scene, cam, look, renderer, POST, SCHOOL, CROSS, WARD, chase, step, updateCam, drawWorld, setRun: v => { running = v; }, get simT(){ return simT; } };
+      jump(d, k){ S.day = d; newDay(); D.k = k - 1; D.gap = 0; S.body = true; busy = false; shot = null; offFoot(); running = true; }, get S(){ return S; }, get D(){ return D; }, get mark(){ return mark; }, get busy(){ return busy; }, get me(){ return me; }, get shot(){ return shot; }, get siren(){ return siren; }, DATA: { CASES, FATHER, HOME, CRASH, UI }, get running(){ return running; }, homeEvening, setCam: v => { camMode = v; }, get goal(){ return goal; }, get route(){ return route; }, car, W, M, nav, net, traffic, people, keys, act, action, setSiren, setBody, nextCall, scene, cam, look, renderer, POST, SCHOOL, CROSS, WARD, chase, step, updateCam, drawWorld, setRun: v => { running = v; }, get simT(){ return simT; } };
     view = mainView; frame();
     const can = saved && saved.v === 1 && !saved.ended && saved.day > 0 && saved.day < DAYS.length; let v;
     for(;;){ // redrawn when the language changes
