@@ -291,3 +291,5 @@ Bilga jamoasiga so'rov qoldiring|Оставьте заявку команде Bi
 Bu sohada hozircha firma dasturi yo'q.|В этой сфере пока нет программ компаний.|There are no company programmes in this field yet.
 Taksi haydovchisi|Таксист|Taxi driver
 5 kunlik ish haftasi: 3D shahar, yo'lovchi va taom yetkazish, haqiqiy tarif, yoqilg'i va jarimalar.|Рабочая неделя из 5 дней: 3D-город, пассажиры и доставка еды, реальный тариф, топливо и штрафы.|A 5-day working week: a 3D city, passengers and food delivery, the real fare, fuel and fines.
+YPX xodimi|Инспектор ДПС|Traffic police officer
+5 kunlik smena: 3D shaharda patrul, qochgan haydovchini quvish, YTH va chorrahani tartibga solish, haqiqiy jarimalar.|Смена из 5 дней: патруль в 3D-городе, погоня за нарушителем, ДТП и регулировка перекрёстка, реальные штрафы.|A 5-day shift: patrolling a 3D city, chasing a fleeing driver, handling crashes and directing traffic at a junction, real fines.
