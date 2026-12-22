@@ -244,9 +244,9 @@ Menyuda «Ishlar» o'rniga «Hamkorlar uchun» sahifasi turadi (`#/hamkorlar`): 
 
 ## Bosqichlar: Explorer, Pro, Advanced
 
-Explorer hamma uchun ochiq. Pro va Advanced'ga qabul oqimlari orqali o'tiladi: talaba o'z raqamlari bilan vaqtli kirish sinovini topshiradi, tushuntirish qismini mentorlar nomsiz baholaydi, Advanced nomzodlari portfolio va himoyadan o'tadi. Qabul yopilgach, administrator natijalarni hisoblaydi va hammaga bir vaqtda e'lon qiladi. O'tish imkoni qolmagan ishlar mentorlarga yuborilmaydi: bu baholash yukini kamaytiradi.
+Explorer hamma uchun ochiq. Pro va Advanced'ga qabul oqimlari orqali o'tiladi. Pro'ga o'tish bitta ko'rsatkich bilan hal bo'ladi: kirish imtihonidagi aniqlik foizi (barcha topshiriqlar bo'yicha o'rtacha natija), kamida 70%. Imtihon topshiriqlarini Bilga shartnoma tuzgan firmalardan oladi va administrator «Qabul → Pro imtihoni topshiriqlari» sahifasida kiritadi; yo'nalishda bunday topshiriq bo'lmasa, Bilga'ning o'z topshiriqlari (har talabaga shaxsiy raqamlar bilan) beriladi. Hisob va test javoblari avtomatik tekshiriladi, yozma javoblarni AI (server kaliti bo'lsa) yoki mentorlar nomsiz baholaydi. Advanced nomzodlari ball tarkibi bo'yicha, portfolio va himoya bilan saralanadi. Qabul yopilgach, administrator natijalarni hisoblaydi va hammaga bir vaqtda e'lon qiladi. O'tish imkoni qolmagan ishlar mentorlarga yuborilmaydi: bu baholash yukini kamaytiradi.
 
-Qoidalar bir joyda, `manba/bilga/src/data.js` faylida: `TIERS` (bosqichlar), `RULES` (ball ulushlari, o'tish chegarasi, majburiy minimumlar, sinov vaqti), `EXAMS` (har bir yo'nalish uchun shaxsiy variant beradigan sinov generatori), `TIER_PROGS` (namuna Pro va Advanced dasturlari). Administrator qabul oqimlarini «Qabul» bo'limida ochadi, yopadi, hisoblaydi va e'lon qiladi.
+Qoidalar bir joyda, `manba/bilga/src/data.js` faylida: `TIERS` (bosqichlar), `RULES` (Pro uchun aniqlik chegarasi, Advanced uchun ball ulushlari va majburiy minimumlar, sinov vaqti), `EXAMS` (har bir yo'nalish uchun shaxsiy variant beradigan sinov generatori), `TIER_PROGS` (namuna Pro va Advanced dasturlari). Administrator qabul oqimlarini «Qabul» bo'limida ochadi, yopadi, hisoblaydi va e'lon qiladi.
 
 O'quv (namuna) firmalari va ularning dasturlari Bilga qanday ishlashini ko'rsatish uchun saqlangan, lekin ro'yxatlarda faqat administrator va `@bilga.demo` namuna hisoblariga ko'rinadi. Oddiy foydalanuvchi uchun «Amaliyot dasturlari» haqiqiy hamkor dasturi qo'shilguncha bo'sh turadi; namuna dasturga havola orqali kirilsa, «Namuna dastur» deb ko'rsatiladi va ariza qabul qilinmaydi.
 
@@ -289,6 +289,7 @@ Birinchi ishga tushirishda administrator hisobi yaratiladi; keyingi safar `ADMIN
 - `TRUST_PROXY=1` server nginx yoki Cloudflare ortida bo'lsa
 - `RATE_USER` (300) va `RATE_IP` (1500): daqiqasiga so'rov chegarasi. Manzil bo'yicha chegara baland, chunki bitta universitet tarmog'idagi yuzlab talaba bitta IP manzildan chiqadi
 - `SAVE_MS` (200): o'zgarishlar shu oraliqda to'plab yoziladi
+- `ANTHROPIC_API_KEY`: Pro imtihonidagi yozma javoblarni AI bilan tekshirish (pullik xizmat). `AI_MODEL` (standart `claude-sonnet-5-5`). Kalit bo'lmasa, yozma javoblarni administrator va shu yo'nalishdagi firma mentorlari «Baholash» navbatida baholaydi. AI bahosini administrator o'zgartira oladi
 
 Qanday ishlaydi: barcha ma'lumot server xotirasida turadi, shuning uchun o'qish so'rovlari bazani kutmaydi. Har bir o'zgarish faqat o'zgargan yozuvni belgilaydi va server faqat shularni PostgreSQL'ga yozadi. Sahifa brotli bilan siqiladi (taxminan 420 KB o'rniga 90 KB) va ETag bilan keshlanadi. Holatni kuzatish: `GET /api/health` (xotira, yozilmagan o'zgarishlar, oxirgi xato). Bu manzilni uptime monitoringga ulang.
 
@@ -308,7 +309,7 @@ Ish tartibi: firma bilan shartnoma tuzilgach, administrator «Firmalar» bo'limi
 
 Internetga chiqarishda serverni HTTPS ortida ishlating (Caddy, nginx yoki Cloudflare), bazani har kuni zaxiralang va `.env` hamda `server/data/` ni hech qachon GitHub'ga yuklamang (ular `.gitignore` da). Parollar scrypt bilan xeshlanadi, kirishda urinishlar cheklanadi, so'rov hajmi va tezligi chegaralangan. Hozircha email tasdiqlash va xat yuborish yo'q: parolni unutganlarga administrator vaqtinchalik parol beradi.
 
-Tekshirish: `node manba/bilga/test/tiers-core.cjs` (bosqichlar qoidalari), `node manba/bilga/test/server-test.mjs <papka>` (yangi yig'ilgan `docs/` va `server/` turgan papka; PostgreSQL bilan tekshirish uchun `DATABASE_URL` bering) va brauzer sinovlari `manba/bilga/test/*.py`.
+Tekshirish: `node manba/bilga/test/tiers-core.cjs` (bosqichlar qoidalari), `node manba/bilga/test/server-test.mjs <papka>` (yangi yig'ilgan `docs/` va `server/` turgan papka; PostgreSQL bilan tekshirish uchun `DATABASE_URL` bering; avval `server/data` ni o'chiring), `node manba/bilga/test/ai-test.mjs <papka>` (AI tekshiruvi soxta AI manzili bilan) va brauzer sinovlari `manba/bilga/test/*.py`.
 
 ## Yangi vaziyat qo'shish (hokim rejimi)
 

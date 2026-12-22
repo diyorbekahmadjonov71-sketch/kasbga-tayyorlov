@@ -347,12 +347,12 @@ const SEED_JOBS = [
 // ---------- levels: Explorer (open), Pro (selective), Advanced (competitive) ----------
 const TIERS = [
  { id: "explorer", n: "Explorer", en: "Discover yourself", uz: "O'zingni kashf et", entry: "Hamma uchun ochiq", c: "#17ad9e" },
- { id: "pro", n: "Pro", en: "Prove yourself", uz: "Salohiyatingni ko'rsat", entry: "Kirish sinovi va Explorer natijalari asosida", c: "#2f48d4" },
+ { id: "pro", n: "Pro", en: "Prove yourself", uz: "Salohiyatingni ko'rsat", entry: "Explorer sertifikati va kirish imtihoni: kamida 70% aniqlik", c: "#2f48d4" },
  { id: "advanced", n: "Advanced", en: "Excel yourself", uz: "O'zingdan yuqoriga chiq", entry: "Qat'iy saralash, himoya va cheklangan o'rinlar", c: "#7a3e9d" }
 ];
-// composite scores for admission; gates are minimums on single parts
+// admission: Pro is decided by exam accuracy alone; Advanced by a composite score, gates are minimums on single parts
 const RULES = {
- pro: { pass: 70, mins: 40, parts: [["amaliy", "Explorer amaliy topshiriqlari", 35], ["loyiha", "Yakuniy loyiha", 25], ["tushuntirish", "Yechimni tushuntirish", 20], ["mustaqil", "Mustaqil yangi vazifa", 15], ["intizom", "Muntazamlik va mas'uliyat", 5]], gates: [["amaliy", 50], ["mustaqil", 50]] },
+ pro: { pass: 70, mins: 40, parts: [["aniqlik", "Imtihon aniqligi", 100]], gates: [] },
  advanced: { pass: 80, mins: 60, parts: [["pro", "Pro natijalari", 30], ["sinov", "Kirish sinovi", 25], ["portfolio", "Portfolio tahlili", 15], ["himoya", "Himoya (suhbat)", 30]], gates: [["sinov", 60], ["himoya", 60]] }
 };
 const fx = (n, d) => { const s = Number(n).toFixed(d || 0); const [i, f] = s.split("."); return i.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (f ? "," + f : ""); };

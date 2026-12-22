@@ -295,3 +295,93 @@ YPX xodimi|Инспектор ДПС|Traffic police officer
 5 kunlik smena: 3D shaharda patrul, qochgan haydovchini quvish, YTH va chorrahani tartibga solish, haqiqiy jarimalar.|Смена из 5 дней: патруль в 3D-городе, погоня за нарушителем, ДТП и регулировка перекрёстка, реальные штрафы.|A 5-day shift: patrolling a 3D city, chasing a fleeing driver, handling crashes and directing traffic at a junction, real fines.
 Yo'nalishingiz, qiziqishlaringiz, kursingiz va viloyatingizga qarab saralangan.|Подобрано по вашему направлению, интересам, курсу и региону.|Picked for your major, interests, year of study and region.
 Amaliyot dasturlari tez orada shu yerda chiqadi.|Программы стажировок скоро появятся здесь.|Internship programmes will appear here soon.
+Explorer sertifikati va kirish imtihoni asosida. Firma mentori bilan murakkabroq vazifalar, professional portfolio.|На основе сертификата Explorer и вступительного экзамена. Более сложные задачи с ментором компании, профессиональное портфолио.|Based on an Explorer certificate and the entry exam. Harder tasks with a company mentor, a professional portfolio.
+Explorer sertifikati va kirish imtihoni: kamida 70% aniqlik|Сертификат Explorer и вступительный экзамен: точность не ниже 70%|Explorer certificate and the entry exam: at least 70% accuracy
+Kirish sharti: shu yo'nalishda kamida bitta Explorer dasturini sertifikat bilan yakunlash. Keyin qabul oqimida kirish imtihonini topshirasiz.|Условие допуска: завершить с сертификатом хотя бы одну программу Explorer в этом направлении. Затем вы сдаёте вступительный экзамен в потоке приёма.|To be admitted, finish at least one Explorer programme in this field with a certificate. Then you take the entry exam during an admission round.
+Imtihon topshiriqlari Bilga shartnoma tuzgan firmalarning real ish vazifalaridan olinadi. Bunday topshiriqlar hali kiritilmagan yo'nalishlarda Bilga jamoasi tuzgan topshiriqlar beriladi.|Задания экзамена берутся из реальных рабочих задач компаний, с которыми у Bilga заключён договор. В направлениях, где таких заданий ещё нет, даются задания команды Bilga.|Exam tasks are taken from the real work of companies Bilga has a contract with. In fields where there are no such tasks yet, you get tasks written by the Bilga team.
+Natija bitta ko'rsatkich: aniqlik foizi, ya'ni barcha topshiriqlar bo'yicha o'rtacha natija. Aniqlik kamida {0#}% bo'lsa, Pro bosqichiga o'tasiz.|Результат — один показатель: процент точности, то есть средний результат по всем заданиям. При точности не ниже {0#}% вы переходите на уровень Pro.|The result is one number: accuracy, the average score across all tasks. With at least {0#}% accuracy you move up to Pro.
+Hisob va test javoblari avtomatik tekshiriladi: to'g'ri javob 100%, noto'g'ri javob 0%.|Расчёты и тестовые ответы проверяются автоматически: верный ответ — 100%, неверный — 0%.|Calculations and test answers are checked automatically: a right answer scores 100%, a wrong one 0%.
+Yozma javoblarni AI yoki mentor baholash mezonlari asosida 0 dan 100% gacha baholaydi. Nomzod nomi ko'rinmaydi, faqat shifr.|Письменные ответы оценивает AI или ментор по критериям оценки, от 0 до 100%. Имя кандидата не видно, только шифр.|Written answers are scored from 0 to 100% against the grading criteria, by AI or a mentor. The candidate’s name is hidden, only a code is shown.
+Bilga jamoasi tuzgan topshiriqlarda har bir talaba o'z raqamlari bilan ishlaydi: do'stingizning javobi sizga to'g'ri kelmaydi.|В заданиях команды Bilga у каждого студента свои числа: ответ друга вам не подойдёт.|In tasks written by the Bilga team every student works with their own numbers: a friend’s answer will not fit yours.
+Vaqt cheklangan: Pro imtihoni {0#} daqiqa, Advanced sinovi {1#} daqiqa.|Время ограничено: экзамен Pro — {0#} мин, испытание Advanced — {1#} мин.|Time is limited: the Pro exam takes {0#} minutes, the Advanced test {1#} minutes.
+Kirish sinovida talabalar AI'dan foydalanmaydi. Biz AI-detektorlarga ishonmaymiz: ular xato qiladi. O'rniga bilimni tekshiradigan sinov tuzamiz: shaxsiy raqamlar, vaqt chegarasi, yangi shartga tushuntirish va himoya.|На вступительном испытании студенты не пользуются AI. Мы не доверяем AI-детекторам: они ошибаются. Вместо этого мы строим испытание, которое проверяет знания: личные числа, ограничение по времени, объяснение для нового условия и защита.|Students do not use AI in the entry test. We do not trust AI detectors: they make mistakes. Instead we build a test that checks knowledge: personal numbers, a time limit, an explanation for a new condition and a defence.
+Pro imtihoni topshiriqlari|Задания экзамена Pro|Pro exam tasks
+Firmalar shartnoma bo'yicha bergan vazifalar. Talaba imtihonni boshlaganda shu yo'nalishning faol topshiriqlari (10 tagacha) aralash tartibda beriladi.|Задачи, которые компании передали по договору. Когда студент начинает экзамен, он получает активные задания этого направления (до 10) в случайном порядке.|Tasks companies have given under contract. When a student starts the exam, they get the active tasks for the field (up to 10) in random order.
+AI kaliti ulanmagan|Ключ AI не подключён|AI key not connected
+AI tekshiruvi ulangan|Проверка AI подключена|AI check connected
+Yozma javoblarni siz yoki shu yo'nalishdagi firma mentorlari «Baholash» navbatida baholaysiz. Kalit serverga ANTHROPIC_API_KEY sifatida beriladi.|Письменные ответы оцениваете вы или менторы компаний этого направления в очереди «Оценивание». Ключ передаётся серверу как ANTHROPIC_API_KEY.|Written answers are graded by you or by company mentors in this field, in the grading queue. The key is given to the server as ANTHROPIC_API_KEY.
+Yozma javoblarni AI ({0}) baholaydi, siz va firma mentorlari bahoni o'zgartira olasiz.|Письменные ответы оценивает AI ({0}); вы и менторы компаний можете изменить оценку.|Written answers are graded by AI ({0}); you and company mentors can change the score.
+Hali topshiriq yo'q. Hozir Pro imtihonida Bilga jamoasi tuzgan topshiriqlar beriladi.|Заданий пока нет. Сейчас на экзамене Pro даются задания команды Bilga.|No tasks yet. For now the Pro exam uses tasks written by the Bilga team.
+Yangi topshiriq|Новое задание|New task
+Topshiriqni tahrirlash|Редактирование задания|Edit task
+Topshiriqni bergan firma|Компания, давшая задание|Company that gave the task
+{0} (o'quv firmasi)|{0} (учебная компания)|{0} (training company)
+Test|Тест|Test
+Yozma|Письменное|Written
+hisob|расчёт|calculation
+test|тест|test
+yozma|письменное|written
+ixtiyoriy|необязательно|optional
+Qabul qilinadigan farq (±)|Допустимое отклонение (±)|Accepted margin (±)
+bo'sh qolsa, javobning 1%|если пусто — 1% от ответа|if left empty, 1% of the answer
+har qatorda bittadan, 2–6 ta|по одному в строке, 2–6|one per line, 2–6
+To'g'ri variant raqami|Номер правильного варианта|Number of the correct option
+har qatorda bittadan: AI va mentor shular bo'yicha baholaydi|по одному в строке: по ним оценивают AI и ментор|one per line: AI and mentors grade against these
+Javob kamida, belgi|Ответ не короче, символов|Minimum answer length, characters
+Qo'shish|Добавить|Add
+Javob: {0}, ±{1#}|Ответ: {0}, ±{1#}|Answer: {0}, ±{1#}
+To'g'ri: {0}|Верно: {0}|Correct: {0}
+Mezonlar: {0}|Критерии: {0}|Criteria: {0}
+faol|активно|active
+to'xtatilgan|приостановлено|paused
+{0#} ta imtihonda|в {0#} {0#|экзамене|экзаменах|экзаменах}|in {0#} {0#|exam|exams}
+Topshiriq saqlandi|Задание сохранено|Task saved
+Topshiriq o'chirildi|Задание удалено|Task deleted
+Topshiriq o'chirilsinmi?|Удалить задание?|Delete this task?
+O'zgarish faqat yangi boshlangan imtihonlarga ta'sir qiladi.|Изменение коснётся только экзаменов, начатых после него.|The change only affects exams started from now on.
+Avval «Hamkor firmalar» bo'limida shartnoma tuzilgan firmani qo'shing.|Сначала добавьте компанию с договором в разделе «Компании-партнёры».|First add a company with a contract in the partner companies section.
+Firmalardan shartnoma bo'yicha olingan vazifalar. Yo'nalishda faol topshiriq bo'lsa, imtihon shulardan tuziladi, bo'lmasa Bilga topshiriqlari beriladi.|Задачи, полученные от компаний по договору. Если в направлении есть активные задания, экзамен составляется из них, иначе даются задания Bilga.|Tasks received from companies under contract. If a field has active tasks, the exam is built from them; otherwise Bilga’s own tasks are used.
+Qabul {0} gacha. O'tish chegarasi {1#}%.|Приём до {0}. Проходной порог {1#}%.|Admission open until {0}. Pass mark {1#}%.
+Imtihon|Экзамен|Exam
+Imtihon aniqligi|Точность на экзамене|Exam accuracy
+{0#} ta topshiriq: Bilga shartnoma tuzgan firmalarning real ish vazifalari.|{0#} {0#|задание|задания|заданий}: реальные рабочие задачи компаний, с которыми у Bilga договор.|{0#} {0#|task|tasks}: real work tasks from companies Bilga has a contract with.
+{0#} ta topshiriq: 2 ta hisob savoli va yozma tushuntirish. Raqamlar faqat sizga tegishli.|{0#} {0#|задание|задания|заданий}: 2 расчётных вопроса и письменное объяснение. Числа — только ваши.|{0#} {0#|task|tasks}: 2 calculation questions and a written explanation. The numbers are yours alone.
+3 ta hisob savoli va reja yozish. Raqamlar faqat sizga tegishli.|3 расчётных вопроса и план. Числа — только ваши.|3 calculation questions and a written plan. The numbers are yours alone.
+Tushuntirish kamida 600 belgi. Vaqt tugasa, yozganlaringiz o'zi yuboriladi.|Объяснение не короче 600 символов. Когда время выйдет, написанное отправится само.|The explanation must be at least 600 characters. When time runs out, what you wrote is sent automatically.
+Yozma javobning eng kam uzunligi har bir topshiriqda ko'rsatilgan. Vaqt tugasa, yozganlaringiz o'zi yuboriladi.|Минимальная длина письменного ответа указана в каждом задании. Когда время выйдет, написанное отправится само.|The minimum length of each written answer is shown in the task. When time runs out, what you wrote is sent automatically.
+Natija qanday hisoblanadi|Как считается результат|How the result is calculated
+Aniqlik foizi: barcha topshiriqlar bo'yicha o'rtacha natija. Hisob va test javoblari avtomatik tekshiriladi, yozma javoblar mezonlar bo'yicha baholanadi.|Процент точности — средний результат по всем заданиям. Расчёты и тесты проверяются автоматически, письменные ответы оцениваются по критериям.|Accuracy is the average score across all tasks. Calculations and test answers are checked automatically; written answers are graded against criteria.
+O'tish chegarasi: {0#}%.|Проходной порог: {0#}%.|Pass mark: {0#}%.
+. Qabul {0} gacha.|. Приём до {0}.|. Admission open until {0}.
+{0#}-topshiriq javobi|Ответ на задание {0#}|Answer to task {0#}
+Hisob va test javoblari tekshirildi, yozma javoblar mezonlar bo'yicha baholanadi. Qabul {0} da yopiladi, natijalar hamma nomzodlarga bir vaqtda e'lon qilinadi va sizga xabar keladi.|Расчёты и тесты проверены, письменные ответы оцениваются по критериям. Приём закрывается {0}; результаты объявят всем кандидатам одновременно, и вам придёт уведомление.|Calculations and test answers have been checked; written answers are being graded against the criteria. Admission closes on {0}; results are announced to all candidates at once and you will be notified.
+Javoblaringiz|Ваши ответы|Your answers
+Faqat o'tish imkoni qolgan nomzodlar navbatga tushadi. Pro ishlari nomsiz, shifr bo'yicha baholanadi; AI kaliti ulangan bo'lsa, yozma javoblarni avval AI baholaydi.|В очередь попадают только кандидаты, у которых ещё есть шанс пройти. Работы Pro оцениваются анонимно, по шифру; если ключ AI подключён, письменные ответы сначала оценивает AI.|Only candidates who can still pass enter the queue. Pro work is graded blind, by code; if the AI key is connected, AI grades written answers first.
+Hisob va test qismi {0#}%|Расчёты и тесты: {0#}%|Calculation and test part: {0#}%
+Aniqlik {0#}% gacha bo'lishi mumkin.|Точность может составить до {0#}%.|Accuracy can reach up to {0#}%.
+{0}: Pro kirish imtihoni|{0}: вступительный экзамен Pro|{0}: Pro entry exam
+Topshiriqlar va javoblar|Задания и ответы|Tasks and answers
+Signallar o'zi ayb emas: javob sifatiga qarab baholang.|Сигналы сами по себе не обвинение: оценивайте по качеству ответа.|Signals are not proof of anything: grade the quality of the answer.
+AI bahosi|Оценка AI|AI score
+Javob yozilmagan: 0%.|Ответ не написан: 0%.|No answer written: 0%.
+Mezon:|Критерий:|Criterion:
+Bahoni o'zgartirish|Изменить оценку|Change the score
+baholanmadi|не оценено|not graded
+aniqlik, chegara {0#}%|точность, порог {0#}%|accuracy, pass mark {0#}%
+Topshiriqlar bo'yicha natija|Результат по заданиям|Results by task
+{0}: yozma javob baholanmadi, chunki qolgan natijalar bilan {1#}% ga yetib bo'lmas edi. Aniqlikda 0 deb hisoblandi.|{0}: письменный ответ не оценивался, потому что с остальными результатами {1#}% было не набрать. В точности он учтён как 0.|{0}: the written answer was not graded because the other results could not reach {1#}%. It counts as 0 in the accuracy.
+Explorer topshiriqlarini va shu yo'nalishdagi ochiq keyslarni qayta ishlang: xato qilgan hisob va yozma javoblaringizni mezonlar bilan solishtiring.|Повторите задания Explorer и открытые кейсы этого направления: сравните свои ошибочные расчёты и письменные ответы с критериями.|Go back over Explorer tasks and the open cases in this field: compare the calculations you got wrong and your written answers with the criteria.
+Bu safar Pro bosqichiga o'tish uchun aniqlik yetmadi: kamida {0#}% kerak. Keyingi qabul oqimida qayta topshirishingiz mumkin. Quyidagilar ustida ishlang.|В этот раз точности не хватило для перехода на Pro: нужно не меньше {0#}%. Вы можете пересдать в следующем потоке приёма. Поработайте над следующим.|This time your accuracy was not enough to move up to Pro: you need at least {0#}%. You can retake the exam in the next admission round. Work on the points below.
+Iste'dodlar bazasiga qo'shilsangiz, ish beruvchilar sizni bosqich va yo'nalish bo'yicha topa oladi.|Если вы войдёте в базу талантов, работодатели смогут найти вас по уровню и направлению.|If you join the talent pool, employers can find you by level and field.
+{0#}-topshiriq: yozma javob kamida {1#} belgidan iborat bo'lsin|Задание {0#}: письменный ответ должен быть не короче {1#} символов|Task {0#}: the written answer must be at least {1#} characters long
+Bu topshiriqqa javob yozilmagan|На это задание ответ не написан|No answer was written for this task
+Topshiriqni bergan firmani tanlang|Выберите компанию, давшую задание|Choose the company that gave the task
+To'g'ri javobni son bilan yozing|Введите правильный ответ числом|Enter the correct answer as a number
+Qabul qilinadigan farq noto'g'ri|Неверное допустимое отклонение|The accepted margin is not valid
+Variantlar 2 tadan 6 tagacha bo'lsin, har qatorda bittadan|Вариантов должно быть от 2 до 6, по одному в строке|Give 2 to 6 options, one per line
+Topshiriq turi|Тип задания|Task type
+Javob uzunligi|Длина ответа|Answer length
+Hisob-kitob|Расчёт|Calculation
+Keyingi qadam|Следующий шаг|Next step
+Pro dasturlari|Программы Pro|Pro programmes
+Advanced dasturlari|Программы Advanced|Advanced programmes

@@ -27,12 +27,12 @@ with sync_playwright() as p:
     pg.click("text=Kirish sinovi"); pg.wait_for_selector("#xstart"); pg.screenshot(path=f"{S}/t-start.png", full_page=True)
     pg.click("#xstart button[type=submit]"); pg.wait_for_timeout(300); print("no pledge:", pg.locator("#er").inner_text())
     pg.check("#xs_ok"); pg.click("#xstart button[type=submit]"); pg.wait_for_selector("#exam"); pg.wait_for_timeout(1200)
-    print("timer:", pg.locator("#tmr b").inner_text(), "| inputs:", pg.locator("#exam [id^=xn]").count())
-    pg.fill("#xn0", "12,5"); pg.fill("#xn1", "3")
-    pg.locator("#xtxt").fill("Daromad kamaysa, qarz yuki oshadi va bank chegarasiga yaqinlashadi. " * 6)
-    pg.evaluate("""() => { const t = document.getElementById('xtxt'); const dt = new DataTransfer(); dt.setData('text/plain', 'nusxa matn'); t.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true })); }""")
+    print("timer:", pg.locator("#tmr b").inner_text(), "| tasks:", pg.locator("#exam .eq").count())
+    pg.fill("#xv0", "12,5"); pg.fill("#xv1", "3")
+    pg.locator("#xv2").fill("Daromad kamaysa, qarz yuki oshadi va bank chegarasiga yaqinlashadi. " * 6)
+    pg.evaluate("""() => { const t = document.getElementById('xv2'); const dt = new DataTransfer(); dt.setData('text/plain', 'nusxa matn'); t.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true })); }""")
     pg.screenshot(path=f"{S}/t-exam.png", full_page=True)
-    pg.reload(); pg.wait_for_selector("#exam"); print("draft kept after reload:", pg.input_value("#xn0"))
+    pg.reload(); pg.wait_for_selector("#exam"); print("draft kept after reload:", pg.input_value("#xv0"), "| counter:", pg.locator("#xc2").inner_text())
     pg.click("#exam button[type=submit]"); pg.wait_for_timeout(1200); print("after send:", pg.locator(".fb.ok b").first.inner_text())
     madExam = pg.url.split("/")[-1]
     # bank mentor grades blind
@@ -50,6 +50,19 @@ with sync_playwright() as p:
     pg.click("[data-a=rcomp]"); pg.wait_for_timeout(800); print("toast:", pg.locator("#toast").inner_text())
     pg.screenshot(path=f"{S}/t-round.png", full_page=True)
     pg.click("[data-a=rann]"); pg.wait_for_timeout(800); print("status:", pg.locator(".band.tight p.muted").first.inner_text()[:60])
+    # admin enters Pro exam tasks a firm gave under contract
+    go("#/admin/topshiriqlar", "#xtform"); print("bank empty:", pg.locator(".empty").inner_text()[:40], "| AI:", pg.locator(".fb b").first.inner_text())
+    def addt(k, fill):
+        pg.select_option("#xt_f", "it"); pg.select_option("#xt_firm", "f_it"); pg.select_option("#xt_k", k); fill(); pg.click("#xtform button[type=submit]"); pg.wait_for_timeout(700)
+    addt("num", lambda: (pg.fill("#xt_sit", "Server bir soatda 1 200 so'rovga javob beradi."), pg.fill("#xt_p", "Bir daqiqada nechta so'rov bo'ladi?"), pg.fill("#xt_a", "20"), pg.fill("#xt_u", "so'rov")))
+    addt("choice", lambda: (pg.fill("#xt_p", "Xatoni birinchi bo'lib qayerdan izlaysiz?"), pg.fill("#xt_o", "Foydalanuvchidan\nServer jurnalidan\nReklamadan"), pg.fill("#xt_ok", "2")))
+    addt("text", lambda: (pg.fill("#xt_p", "Pul ikki marta yechilsa, mijozga nima deysiz va nima qilasiz?"), pg.fill("#xt_rub", "Muammoni tan oladi\nPulni qaytarish yo'lini aytadi\nTakrorlanmasligi uchun chora")))
+    print("bank rows:", pg.locator("tbody tr").count(), "|", [r.inner_text().replace("\n", " ")[:60] for r in pg.locator("tbody tr td:nth-child(2)").all()])
+    pg.locator("[data-a=xtedit]").first.click(); pg.wait_for_timeout(600); print("edit form:", pg.locator("#xtbox h3").inner_text(), pg.input_value("#xt_a"))
+    pg.fill("#xt_a", "20,5"); pg.click("#xtform button[type=submit]"); pg.wait_for_timeout(700); print("edited:", "20,5" in pg.locator("tbody").inner_text())
+    pg.locator("[data-a=xttog]").last.click(); pg.wait_for_timeout(700); print("toggled:", pg.locator("tbody tr").last.locator("td").nth(2).inner_text().split("\n")[0])
+    pg.screenshot(path=f"{S}/t-bank.png", full_page=True)
+    go("#/admin/qabul", "table"); print("IT round link panel:", pg.locator("a[href='#/admin/topshiriqlar']").count())
     # Madina sees her result
     logout(); login("talaba@bilga.demo"); go("#/qabul/" + madExam, ".resbox"); print("Madina result:", pg.locator(".resbox h2").inner_text(), pg.locator(".resbox .big b").inner_text())
     pg.screenshot(path=f"{S}/t-result.png", full_page=True)
