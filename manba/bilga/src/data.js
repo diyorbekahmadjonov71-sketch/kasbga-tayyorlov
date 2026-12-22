@@ -5,10 +5,10 @@ const FIELDS = [
  { id: "davlat", n: "Davlat boshqaruvi va hududlar", c: "#0f7c86", d: "Tuman va mahalla muammolari: bog'cha, yo'l, suv, ish o'rinlari. Cheklangan budjetni eng zarur joyga yo'naltirish.", jobs: ["Hokimlik mutaxassisi", "Hududiy rivojlanish tahlilchisi", "Davlat xizmatchisi"], games: ["hokim", "talim"] },
  { id: "talim", n: "Ta'lim", c: "#c2185b", d: "O'quvchilar natijasi, dars sifati va maktab boshqaruvi: raqamlardan sabab topib, reja tuzish.", jobs: ["O'qituvchi", "Metodist", "Ta'lim menejeri"], games: ["oqituvchi", "talim"] },
  { id: "sogliq", n: "Sog'liqni saqlash", c: "#d23f3f", d: "Poliklinika va shifoxonalar ishi: bemorlar oqimi, navbat va xizmat sifati.", jobs: ["Oilaviy shifokor", "Poliklinika menejeri", "Hamshira"], games: ["shifokor"], soon: ["hamshira"] },
- { id: "it", n: "IT va ma'lumotlar", c: "#3d5560", d: "Ilovalar, to'lov tizimlari va ma'lumotlar: xatoni topish, sababini isbotlash va tushuntirish.", jobs: ["Dasturchi", "QA muhandisi", "Ma'lumotlar tahlilchisi"], games: ["dasturchi"] },
+ { id: "it", n: "IT va ma'lumotlar", c: "#3d5560", d: "Ilovalar, to'lov tizimlari va ma'lumotlar: xatoni topish, sababini isbotlash va tushuntirish.", jobs: ["Dasturchi", "QA muhandisi", "Ma'lumotlar tahlilchisi"], games: [] },
  { id: "logistika", n: "Logistika, bojxona va chegara", c: "#55762a", d: "Yuk oqimi, chegara postlari va bojxona: navbatni qisqartirish va xavfsizlikni saqlash.", jobs: ["Logistika menejeri", "Bojxona inspektori", "Chegarachi"], games: ["chegarachi", "taksi", "soliq"] },
  { id: "biznes", n: "Tadbirkorlik va marketing", c: "#b5602a", d: "Biznes ochish, narx belgilash va mijoz topish: zararsizlik nuqtasidan marketing rejasigacha.", jobs: ["Tadbirkor", "Marketolog", "Biznes tahlilchi"], games: ["tadbirkor", "bank"] },
- { id: "huquq", n: "Huquq", c: "#7a3e65", d: "Shartnomalar va iste'molchi huquqlari: hujjatdagi xavfni imzodan oldin ko'rish.", jobs: ["Yurist", "Advokat", "Kompaniya huquqshunosi"], games: ["tadbirkor", "soliq"], soon: ["sudya", "advokat"] },
+ { id: "huquq", n: "Huquq", c: "#7a3e65", d: "Shartnomalar va iste'molchi huquqlari: hujjatdagi xavfni imzodan oldin ko'rish.", jobs: ["Yurist", "Advokat", "Kompaniya huquqshunosi"], games: ["ypx", "tadbirkor", "soliq"], soon: ["sudya", "advokat"] },
  { id: "agro", n: "Qishloq xo'jaligi va ekologiya", c: "#4d7a2a", d: "Yer, suv va hosil: texnologiya o'zini oqlaydimi, suvni qanday tejash mumkin.", jobs: ["Agronom", "Fermer xo'jaligi iqtisodchisi", "Ekolog"], games: ["hokim", "tadbirkor"], soon: ["agronom"] }
 ];
 const GAMES = [
@@ -16,13 +16,13 @@ const GAMES = [
  { id: "moliya", n: "Moliya vaziri", c: "#3949ab", d: "5 yillik karyera: 3D vazirlik, real budjet, qarz va g'azna.", big: true, av: { sk: "#e0b18e", hair: "bun", hc: "#3b2a22", out: "#2c3350", acc: "brooch", ac: "#e2b33c", f: 1 } },
  { id: "chegarachi", n: "Chegarachi", c: "#55762a", d: "5 yillik karyera: har yili yangi punkt, 3D kabina, pasport va baza.", big: true, av: { sk: "#c98f68", hair: "cap", hc: "#1d1a17", out: "#4e6a2a", acc: "badge", ac: "#e2b33c" } },
  { id: "taksi", n: "Taksi haydovchisi", c: "#b7860b", d: "5 kunlik ish haftasi: 3D shahar, yo'lovchi va taom yetkazish, haqiqiy tarif, yoqilg'i va jarimalar.", big: true, av: { sk: "#e0ac83", hair: "short", hc: "#2b211b", out: "#2f6f8f", acc: "", ac: "#f2c14e" } },
+ { id: "ypx", n: "YPX xodimi", c: "#1c3f7a", d: "5 kunlik smena: 3D shaharda patrul, qochgan haydovchini quvish, YTH va chorrahani tartibga solish, haqiqiy jarimalar.", big: true, av: { sk: "#e3b48e", hair: "cap", hc: "#16264a", out: "#16264a", acc: "", ac: "#c9f24a" } },
  { id: "talim", n: "Ta'lim vaziri", c: "#d9711c", d: "Maktabgacha va maktab ta'limi, o'qituvchilar va darsliklar siyosati.", av: { sk: "#c99067", hair: "grey", hc: "#a3a8ad", out: "#3b3f46", acc: "tie+glasses", ac: "#d9711c" } },
  { id: "oqituvchi", n: "O'qituvchi", c: "#c2185b", d: "Maktabda matematikadan dars beradi va sinf rahbarligini olib boradi.", av: { sk: "#e3b590", hair: "long", hc: "#4a2c1d", out: "#6d2a4a", acc: "glasses", ac: "#2b2b2b", f: 1 } },
  { id: "shifokor", n: "Shifokor", c: "#d23f3f", d: "Oilaviy poliklinikada aholiga birlamchi tibbiy yordam ko'rsatadi.", av: { sk: "#d9a27f", hair: "scarf", hc: "#8fbcd4", out: "#f3f6f8", acc: "steth", ac: "#4a5560", f: 1 } },
  { id: "soliq", n: "Soliq inspektori", c: "#6a4ca0", d: "Soliqlar to'g'ri va adolatli to'lanishini nazorat qiladi.", av: { sk: "#d8a57f", hair: "short", hc: "#141414", out: "#2f2a45", acc: "tie+folder", ac: "#6a4ca0" } },
  { id: "bank", n: "Bank kredit mutaxassisi", c: "#1565c0", d: "Aholi va biznesga kredit berish bo'yicha xulosa tayyorlaydi.", av: { sk: "#e6b996", hair: "long", hc: "#1f1a17", out: "#1d3557", acc: "scarf", ac: "#4fa3e0", f: 1 } },
  { id: "tadbirkor", n: "Tadbirkor", c: "#b5602a", d: "O'z biznesini boshlaydi: kafe ochadi, jamoa yig'adi, mijoz topadi.", av: { sk: "#cf966c", hair: "curly", hc: "#2b1d16", out: "#f1ede6", acc: "apron", ac: "#b5602a" } },
- { id: "dasturchi", n: "Dasturchi", c: "#3d5560", d: "Ilova va xizmatlar yaratadi, kod sifati va xavfsizligi uchun javob beradi.", av: { sk: "#e7bd9a", hair: "long", hc: "#7a4b2a", out: "#37474f", acc: "headset", ac: "#a3d65c", f: 1 } }
 ];
 const SOON = { sudya: "Sudya", advokat: "Advokat", agronom: "Agronom", hamshira: "Hamshira" };
 
@@ -460,4 +460,12 @@ const ADS_DEMO = [
  { id: "ad_s1", n: "Namuna o'quv markazi", city: "Toshkent", creds: ["acca_bt", "dipifr"], text: "Bu yerda ACCA va DipIFR'ga tayyorlaydigan o'quv markazining e'loni turadi.", url: "" },
  { id: "ad_s2", n: "Namuna til markazi", city: "Samarqand", creds: ["ielts"], text: "Bu yerda IELTS'ga tayyorlaydigan til markazining e'loni turadi.", url: "" }
 ];
-if (typeof module !== "undefined") module.exports = { CREDS, ADS_DEMO, TIERS, RULES, EXAMS, TIER_PROGS, FIELDS, GAMES, SOON, CASES, REGIONS, UNIS, MAJORS, COURSES, LEVELS, BADGES, COLORS, MOTIV, DEMO_FIRMS, SEED_JOBS };
+// Online programmes that firms run themselves, outside Bilga. Each row is taken from the firm's own page
+// (campus.epam.com, December 2026); people apply there. Duration is left out on purpose.
+const EXTP_CHECKED = "dekabr 2026";
+const EXTP = [
+ { id: "x_epam_qa", firm: "EPAM", color: "#2a6ef4", field: "it", t: "Software Functional Testing", lvl: "Boshlang'ich", start: "Istalgan vaqtda", fmt: "Onlayn, o'z sur'atingizda, bepul, ingliz tilida (B1 va yuqori)", who: "O'zbekiston fuqarolari va doimiy yashovchilar, 18 yoshdan: bitiruvchi kurs talabalari, bitiruvchilar, kasbini o'zgartirayotganlar.", url: "https://campus.epam.com/en/training/5487" },
+ { id: "x_epam_qalab", firm: "EPAM", color: "#2a6ef4", field: "it", t: "Software Functional Testing Internship at EPAM Lab", lvl: "Amaliyot", start: "Istalgan vaqtda", fmt: "Onlayn, bepul, ingliz tilida (B1 va yuqori)", who: "O'zbekiston fuqarolari va doimiy yashovchilar, 18 yoshdan; dasturiy ta'minotni test qilish asoslarini biladiganlar.", note: "Ro'yxatdan o'tgach, ingliz tili va texnik testni 5 kun ichida topshirish kerak.", url: "https://campus.epam.com/en/training/5491" },
+ { id: "x_epam_net", firm: "EPAM", color: "#2a6ef4", field: "it", t: ".NET Development", lvl: "Boshlang'ich", start: "2027-yil yanvar", fmt: "Onlayn, murabbiy bilan, bepul, ingliz tilida (B1 va yuqori)", who: "O'zbekiston fuqarolari va doimiy yashovchilar, 18 yoshdan; .NET va Git'ni biladiganlar.", note: "Ingliz tili testi va texnik sinov 11-yanvargacha. Sana o'zgarishi mumkin.", url: "https://campus.epam.com/en/training/5944" }
+];
+if (typeof module !== "undefined") module.exports = { EXTP, EXTP_CHECKED, CREDS, ADS_DEMO, TIERS, RULES, EXAMS, TIER_PROGS, FIELDS, GAMES, SOON, CASES, REGIONS, UNIS, MAJORS, COURSES, LEVELS, BADGES, COLORS, MOTIV, DEMO_FIRMS, SEED_JOBS };
