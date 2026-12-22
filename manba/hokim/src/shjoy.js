@@ -72,6 +72,6 @@ export function createJoy(S, hi) {
   S.joy = list; return list;
 }
 /** the horseman on the pedestal; his model comes with the later files */
-export function addStatue(S, st, hi) { const m = new THREE.Mesh(st.geo, hi ? new THREE.MeshStandardMaterial({ map: st.map, roughness: .5, metalness: .25, envMapIntensity: .9 }) : new THREE.MeshLambertMaterial({ map: st.map })), P = S.pedestal; m.position.set(P.x, P.y, P.z); m.rotation.y = P.h; m.castShadow = true; m.userData.r = 260; m.updateMatrix(); m.matrixAutoUpdate = false; st.geo.computeBoundingSphere(); S.scene.add(m); S.joy.push(m); }
+export function addStatue(S, st, hi) { const m = new THREE.Mesh(st.geo, hi ? new THREE.MeshStandardMaterial({ map: st.map, roughness: .5, metalness: .25, envMapIntensity: .9 }) : new THREE.MeshLambertMaterial({ map: st.map })), P = S.pedestal; m.position.set(P.x, P.y, P.z); m.rotation.y = P.h; m.scale.setScalar(1.3); m.castShadow = true; m.userData.r = 260; m.updateMatrix(); m.matrixAutoUpdate = false; st.geo.computeBoundingSphere(); S.scene.add(m); S.joy.push(m); }
 /** trees and small things keep away from these places (before the tiles are built) */
 export function blockJoy(S) { S.block(SQUARE.x, SQUARE.z, 15); S.block(-2248, -253, 50); S.block(-1595, 10, 40); S.block(1422, 1201, 44); S.block(1486, 1653, 7); S.block(1911, -2352, 50); }

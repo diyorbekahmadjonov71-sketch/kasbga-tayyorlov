@@ -9,11 +9,12 @@ import { createWalkers } from "./shpiyoda.js";
 import { createGround, createDrive } from "./shfizika.js";
 import { createPatrolCar } from "./shpatrul.js";
 import { createParking } from "./shpark.js";
+import { addStatue } from "./shjoy.js";
 export { QUALITY, KIND };
 
 export async function createWorld({ scene, renderer, q = QUALITY.high, packs, on = {} }) {
   const S = await createShahar({ scene, renderer, map: packs.map, pack: packs.tex, q }), M = S.M, env = S.env, hi = q.hi, glow = S.furn.glow, soft = S.furn.soft, W = { S, M, env, q, THREE };
-  const PC = await openPatrol(packs.patrol), pat = createPatrolCar(scene, PC, env, { hi, glow, soft }); W.patrol = pat;
+  const PC = await openPatrol(packs.patrol), pat = createPatrolCar(scene, PC, env, { hi, glow, soft }); W.patrol = pat; if (PC.haykal) addStatue(S, { geo: PC.haykal.body, map: PC.haykal.map }, hi);
   // the second crew: stands where the game puts it
   const mate = (W.mate = createPatrolCar(scene, PC, env, { hi, glow, soft, plate: "01 117 YPX", cabin: false })), mateP = (W.mateAt = { on: false, x: 0, y: 0, z: 0, h: 0, pitch: 0, roll: 0, sus: [0, 0, 0, 0], steer: .35, spin: 0, brk: 1, u: 0, L: 4.92, W: 1.85, v: 0 }); mate.group.visible = false;
   const ground = (W.ground = createGround(S)), drive = (W.drive = createDrive(S, ground));
