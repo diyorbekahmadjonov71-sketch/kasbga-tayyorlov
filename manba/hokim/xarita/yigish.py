@@ -2,6 +2,7 @@
 # Yengillashtirilgan mashina va odamlarni (past.py natijasi) ixcham fayllarga yig'adi: mashina.bin, odam.bin va webp teksturalar.
 # python3 yigish.py <past papkasi> <skeletli GLB papkasi> <chiqish papkasi> [mashina|patrul|odam|uy ...]     (qism aytilmasa, hammasi)
 # python3 yigish.py <past> <skeletli GLB> assets/klinika shifokor     (poliklinika odamlari: shifokor.bin, o_dok.webp ...)
+# python3 yigish.py <past> <skeletli GLB> assets/maktab oqituvchi     (maktab odamlari: oqituvchi.bin, o_oqi.webp ...)
 import sys, os, json, struct, zlib, numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from glb import load; from eshik import cut
@@ -11,7 +12,10 @@ CAR = ["cobalt", "gentra", "spark", "damas", "tracker", "vaz", "bus", "truck", "
 MAN = [("ypx", "ypx", "yur"), ("ypxf", "g_ypxf", "tur"), ("man", "man_rig", None), ("biz", "g_biz", "gap"), ("qiz", "g_qiz", "yurf"), ("opa", "g_opa", None), ("bobo", "g_bobo", "otir"), ("yigit", "g_yigit", "jahl"), ("bola", "g_bola", "tez"), ("qizcha", "g_qizcha", None)]
 # the clinic's people: same bones, their own file
 KLIN = [("dok", "r_dok", "tel"), ("dokf", "r_dokf", "otgap"), ("ham", "r_ham", "bosh"), ("tez", "r_tez", "turt"), ("hom", "r_hom", "yiqil")]
-WALK, SIT, ONCE = ("yur", "yurf", "tez", "turt"), ("otir", "otgap"), ("yiqil",)
+# the school's people: two teachers and six pupils
+MAKT = [("oqi", "r_oqi", "ochiq"), ("oqif", "r_oqif", "jonli"), ("ob1", "r_ob1", "uyqu"), ("ob2", "r_ob2", "itar"), ("ob3", "r_ob3", "yugur"), ("qz1", "r_qz1", "qarsak"), ("qz2", "r_qz2", "salom"), ("qz3", "r_qz3", "suhbat")]
+OWN = {"shifokor": KLIN, "oqituvchi": MAKT}
+WALK, SIT, ONCE = ("yur", "yurf", "tez", "turt", "yugur"), ("otir", "otgap"), ("yiqil", "itar")
 def delta(a, k):
     d = a.astype(np.int64).copy(); d[k:] -= a[:-k].astype(np.int64); return d.astype(a.dtype)
 class Pack:
@@ -48,8 +52,8 @@ if "patrul" in ALL:
         pk.h.append(h); tot += tex(f"{P}/{n}_c.png", f"{O}/p_{n}.webp", z, q)
     pk.save(f"{O}/patrul.bin"); print("patrul teksturalari", tot)
 # ---- people
-for PART in [q for q in ("odam", "shifokor") if q in ALL]:
-    if PART == "shifokor": MAN = KLIN
+for PART in [q for q in ("odam", *OWN) if q in ALL]:
+    MAN = OWN.get(PART, MAN)
     def quat(q): x, y, z, w = q; return np.array([[1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w)], [2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w)], [2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)]])
     pk = Pack(); tot = 0; names = None; clips = []
     from scipy.spatial import cKDTree
@@ -64,7 +68,7 @@ for PART in [q for q in ("odam", "shifokor") if q in ALL]:
             for b in range(4): np.add.at(M, (np.arange(len(p)), wj[ii[:, a], b]), w[:, a]*ww[ii[:, a], b])
         top = np.argsort(-M, 1)[:, :4]; tw = np.take_along_axis(M, top, 1); tw[:, 3] = 0; tw = tw/tw.sum(1, keepdims=True); q8 = np.round(tw*15).astype(int)*17; q8[:, 0] += 255-q8.sum(1); top[q8 == 0] = 0
         S = float(np.abs(p).max()*1.02); cnt = mesh(pk, p, d["bn"], d["bu"], d["bi"], S, tuple(x[:, e].astype(np.uint8).copy() for x in (top, q8) for e in range(3))); pk.add(np.concatenate([T, Q], 1).astype(np.float32)); pk.h.append(dict(name=n, S=round(S, 4), h=round(h, 3), n=cnt)); print(n, "far", round(float(dd[:, 0].max()), 3))
-        tot += tex(f"{P}/{n}_c.png", f"{O}/o_{n}.webp", 768, 80 if PART == "shifokor" else 52, uv=(d["bu"], d["bi"]) if PART == "shifokor" else None)
+        tot += tex(f"{P}/{n}_c.png", f"{O}/o_{n}.webp", 768 if n in ("oqi", "oqif") or PART != "oqituvchi" else 640, 80 if PART in OWN else 52, uv=(d["bu"], d["bi"]) if PART in OWN else None)
         if clip:
             a = j["animations"][0]; ch = {(N[q["target"]["node"]]["name"], q["target"]["path"]): a["samplers"][q["sampler"]] for q in a["channels"]}; dur = max(j["accessors"][q["input"]]["max"][0] for q in a["samplers"]); fps = 20 if clip in WALK else 15 if clip in ONCE else 10; nf = int(round(dur*fps))+1; ts = np.linspace(0, dur, nf); R = np.zeros((nf, 24, 4)); H = np.zeros((nf, 3))
             for k, b in enumerate(names):
@@ -79,7 +83,7 @@ for PART in [q for q in ("odam", "shifokor") if q in ALL]:
     def dist(R, a, b): return float(np.minimum(((R[a]-R[b])**2).sum(1), ((R[a]+R[b])**2).sum(1)).sum())
     CL = []
     for name, fps, R, H, hy in clips:
-        n = len(R); walk = name in WALK; lo = min(n-1, int(fps*(.8 if walk else 2.4))) if name != "otir" else 1; best = (1e9, 0, n-1)
+        n = len(R); walk = name in WALK; lo = min(n-1, int(fps*(.8 if walk else 5 if name == "jonli" else 2.4))) if name != "otir" else 1; best = (1e9, 0, n-1)
         for a in range(0, n-lo if name not in ONCE else 0): 
             for b in range(a+lo, min(n, a+int(fps*(1.45 if walk else 7 if name != "otir" else .3)))): v = dist(R, a, b)+(0 if walk else 30*((H[a, 1]-H[b, 1])**2)); best = min(best, (v, a, b))
         v, a, b = best; r = R[a:b].copy(); q = H[a:b].copy(); m = b-a; sp = np.linalg.norm((H[b]-H[a])[[0, 2]])/(m/fps); u = np.arange(m)/m; off = H[b]-H[a]

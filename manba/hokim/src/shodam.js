@@ -46,12 +46,12 @@ export function createPeople(scene, D, env, { hi = true, max = 46, shadow = true
   /** where a joint of the pose being made is, in the person's own space */
   tool.pos = (n, out = new THREE.Vector3()) => { chain(T[tool.type].m.rest, (j) => cur[j], hipN, null, null, 0); return out.setFromMatrixPosition(G[J[n]]); };
   const solve = (p) => { base(p); tool.type = p.type; tool.hide.clear(); if (p.pose) p.pose(tool, p); chain(T[p.type].m.rest, (j) => cur[j], hipN, T[p.type].m.inv, p.row >= 0 ? dyn : null, p.row * nb * 12); if (p.row >= 0) for (const n of tool.hide) { const o = p.row * nb * 12 + J[n] * 12, e = G[J[n]].elements; for (let k = 0; k < 12; k++) dyn[o + k] = 0; dyn[o + 3] = e[12]; dyn[o + 7] = e[13]; dyn[o + 11] = e[14]; } };
-  let cam = null;
+  let cam = null, tick = 0;
   const update = (dt, camera) => {
-    cam = camera; const cx = camera.position.x, cz = camera.position.z; for (const n in T) T[n].n = 0; let dirty = false;
+    cam = camera; tick++; const cx = camera.position.x, cz = camera.position.z; for (const n in T) T[n].n = 0; let dirty = false;
     for (const p of all) {
       p.t += dt * p.rate; if (p.f < 1) { p.f += dt / p.fd; if (p.f >= 1) p.old = null; } if (!p.on) continue; const d = (p.x - cx) ** 2 + (p.z - cz) ** 2; if (d > R * R && !p.far) continue; const t = T[p.type]; if (t.n >= max) continue; const i = t.n++ * 4, c = clips[p.clip];
-      t.A.aA.array.set([p.x, p.y, p.z, p.h], i); let a, b, u, dy = 0; if (p.pose) { if (p.row < 0) p.row = freeRow.length ? freeRow.pop() : -1; if (p.row >= 0) { solve(p); a = b = p.row; u = 0; dy = 1; dirty = true; } } else if (p.row >= 0) { freeRow.push(p.row); p.row = -1; }
+      t.A.aA.array.set([p.x, p.y, p.z, p.h], i); let a, b, u, dy = 0; if (p.pose) { let nw = false; if (p.row < 0) { p.row = freeRow.length ? freeRow.pop() : -1; nw = true; } if (p.row >= 0) { /* p.every: a person who hardly moves is worked out once in so many frames */ if (nw || !p.every || (tick + p.row) % p.every === 0) { solve(p); dirty = true; } a = b = p.row; u = 0; dy = 1; } } else if (p.row >= 0) { freeRow.push(p.row); p.row = -1; }
       if (!dy) { const f = ((p.t * c.fps) % c.n + c.n) % c.n; if (p.old && p.f < 1) { const o = clips[p.old[0]]; a = rows[p.old[0]] + Math.floor((p.old[1] * o.fps) % o.n); b = rows[p.clip] + Math.floor(f); u = p.f; } else { a = rows[p.clip] + Math.floor(f); b = rows[p.clip] + (Math.floor(f) + 1) % c.n; u = hi || d < 900 ? f - Math.floor(f) : 0; } }
       t.A.aB.array.set([a, b, u, p.k], i); t.A.aC.array.set([p.tint[0], p.tint[1], p.tint[2], dy], i);
     }
