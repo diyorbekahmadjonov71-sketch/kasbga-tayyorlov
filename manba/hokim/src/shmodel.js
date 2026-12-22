@@ -21,7 +21,7 @@ export async function openCars(P) {
 }
 /** the patrol car: body, wheel, dashboard, steering wheel */
 export async function openPatrol(P) {
-  const o = opener(P.bin), C = {}; for (const h of o.h) C[h.name] = { ...h, body: o.mesh(h.n[0][0], h.n[0][1], h.S), wheel: h.n[1] ? o.mesh(h.n[1][0], h.n[1][1], h.S) : null };
+  const o = opener(P.bin), C = {}; for (const h of o.h) C[h.name] = { ...h, body: o.mesh(h.n[0][0], h.n[0][1], h.S), wheel: h.n[1] ? o.mesh(h.n[1][0], h.n[1][1], h.S) : null, door: h.n[2] ? o.mesh(h.n[2][0], h.n[2][1], h.S) : null };
   await Promise.all(Object.values(C).map(async (c) => { c.map = tx(await loadImage(P[c.name])); c.map.anisotropy = 8; })); return C;
 }
 /** paint, glass and lamps of a car. Instances carry: colour, and lamps (brake, tail, head, blink) */

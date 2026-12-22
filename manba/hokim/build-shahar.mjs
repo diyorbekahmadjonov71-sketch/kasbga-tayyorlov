@@ -7,6 +7,6 @@ const pack = (s) => { const o = {}; for (let i = 0; i < 11; i++) o["fasad" + i] 
 for (const [n, s] of [["shahar-rasm", ""], ["shahar-rasm-s", "_s"]]) fs.writeFileSync(`dist/${n}.js`, `window.ShRasm=${JSON.stringify(pack(s))};`);
 const bin = (f, l) => JSON.stringify({ bin: b64(f + ".bin"), ...Object.fromEntries(l.map((n) => [n, img({ odam: "o_", mashina: "m_", patrul: "p_" }[f] + n + ".webp")])) }), cars = ["cobalt", "gentra", "spark", "damas", "tracker", "vaz", "bus", "truck", "ambu"];
 fs.writeFileSync("dist/shahar-mashina.js", `window.ShMashina=${bin("mashina", cars)};`);
-fs.writeFileSync("dist/shahar-odam.js", `window.ShOdam=${bin("odam", ["ypx", "ypxf", "man", "biz", "qiz", "opa", "bobo", "yigit", "bola"])};`);
+fs.writeFileSync("dist/shahar-odam.js", `window.ShOdam=${bin("odam", ["ypx", "ypxf", "man", "biz", "qiz", "opa", "bobo", "yigit", "bola", "qizcha"])};`);
 fs.writeFileSync("dist/shahar-patrul.js", `window.ShPatrul=${bin("patrul", ["patrul", "panel", "rul", "eshik", "orindiq", "qol"])};`);
 for (const f of ["shahar-patrul", "shahar-mashina", "shahar-odam", "shahar-xarita", "shahar-rasm", "shahar-rasm-s"]) console.log(f, (fs.statSync(`dist/${f}.js`).size / 1024).toFixed(0), "KB");

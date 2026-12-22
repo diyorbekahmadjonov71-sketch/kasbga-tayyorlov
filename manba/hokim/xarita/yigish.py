@@ -3,11 +3,11 @@
 # python3 yigish.py <past papkasi> <skeletli GLB papkasi> <chiqish papkasi>
 import sys, os, json, struct, zlib, numpy as np
 from PIL import Image
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from glb import load
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from glb import load; from eshik import cut
 P, G, O = sys.argv[1:4]
 CAR = ["cobalt", "gentra", "spark", "damas", "tracker", "vaz", "bus", "truck", "ambu"]
 # name, rigged file, clips to take: game name
-MAN = [("ypx", "ypx", "yur"), ("ypxf", "g_ypxf", "tur"), ("man", "man_rig", None), ("biz", "g_biz", "gap"), ("qiz", "g_qiz", "yurf"), ("opa", "g_opa", None), ("bobo", "g_bobo", "otir"), ("yigit", "g_yigit", "jahl"), ("bola", "g_bola", "tez")]
+MAN = [("ypx", "ypx", "yur"), ("ypxf", "g_ypxf", "tur"), ("man", "man_rig", None), ("biz", "g_biz", "gap"), ("qiz", "g_qiz", "yurf"), ("opa", "g_opa", None), ("bobo", "g_bobo", "otir"), ("yigit", "g_yigit", "jahl"), ("bola", "g_bola", "tez"), ("qizcha", "g_qizcha", None)]
 def delta(a, k):
     d = a.astype(np.int64).copy(); d[k:] -= a[:-k].astype(np.int64); return d.astype(a.dtype)
 class Pack:
@@ -34,8 +34,8 @@ os.system(f"rm -f {O}/mashina.bin"); pk.save(f"{O}/mashina.bin"); print("tekstur
 # ---- the player's patrol car, its dashboard, steering wheel, door, seat and hand
 pk = Pack(); tot = 0
 for n, z, q in (("patrul", 2048, 58), ("panel", 1024, 50), ("rul", 512, 60), ("eshik", 768, 55), ("orindiq", 512, 55), ("qol", 512, 62)):
-    d = np.load(f"{P}/{n}.npz"); S = float(np.abs(d["bp"]).max()*1.02); h = dict(name=n, S=round(S, 4), n=[mesh(pk, d["bp"], d["bn"], d["bu"], d["bi"], S)])
-    if n == "patrul": L, R, zf, zr, wx, W, H = [float(v) for v in d["info"]]; h.update(L=L, R=R, zf=round(zf, 3), zr=round(zr, 3), wx=round(wx, 3), W=round(W*2, 3), H=round(H, 3)); h["n"].append(mesh(pk, d["wp"], d["wn"], d["wu"], d["wi"], S))
+    d = np.load(f"{P}/{n}.npz"); S = float(np.abs(d["bp"]).max()*1.02); body, door = cut(d["bp"], d["bn"], d["bu"], d["bi"]) if n == "patrul" else ((d["bp"], d["bn"], d["bu"], d["bi"]), None); h = dict(name=n, S=round(S, 4), n=[mesh(pk, *body, S)])
+    if n == "patrul": L, R, zf, zr, wx, W, H = [float(v) for v in d["info"]]; h.update(L=L, R=R, zf=round(zf, 3), zr=round(zr, 3), wx=round(wx, 3), W=round(W*2, 3), H=round(H, 3)); h["n"].append(mesh(pk, d["wp"], d["wn"], d["wu"], d["wi"], S)); h["n"].append(mesh(pk, *door, S))
     pk.h.append(h); tot += tex(f"{P}/{n}_c.png", f"{O}/p_{n}.webp", z, q)
 pk.save(f"{O}/patrul.bin"); print("patrul teksturalari", tot)
 # ---- people

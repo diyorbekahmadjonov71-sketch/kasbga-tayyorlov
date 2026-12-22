@@ -77,7 +77,7 @@ export function createTraffic(M, sig, { max = 60, net = createNet(M), rnd = Math
   const rank = (L) => (L.e.cls ? 0 : 10) + L.e.w * .2;
   const arriving = (L, dist, T) => { // the first car on lane L that will reach the junction within T seconds
     for (let i = L.cars.length - 1; i >= 0; i--) { const q = L.cars[i], d = L.len - q.t; if (d > dist) return null; if (q.v > .6 ? d / q.v < T : false) return q; if (q.v <= .6 && d < 3 && q.go) return q; } return null; };
-  const signalOf = (L) => { const c = L.c; if (!c || !c.lit || c.dead) return null; if (L.app === undefined) L.app = (c.app || []).find((a) => a.e === L.e && a.dir === L.d) || null; if (!L.app) return null; return c.over ? { c: c.over === L.app.g ? "g" : "r", left: 9 } : sig.state(c, L.app.g, now.t); };
+  const signalOf = (L) => { const c = L.c; if (!c || !c.lit) return null; if (L.app === undefined) L.app = (c.app || []).find((a) => a.e === L.e && a.dir === L.d) || null; if (!L.app) return null; if (c.over !== undefined && c.over !== null) return { c: c.over === L.app.g ? "g" : "r", left: 9 }; return c.dead ? null : sig.state(c, L.app.g, now.t); };
   const no = (c, w) => { c.why = w; return false; };
   const mayGo = (c, L, cv, d) => {
     const cl = L.c; if (!cl) return true; const s = signalOf(L), T = now.t; if (cl.hold) return no(c, 1); // somebody (the inspector) holds everybody

@@ -1,0 +1,34 @@
+// YPX xodimining uyi: xona va jihozlar home.js dan, odamlar esa shahardagi kabi haqiqiy ko'rinishda. O'tirish, gapirish, boshni burish, eshikdan kirish.
+import * as THREE from "three";
+import { createHome as createRoom, HOME_SEATS } from "./home.js";
+import { createPeople } from "./shodam.js";
+const V = (x, y, z) => new THREE.Vector3(x, y, z), ease = (u) => u * u * (3 - 2 * u), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+const LOOK = { wife: ["qiz", 1], husband: ["man", 1], son: ["yigit", .93], girl: ["qizcha", 1], mother: ["opa", 1] }, OUT = V(5.6, 0, 2.6), IN = V(3.8, 0, 2.6);
+
+export function createHome(renderer, cv, _, data, { lowPower = false } = {}) {
+  const H = createRoom({ renderer }, { lowPower }), { scene, camera } = H, P = createPeople(scene, data, {}, { hi: !lowPower, max: 3, R: 90, noBag: true }), A = {}, tmp = V(0, 0, 0); H.setStyle("kvr"); if (!lowPower) { scene.environment = null; }
+  const pose = (a) => (t, p) => { // sitting: the head turns to whoever speaks, hands move while talking
+    const b = a.state === "seated" ? ease(Math.min(1, a.sit)) : 0; if (b > .01) { t.aim("Spine02", 0, 1, -.10, b); t.aim("Spine01", 0, 1, -.05, b); t.aim("Spine", 0, 1, .02, b); t.aim("neck", 0, 1, .20, b); t.aim("Head", 0, 1, .03, b); } // the back is straight on the chair
+    t.spin("Head", "y", a.yaw * .75); t.spin("neck", "y", a.yaw * .25); if (a.sad > .01) t.spin("Head", "x", .34 * a.sad); if (a.state !== "seated") return; const T = a.t, g = a.g; t.aim("LeftArm", .34, -.95, .22, .85); t.aim("RightArm", -.34, -.95, .22, .85); t.aim("LeftForeArm", -.16, .02 + g * (.32 + .22 * Math.sin(T * 3.1)), 1, .9); t.aim("RightForeArm", .16 - g * .3 * Math.sin(T * 2.3), .04 + g * (.45 + .3 * Math.sin(T * 2.7 + 1)), 1, .9); if (g > .05) t.spin("Head", "x", Math.sin(T * 5.2) * .05 * g); };
+  const type = (k) => (data.men[LOOK[k] ? LOOK[k][0] : k] ? (LOOK[k] ? LOOK[k][0] : k) : "bola");
+  const make = (id, kind) => { const p = new P.Odam(type(kind), { k: LOOK[kind] ? LOOK[kind][1] : 1, far: true }), a = { id, p, yaw: 0, want: null, sad: 0, sadT: 0, g: 0, gT: 0, t: Math.random() * 9, state: "idle", path: null }; p.pose = pose(a); A[id] = a; return a; };
+  const sit = (a) => { const S = HOME_SEATS[a.seat], p = a.p; p.play("otir", .5); a.state = "seated"; a.sit = 0; const c = p.clip, o = p.old, f = p.f, pz = p.pose; p.clip = "otir"; p.old = null; p.f = 1; p.pose = null; const x = p.x, y = p.y, z = p.z, h = p.h; p.x = p.y = p.z = p.h = 0; const j = p.joint("Hips", V(0, 0, 0)); Object.assign(p, { x, y, z, h, clip: c, old: o, f, pose: pz }); const s = Math.sin(S.ry), k = Math.cos(S.ry); a.from = [x, y, z, h]; a.to = [S.p[0] - (j.x * k + j.z * s), .565 - j.y, S.p[2] - (-j.x * s + j.z * k), S.ry]; };
+  const S = {
+    clear() { for (const k in A) { A[k].p.remove(); delete A[k]; } },
+    setActor(id, kind, seat) { if (A[id]) A[id].p.remove(); const a = make(id, kind); a.seat = seat; sit(a); a.sit = 1; [a.p.x, a.p.y, a.p.z, a.p.h] = a.to; a.p.old = null; a.p.clip = "otir"; a.p.f = 1; },
+    enter(id, kind, seat) { const a = make(id, kind), q = HOME_SEATS[seat]; a.seat = seat; a.state = "walk"; a.p.x = OUT.x; a.p.z = OUT.z; a.p.h = -Math.PI / 2; a.path = [IN, V(2.2, 0, 2.2), V(q.p[0] - Math.sin(q.ry) * .15, 0, q.p[2] + 1.15), V(q.p[0] + Math.sin(q.ry) * .02, 0, q.p[2] + .5)]; return new Promise((r) => { a.res = r; }); },
+    talk(id, on, how) { const a = A[id]; if (!a) return; a.gT = on ? 1 : 0; if (on) a.sadT = how === "sad" ? 1 : 0; }, lookAll(id) { for (const k in A) A[k].want = k === id ? (id === "me" ? null : "me") : id; }, setBottomInset(v) { insetT = v; },
+    shot(k = "wide", who = null, sec = 1) { const s = compute(k, who); if (!cur) cur = s; from = { p: cur.p.clone(), l: cur.l.clone(), fov: cur.fov }; key = [k, who]; sT = 0; sD = sec; },
+    render(dt, t) { step(dt, t); H.glow.intensity = 2 + Math.sin(t * 7) * .6 + Math.sin(t * 2.3) * .4; if (!cur) S.shot("wide", null, .01); const w = cv.clientWidth, h = cv.clientHeight; aspect = w / h || 1; const g = compute(...key); sT = Math.min(1, sT + dt / Math.max(.01, sD)); const e = ease(sT); cur = { p: from.p.clone().lerp(g.p, e), l: from.l.clone().lerp(g.l, e), fov: from.fov + (g.fov - from.fov) * e }; inset += (insetT - inset) * Math.min(1, dt * 7);
+      camera.fov = cur.fov; camera.position.set(cur.p.x + Math.sin(t * .23) * .03, cur.p.y + Math.sin(t * .31) * .02, cur.p.z); camera.lookAt(cur.l); const q = inset / 2, F = h + 2 * q; camera.aspect = w / F; if (q > .5) camera.setViewOffset(w, F, 0, q * 2, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); camera.updateMatrixWorld(); P.update(dt, camera); renderer.render(scene, camera); } };
+  let aspect = 1.7, inset = 0, insetT = 0, key = ["wide", null], cur = null, from = null, sT = 1, sD = 1;
+  const head = (id) => { const p = A[id].p; return p.joint("Head", V(0, 0, 0)); };
+  function compute(k, who) { const tall = aspect < 1; if (k === "who" && A[who]) { const s = head(who), ry = A[who].p.h, f = V(Math.sin(ry) * .62, 0, Math.cos(ry) * .62 + 1).normalize(), D = tall ? 2.0 : 1.75, p = s.clone().addScaledVector(f, D); p.y = s.y + .22; p.x = Math.max(-4.3, Math.min(4.3, p.x)); p.z = Math.max(-2.8, Math.min(4.8, p.z)); return { p, l: V(s.x, s.y - .03, s.z), fov: tall ? 46 : 36 }; } const fov = tall ? 54 : 40, tn = Math.tan(fov * Math.PI / 360), l = V(0, .92, .05), n = Math.max(1.75 / tn, (tall ? 1.9 : 2.8) / (tn * aspect)); return { p: l.clone().addScaledVector(V(0, .40, .92).normalize(), n), l, fov }; }
+  function step(dt, t) {
+    let near = false; for (const k in A) { const a = A[k], p = a.p; a.t += dt; a.g += (a.gT - a.g) * Math.min(1, dt * 5); a.sad += (a.sadT - a.sad) * Math.min(1, dt * 3);
+      if (a.path && a.path.length) { const g = a.path[0], dx = g.x - p.x, dz = g.z - p.z, d = Math.hypot(dx, dz), s = 1.35 * dt; if (d <= s) { p.x = g.x; p.z = g.z; a.path.shift(); } else { p.x += dx / d * s; p.z += dz / d * s; p.h += wrap(Math.atan2(dx, dz) - p.h) * Math.min(1, dt * 8); } p.walk(1.35); if (!a.path.length) { sit(a); } }
+      if (a.state === "seated" && a.sit < 1) { a.sit = Math.min(1, a.sit + dt / .8); const e = ease(a.sit); p.x = a.from[0] + (a.to[0] - a.from[0]) * e; p.y = a.from[1] + (a.to[1] - a.from[1]) * e; p.z = a.from[2] + (a.to[2] - a.from[2]) * e; p.h = a.from[3] + wrap(a.to[3] - a.from[3]) * e; if (a.sit >= 1 && a.res) { a.res(); a.res = null; } }
+      if (p.x > 3.4) near = true; let y = 0; if (a.want && A[a.want] && a.state === "seated") { const o = A[a.want].p; y = Math.max(-1.25, Math.min(1.25, wrap(Math.atan2(o.x - p.x, o.z - p.z) - p.h))); } a.yaw += (y - a.yaw) * Math.min(1, dt * 4); }
+    H.door.rotation.y += ((near ? -1.3 : 0) - H.door.rotation.y) * Math.min(1, dt * 5); }
+  return S;
+}

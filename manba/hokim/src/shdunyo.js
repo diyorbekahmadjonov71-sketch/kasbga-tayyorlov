@@ -12,7 +12,9 @@ export { QUALITY, KIND };
 
 export async function createWorld({ scene, renderer, q = QUALITY.high, packs, on = {} }) {
   const S = await createShahar({ scene, renderer, map: packs.map, pack: packs.tex, q }), M = S.M, env = S.env, hi = q.hi, glow = S.furn.glow, soft = S.furn.soft, W = { S, M, env, q, THREE };
-  const pat = createPatrolCar(scene, await openPatrol(packs.patrol), env, { hi, glow, soft }); W.patrol = pat;
+  const PC = await openPatrol(packs.patrol), pat = createPatrolCar(scene, PC, env, { hi, glow, soft }); W.patrol = pat;
+  // the second crew: stands where the game puts it
+  const mate = (W.mate = createPatrolCar(scene, PC, env, { hi, glow, soft, plate: "01 117 YPX", cabin: false })), mateP = (W.mateAt = { on: false, x: 0, y: 0, z: 0, h: 0, pitch: 0, roll: 0, sus: [0, 0, 0, 0], steer: .35, spin: 0, brk: 1, u: 0, L: 4.92, W: 1.85, v: 0 }); mate.group.visible = false;
   const ground = (W.ground = createGround(S)), drive = (W.drive = createDrive(S, ground));
   const traffic = (W.traffic = createTraffic(M, S.signals, { max: q.name === "high" ? 64 : q.name === "mid" ? 42 : 26, ring: [130, Math.min(340, q.view * .8)], on })); W.cars = null; W.people = null;
   W.extraCars = []; // cars of the current scene: drawn, but not part of the traffic
@@ -20,10 +22,10 @@ export async function createWorld({ scene, renderer, q = QUALITY.high, packs, on
   const plObs = [{ x: 0, z: 0, r: 1.15, v: 0, vx: 0, vz: 0 }, { x: 0, z: 0, r: 1.15, v: 0, vx: 0, vz: 0 }, { x: 0, z: 0, r: 1.15, v: 0, vx: 0, vz: 0 }]; traffic.obst.push(...plObs); W.plObs = plObs;
   W.walkers = createWalkers(M, S.signals, traffic, { max: q.name === "high" ? 40 : q.name === "mid" ? 26 : 13, make: null });
   /** cars and people may come later than the city itself */
-  W.addModels = async (P) => { if (P.cars) { W.cars = createCars(scene, await openCars(P.cars), env, { hi, glow, soft, shadow: hi, max: q.name === "high" ? 40 : 24 }); } if (P.people) { W.people = createPeople(scene, await openPeople(P.people), env, { hi, shadow: hi, max: q.name === "high" ? 46 : 26, R: q.name === "high" ? 170 : 110 }); const w = createWalkers(M, S.signals, traffic, { max: W.walkers.max, make: (p) => { const r = Math.random(), t = p.type === "bola" || p.type === "opa" ? [1, 1, 1] : [[1, 1, 1], [.72, .78, .9], [.95, .8, .7], [.7, .85, .75], [.85, .72, .8], [.6, .6, .65]][Math.floor(r * 6)]; return new W.people.Odam(p.type, { x: p.x, y: .15, z: p.z, h: p.h, tint: t, k: .96 + Math.random() * .08 }); } }); W.walkers = w; } };
+  W.addModels = async (P) => { if (P.cars) { W.cars = createCars(scene, await openCars(P.cars), env, { hi, glow, soft, shadow: hi, max: q.name === "high" ? 40 : 24 }); } if (P.people) { const PD = await openPeople(P.people); W.people = createPeople(scene, PD, env, { hi, shadow: hi, max: q.name === "high" ? 46 : 26, R: q.name === "high" ? 170 : 110 }); W.people.data = PD; const w = createWalkers(M, S.signals, traffic, { max: W.walkers.max, make: (p) => { const r = Math.random(), t = p.type === "bola" || p.type === "qizcha" || p.type === "opa" ? [1, 1, 1] : [[1, 1, 1], [.72, .78, .9], [.95, .8, .7], [.7, .85, .75], [.85, .72, .8], [.6, .6, .65]][Math.floor(r * 6)]; return new W.people.Odam(p.type, { x: p.x, y: .15, z: p.z, h: p.h, tint: t, k: .96 + Math.random() * .08 }); } }); W.walkers = w; } };
   W.setTime = (h) => { env.set(h); scene.environmentIntensity = (hi ? .55 : 0) * Math.max(.12, 1 - env.night.value * .85) * (1 - env.dusk * .3); renderer.toneMappingExposure = .82 + env.night.value * .35; W.hour = h; };
   // where posts stand, for the physics
-  { const g = new Map(), K = 16, k = (x, z) => Math.floor(x / K) + ":" + Math.floor(z / K), add = (x, z, r) => { const q = k(x, z); if (!g.has(q)) g.set(q, []); g.get(q).push([x, z, r]); }; for (let i = 0; i < S.spots.length; i += 2) add(S.spots[i], S.spots[i + 1], .16); for (const p of S.solids || []) add(...p); const none = []; S.posts = (x, z) => { const a = Math.floor(x / K), b = Math.floor(z / K), l = []; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const q = g.get(a + i + ":" + (b + j)); if (q) l.push(...q); } return l.length ? l : none; }; }
+  { const g = new Map(), K = 16, k = (x, z) => Math.floor(x / K) + ":" + Math.floor(z / K), add = (x, z, r) => { const q = k(x, z); if (!g.has(q)) g.set(q, []); g.get(q).push([x, z, r]); }; for (let i = 0; i < S.spots.length; i += 2) add(S.spots[i], S.spots[i + 1], .16); W.addSolids = (l) => { for (const p of l) add(...p); }; const none = []; S.posts = (x, z) => { const a = Math.floor(x / K), b = Math.floor(z / K), l = []; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const q = g.get(a + i + ":" + (b + j)); if (q) l.push(...q); } return l.length ? l : none; }; }
   let fdt = 0;
   /** one moment of the game: inp = what the player presses (null while he is on foot) */
   W.step = (dt, T, inp) => {
@@ -32,7 +34,9 @@ export async function createWorld({ scene, renderer, q = QUALITY.high, packs, on
     W.walkers.update(dt, T, pv); traffic.update(dt, T, pv); fdt = dt; };
   /** draws everything that moves; call once per frame before rendering */
   const drawn = []; W.draw = (cam, dt, t, T) => {
-    S.stream(cam.position.x, cam.position.z, W.budget ?? 4, Math.sin(drive.h) * Math.min(1, Math.abs(drive.u) / 12), Math.cos(drive.h) * Math.min(1, Math.abs(drive.u) / 12)); S.look(cam, T, t); env.follow(cam); drawn.length = 0; for (const c of traffic.cars) drawn.push(c); for (const c of W.extraCars) drawn.push(c); if (W.cars) W.cars.update(drawn, cam); pat.update(drive, dt, t); if (W.people) W.people.update(dt, cam); };
+    S.stream(cam.position.x, cam.position.z, W.budget ?? 4, Math.sin(drive.h) * Math.min(1, Math.abs(drive.u) / 12), Math.cos(drive.h) * Math.min(1, Math.abs(drive.u) / 12)); S.look(cam, T, t); env.follow(cam); drawn.length = 0; for (const c of traffic.cars) drawn.push(c); for (const c of W.extraCars) drawn.push(c); if (W.cars) W.cars.update(drawn, cam); if (W.people) W.people.update(dt, cam); };
+  /** patrol cars take their places; before the camera is set */
+  W.pose = (dt, t) => { pat.update(drive, dt, t); mate.group.visible = mateP.on; if (mateP.on) { mate.siren = true; mate.update(mateP, dt, t + .3); } };
   W.pv = pv; return W;
 }
 /** the camera behind the car: heavy, a little late, wider at speed; never inside a house */

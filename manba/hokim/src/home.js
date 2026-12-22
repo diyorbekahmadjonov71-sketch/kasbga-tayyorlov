@@ -278,7 +278,7 @@ export function createHome(W, opts = {}){
     renderer.render(scene, camera);
   }
   return {
-    setStyle, tvCall, setTablet: on => { tab.visible = !!on; },
+    door: doorPivot, glow: tvGlow, setStyle, tvCall, setTablet: on => { tab.visible = !!on; },
     scene, camera, seats: HOME_SEATS, render, setActor, setStanding, clear, enter, leave, freeSeat, has: id => !!actors[id] && actors[id].state !== "leaving",
     anchor, talk, mood, lookAll, shot, shotKey: () => shotKey,
     leaveGuests: () => Promise.all(Object.values(actors).filter(a => a.seat === "mehmon").map(a => leave(a.id))),
