@@ -9,7 +9,7 @@ Foydalanuvchi bilan o'zbek tilida (lotin yozuvida) gaplashing.
 - `docs/` — tayyor sayt: `index.html` (Bilga platformasi), `oyinlar/` (Kasb sinovi o'yinlari). Bu yig'ilgan natija, qo'lda tahrirlanmaydi.
 - `manba/bilga/` — Bilga platformasi manbasi (`src/`, `i18n/`, `test/`, `build.py`).
 - `manba/kasb-sinovi/` — Kasb sinovi menyusi va 2D kasb sinovlari (`src.html`, `d1.js`–`d3.js`, `engine.js`, `sc.js`, `scenes.js`). `kasb-sinovi.html` shulardan yig'iladi, uni qo'lda tahrirlamang.
-- `manba/hokim/` — 3D o'yinlar: hokim, vazir, chegarachi (`build.mjs`) va taksi haydovchisi (`build-taksi.mjs`; manbasi `src/taksi.js`, `tkcity.js`, `tkcar.js`, `tkdata.js`), YPX xodimi (`build-ypx.mjs`; `src/ypx.js`, `ypxdata.js`, `ypxhome.js` va haqiqiy Toshkent shahri `src/sh*.js`; rasm va modellari `assets/shahar/`, tushuntirish `HOLAT.md` da). Taksining shahri (`tkgrid.js`, `tktraffic.js`, `tkcity.js`, `tkcar.js`) hozircha alohida, keyin YPX shahriga ko'chiriladi.
+- `manba/hokim/` — 3D o'yinlar: hokim, vazir, chegarachi (`build.mjs`) YPX xodimi (`build-ypx.mjs`; `src/ypx.js`, `ypxdata.js`, `ypxhome.js` va haqiqiy Toshkent shahri `src/sh*.js`; rasm va modellari `assets/shahar/`, tushuntirish `HOLAT.md` da) va taksi haydovchisi (`build-taksi.mjs`; `src/taksi.js`, `taksidata.js`, Cobalt mashinasi `shtaksi.js`; shahri YPX bilan umumiy).
 - `server/` — Bilga serveri (yig'ilgan).
 
 ## Yig'ish va tekshirish
@@ -17,12 +17,11 @@ Foydalanuvchi bilan o'zbek tilida (lotin yozuvida) gaplashing.
 - Hammasini yig'ish: `./build.sh` (Bilga, Kasb sinovi, 3D o'yinlar, keyin `docs/` yangilanadi).
 - Faqat Bilga: `python3 manba/bilga/build.py docs server`.
 - Faqat Kasb sinovi menyusi: `python3 manba/kasb-sinovi/build.py`, keyin `cp manba/kasb-sinovi/kasb-sinovi.html docs/oyinlar/index.html`.
-- Faqat taksi o'yini: `cd manba/hokim && npm install && node build-taksi.mjs`, keyin `cp dist/taksi.js ../../docs/oyinlar/taksi.js`.
+- Faqat taksi o'yini: `cd manba/hokim && npm install && node build-taksi.mjs`, keyin `cp dist/taksi.js dist/shahar-*.js ../../docs/oyinlar/`.
 - Faqat YPX o'yini: `cd manba/hokim && npm install && node build-ypx.mjs`, keyin `cp dist/ypx.js dist/shahar-*.js ../../docs/oyinlar/`.
 - Bilga testlari (Playwright, Chrome): saytni `python3 -m http.server 8766` bilan oching, so'ng `manba/bilga/test/*.py`; mantiq testlari `node manba/bilga/test/tiers-core.cjs`, server testi `node manba/bilga/test/server-test.mjs`.
 - 3D o'yinlarni sinash sahifalari `manba/hokim/test/pages/` da: ularni `manba/hokim/dist/` ga ko'chirib, o'sha yerda `python3 -m http.server 8777` ni oching.
-- Taksi o'yini testlari: `manba/hokim/test/tk/t2.py` (buyurtma, jarima, yoqilg'i, kun yakuni), `car.py`, `walk.py`.
-- Shahar harakati testi (brauzersiz): `cd manba/hokim && node test/tk/harakat.mjs 30`: to'qnashuv, piyodaning binoga kirishi, avtobusning yo'nalishdan chiqishi 0 bo'lishi kerak.
+- Taksi o'yini testlari (`tk.html` ni `dist/` ga ko'chiring): `manba/hokim/test/tk/hafta.py` (butun hafta), `qoida.py` (yoqilg'i, haydash, kamera jarimasi), `korinish.py` (ekran rasmlari: tashqari, kabina, telefon, tun).
 - YPX testlari: `manba/hokim/test/yp/hafta.py` (butun hafta), `tugma.py` (klaviatura va telefon tugmalari), `qadam.py` (bitta sahna), `uy.py` (uydagi kechqurun), `node test/yp/harakat2.mjs 40` (harakat: to'qnashuv 0 bo'lishi kerak); batafsil `HOLAT.md` da.
 
 ## Kod qoidalari
@@ -38,7 +37,7 @@ Foydalanuvchi bilan o'zbek tilida (lotin yozuvida) gaplashing.
 3. Dastur necha hafta davom etishi yozilmaydi. Tashqi vakansiyalarda maosh ko'rsatilmaydi.
 4. BILGA: Believe, Identify, Learn, Grow, Achieve. Shior: «Sinovdan — tanlovga».
 5. O'yinlarda real amaldorlarning ismi ishlatilmaydi.
-6. Jarima, tarif, narx va statistika faqat manbasi va sanasi bilan beriladi; taxminiy raqam «taxminiy» deb yoziladi. Taksi o'yinining raqamlari manbalari bilan `manba/hokim/src/tkdata.js` da va o'yindagi «Qoidalar» oynasida.
+6. Jarima, tarif, narx va statistika faqat manbasi va sanasi bilan beriladi; taxminiy raqam «taxminiy» deb yoziladi. Taksi o'yinining raqamlari manbalari bilan `manba/hokim/src/taksidata.js` da va o'yindagi «Qoidalar» oynasida.
 7. Foydalanuvchi so'ramagan bo'lim, ustun yoki element qo'shilmaydi. Taklif bo'lsa, chatda aytiladi.
 8. Ish beruvchilar sahifasidagi Bilga jamoasi emaili hali yo'q (`BILGA_EMAIL` bo'sh). Foydalanuvchi bergandan keyin qo'yiladi.
 9. O'yinlar uch tilda bo'ladi: o'zbek (lotin, asosiy), rus va ingliz. Til tanlovi Bilga bilan bir xil kalitda saqlanadi (`localStorage` dagi `bilga-lang`: `uz`, `ru`, `en`), shuning uchun Bilga'dan ochilgan o'yin o'sha tilda boshlanadi.
@@ -49,11 +48,11 @@ Foydalanuvchi bilan o'zbek tilida (lotin yozuvida) gaplashing.
 
 - Ishni boshlashdan oldin `git pull`.
 - 1-akkaunt: Bilga (`manba/bilga`). 2-akkaunt: o'yinlar (`manba/hokim`, `manba/kasb-sinovi`). Boshqa qismga tegish kerak bo'lsa, avval foydalanuvchi bilan kelishiladi.
-- Istisno (foydalanuvchi qarori, 2026-12-22): taksi o'yinini haqiqiy Toshkent shahriga ko'chirishni 1-akkaunt qiladi (branch `oyin/taksi-toshkent`). U tugaguncha 2-akkaunt taksi fayllariga tegmaydi.
+- Istisno (foydalanuvchi qarori, 2026-12-22): taksi o'yinini haqiqiy Toshkent shahriga 1-akkaunt ko'chirdi (branch `oyin/taksi-toshkent`, 9-pull request). U `main` ga qo'shilguncha 2-akkaunt taksi fayllariga (`taksi.js`, `taksidata.js`, `shtaksi.js`, `build-taksi.mjs`, `test/tk/`) tegmaydi. `shdunyo.js` ga qo'shilgan `car` va `patrol: false` sozlamalari YPX'ni o'zgartirmaydi.
 - Har bir ish alohida branch'da (`bilga/...` yoki `oyin/...`), tugagach `main` ga pull request.
 - Ikkala branch ham `docs/` ni o'zgartirgan bo'lsa, birlashtirishda ziddiyat chiqadi: `main` da `./build.sh` ni qayta ishga tushirib, natijani commit qiling.
 - Muhim qaror yoki yangi qoida chiqsa, shu faylga yozing, aks holda ikkinchi akkaunt uni bilmaydi.
 
 ## Ko'rib chiqish uchun artefaktlar
 
-Claude'dagi «Bilga platformasi» va «Kasb sinovi» artefaktlari 1-akkauntga tegishli va ularni faqat shu akkaunt yangilaydi: `main` dan yig'ilgan fayllarni yuklaydi. YPX o'yini uchun `oyinlar/ypx.js` bilan birga `oyinlar/shahar-*.js` fayllarining hammasi yuklanadi, aks holda o'yin ochilmaydi. Artefaktdagi `oyinlar/index.html` shriftlarni Google Fonts'dan oladi, repodagi versiya esa `docs/oyinlar/fonts/` dan; farqi faqat `<head>` dagi shrift qatorlarida.
+Claude'dagi «Bilga platformasi» va «Kasb sinovi» artefaktlari 1-akkauntga tegishli va ularni faqat shu akkaunt yangilaydi: `main` dan yig'ilgan fayllarni yuklaydi. YPX va taksi o'yinlari uchun `oyinlar/ypx.js`, `oyinlar/taksi.js` bilan birga `oyinlar/shahar-*.js` fayllarining hammasi yuklanadi, aks holda o'yin ochilmaydi. Artefaktdagi `oyinlar/index.html` shriftlarni Google Fonts'dan oladi, repodagi versiya esa `docs/oyinlar/fonts/` dan; farqi faqat `<head>` dagi shrift qatorlarida.
