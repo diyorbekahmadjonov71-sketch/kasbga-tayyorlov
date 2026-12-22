@@ -114,7 +114,9 @@ const profileView = (c, pr, own, top) => {
    <h2 style="margin-top:30px">Ochiq keyslar</h2>${pr.cases.length ? `<div class="scroll"><table><thead><tr><th>Keys</th><th>Natija</th></tr></thead><tbody>${pr.cases.map(x => `<tr><td>${own ? `<a href="#/keys/${x.id}">${esc(x.t)}</a>` : esc(x.t)}</td><td>${x.score != null ? x.score + "%" : "Jarayonda"}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">${own ? `<a href="#/keyslar">Keyslar</a> bilan mashq qiling.` : "Yo'q."}</p>`}
    ${own ? `<h2 style="margin-top:30px">Kasb o'yinlari</h2>${gr.length ? `<div class="scroll"><table><thead><tr><th>O'yin</th><th>Eng yaxshi ball</th><th>Yulduz</th></tr></thead><tbody>${gr.map(x => `<tr><td>${esc(x.g.n)}</td><td>${esc(x.b.sc)}</td><td>${"★".repeat(+x.b.st || 0)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Bu brauzerda hali o'yin yakunlanmagan. <a href="#/oyinlar">O'yinlar</a></p>`}` : ""}</div>
  </div></section></div>`; };
-V.profil = async () => { if (need("student")) return ""; const pr = await api("profile"); return profileView(ME, pr, true); };
+V.profil = async () => { if (need("student")) return ""; const [pr, rec] = await Promise.all([api("profile"), api("recommend")]);
+ return profileView(ME, pr, true) + `<section class="band noprint" style="background:var(--mist)"><div class="wrap"><div class="sec-h"><div><h2 style="margin:0">Menga mos dasturlar</h2><p class="muted" style="margin:6px 0 0">Yo'nalishingiz, qiziqishlaringiz, kursingiz va viloyatingizga qarab saralangan.</p></div>${rec.length > 3 ? `<a class="btn" href="#/tavsiya">Hammasi</a>` : ""}</div>
+  <div class="firms">${rec.slice(0, 3).map(recCard).join("") || `<div class="empty">Hozircha e'lon qilingan dastur yo'q.</div>`}</div></div></section>`; };
 V.talaba = async id => { if (need(["firm", "admin"])) return ""; const r = await api("studentProfile", { id }); return profileView(r.card, r.profile, false, `<div class="pdbar noprint"><a class="crumb" href="${ME.role === "firm" ? "#/boshqaruv/nomzodlar" : "#/admin/foydalanuvchilar"}">Nomzodlarga qaytish</a></div>`); };
 
 // ---------- everyone: notifications, settings ----------

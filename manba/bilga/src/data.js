@@ -460,4 +460,12 @@ const ADS_DEMO = [
  { id: "ad_s1", n: "Namuna o'quv markazi", city: "Toshkent", creds: ["acca_bt", "dipifr"], text: "Bu yerda ACCA va DipIFR'ga tayyorlaydigan o'quv markazining e'loni turadi.", url: "" },
  { id: "ad_s2", n: "Namuna til markazi", city: "Samarqand", creds: ["ielts"], text: "Bu yerda IELTS'ga tayyorlaydigan til markazining e'loni turadi.", url: "" }
 ];
-if (typeof module !== "undefined") module.exports = { CREDS, ADS_DEMO, TIERS, RULES, EXAMS, TIER_PROGS, FIELDS, GAMES, SOON, CASES, REGIONS, UNIS, MAJORS, COURSES, LEVELS, BADGES, COLORS, MOTIV, DEMO_FIRMS, SEED_JOBS };
+// Online programmes that firms run themselves, outside Bilga. Each row is taken from the firm's own page
+// (campus.epam.com, December 2026); people apply there. Duration is left out on purpose.
+const EXTP_CHECKED = "dekabr 2026";
+const EXTP = [
+ { id: "x_epam_qa", firm: "EPAM", color: "#2a6ef4", field: "it", t: "Software Functional Testing", lvl: "Boshlang'ich", start: "Istalgan vaqtda", fmt: "Onlayn, o'z sur'atingizda, bepul, ingliz tilida (B1 va yuqori)", who: "O'zbekiston fuqarolari va doimiy yashovchilar, 18 yoshdan: bitiruvchi kurs talabalari, bitiruvchilar, kasbini o'zgartirayotganlar.", url: "https://campus.epam.com/en/training/5487" },
+ { id: "x_epam_qalab", firm: "EPAM", color: "#2a6ef4", field: "it", t: "Software Functional Testing Internship at EPAM Lab", lvl: "Amaliyot", start: "Istalgan vaqtda", fmt: "Onlayn, bepul, ingliz tilida (B1 va yuqori)", who: "O'zbekiston fuqarolari va doimiy yashovchilar, 18 yoshdan; dasturiy ta'minotni test qilish asoslarini biladiganlar.", note: "Ro'yxatdan o'tgach, ingliz tili va texnik testni 5 kun ichida topshirish kerak.", url: "https://campus.epam.com/en/training/5491" },
+ { id: "x_epam_net", firm: "EPAM", color: "#2a6ef4", field: "it", t: ".NET Development", lvl: "Boshlang'ich", start: "2027-yil yanvar", fmt: "Onlayn, murabbiy bilan, bepul, ingliz tilida (B1 va yuqori)", who: "O'zbekiston fuqarolari va doimiy yashovchilar, 18 yoshdan; .NET va Git'ni biladiganlar.", note: "Ingliz tili testi va texnik sinov 11-yanvargacha. Sana o'zgarishi mumkin.", url: "https://campus.epam.com/en/training/5944" }
+];
+if (typeof module !== "undefined") module.exports = { EXTP, EXTP_CHECKED, CREDS, ADS_DEMO, TIERS, RULES, EXAMS, TIER_PROGS, FIELDS, GAMES, SOON, CASES, REGIONS, UNIS, MAJORS, COURSES, LEVELS, BADGES, COLORS, MOTIV, DEMO_FIRMS, SEED_JOBS };
