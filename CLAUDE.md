@@ -23,6 +23,7 @@ Foydalanuvchi bilan o'zbek tilida (lotin yozuvida) gaplashing.
 - 3D o'yinlarni sinash sahifalari `manba/hokim/test/pages/` da: ularni `manba/hokim/dist/` ga ko'chirib, o'sha yerda `python3 -m http.server 8777` ni oching.
 - Taksi o'yini testlari: `manba/hokim/test/tk/t2.py` (buyurtma, jarima, yoqilg'i, kun yakuni), `car.py`, `walk.py`.
 - Shahar harakati testi (brauzersiz): `cd manba/hokim && node test/tk/harakat.mjs 30`: to'qnashuv, piyodaning binoga kirishi, avtobusning yo'nalishdan chiqishi 0 bo'lishi kerak.
+- Hokim o'yini harakati: `node test/hokim/yol.mjs` (yo'l topish) va `python3 test/hokim/avtobus.py 14` (avtobus sayohatlari, piyodalar): hamma xato 0 bo'lishi kerak.
 - YPX testlari: `manba/hokim/test/yp/hafta.py` (butun hafta), `sahna.py` (bitta sahna), `tugma.py` (klaviatura va telefon tugmalari).
 
 ## Kod qoidalari

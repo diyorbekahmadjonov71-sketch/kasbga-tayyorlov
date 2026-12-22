@@ -17,7 +17,7 @@ Holat: 2026-yil 22-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar di
 | YPX xodimi (`ypx`) | 3D, «5 kunlik smena», uch tilda | `ypx.js`, `ypxdata.js`, `tkgrid.js`, `tktraffic.js`, `tkui.css`; shahar va mashina taksi bilan umumiy |
 | Ta'lim vaziri, O'qituvchi, Shifokor, Soliq inspektori, Bank kredit mutaxassisi, Tadbirkor | 2D: hujjat va vaziyat bo'yicha vazifalar | `manba/kasb-sinovi`: vazifalar `d1.js`–`d3.js` (`PROFS`), sahnalar `scenes.js`, `sc.js`, dvigatel `engine.js`, sahifa `src.html` |
 
-Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yxatdan olib tashlandi, boshqa yangi kasb qo'shilmaydi. Keyingi ish: hokim o'yinidagi avtobus va piyodalarni tuzatish, so'ng qolgan 2D kasblarni bittadan 3D qilish (har biri alohida branch va pull request).
+Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yxatdan olib tashlandi, boshqa yangi kasb qo'shilmaydi. Hokim o'yinidagi avtobus, piyoda va chorrahalar tuzatildi (`world.js`: `lineBus`, `takeBus`; hokim minadigan avtobus oddiy shahar avtobusi, o'z yo'lagida va qizil chiroqqa qarab yuradi, yo'lda vaqt tezlashadi). Keyingi ish: qolgan 2D kasblarni bittadan 3D qilish, birinchisi Shifokor (har biri alohida branch va pull request).
 
 3D fayllarning hammasi `manba/hokim/src/` da.
 
