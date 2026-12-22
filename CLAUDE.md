@@ -43,8 +43,9 @@ Foydalanuvchi bilan o'zbek tilida (lotin yozuvida) gaplashing.
 8. Ish beruvchilar sahifasidagi Bilga jamoasi emaili hali yo'q (`BILGA_EMAIL` bo'sh). Foydalanuvchi bergandan keyin qo'yiladi.
 9. O'yinlar uch tilda bo'ladi: o'zbek (lotin, asosiy), rus va ingliz. Til tanlovi Bilga bilan bir xil kalitda saqlanadi (`localStorage` dagi `bilga-lang`: `uz`, `ru`, `en`), shuning uchun Bilga'dan ochilgan o'yin o'sha tilda boshlanadi.
 10. O'yinlarda odamlar bino ichidan o'tmaydi, avtobus faqat o'z yo'nalishida yuradi va mahalla ko'chalariga kirmaydi, mashinalar bir-birining ichidan o'tmaydi.
-11. Forage va shunga o'xshash platformalarning dasturlari ko'chirilmaydi va loyihaga aralashtirilmaydi. «Dasturlar» sahifasidagi «Firmalarning o'z onlayn dasturlari» (`EXTP`, `manba/bilga/src/data.js`) faqat firmaning o'z sahifasidan olinadi, havolasi va tekshirilgan oyi bilan; ariza firma saytida bo'ladi.
+11. Bilga boshqa platforma va firmalarning dasturlarini ko'rsatmaydi va reklama qilmaydi (Forage, EPAM va shunga o'xshashlar), ulardan nusxa ham olinmaydi.
 12. Bilga menyusidagi «Dashboard» bosh sahifani ochadi (logotip bilan bir xil). «Menga mos» menyuda yo'q: u talabaning shaxsiy profilida turadi.
+13. Bilga modeli. Explorer dasturlarini Bilga o'zi tuzadi: har biri 5–6 topshiriqli, yoshlarga kasbni o'rgatadi. Pro bosqichiga imtihon orqali o'tiladi: imtihon topshiriqlari Bilga shartnoma tuzgan firmalardan olinadi, javoblarni AI tekshirib aniqlik foizini chiqaradi va shu foiz bo'yicha Pro'ga o'tkaziladi.
 
 ## Ikki akkaunt bilan ishlash tartibi
 

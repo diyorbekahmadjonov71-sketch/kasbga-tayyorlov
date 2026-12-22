@@ -293,19 +293,5 @@ Taksi haydovchisi|Таксист|Taxi driver
 5 kunlik ish haftasi: 3D shahar, yo'lovchi va taom yetkazish, haqiqiy tarif, yoqilg'i va jarimalar.|Рабочая неделя из 5 дней: 3D-город, пассажиры и доставка еды, реальный тариф, топливо и штрафы.|A 5-day working week: a 3D city, passengers and food delivery, the real fare, fuel and fines.
 YPX xodimi|Инспектор ДПС|Traffic police officer
 5 kunlik smena: 3D shaharda patrul, qochgan haydovchini quvish, YTH va chorrahani tartibga solish, haqiqiy jarimalar.|Смена из 5 дней: патруль в 3D-городе, погоня за нарушителем, ДТП и регулировка перекрёстка, реальные штрафы.|A 5-day shift: patrolling a 3D city, chasing a fleeing driver, handling crashes and directing traffic at a junction, real fines.
-Firma saytida|На сайте компании|On the company's site
-Firmalarning o'z onlayn dasturlari|Онлайн-программы самих компаний|Companies' own online programmes
-Bu dasturlarni firmalarning o'zi o'tkazadi: ariza, tanlov va o'qish firma saytida. Ma'lumot firma sahifasidan olingan ({0}).|Эти программы проводят сами компании: заявка, отбор и обучение проходят на сайте компании. Сведения взяты со страницы компании ({0}).|These programmes are run by the companies themselves: you apply, are selected and study on the company's site. The details are taken from the company's page ({0}).
-dekabr 2026|декабрь 2026|December 2026
-Bilga'dagi firma dasturlari tez orada shu yerda chiqadi.|Программы компаний на Bilga скоро появятся здесь.|Company programmes on Bilga will appear here soon.
 Yo'nalishingiz, qiziqishlaringiz, kursingiz va viloyatingizga qarab saralangan.|Подобрано по вашему направлению, интересам, курсу и региону.|Picked for your major, interests, year of study and region.
-Istalgan vaqtda|В любое время|Any time
-2027-yil yanvar|Январь 2027|January 2027
-Onlayn, o'z sur'atingizda, bepul, ingliz tilida (B1 va yuqori)|Онлайн, в своём темпе, бесплатно, на английском (B1 и выше)|Online, at your own pace, free, in English (B1 or higher)
-Onlayn, bepul, ingliz tilida (B1 va yuqori)|Онлайн, бесплатно, на английском (B1 и выше)|Online, free, in English (B1 or higher)
-Onlayn, murabbiy bilan, bepul, ingliz tilida (B1 va yuqori)|Онлайн, с наставником, бесплатно, на английском (B1 и выше)|Online, with a trainer, free, in English (B1 or higher)
-O'zbekiston fuqarolari va doimiy yashovchilar, 18 yoshdan: bitiruvchi kurs talabalari, bitiruvchilar, kasbini o'zgartirayotganlar.|Граждане и постоянные жители Узбекистана от 18 лет: студенты выпускного курса, выпускники и те, кто меняет профессию.|Citizens and permanent residents of Uzbekistan aged 18 and over: final-year students, graduates and career changers.
-O'zbekiston fuqarolari va doimiy yashovchilar, 18 yoshdan; dasturiy ta'minotni test qilish asoslarini biladiganlar.|Граждане и постоянные жители Узбекистана от 18 лет, знающие основы тестирования ПО.|Citizens and permanent residents of Uzbekistan aged 18 and over who know the basics of software testing.
-O'zbekiston fuqarolari va doimiy yashovchilar, 18 yoshdan; .NET va Git'ni biladiganlar.|Граждане и постоянные жители Узбекистана от 18 лет, знающие .NET и Git.|Citizens and permanent residents of Uzbekistan aged 18 and over who know .NET and Git.
-Ro'yxatdan o'tgach, ingliz tili va texnik testni 5 kun ichida topshirish kerak.|После регистрации нужно пройти тест по английскому и технический тест в течение 5 дней.|After registering, you have 5 days to take the English and technical tests.
-Ingliz tili testi va texnik sinov 11-yanvargacha. Sana o'zgarishi mumkin.|Тест по английскому и техническое задание — до 11 января. Сроки могут измениться.|English test and technical assessment by 11 January. Dates may change.
+Amaliyot dasturlari tez orada shu yerda chiqadi.|Программы стажировок скоро появятся здесь.|Internship programmes will appear here soon.

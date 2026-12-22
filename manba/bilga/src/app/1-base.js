@@ -115,12 +115,6 @@ const progCard = (p, f, extra) => { const fl = FB(p.field);
  return `<a class="pc" href="#/dastur/${p.id}" style="--c:${fl.c};--fc:${esc(f.color)}"><div class="cv">${cover(p.field, p.id)}${badge}</div><span class="flg" aria-hidden="true">${esc(firmInitial(f))}</span>
   <div class="pb"><p class="pf">${esc(f.n)}</p><h3>${esc(p.t)}</h3><span class="tier t-${esc(p.lvl || "explorer")}">${esc((TIERS.find(t => t.id === (p.lvl || "explorer")) || TIERS[0]).n)}</span>
   <ul class="meta"><li>${IC.tag}${esc(fl.n)}</li><li>${IC.lvl}${LVL(p.min)}</li><li>${IC.clock}${p.tasks} ta topshiriq</li></ul>${extra || ""}</div></a>`; };
-// a programme the firm runs itself, outside Bilga: the card opens the firm's own page
-const extCard = x => `<a class="pc" href="${esc(x.url)}" target="_blank" rel="noopener" style="--c:${FB(x.field).c};--fc:${esc(x.color)}"><div class="cv">${cover(x.field, x.id)}<span class="nb">Firma saytida</span></div><span class="flg" aria-hidden="true">${esc(x.firm[0])}</span>
-  <div class="pb"><p class="pf">${esc(x.firm)}</p><h3>${esc(x.t)}</h3>
-  <ul class="meta"><li>${IC.tag}${esc(FB(x.field).n)}</li><li>${IC.lvl}${esc(x.lvl)}</li><li>${IC.clock}${esc(x.start)}</li></ul>
-  <p class="small" style="margin:8px 0 0">${esc(x.fmt)}</p><p class="small muted" style="margin:4px 0 0">${esc(x.who)}</p>${x.note ? `<p class="small" style="margin:6px 0 0">${esc(x.note)}</p>` : ""}</div></a>`;
-const extBlock = h => `<${h} style="margin:0">Firmalarning o'z onlayn dasturlari</${h}><p class="muted" style="margin:6px 0 16px">Bu dasturlarni firmalarning o'zi o'tkazadi: ariza, tanlov va o'qish firma saytida. Ma'lumot firma sahifasidan olingan (${esc(EXTP_CHECKED)}).</p><div class="pgrid">${EXTP.map(extCard).join("")}</div>`;
 const firmInitial = f => (f.n || "?").replace(/^[^A-Za-zА-Яа-яʻʼ]+/, "")[0] || "?";
 const firmCard = f => `<a class="fcard" href="#/firma/${f.id}"><span class="flg" style="--fc:${esc(f.color)}" aria-hidden="true">${esc(firmInitial(f))}</span><div><h3>${esc(f.n)}</h3><p>${esc(f.kind)}, ${esc(f.region)}</p>${f.programs != null ? `<span class="fcn">${f.programs} ta dastur</span>` : ""}</div></a>`;
 const caseRow = c => { const f = FB(c.f); return `<a class="cs" href="#/keys/${c.id}" style="--c:${f.c}"><div><span class="tab">${esc(f.n)}</span><h3>${esc(c.t)}</h3><p>${esc(c.sum)}</p></div><div class="pills"><span class="pill">${esc(c.lvl)}</span><span class="pill">${esc(c.time)}</span><span class="pill">${c.tasks.length} ta topshiriq</span></div></a>`; };
