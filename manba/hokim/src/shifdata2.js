@@ -90,7 +90,7 @@ export const DAYS = [
   { h: 8.4, t: ["Nafas", "Дыхание", "Breath"], note: ["Sovuq kunlar: yo'talganlar ko'p. Muolaja xonasi ham band.", "Холодные дни: много кашляющих. Процедурная тоже занята.", "Cold days: many people are coughing. The treatment room is busy too."], ev: ["zotiljam", "vazn", "shok", "varaqa"] },
   { h: 8.5, t: ["Bir daqiqa", "Одна минута", "One minute"], note: ["Haftaning oxirgi kuni. Yaxshi shifokor hech qachon bo'shashmaydi.", "Последний день недели. Хороший врач никогда не расслабляется.", "The last day of the week. A good doctor never lets his guard down."], ev: ["kamqon", "reanim", "isgazi", "rahmat"] },
 ];
-export const METERS = [["s", ["Bemorlar sog'lig'i", "Здоровье пациентов", "Patients' health"]], ["i", ["Ishonch", "Доверие", "Trust"]], ["p", ["Qoidalar", "Правила", "Standards"]], ["e", ["Quvvat", "Силы", "Energy"]]];
+export const METERS = [["s", ["Bemorlar sog'lig'i", "Здоровье пациентов", "Patients' health"], ["Salomatlik", "Здоровье", "Health"]], ["i", ["Ishonch", "Доверие", "Trust"]], ["p", ["Qoidalar", "Правила", "Standards"]], ["e", ["Quvvat", "Силы", "Energy"]]];
 /** the instruments: minutes each takes */
 export const EXAM = {
   bp: { n: ["Qon bosimi", "Давление", "Blood pressure"], m: 3 }, aus: { n: ["O'pkani tinglash", "Послушать лёгкие", "Listen to lungs"], m: 3 }, temp: { n: ["Harorat", "Температура", "Temperature"], m: 1 }, spo2: { n: ["Kislorod va puls", "Кислород и пульс", "Oxygen and pulse"], m: 1 }, glu: { n: ["Qondagi qand", "Сахар в крови", "Blood sugar"], m: 2 }, ecg: { n: ["EKG", "ЭКГ", "ECG"], m: 5 }, thr: { n: ["Tomoq", "Горло", "Throat"], m: 1 }, hb: { n: ["Gemoglobin", "Гемоглобин", "Haemoglobin"], m: 2 }, upt: { n: ["Siydik testi", "Тест мочи", "Urine test"], m: 3 },
