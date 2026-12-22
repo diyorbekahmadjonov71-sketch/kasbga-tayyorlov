@@ -44,7 +44,11 @@ def flat(im, k=.75):
 def seam(im):
     """makes the edges meet: the picture is mixed with itself moved by half near its borders"""
     h, w = im.shape[:2]; f = im.astype(np.float32); r = np.roll(np.roll(f, h//2, 0), w//2, 1); x = np.abs(np.linspace(-1, 1, w)); y = np.abs(np.linspace(-1, 1, h)); m = np.maximum(sm(x[None], .72, .98), sm(y[:, None], .72, .98)); return (f*(1-m[..., None])+r*m[..., None]).astype(np.uint8)
-yer = [("asfalt", seam(flat(rd(f"{S}/g2.jpg")))), ("yolak", rd(f"{S}/g1.jpg")), ("maysa", rd(f"{C}/grass_color.jpg")), ("tuproq", rd(f"{C}/ground_color.jpg")), ("bordyur", cv2.resize(rd(f"{C}/curb_color.jpg"), (1024, 1024))), ("plita", rd(f"{C}/sidewalk_color.jpg"))]
+def loess(im):
+    """mossy ground -> the dry, light-brown earth of Tashkent; a little of the green stays as weeds"""
+    f = im.astype(np.float32); l = f @ np.float32([.12, .56, .32]); green = np.clip((f[..., 1]-np.maximum(f[..., 0], f[..., 2]))/45, 0, 1); green = cv2.GaussianBlur(green, (0, 0), 5)
+    l = l-cv2.GaussianBlur(l, (0, 0), 60)+l.mean(); e = np.dstack([l*.80, l*.965, l*1.10])*1.12; w = (sm(green, .72, 1)*.30)[..., None]; return np.clip(e*(1-w)+f*w, 0, 255).astype(np.uint8)
+yer = [("asfalt", seam(flat(rd(f"{S}/g2.jpg")))), ("yolak", rd(f"{S}/g1.jpg")), ("maysa", rd(f"{C}/grass_color.jpg")), ("tuproq", loess(rd(f"{C}/ground_color.jpg"))), ("bordyur", cv2.resize(rd(f"{C}/curb_color.jpg"), (1024, 1024))), ("plita", rd(f"{C}/sidewalk_color.jpg"))]
 print("yer", [(n, save(cv2.resize(a, (512, 512), interpolation=cv2.INTER_AREA), n, 72)) for n, a in yer], [tuple(int(v) for v in a.mean((0, 1))[::-1]) for _, a in yer])
 def rgba(f, z, name, q):
     a = Image.open(f).convert("RGBA"); a = np.array(a); al = a[..., 3]; ys, xs = np.where(al > 40); a = a[ys.min():ys.max()+1, xs.min():xs.max()+1]; print(name, a.shape)

@@ -8,6 +8,7 @@ import { createTraffic, KIND } from "./shharakat.js";
 import { createWalkers } from "./shpiyoda.js";
 import { createGround, createDrive } from "./shfizika.js";
 import { createPatrolCar } from "./shpatrul.js";
+import { createParking } from "./shpark.js";
 export { QUALITY, KIND };
 
 export async function createWorld({ scene, renderer, q = QUALITY.high, packs, on = {} }) {
@@ -26,6 +27,8 @@ export async function createWorld({ scene, renderer, q = QUALITY.high, packs, on
   W.setTime = (h) => { env.set(h); scene.environmentIntensity = (hi ? .55 : 0) * Math.max(.12, 1 - env.night.value * .85) * (1 - env.dusk * .3); renderer.toneMappingExposure = .82 + env.night.value * .35; W.hour = h; };
   // where posts stand, for the physics
   { const g = new Map(), K = 16, k = (x, z) => Math.floor(x / K) + ":" + Math.floor(z / K), add = (x, z, r) => { const q = k(x, z); if (!g.has(q)) g.set(q, []); g.get(q).push([x, z, r]); }; for (let i = 0; i < S.spots.length; i += 2) add(S.spots[i], S.spots[i + 1], .16); W.addSolids = (l) => { for (const p of l) add(...p); }; const none = []; S.posts = (x, z) => { const a = Math.floor(x / K), b = Math.floor(z / K), l = []; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const q = g.get(a + i + ":" + (b + j)); if (q) l.push(...q); } return l.length ? l : none; }; }
+  S.onTile.push({ add: () => { if (S.wallSolid && S.wallSolid.length) W.addSolids(S.wallSolid.splice(0)); } });
+  W.parking = createParking(S, W.addSolids); const PARK = { high: [115, 34], mid: [85, 18], low: [60, 9] }[q.name];
   let fdt = 0;
   /** one moment of the game: inp = what the player presses (null while he is on foot) */
   W.step = (dt, T, inp) => {
@@ -34,7 +37,7 @@ export async function createWorld({ scene, renderer, q = QUALITY.high, packs, on
     W.walkers.update(dt, T, pv); traffic.update(dt, T, pv); fdt = dt; };
   /** draws everything that moves; call once per frame before rendering */
   const drawn = []; W.draw = (cam, dt, t, T) => {
-    S.stream(cam.position.x, cam.position.z, W.budget ?? 4, Math.sin(drive.h) * Math.min(1, Math.abs(drive.u) / 12), Math.cos(drive.h) * Math.min(1, Math.abs(drive.u) / 12)); S.look(cam, T, t); env.follow(cam); drawn.length = 0; for (const c of traffic.cars) drawn.push(c); for (const c of W.extraCars) drawn.push(c); if (W.cars) W.cars.update(drawn, cam); if (W.people) W.people.update(dt, cam); };
+    S.stream(cam.position.x, cam.position.z, W.budget ?? 4, Math.sin(drive.h) * Math.min(1, Math.abs(drive.u) / 12), Math.cos(drive.h) * Math.min(1, Math.abs(drive.u) / 12)); S.look(cam, T, t); env.follow(cam); drawn.length = 0; for (const c of traffic.cars) drawn.push(c); for (const c of W.extraCars) drawn.push(c); for (const c of W.parking.near(cam.position.x, cam.position.z, ...PARK)) drawn.push(c); if (W.cars) W.cars.update(drawn, cam); if (W.people) W.people.update(dt, cam); };
   /** patrol cars take their places; before the camera is set */
   W.pose = (dt, t) => { pat.update(drive, dt, t); mate.group.visible = mateP.on; if (mateP.on) { mate.siren = true; mate.update(mateP, dt, t + .3); } };
   W.pv = pv; return W;

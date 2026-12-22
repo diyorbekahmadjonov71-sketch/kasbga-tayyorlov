@@ -9,6 +9,7 @@ import { loadTextures } from "./shtex.js";
 import { createSky } from "./shosmon.js";
 import { createTrees } from "./shdaraxt.js";
 import { createFurniture } from "./shjihoz.js";
+import { yardWalls } from "./shdevor.js";
 import { prepareJoy, blockJoy, createJoy } from "./shjoy.js";
 
 class Geo { constructor() { this.p = []; this.n = []; this.u = []; this.b = []; this.c = []; this.i = []; } v(x, y, z, nx, ny, nz, u, v, b, c, a) { this.p.push(x, y, z); this.n.push(nx * 127, ny * 127, nz * 127, 0); this.u.push(u, v); this.b.push(b[0], b[1], b[2], b[3]); this.c.push(c.r * 255, c.g * 255, c.b * 255, a); return this.p.length / 3 - 1; } get k() { return this.p.length / 3; } }
@@ -50,6 +51,7 @@ export async function createShahar({ scene, renderer, map, pack, q = QUALITY.hig
     const seg = []; for (const l of lanes) if (l.type === 2 || l.type === 3) for (let i = 2; i < l.p.length; i += 2) seg.push(ox + l.p[i - 2], oz + l.p[i - 1], ox + l.p[i], oz + l.p[i + 1], l.w / 2);
     const street = (x, z, nx, nz, main) => { let d = 99; if (!main) for (let i = 0; i < seg.length; i += 5) { const vx = seg[i + 2] - seg[i], vz = seg[i + 3] - seg[i + 1], L = vx * vx + vz * vz || 1; let q = ((x - seg[i]) * vx + (z - seg[i + 1]) * vz) / L; q = q < 0 ? 0 : q > 1 ? 1 : q; const px = seg[i] + vx * q - x, pz = seg[i + 1] + vz * q - z, dd = Math.hypot(px, pz); if (dd - seg[i + 4] < d && (px * nx + pz * nz) / (dd || 1) > .45) d = dd - seg[i + 4]; } const e = M.near(x, z, main ? 42 : 22, (f) => !f.prof); if (e) { const o = M.at(e.e, e.s), px = o.x - x, pz = o.z - z, dd = Math.hypot(px, pz) || 1; if ((px * nx + pz * nz) / dd > (main ? .8 : .45)) d = Math.min(d, e.d - e.e.w / 2); } return d; };
     for (let i = a; i < b; i++) { if (M.B.off[i] || M.B.hid[i]) continue; addBuilding(g, M, i, street); if (++n % 24 === 0) yield; }
+    yield* yardWalls(S, g, t, lanes);
     if (g.k) { const f = finish(g); f.computeBoundingSphere(); T.geos.push(f); const w = new THREE.Mesh(f, wm); w.castShadow = w.receiveShadow = true; w.matrixAutoUpdate = false; T.walls = w; group.add(w); yield; }
     for (const h of S.onTile) { const r = h.build && h.build(T); if (r && r.next) yield* r; }
     return T;

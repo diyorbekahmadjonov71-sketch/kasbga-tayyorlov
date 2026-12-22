@@ -27,7 +27,7 @@ export function plant(M, t, G, lanes, areas, busy) {
     const gi = Math.floor(ox / S) + i, gj = Math.floor(oz / S) + j, a = h2(gi, gj), x = ox + (i + .15 + .7 * h2(gi, gj + 7919)) * S, z = oz + (j + .15 + .7 * h2(gj, gi + 104729)) * S; if (x >= ox + T || z >= oz + T || x < R1[0] + 3 || z < R1[1] + 3 || x > R1[2] - 3 || z > R1[3] - 3) continue;
     const lx = x - ox, lz = z - oz; let k = -1; for (const g of G.g) if (pip(g.p[0], lx, lz) && !g.p.some((r, q) => q && pip(r, lx, lz))) { k = g.kind; break; } if (k < 0) continue;
     let ar = -1; for (const q of areas) if (pip(q.p[0], lx, lz)) { ar = q.kind; if (ar > 1) break; } if (ar === 2 || ar === 5 || ar === 6 || ar === 7) continue;
-    const p = ar === 1 ? .62 : ar === 0 ? .36 : ar === 3 ? .4 : ar === 4 ? .1 : k === 4 ? .85 : k === 2 ? .11 : .16; if (a > p) continue;
+    const p = ar === 1 ? .62 : ar === 0 ? .36 : ar === 3 ? .4 : ar === 4 ? .1 : k === 4 ? .85 : k === 2 ? .21 : .17; if (a > p) continue;
     if (k === 4) { if (M.onRoad(x, z, .7) || busy(x, z) || lane(x, z, .3)) continue; if (h2(gi, gj + 3) < .3 && !M.onRoad(x, z, 1.5)) out.push(x, z, 6 + 3 * a, h2(gj, gi) < .5 ? 3 : 0, a * 6.28); else bush.push(x, z, .8 + .5 * a, a * 6.28); continue; }
     if (M.onRoad(x, z, 6.2) || lane(x, z, 1.3) || busy(x, z)) continue; const w = M.wallD(x, z, 3.4); if (w < (k === 2 ? 1.1 : 3)) continue;
     const r = h2(gi + 5, gj + 11), kind = ar === 0 || ar === 1 ? (r < .45 ? 0 : r < .72 ? 1 : r < .84 ? 2 : 3) : k === 2 ? (r < .7 ? 1 : 0) : r < .5 ? 0 : r < .84 ? 1 : r < .92 ? 2 : 3, sz = k === 2 ? 5.5 + 3.5 * h2(gi, gj + 77) : kind === 2 ? 15 + 7 * h2(gi, 5) : kind === 3 ? 7 + 6 * h2(gj, 5) : 8.5 + 6 * h2(gi, gj + 77); out.push(x, z, sz, kind, r * 6.28);

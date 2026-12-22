@@ -40,7 +40,7 @@ vec3 ground(){
   if(k<.5){ // blocks, pavements, grass, yards
     vec2 mu=(w-uTile.xy+uTile.w)/(uTile.z+2.*uTile.w); vec3 m; if(uHi>.5){ vec2 px=.75/vec2(textureSize(tMask,0)); m=(texture2D(tMask,mu+px*vec2(1.,.4)).rgb+texture2D(tMask,mu+px*vec2(-1.,-.4)).rgb+texture2D(tMask,mu+px*vec2(-.4,1.)).rgb+texture2D(tMask,mu+px*vec2(.4,-1.)).rgb)*.25; } else m=texture2D(tMask,mu).rgb; float r=(nf.r-.5)*.16;
     float pav=smoothstep(.45,.55,m.r+r*.08), asp=smoothstep(.44,.56,m.g+r*.2), gr=smoothstep(.36,.66,m.b+(nf.g-.5)*.9*(1.-m.b)*step(.05,m.b)+r);
-    vec3 so=texture(tYer,vec3(w*.17,3.)).rgb*vec3(.98,.93,.86)*(.82+nz.g*.34);
+    vec3 so=texture(tYer,vec3(w*.17,3.)).rgb*vec3(.96,.93,.89)*(.68+nz.g*.30);
     vec3 g=texture(tYer,vec3(w*.21,2.)).rgb*.62+texture(tYer,vec3(w.yx*.057,2.)).rgb*.5; g*=vec3(.8,.95,.7)*(.72+nz.r*.52); g=mix(g,so*.8,smoothstep(.62,.85,nf.b)*.5);
     vec3 c=mix(so,g,gr);
     if(pav>.003){ vec3 p=texture(tYer,vec3(w*.36,1.)).rgb*(.8+nz.b*.22)*(.94+nf.r*.12); p=mix(p,vec3(.40,.39,.36)*(.8+nf.r*.3),(1.-smoothstep(.56,.62,m.r))*step(m.g,.2)*.8); c=mix(c,p,pav); }
@@ -95,13 +95,13 @@ export function paintMask(cv, M, t, G, size) {
   cv.width = cv.height = size; const c = cv.getContext("2d", { alpha: false, willReadFrequently: false }), z = size / (M.T + 6), q = PX(z);
   c.fillStyle = "#000"; c.fillRect(0, 0, size, size); c.lineJoin = "round"; c.lineCap = "round";
   const path = (rings) => { c.beginPath(); for (const r of rings) { for (let i = 0; i < r.length; i += 2) i ? c.lineTo(q(r[i]), q(r[i + 1])) : c.moveTo(q(r[i]), q(r[i + 1])); c.closePath(); } };
-  const base = ["#000080", "#000070", "#000038", "", "#0000e0"];
+  const base = ["#000094", "#000078", "#000020", "", "#0000e0"];
   for (const g of G.g) { path(g.p); c.fillStyle = base[g.kind]; c.fill("evenodd"); }
   const A = M.areas(t), col = ["#0000ff", "#0000ff", "#0000ff", "#0000c0", "#ff0000", "#ff0000", "#00ff00", "#ff0000"];
   for (const a of A) if (a.kind < 5) { path(a.p); c.fillStyle = col[a.kind]; c.fill("evenodd"); }
   // along the kerb: a strip of grass with trees, then the pavement
   const T = M.T, edge = (a, b, i, j) => (a[i] === 0 && a[j] === 0) || (a[i] === T && a[j] === T) || (a[i + 1] === 0 && a[j + 1] === 0) || (a[i + 1] === T && a[j + 1] === T);
-  for (const g of G.g) { if (g.kind === 4) continue; c.save(); path(g.p); c.clip("evenodd"); const old = g.kind === 2, far = old ? 3.4 : 5.2, near = old ? 1.1 : 1.9; for (const [w, s] of [[far, "#ff0000"], [near, "#0000d8"]]) { c.strokeStyle = s; c.lineWidth = w * 2 * z; c.beginPath(); for (const r of g.p) for (let i = 0, n = r.length; i < n; i += 2) { const j = (i + 2) % n; if (edge(r, r, i, j)) continue; c.moveTo(q(r[i]), q(r[i + 1])); c.lineTo(q(r[j]), q(r[j + 1])); } c.stroke(); } c.restore(); }
+  for (const g of G.g) { if (g.kind === 4) continue; c.save(); path(g.p); c.clip("evenodd"); const old = g.kind === 2, far = old ? 3.4 : 5.2, near = old ? 1.1 : 1.9; for (const [w, s] of [[far, old ? "#780000" : "#ff0000"], [near, old ? "#000048" : "#0000d8"]]) { c.strokeStyle = s; c.lineWidth = w * 2 * z; c.beginPath(); for (const r of g.p) for (let i = 0, n = r.length; i < n; i += 2) { const j = (i + 2) % n; if (edge(r, r, i, j)) continue; c.moveTo(q(r[i]), q(r[i + 1])); c.lineTo(q(r[j]), q(r[j + 1])); } c.stroke(); } c.restore(); }
   for (const a of A) if (a.kind >= 5) { path(a.p); c.fillStyle = col[a.kind]; c.fill("evenodd"); }
   const L = M.lanes(t), line = (p) => { c.beginPath(); for (let i = 0; i < p.length; i += 2) i ? c.lineTo(q(p[i]), q(p[i + 1])) : c.moveTo(q(p[i]), q(p[i + 1])); };
   for (const l of L) if (l.type === 4) { line(l.p); c.strokeStyle = "#ff0000"; c.lineWidth = Math.max(1.2, l.w * z); c.stroke(); }
