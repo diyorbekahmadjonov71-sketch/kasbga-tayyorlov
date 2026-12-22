@@ -26,6 +26,15 @@ const GAMES = [
 ];
 const SOON = { sudya: "Sudya", advokat: "Advokat", agronom: "Agronom", hamshira: "Hamshira" };
 
+// Real programs that companies run themselves on Forage (theforage.com): free, in English, self-paced.
+// Bilga is not a partner of these companies. Checked 22.12.2026; recheck the links before adding more.
+const EXT_CHECKED = "22.12.2026";
+const EXT_PROGS = [
+ { id: "x_kpmg_audit", org: "KPMG U.S.", t: "Audit Job Simulation", f: "iqtisod", url: "https://www.theforage.com/simulations/kpmg-us/audit-gsyv", d: "KPMG auditori o'rnida mijozning moliyaviy hisobotini tekshirasiz." },
+ { id: "x_jpm_pb", org: "J.P. Morgan", t: "Global Private Bank", f: "bank", url: "https://www.theforage.com/simulations/jpmorgan/global-private-bank-dpdt", d: "Xususiy bank bo'limida mijoz bilan ishlash va uning mablag'ini boshqarish vazifalari." },
+ { id: "x_deloitte_da", org: "Deloitte Australia", t: "Data Analytics", f: "it", url: "https://www.theforage.com/simulations/deloitte-au/data-analytics-s5zy", d: "Mijoz ma'lumotlarini Excel'da saralab, Tableau'da dashboard yasaysiz." },
+ { id: "x_bcg_strategy", org: "BCG", t: "Strategy Consulting", f: "biznes", url: "https://www.theforage.com/simulations/bcg/strategy-consulting-jk76", d: "Bozorni o'rganish, moliyaviy tahlil va mijoz uchun strategiya tuzish." }
+];
 const CASES = [
 { id: "budjet", f: "iqtisod", t: "Tuman budjetida 9 milliardlik teshik", lvl: "O'rta", time: "45–60 daqiqa", skills: ["Budjet tahlili", "Hisob-kitob", "Xizmat xati"], jobs: ["Budjet mutaxassisi", "Iqtisodchi"],
  sum: "Yuqori budjetdan keladigan transfert qisqardi. Tuman budjetidagi tanqislikni hisoblang, uni yopish yo'lini tanlang va hokimga xizmat xati yozing.",
@@ -460,4 +469,4 @@ const ADS_DEMO = [
  { id: "ad_s1", n: "Namuna o'quv markazi", city: "Toshkent", creds: ["acca_bt", "dipifr"], text: "Bu yerda ACCA va DipIFR'ga tayyorlaydigan o'quv markazining e'loni turadi.", url: "" },
  { id: "ad_s2", n: "Namuna til markazi", city: "Samarqand", creds: ["ielts"], text: "Bu yerda IELTS'ga tayyorlaydigan til markazining e'loni turadi.", url: "" }
 ];
-if (typeof module !== "undefined") module.exports = { CREDS, ADS_DEMO, TIERS, RULES, EXAMS, TIER_PROGS, FIELDS, GAMES, SOON, CASES, REGIONS, UNIS, MAJORS, COURSES, LEVELS, BADGES, COLORS, MOTIV, DEMO_FIRMS, SEED_JOBS };
+if (typeof module !== "undefined") module.exports = { EXT_PROGS, EXT_CHECKED, CREDS, ADS_DEMO, TIERS, RULES, EXAMS, TIER_PROGS, FIELDS, GAMES, SOON, CASES, REGIONS, UNIS, MAJORS, COURSES, LEVELS, BADGES, COLORS, MOTIV, DEMO_FIRMS, SEED_JOBS };

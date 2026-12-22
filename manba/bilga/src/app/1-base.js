@@ -115,6 +115,13 @@ const progCard = (p, f, extra) => { const fl = FB(p.field);
  return `<a class="pc" href="#/dastur/${p.id}" style="--c:${fl.c};--fc:${esc(f.color)}"><div class="cv">${cover(p.field, p.id)}${badge}</div><span class="flg" aria-hidden="true">${esc(firmInitial(f))}</span>
   <div class="pb"><p class="pf">${esc(f.n)}</p><h3>${esc(p.t)}</h3><span class="tier t-${esc(p.lvl || "explorer")}">${esc((TIERS.find(t => t.id === (p.lvl || "explorer")) || TIERS[0]).n)}</span>
   <ul class="meta"><li>${IC.tag}${esc(fl.n)}</li><li>${IC.lvl}${LVL(p.min)}</li><li>${IC.clock}${p.tasks} ta topshiriq</li></ul>${extra || ""}</div></a>`; };
+const extCard = x => { const fl = FB(x.f);
+ return `<a class="pc" href="${esc(x.url)}" target="_blank" rel="noopener" style="--c:${fl.c};--fc:#56636b"><div class="cv">${cover(x.f, x.id)}<span class="nb">Forage</span></div><span class="flg" aria-hidden="true">${esc(x.org[0])}</span>
+  <div class="pb"><p class="pf">${esc(x.org)}</p><h3>${esc(x.t)}</h3><p class="small" style="margin:6px 0 0">${esc(x.d)}</p>
+  <ul class="meta"><li>${IC.tag}${esc(fl.n)}</li><li>Bepul</li><li>Ingliz tilida</li></ul></div></a>`; };
+const extFor = fs => EXT_PROGS.filter(x => !fs || !fs.length || fs.includes(x.f));
+const extNote = () => `<p class="muted small" style="margin:12px 0 0">Bu dasturlarni kompaniyalarning o'zi Forage saytida ochgan: bepul, ingliz tilida, o'zingizga qulay vaqtda bajariladi, oxirida kompaniya nomidan sertifikat beriladi. Bilga bu kompaniyalarning hamkori emas. Ro'yxat ${EXT_CHECKED} da tekshirilgan.</p>`;
+const extBlock = (list, h2) => list.length ? `<h2${h2 ? ` style="margin-top:48px"` : ""}>Boshqa saytlardagi bepul dasturlar</h2><div class="pgrid">${list.map(extCard).join("")}</div>${extNote()}` : "";
 const firmInitial = f => (f.n || "?").replace(/^[^A-Za-zА-Яа-яʻʼ]+/, "")[0] || "?";
 const firmCard = f => `<a class="fcard" href="#/firma/${f.id}"><span class="flg" style="--fc:${esc(f.color)}" aria-hidden="true">${esc(firmInitial(f))}</span><div><h3>${esc(f.n)}</h3><p>${esc(f.kind)}, ${esc(f.region)}</p>${f.programs != null ? `<span class="fcn">${f.programs} ta dastur</span>` : ""}</div></a>`;
 const caseRow = c => { const f = FB(c.f); return `<a class="cs" href="#/keys/${c.id}" style="--c:${f.c}"><div><span class="tab">${esc(f.n)}</span><h3>${esc(c.t)}</h3><p>${esc(c.sum)}</p></div><div class="pills"><span class="pill">${esc(c.lvl)}</span><span class="pill">${esc(c.time)}</span><span class="pill">${c.tasks.length} ta topshiriq</span></div></a>`; };
@@ -159,8 +166,8 @@ const taskBox = (t, a, ctx) => { const q = t.q, d = `data-k="${ctx.kind}" data-i
 // ---------- header ----------
 let ME = null;
 const NAV = {
- guest: [["#/kabinet", "Dashboard", "kabinet"], ["#/firmalar", "Dasturlar", "firmalar"], ["#/bilim", "Bilim", "bilim"], ["#/hamkorlar", "Hamkorlar uchun", "hamkorlar"], ["#/biz-haqimizda", "Biz haqimizda", "about"]],
- student: [["#/kabinet", "Dashboard", "kabinet"], ["#/tavsiya", "Menga mos", "tavsiya"], ["#/firmalar", "Dasturlar", "firmalar"], ["#/keyslar", "Keyslar", "keyslar"], ["#/bilim", "Bilim", "bilim"], ["#/oyinlar", "O'yinlar", "oyinlar"]],
+ guest: [["#/", "Dashboard", "kabinet"], ["#/firmalar", "Dasturlar", "firmalar"], ["#/bilim", "Bilim", "bilim"], ["#/hamkorlar", "Hamkorlar uchun", "hamkorlar"], ["#/biz-haqimizda", "Biz haqimizda", "about"]],
+ student: [["#/kabinet", "Dashboard", "kabinet"], ["#/firmalar", "Dasturlar", "firmalar"], ["#/keyslar", "Keyslar", "keyslar"], ["#/bilim", "Bilim", "bilim"], ["#/oyinlar", "O'yinlar", "oyinlar"]],
  firm: [["#/boshqaruv", "Boshqaruv", "boshqaruv"], ["#/boshqaruv/nomzodlar", "Nomzodlar", "nomzodlar"], ["#/boshqaruv/tekshiruv", "Tekshiruv", "tekshiruv"], ["#/boshqaruv/ishlar", "Vakansiyalar", "fishlar"], ["#/boshqaruv/bazasi", "Iste'dodlar", "bazasi"], ["#/boshqaruv/firma", "Firma profili", "firma"]],
  admin: [["#/admin", "Umumiy", "admin"], ["#/admin/firmalar", "Firmalar", "afirmalar"], ["#/admin/moderatsiya", "Moderatsiya", "moderatsiya"], ["#/admin/qabul", "Qabul", "qabul"], ["#/admin/ishlar", "Ishlar", "aishlar"], ["#/admin/sertifikatlar", "Sertifikatlar", "sertifikatlar"], ["#/admin/foydalanuvchilar", "Foydalanuvchilar", "foydalanuvchilar"], ["#/admin/sorovlar", "So'rovlar", "sorovlar"]]
 };

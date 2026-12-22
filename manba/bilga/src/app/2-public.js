@@ -16,7 +16,7 @@ ${orgs.length ? `<section class="band tight wall"><div class="wrap"><p>Yosh muta
 ${aboutBlock(true)}
 <section class="band" style="background:var(--mist)"><div class="wrap">
  <div class="sec-h"><div><h2 style="margin:0">Amaliyot dasturlari</h2><p class="muted" style="margin:6px 0 0">Tanishuv, real keys va mustaqil loyiha: har bir ishni mentor baholaydi.</p></div>${ps.length ? `<a class="btn" href="#/firmalar">Barcha dasturlar</a>` : ""}</div>
- ${ps.length ? `<div class="pgrid">${ps.slice(0, 6).map(p => progCard(p, FM[p.firmId])).join("")}</div>` : `<div class="empty soon2">Hamkor firmalarning amaliyot dasturlari tez orada shu yerda chiqadi.</div>`}
+ ${ps.length ? `<div class="pgrid">${ps.slice(0, 6).map(p => progCard(p, FM[p.firmId])).join("")}</div>` : `<div class="pgrid">${EXT_PROGS.map(extCard).join("")}</div>${extNote()}`}
 </div></section>
 ${homeTiers()}
 <section class="band sqb"><div class="wrap">${gameSquad()}</div></section>
@@ -101,13 +101,14 @@ V.firmalar = async () => { if (qs.bosqich && TIERS.some(t => t.id === qs.bosqich
  const sel = (id, label, opts, v) => `<label class="fs${v ? " on" : ""}"><span>${label}</span><select id="${id}">${opts.map(([k, t]) => `<option value="${esc(k)}"${k === v ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
  return `<section class="band cat"><div class="wrap">
   <h1>Amaliyot dasturlari</h1><p class="lead">Real ish jarayonlari asosidagi dasturlar: masofadan, o'zingizga qulay vaqtda ishlaysiz, mentor baholaydi, natija sertifikat bilan profilingizga yoziladi.${ME && ME.role === "student" ? ` <a href="#/tavsiya">Sizga moslari</a> alohida saralangan.` : ""}</p>
-  ${cat.programs.length ? "" : `</div></section><section class="band" style="padding-top:0"><div class="wrap"><div class="empty soon2">Hamkor firmalarning amaliyot dasturlari tez orada shu yerda chiqadi. Hozircha <a href="#/ishlar">ish o'rinlari</a> va <a href="#/bilim">Bilim</a> bo'limi bilan tanishing.</div></div></section>`}${cat.programs.length ? `
+  ${cat.programs.length ? "" : `</div></section><section class="band" style="padding-top:0"><div class="wrap"><div class="empty soon2">Hamkor firmalarning amaliyot dasturlari tez orada shu yerda chiqadi.</div>${extBlock(EXT_PROGS, true)}</div></section>`}${cat.programs.length ? `
   <div class="qf" role="group" aria-label="Tezkor saralash">${QF.map(([k, t]) => `<button class="chip${ff.q === k ? " on" : ""}" data-ff="${k}" aria-pressed="${ff.q === k}">${t}</button>`).join("")}</div>
   <div class="fsel">${sel("ff_f", "Soha", [["", "Hammasi"], ...FIELDS.map(f => [f.id, f.n])], ff.f)}${sel("ff_t", "Bosqich", [["", "Hammasi"], ...TIERS.map(t => [t.id, t.n])], ff.t)}${sel("ff_firm", "Firma", [["", "Hammasi"], ...cat.firms.map(f => [f.id, f.n])], ff.firm)}${sel("ff_l", "Daraja", [["", "Hammasi"], ["Boshlang'ich", "Boshlang'ich"], ["O'rta", "O'rta"], ["Yuqori", "Yuqori"]], ff.l)}${sel("ff_r", "Viloyat", [["", "Hammasi"], ...REGIONS.map(x => [x, x])], ff.r)}${any ? `<button class="lnk" data-a="ffclear">Tozalash</button>` : ""}</div>
  </div></section>
  <section class="band" style="padding-top:0"><div class="wrap">
   <p class="count">${ps.length ? `${ps.length} ta dastur${any ? ` (jami ${cat.programs.length} tadan)` : ""}` : ""}</p>
   <div class="pgrid">${ps.map(p => progCard(p, FM[p.firmId])).join("") || `<div class="empty">Bu tanlov bo'yicha dastur yo'q. <button class="lnk" data-a="ffclear">Saralashni tozalang</button> yoki boshqa sohani tanlang.</div>`}</div>
+  ${extBlock(EXT_PROGS, true)}
   <h2 style="margin-top:48px">Firmalar</h2><p class="muted" style="margin-top:-6px">O'quv firmalari: Bilga real ish jarayonlari asosida yaratgan virtual kompaniyalar. Hamkor firmalar qo'shilgani sari ro'yxat kengayadi.</p>
   <div class="fgrid">${cat.firms.map(firmCard).join("")}</div>
  </div></section>` : ""}`; };
