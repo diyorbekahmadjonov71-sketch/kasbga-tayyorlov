@@ -3,7 +3,7 @@
 # python3 past.py mashina|odam|narsa <kirish.glb> <nom> <chiqish papkasi> [uzunlik yoki bo'y] [g'ildirak radiusi]     (kerak: bpy, numpy, opencv)
 import bpy, sys, math, os, numpy as np, cv2
 kind, inp, name, OUT = sys.argv[1:5]; SIZE = float(sys.argv[5]); R = float(sys.argv[6]) if len(sys.argv) > 6 else 0
-PAT = name == "patrul"; Z = 2048 if PAT else 1024 if kind == "mashina" or name in ("panel", "eshik") else 512 if kind == "narsa" else 768
+PAT = name == "patrul"; Z = 2048 if PAT else 1024 if kind == "mashina" or name in ("panel", "eshik", "kursi", "palov", "choy", "meva") else 512 if kind == "narsa" else 768
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=inp); sc = bpy.context.scene
 src = max((o for o in sc.objects if o.type == "MESH"), key=lambda o: len(o.data.polygons)); me = src.data
 nv = len(me.vertices); P = np.empty(nv*3, np.float32); me.vertices.foreach_get("co", P); P = P.reshape(-1, 3); mw = np.array(src.matrix_world); P = P@mw[:3, :3].T+mw[:3, 3]; P = P[:, [0, 2, 1]]*[1, 1, -1]       # back to y up
@@ -95,4 +95,10 @@ if kind == "mashina":
 else:
     if name == "qol": # the hand: the piece of tube outside the fist goes away, the wheel's own rim takes its place
         a, b = np.array([.01, -.39, .67]), np.array([-.02, .48, .74]); d = (b-a)/np.linalg.norm(b-a); q = P[T].mean(1)-a; r = np.linalg.norm(q-(q@d)[:, None]*d, axis=1); y = P[T].mean(1)[:, 1]; ok = ~((r < .108) & ((y > .27) | (y < -.2))); T, TU = T[ok], TU[ok]
+    if name in ("palov", "choy", "meva"): # nobody sees the underside of things on a table
+        q = A[T]; n = np.cross(q[:, 1]-q[:, 0], q[:, 2]-q[:, 0]); n /= np.linalg.norm(n, axis=1, keepdims=True)+1e-12; ok = ~((n[:, 1] < -.6) & (q.mean(1)[:, 1] < A[:, 1].min()+.13*(A[:, 1].max()-A[:, 1].min()))); print("ostki", int((~ok).sum()), "/", len(T)); T, TU = T[ok], TU[ok]
+    if name == "palov": # a heap is seen from above: its picture is taken from above too, one piece without seams
+        h = mk("h", T, TU, mb); l = low(h, int(R) or 3800, 75, 1e-4); m = l.data; vi = np.empty(len(m.loops), np.int32); m.loops.foreach_get("vertex_index", vi); co = np.empty(len(m.vertices)*3, np.float32); m.vertices.foreach_get("co", co); co = co.reshape(-1, 3); H_ = np.abs(A[:, [0, 2]]).max()*1.01; u = m.uv_layers.new(name="u"); u.data.foreach_set("uv", np.stack([co[vi, 0]/H_/2+.5, -co[vi, 2]/H_/2+.5], 1).astype(np.float32).reshape(-1))
+        cd = bpy.data.cameras.new("c"); cd.type = "ORTHO"; cd.ortho_scale = 2*H_; cm = bpy.data.objects.new("c", cd); sc.collection.objects.link(cm); cm.location = (0, 1, 0); cm.rotation_euler = (-math.pi/2, 0, 0); sc.camera = cm; l.hide_render = True; src.hide_render = True; sc.cycles.samples = 16; sc.render.resolution_x = sc.render.resolution_y = Z; sc.render.film_transparent = True; sc.view_settings.view_transform = "Standard"; sc.render.filepath = f"{OUT}/{name}_t.png"; bpy.ops.render.render(write_still=True)
+        q = cv2.imread(f"{OUT}/{name}_t.png", cv2.IMREAD_UNCHANGED); q = (q[..., :3].astype(np.float32)*(q[..., 3:] > 200)).astype(np.uint8); cv2.imwrite(f"{OUT}/{name}_c.png", q); os.remove(f"{OUT}/{name}_t.png"); b = out(l); np.savez(f"{OUT}/{name}.npz", **{"b"+k_: v for k_, v in b.items()}, info=[SIZE, k, c[0], mn[1], c[2]]); print("OK", name, "tri", len(b["i"])//3, "v", len(b["p"])); sys.exit()
     h = mk("h", T, TU, mb); l = low(h, int(R) or 3800, 75, 1e-4); unwrap(l, 70, .006); C, = bake([h], [l], .012 if kind == "odam" else .02, .04 if kind == "odam" else .06, [(mb, 0)]); cv2.imwrite(f"{OUT}/{name}_c.png", (np.clip(C, 0, 1)*255).astype(np.uint8)[..., ::-1]); b = out(l); np.savez(f"{OUT}/{name}.npz", **{"b"+k_: v for k_, v in b.items()}, info=[SIZE, k, c[0], mn[1], c[2]]); print("OK", name, "tri", len(b["i"])//3, "v", len(b["p"]))

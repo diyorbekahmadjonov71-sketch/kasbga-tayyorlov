@@ -86,6 +86,7 @@ if "odam" in ALL:
 # ---- things of the inspector's home: chair, dishes, tea set, fruit
 if "uy" in ALL:
     pk = Pack(); tot = 0
-    for n, z, q in (("kursi", 512, 60), ("palov", 512, 66), ("choy", 512, 66), ("meva", 512, 66)):
+    for n, z, q in (("kursi", 512, 58), ("palov", 640, 60), ("choy", 768, 58), ("meva", 768, 56)):
+        if not os.path.exists(f"{P}/{n}.npz"): continue
         d = np.load(f"{P}/{n}.npz"); S = float(np.abs(d["bp"]).max()*1.02); pk.h.append(dict(name=n, S=round(S, 4), n=[mesh(pk, d["bp"], d["bn"], d["bu"], d["bi"], S)])); tot += tex(f"{P}/{n}_c.png", f"{O}/u_{n}.webp", z, q)
     pk.save(f"{O}/uy.bin"); print("uy teksturalari", tot)
