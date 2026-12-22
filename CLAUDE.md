@@ -38,6 +38,7 @@ Foydalanuvchi bilan o'zbek tilida (lotin yozuvida) gaplashing.
 6. Jarima, tarif, narx va statistika faqat manbasi va sanasi bilan beriladi; taxminiy raqam «taxminiy» deb yoziladi. Taksi o'yinining raqamlari manbalari bilan `manba/hokim/src/tkdata.js` da va o'yindagi «Qoidalar» oynasida.
 7. Foydalanuvchi so'ramagan bo'lim, ustun yoki element qo'shilmaydi. Taklif bo'lsa, chatda aytiladi.
 8. Ish beruvchilar sahifasidagi Bilga jamoasi emaili hali yo'q (`BILGA_EMAIL` bo'sh). Foydalanuvchi bergandan keyin qo'yiladi.
+9. O'yinlar uch tilda bo'ladi: o'zbek (lotin, asosiy), rus va ingliz. Til tanlovi Bilga bilan bir xil kalitda saqlanadi (`localStorage` dagi `bilga-lang`: `uz`, `ru`, `en`), shuning uchun Bilga'dan ochilgan o'yin o'sha tilda boshlanadi.
 
 ## Ikki akkaunt bilan ishlash tartibi
 
