@@ -6,7 +6,7 @@ Holat: 2026-yil 23-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar di
 
 **Bilga platformasi** (`docs/index.html`, manbasi `manba/bilga`): yoshlar uchun onlayn amaliyot platformasi. Uch tilda (o'zbek, rus, ingliz). Talaba va ish beruvchi alohida ro'yxatdan o'tadi. Sahifalar: Dashboard, Dasturlar (Explorer, Pro, Advanced bosqichlari), Bilim (sertifikatlar katalogi, o'quv markazlari reklamasi), Hamkorlar uchun, Biz haqimizda, talabaning «Sizga mos ishlar» sahifasi, admin bo'limlari. Bu qism 1-akkauntniki.
 
-**Kasb sinovi** (`docs/oyinlar/`, manbasi `manba/kasb-sinovi` va `manba/hokim`): 11 kasb.
+**MyNextJob** (avvalgi nomi «Kasb sinovi»; `docs/oyinlar/`, manbasi `manba/kasb-sinovi` va `manba/hokim`): 11 kasb. Bosh sahifasi quyidagi «MyNextJob menyusi» bo'limida.
 
 | Kasb (`id`) | Hozirgi ko'rinishi | Fayllar |
 |---|---|---|
@@ -23,6 +23,15 @@ Holat: 2026-yil 23-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar di
 Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yxatdan olib tashlandi, boshqa yangi kasb qo'shilmaydi. Hokim o'yinidagi avtobus va piyodalar 3-pull requestda tuzatilgan. YPX haqiqiy Toshkentga 8-pull requestda ko'chirilgan (4-sini ham o'z ichiga oladi). Taksi o'yinini shu Toshkent shahriga foydalanuvchi qarori bilan (2026-yil 22-dekabr) 1-akkaunt ko'chirdi: branch `oyin/taksi-toshkent`, 9-pull request, mashina Chevrolet Cobalt. Eski katakli shahar (`tkcity.js`, `tkcar.js`, `tkgrid.js`, `tktraffic.js`, `tkdata.js`) va uning testlari olib tashlandi. 9-pull request 2026-yil 22-dekabrda `main` ga qo'shildi. Shifokor 3D qilindi (branch `oyin/shifokor`, 12-pull request), O'qituvchi 3D qilindi (branch `oyin/oqituvchi`, shifokor branch'i ustida). Keyingi ish (2-akkaunt): qolgan to'rtta 2D kasbni bittadan 3D qilish (har biri alohida branch va pull request): Ta'lim vaziri, Soliq inspektori, Bank kredit mutaxassisi, Tadbirkor.
 
 3D fayllarning hammasi `manba/hokim/src/` da.
+
+## MyNextJob menyusi (kasb egalari aylanasi)
+
+1-akkaunt qildi (foydalanuvchi so'rovi, 2026-12-23, branch `oyin/mynextjob`).
+
+- Bosh sahifa (`engine.js` dagi `vHome`, `ringInfo`, `ringInit`): 11 kasb egasi to'liq bo'yi bilan aylana bo'lib turadi. Strelkalar, klaviatura (← →, Enter), sichqoncha yoki barmoq bilan surish va yondagi odamni bosish bilan tanlanadi; oldindagisini bosish yoki «O'ynash» o'yinni ochadi. Yonida: o'yin turi, kasb tavsifi, «O'yinda nimalarni o'rganasiz» (3 band), ko'nikmalar, maosh va lavozim zinapoyasi. Tanlangan kasb `sessionStorage` dagi `mnj-ring` da saqlanadi.
+- Matnlar: `manba/kasb-sinovi/mnj.js` (`window.MNJ`: `fy` — profil sahifasidagi kichik yuz rasmining markazi, `fmt` — o'yin turi, `learn` — 3 band). «O'rganasiz» bandlari topshiriqlardagi `les` matnlari va o'yin tavsiflaridan olingan. Qatori yo'q kasb aylanada eski multfilm portreti bilan chiqadi.
+- Rasmlar: `manba/kasb-sinovi/rasm/<kasb>.webp` (500×1280, shaffof fon), saytda `docs/oyinlar/kasb/`. Ular o'yinlardagi odam modellaridan studiyada chizilgan: `manba/hokim/src/kasbrasm.js` (sahna, yorug'lik, poza), `node build-kasbrasm.mjs`, keyin `dist/` da `python3 -m http.server 8781` va `python3 ichki/kasbrasm.py [kasb ...]`. Qaysi kasbga qaysi model: `ichki/kasbrasm.py` dagi `KASB`. Skript `fy` ni ham chiqaradi, uni `mnj.js` ga yozing.
+- Yangi kasb qo'shilsa: `KASB` ga model, `mnj.js` ga qator, rasmni chizing, `./build.sh`.
 
 ## 3D qanday ishlaydi
 

@@ -1,0 +1,49 @@
+// MyNextJob: kasb tanlash aylanasi uchun har kasbning o'yin turi va «O'yinda nimalarni o'rganasiz».
+// Kasb egasining rasmi kasb/<id>.webp (manba: rasm/<id>.webp, manba/hokim/ichki/kasbrasm.py chizadi).
+// Yangi kasb qo'shilsa, shu yerga ham qator qo'shing; qatori yo'q kasb aylanada eski multfilm portreti bilan chiqadi.
+window.MNJ = {
+hokim:{fy:0.206, fmt:"3D o'yin · 5 yillik karyera", learn:[
+ "Fuqarolar arizasini hujjatlar bilan solishtirib, adolatli qaror chiqarish",
+ "Tuman budjetini taqsimlash: avval hayot va sog'liq, keyin ko'pchilikning ehtiyoji",
+ "Tender, «otkat» va tanish-bilish bosimini tanish, rad etish va xabar berish"]},
+moliya:{fy:0.188, fmt:"3D o'yin · 5 yillik karyera", learn:[
+ "Davlat budjeti: daromad, xarajat va taqchillikni YaIMga nisbatan hisoblash",
+ "Qarz olish shartlarini tekshirish: summa, valyuta, foiz va to'lov jadvali",
+ "Qo'shimcha daromadni eng ko'p foyda beradigan sohaga va zaxiraga yo'naltirish"]},
+talim:{fy:0.23, fmt:"3D o'yin · 5 kunlik ish haftasi", learn:[
+ "Maktabni joyida tekshirish: sinfdagi haroratni o'zingiz o'lchash, ko'rgazma darsni farqlash",
+ "Bog'chadagi xavfli joylarni topish va cheklangan mablag'ni taqsimlash",
+ "Shartnomadagi shubhali qatorlarni topish va matbuotga ochiq gapirish"]},
+oqituvchi:{fy:0.218, fmt:"3D o'yin · 5 kunlik ish haftasi", learn:[
+ "Dars o'tish: doskada yozish, qatorlar orasida yurib, har bir o'quvchini ko'rish",
+ "Janjal, zilzila mashqi va ota-onalar majlisida xotirjam qaror qilish",
+ "Baho qo'yish, ish rejasini tuzish va rahbariyat bilan gaplashish"]},
+shifokor:{fy:0.219, fmt:"3D o'yin · 5 kunlik ish haftasi", learn:[
+ "Bemorni so'rash va ko'rish, qon bosimi va EKGni o'lchash",
+ "Navbatdan eng og'ir bemorni tanlash va uyga chaqiruvga borish",
+ "Yurak to'xtaganda yurak massaji: qadamlar va to'g'ri sur'at"]},
+chegarachi:{fy:0.194, fmt:"3D o'yin · 5 yillik karyera", learn:[
+ "Pasportni yo'lovchining yuzi va bazadagi ma'lumot bilan solishtirish",
+ "Soxta hujjat, yolg'iz voyaga yetmagan yo'lovchi va odam savdosi belgilarini sezish",
+ "Pora taklifini rad etib qayd etish, halol yo'lovchini asossiz ushlamaslik"]},
+soliq:{fy:0.184, fmt:"5 ta topshiriq: hujjat va qaror", learn:[
+ "Aylanmadan olinadigan soliqni hisoblash va kassani deklaratsiya bilan solishtirish",
+ "QQS hisob-fakturalarini tekshirish va tekshiruvni xavf darajasiga qarab rejalash",
+ "«Konsalting» yoki «homiylik» ko'rinishidagi porani tanish"]},
+bank:{fy:0.241, fmt:"5 ta topshiriq: hujjat va qaror", learn:[
+ "Mijozning qarz yukini hisoblash: oylik to'lovlar daromadning qancha qismi",
+ "Daromad va garovni mustaqil manbadan tekshirish",
+ "Keraksiz xizmatni majburlab sotmaslik va ishonchli mijozni asossiz rad etmaslik"]},
+tadbirkor:{fy:0.234, fmt:"5 ta topshiriq: hujjat va qaror", learn:[
+ "Kafe uchun joy tanlash: talab, raqobat va ijara",
+ "Zararsizlik nuqtasini hisoblash va birinchi oy budjetini tuzish",
+ "Yetkazib beruvchini tekshirish va tekshiruvchidan rasmiy buyruq so'rash huquqi"]},
+taksi:{fy:0.191, fmt:"3D o'yin · 5 kunlik ish haftasi", learn:[
+ "Toshkent ko'chalarida qoida bilan haydash: kamar, svetofor, tezlik",
+ "Tarif, servis komissiyasi va yoqilg'i xarajatidan kunlik daromadni chiqarish",
+ "Yo'lovchi va taom buyurtmasida mijoz bilan muomala, reytingni saqlash"]},
+ypx:{fy:0.18, fmt:"3D o'yin · 5 kunlik smena", learn:[
+ "Patrul: qoidabuzarni to'xtatish va moddasi bilan jarima yozish",
+ "Qochgan haydovchini quvish va chorrahani qo'lda boshqarish",
+ "Yo'l-transport hodisasida odamlarga yordam berish va poradan voz kechish"]}
+};

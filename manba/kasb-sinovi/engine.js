@@ -98,18 +98,94 @@ const cur = () => BY[S.pid].tasks[S.ti];
 const dead = () => { const p = BY[S.pid]; return p.ms.some(m => S.m[m.k] <= 0); };
 
 /* ---------- views ---------- */
+/* ---------- home: MyNextJob, the professions on a ring ---------- */
+let RI = 0; try { RI = Math.max(0, Math.min(P.length - 1, +sessionStorage.getItem("mnj-ring") || 0)); } catch(e){}
+const MJ = id => (window.MNJ || {})[id];
+const look = (p, cls) => MJ(p.id) ? `<img class="${cls || ""}" src="kasb/${p.id}.webp" alt="" draggable="false" decoding="async">` : ava({...p.av});
 function vHome(){
  const ms = matches();
- return `<section class="band"><svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#girih)"/></svg><div class="wrap hero"><h1>Bir oy kim bo'lib ishlab ko'rasiz?</h1><p>11 ta muhim kasbdan birini tanlang. Arizalar va hujjatlarni tekshiring, qaror qabul qiling va natijasini darhol ko'ring. Oylik maoshingiz qarorlaringizga qarab oshadi yoki tushadi, xatolar esa bir necha oydan keyin yangilik bo'lib qaytishi mumkin.</p>${ms.length ? `<button class="tbtn" data-a="prof">Sizga eng mos kasb: ${ms[0].p.n} · ${ms[0].v}%</button>` : ""}</div></section>
- <div class="wrap"><div class="grid">${P.map(card).join("")}</div><p class="note">Demo versiya. Barcha holatlar, ismlar, raqamlar va maoshlar shartli; qonun-qoidalar o'yin uchun soddalashtirilgan.</p></div>`;
+ return `<section class="band mnj"><svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#girih)"/></svg><div class="wrap mnj-in">
+ <div class="mnj-l"><h1 class="mnj-h">Keyingi kasbingiz qaysi?</h1>
+ <div class="mnj-top"><p>Kasb egalarini chapga yoki o'ngga suring, oldinga chiqqanini o'ynab ko'ring.</p>${ms.length ? `<button class="tbtn" data-a="ring" data-v="${P.indexOf(ms[0].p)}">Sizga eng mos: ${ms[0].p.n} · ${ms[0].v}%</button>` : ""}</div>
+ <div class="mnj-stage" id="ring" tabindex="0" role="listbox" aria-label="Kasblar aylanasi: chap va o'ng strelka bilan tanlang" style="--c:${P[RI].c}">
+  <div class="mnj-floor"></div><div class="mnj-glow"></div>
+  ${P.map((p, i) => `<button class="mnj-p" data-i="${i}" role="option" aria-label="${p.n}" tabindex="-1" style="--c:${p.c}">${look(p)}<span class="mnj-nm">${p.n}</span></button>`).join("")}
+ </div>
+ <div class="mnj-ctl"><button class="mnj-ar" data-a="ring" data-v="-1" aria-label="Oldingi kasb">‹</button><span class="mnj-n" id="ringN">${RI + 1} / ${P.length}</span><button class="mnj-ar" data-a="ring" data-v="+1" aria-label="Keyingi kasb">›</button></div></div>
+ <article class="mnj-info" id="ringInfo">${ringInfo(P[RI])}</article>
+ </div></section>
+ <div class="wrap"><p class="note">Demo versiya. Barcha holatlar, ismlar, raqamlar va maoshlar shartli; qonun-qoidalar o'yin uchun soddalashtirilgan.</p></div>`;
 }
+function ringInfo(p){
+ const m = MJ(p.id) || {}, b = G.best[p.id];
+ const pay = p.salT ? p.salT : `${(p.salL || "Oylik maosh")}: ${fmt(p.sal)} so'm`;
+ return `${m.fmt ? `<p class="mnj-fmt">${m.fmt}</p>` : ""}<h2>${p.n}</h2>
+ <div class="mnj-act"><button class="btn pri" data-a="pick" data-v="${p.id}">O'ynash</button>${b ? `<span>${stars(b.st)}</span>` : ""}${G.cert[p.id] ? `<span class="cbadge" style="position:static">Sertifikat</span>` : ""}</div>
+ <p class="mnj-job">${p.job}</p>
+ ${m.learn ? `<h3>O'yinda nimalarni o'rganasiz</h3><ul class="mnj-learn">${m.learn.map(l => `<li>${l}</li>`).join("")}</ul>` : ""}
+ <h3>Rivojlanadigan ko'nikmalar</h3><div class="mnj-sk">${TK.map(k => `<span>${TR[k]}<i aria-label="${p.w[k]} / 3">${[1, 2, 3].map(n => `<u class="${n <= p.w[k] ? "on" : ""}"></u>`).join("")}</i></span>`).join("")}</div>
+ <p class="mnj-meta"><span><b>${pay}</b></span><span>Lavozim: ${p.lad.join(" → ")}</span></p>`;
+}
+/** the ring: drag or swipe sideways, the arrows, the arrow keys, a click on a person; the nearest one comes to the front */
+let RING = null;
+function ringInit(){
+ const st = document.getElementById("ring"); if(!st){ RING = null; return; }
+ const items = [...st.querySelectorAll(".mnj-p")], N = items.length, info = document.getElementById("ringInfo"), cnt = document.getElementById("ringN");
+ const red = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let pos = RI, target = RI, raf = 0, drag = null, shown = RI;
+ const near = d => d - N * Math.round(d / N);
+ function lay(){
+  // a ring seen in perspective from 1.65 radii away: the one in front at full size, the others smaller, further up and paler the further round they stand
+  const W = st.clientWidth, H = st.clientHeight, rx = Math.min(W * (W < 600 ? .86 : .98), H * 1.25), D = 1.65;
+  items.forEach((el, i) => {
+   const d = near(i - pos), a = d * 2 * Math.PI / N, k = (D - 1) / (D - Math.cos(a));
+   el.style.transform = `translate3d(${(Math.sin(a) * k * rx).toFixed(1)}px,${(-(1 - k) * H * .34).toFixed(1)}px,0) scale(${k.toFixed(3)})`;
+   el.style.opacity = (.18 + .82 * Math.pow(k, 1.5)).toFixed(3); el.style.zIndex = String(Math.round(k * 100)); el.style.setProperty("--f", k.toFixed(3));
+   const on = Math.abs(d) < .5; el.classList.toggle("on", on); el.setAttribute("aria-selected", String(on));
+  });
+  const k = ((Math.round(pos) % N) + N) % N;
+  if(k !== shown){ shown = k; RI = k; try { sessionStorage.setItem("mnj-ring", String(k)); } catch(e){} const p = P[k]; st.style.setProperty("--c", p.c); info.style.setProperty("--c", p.c); info.innerHTML = ringInfo(p); info.classList.remove("sw"); void info.offsetWidth; info.classList.add("sw"); cnt.textContent = `${k + 1} / ${N}`; }
+ }
+ function tick(){
+  raf = 0; if(drag) return lay();
+  const dx = target - pos; pos = red || Math.abs(dx) < .002 ? target : pos + dx * .16; lay();
+  if(pos !== target) raf = requestAnimationFrame(tick);
+ }
+ const kick = () => { if(!raf) raf = requestAnimationFrame(tick); };
+ const go = to => { target = to; kick(); };
+ RING = { step: n => go(Math.round(target) + n), to: i => go(Math.round(target) + near(i - Math.round(target))) };
+ st.addEventListener("pointerdown", e => {
+  if(e.button > 0) return;
+  drag = { x: e.clientX, p: pos, t: performance.now(), v: 0, lx: e.clientX, lt: performance.now(), moved: false, it: e.target.closest(".mnj-p") };
+  try { st.setPointerCapture(e.pointerId); } catch(q){}
+ });
+ st.addEventListener("pointermove", e => {
+  if(!drag) return; const dx = e.clientX - drag.x, now = performance.now(); if(Math.abs(dx) > 6){ drag.moved = true; st.classList.add("drag"); }
+  if(!drag.moved) return;
+  const unit = Math.max(110, st.clientWidth * .36); pos = drag.p - dx / unit; target = pos;
+  const dt = Math.max(1, now - drag.lt); drag.v = drag.v * .6 + (-(e.clientX - drag.lx) / unit / dt) * .4; drag.lx = e.clientX; drag.lt = now; kick();
+ });
+ const up = e => {
+  if(!drag) return; const d = drag; drag = null; st.classList.remove("drag");
+  if(!d.moved){ if(d.it){ const i = +d.it.dataset.i; if(i === ((Math.round(pos) % N) + N) % N) A.pick(P[i].id); else RING.to(i); } return; }
+  go(Math.round(pos + Math.max(-2, Math.min(2, d.v * 140))));
+ };
+ st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up);
+ st.addEventListener("keydown", e => {
+  if(e.key === "ArrowLeft"){ e.preventDefault(); RING.step(-1); } else if(e.key === "ArrowRight"){ e.preventDefault(); RING.step(1); }
+  else if(e.key === "Enter" || e.key === " "){ e.preventDefault(); A.pick(P[RI].id); }
+ });
+ let wt = 0; st.addEventListener("wheel", e => { if(Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); pos += e.deltaX / 260; target = pos; kick(); clearTimeout(wt); wt = setTimeout(() => go(Math.round(pos)), 140); }, { passive: false });
+ lay();
+}
+window.addEventListener("resize", () => { if(RING && S.scr === "home") RING.step(0); });
 function card(p){
  const b = G.best[p.id];
  return `<button class="pc" style="--c:${p.c}" data-a="pick" data-v="${p.id}"><span class="pv">${ava({...p.av})}</span><span class="pn">${p.n}</span><span class="pd">${p.d}</span><span class="pm"><b>${p.salT || fmt(p.sal) + " so'm"}</b>${b ? stars(b.st) : ""}</span>${G.cert[p.id] ? `<span class="cbadge">Sertifikat</span>` : ""}</button>`;
 }
 function vBrief(){
  const p = BY[S.pid], c = G.cert[p.id], b = G.best[p.id];
- return `<div class="wrap brief" style="--c:${p.c}"><div class="portrait">${ava({...p.av})}</div><div class="bi"><div><button class="back" data-a="home">← Barcha kasblar</button><h1>${p.n}</h1><p class="lead">${p.job}</p></div>
+ return `<div class="wrap brief" style="--c:${p.c}"><div class="portrait${MJ(p.id) ? " real" : ""}">${look(p)}</div><div class="bi"><div><button class="back" data-a="home">← Barcha kasblar</button><h1>${p.n}</h1><p class="lead">${p.job}</p></div>
  <div class="kpis"><div class="kpi"><span>Boshlang'ich ${(p.salL || "oylik maosh").toLowerCase()}</span><b>${fmt(p.sal * (c ? 1.15 : 1))} so'm</b></div><div class="kpi"><span>Ish muddati</span><b>5 oy, 5 topshiriq</b></div><div class="kpi"><span>${b ? "Eng yaxshi natija" : "Malaka"}</span><b>${b ? stars(b.st) + " " + b.sc + " ball" : (c ? "Sertifikat bor" : "Sertifikat yo'q")}</b></div></div>
  <h3>Sizni nima baholaydi</h3><div class="mlist">${p.ms.map(m => `<span>${icon(m.i)}${m.l}</span>`).join("")}</div>
  <p class="small">Har bir ko'rsatkich 60 dan boshlanadi. Biror ko'rsatkich nolga tushsa, lavozimdan ozod etilasiz.</p>
@@ -228,7 +304,7 @@ function vProf(){
  const rows = P.filter(p => G.best[p.id] || G.cert[p.id]);
  const strong = TK.map((k, i) => [k, r[i]]).filter(x => G.pos[x[0]]).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => TR[x[0]].toLowerCase());
  return `<div class="wrap" style="padding-top:20px"><button class="back" data-a="home">← Barcha kasblar</button><h1 class="ph">Kasbiy profilim</h1><p class="lead" style="margin:0">Profil har bir o'yindagi qarorlaringizdan yig'iladi: qaysi ko'nikmalarda kuchli ekaningiz va qaysi kasblar sizga mos kelishi. Qancha ko'p kasb o'ynasangiz, natija shuncha aniq bo'ladi.</p>
- ${ms.length ? `<div class="prof"><div class="box">${radar(r)}<p class="small" style="margin:6px 0 0">Har bir o'q bitta ko'nikma: shu ko'nikma talab qilingan topshiriqlardagi to'g'ri qarorlar ulushi.${strong.length ? ` Eng kuchli tomonlaringiz: ${strong.join(" va ")}.` : ""}</p></div><div><h2>Sizga mos kasblar</h2><div class="match">${ms.slice(0, 5).map(m => `<button class="mrow" style="--c:${m.p.c}" data-a="pick" data-v="${m.p.id}">${ava({...m.p.av})}<span><b>${m.p.n}</b><span class="bar"><i style="width:${m.v}%"></i></span></span><b>${m.v}%</b></button>`).join("")}</div><h2 style="margin-top:24px">Natijalarim</h2><div class="scroll"><table class="facts"><thead><tr><th>Kasb</th><th>Baho</th><th>Ball</th><th>Sertifikat</th></tr></thead><tbody>${rows.map(p => { const b = G.best[p.id]; return `<tr><td>${p.n}</td><td>${b ? stars(b.st) : "—"}</td><td>${b ? b.sc : "—"}</td><td>${G.cert[p.id] ? "bor" : "—"}</td></tr>`; }).join("")}</tbody></table></div><div class="acts"><button class="btn" data-a="reset">Natijalarni o'chirish</button></div></div></div>` : `<div class="empty box"><p>Hali birorta kasb oxirigacha o'ynalmagan. Bitta kasbni 5 oy davomida o'ynang, profilingiz shu yerda paydo bo'ladi.</p><button class="btn pri" data-a="home">Kasb tanlash</button></div>`}</div>`;
+ ${ms.length ? `<div class="prof"><div class="box">${radar(r)}<p class="small" style="margin:6px 0 0">Har bir o'q bitta ko'nikma: shu ko'nikma talab qilingan topshiriqlardagi to'g'ri qarorlar ulushi.${strong.length ? ` Eng kuchli tomonlaringiz: ${strong.join(" va ")}.` : ""}</p></div><div><h2>Sizga mos kasblar</h2><div class="match">${ms.slice(0, 5).map(m => `<button class="mrow" style="--c:${m.p.c}" data-a="pick" data-v="${m.p.id}">${MJ(m.p.id) ? `<span class="ava face" style="--fy:${MJ(m.p.id).fy || .2}">${look(m.p)}</span>` : ava({...m.p.av})}<span><b>${m.p.n}</b><span class="bar"><i style="width:${m.v}%"></i></span></span><b>${m.v}%</b></button>`).join("")}</div><h2 style="margin-top:24px">Natijalarim</h2><div class="scroll"><table class="facts"><thead><tr><th>Kasb</th><th>Baho</th><th>Ball</th><th>Sertifikat</th></tr></thead><tbody>${rows.map(p => { const b = G.best[p.id]; return `<tr><td>${p.n}</td><td>${b ? stars(b.st) : "—"}</td><td>${b ? b.sc : "—"}</td><td>${G.cert[p.id] ? "bor" : "—"}</td></tr>`; }).join("")}</tbody></table></div><div class="acts"><button class="btn" data-a="reset">Natijalarni o'chirish</button></div></div></div>` : `<div class="empty box"><p>Hali birorta kasb oxirigacha o'ynalmagan. Bitta kasbni 5 oy davomida o'ynang, profilingiz shu yerda paydo bo'ladi.</p><button class="btn pri" data-a="home">Kasb tanlash</button></div>`}</div>`;
 }
 
 /* ---------- modal ---------- */
@@ -377,7 +453,8 @@ function render(){
  else if(s === "fin") app.innerHTML = vFin();
  else if(s === "course") app.innerHTML = vCourse();
  else if(s === "prof") app.innerHTML = vProf();
- document.title = S.pid && s !== "home" && s !== "prof" ? `${BY[S.pid].n} · Kasb sinovi` : "Kasb sinovi";
+ document.title = S.pid && s !== "home" && s !== "prof" ? `${BY[S.pid].n} · MyNextJob` : "MyNextJob";
+ ringInit();
  if(s === "task" && cur().tm && S.tl > 0) startTimer();
  modal();
  motion();
@@ -474,6 +551,7 @@ function launch3D(id){
 }
 const A = {
  home:() => { S = {scr:"home"}; render(); top(); },
+ ring:v => { if(!RING) return; if(v === "-1" || v === "+1") RING.step(+v); else RING.to(+v); },
  pick:v => { if(v === "hokim") return launchHokim(); if(v === "moliya") return launchVazir(); if(v === "chegarachi") return launchChegara(); if(v === "taksi") return launchTaksi(); if(v === "ypx") return launchYpx(); if(v === "shifokor") return launchShifokor(); if(UCH3D[v]) return launch3D(v); S = {scr:"brief", pid:v}; render(); top(); },
  brief:() => { S = {scr:"brief", pid:S.pid}; render(); top(); },
  start:() => startRun(),
