@@ -47,7 +47,7 @@ export async function start(host, opts = {}) {
   }
   const X = window.ShKlinika, names = ["pol", "shift", "yog", "eshik", "papka", "tashqi", "ficus"], pics = { ...drawClinicPics() }; for (const n of names) pics[n] = await tex(X[n], n !== "tashqi" && n !== "ficus"); prog(.75);
   const R = await room(X, MATS, buildClinic, ZONES, pics); scene.add(R.group); if (hi) shootCubes(renderer, scene, R, q === "high" ? 256 : 128); prog(.85);
-  const A0 = await openPeople(window.ShOdam), B0 = await openPeople(window.ShShifokor); delete A0.men.ypx; delete A0.men.ypxf; const data = { ...A0, men: { ...A0.men, ...B0.men }, clips: { ...A0.clips, ...B0.clips } }, people = createPeople(scene, data, {}, { hi, max: 8, shadow: false, R: 60 }); prog(.95);
+  const A0 = await openPeople(window.ShOdam), B0 = await openPeople(window.ShShifokor); delete A0.men.ypx; delete A0.men.ypxf; const data = { ...A0, men: { ...A0.men, ...B0.men }, clips: { ...A0.clips, ...B0.clips } }, people = createPeople(scene, data, {}, { hi, max: 8, shadow: false, R: 60, soft: .85 }); prog(.95);
   const hemi = new THREE.HemisphereLight("#f4f8fb", "#b9ab98", 2.1), sun = new THREE.DirectionalLight("#fff3e0", 1.25), fill = new THREE.DirectionalLight("#ffffff", .5); scene.add(hemi, sun, sun.target, fill, fill.target);
   const LIT = { y: [[.15, .9, 1], 1.2, 1.85], h: [[-.1, .9, 1], 1.1, 1.8], x: [[-.35, .75, -1], 1.3, 1.75], m: [[.05, .75, -1], 1.25, 1.8], u: [YARD.sun, 1.7, 1.5] }, lit = { d: V(.15, .9, 1), k: 1.5, h: 2.1 };
   // where one can walk: the clinic or the house of a home visit

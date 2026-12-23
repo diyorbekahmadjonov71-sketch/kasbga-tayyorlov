@@ -3,9 +3,9 @@
 .sq .rec{display:flex;align-items:center;gap:8px;background:rgba(12,18,20,.72);color:#fff;border-radius:9px;padding:5px 11px;font:700 13px Rubik,sans-serif;letter-spacing:.04em}.sq .rec i{width:11px;height:11px;border-radius:50%;background:#ff3b30;animation:sqrec 1.4s infinite}.sq .rec span{font-variant-numeric:tabular-nums;opacity:.9}@keyframes sqrec{0%,60%{opacity:1}80%{opacity:.15}}
 /* soat olti yaqin */
 .sq .clk{background:#10242a;color:#fff;border-radius:14px;padding:6px 14px 7px;text-align:center}.sq .clk small{display:block;font:600 11.5px Inter,sans-serif;color:#b9cfd3}.sq .clk b{font:800 30px/1 Rubik,sans-serif;font-variant-numeric:tabular-nums}.sq .clk.x{background:#8f2d2a}.sq .clk.x small{color:#ffd9cf}
-/* sanalgan pul, budjet jadvali */
-.ik .csh{width:100%;border-collapse:collapse;margin:0 0 9px;background:#fff;border:1px solid #dde4e6;border-radius:12px;overflow:hidden;font:600 15px Inter,sans-serif;font-variant-numeric:tabular-nums}.ik .csh td{padding:6px 12px;border-top:1px solid #edf1f2}.ik .csh tr:first-child td{border-top:0}.ik .csh td+td{text-align:right}.ik .csh td:nth-child(2){color:var(--t);font-weight:800}.ik .bdj tr:first-child td{font-size:12.5px;color:#55696f;font-weight:600}
+/* budjet jadvali (umumiy qismi .csh kasbish.css da) */
+.ik .bdj tr:first-child td{font-size:12.5px;color:#55696f;font-weight:600}
 .ik .cns{display:flex;align-items:center;gap:5px;min-height:30px;margin:0 0 3px}.ik .cns small{font:600 13px Inter,sans-serif;color:#33454b;margin-right:4px}.ik .cns i{width:25px;height:25px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#ffe9a8,#e2b23a 58%,#b98518);box-shadow:inset 0 0 0 2px rgba(120,80,10,.35)}
 @media (prefers-reduced-motion:reduce){.sq .rec i{animation:none}}
-@media (max-width:820px),(pointer:coarse) and (max-width:1000px){.ik .csh{font-size:14px;margin-bottom:7px}.ik .csh td{padding:4px 10px}.sq .clk b{font-size:24px}.sq .rec{font-size:11.5px;padding:4px 9px}.ik .cns i{width:21px;height:21px}}
-@media (max-height:520px) and (min-width:560px){.ik .csh td{padding:2px 9px}.ik .csh{font-size:13px;margin-bottom:5px}.ik .cns{min-height:22px}.ik .cns i{width:17px;height:17px}}
+@media (max-width:820px),(pointer:coarse) and (max-width:1000px){.sq .clk b{font-size:24px}.sq .rec{font-size:11.5px;padding:4px 9px}.ik .cns i{width:21px;height:21px}}
+@media (max-height:520px) and (min-width:560px){.ik .cns{min-height:22px}.ik .cns i{width:17px;height:17px}}
