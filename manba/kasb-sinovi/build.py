@@ -2,7 +2,7 @@ import re
 import os
 d=os.path.dirname(os.path.abspath(__file__))+'/'
 src=open(d+'src.html',encoding='utf-8').read()
-data='\n'.join(open(d+f,encoding='utf-8').read() for f in ['d1.js','d2.js','d3.js'])
+data='\n'.join(open(d+f,encoding='utf-8').read() for f in ['d1.js','d2.js','d3.js','mnj.js'])
 eng=open(d+'engine.js',encoding='utf-8').read()
 scn=open(d+'sc.js',encoding='utf-8').read()+'\n'+open(d+'scenes.js',encoding='utf-8').read()
 out=src.replace('/*DATA*/',data).replace('/*SCENES*/','').replace('/*ENGINE*/','{\n'+scn+'\n'+eng[1:])

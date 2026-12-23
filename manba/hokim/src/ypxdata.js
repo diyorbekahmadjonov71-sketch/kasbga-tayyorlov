@@ -216,7 +216,7 @@ export const UI = {
   loading: ["Shahar yuklanmoqda…", "Город загружается…", "Loading the city…"],
   noFile: ["Shahar fayllari yuklanmadi. Internetni tekshirib, qayta urinib ko'ring.", "Файлы города не загрузились. Проверьте интернет и попробуйте ещё раз.", "The city files did not load. Check your connection and try again."],
   loading2: ["Ko'chalar, svetoforlar va patrul mashinasi tayyorlanmoqda.", "Готовим улицы, светофоры и патрульную машину.", "Preparing the streets, traffic lights and patrol car."],
-  sub: ["KASB SINOVI · 5 KUNLIK XIZMAT", "ПРОБА ПРОФЕССИИ · 5 ДНЕЙ СЛУЖБЫ", "CAREER TRIAL · 5 DAYS ON DUTY"],
+  sub: ["MYNEXTJOB · 5 KUNLIK XIZMAT", "MYNEXTJOB · 5 ДНЕЙ СЛУЖБЫ", "MYNEXTJOB · 5 DAYS ON DUTY"],
   lead: ["Siz Toshkentda yo'l-patrul xizmati inspektorisiz. Patrul mashinasida yurasiz, qoidabuzarlarni to'xtatasiz, qochganlarning ortidan quvasiz, YTH va buzuq svetoforda odamlarga yordam berasiz.", "Вы инспектор дорожно-патрульной службы в Ташкенте. Патрулируете город, останавливаете нарушителей, преследуете беглецов, помогаете при ДТП и на перекрёстках.", "You are a road patrol inspector in Tashkent. You patrol the city, stop offenders, chase those who flee, and help at crashes and broken traffic lights."],
   f1: [["Ta'qib", "Погоня", "Chases"], ["Qochgan haydovchini xavfsiz ushlash", "Задержать беглеца без жертв", "Catch a fleeing driver safely"]],
   f2: [["Tekshiruv", "Проверка", "Stops"], ["Har bir haydovchining o'z gapi bor, qaror sizniki", "У каждого водителя своя история, решение за вами", "Every driver has a story, the decision is yours"]],

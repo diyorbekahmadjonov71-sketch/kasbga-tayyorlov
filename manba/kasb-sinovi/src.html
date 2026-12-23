@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kasb sinovi</title>
-<meta name="claude:search" content="Kasb sinovi: yoshlar uchun kasb simulyatori o'yini. O'yinchi hokim, vazir, o'qituvchi, shifokor, chegarachi, taksi haydovchisi, YPX xodimi kabi 11 kasbdan birini tanlab, hujjat tekshiradi, qaror qabul qiladi, maoshi natijaga qarab o'zgaradi. Har topshiriqda animatsion sahna va gazeta yangiliklari bor. Hokim kasbi 5 yillik karyera rejimi: 3D tuman xaritasi, real demografik ma'lumotlar, vaqt bosimi va noqonuniy buyruq bilan vijdon sinovi. Papers, Please va Suzerain uslubidagi ta'limiy o'yin.">
+<title>MyNextJob</title>
+<meta name="claude:search" content="MyNextJob: yoshlar uchun kasb simulyatori o'yini. Kasb egalari aylana bo'ylab turadi, o'yinchi ularni chapga-o'ngga surib tanlaydi va kasb haqida o'qiydi. O'yinchi hokim, vazir, o'qituvchi, shifokor, chegarachi, taksi haydovchisi, YPX xodimi kabi 11 kasbdan birini tanlab, hujjat tekshiradi, qaror qabul qiladi, maoshi natijaga qarab o'zgaradi. Har topshiriqda animatsion sahna va gazeta yangiliklari bor. Hokim kasbi 5 yillik karyera rejimi: 3D tuman xaritasi, real demografik ma'lumotlar, vaqt bosimi va noqonuniy buyruq bilan vijdon sinovi. Papers, Please va Suzerain uslubidagi ta'limiy o'yin.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE occasion: a bright learning game for teenagers about serious public jobs, playful but respectful
@@ -42,10 +42,53 @@ a.tbtn{text-decoration:none;display:inline-flex;align-items:center}
 .tbtn:hover{background:rgba(255,255,255,.26)}
 .tbtn:focus-visible,.logo:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
+<style>
+/* MyNextJob: the professions stand on a ring; the one in front is chosen, its card tells what the player learns */
+.mnj{background:radial-gradient(70% 80% at 32% 62%,#17919b 0%,var(--tile) 62%);padding-bottom:clamp(20px,3vw,36px)}
+.mnj-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,3vw,44px);align-items:center;padding-top:4px}
+.mnj-l{display:grid;gap:8px}
+.mnj-h{color:#fff;font-size:clamp(28px,3.6vw,44px);font-weight:800;margin:4px 0 0}
+.mnj-top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:#dff5f6}
+.mnj-top p{margin:0;max-width:60ch}
+.mnj-stage{position:relative;margin-top:6px;height:clamp(400px,calc(100vh - 230px),640px);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none}
+.mnj-stage.drag{cursor:grabbing}
+.mnj-stage:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:24px}
+.mnj-floor{position:absolute;left:2%;right:2%;bottom:1%;height:24%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.2),rgba(255,255,255,.06) 72%,transparent);box-shadow:inset 0 0 0 2px rgba(255,255,255,.14)}
+.mnj-glow{position:absolute;left:50%;bottom:4%;width:40%;height:15%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 55%,#fff),transparent);opacity:.6}
+.mnj-p{position:absolute;left:50%;bottom:7%;height:90%;aspect-ratio:500/1280;transform-origin:50% 100%;translate:-50% 0;padding:0;border:0;background:none;transform-origin:50% 100%;cursor:pointer;will-change:transform,opacity;-webkit-tap-highlight-color:transparent}
+.mnj-p img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.mnj-p::before{content:"";position:absolute;left:10%;right:10%;bottom:-1.6%;height:4.5%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,22,26,.6),transparent)}
+.mnj-p .ava{width:100%;height:auto;margin-top:40%}
+.mnj-nm{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:8px;white-space:nowrap;font:600 16px/1.1 Rubik,sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);opacity:clamp(0,calc((var(--f,0) - .66) * 4),1)}
+.mnj-p.on .mnj-nm{opacity:0}
+.mnj-p:focus-visible{outline:none}.mnj-p:focus-visible img{filter:drop-shadow(0 0 3px var(--gold)) drop-shadow(0 0 3px var(--gold))}
+.mnj-ctl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:2px}
+.mnj-ar{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(6,42,47,.5);color:#fff;font:600 30px/1 Rubik,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.mnj-ar:hover{background:rgba(6,42,47,.75)}.mnj-ar:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.mnj-n{min-width:64px;text-align:center;color:#dff5f6;font:600 15px Rubik,sans-serif}
+.mnj-info{--c:var(--tile);background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(18px,2.4vw,30px);box-shadow:0 26px 60px -30px rgba(0,0,0,.65);border-top:6px solid var(--c)}
+.mnj-info.sw{animation:mnjIn .3s ease-out}
+@keyframes mnjIn{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
+.mnj-fmt{display:inline-block;margin:0 0 10px;padding:6px 11px;border-radius:999px;background:color-mix(in srgb,var(--c) 13%,var(--bg));color:var(--ct);font:600 13.5px/1.2 Rubik,sans-serif}
+.mnj-info h2{font-size:clamp(28px,3.2vw,38px);margin:0 0 12px}
+.mnj-job{margin:16px 0 0;color:var(--mut);font-size:15.5px}
+.mnj-info h3{font-size:15.5px;margin:18px 0 8px}
+.mnj-learn{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.mnj-learn li{position:relative;padding-left:28px}
+.mnj-learn li::before{content:"";position:absolute;left:0;top:.2em;width:18px;height:18px;border-radius:50%;background:var(--c) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 18 18%22%3E%3Cpath d=%22M5 9.4l2.6 2.6L13 6.6%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/18px no-repeat}
+.mnj-sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px}
+.mnj-sk span{display:grid;gap:5px;font-size:13.5px}
+.mnj-sk i{display:flex;gap:3px}.mnj-sk u{flex:1;height:7px;border-radius:4px;background:var(--line)}.mnj-sk u.on{background:var(--c)}
+.mnj-meta{display:grid;gap:4px;margin:16px 0 0;font-size:14.5px;color:var(--mut)}.mnj-meta b{color:var(--ink);font-weight:600}
+.mnj-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.mnj-act .btn{min-width:180px;text-align:center;font:700 17px/1.2 Rubik,sans-serif}
+@media(max-width:899px){.mnj{background:radial-gradient(90% 60% at 50% 34%,#17919b 0%,var(--tile) 64%)}.mnj-in{grid-template-columns:minmax(0,1fr);gap:10px}.mnj-stage{height:clamp(330px,52vh,520px)}.mnj-ar{width:46px;height:46px;font-size:27px}.mnj-sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:520px) and (min-width:640px){.mnj-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.mnj-h{font-size:24px}.mnj-top p{display:none}.mnj-stage{height:calc(100vh - 178px);min-height:200px}.mnj-ar{width:42px;height:42px;font-size:24px}.mnj-info{max-height:calc(100vh - 76px);overflow:auto}.mnj-sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 <header class="band">
 <svg class="pat" aria-hidden="true"><defs><pattern id="girih" width="60" height="60" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="1.4"><rect x="15" y="15" width="30" height="30"/><rect x="15" y="15" width="30" height="30" transform="rotate(45 30 30)"/><circle cx="30" cy="30" r="6.5"/><path d="M0 30h7M53 30h7M30 0v7M30 53v7"/><circle cx="0" cy="0" r="6"/><circle cx="60" cy="0" r="6"/><circle cx="0" cy="60" r="6"/><circle cx="60" cy="60" r="6"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#girih)"/></svg>
 <div class="wrap top">
-<button class="logo" data-a="home" aria-label="Kasb sinovi: bosh sahifa"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#f0b429"><rect x="8" y="8" width="16" height="16" rx="2"/><rect x="8" y="8" width="16" height="16" rx="2" transform="rotate(45 16 16)"/></g><circle cx="16" cy="16" r="5.5" fill="#0d6b74"/><circle cx="16" cy="16" r="2.2" fill="#fff"/></svg><span>Kasb sinovi</span></button>
+<button class="logo" data-a="home" aria-label="MyNextJob: bosh sahifa"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#f0b429"><rect x="8" y="8" width="16" height="16" rx="2"/><rect x="8" y="8" width="16" height="16" rx="2" transform="rotate(45 16 16)"/></g><circle cx="16" cy="16" r="5.5" fill="#0d6b74"/><circle cx="16" cy="16" r="2.2" fill="#fff"/></svg><span>MyNextJob</span></button>
 <nav class="tnav"><button class="tbtn" data-a="home">Kasblar</button><button class="tbtn" data-a="prof">Kasbiy profilim</button></nav>
 </div>
 </header>
@@ -81,6 +124,8 @@ a.tbtn{text-decoration:none;display:inline-flex;align-items:center}
 @media(max-width:760px){.brief{grid-template-columns:minmax(0,1fr)}.brief .portrait{max-width:260px}}
 .portrait{background:color-mix(in srgb,var(--c) 20%,var(--card));border-radius:26px;aspect-ratio:1;display:grid;place-items:end center;overflow:hidden}
 .portrait .ava{width:100%;height:auto;display:block}
+.portrait.real{aspect-ratio:3/4;place-items:end center;background:radial-gradient(70% 50% at 50% 100%,color-mix(in srgb,var(--c) 34%,var(--card)),color-mix(in srgb,var(--c) 12%,var(--card)))}
+.portrait.real{position:relative}.portrait.real img{position:absolute;left:50%;bottom:2%;height:94%;width:auto;translate:-50% 0;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
 .brief h1{font-size:clamp(34px,5vw,48px);margin-bottom:12px}
 .bi{display:grid;gap:14px}
 .bi h3{margin-top:6px}
@@ -302,6 +347,7 @@ input[type=range]:focus-visible{outline:3px solid var(--gold)}
 .mrow:hover{border-color:var(--c)}
 .mrow:focus-visible{outline:3px solid var(--gold)}
 .mrow .ava{width:48px;height:48px;border-radius:12px;background:color-mix(in srgb,var(--c) 18%,var(--card))}
+.mrow .ava.face{display:block;overflow:hidden;position:relative}.mrow .ava.face img{position:absolute;left:50%;top:calc(24px - var(--fy) * 230px);width:90px;max-width:none;height:230px;translate:-50% 0}
 .mrow .bar{display:block;background:var(--line);margin-top:6px}
 .mrow .bar i{background:var(--c)}
 .mrow>b{font:700 18px Rubik,sans-serif}
