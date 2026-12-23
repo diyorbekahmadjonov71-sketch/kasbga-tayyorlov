@@ -28,12 +28,14 @@ async function setup() {
   return { renderer, scene, P, cam, data };
 }
 let S = null;
-/** a person standing at ease: arms down by the sides, hands a little in front, head level; the turn is the body's angle to the camera */
+/** a person standing at ease: shoulders let down, arms hanging by the sides with the palms to the thighs, head and neck halfway to level, feet under the hips.
+ *  The shoulders go down first: an arm brought down from the clip's open pose alone pushes the top of the shoulder up into a hard corner. turn = the body's angle to the camera */
 const ease = (o) => (t) => {
   if (o.mode === 0) return;
-  t.aim("LeftArm", .16, -1, .06 + o.arm, 1); t.aim("RightArm", -.16, -1, .06 + o.arm, 1); // upper arms down by the sides; the forearms keep the clip's natural bend
-  if (o.mode === 2) { t.aim("LeftForeArm", .06, -1, .18, 1); t.aim("RightForeArm", -.06, -1, .18, 1); }
-  t.aim("neck", 0, 1, .06, 1); t.aim("Head", 0, 1, .02, 1); // head level, eyes to the camera
+  const S = .7; t.spin("LeftShoulder", "z", -S); t.spin("RightShoulder", "z", S); // collarbones down
+  t.aim("LeftArm", .2, -1, .04 + o.arm, 1); t.aim("RightArm", -.2, -1, .04 + o.arm, 1); t.aim("LeftForeArm", .1, -1, .16, 1); t.aim("RightForeArm", -.1, -1, .16, 1); // arms down, elbows a little bent
+  t.turn("LeftArm", "y", -.8); t.turn("RightArm", "y", .8); t.turn("LeftForeArm", "y", -.4); t.turn("RightForeArm", "y", .4); // palms turned in to the thighs, not to the front
+  t.aim("neck", 0, 1, .06, .5); t.aim("Head", 0, 1, .02, .5); // halfway: fully upright tips some heads back
   t.aim("LeftUpLeg", .07, -1, .02, 1); t.aim("RightUpLeg", -.07, -1, .02, 1); t.aim("LeftLeg", .03, -1, -.02, 1); t.aim("RightLeg", -.03, -1, -.02, 1); // feet under the hips, not the wide stance of the idle clip
   if (o.head) t.spin("Head", "y", o.head);
 };
@@ -41,7 +43,7 @@ window.kasbTypes = async () => { S ||= await setup(); return Object.keys(S.data.
 /** one picture: { type, turn (radians), arm, head, tint } → a PNG with transparency */
 window.kasbRasm = async (o) => {
   S ||= await setup(); const { renderer, scene, P, cam } = S;
-  const p = new P.Odam(o.type, { x: 0, z: 0, h: o.turn || 0, clip: "tur", far: false, tint: o.tint || [1, 1, 1] }); p.t = 0; p.rate = 0; p.pose = ease({ arm: o.arm || 0, head: o.head || 0, mode: o.mode ?? 2 }); if (o.clip) { p.clip = o.clip; p.t = o.t || 0; }
+  const p = new P.Odam(o.type, { x: 0, y: o.y || 0, z: 0, h: o.turn || 0, clip: "tur", far: false, tint: o.tint || [1, 1, 1] }); p.t = 0; p.rate = 0; p.pose = ease({ arm: o.arm || 0, head: o.head || 0, mode: o.mode ?? 2 }); if (o.clip) { p.clip = o.clip; p.t = o.t || 0; }
   // the same frame for everybody, so heights stay true: the picture shows 2.1 m from just under the feet, a person of 1.8 m fills 85% of it
   cam.position.set(0, .98, 8.6); cam.lookAt(0, .98, 0); cam.updateProjectionMatrix();
   for (let i = 0; i < 3; i++) { P.update(.016, cam); renderer.render(scene, cam); }
