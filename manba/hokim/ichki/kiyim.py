@@ -9,10 +9,11 @@ Sozlamalar (ranglar 0..255):
   qora, kul, oq, kok: [r,g,b]  qora kiyim, kulrang shim, oqish ko'ylak, ko'k kombinezon rangi
   gul: [r,g,b], gulk: 0..1     gulli ko'ylak shu rangga o'tadi (gulk: naqshning eski rangidan qancha qoladi)
   romol: [r,g,b]               ro'mol (yuzdan boshqa bosh)
-  soch: [r,g,b]                soch rangi
+  soch: [r,g,b]                soch rangi; sochpast: yelkaga tushgan soch qaysi balandlikkacha (metr)
   soqol: 0..1, moylov: 0..1    soqol va mo'ylov quyuqligi; soqolrang: [r,g,b]; burun, ogiz: burun osti va lab chizig'i burun uchidan qancha past (metr)
   tana: [r,g,b]                beldan yuqoridagi kiyim, rangi qanday bo'lmasin (bo'yin va qo'llar qoladi)
   bugdoy: 0..1                 teri qorayishi
+  tish: [x0, x1, y0, y1]       tishlar ko'rinmasin, og'iz yopiq: og'izning o'rni burun uchidan (metr)
   sifat: 72                    webp sifati (mayda gulli matoga 58 yetadi)
 """
 import sys, json, numpy as np
@@ -65,8 +66,9 @@ def odam(a, js, C):
     if "gul" in C: low = sm(F["chin"] - .02, F["chin"] - .09, y) * sm(.10, .20, y); hands = skin * sm(.50, .60, ax) ; dye(body * low * (1 - hands) * (1 - C.get("gulk", .2)), C["gul"], .30, 1.25)
     face = head * sm(F["ez"] - .010, F["ez"] + .022, z) * (1 - sm(F["ny"] + .070 * s, F["ny"] + .086 * s, y))
     if "romol" in C: dye(np.maximum(head, sm(F["chin"] - .16, F["chin"] - .10, y) * (z < F["ez"] + .02) * (ax < F["half"] * 1.25)) * (1 - face * sm(.5, .8, skin + face * .6)), C["romol"], .28, 1.15)
-    if "soch" in C: dye(head * (1 - sm(.26, .36, v)) * (1 - sm(-.004, .012, F["ny"] + .055 * s - y) * face), C["soch"], .55, 3.0)
-    if "tana" in C: neck = sm(F["chin"] - .085, F["chin"] - .065, y) * (1 - sm(.065, .085, ax)) * skin; dye(body * sm(.850, .872, y) * (1 - neck), C["tana"], .20, 1.0)
+    if "soch" in C: low = sm(C.get("sochpast", 9) - .02, C.get("sochpast", 9), y); dye(np.maximum(head * (1 - sm(-.004, .012, F["ny"] + .055 * s - y) * face), low * (1 - head)) * (1 - sm(.26, .36, v)), C["soch"], .55, 3.0)
+    if "tish" in C: x0, x1, y0, y1 = [q * s for q in C["tish"]]; Y = y - F["ny"]; k = head * sm(x0 - .003, x0 + .003, x) * (1 - sm(x1 - .003, x1 + .003, x)) * sm(-y1 - .002, -y1 + .002, Y) * (1 - sm(-y0 - .002, -y0 + .002, Y)) * sm(.46, .56, v) * (1 - sm(.20, .27, sat)); dye(k, [172, 104, 98], .55, .45)
+    if "tana" in C: neck = sm(F["chin"] - .085, F["chin"] - .065, y) * (1 - sm(.065, .085, ax)) * skin; dye(body * sm(.850, .872, y) * (1 - neck) * sm(.26, .38, v), C["tana"], .20, 1.0)
     if C.get("bugdoy"): m = (sm(-25, -10, hh) * (1 - sm(45, 60, hh)) * sm(.10, .20, sat) * sm(.22, .40, v) * np.maximum(head, skin) * C["bugdoy"])[..., None]; out = out * (1 - m) + out * np.array([.84, .74, .66], np.float32) * m
     if C.get("soqol") or C.get("moylov"):
         nb, og = C["burun"] * s, C["ogiz"] * s; Y = y - F["ny"]; grain = 1 + .22 * (np.random.default_rng(7).random((H, W)).astype(np.float32) - .5); front = sm(.04, .25, hd) * sm(F["ez"] + .002, F["ez"] + .020, z); c = np.array(C.get("soqolrang", [36, 29, 26]), np.float32) / 255
