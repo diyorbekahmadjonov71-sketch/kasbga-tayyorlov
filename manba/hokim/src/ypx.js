@@ -10,6 +10,7 @@ import { createHome } from "./shuy.js";
 import { createSound } from "./shovoz.js";
 import { HOME, HUI, FAMILY } from "./ypxhome.js";
 import { BHM, FINES, fineSum, METERS, DAYS, CASES, FATHER, CRASH, UI, RULES, SOURCES } from "./ypxdata.js";
+import { createMusic } from "./musiqa.js";
 
 const KEY = "kasb-ypx-v1", LKEY = "bilga-lang", LANGS = ["uz", "ru", "en"];
 const BASE = (() => { try { return document.currentScript.src.replace(/[^/]*$/, ""); } catch(e){ return ""; } })();
@@ -83,10 +84,12 @@ export async function start(host, opts = {}){
   const cv = $(".hk-cv"), ov = $(".hk-ov"), topEl = $(".hk-top"), msEl = $(".yp-ms"), phone = $(".tk-phone"), phoneB = $(".tk-ph-b"), phoneS = $(".tk-ph-s"), toasts = $(".tk-toasts"), actBtn = $(".tk-act"), mapCv = $(".tk-map"), navEl = $(".tk-nav"), fadeEl = $(".hk-fade"), talkEl = $(".yp-talk");
   const lowPower = window.innerWidth < 760 || /Android|iPhone|iPad/i.test(navigator.userAgent), touch = matchMedia("(pointer: coarse)").matches || opts.touch;
   const label = (uk, kb) => t_(UI[uk]) + (touch || !kb ? "" : " (" + kb + ")");
+  const music = createMusic(root, { lang: () => li, touch }); // YouTube musiqasi: panel va yuqoridagi tugma (musiqa.js)
   function labels(){
     document.documentElement.lang = LANGS[li]; root.setAttribute("aria-label", t_(UI.title)); $(".yp-ti").textContent = t_(UI.title); $(".yp-r").textContent = t_(UI.radio); $(".tk-spd small").textContent = t_(UI.kmh);
     const b = a => root.querySelector(`.hk-btns [data-a=${a}]`); b("siren").textContent = label("siren", "L"); b("body").textContent = label("body", "K"); b("cam").textContent = label("view", "C"); b("help").textContent = t_(UI.rules); b("exit").textContent = t_(UI.exit);
     root.querySelectorAll(".tk-touch button").forEach(q => { const n = t_(UI.touch[q.dataset.k]); q.setAttribute("aria-label", n); if(q.dataset.k === "gas" || q.dataset.k === "brake") q.textContent = n; });
+    music.labels();
   }
   labels();
   ov.hidden = false; ov.innerHTML = `<div class="md"><h2>${t_(UI.loading)}</h2><p class="sub">${t_(UI.loading2)}</p><div class="yp-load"><u></u></div></div>`;
