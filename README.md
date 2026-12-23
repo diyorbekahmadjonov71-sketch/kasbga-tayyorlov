@@ -144,6 +144,16 @@ Qarorlar ta'lim, ishonch, budjet va energiyaga ta'sir qiladi. Tanish-bilishchili
 
 Odamlar, maktablar, shartnomalar va voqealar to'qima, televizordagi suratlar namuna. Raqamlar manbasi va sanasi bilan o'yindagi «Yo'riqnoma» oynasida, manbada `tvdata.js` dagi `SRC` da: PF-213 va PF-265 farmonlari, Hisob palatasi, PISA-2025, O'RQ-445, O'RQ-641, O'RQ-684, O'RQ-901, O'RQ-931, O'RQ-996 qonunlari, Gazeta.uz, Daryo.uz va Norma.uz xabarlari.
 
+## Soliq inspektori rejimi: «5 kunlik ish haftasi»
+
+Kasblar ro'yxatida «Soliq inspektori» kartasi bosilganda 3D rejim ochiladi (`docs/oyinlar/soliq.js` va `soliq-xona.js`, `dokon-xona.js`, `sex-xona.js`, `savdo-odam.js`, `kiyim-odam.js`, `idora-odam.js`, `kasb-odam.js`, `oqituvchi-odam.js`; manbasi `manba/hokim/src/soliq.js`, `sol*.js`, umumiy dvigatel `shhafta.js` va umumiy vaziyat turlari `kasbish.js`; yig'ish: `node build-soliq.mjs`). O'yin uch tilda, inspektor erkak yoki ayol.
+
+Besh kun, 20 vaziyat: inspeksiya (xavf ro'yxati, kechikkan hisobot, kassa bilan hisobotni solishtirish, sinfdoshning iltimosi), minimarket (kassadagi pulni cheklar bilan solishtirish, ichimliklar kodini skaner qilish, «mehmondo'stlik» xaltasi, buyruqsiz tekshiruv), chorshanba (soxta fakturalar, pensioner imtiyozi, uchinchi darchadagi to'rt savol, jarima rejasi), mebel sexi (ishchilarni sanash, konvertdagi oylik, taxtalarni hujjat bilan solishtirish, «konsalting» taklifi), juma (yong'indan keyingi qarz, o'z xatosi, maktab o'quvchilari bilan budjet tangalari, yopilishdan oldingi ma'lumotnoma). Kechqurun uyda oila.
+
+Qarorlar qonun, ishonch, budjet va energiyaga ta'sir qiladi. Pul yoki sovg'a ikkinchi marta olinsa, o'yin xizmatdan bo'shatish bilan tugaydi.
+
+Odamlar, firmalar, summalar va voqealar to'qima. Qoida va raqamlar 2026-yil dekabr holatiga, manbasi va sanasi bilan o'yindagi «Yo'riqnoma» oynasida, manbada `soldata.js` dagi `SRC` va `soldata2.js` dagi `SRC2` da: PF-95, PF-100, PF-175 farmonlari, PQ-49, PQ-138 qarorlari, O'RQ-1108 va O'RQ-445 qonunlari, Vazirlar Mahkamasining 830- va 393-son qarorlari, Soliq qo'mitasi xabarlari. 2027-yil 1-yanvardan ayrim qoidalar o'zgaradi (masalan, birinchi xatoga 10 kun muddat), shunda matnlarni yangilash kerak.
+
 ## Chegarachi rejimi: «Chegarachi: 5 yil»
 
 Kasblar ro'yxatida «Chegarachi» kartasi bosilganda 3D rejim ochiladi. Siz DXX Chegara qo'shinlarining yosh leytenantisiz (erkak yoki ayol), o'tkazish punktida pasport nazoratida ishlaysiz. O'yin 60 oy (2027–2031). Har yili buyruq bilan boshqa punktga o'tkazilasiz, oila ham siz bilan ko'chadi:
