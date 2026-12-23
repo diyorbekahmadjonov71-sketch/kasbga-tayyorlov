@@ -12,7 +12,7 @@ Holat: 2026-yil 23-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar di
 |---|---|---|
 | Tuman hokimi (`hokim`) | 3D, «Hokim: 5 yil» | `game.js`, `world.js`, `office.js`, `home.js`, `hot.js`, `map.js`, `sim.js`, `data.js`, hikoya `story/*.ink` |
 | Moliya vaziri (`moliya`) | 3D, «Vazir: 5 yil» | `vgame.js`, `ministry.js`, `trip.js`, `airport.js`, `vstage.js`, `vsim.js`, `vdata.js`, hikoya `vstory/` |
-| Chegarachi (`chegarachi`) | 3D, «Chegarachi: 5 yil» | `cgame.js`, `checkpoint.js`, `cdata.js`, hikoya `cstory/` |
+| Chegarachi (`chegarachi`) | 3D, «Chegarachi: 5 yil», YPX grafikasi va odamlari bilan | `cgame.js` (o'yin), `chpost.js` (post), `chuy.js` (uy va yotoqxona), `chodam.js` (odamlar, forma), `chstage.js`, `cdata.js`, hikoya `cstory/`; YPX ning `shahar-*.js` fayllaridan foydalanadi |
 | Taksi haydovchisi (`taksi`) | 3D, haqiqiy Toshkent markazi (YPX shahri), Chevrolet Cobalt, «5 kunlik ish haftasi», uch tilda | `taksi.js`, `taksidata.js`, `shtaksi.js` va shahar `sh*.js`; fayllari `docs/oyinlar/taksi.js` va `shahar-*.js` |
 | YPX xodimi (`ypx`) | 3D, haqiqiy Toshkent markazi, «5 kunlik smena», uch tilda | `ypx.js`, `ypxdata.js`, `ypxhome.js` va shahar: `sh*.js` (quyida «YPX o'yini» bo'limida); fayllari `docs/oyinlar/ypx.js` va `shahar-*.js` |
 | Shifokor (`shifokor`) | 3D poliklinika va mahalla uyi, «5 kunlik ish haftasi», uch tilda | `shifokor.js`, `shifdata.js`, `shifdata2.js`, `shifhome.js` va boshqalar (quyida «Shifokor o'yini» bo'limida); fayllari `docs/oyinlar/shifokor*.js`, `shahar-odam.js`, `shahar-uy.js` |
@@ -25,6 +25,16 @@ Holat: 2026-yil 23-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar di
 Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yxatdan olib tashlandi, boshqa yangi kasb qo'shilmaydi. Hokim o'yinidagi avtobus va piyodalar 3-pull requestda tuzatilgan. YPX haqiqiy Toshkentga 8-pull requestda ko'chirilgan (4-sini ham o'z ichiga oladi). Taksi o'yinini shu Toshkent shahriga foydalanuvchi qarori bilan (2026-yil 22-dekabr) 1-akkaunt ko'chirdi: branch `oyin/taksi-toshkent`, 9-pull request, mashina Chevrolet Cobalt. Eski katakli shahar (`tkcity.js`, `tkcar.js`, `tkgrid.js`, `tktraffic.js`, `tkdata.js`) va uning testlari olib tashlandi. 9-pull request 2026-yil 22-dekabrda `main` ga qo'shildi. Shifokor 3D qilindi (branch `oyin/shifokor`, 12-pull request), O'qituvchi 3D qilindi (branch `oyin/oqituvchi`, 13-pull request, shifokor branch'i ustida), Ta'lim vaziri 3D qilindi (branch `oyin/talim-vaziri`, 14-pull request, o'qituvchi branch'i ustida), Soliq inspektori 3D qilindi (branch `oyin/soliq`, 16-pull request, ta'lim vaziri branch'i ustida), Bank kredit mutaxassisi 3D qilindi (branch `oyin/bank`, 18-pull request, soliq branch'i ustida), Tadbirkor 3D qilindi (branch `oyin/tadbirkor`, 19-pull request, bank branch'i ustida). Bu oltita pull request (12, 13, 14, 16, 18, 19) va taksidagi kichik tuzatish (10-pull request) 2026-yil 23-dekabrda foydalanuvchi ruxsati bilan `main` ga qo'shildi. Shu bilan ro'yxatdagi 11 kasbning hammasi 3D: 2D dvigatel (`scenes.js`, `sc.js`, `engine.js` dagi vazifa oynalari) hozir hech qaysi kasbda ishlatilmaydi, lekin fayllari turibdi.
 
 3D fayllarning hammasi `manba/hokim/src/` da.
+
+Foydalanuvchi qarori (2026-yil 23-dekabr): chegarachi o'yini YPX dagi grafika va odamlar bilan qayta qilindi. Foydalanuvchi buni to'g'ridan-to'g'ri 1-akkauntdan so'ragani uchun bu ishni 1-akkaunt qildi (`oyin/chegara-real` branch). Ruscha va inglizcha tarjima keyingi alohida ish.
+
+## Chegarachi o'yini: bilish kerak bo'lganlar
+
+- Grafika YPX bilan bir xil: osmon (`shosmon.js`), odamlar (`shodam.js`, `shahar-odam.js`), mashinalar (`shmashina.js`), rasmlar (`shahar-rasm*.js`), uy (`shxona.js`, `shahar-uy.js`). `cgame.js` bu fayllarni o'yin boshida `chegara.js` yonidan yuklaydi: `shahar-odam.js`, `shahar-mashina.js`, `shahar-mashina2.js`, `shahar-rasm.js`, `shahar-rasm-k1.js` (telefonda `shahar-rasm-s.js`), `shahar-uy.js`. Artefaktga ham shular yuklanadi.
+- `chodam.js`: chegarachi (yashil, `chg`/`chgf`) va bojxonachi (to'q ko'k, `boj`/`bojf`) formasi YPX xodimi modelidan bo'yab olinadi; qiz, erkak va yigit modellariga yana 5, 5 va 4 xil kiyim rangi qo'shiladi (`qiz1`… `yigit4`). `lookOf(spec)` eski o'yindagi odam tavsifidan model, kiyim va bo'yni tanlaydi. Soxta pasportdagi surat har doim boshqa yuzli modeldan olinadi.
+- `chpost.js`: zal (beshta kabina, ilonsimon navbat, bojxona), smena boshlig'i xonasi (T shaklidagi stol, hamma o'tiradi), qo'shimcha tekshiruv xonasi (tik turib ishlanadigan stol, oltita joy) va besh punktning tashqi manzarasi. Xonalarda yaqin kadr odamlar orasidan to'siqsiz burchakni o'zi tanlaydi (`roomShot`). Pasport va panel rasmlari shu sahnaning uzoqdagi studiyasida chiziladi (`portrait`).
+- `chuy.js`: oila YPX uyida o'tiradi. Dovut-ota yili inspektor postdagi yotoqxonada, oila bilan planshetda video qo'ng'iroq. YPX dagi kabi, ishdan formada keladi.
+- Sinash: `cscene.html#scene=@shift&m=12&fast=1` (smena), `#scene=cg_attest,ct_kinolog&m=11` (xonalar), `#scene=@eve&m=24` (yotoqxona). Sinov sahifasida `window.ChegaraDebug` bor: kim qayerda turgani, `shot(...)`, `setSite(...)`. Odam va kiyim ro'yxati: `test/ch/odamtest.js` (`dist/odamtest.html`). Hikoya sahnalarini bosib o'tib, xatolarni yig'adigan test: `python3 test/ch/sahna.py <knotlar> <oy> <nom>`.
 
 ## 3D qanday ishlaydi
 
@@ -52,7 +62,7 @@ Talablar: real amaldorlarning ismi ishlatilmaydi; jarima, maosh, narx kabi raqam
 - Kompyuterda GPU bo'lmasa, Chrome'ni dasturiy grafika bilan ishga tushiring: `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`. Sekin (4–5 kadr/s), lekin to'g'ri ishlaydi.
 - Sinov sahifalari `manba/hokim/test/pages/` da. Ularni `dist/` ga ko'chirib, `dist` ichida `python3 -m http.server 8777` ni ishga tushiring. Taksi uchun `tk.html` (`?fast` animatsiyalarni o'tkazib yuboradi, `?touch` telefon tugmalarini ko'rsatadi, `?lang=ru`). Test rejimida `window.TKG` bor: `sim(soniya, tugmalar)`, `D` (kun), `S` (saqlangan holat), `car`, `taxi`, `park()` (mashinani joriy buyurtma yoki shoxobcha yoniga qo'yadi), `act()`, `accept()`, `jump(kun)`, `shotNow()`, `camAt` (kamerani qo'lda qo'yish).
 - Taksi testlari: `test/tk/hafta.py [urug']` (butun hafta: hamma buyurtmalar, suhbatlar, unutilgan telefon, yoqilg'i), `qoida.py` (yoqilg'i quyish, haydash va sarf, qizil chiroq va kamar jarimasi), `korinish.py` (ekran rasmlari). Rasmlar `/tmp/tk` da.
-- Hokim, vazir va chegarachi uchun eski test skriptlari `test/` da.
+- Hokim va vazir uchun eski test skriptlari `test/` da. Chegarachi hikoyasining mantiq testi: `node test/cwalk.mjs` (200 ta avtomatik o'yin).
 
 ## Foydalanuvchi talab qilgan va bajarilgan narsalar (taksi)
 

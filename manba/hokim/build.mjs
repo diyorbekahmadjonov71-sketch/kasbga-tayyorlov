@@ -14,7 +14,7 @@ fs.rmSync("build/src", { recursive: true, force: true }); fs.mkdirSync("build/sr
 const OK = "ʻ", TUT = "ʼ";
 for(const f of fs.readdirSync("src")){
   let s = fs.readFileSync("src/" + f, "utf8");
-  if(["data.js", "game.js", "office.js", "hot.js", "vdata.js", "vgame.js", "ministry.js", "trip.js", "checkpoint.js", "cdata.js", "cgame.js"].includes(f)){
+  if(["data.js", "game.js", "office.js", "hot.js", "vdata.js", "vgame.js", "ministry.js", "trip.js", "chpost.js", "chuy.js", "cdata.js", "cgame.js"].includes(f)){
     s = s.replace(/([oOgG])'(?=[A-Za-z])/g, "$1" + OK).replace(/([A-Za-z])'(?=[A-Za-z])/g, "$1" + TUT).replace(/([gG])'(?=[\s,.;:!?»"\)\]])/g, "$1" + OK);
   }
   if(f === "world.js") s = s.replace(/BOG'ISTON/g, "BOG" + OK + "ISTON").replace(/G'ISHT/g, "G" + OK + "ISHT").replace(/BOG'CHA/g, "BOG" + OK + "CHA").replace(/name: "([^"]*)"/g, (m, t) => 'name: "' + t.replace(/([oOgG])'(?=[A-Za-z])/g, "$1" + OK).replace(/([A-Za-z])'(?=[A-Za-z])/g, "$1" + TUT) + '"');
@@ -22,9 +22,11 @@ for(const f of fs.readdirSync("src")){
   if(f === "kit.js") s = s.replace(/require\("\.\.\/assets\/([\w-]+)\.glb"\)/g, 'require("../glb/$1.glb")').replace(/from "\.\.\/assets\//g, 'from "../../assets/');
   fs.writeFileSync("build/src/" + f, s);
 }
-await esbuild.build({ entryPoints: ["build/src/game.js"], bundle: true, minify: true, outfile: "dist/hokim.js", format: "iife", loader: { ".glb": "base64", ".png": "dataurl", ".css": "text", ".json": "text" }, logLevel: "warning", nodePaths: ["node_modules"], legalComments: "none", target: "es2020" });
-await esbuild.build({ entryPoints: ["build/src/vgame.js"], bundle: true, minify: true, outfile: "dist/vazir.js", format: "iife", loader: { ".glb": "base64", ".png": "dataurl", ".css": "text", ".json": "text" }, logLevel: "warning", nodePaths: ["node_modules"], legalComments: "none", target: "es2020" });
+const only = process.argv.includes("--chegara"); // only the border guard game
+if(!only) await esbuild.build({ entryPoints: ["build/src/game.js"], bundle: true, minify: true, outfile: "dist/hokim.js", format: "iife", loader: { ".glb": "base64", ".png": "dataurl", ".css": "text", ".json": "text" }, logLevel: "warning", nodePaths: ["node_modules"], legalComments: "none", target: "es2020" });
+if(!only) await esbuild.build({ entryPoints: ["build/src/vgame.js"], bundle: true, minify: true, outfile: "dist/vazir.js", format: "iife", loader: { ".glb": "base64", ".png": "dataurl", ".css": "text", ".json": "text" }, logLevel: "warning", nodePaths: ["node_modules"], legalComments: "none", target: "es2020" });
 await esbuild.build({ entryPoints: ["build/src/cgame.js"], bundle: true, minify: true, outfile: "dist/chegara.js", format: "iife", loader: { ".glb": "base64", ".png": "dataurl", ".css": "text", ".json": "text" }, logLevel: "warning", nodePaths: ["node_modules"], legalComments: "none", target: "es2020" });
 console.log("dist/vazir.js", (fs.statSync("dist/vazir.js").size / 1024).toFixed(0), "KB");
 const sz = fs.statSync("dist/hokim.js").size;
 console.log("dist/hokim.js", (sz / 1024).toFixed(0), "KB");
+console.log("dist/chegara.js", (fs.statSync("dist/chegara.js").size / 1024).toFixed(0), "KB");
