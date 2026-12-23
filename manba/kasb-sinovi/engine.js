@@ -244,6 +244,10 @@ function modal(){
   ov.innerHTML = `<div class="news" role="dialog" aria-modal="true" aria-labelledby="qh" style="--c:${c}"><h3 id="qh">O'yindan chiqasizmi?</h3><p>Joriy o'yindagi natijalar saqlanmaydi.</p><div class="acts"><button class="btn pri" data-a="quitYes">Ha, chiqish</button><button class="btn" data-a="close">Davom etish</button></div></div>`;
  } else if(m.k === "reset"){
   ov.innerHTML = `<div class="news" role="dialog" aria-modal="true" aria-labelledby="rh" style="--c:${c}"><h3 id="rh">Barcha natijalarni o'chirasizmi?</h3><p>Profil, eng yaxshi natijalar va sertifikatlar shu brauzerdan o'chiriladi.</p><div class="acts"><button class="btn pri" data-a="resetYes">Ha, o'chirish</button><button class="btn" data-a="close">Bekor qilish</button></div></div>`;
+ } else if(m.k === "no3d"){
+  let l = "uz"; try { l = localStorage.getItem("bilga-lang") || "uz"; } catch(e){}
+  const t = NO3D[l] || NO3D.uz;
+  ov.innerHTML = `<div class="news" role="alertdialog" aria-modal="true" aria-labelledby="g3" aria-describedby="g3t" lang="${l}" style="--c:${c};animation:none"><h3 id="g3">${t[0]}</h3><p id="g3t">${t[1]}</p><div class="acts"><button class="btn pri" data-a="close">${t[2]}</button></div></div>`;
  }
  ov.hidden = false;
  const b = ov.querySelector(".btn.pri"); if(b) b.focus();
@@ -396,6 +400,13 @@ function motion(){
 }
 
 /* ---------- actions ---------- */
+const NO3D = {
+ uz:["Bu brauzerda 3D grafika ishlamayapti", "O'yin uchun 3D grafika (WebGL) kerak. Brauzer sozlamalarida apparat tezlatishni yoqing, brauzerni yangilang yoki o'yinni boshqa qurilmada, masalan telefonda oching.", "Tushunarli"],
+ ru:["В этом браузере не работает 3D-графика", "Для игры нужна 3D-графика (WebGL). Включите аппаратное ускорение в настройках браузера, обновите браузер или откройте игру на другом устройстве, например на телефоне.", "Понятно"],
+ en:["3D graphics are not working in this browser", "The game needs 3D graphics (WebGL). Turn on hardware acceleration in the browser settings, update the browser, or open the game on another device, such as a phone.", "OK"],
+};
+/** hamma o'yin WebGL 2 da chiziladi (three.js): u bo'lmasa, o'yin «yuklanmoqda» yozuvida qotib qolar edi */
+const has3D = () => { try { const g = document.createElement("canvas").getContext("webgl2"); if(!g) return false; const x = g.getExtension("WEBGL_lose_context"); if(x) x.loseContext(); return true; } catch(e){ return false; } };
 function launchVazir(){
  const go = () => { document.documentElement.style.overflow = "hidden"; window.VazirGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.moliya; if(!b || r.score > b.sc){ G.best.moliya = {sc: r.score, st: r.stars}; saveG(); } } }); };
  if(window.VazirGame) return go();
@@ -504,6 +515,7 @@ const A = {
  reset:() => { S.modal = {k:"reset"}; modal(); },
  resetYes:() => { G = freshG(); saveG(); S = {scr:"home"}; render(); top(); }
 };
+{ const pick = A.pick; A.pick = v => { if(has3D()) return pick(v); S.modal = {k:"no3d"}; modal(); }; }
 document.addEventListener("click", e => {
  const b = e.target.closest("[data-a]");
  if(!b || b.disabled) return;

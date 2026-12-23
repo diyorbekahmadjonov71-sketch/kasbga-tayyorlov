@@ -53,6 +53,7 @@ Talablar: real amaldorlarning ismi ishlatilmaydi; jarima, maosh, narx kabi raqam
 - Sinov sahifalari `manba/hokim/test/pages/` da. Ularni `dist/` ga ko'chirib, `dist` ichida `python3 -m http.server 8777` ni ishga tushiring. Taksi uchun `tk.html` (`?fast` animatsiyalarni o'tkazib yuboradi, `?touch` telefon tugmalarini ko'rsatadi, `?lang=ru`). Test rejimida `window.TKG` bor: `sim(soniya, tugmalar)`, `D` (kun), `S` (saqlangan holat), `car`, `taxi`, `park()` (mashinani joriy buyurtma yoki shoxobcha yoniga qo'yadi), `act()`, `accept()`, `jump(kun)`, `shotNow()`, `camAt` (kamerani qo'lda qo'yish).
 - Taksi testlari: `test/tk/hafta.py [urug']` (butun hafta: hamma buyurtmalar, suhbatlar, unutilgan telefon, yoqilg'i), `qoida.py` (yoqilg'i quyish, haydash va sarf, qizil chiroq va kamar jarimasi), `korinish.py` (ekran rasmlari). Rasmlar `/tmp/tk` da.
 - Hokim, vazir va chegarachi uchun eski test skriptlari `test/` da.
+- 3D grafikasi (WebGL 2) yo'q brauzerda menyu o'yinni ochmaydi, sababini uch tilda aytadi (`engine.js`: `has3D`, `NO3D`). Sinash: Chrome'ni `--disable-3d-apis` bilan ishga tushiring.
 
 ## Foydalanuvchi talab qilgan va bajarilgan narsalar (taksi)
 
