@@ -80,7 +80,7 @@ export function createTaxiCar(scene, C, PC, env, { hi = true, glow, soft, plate 
     const rim = new THREE.Mesh(new THREE.ShapeGeometry(sh, 4), new THREE.MeshLambertMaterial({ color: "#191b1d", side: THREE.DoubleSide })); rim.position.z = -.007; m.add(rim); } });
     const hide = [body, doorG, cab, sh, sign.g, ...heads, ...wheels.map((w) => w.p)];
   let free = true;
-  const S = { group: g, body, cab, cabin, hands, wheels, C: c, eye: SEATS.driver, dim: 1, get inside() { return !!S.eyes; }, setMap: cabin.setMap, gauges: cabin.gauges,
+  const S = { group: g, body, cab, cabin, hands, wheels, C: c, eye: SEATS.driver, dim: 1, screen: cabin.screen, get inside() { return !!S.eyes; }, setMap: cabin.setMap, gauges: cabin.gauges,
     /** the roof sign is lit while the taxi is free */
     set free(v) { free = v; }, get free() { return free; },
     inside_(on) { S.eyes = on; hands.g.visible = on; cab.visible = on || S.open > .01; sh.visible = !on; for (const q of heads) q.visible = !on; },
