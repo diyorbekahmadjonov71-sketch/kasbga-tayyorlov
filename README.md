@@ -154,6 +154,16 @@ Qarorlar qonun, ishonch, budjet va energiyaga ta'sir qiladi. Pul yoki sovg'a ikk
 
 Odamlar, firmalar, summalar va voqealar to'qima. Qoida va raqamlar 2026-yil dekabr holatiga, manbasi va sanasi bilan o'yindagi «Yo'riqnoma» oynasida, manbada `soldata.js` dagi `SRC` va `soldata2.js` dagi `SRC2` da: PF-95, PF-100, PF-175 farmonlari, PQ-49, PQ-138 qarorlari, O'RQ-1108 va O'RQ-445 qonunlari, Vazirlar Mahkamasining 830- va 393-son qarorlari, Soliq qo'mitasi xabarlari. 2027-yil 1-yanvardan ayrim qoidalar o'zgaradi (masalan, birinchi xatoga 10 kun muddat), shunda matnlarni yangilash kerak.
 
+## Bank kredit mutaxassisi rejimi: «5 kunlik ish haftasi»
+
+Kasblar ro'yxatida «Bank kredit mutaxassisi» kartasi bosilganda 3D rejim ochiladi (`docs/oyinlar/bank.js` va `bank-xona.js`; do'kon, sex, uy xonasi va odamlar boshqa o'yinlarning fayllaridan: `dokon-xona.js`, `sex-xona.js`, `shifokor-mahalla.js`, `savdo-odam.js`, `kiyim-odam.js`, `idora-odam.js`, `kasb-odam.js`, `oqituvchi-odam.js`; manbasi `manba/hokim/src/bank.js`, `bk*.js`, umumiy dvigatel `shhafta.js` va umumiy vaziyat turlari `kasbish.js`; yig'ish: `node build-bank.mjs`). O'yin uch tilda, mutaxassis erkak yoki ayol.
+
+Besh kun, 20 vaziyat: filial (guvohnomadagi suratni odam bilan solishtirish, kredit kalkulyatorida qarz yukini hisoblash, ikki xil oylik ko'rsatilgan hujjatlar, telefonda firibgar bilan gaplashib o'tirgan mijoz), mijozning do'koni (yarim soatda xaridorlarni sanash, uyni garovga qo'yishga er-xotinning roziligi, besh foizlik pora taklifi, «do'stim to'laydi»), chorshanba (yosh tadbirkorga bosqichli kredit, maslahat oynasida to'rt savol, yashirin sug'urta, kredit tarixi), mebel sexi (dastgohlarning zavod raqamini shartnoma bilan solishtirish, yagona uy garovi, qarzdorning uyi, qarzni mahalla guruhiga yozish), juma (kredit qo'mitasi, muddatidan oldin to'lash, maktab o'quvchilari bilan telefon reklamalarini taqqoslash, so'ralganidan ko'p berish). Kechqurun uyda oila.
+
+Qarorlar portfel, ishonch, daromad va energiyaga ta'sir qiladi. Pora olinsa, uch yulduz berilmaydi.
+
+Bank, odamlar, summalar va voqealar to'qima; «O'quv banki» haqiqiy bank emas. Qoida va raqamlar 2026-yil dekabr holatiga, manbasi va sanasi bilan o'yindagi «Yo'riqnoma» oynasida, manbada `bkdata.js` dagi `SRC` va `bkdata2.js` dagi `SRC2` da: Markaziy bankning 3030-, 2886- va 3759-son nizomlari, «Bank siri to'g'risida»gi va omonatlarni kafolatlash qonunlari, Oila va Fuqarolik kodekslari, Markaziy bank xabarlari. O'yin moliyaviy maslahat emas.
+
 ## Chegarachi rejimi: «Chegarachi: 5 yil»
 
 Kasblar ro'yxatida «Chegarachi» kartasi bosilganda 3D rejim ochiladi. Siz DXX Chegara qo'shinlarining yosh leytenantisiz (erkak yoki ayol), o'tkazish punktida pasport nazoratida ishlaysiz. O'yin 60 oy (2027–2031). Har yili buyruq bilan boshqa punktga o'tkazilasiz, oila ham siz bilan ko'chadi:

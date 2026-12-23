@@ -15,7 +15,7 @@ if (!process.argv.includes("--faqat")) {
   put("soliq-xona", "ShSoliq", { ...pics("klinika", ["pol", "shift", "yog", "eshik", "tashqi"]), ...pics("maktab", ["parket", "kitob"]), ficus: img("shahar/u_ficus.webp"), ...light("soliq") });
   put("dokon-xona", "ShDokon", light("dokon")); put("sex-xona", "ShSex", light("sex"));
   put("savdo-odam", "ShSavdo", { bin: b64("savdo/savdo.bin"), ...pics("savdo", ["tad", "tadf", "dehqon", "sotuv", "usta"], "o_", "") });
-  put("kiyim-odam", "ShKiyim", pics("kiyim", ["yigit2", "yigit3", "man2", "man3", "man4", "usta2", "opa2", "opa3", "qiz2"]));
+  put("kiyim-odam", "ShKiyim", pics("kiyim", ["yigit2", "yigit3", "man2", "man3", "man4", "usta2", "opa2", "opa3", "qiz2", "ayol2", "ayol3", "man5"]));
   if (!fs.existsSync("dist/idora-odam.js")) await import("./build-talim.mjs");
   if (!fs.existsSync("dist/kasb-odam.js") || !fs.existsSync("dist/oqituvchi-odam.js")) await import("./build-oqituvchi.mjs");
   if (!fs.existsSync("dist/shahar-odam.js") || !fs.existsSync("dist/shahar-uy.js")) await import("./build-shahar.mjs");
