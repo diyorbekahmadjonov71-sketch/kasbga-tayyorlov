@@ -144,6 +144,36 @@ Qarorlar ta'lim, ishonch, budjet va energiyaga ta'sir qiladi. Tanish-bilishchili
 
 Odamlar, maktablar, shartnomalar va voqealar to'qima, televizordagi suratlar namuna. Raqamlar manbasi va sanasi bilan o'yindagi «Yo'riqnoma» oynasida, manbada `tvdata.js` dagi `SRC` da: PF-213 va PF-265 farmonlari, Hisob palatasi, PISA-2025, O'RQ-445, O'RQ-641, O'RQ-684, O'RQ-901, O'RQ-931, O'RQ-996 qonunlari, Gazeta.uz, Daryo.uz va Norma.uz xabarlari.
 
+## Soliq inspektori rejimi: «5 kunlik ish haftasi»
+
+Kasblar ro'yxatida «Soliq inspektori» kartasi bosilganda 3D rejim ochiladi (`docs/oyinlar/soliq.js` va `soliq-xona.js`, `dokon-xona.js`, `sex-xona.js`, `savdo-odam.js`, `kiyim-odam.js`, `idora-odam.js`, `kasb-odam.js`, `oqituvchi-odam.js`; manbasi `manba/hokim/src/soliq.js`, `sol*.js`, umumiy dvigatel `shhafta.js` va umumiy vaziyat turlari `kasbish.js`; yig'ish: `node build-soliq.mjs`). O'yin uch tilda, inspektor erkak yoki ayol.
+
+Besh kun, 20 vaziyat: inspeksiya (xavf ro'yxati, kechikkan hisobot, kassa bilan hisobotni solishtirish, sinfdoshning iltimosi), minimarket (kassadagi pulni cheklar bilan solishtirish, ichimliklar kodini skaner qilish, «mehmondo'stlik» xaltasi, buyruqsiz tekshiruv), chorshanba (soxta fakturalar, pensioner imtiyozi, uchinchi darchadagi to'rt savol, jarima rejasi), mebel sexi (ishchilarni sanash, konvertdagi oylik, taxtalarni hujjat bilan solishtirish, «konsalting» taklifi), juma (yong'indan keyingi qarz, o'z xatosi, maktab o'quvchilari bilan budjet tangalari, yopilishdan oldingi ma'lumotnoma). Kechqurun uyda oila.
+
+Qarorlar qonun, ishonch, budjet va energiyaga ta'sir qiladi. Pul yoki sovg'a ikkinchi marta olinsa, o'yin xizmatdan bo'shatish bilan tugaydi.
+
+Odamlar, firmalar, summalar va voqealar to'qima. Qoida va raqamlar 2026-yil dekabr holatiga, manbasi va sanasi bilan o'yindagi «Yo'riqnoma» oynasida, manbada `soldata.js` dagi `SRC` va `soldata2.js` dagi `SRC2` da: PF-95, PF-100, PF-175 farmonlari, PQ-49, PQ-138 qarorlari, O'RQ-1108 va O'RQ-445 qonunlari, Vazirlar Mahkamasining 830- va 393-son qarorlari, Soliq qo'mitasi xabarlari. 2027-yil 1-yanvardan ayrim qoidalar o'zgaradi (masalan, birinchi xatoga 10 kun muddat), shunda matnlarni yangilash kerak.
+
+## Bank kredit mutaxassisi rejimi: «5 kunlik ish haftasi»
+
+Kasblar ro'yxatida «Bank kredit mutaxassisi» kartasi bosilganda 3D rejim ochiladi (`docs/oyinlar/bank.js` va `bank-xona.js`; do'kon, sex, uy xonasi va odamlar boshqa o'yinlarning fayllaridan: `dokon-xona.js`, `sex-xona.js`, `shifokor-mahalla.js`, `savdo-odam.js`, `kiyim-odam.js`, `idora-odam.js`, `kasb-odam.js`, `oqituvchi-odam.js`; manbasi `manba/hokim/src/bank.js`, `bk*.js`, umumiy dvigatel `shhafta.js` va umumiy vaziyat turlari `kasbish.js`; yig'ish: `node build-bank.mjs`). O'yin uch tilda, mutaxassis erkak yoki ayol.
+
+Besh kun, 20 vaziyat: filial (guvohnomadagi suratni odam bilan solishtirish, kredit kalkulyatorida qarz yukini hisoblash, ikki xil oylik ko'rsatilgan hujjatlar, telefonda firibgar bilan gaplashib o'tirgan mijoz), mijozning do'koni (yarim soatda xaridorlarni sanash, uyni garovga qo'yishga er-xotinning roziligi, besh foizlik pora taklifi, «do'stim to'laydi»), chorshanba (yosh tadbirkorga bosqichli kredit, maslahat oynasida to'rt savol, yashirin sug'urta, kredit tarixi), mebel sexi (dastgohlarning zavod raqamini shartnoma bilan solishtirish, yagona uy garovi, qarzdorning uyi, qarzni mahalla guruhiga yozish), juma (kredit qo'mitasi, muddatidan oldin to'lash, maktab o'quvchilari bilan telefon reklamalarini taqqoslash, so'ralganidan ko'p berish). Kechqurun uyda oila.
+
+Qarorlar portfel, ishonch, daromad va energiyaga ta'sir qiladi. Pora olinsa, uch yulduz berilmaydi.
+
+Bank, odamlar, summalar va voqealar to'qima; «O'quv banki» haqiqiy bank emas. Qoida va raqamlar 2026-yil dekabr holatiga, manbasi va sanasi bilan o'yindagi «Yo'riqnoma» oynasida, manbada `bkdata.js` dagi `SRC` va `bkdata2.js` dagi `SRC2` da: Markaziy bankning 3030-, 2886- va 3759-son nizomlari, «Bank siri to'g'risida»gi va omonatlarni kafolatlash qonunlari, Oila va Fuqarolik kodekslari, Markaziy bank xabarlari. O'yin moliyaviy maslahat emas.
+
+## Tadbirkor rejimi: «Bo'sh xonadan to'la zalgacha»
+
+Kasblar ro'yxatida «Tadbirkor» kartasi bosilganda 3D rejim ochiladi (`docs/oyinlar/tadbirkor.js`, `kafe-xona.js`, `kafe-odam.js`; bank filiali va qolgan odamlar boshqa o'yinlarning fayllaridan: `bank-xona.js`, `savdo-odam.js`, `idora-odam.js`, `kasb-odam.js`; manbasi `manba/hokim/src/tadbirkor.js`, `kf*.js`, `shkafe.js`; umumiy dvigatel `shhafta.js` va umumiy vaziyat turlari `kasbish.js`; yig'ish: `node build-tadbirkor.mjs`). O'yin uch tilda, tadbirkor erkak yoki ayol.
+
+Besh muhim kun, 20 vaziyat. **Ochilishga 60 kun:** joy tanlash (ijara va savdo hisobi), bo'sh xonada tok, tom, suv va chiqishni o'z ko'zi bilan tekshirish, ijara shartnomasidagi mayda harflar, zararsizlik nuqtasi. **Ochilishga 5 kun:** zalga to'qqizta stol qo'yish, uch oshpazdan birini tanlash, arzon go'shtning hujjatlari, oshning narxi va porsiyasi. **Ochilish kuni:** oshxonadagi eng xavfli beshta narsani tuzatish, gavjum tushlikda taom tarqatish, sho'rvadagi soch, cheksiz savdo haqida qo'shnining maslahati. **Ikkinchi oy:** kechasi tok o'chgandan keyin nimasi tashlanadi, soxta tekshiruvchi, internetdagi sharhlar, shartnomasiz ofitsiant. **Yarim yildan keyin:** ro'paradagi arzon kafe, foyda bor-u pul yo'q, to'yga uch yuz kishilik osh, ikkinchi kafe uchun kredit. Kechqurun uyda oila.
+
+Qarorlar kassa, mijozlar, jamoa va qonunga ta'sir qiladi. Pora berilsa, uch yulduz berilmaydi.
+
+Kafe, odamlar, narxlar va voqealar to'qima; «Oila oshxonasi» o'yindagi kafe. Qoida va raqamlar 2026-yil dekabr holatiga, manbasi va sanasi bilan o'yindagi «Yo'riqnoma» oynasida, manbada `kfdata.js` dagi `SRC` va `kfdata2.js` dagi `SRC2` da. O'yin huquqiy yoki moliyaviy maslahat emas.
+
 ## Chegarachi rejimi: «Chegarachi: 5 yil»
 
 Kasblar ro'yxatida «Chegarachi» kartasi bosilganda 3D rejim ochiladi. Siz DXX Chegara qo'shinlarining yosh leytenantisiz (erkak yoki ayol), o'tkazish punktida pasport nazoratida ishlaysiz. O'yin 60 oy (2027–2031). Har yili buyruq bilan boshqa punktga o'tkazilasiz, oila ham siz bilan ko'chadi:

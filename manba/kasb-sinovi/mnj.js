@@ -27,18 +27,18 @@ chegarachi:{fy:0.194, fmt:"3D o'yin · 5 yillik karyera", learn:[
  "Pasportni yo'lovchining yuzi va bazadagi ma'lumot bilan solishtirish",
  "Soxta hujjat, yolg'iz voyaga yetmagan yo'lovchi va odam savdosi belgilarini sezish",
  "Pora taklifini rad etib qayd etish, halol yo'lovchini asossiz ushlamaslik"]},
-soliq:{fy:0.184, fmt:"5 ta topshiriq: hujjat va qaror", learn:[
+soliq:{fy:0.184, fmt:"3D o'yin · 5 kunlik ish haftasi", learn:[
  "Kassa va cheklarni hisobot bilan solishtirib, yashirilgan tushumni topish",
  "Tekshiruvni xavf darajasiga qarab rejalash: kuch eng xavfli korxonalarga, halol tadbirkorga ortiqcha tekshiruv yo'q",
  "«Sovg'a», «konsalting» yoki «homiylik» ko'rinishidagi porani tanish va rad etish"]},
-bank:{fy:0.241, fmt:"5 ta topshiriq: hujjat va qaror", learn:[
- "Mijozning qarz yukini hisoblash: oylik to'lovlar daromadning qancha qismi",
- "Daromad va garovni mustaqil manbadan tekshirish",
- "Keraksiz xizmatni majburlab sotmaslik va ishonchli mijozni asossiz rad etmaslik"]},
-tadbirkor:{fy:0.234, fmt:"5 ta topshiriq: hujjat va qaror", learn:[
- "Kafe uchun joy tanlash: talab, raqobat va ijara",
- "Zararsizlik nuqtasini hisoblash va birinchi oy budjetini tuzish",
- "Yetkazib beruvchini tekshirish va tekshiruvchidan rasmiy buyruq so'rash huquqi"]},
+bank:{fy:0.241, fmt:"3D o'yin · 5 kunlik ish haftasi", learn:[
+ "Mijozning qarz yukini hisoblash va kreditning jami summasini ochiq aytish",
+ "Daromadni rasmiy manba bilan tekshirish va firibgarlik belgilarini tanish",
+ "Keraksiz xizmatni bog'lab sotmaslik va kredit evaziga «rahmat»ni rad etish"]},
+tadbirkor:{fy:0.234, fmt:"3D o'yin · 5 muhim kun", learn:[
+ "Kafe uchun joy tanlash va ijara shartlarini shartnomaga yozish",
+ "Zararsizlik nuqtasi, narx va kassa pulini hisoblash",
+ "Taom xavfsizligi, mehmon shikoyati va soxta tekshiruvchiga to'g'ri javob"]},
 taksi:{fy:0.191, fmt:"3D o'yin · 5 kunlik ish haftasi", learn:[
  "Toshkent ko'chalarida qoida bilan haydash: kamar, svetofor, tezlik",
  "Tarif, servis komissiyasi va yoqilg'i xarajatidan kunlik daromadni chiqarish",

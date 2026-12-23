@@ -37,6 +37,8 @@ export function carMaterial(c, env, hi, inst = true) {
 }
 
 // ---------------------------------------------------------------- people
+/** the same person in other clothes: only the picture differs */
+export const dressed = async (m, name, src) => ({ ...m, name, like: m.name, map: tx(await loadImage(src)) });
 export async function openPeople(P) {
   const o = opener(P.bin), H = o.h, nb = H.names.length, men = {};
   for (const h of H.men) { const g = o.mesh(h.n[0], h.n[1], h.S), m = h.n[0], ji = new Uint8Array(m * 4), jw = new Uint8Array(m * 4); for (const t of [ji, jw]) for (let c = 0; c < 3; c++) { const a = o.u8(m); for (let i = 0; i < m; i++) t[i * 4 + c] = a[i]; } g.setAttribute("aJ", new THREE.BufferAttribute(ji, 4)); g.setAttribute("aW", new THREE.BufferAttribute(jw, 4, true)); const r = o.f32(nb * 7); men[h.name] = { ...h, geo: g, rest: Array.from({ length: nb }, (_, i) => ({ t: new THREE.Vector3(r[i * 7], r[i * 7 + 1], r[i * 7 + 2]), q: new THREE.Quaternion(r[i * 7 + 3], r[i * 7 + 4], r[i * 7 + 5], r[i * 7 + 6]).normalize() })) }; }
