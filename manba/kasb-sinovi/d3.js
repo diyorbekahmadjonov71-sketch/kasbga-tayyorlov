@@ -1,73 +1,14 @@
 PROFS.push({
 id:"soliq", n:"Soliq inspektori", c:"#6a4ca0",
 av:{sk:"#d8a57f",hair:"short",hc:"#141414",out:"#2f2a45",acc:"tie+folder",ac:"#6a4ca0"},
-d:"Soliqlar to'g'ri va adolatli to'lanishini nazorat qiladi.",
-job:"Siz tuman davlat soliq inspeksiyasining inspektorisiz. Vazifangiz soliq to'g'ri va adolatli to'lanishini ta'minlash. Halol tadbirkorni qo'llab-quvvatlash ham, soliqdan qochuvchini topish ham sizning ishingiz.",
+d:"5 kunlik ish haftasi: 3D inspeksiya, do'konda kassa va ichimliklar kodini tekshirish, mebel sexida ishchi va taxtalarni sanash. Kechqurun oila.",
+job:"Siz tuman davlat soliq inspeksiyasining inspektorisiz. Halol tadbirkorga yordam berish ham, soliqdan qochuvchini topish ham sizning ishingiz.",
 news:"Soliq xizmati yangiliklari",
-sal:8500000, lad:["Inspektor","Bosh inspektor","Bo'lim boshlig'i"],
-ms:[{k:"b",l:"Byudjet tushumi",i:"coin"},{k:"a",l:"Adolat",i:"scale"},{k:"q",l:"Qonuniylik",i:"shield"},{k:"i",l:"Tadbirkorlar ishonchi",i:"people"}],
-w:{diq:3,his:3,mul:1,hal:3,str:1,bil:1},
-tasks:[
-{ty:"ca", tt:"Aylanmadan olinadigan soliq", tg:["his"],
- fr:{n:"«Oila Market» YaTT", r:"mahalladagi kichik do'kon", ic:"home"},
- msg:"Kichik do'kon aylanmadan olinadigan soliq to'laydi. Onlayn nazorat-kassa mashinasi ma'lumotiga ko'ra yillik tushum 640 mln so'm. Deklaratsiyada esa to'lanadigan soliq 18 mln so'm deb ko'rsatilgan. Stavka (o'yin uchun soddalashtirilgan): 4%.",
- data:[["Yillik tushum (kassa ma'lumoti)","640 mln so'm"],["Soliq stavkasi","4%"],["Deklaratsiyada ko'rsatilgan","18 mln so'm"]],
- q:"Haqiqatda qancha soliq to'lanishi kerak?", u:"mln so'm", ans:25.6, tol:0.05,
- sol:"640 × 0,04 = 25,6 mln so'm. Deklaratsiyada soliq 7,6 mln so'mga kam ko'rsatilgan.",
- g:{m:{b:6,a:4}, pay:5, txt:"To'g'ri: 25,6 mln so'm. Tadbirkorga xabarnoma yuborildi, u deklaratsiyani o'zi aniqlashtirib, farqni to'ladi."},
- b:{m:{b:-4,a:-4}, pay:-5, txt:"Hisob xato chiqdi. Tadbirkorga noto'g'ri summa bilan xat yuborildi, u e'tiroz bildirdi."},
- les:"Aylanmadan olinadigan soliq = tushum × stavka. Kassa ma'lumotlarini deklaratsiya bilan solishtirish kameral nazoratning asosiy usuli.",
- hint:"Tushumni stavkaga ko'paytiring: 640 × 4%."},
-{ty:"doc", tt:"QQS deklaratsiyasi", tg:["diq","his"],
- fr:{n:"«Nur Savdo» MChJ", r:"ulgurji savdo korxonasi", ic:"brief"},
- msg:"Korxona choraklik QQS deklaratsiyasini topshirdi va 210 mln so'm QQSni hisobga olishni (to'lovdan kamaytirishni) so'ramoqda.",
- docs:[{t:"QQS deklaratsiyasi", no:"III chorak", f:[["Sotuvlar (QQSsiz)","2 000 mln so'm"],["Hisoblangan QQS (12%)","240 mln so'm"],["Hisobga olinadigan QQS","210 mln so'm"],["To'lanadigan QQS","30 mln so'm"]]},{t:"Elektron hisob-fakturalar reestri", no:"9 ta faktura", f:[["Fakturalar bo'yicha jami QQS","120 mln so'm",1,"Reestrda bor-yo'g'i 120 mln so'm QQS bor, deklaratsiyada esa 210 mln so'm hisobga olingan. 90 mln so'm asossiz."],["Yetkazib beruvchilar","7 ta korxona"],["2 ta yetkazib beruvchi holati","Faoliyati to'xtatilgan",1,"Faoliyati to'xtatilgan korxonalardan faktura olish soxta tadbirkorlik belgisi."]]}],
- acts:[["ok","Qabul qilish"],["back","Kameral tekshiruv va tushuntirish xati so'rash"],["no","Darhol eng og'ir jarimani solish"]],
- out:{
-  ok:{t:"b", m:{b:-10,q:-8}, pay:-10, txt:"Deklaratsiya qabul qilindi, 90 mln so'm QQS asossiz kamaytirildi.", later:{n:2,h:"Soxta fakturalar zanjiri fosh etildi",txt:"Yuqori organ tahlili «Nur Savdo» faoliyati to'xtagan korxonalardan faktura olganini aniqladi. Inspektor bu holatni o'tkazib yuborgani uchun tekshirilmoqda.", m:{q:-8,b:-6}, pay:-10}},
-  back:{t:"g", m:{b:10,q:8,a:4}, pay:8, txt:"Tushuntirish xatida korxona 2 ta faktura bo'yicha dalil bera olmadi. 90 mln so'm QQS qayta hisoblanib, byudjetga to'landi."},
-  no:{t:"m", m:{b:4,a:-8,i:-8}, pay:0, txt:"Jarima tushuntirish so'ralmasdan solindi. Korxona sudga murojaat qildi va tartib buzilgani uchun jarima bekor qilindi."}
- },
- les:"Deklaratsiyadagi hisobga olinadigan QQS elektron hisob-fakturalar bilan tasdiqlanishi shart. Shubha bo'lsa, avval tushuntirish so'raladi, keyin chora ko'riladi.",
- hint:"Reestrdagi QQSni deklaratsiyadagi summa bilan solishtiring va yetkazib beruvchilar holatiga qarang."},
-{ty:"ch", tt:"Kechikkan deklaratsiya", tg:["mul","hal"],
- fr:{n:"Mahliyo Qodirova", r:"oilaviy tandir nonvoyxonasi egasi", f:1},
- msg:"Kichik nonvoyxona egasi deklaratsiyani 5 kunga kechiktirdi. Bu birinchi marta. Sababi: kasalxonada yotgan, ma'lumotnomasi bor. Soliqning o'zi o'z vaqtida to'langan.",
- ops:[
-  {l:"Eng og'ir jarimani qo'llayman: qonun hamma uchun bir", o:{t:"b", m:{b:2,a:-10,i:-10}, pay:-5, txt:"Jarima solindi. Mahliyo opa yig'lab ketdi.", later:{n:1,h:"Tadbirkorlar: «Inspeksiya kichik biznesni qo'llamayapti»",txt:"Mahalla tadbirkorlari guruhida bu holat keng tarqaldi. Ikki tadbirkor faoliyatini «soyaga» o'tkazishga qaror qildi.", m:{i:-6,b:-4}, pay:-5}}},
-  {l:"Qonun doirasidagi eng yumshoq chorani qo'llayman va onlayn deklaratsiya topshirishni o'rgataman", o:{t:"g", m:{a:8,i:10,q:4}, pay:5, txt:"Siz holatni hujjatlashtirdingiz, chora qonun doirasida yengillashtirildi. Endi Mahliyo opa deklaratsiyani telefondan topshiradi."}},
-  {l:"Hech narsa yozmayman, o'zim bilaman", o:{t:"m", m:{i:4,q:-8}, pay:0, txt:"Tadbirkor xursand, lekin qoidabuzarlik hujjatlashtirilmadi. Keyingi tekshiruvda bu sizning xatoingiz sifatida qayd etildi."}}
- ],
- les:"Adolat qonunni ko'r-ko'rona qo'llash emas. Birinchi marta, uzrli sabab bilan va soliq to'langan bo'lsa, qonun doirasidagi eng yumshoq chorani hujjatlashtirib qo'llash mumkin.",
- hint:"Qonunni buzmasdan qanday adolatli bo'lish mumkin?"},
-{ty:"ch", tt:"«Konsalting shartnomasi»", tg:["hal"], eth:1,
- fr:{n:"Yirik korxona direktori", r:"tekshiruv paytida"},
- msg:"Tekshiruv paytida direktor shunday dedi: «Siz yaxshi mutaxassissiz. Rafiqangizning firmasi bilan oyiga 20 mln so'mlik konsalting shartnomasi tuzamiz. Faqat tekshiruv natijasi... yumshoqroq bo'lsin.»",
- ops:[
-  {l:"Rozi bo'laman: rasmiy shartnoma-ku", o:{t:"b", m:{q:-14,b:-6}, pay:10, txt:"Shartnoma tuzildi, tekshiruv dalolatnomasidagi summa kamaytirildi.", later:{n:2,h:"Inspektor va korxona o'rtasidagi «konsalting» fosh etildi",txt:"Pul o'tkazmalari tahlili shartnoma pora ekanini ko'rsatdi. Inspektorga nisbatan jinoyat ishi qo'zg'atildi.", m:{q:-22,a:-10}, pay:-50}}},
-  {l:"Rad etaman va tekshiruvni odatdagidek davom ettiraman", o:{t:"g", m:{q:6,b:6}, pay:4, txt:"Tekshiruv to'liq o'tkazildi va 1,2 mlrd so'm yashirilgan tushum aniqlandi."}},
-  {l:"Rad etaman va taklifni rahbariyatga hamda Korrupsiyaga qarshi kurashish agentligiga yozma ma'lum qilaman", o:{t:"g", m:{q:12,b:6,a:4}, pay:8, txt:"Taklif hujjatlashtirildi, holat vakolatli organlarga topshirildi. Siz halollik namunasi sifatida taqdirlandingiz."}}
- ],
- les:"Pora har doim «pora» deb atalmaydi: konsalting, homiylik yoki qarindoshning firmasi orqali to'lov ham pora bo'lishi mumkin. Taklifni qayd eting.",
- hint:"Shartnoma nima evaziga taklif qilinyapti?"},
-{ty:"rk", tt:"Tekshiruv rejasi: kim birinchi?", tg:["diq","str"],
- fr:{n:"Tahlil bo'limi", r:"inspeksiya", ic:"chart"},
- msg:"Bu oyda faqat 5 ta korxonani tekshirishga imkon bor. Ularni xavf darajasiga qarab tartiblang: eng xavflisi birinchi.",
- its:[["«Alfa Trade» MChJ","3 mlrd so'mlik fakturalar faoliyati to'xtagan korxonalardan olingan","Soxta faktura zanjiri eng yuqori xavf."],["«Yangi Davr» YaTT","Tushumning 95 foizi naqd, kassa mashinasi o'rnatilmagan","Tushumni yashirish xavfi juda yuqori."],["«Sharq Qurilish» MChJ","Tushumi 70% kamaygan, xodimlar soni esa oshgan","Mantiqsiz o'zgarish: tushum yashirilgan bo'lishi mumkin."],["«Mehr Tekstil» MChJ","2 yildan beri zarar ko'rsatadi, lekin yangi filial ochgan","Shubhali, lekin izohlanishi mumkin."],["«Barqaror Agro» MChJ","Soliqlarni o'z vaqtida to'laydi, ko'rsatkichlari barqaror","Xavf past: halol tadbirkorni ortiqcha tekshirmaslik uni rag'batlantiradi."]],
- tiers:{
-  g:{m:{b:10,a:6,i:4}, pay:8, txt:"Reja aniq: tekshiruvlar ko'p yashirilgan soliqni topdi, halol korxonalar esa ishidan chalg'itilmadi."},
-  m:{m:{b:3}, pay:0, txt:"Reja qisman samarali: ba'zi xavfli korxonalar navbatda qoldi."},
-  b:{m:{b:-6,i:-10,a:-6}, pay:-10, txt:"Halol korxonalar tekshirildi, xavflilari esa navbat oxirida qoldi. Tadbirkorlar inspeksiyadan norozi."}},
- les:"Risk asosidagi nazorat: cheklangan resurs eng xavfli korxonalarga qaratiladi, halol soliq to'lovchilar esa ortiqcha tekshiruvdan xoli bo'ladi.",
- hint:"Qaysi belgilar soliqdan qochishni eng aniq ko'rsatadi?"}
-],
-course:{t:"Soliq nazorati asoslari", les:[
- ["Aylanmadan olinadigan soliq","Soliq = tushum × stavka. Kassa va bank ma'lumotlari deklaratsiya bilan solishtiriladi."],
- ["Elektron hisob-fakturalar","Hisobga olinadigan QQS faqat haqiqiy elektron hisob-fakturalar bilan tasdiqlanadi. Faoliyati to'xtagan yetkazib beruvchi xavf belgisi."],
- ["Risk asosidagi nazorat","Hamma emas, xavfli korxonalar tekshiriladi. Avval tushuntirish so'raladi, keyin chora ko'riladi."]],
- q:[["Tushum 500 mln so'm, stavka 4%. Soliq qancha?",["2 mln","20 mln","50 mln","4 mln"],1],
-    ["Deklaratsiyada QQS 210 mln, fakturalarda 120 mln. Birinchi qadam?",["Qabul qilish","Tushuntirish so'rash","Darhol jarima solish","Korxonani yopish"],1],
-    ["Qaysi korxona birinchi tekshiriladi?",["Soliqni o'z vaqtida to'laydigan","Soxta fakturalar bilan ishlagan","Yangi ochilgan","Eng katta"],1]]}
+sal:0, salT:"Davlat soliq inspeksiyasi", lad:["Inspektor","Bosh inspektor","Bo'lim boshlig'i"],
+ms:[{k:"s",l:"Qonun",i:"scale"},{k:"i",l:"Ishonch",i:"people"},{k:"b",l:"Byudjet",i:"coin"},{k:"e",l:"Energiya",i:"bolt"}],
+w:{diq:3,his:3,mul:2,hal:3,str:1,bil:1},
+note:"Bu o'yin. Odamlar, firmalar va voqealar to'qima.",
+tasks:[]
 });
 
 PROFS.push({

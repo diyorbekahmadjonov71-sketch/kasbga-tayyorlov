@@ -18,15 +18,16 @@ Holat: 2026-yil 23-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar di
 | Shifokor (`shifokor`) | 3D poliklinika va mahalla uyi, «5 kunlik ish haftasi», uch tilda | `shifokor.js`, `shifdata.js`, `shifdata2.js`, `shifhome.js` va boshqalar (quyida «Shifokor o'yini» bo'limida); fayllari `docs/oyinlar/shifokor*.js`, `shahar-odam.js`, `shahar-uy.js` |
 | O'qituvchi (`oqituvchi`) | 3D maktab va hovli, «5 kunlik ish haftasi», uch tilda | `oqituvchi.js`, `oqdata.js`, `oqdata2.js`, `oqhome.js`, `oqsinf.js` va umumiy dvigatel `shhafta.js` (quyida «O'qituvchi o'yini va umumiy dvigatel» bo'limida); fayllari `docs/oyinlar/oqituvchi*.js`, `kasb-odam.js`, `shahar-odam.js`, `shahar-uy.js` |
 | Ta'lim vaziri (`talim`) | 3D vazirlik, qishloq maktabi va bog'cha, «5 kunlik ish haftasi», uch tilda | `talim.js`, `tvdata.js`, `tvdata2.js`, `tvhome.js`, `tvnarsa.js`, xonalari `shvazir.js`, `shbogcha.js` va umumiy dvigatel `shhafta.js` (quyida «Ta'lim vaziri o'yini» bo'limida); fayllari `docs/oyinlar/talim*.js`, `idora-odam.js`, `kasb-odam.js`, `oqituvchi-xona.js`, `oqituvchi-hovli.js`, `oqituvchi-odam.js`, `shahar-odam.js`, `shahar-uy.js` |
-| Soliq inspektori, Bank kredit mutaxassisi, Tadbirkor | 2D: hujjat va vaziyat bo'yicha vazifalar | `manba/kasb-sinovi`: vazifalar `d1.js`–`d3.js` (`PROFS`), sahnalar `scenes.js`, `sc.js`, dvigatel `engine.js`, sahifa `src.html` |
+| Soliq inspektori (`soliq`) | 3D soliq inspeksiyasi, minimarket va mebel sexi, «5 kunlik ish haftasi», uch tilda | `soliq.js`, `soldata.js`, `soldata2.js`, `solhome.js`, `solnarsa.js`, xonalari `shsoliq.js`, `shdokon.js`, `shsex.js`, umumiy `kasbish.js` va dvigatel `shhafta.js` (quyida «Soliq inspektori o'yini» bo'limida); fayllari `docs/oyinlar/soliq.js`, `soliq-xona.js`, `dokon-xona.js`, `sex-xona.js`, `savdo-odam.js`, `kiyim-odam.js`, `idora-odam.js`, `kasb-odam.js`, `oqituvchi-odam.js`, `shahar-odam.js`, `shahar-uy.js` |
+| Bank kredit mutaxassisi, Tadbirkor | 2D: hujjat va vaziyat bo'yicha vazifalar | `manba/kasb-sinovi`: vazifalar `d1.js`–`d3.js` (`PROFS`), sahnalar `scenes.js`, `sc.js`, dvigatel `engine.js`, sahifa `src.html` |
 
-Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yxatdan olib tashlandi, boshqa yangi kasb qo'shilmaydi. Hokim o'yinidagi avtobus va piyodalar 3-pull requestda tuzatilgan. YPX haqiqiy Toshkentga 8-pull requestda ko'chirilgan (4-sini ham o'z ichiga oladi). Taksi o'yinini shu Toshkent shahriga foydalanuvchi qarori bilan (2026-yil 22-dekabr) 1-akkaunt ko'chirdi: branch `oyin/taksi-toshkent`, 9-pull request, mashina Chevrolet Cobalt. Eski katakli shahar (`tkcity.js`, `tkcar.js`, `tkgrid.js`, `tktraffic.js`, `tkdata.js`) va uning testlari olib tashlandi. 9-pull request 2026-yil 22-dekabrda `main` ga qo'shildi. Shifokor 3D qilindi (branch `oyin/shifokor`, 12-pull request), O'qituvchi 3D qilindi (branch `oyin/oqituvchi`, shifokor branch'i ustida). Keyingi ish (2-akkaunt): qolgan to'rtta 2D kasbni bittadan 3D qilish (har biri alohida branch va pull request): Ta'lim vaziri, Soliq inspektori, Bank kredit mutaxassisi, Tadbirkor.
+Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yxatdan olib tashlandi, boshqa yangi kasb qo'shilmaydi. Hokim o'yinidagi avtobus va piyodalar 3-pull requestda tuzatilgan. YPX haqiqiy Toshkentga 8-pull requestda ko'chirilgan (4-sini ham o'z ichiga oladi). Taksi o'yinini shu Toshkent shahriga foydalanuvchi qarori bilan (2026-yil 22-dekabr) 1-akkaunt ko'chirdi: branch `oyin/taksi-toshkent`, 9-pull request, mashina Chevrolet Cobalt. Eski katakli shahar (`tkcity.js`, `tkcar.js`, `tkgrid.js`, `tktraffic.js`, `tkdata.js`) va uning testlari olib tashlandi. 9-pull request 2026-yil 22-dekabrda `main` ga qo'shildi. Shifokor 3D qilindi (branch `oyin/shifokor`, 12-pull request), O'qituvchi 3D qilindi (branch `oyin/oqituvchi`, 13-pull request, shifokor branch'i ustida), Ta'lim vaziri 3D qilindi (branch `oyin/talim-vaziri`, 14-pull request, o'qituvchi branch'i ustida), Soliq inspektori 3D qilindi (branch `oyin/soliq`, ta'lim vaziri branch'i ustida). Keyingi ish (2-akkaunt): qolgan ikki 2D kasbni bittadan 3D qilish (har biri alohida branch va pull request): Bank kredit mutaxassisi, Tadbirkor.
 
 3D fayllarning hammasi `manba/hokim/src/` da.
 
 ## 3D qanday ishlaydi
 
-- three.js 0.170. Har bir 3D o'yin esbuild bilan bitta IIFE faylga yig'iladi va `window` ga bitta obyekt chiqaradi: `HokimGame`, `VazirGame`, `ChegaraGame` (`build.mjs`), `TaksiGame` (`build-taksi.mjs`), `YpxGame` (`build-ypx.mjs`), `ShifokorGame` (`build-shifokor.mjs`), `OqituvchiGame` (`build-oqituvchi.mjs`), `TalimGame` (`build-talim.mjs`).
+- three.js 0.170. Har bir 3D o'yin esbuild bilan bitta IIFE faylga yig'iladi va `window` ga bitta obyekt chiqaradi: `HokimGame`, `VazirGame`, `ChegaraGame` (`build.mjs`), `TaksiGame` (`build-taksi.mjs`), `YpxGame` (`build-ypx.mjs`), `ShifokorGame` (`build-shifokor.mjs`), `OqituvchiGame` (`build-oqituvchi.mjs`), `TalimGame` (`build-talim.mjs`), `SoliqGame` (`build-soliq.mjs`).
 - Menyuda karta bosilganda `engine.js` dagi `launchHokim`, `launchVazir`, `launchChegara` yoki `launchTaksi` faylni yuklaydi va `X.start(document.body, { onExit, onFinish })` ni chaqiradi. `onFinish({ score, stars })` natijani menyudagi profilga yozadi.
 - Bilga'dan to'g'ridan-to'g'ri ochish: `oyinlar/index.html#p&kasb=<id>` (`engine.js` dagi `deepLink`).
 - Umumiy qismlar: `people.js` (odamlar: o'zbek kiyimlari, yurish, o'tirish), `cars.js` (mashinalar), `kit.js` va uning yengil nusxasi `tkkit.js` (materiallar, matn teksturalari, geometriyani birlashtirish), `voice.js` (ovoz), `style.css` (o'yin interfeysi, `hk-` klasslari).
@@ -37,7 +38,7 @@ Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yx
 
 ## 2D kasbni 3D qilish: tavsiya etilgan yo'l
 
-1. Namunani tanlang. Ish bino ichida bo'lsa (bank, soliq, tadbirkor), Ta'lim vaziri yoki O'qituvchi o'yinini oling: kun tartibi, hisobot, suhbat va qaror oynasi, uydagi kechqurun, saqlash hammasi `shhafta.js` da tayyor, faqat xona, matn va o'ziga xos ish turlari (`KIND`) yoziladi (quyida «O'qituvchi o'yini va umumiy dvigatel»). Ish ko'chada bo'lsa, taksi yoki YPX o'yinini oling (haqiqiy Toshkent shahri, `shdunyo.js`).
+1. Namunani tanlang. Ish bino ichida bo'lsa (bank, tadbirkor), Soliq inspektori o'yinini oling (`soliq.js`, umumiy vaziyatlar `kasbish.js` da: suhbat, hujjat, hisob, vaqtli savol): kun tartibi, hisobot, suhbat va qaror oynasi, uydagi kechqurun, saqlash hammasi `shhafta.js` da tayyor, faqat xona, matn va o'ziga xos ish turlari (`KIND`) yoziladi (quyida «O'qituvchi o'yini va umumiy dvigatel»). Ish ko'chada bo'lsa, taksi yoki YPX o'yinini oling (haqiqiy Toshkent shahri, `shdunyo.js`).
 2. Yangi fayllar: `src/<kasb>.js` (o'yin: sahna, kamera, interfeys, kunlar), `src/<kasb>data.js` (raqamlar, matnlar, manbalar), `build-<kasb>.mjs` (`build-taksi.mjs` nusxasi), natija `dist/<kasb>.js` va `window.<Kasb>Game`.
 3. Menyuga ulash (`manba/kasb-sinovi/engine.js`): `UCH3D` jadvaliga bitta qator (`id:[fayl, global nom, kasb nomi, nima yuklanmoqda]`). Kasbning `d*.js` dagi yozuvi qoladi: karta matni, avatar (`av`), ko'rsatkichlar (`ms`).
 4. `build.sh` ga yig'ish va `docs/oyinlar/` ga nusxa ko'chirish qatorlarini qo'shing.
@@ -154,13 +155,37 @@ Ta'lim va ilm-fan vaziri: 5 kun, 20 vaziyat, 5 kechqurun, uch tilda. Dushanba, c
 | `tvnarsa.js` | eshiklar, papka, termometr, fotoapparat, aravacha, hovlidagi hojatxona, xat; `createCall`: ikkinchi kamera odamni televizorga jonli ko'rsatadi |
 | `oqxona.js` | maktab xonalarining sozlamasi: o'qituvchi o'yini bilan umumiy |
 
-Odamlar: `talim-odam.js` (`vaz`, `vazf`), `idora-odam.js` (`bank`, `bankf`, `sol`, `solf`: keyingi soliq va bank o'yinlari uchun ham), `kasb-odam.js` (`ota`, `ayol`). `assets/savdo` da keyingi o'yinlar uchun tayyor: `tad`, `tadf`, `dehqon`, `sotuv`, `usta` (hali birorta o'yinga ulanmagan). Hafta davomida bitta odam — bitta yuz; `who: "boshqa"` — o'yinchi tanlamagan vazir modeli. Bog'cha bolalari: `bola` va `qizcha` kichraytirilgan, boshi kattaroq (`p.big`), maktab sumkasi ko'rsatilmaydi (`people.noBag`).
+Odamlar: `talim-odam.js` (`vaz`, `vazf`), `idora-odam.js` (`bank`, `bankf`, `sol`, `solf`: keyingi soliq va bank o'yinlari uchun ham), `kasb-odam.js` (`ota`, `ayol`). `assets/savdo` (`savdo-odam.js`: `tad`, `tadf`, `dehqon`, `sotuv`, `usta`) soliq o'yinida va keyingilarda. Hafta davomida bitta odam — bitta yuz; `who: "boshqa"` — o'yinchi tanlamagan vazir modeli. Bog'cha bolalari: `bola` va `qizcha` kichraytirilgan, boshi kattaroq (`p.big`), maktab sumkasi ko'rsatilmaydi (`people.noBag`).
 
 **Yorug'lik.** `vazirlik` (≈11 daqiqa) va `bogcha` (≈8 daqiqa): `node ichki/eksport.mjs vazirlik /tmp/v.bin && /tmp/yorit /tmp/v.bin /tmp/v.out 480 && python3 ichki/yig.py /tmp/v.out /tmp/v.bin assets/vazirlik/yorug`. Ko'rish: `test/pages/kl.html?xona=vazirlik` yoki `bogcha`.
 
 **Yig'ish va sinash.** `node build-talim.mjs` (faqat o'yin: `--faqat`), `test/pages/tv.html`, testlar `OYIN=tv` bilan (`test/umum/`), o'z oynalari `test/tv/bot.js`. Test rejimida `window.TVG`.
 
 **Tekshirilmagan:** haqiqiy telefon va videokartali kompyuterdagi tezlik. Bir kadrda 40–135 chizish buyrug'i; sinfda 205–215 ming, zalda 70–105 ming uchburchak.
+
+## Soliq inspektori o'yini: bilish kerak bo'lganlar
+
+Tuman soliq inspeksiyasi inspektori: 5 kun, 20 vaziyat, 5 kechqurun, uch tilda. Dushanba, chorshanba, juma — inspeksiya; seshanba — minimarket; payshanba — mebel sexi (QQS qaytarish tekshiruvi).
+
+| Fayl (`manba/hokim/src/`) | Vazifasi |
+|---|---|
+| `soliq.js` | o'yin sozlamasi `C`, uchrashuv joylari `PLACE` (`k` ish stoli, `m` televizor, `o` uchinchi darcha, `b` boshliq xonasi, `d` do'kon kassasi, `t` do'konning orqa xonasi, `x` sex burchagi, `z` direktor xonasi) va o'ziga xos ish turlari: `royxat` (xavf ro'yxati), `kassa` (pulni sanash), `skaner` (ichimliklar kodi), `oyna` (vaqtli to'rt savol), `sanoq` (ishchilarni topish; bittasi shkaf orqasida), `taxta` (taxlamlarni sanash), `tanga` (budjet tangalari), `muddat` (soat oltigacha) |
+| `kasbish.js`, `kasbish.css` | keyingi kasblar uchun ham umumiy: `suhbat`, `hujjat`, `hisob`, `timed` (vaqtga qarshi savol), `overlays` (`G.read` yon ro'yxat, `G.badge` burchakdagi belgi, `G.shotNow`), `follow`, `seeHead`, `unseen`, `typing` |
+| `soldata.js`, `soldata2.js`, `solhome.js` | vaziyatlar, manbalar (`SRC`, `SRC2`), kunlar, interfeys matnlari, kechqurunlar. Ruscha matnlar erkak va ayol inspektorga bir xil mos yozilgan |
+| `solnarsa.js` | guvohnoma, buyruq, ko'krak kamerasi (`wear`), kassa tortmasi va namuna pullar (`fill`), ichimliklar (`drinks`), skaner telefon, to'lov terminalining ekrani (`kio`), xalta, konvert, quti |
+| `shbosh.js` | boshdagi himoya vositalari (umumiy): `shapka`, `quloqchin`, `niqob`, `kozoynak`; model boshini o'lchab moslaydi, bosh suyagi bilan yuradi: `th.gear.put(odam, "quloqchin", "#e0a21c")` |
+| `shxizmat.js` | xizmat ko'rsatish zali jihozlari: darcha, navbat terminali, to'lov terminali, o'rindiqlar, seyf, nusxa apparati (bank uchun ham) |
+| `shsoliq.js`, `shsrasm.js`; `shdokon.js`, `shdrasm.js`; `shsex.js`, `shxrasm.js` | uch joy va ularning rasmlari. Do'kondagi tovar shakli va yorlig'i: `GOODS`, `goodsGeo(i)`. Sexdagi taxlamlar: `STACK` (12, 9, 14, 10 ta taxta, haqiqatan sanaladi) |
+
+**Qoidalar muddati.** O'yindagi qonun-qoidalar 2026-yil dekabr holatiga. 2027-yil 1-yanvardan «birinchi xatoga 10 kun», takroriy tekshiruv faqat Biznes-ombudsman roziligi bilan kabi qoidalar kuchga kiradi, amnistiya esa 2026-yil 31-dekabrda tugaydi: yangi yilda `soldata*.js` ni ko'rib chiqing.
+
+**Bitta modeldan boshqa-boshqa odamlar.** Bir sahnada bir xil yuz ikki marta ko'rinmasin. Yangi model yasash shart emas: `ichki/kiyim.py` mavjud model rasmida kiyim, ro'mol va soch rangini almashtiradi, soqol-mo'ylov chizadi, terini to'qroq qiladi (`node ichki/odam-nuqta.mjs assets/shahar/odam.bin man /tmp/man.json`, keyin `python3 ichki/kiyim.py assets/shahar/o_man.webp assets/kiyim/man5.webp /tmp/man.json '{"oq":[92,104,140],"soqol":0.7,"moylov":0.7,"burun":0.021,"ogiz":0.040}'`). Tayyorlari `assets/kiyim/` da (`yigit2`, `yigit3`, `man2`–`man4`, `usta2`, `opa2`, `opa3`, `qiz2`), o'yinda `kiyim-odam.js` (`ShKiyim`) va `C.people.looks`. `opa` va `qiz` ning o'zi uydagi ona va turmush o'rtog'i, shuning uchun ish joyida ularning boshqa ko'rinishi olinadi. `burun`, `ogiz`: `man` 0.021, 0.040; `yigit` 0.004, 0.034; `usta` 0.004, 0.026.
+
+**Yorug'lik.** `soliq` (≈15 daqiqa), `dokon` (≈17 daqiqa), `sex` (≈8 daqiqa): `node ichki/eksport.mjs soliq /tmp/s.bin && /tmp/yorit /tmp/s.bin /tmp/s.out 480 && python3 ichki/yig.py /tmp/s.out /tmp/s.bin assets/soliq/yorug`. Ko'rish: `test/pages/kl.html?xona=soliq`, `dokon`, `sex`.
+
+**Yig'ish va sinash.** `node build-soliq.mjs` (faqat o'yin: `--faqat`), `test/pages/sq.html`, testlar `OYIN=sq` bilan (`test/umum/`), o'z oynalari `test/sq/bot.js`. Test rejimida `window.SQG`.
+
+**Tekshirilmagan:** haqiqiy telefon va videokartali kompyuterdagi tezlik. Bir kadrda 40–145 chizish buyrug'i, 40–155 ming uchburchak.
 
 ## Ochiq takliflar (foydalanuvchi hali javob bermagan)
 
