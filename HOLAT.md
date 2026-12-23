@@ -17,7 +17,8 @@ Holat: 2026-yil 23-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar di
 | YPX xodimi (`ypx`) | 3D, haqiqiy Toshkent markazi, «5 kunlik smena», uch tilda | `ypx.js`, `ypxdata.js`, `ypxhome.js` va shahar: `sh*.js` (quyida «YPX o'yini» bo'limida); fayllari `docs/oyinlar/ypx.js` va `shahar-*.js` |
 | Shifokor (`shifokor`) | 3D poliklinika va mahalla uyi, «5 kunlik ish haftasi», uch tilda | `shifokor.js`, `shifdata.js`, `shifdata2.js`, `shifhome.js` va boshqalar (quyida «Shifokor o'yini» bo'limida); fayllari `docs/oyinlar/shifokor*.js`, `shahar-odam.js`, `shahar-uy.js` |
 | O'qituvchi (`oqituvchi`) | 3D maktab va hovli, «5 kunlik ish haftasi», uch tilda | `oqituvchi.js`, `oqdata.js`, `oqdata2.js`, `oqhome.js`, `oqsinf.js` va umumiy dvigatel `shhafta.js` (quyida «O'qituvchi o'yini va umumiy dvigatel» bo'limida); fayllari `docs/oyinlar/oqituvchi*.js`, `kasb-odam.js`, `shahar-odam.js`, `shahar-uy.js` |
-| Ta'lim vaziri, Soliq inspektori, Bank kredit mutaxassisi, Tadbirkor | 2D: hujjat va vaziyat bo'yicha vazifalar | `manba/kasb-sinovi`: vazifalar `d1.js`–`d3.js` (`PROFS`), sahnalar `scenes.js`, `sc.js`, dvigatel `engine.js`, sahifa `src.html` |
+| Ta'lim vaziri (`talim`) | 3D vazirlik, qishloq maktabi va bog'cha, «5 kunlik ish haftasi», uch tilda | `talim.js`, `tvdata.js`, `tvdata2.js`, `tvhome.js`, `tvnarsa.js`, xonalari `shvazir.js`, `shbogcha.js` va umumiy dvigatel `shhafta.js` (quyida «Ta'lim vaziri o'yini» bo'limida); fayllari `docs/oyinlar/talim*.js`, `idora-odam.js`, `kasb-odam.js`, `oqituvchi-xona.js`, `oqituvchi-hovli.js`, `oqituvchi-odam.js`, `shahar-odam.js`, `shahar-uy.js` |
+| Soliq inspektori, Bank kredit mutaxassisi, Tadbirkor | 2D: hujjat va vaziyat bo'yicha vazifalar | `manba/kasb-sinovi`: vazifalar `d1.js`–`d3.js` (`PROFS`), sahnalar `scenes.js`, `sc.js`, dvigatel `engine.js`, sahifa `src.html` |
 
 Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yxatdan olib tashlandi, boshqa yangi kasb qo'shilmaydi. Hokim o'yinidagi avtobus va piyodalar 3-pull requestda tuzatilgan. YPX haqiqiy Toshkentga 8-pull requestda ko'chirilgan (4-sini ham o'z ichiga oladi). Taksi o'yinini shu Toshkent shahriga foydalanuvchi qarori bilan (2026-yil 22-dekabr) 1-akkaunt ko'chirdi: branch `oyin/taksi-toshkent`, 9-pull request, mashina Chevrolet Cobalt. Eski katakli shahar (`tkcity.js`, `tkcar.js`, `tkgrid.js`, `tktraffic.js`, `tkdata.js`) va uning testlari olib tashlandi. 9-pull request 2026-yil 22-dekabrda `main` ga qo'shildi. Shifokor 3D qilindi (branch `oyin/shifokor`, 12-pull request), O'qituvchi 3D qilindi (branch `oyin/oqituvchi`, shifokor branch'i ustida). Keyingi ish (2-akkaunt): qolgan to'rtta 2D kasbni bittadan 3D qilish (har biri alohida branch va pull request): Ta'lim vaziri, Soliq inspektori, Bank kredit mutaxassisi, Tadbirkor.
 
@@ -25,7 +26,7 @@ Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yx
 
 ## 3D qanday ishlaydi
 
-- three.js 0.170. Har bir 3D o'yin esbuild bilan bitta IIFE faylga yig'iladi va `window` ga bitta obyekt chiqaradi: `HokimGame`, `VazirGame`, `ChegaraGame` (`build.mjs`), `TaksiGame` (`build-taksi.mjs`), `YpxGame` (`build-ypx.mjs`), `ShifokorGame` (`build-shifokor.mjs`), `OqituvchiGame` (`build-oqituvchi.mjs`).
+- three.js 0.170. Har bir 3D o'yin esbuild bilan bitta IIFE faylga yig'iladi va `window` ga bitta obyekt chiqaradi: `HokimGame`, `VazirGame`, `ChegaraGame` (`build.mjs`), `TaksiGame` (`build-taksi.mjs`), `YpxGame` (`build-ypx.mjs`), `ShifokorGame` (`build-shifokor.mjs`), `OqituvchiGame` (`build-oqituvchi.mjs`), `TalimGame` (`build-talim.mjs`).
 - Menyuda karta bosilganda `engine.js` dagi `launchHokim`, `launchVazir`, `launchChegara` yoki `launchTaksi` faylni yuklaydi va `X.start(document.body, { onExit, onFinish })` ni chaqiradi. `onFinish({ score, stars })` natijani menyudagi profilga yozadi.
 - Bilga'dan to'g'ridan-to'g'ri ochish: `oyinlar/index.html#p&kasb=<id>` (`engine.js` dagi `deepLink`).
 - Umumiy qismlar: `people.js` (odamlar: o'zbek kiyimlari, yurish, o'tirish), `cars.js` (mashinalar), `kit.js` va uning yengil nusxasi `tkkit.js` (materiallar, matn teksturalari, geometriyani birlashtirish), `voice.js` (ovoz), `style.css` (o'yin interfeysi, `hk-` klasslari).
@@ -36,7 +37,7 @@ Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yx
 
 ## 2D kasbni 3D qilish: tavsiya etilgan yo'l
 
-1. Namunani tanlang. Ish bino ichida bo'lsa (bank, soliq, vazir, tadbirkor), O'qituvchi o'yinini oling: kun tartibi, hisobot, suhbat va qaror oynasi, uydagi kechqurun, saqlash hammasi `shhafta.js` da tayyor, faqat xona, matn va o'ziga xos ish turlari (`KIND`) yoziladi (quyida «O'qituvchi o'yini va umumiy dvigatel»). Ish ko'chada bo'lsa, taksi yoki YPX o'yinini oling (haqiqiy Toshkent shahri, `shdunyo.js`).
+1. Namunani tanlang. Ish bino ichida bo'lsa (bank, soliq, tadbirkor), Ta'lim vaziri yoki O'qituvchi o'yinini oling: kun tartibi, hisobot, suhbat va qaror oynasi, uydagi kechqurun, saqlash hammasi `shhafta.js` da tayyor, faqat xona, matn va o'ziga xos ish turlari (`KIND`) yoziladi (quyida «O'qituvchi o'yini va umumiy dvigatel»). Ish ko'chada bo'lsa, taksi yoki YPX o'yinini oling (haqiqiy Toshkent shahri, `shdunyo.js`).
 2. Yangi fayllar: `src/<kasb>.js` (o'yin: sahna, kamera, interfeys, kunlar), `src/<kasb>data.js` (raqamlar, matnlar, manbalar), `build-<kasb>.mjs` (`build-taksi.mjs` nusxasi), natija `dist/<kasb>.js` va `window.<Kasb>Game`.
 3. Menyuga ulash (`manba/kasb-sinovi/engine.js`): `UCH3D` jadvaliga bitta qator (`id:[fayl, global nom, kasb nomi, nima yuklanmoqda]`). Kasbning `d*.js` dagi yozuvi qoladi: karta matni, avatar (`av`), ko'rsatkichlar (`ms`).
 4. `build.sh` ga yig'ish va `docs/oyinlar/` ga nusxa ko'chirish qatorlarini qo'shing.
@@ -129,7 +130,7 @@ Matematika o'qituvchisi va 9-«B» rahbari: 5 kun, 20 vaziyat, 3 ta to'liq dars,
 | `shmaktab.js`, `shmhovli.js`, `shmkrasm.js`, `shmebel.js` | sinf, yo'lak, o'qituvchilar xonasi; hovli; plakat, stend va doska; umumiy jihozlar (stol, stul, shkaf, kompyuter, deraza, eshik) |
 | `shbelgi.js`, `shtovush.js`, `oqnarsa.js` | ochiladigan eshik, poldagi va odam ustidagi belgilar, qo'lga narsa berish, gul; umumiy ovozlar; o'qituvchining narsalari |
 
-**Yangi kasb qo'shish.** `C` da: `id`, `hook` (sinov nomi), `UI`, `METERS`, `DAYS`, `CASES`, `SRC`, `HOME`/`FAMILY`/`HUI`, `SHOT` (kamera nuqtalari), `heroes` (erkak va ayol modeli), `homeLook` (uydagi oila modellari), `people.files`, `rooms` (har xona: fayl, material, quruvchi, zona, yurish joyi, yorug'lik), `morning`, `open`, `close`, `KIND`. Odam modellari `kasb-odam.js` da (bir nechta kasb uchun umumiy kattalar) va kasbning o'z faylida.
+**Yangi kasb qo'shish.** `C` da: `id`, `hook` (sinov nomi), `UI`, `METERS`, `DAYS`, `CASES`, `SRC`, `HOME`/`FAMILY`/`HUI`, `SHOT` (kamera nuqtalari), `heroes` (erkak va ayol modeli), `homeLook` (uydagi oila modellari), `people.files`, `rooms` (har xona: fayl, material, quruvchi, zona, yurish joyi, yorug'lik), `morning`, `open`, `close`, `KIND`. Odam modellari `kasb-odam.js` da (bir nechta kasb uchun umumiy kattalar) va kasbning o'z faylida. Keyin yuklanadigan odamlar: `people.later` (`{ xona: [[fayl, nom]] }`) yoki `G.crew(fayl, nom)`. `C.film(G)` har kadr oldidan chaqiriladi (masalan televizordagi video aloqa). Kamera nuqtasining tor ekran uchun nusxasi: `nom_t`. Yo'lda turgan odam o'yinchiga yo'l beradi. Uydagi qaror `pora: 1` bo'lsa, u ham pora hisoblanadi (ikki marta bo'lsa, o'yin tugaydi). Umumiy ko'rinish (xulosa, hujjat, plyus-minus qatorlari): `kasb.css`.
 
 **Yorug'lik.** Xona yoki jihoz o'zgarsa: `node ichki/eksport.mjs maktab /tmp/k.bin && /tmp/yorit /tmp/k.bin /tmp/k.out 480 && python3 ichki/yig.py /tmp/k.out /tmp/k.bin assets/maktab/yorug` (≈10 daqiqa); hovli: `hovli`, 900 nuqta, `assets/maktab/hyorug` (≈1 daqiqa). Xonani o'yinsiz ko'rish: `test/pages/kl.html?xona=maktab` yoki `hovli`.
 
@@ -139,6 +140,27 @@ Matematika o'qituvchisi va 9-«B» rahbari: 5 kun, 20 vaziyat, 3 ta to'liq dars,
 - Yangi kasb uchun `test/<nomi>/bot.js` da faqat o'ziga xos oynalar yoziladi, qolganini `test/umum/bot.js` biladi.
 
 **Tekshirilmagan:** haqiqiy telefon va videokartali kompyuterdagi tezlik. Bir kadrda 30–120 chizish buyrug'i, darsda 205–220 ming uchburchak (26 o'quvchi).
+
+## Ta'lim vaziri o'yini: bilish kerak bo'lganlar
+
+Ta'lim va ilm-fan vaziri: 5 kun, 20 vaziyat, 5 kechqurun, uch tilda. Dushanba, chorshanba, juma — vazirlik; seshanba — qishloq maktabi; payshanba — bog'cha, tushdan keyin vazirlik.
+
+| Fayl (`manba/hokim/src/`) | Vazifasi |
+|---|---|
+| `talim.js` | o'yin sozlamasi `C`, odamlar uchrashadigan joylar (`atDesk` ish stoli, `meet` majlis stoli va televizor, `onScreen` video aloqa, `teachers`, `yard`, `inHall`) va ish turlari `C.KIND`: `suhbat`, `tartib` (ta'mir navbati), `hujjat` (shubhali qatorlar), `olchov` (termometr), `korgazma` (orqa partadan dars kuzatish), `matbuot` (vaqtli savol-javob, Senat ham shu), `hisob`, `qadam`, `korik` (xavf yoki joyida), `taqsim` (500 mlrd so'm), `saralash` (xatlar) |
+| `tvdata.js`, `tvdata2.js`, `tvhome.js` | vaziyatlar, manbalar (`SRC`), kun rejasi, interfeys matnlari, kechqurunlar |
+| `shvazir.js`, `shvkrasm.js` | qabulxona va yo'lak, vazir xonasi, 32 o'rinli zal; devordagi yozuv, xarita, bayroq, televizor (`createScreen`: surat, ustunlar, xarita, sarlavha) |
+| `shbogcha.js`, `shbrasm.js` | bog'cha: guruh, oshxona, yo'lak; rasmlari. Ettita xavf xonaning o'zida qurilgan (`korik` nuqtalari `tvdata2.js` da) |
+| `tvnarsa.js` | eshiklar, papka, termometr, fotoapparat, aravacha, hovlidagi hojatxona, xat; `createCall`: ikkinchi kamera odamni televizorga jonli ko'rsatadi |
+| `oqxona.js` | maktab xonalarining sozlamasi: o'qituvchi o'yini bilan umumiy |
+
+Odamlar: `talim-odam.js` (`vaz`, `vazf`), `idora-odam.js` (`bank`, `bankf`, `sol`, `solf`: keyingi soliq va bank o'yinlari uchun ham), `kasb-odam.js` (`ota`, `ayol`). `assets/savdo` da keyingi o'yinlar uchun tayyor: `tad`, `tadf`, `dehqon`, `sotuv`, `usta` (hali birorta o'yinga ulanmagan). Hafta davomida bitta odam — bitta yuz; `who: "boshqa"` — o'yinchi tanlamagan vazir modeli. Bog'cha bolalari: `bola` va `qizcha` kichraytirilgan, boshi kattaroq (`p.big`), maktab sumkasi ko'rsatilmaydi (`people.noBag`).
+
+**Yorug'lik.** `vazirlik` (≈11 daqiqa) va `bogcha` (≈8 daqiqa): `node ichki/eksport.mjs vazirlik /tmp/v.bin && /tmp/yorit /tmp/v.bin /tmp/v.out 480 && python3 ichki/yig.py /tmp/v.out /tmp/v.bin assets/vazirlik/yorug`. Ko'rish: `test/pages/kl.html?xona=vazirlik` yoki `bogcha`.
+
+**Yig'ish va sinash.** `node build-talim.mjs` (faqat o'yin: `--faqat`), `test/pages/tv.html`, testlar `OYIN=tv` bilan (`test/umum/`), o'z oynalari `test/tv/bot.js`. Test rejimida `window.TVG`.
+
+**Tekshirilmagan:** haqiqiy telefon va videokartali kompyuterdagi tezlik. Bir kadrda 40–135 chizish buyrug'i; sinfda 205–215 ming, zalda 70–105 ming uchburchak.
 
 ## Ochiq takliflar (foydalanuvchi hali javob bermagan)
 

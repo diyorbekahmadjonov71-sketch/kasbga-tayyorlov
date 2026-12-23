@@ -1,8 +1,8 @@
 // O'qituvchi: 5 kunlik ish haftasi. Maktab (shmaktab.js), hovli (shmhovli.js), sinf va uning darsdagi holatlari (oqsinf.js), vaziyatlar (oqdata.js, oqdata2.js), uydagi kechqurun (oqhome.js). Kun tartibi, hisobot va kamera: shhafta.js.
 import { createWeek, WUI } from "./shhafta.js";
-import { SMATS, SZONES, SDOORS, buildSchool, SEATS, TSEAT, BOARD, ROWX, COLZ } from "./shmaktab.js";
-import { drawSchoolPics, createBoard } from "./shmkrasm.js";
-import { HMATS, HZONES, HOVLI, buildCourt, courtSky } from "./shmhovli.js";
+import { SDOORS, SEATS, TSEAT, BOARD } from "./shmaktab.js";
+import { SCHOOL, classSeen } from "./oqxona.js";
+import { HOVLI } from "./shmhovli.js";
 import { createSound } from "./shtovush.js";
 import { createThings, phoneTurn } from "./oqnarsa.js";
 import { createClass, KIDS, chalk, seatNo } from "./oqsinf.js";
@@ -20,17 +20,12 @@ const three = (f) => [0, 1, 2].map(f);
 const C = {
   id: "oqituvchi", hook: "OQG", cls: "oq", css: CSS, UI, METERS, DAYS, CASES, SRC, HOME, FAMILY, HUI, SHOT, sound, main: ["n", "o", "m"], start: { n: 68, o: 68, m: 70, e: 90 }, state: () => ({ joy: null }), heroes: ["oqi", "oqif"], homeLook: { son: ["ob2", .97] }, face: [3.0, -3.0, -1.35],
   people: { files: [["oqituvchi-odam", "ShOqituvchi"], ["kasb-odam", "ShKasb"]], max: 9, blobs: 150, women: ["oqif", "ayol", "qz1", "qz2", "qz3"], palm: { ota: 1.35, ayol: 1.35, oqi: 1.35, oqif: 1.35, ob1: 1.35, ob2: 1.35, ob3: 1.35, qz1: 1.35, qz2: 1.35, qz3: 1.35 } },
-  rooms: {
-    maktab: { file: ["oqituvchi-xona", "ShMaktab"], mats: SMATS, build: buildSchool, zones: SZONES, free: [[-4.5, -6.56, 4.5, -.16], [-13, 0, 13, 3.2], [5.2, -5, 10.4, -.16], [3.1, -.16, 4.0, 0], [6.55, -.16, 7.45, 0]], solids: ROWX.flatMap((x) => COLZ.map((z) => [x - .72, z - .6, x + .25, z + .6])), zone: (x, z) => (z > -.08 ? "y" : x < 4.7 ? "s" : "x"), see: { y: "ysx", s: "sy", x: "xy" }, lit: { s: [[.34, .62, -1], 1.35, 1.82], y: [[.1, .75, 1], 1.05, 1.95], x: [[.3, .6, -1], 1.3, 1.8] },
-      pics: async (X, tex, { hi }) => { const p = drawSchoolPics(hi); for (const n of ["pol", "shift", "yog", "eshik", "parket", "kitob"]) p[n] = await tex(X[n]); for (const n of ["tashqi", "ficus"]) p[n] = await tex(X[n], false); p.board = createBoard(hi ? {} : { w: 1024, h: 370 }); p.doska = p.board.tex; return p; } },
-    hovli: { file: ["oqituvchi-hovli", "ShHovli"], mats: HMATS, build: buildCourt, zones: HZONES, free: HOVLI.free, zone: () => "h", lit: { h: HOVLI.lit }, sky: courtSky,
-      pics: async (X, tex, { rooms }) => { const p = { lavha: rooms.maktab.pics.lavha, stend: rooms.maktab.pics.stend, eshik: rooms.maktab.pics.eshik }; for (const n of ["yolak", "asfalt", "maysa"]) p[n] = await tex(X[n]); for (const n of ["daraxt_s", "buta", "osmon_s"]) p[n] = await tex(X[n], false); return p; } },
-  },
+  rooms: SCHOOL,
   init(G) {
     const R = G.rooms.maktab; G.board = R.pics.board; G.th = createThings(G, R.pics, SDOORS, R.group); G.K = createClass(G, { low: G.q === "low" }); const e = document.createElement("div"); e.className = "oq-at"; e.hidden = true; G.U.root.insertBefore(e, G.U.$(".ik-ts")); G.att = (v) => { e.hidden = v === null; if (v === null) return; if (!e.firstChild) e.innerHTML = "<span></span><i><u></u></i><b></b>"; e.children[0].textContent = G.t_(UI.attn); e.querySelector("u").style.width = Math.round(v) + "%"; e.children[2].textContent = Math.round(v) + "%"; e.className = "oq-at" + (v < 45 ? " l" : v < 70 ? " m" : ""); };
     G.quake = 0; G.extra = []; G.shotNow = (n) => { const [a, b, f] = SHOT[n]; G.eye.shot(a, b, f, 0); };
   },
-  mark: (l, G) => G.th.mark(l), step(dt, G) { G.K.step(dt); G.th.step(dt, G.simT, G.cast.all); const c = G.camera.position, s = G.th.D.s, on = G.cur.name === "maktab" && (c.z < -.1 && c.x < 4.7 || s.a > .06 || c.z > 0 && Math.abs(c.x - 3.55) < 1.2); if (G.K.auto && G.K.vis !== on) { G.K.vis = on; for (const a of G.K.list) a.p.on = on; } },
+  mark: (l, G) => G.th.mark(l), step(dt, G) { G.K.step(dt); G.th.step(dt, G.simT, G.cast.all); classSeen(G); },
   /** the ground shakes: the camera too */
   shake(cam, G) { const v = G.quake; if (v < .01) return; const t = G.simT; cam.position.x += Math.sin(t * 31) * .012 * v; cam.position.y += Math.sin(t * 37 + 1) * .010 * v; cam.position.z += Math.sin(t * 27 + 2) * .012 * v; cam.rotation.z += Math.sin(t * 23) * .006 * v; },
   cover(G) { const { K, mein } = G; G.att(null); if (!K.n) { G.board.clear(); G.board.write("x² − 5x + 6 = 0", .06, .24, .15, { now: true }); G.board.write("D = 25 − 24 = 1", .06, .50, .13, { now: true }); K.fill(); K.auto = false; K.all("tingla", { x: 3.9, y: 1.5, z: -2.0 }, .8); K.set("jahongir", "qol"); K.set("zilola", "qol"); K.set("malika", "yoz"); } if (G.me) { G.me.remove(); G.me = null; } const m = mein(3.72, -1.42, -1.95); m.watch(K.by.jahongir); m.p.still = G.S.ayol ? "jonli" : "ochiq"; m.p.play(m.p.still); G.eye.shot([1.0, 1.62, -1.05], [4.1, 1.28, -2.75], 56, 0); },

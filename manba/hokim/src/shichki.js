@@ -15,6 +15,8 @@ export function createKit(mats) {
     THREE, rnd: () => (seed = (seed * 16807) % 2147483647) / 2147483647, zone(z) { zone = z; }, solids,
     /** everything drawn inside f is moved to x, y, z and turned */
     at(x, y, z, ry, f) { T.push(top().clone().multiply(new THREE.Matrix4().makeRotationY(ry || 0).setPosition(x, y, z))); f(); T.pop(); },
+    /** everything drawn inside f leans forward (turned about its own x axis) */
+    tilt(rx, f) { T.push(top().clone().multiply(new THREE.Matrix4().makeRotationX(rx))); f(); T.pop(); },
     /** a rectangle: corner, two edges; it is seen from the side u × v points to. d: light texels per metre */
     quad(m, o, u, v, { d = 16, uv = null, off = [0, 0], cast = true } = {}) { Q.push({ m, zone, o: pt(o), u: dir(u), v: dir(v), d, uv, off, cast }); },
     /** a box by its lower middle; long sides get their own light picture, small ones are lit by corners. no: sides left out (x X y Y z Z) */
