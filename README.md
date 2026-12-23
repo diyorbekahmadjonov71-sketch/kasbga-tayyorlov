@@ -7,7 +7,7 @@ Repozitoriyda ikki qism bor:
 
 ## Kasb sinovi
 
-Yoshlar uchun kasb simulyatori: o'yinchi 10 ta kasbdan birini tanlaydi, real vaziyatlarda qaror qabul qiladi va natijasini darhol ko'radi.
+Yoshlar uchun kasb simulyatori: o'yinchi 11 ta kasbdan birini tanlaydi, real vaziyatlarda qaror qabul qiladi va natijasini darhol ko'radi.
 «Tuman hokimi» kasbi — alohida 5 yillik karyera rejimi («Hokim: 5 yil»): 3D tuman, real demografik ma'lumotlar, vaqt bosimi, inqirozlar va noqonuniy buyruq bilan vijdon sinovi.
 
 ## Saytni ishga tushirish (GitHub Pages)
@@ -114,6 +114,66 @@ Mashinani tashqaridan yoki kabinadan haydash mumkin («Kamera» tugmasi). Ish ku
 
 Jarimalar BHM 440 000 so'm bo'yicha, moddasi bilan (`ypxdata.js`); manbalar va sanalari fayl boshida va o'yindagi «Qoidalar» oynasida.
 
+## Shifokor rejimi: «5 kunlik ish haftasi»
+
+Kasblar ro'yxatida «Shifokor» kartasi bosilganda 3D rejim ochiladi (`docs/oyinlar/shifokor.js` va `shifokor-xona.js`, `shifokor-mahalla.js`, `shifokor-odam.js`; odamlar va uy uchun YPX bilan umumiy `shahar-odam.js`, `shahar-uy.js`; manbasi `manba/hokim/src/shif*.js`; yig'ish: `node build-shifokor.mjs`). O'yin uch tilda, til boshlash oynasida tanlanadi. Shifokor erkak yoki ayol.
+
+O'yinchi Toshkentdagi oilaviy poliklinikada ishlaydi: yo'lak, qabul xonasi, muolaja xonasi. Besh kunda 20 ta vaziyat bor: navbatdan eng og'irini tanlash (triaj), bemorlar qabuli, tibbiy hujjatni tekshirish, dori firmasi vakili, korxona rahbarining «kasalligini ayting» degan so'rovi, sog'lom odamga kasallik varaqasi, uyga ikki chaqiruv (insult va is gazi; mahalla uyi), allergik shok va yurak to'xtashi. Qabulda bemor bilan gaplashiladi, ko'rik asboblarini o'yinchi o'zi ishlatadi: qon bosimini tinglab o'lchaydi, o'pkani olti nuqtadan eshitadi, EKG tasmasini taqqoslaydi, yurak massajini bir maromda bosadi. Har javobdan keyin natija, izoh va manba ko'rsatiladi.
+
+Qarorlar bemorlar sog'lig'i, ishonch, qoidalar va quvvatga ta'sir qiladi. Kun oxirida hisobot, kechqurun uyda oila bilan suhbat, hafta oxirida yulduzlar. Pul olgan shifokor ishdan chetlatiladi (birinchi marta ogohlantirish).
+
+Bemorlar, poliklinika va natijalar to'qima, o'yin tibbiy maslahat emas (boshlash va yakun oynalarida yozilgan). Raqamlar manbasi va sanasi bilan o'yindagi «Qo'llanma» oynasida, manbada `shifdata.js` dagi `SRC` da: JSST, Yevropa kardiologiya jamiyati, Yevropa reanimatsiya kengashi, Resuscitation Council UK, Yevropa insult tashkiloti, 265-I-son qonunning 45-moddasi, Gazeta.uz, Yuz.uz va Kun.uz xabarlari.
+
+## O'qituvchi rejimi: «5 kunlik ish haftasi»
+
+Kasblar ro'yxatida «O'qituvchi» kartasi bosilganda 3D rejim ochiladi (`docs/oyinlar/oqituvchi.js` va `oqituvchi-xona.js`, `oqituvchi-hovli.js`, `oqituvchi-odam.js`, `kasb-odam.js`; odamlar va uy uchun YPX bilan umumiy `shahar-odam.js`, `shahar-uy.js`; manbasi `manba/hokim/src/oq*.js` va umumiy dvigatel `shhafta.js`; yig'ish: `node build-oqituvchi.mjs`). O'yin uch tilda, til boshlash oynasida tanlanadi. O'qituvchi erkak yoki ayol.
+
+O'yinchi matematika o'qituvchisi va 9-«B» sinf rahbari. Uchta to'liq dars bor: doskaga yechimni qatorma-qator bo'r bilan yozadi (xato yozilsa, sinf payqaydi), qatorlar orasida yurib diqqati qochgan yoki qo'l ko'targan o'quvchining yoniga boradi, savoldan keyin qancha kutishni o'zi tanlaydi. Boshqa vaziyatlar: 26 o'quvchini joylashtirish, uxlayotgan o'quvchi bilan suhbat, yozma ishni tekshirish, sovg'a taklifi, yo'lakdagi janjal, takrorlash rejasi, zilzila mashqi va hovlida sanash, AI yozgan vazifa, qizini o'qitmoqchi bo'lmagan ota, «sifat foizini ko'taring» degan talab, yodlangan ochiq dars, bulling, dars o'rniga hashar, iqtidorli o'quvchi, chorak bahosi, ota-onalar majlisi.
+
+Qarorlar o'quvchilar natijasi, ota-onalar ishonchi, ma'muriyat bahosi va energiyaga ta'sir qiladi. Kun oxirida hisobot, kechqurun uyda oila, hafta oxirida yulduzlar. Baho uchun sovg'a olish yoki soxta baho ikkinchi marta takrorlansa, o'yin ishdan bo'shatish bilan tugaydi.
+
+Maktab, ismlar va voqealar to'qima. Qonun, tartib va raqamlar manbasi va sanasi bilan o'yindagi «Yo'riqnoma» oynasida, manbada `oqdata.js` dagi `SRC` da: Maktabgacha va maktab ta'limi vazirining buyruqlari (etika qoidalari 187-son, 12.06.2024; baholash tartibi 1-mh-son, 04.02.2025), Mehnat kodeksi, O'RQ-901, O'RQ-996, O'RQ-637, O'RQ-419, Vazirlar Mahkamasining 139-son qarori, FVV tavsiyasi, YUNESKO hisobotlari va pedagogika tadqiqotlari.
+
+## Ta'lim vaziri rejimi: «5 kunlik ish haftasi»
+
+Kasblar ro'yxatida «Ta'lim vaziri» kartasi bosilganda 3D rejim ochiladi (`docs/oyinlar/talim.js` va `talim-xona.js`, `talim-bogcha.js`, `talim-odam.js`, `idora-odam.js`; maktab sahnalari o'qituvchi o'yinining fayllaridan; manbasi `manba/hokim/src/talim.js`, `tv*.js` va umumiy dvigatel `shhafta.js`; yig'ish: `node build-talim.mjs`). O'yin uch tilda, vazir erkak yoki ayol.
+
+Besh kun: vazirlik (ta'mir navbati, darslik shartnomasi, eski kursdoshning iltimosi, PISA natijalari), qishloq maktabi (sovuq sinfda haroratni uch joyda o'lchash, vazir uchun tayyorlangan ko'rgazma dars, o'n birta hisobot, hovlidagi hojatxona), chorshanba (hokimlikning uch ming o'qituvchi so'rovi video aloqada, vaqtli matbuot anjumani, ustama hisobi, sovuq kechada qaror), bog'cha (o'nta joyni o'z ko'zi bilan tekshirish, zaharlanish, aravachadagi bola, 500 mlrd so'mni taqsimlash), juma (beshta xatni saralash, o'quvchi qizning qo'ng'irog'i, shubhali tender, Senat oldida hisobot). Kechqurun uyda oila.
+
+Qarorlar ta'lim, ishonch, budjet va energiyaga ta'sir qiladi. Tanish-bilishchilik yoki sovg'a olish ikkinchi marta takrorlansa, o'yin lavozimdan ozod qilish bilan tugaydi.
+
+Odamlar, maktablar, shartnomalar va voqealar to'qima, televizordagi suratlar namuna. Raqamlar manbasi va sanasi bilan o'yindagi «Yo'riqnoma» oynasida, manbada `tvdata.js` dagi `SRC` da: PF-213 va PF-265 farmonlari, Hisob palatasi, PISA-2025, O'RQ-445, O'RQ-641, O'RQ-684, O'RQ-901, O'RQ-931, O'RQ-996 qonunlari, Gazeta.uz, Daryo.uz va Norma.uz xabarlari.
+
+## Soliq inspektori rejimi: «5 kunlik ish haftasi»
+
+Kasblar ro'yxatida «Soliq inspektori» kartasi bosilganda 3D rejim ochiladi (`docs/oyinlar/soliq.js` va `soliq-xona.js`, `dokon-xona.js`, `sex-xona.js`, `savdo-odam.js`, `kiyim-odam.js`, `idora-odam.js`, `kasb-odam.js`, `oqituvchi-odam.js`; manbasi `manba/hokim/src/soliq.js`, `sol*.js`, umumiy dvigatel `shhafta.js` va umumiy vaziyat turlari `kasbish.js`; yig'ish: `node build-soliq.mjs`). O'yin uch tilda, inspektor erkak yoki ayol.
+
+Besh kun, 20 vaziyat: inspeksiya (xavf ro'yxati, kechikkan hisobot, kassa bilan hisobotni solishtirish, sinfdoshning iltimosi), minimarket (kassadagi pulni cheklar bilan solishtirish, ichimliklar kodini skaner qilish, «mehmondo'stlik» xaltasi, buyruqsiz tekshiruv), chorshanba (soxta fakturalar, pensioner imtiyozi, uchinchi darchadagi to'rt savol, jarima rejasi), mebel sexi (ishchilarni sanash, konvertdagi oylik, taxtalarni hujjat bilan solishtirish, «konsalting» taklifi), juma (yong'indan keyingi qarz, o'z xatosi, maktab o'quvchilari bilan budjet tangalari, yopilishdan oldingi ma'lumotnoma). Kechqurun uyda oila.
+
+Qarorlar qonun, ishonch, budjet va energiyaga ta'sir qiladi. Pul yoki sovg'a ikkinchi marta olinsa, o'yin xizmatdan bo'shatish bilan tugaydi.
+
+Odamlar, firmalar, summalar va voqealar to'qima. Qoida va raqamlar 2026-yil dekabr holatiga, manbasi va sanasi bilan o'yindagi «Yo'riqnoma» oynasida, manbada `soldata.js` dagi `SRC` va `soldata2.js` dagi `SRC2` da: PF-95, PF-100, PF-175 farmonlari, PQ-49, PQ-138 qarorlari, O'RQ-1108 va O'RQ-445 qonunlari, Vazirlar Mahkamasining 830- va 393-son qarorlari, Soliq qo'mitasi xabarlari. 2027-yil 1-yanvardan ayrim qoidalar o'zgaradi (masalan, birinchi xatoga 10 kun muddat), shunda matnlarni yangilash kerak.
+
+## Bank kredit mutaxassisi rejimi: «5 kunlik ish haftasi»
+
+Kasblar ro'yxatida «Bank kredit mutaxassisi» kartasi bosilganda 3D rejim ochiladi (`docs/oyinlar/bank.js` va `bank-xona.js`; do'kon, sex, uy xonasi va odamlar boshqa o'yinlarning fayllaridan: `dokon-xona.js`, `sex-xona.js`, `shifokor-mahalla.js`, `savdo-odam.js`, `kiyim-odam.js`, `idora-odam.js`, `kasb-odam.js`, `oqituvchi-odam.js`; manbasi `manba/hokim/src/bank.js`, `bk*.js`, umumiy dvigatel `shhafta.js` va umumiy vaziyat turlari `kasbish.js`; yig'ish: `node build-bank.mjs`). O'yin uch tilda, mutaxassis erkak yoki ayol.
+
+Besh kun, 20 vaziyat: filial (guvohnomadagi suratni odam bilan solishtirish, kredit kalkulyatorida qarz yukini hisoblash, ikki xil oylik ko'rsatilgan hujjatlar, telefonda firibgar bilan gaplashib o'tirgan mijoz), mijozning do'koni (yarim soatda xaridorlarni sanash, uyni garovga qo'yishga er-xotinning roziligi, besh foizlik pora taklifi, «do'stim to'laydi»), chorshanba (yosh tadbirkorga bosqichli kredit, maslahat oynasida to'rt savol, yashirin sug'urta, kredit tarixi), mebel sexi (dastgohlarning zavod raqamini shartnoma bilan solishtirish, yagona uy garovi, qarzdorning uyi, qarzni mahalla guruhiga yozish), juma (kredit qo'mitasi, muddatidan oldin to'lash, maktab o'quvchilari bilan telefon reklamalarini taqqoslash, so'ralganidan ko'p berish). Kechqurun uyda oila.
+
+Qarorlar portfel, ishonch, daromad va energiyaga ta'sir qiladi. Pora olinsa, uch yulduz berilmaydi.
+
+Bank, odamlar, summalar va voqealar to'qima; «O'quv banki» haqiqiy bank emas. Qoida va raqamlar 2026-yil dekabr holatiga, manbasi va sanasi bilan o'yindagi «Yo'riqnoma» oynasida, manbada `bkdata.js` dagi `SRC` va `bkdata2.js` dagi `SRC2` da: Markaziy bankning 3030-, 2886- va 3759-son nizomlari, «Bank siri to'g'risida»gi va omonatlarni kafolatlash qonunlari, Oila va Fuqarolik kodekslari, Markaziy bank xabarlari. O'yin moliyaviy maslahat emas.
+
+## Tadbirkor rejimi: «Bo'sh xonadan to'la zalgacha»
+
+Kasblar ro'yxatida «Tadbirkor» kartasi bosilganda 3D rejim ochiladi (`docs/oyinlar/tadbirkor.js`, `kafe-xona.js`, `kafe-odam.js`; bank filiali va qolgan odamlar boshqa o'yinlarning fayllaridan: `bank-xona.js`, `savdo-odam.js`, `idora-odam.js`, `kasb-odam.js`; manbasi `manba/hokim/src/tadbirkor.js`, `kf*.js`, `shkafe.js`; umumiy dvigatel `shhafta.js` va umumiy vaziyat turlari `kasbish.js`; yig'ish: `node build-tadbirkor.mjs`). O'yin uch tilda, tadbirkor erkak yoki ayol.
+
+Besh muhim kun, 20 vaziyat. **Ochilishga 60 kun:** joy tanlash (ijara va savdo hisobi), bo'sh xonada tok, tom, suv va chiqishni o'z ko'zi bilan tekshirish, ijara shartnomasidagi mayda harflar, zararsizlik nuqtasi. **Ochilishga 5 kun:** zalga to'qqizta stol qo'yish, uch oshpazdan birini tanlash, arzon go'shtning hujjatlari, oshning narxi va porsiyasi. **Ochilish kuni:** oshxonadagi eng xavfli beshta narsani tuzatish, gavjum tushlikda taom tarqatish, sho'rvadagi soch, cheksiz savdo haqida qo'shnining maslahati. **Ikkinchi oy:** kechasi tok o'chgandan keyin nimasi tashlanadi, soxta tekshiruvchi, internetdagi sharhlar, shartnomasiz ofitsiant. **Yarim yildan keyin:** ro'paradagi arzon kafe, foyda bor-u pul yo'q, to'yga uch yuz kishilik osh, ikkinchi kafe uchun kredit. Kechqurun uyda oila.
+
+Qarorlar kassa, mijozlar, jamoa va qonunga ta'sir qiladi. Pora berilsa, uch yulduz berilmaydi.
+
+Kafe, odamlar, narxlar va voqealar to'qima; «Oila oshxonasi» o'yindagi kafe. Qoida va raqamlar 2026-yil dekabr holatiga, manbasi va sanasi bilan o'yindagi «Yo'riqnoma» oynasida, manbada `kfdata.js` dagi `SRC` va `kfdata2.js` dagi `SRC2` da. O'yin huquqiy yoki moliyaviy maslahat emas.
+
 ## Chegarachi rejimi: «Chegarachi: 5 yil»
 
 Kasblar ro'yxatida «Chegarachi» kartasi bosilganda 3D rejim ochiladi. Siz DXX Chegara qo'shinlarining yosh leytenantisiz (erkak yoki ayol), o'tkazish punktida pasport nazoratida ishlaysiz. O'yin 60 oy (2027–2031). Har yili buyruq bilan boshqa punktga o'tkazilasiz, oila ham siz bilan ko'chadi:
@@ -179,6 +239,7 @@ docs/                     tayyor sayt (GitHub Pages shu yerdan ko'rsatadi)
   oyinlar/taksi.js        «Taksi haydovchisi» rejimi (Toshkent shahri, yo'lovchi va taom yetkazish), «Taksi haydovchisi» kartasi bosilganda yuklanadi; shahar fayllari shahar-*.js YPX bilan umumiy
   oyinlar/ypx.js          «YPX xodimi» rejimi (haqiqiy Toshkent ko'chalarida patrul, ta'qib, YTH, chorraha), «YPX xodimi» kartasi bosilganda yuklanadi
   oyinlar/shahar-*.js     YPX o'yinining shahri: xarita (OpenStreetMap), rasmlar, mashina va odam modellari; o'yin o'zi yuklaydi
+  oyinlar/shifokor*.js    «Shifokor» rejimi (3D poliklinika, 5 kun) va uning xonalari, mahalla uyi, odamlari; shahar-odam.js va shahar-uy.js ham kerak
   oyinlar/fonts/          Inter va Rubik shriftlari
   oyinlar/ovoz/           ovoz fayllari (index.json va mp3), yaratilgandan keyin
 server/                   Bilga serveri (yig'ilgan): server.mjs, core.cjs, data.cjs, public/index.html; ma'lumot server/data/ da

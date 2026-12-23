@@ -591,224 +591,40 @@ course:{t:"Davlat moliyasi asoslari", les:[
 PROFS.push({
 id:"talim", n:"Taʼlim vaziri", c:"#d9711c",
 av:{sk:"#c99067",hair:"grey",hc:"#a3a8ad",out:"#3b3f46",acc:"tie+glasses",ac:"#d9711c"},
-d:"Maktabgacha va maktab taʼlimi, oʻqituvchilar va darsliklar siyosatini boshqaradi.",
-job:"Siz Maktabgacha va maktab taʼlimi vazirisiz. Millionlab bolaning bilimi va yuz minglab oʻqituvchining ishi sizning qarorlaringizga bogʻliq.",
+d:"5 kunlik ish haftasi: 3D vazirlik, qishloq maktabida haroratni oʻlchash, bogʻcha tekshiruvi, matbuot anjumani va Senat. Kechqurun oila.",
+job:"Siz Taʼlim va ilm-fan vazirisiz. Bogʻchadan universitetgacha millionlab bolaning bilimi va yuz minglab oʻqituvchining ishi sizning qarorlaringizga bogʻliq.",
 news:"«Maʼrifat» gazetasi",
-sal:28000000, lad:["Vazir","Bosh vazir oʻrinbosari","Bosh vazir"],
-ms:[{k:"s",l:"Taʼlim sifati",i:"book"},{k:"o",l:"Oʻqituvchilar ishonchi",i:"people"},{k:"b",l:"Byudjet",i:"coin"},{k:"q",l:"Qamrov",i:"home"}],
+sal:0, salT:"Taʼlim va ilm-fan vazirligi", lad:["Vazir","Bosh vazir oʻrinbosari","Bosh vazir"],
+ms:[{k:"s",l:"Taʼlim",i:"book"},{k:"i",l:"Ishonch",i:"people"},{k:"b",l:"Byudjet",i:"coin"},{k:"e",l:"Energiya",i:"bolt"}],
 w:{diq:1,his:1,mul:2,hal:2,str:3,bil:3},
-tasks:[
-{ty:"ch", tt:"Xalqaro baholash natijalari past", tg:["str","bil"],
- fr:{n:"Taʼlim sifatini baholash markazi", r:"hisobot", ic:"chart"},
- msg:"15 yoshli oʻquvchilar oʻrtasidagi xalqaro baholashda matematika va oʻqish savodxonligi boʻyicha natijalarimiz oʻrtachadan ancha past chiqdi. Matbuot izoh kutmoqda. Qanday chora koʻrasiz?",
- ops:[
-  {l:"Barcha fanlar boʻyicha dars soatlarini haftasiga 4 soatga koʻpaytirish", o:{t:"m", m:{s:2,b:-10,o:-6}, pay:0, txt:"Oʻquvchilar charchadi, oʻqituvchilarga yuk oshdi. Natija deyarli oʻzgarmadi: muammo soatlarda emas, dars sifatida ekan."}},
-  {l:"Oʻqituvchilar malakasini oshirish va boshlangʻich sinflarda oʻqish va matematikaga eʼtiborni kuchaytirish", o:{t:"g", m:{s:12,o:6,b:-5}, pay:6, txt:"Dastur 2 yilga moʻljallandi. Birinchi yildayoq boshlangʻich sinflarda oʻqish tezligi sezilarli oʻsdi."}},
-  {l:"Natijalarni eʼlon qilmaslik va keyingi baholashdan chiqish", o:{t:"b", m:{s:-6,o:-4}, pay:-5, txt:"Natijalar yashirildi.", later:{n:2,h:"Yashirilgan hisobot matbuotga chiqdi",txt:"Jurnalistlar natijalarni xalqaro tashkilot saytidan topdi. Vazirlikning ochiqligi keskin tanqid qilindi.", m:{o:-8,s:-4}, pay:-10}}},
-  {l:"Milliy imtihonlarni osonlashtirib, yuqori koʻrsatkich koʻrsatish", o:{t:"b", m:{s:-12,o:-4}, pay:-5, txt:"Raqamlar yaxshilandi, bilim esa yoʻq. Oliy taʼlim muassasalari birinchi kurs talabalarining tayyorgarligidan shikoyat qila boshladi."}}
- ],
- les:"Taʼlim sifatining eng kuchli omili oʻqituvchi va dars sifati. Natijani yashirish yoki testni osonlashtirish muammoni yoʻqotmaydi.",
- hint:"Qaysi yoʻl bolalar bilimini haqiqatan oshiradi?"},
-{ty:"al", tt:"MTT qamrovi uchun 500 mlrd soʻm", tg:["str","his"],
- fr:{n:"Gulnora Saidova", r:"maktabgacha taʼlim departamenti", f:1},
- msg:"3–6 yoshli bolalarning bir qismi hali bogʻchaga qamrab olinmagan, ayniqsa qishloqlarda. 500 mlrd soʻmni qanday taqsimlaysiz?",
- tot:500, u:"mlrd soʻm",
- it:[["Davlat-xususiy sheriklikdagi MTTlarga subsidiya","Tez ochiladi, bir oʻrin arzonroq",30],["Oilaviy va mahalla MTT guruhlari","Eng arzon va tez, qishloqqa mos",25],["Yangi davlat MTT binolari","Qimmat va sekin, lekin uzoq muddatli",25],["Qishloq MTTlarini taʼmirlash","Isitish va sanitariya eskirgan",20],["Vazirlik binosi taʼmiri","Ofis sharoiti",0]],
- tiers:{
-  g:{m:{q:12,b:-2,s:4}, pay:8, txt:"Bir yilda qoʻshimcha oʻn minglab bola bogʻchaga bordi. Qishloqda oilaviy guruhlar tez ochildi, onalarning ishga chiqishi ham osonlashdi."},
-  m:{m:{q:4,b:-4}, pay:0, txt:"Qamrov biroz oshdi, lekin mablagʻning bir qismi sekin loyihalarga qotib qoldi."},
-  b:{m:{q:-4,b:-8,o:-4}, pay:-10, txt:"Natija sezilmadi: mablagʻ sekin yoki keraksiz xarajatlarga ketdi."}},
- les:"Qamrovni tez oshirish uchun arzon va tez ochiladigan shakllar (DXSh, oilaviy guruhlar) uzoq muddatli qurilish bilan birga ishlatiladi.",
- hint:"Bir soʻmga eng koʻp bola qayerda qamrab olinadi?"},
-{ty:"doc", tt:"Yangi darslik nashri", tg:["diq","bil"],
- fr:{n:"Rustam Nazarov", r:"«Kitob Nashr» MChJ direktori"},
- msg:"5-sinf matematika darsligi tayyor. Sentabrga ulgurishi uchun bugun nashrga ruxsat berishingiz kerak.",
- docs:[
-  {t:"Nashr shartnomasi", no:"№ 88-D", f:[["Darslik","Matematika, 5-sinf"],["Tiraj","600 000 nusxa"],["Bir nusxa narxi","48 000 soʻm",1,"Oʻxshash darsliklar 22–25 ming soʻm atrofida. Narx ikki baravar yuqori: 600 ming nusxada farq 14 mlrd soʻmdan oshadi."],["Topshirish muddati","15-avgust"]]},
-  {t:"Ekspertiza xulosasi", no:"Taʼlim markazi", f:[["Aniqlangan xatolar","45 ta",1,"45 ta xato topilgan va «tuzatilmagan» deyilgan. Xatoli darslik millionlab bolaga notoʻgʻri bilim beradi."],["Holati","Tuzatilmagan"],["Xulosa","Qayta ishlashga tavsiya etiladi"]]}
- ],
- acts:[["ok","Nashrga ruxsat berish"],["back","Xatolarni tuzatish va narxni qayta koʻrishga qaytarish"],["no","Shartnomani bekor qilish"]],
- out:{
-  ok:{t:"b", m:{b:-10,s:-6}, pay:-5, txt:"Darslik nashrga ketdi.", later:{n:1,h:"Darslikdagi xatolar ijtimoiy tarmoqlarda tarqaldi",txt:"Ota-onalar darslikdagi notoʻgʻri yechimlarni suratga olib tarqatdi. Darsliklar qaytarib olinib, qayta chop etildi: byudjet ikki marta toʻladi.", m:{s:-8,o:-6,b:-8}, pay:-10}},
-  back:{t:"g", m:{s:8,b:6}, pay:6, txt:"Nashriyot xatolarni 3 haftada tuzatdi, narx bozor darajasiga tushirildi. Darslik sentabrga ulgurdi."},
-  no:{t:"m", m:{s:-4,q:-4}, pay:0, txt:"Shartnoma bekor qilindi, lekin yangi nashriyot topishga vaqt yetmadi: oʻquvchilar sentabrda eski darslik bilan oʻqidi."}
- },
- les:"Darslikni imzolashdan oldin ekspertiza xulosasi va narxni bozor bilan solishtirish shart. Muddat bosimi xatoli qarorga sabab boʻlmasligi kerak.",
- hint:"Ekspertiza xulosasi nima deydi va narx boshqa darsliklarga nisbatan qanday?"},
-{ty:"ch", tt:"Oʻqituvchilarni xatlovga jalb qilish", tg:["hal","mul"],
- fr:{n:"Viloyat hokimligi", r:"rasmiy xat", ic:"news"},
- msg:"Viloyatda uy xoʻjaliklari xatlovi oʻtkazilmoqda. Hokimlik 2 hafta davomida 3 000 oʻqituvchini dars vaqtida xatlovga jalb qilishni soʻramoqda: «Odam yoʻq, boshqa iloj yoʻq».",
- ops:[
-  {l:"Rozi boʻlaman: davlat ishi muhim", o:{t:"b", m:{s:-10,o:-12}, pay:-5, txt:"Ikki hafta davomida yuzlab sinflarda dars oʻtilmadi.", later:{n:1,h:"Ota-onalar: «Farzandlarimiz 2 hafta darssiz qoldi»",txt:"Shikoyatlar koʻpaydi. Prokuratura oʻqituvchilarni oʻz vazifasiga aloqasi yoʻq ishga jalb qilish holatini oʻrganmoqda.", m:{o:-6,s:-4}, pay:-10}}},
-  {l:"Rad etaman: oʻqituvchilarni kasbiga aloqasi yoʻq ishga jalb qilish taqiqlangan. Hokimlikka haq evaziga talabalarni jalb qilishni taklif qilaman", o:{t:"g", m:{o:12,s:6}, pay:6, txt:"Hokimlik pedagogika universiteti talabalarini haq evaziga jalb qildi. Darslar toʻxtamadi, oʻqituvchilar vazirlikka ishonchini bildirdi."}},
-  {l:"Faqat dam olish kunlari, ixtiyoriy asosda", o:{t:"m", m:{o:-4}, pay:0, txt:"«Ixtiyoriy» soʻzi amalda majburiyga aylandi: koʻp oʻqituvchi dam ololmay qoldi."}}
- ],
- les:"Oʻqituvchilarni kasbiy vazifasiga aloqasi yoʻq ishlarga (xatlov, obodonlashtirish va boshqalar) jalb qilish qonunchilikda taqiqlangan. Vazir oʻqituvchining vaqtini himoya qiladi.",
- hint:"Oʻqituvchining asosiy vazifasi nima va uni kim himoya qilishi kerak?"},
-{ty:"rk", tt:"Qaysi maktab birinchi taʼmirlanadi?", tg:["str","diq"],
- fr:{n:"Akmal Toʻrayev", r:"kapital qurilish boʻlimi"},
- msg:"Bu yil mablagʻ 5 ta maktabni navbat bilan taʼmirlashga yetadi. Roʻyxatni eng muhimidan boshlab tartiblang.",
- its:[["№ 12 maktab","Tom konstruksiyasida yoriq, qulash xavfi bor. 1 200 oʻquvchi","Hayot xavfi doim birinchi."],["№ 7 maktab","Isitish tizimi ishlamaydi, qishda darslar toʻxtaydi. 900 oʻquvchi","Isitishsiz qishda oʻqish imkonsiz: sogʻliq va dars toʻxtaydi."],["№ 31 maktab","Hojatxonalar hovlida, suv yoʻq. 650 oʻquvchi","Sanitariya sogʻliq va bolalar qadr-qimmati masalasi."],["№ 3 maktab","Sport zali eskirgan, pol shikastlangan. 800 oʻquvchi","Muhim, lekin darslar davom etadi."],["№ 19 maktab","Fasad boʻyogʻi koʻchgan. 1 100 oʻquvchi","Koʻrinish masalasi, xavf yoʻq."]],
- tiers:{
-  g:{m:{s:6,o:4,q:4}, pay:6, txt:"Tartib toʻgʻri: avval xavf, keyin isitish va sanitariya. Qish xavfsiz oʻtdi."},
-  m:{m:{s:2}, pay:0, txt:"Tartib qisman toʻgʻri, lekin baʼzi ogʻir muammolar navbatda kutib qoldi."},
-  b:{m:{s:-8,o:-6}, pay:-10, txt:"Xavfli maktablar navbat oxirida qoldi.", later:{n:1,h:"№ 12 maktabda shiftning bir qismi qulab tushdi",txt:"Baxtga, voqea dam olish kuni sodir boʻldi. Ammo savol bitta: nega xavfli maktab navbatning oxirida edi?", m:{s:-6,o:-6}, pay:-10}}},
- les:"Ustuvorlik: avval hayot xavfi, keyin oʻqishni toʻxtatadigan muammolar (issiqlik, suv), keyin qulaylik va tashqi koʻrinish.",
- hint:"Har bir muammo bolalar hayoti va darsga qanchalik taʼsir qiladi?"}
-],
-course:{t:"Taʼlim siyosati asoslari", les:[
- ["Sifatning asosiy omili","Tadqiqotlar maktab ichidagi eng kuchli omil oʻqituvchi ekanini koʻrsatadi. Malaka oshirish va boshlangʻich sinflarga eʼtibor eng katta samara beradi."],
- ["Oʻqituvchi vaqti himoyada","Pedagoglarni kasbiga aloqasi yoʻq ishlarga jalb qilish taqiqlangan. Vazir bu qoidani amalda himoya qiladi."],
- ["Taʼmir ustuvorligi","Avval hayot xavfi, keyin issiqlik va sanitariya, eng oxirida koʻrinish. Bir soʻmga eng koʻp bola qamrab olinadigan yechimni tanlang."]],
- q:[["Taʼlim sifatiga eng kuchli taʼsir qiluvchi omil?",["Dars soatlari soni","Oʻqituvchi sifati","Bino rangi","Imtihon qiyinligi"],1],
-    ["Hokimlik oʻqituvchilarni dars vaqtida xatlovga soʻrasa?",["Rozi boʻlaman","Rad etib, boshqa yechim taklif qilaman","Faqat yosh oʻqituvchilarni beraman","Javob bermayman"],1],
-    ["Qaysi maktab birinchi taʼmirlanadi?",["Fasadi koʻchgan","Sport zali eski","Tomida qulash xavfi bor","Boʻyogʻi oqargan"],2]]}
+note:"Bu oʻyin. Odamlar, maktablar va voqealar toʻqima.",
+tasks:[]
 });
 
 PROFS.push({
 id:"oqituvchi", n:"Oʻqituvchi", c:"#c2185b",
 av:{sk:"#e3b590",hair:"long",hc:"#4a2c1d",out:"#6d2a4a",acc:"glasses",ac:"#2b2b2b",f:1},
-d:"Maktabda matematika fanidan dars beradi va sinf rahbarligini olib boradi.",
-job:"Siz Bogʻiston tumanidagi 21-maktabda matematika oʻqituvchisi va 9-«B» sinf rahbarisiz. 32 oʻquvchi, ularning ota-onalari, maʼmuriyat va hisobotlar sizning zimmangizda.",
-news:"Maktabning Telegram kanali",
-sal:6500000, lad:["Birinchi toifali oʻqituvchi","Oliy toifali oʻqituvchi","Direktor oʻrinbosari"],
+d:"5 kunlik ish haftasi: 3D maktabda jonli dars, doskada yozish, qatorlar orasida yurish, zilzila mashqi, ota-onalar majlisi. Kechqurun oila.",
+job:"Siz matematika oʻqituvchisi va 9-«B» sinf rahbarisiz. Darsni olib borasiz, bolalarni eshitasiz, ota-onalar va rahbariyat bilan gaplashasiz.",
+news:"Maktab xabarlari",
+sal:0, salT:"Umumtaʼlim maktabi", lad:["Birinchi toifali oʻqituvchi","Oliy toifali oʻqituvchi","Direktor oʻrinbosari"],
 ms:[{k:"n",l:"Oʻquvchilar natijasi",i:"chart"},{k:"o",l:"Ota-onalar ishonchi",i:"people"},{k:"m",l:"Maʼmuriyat bahosi",i:"star"},{k:"e",l:"Energiya",i:"bolt"}],
 w:{diq:2,his:1,mul:3,hal:2,str:1,bil:2},
-tasks:[
-{ty:"ch", tt:"Darsda telefon oʻynaydigan oʻquvchi", tg:["mul"],
- fr:{n:"Sardor, 9-«B»", r:"oʻquvchi"},
- msg:"Sardor oxirgi oyda darsda doim telefonga qaraydi, uy vazifasini qilmaydi, baholari «5»dan «3»ga tushdi. Bugun yana darsda telefon oʻynayapti.",
- ops:[
-  {l:"Telefonini olib qoʻyib, sinf oldida tanbeh beraman", o:{t:"m", m:{n:1,o:-6,e:-2}, pay:0, txt:"Sardor uyaldi va jim boʻlib qoldi. Ertasi kuni darsga kelmadi. Muammoning sababi aniqlanmadi."}},
-  {l:"Darsdan keyin u bilan alohida gaplashaman", o:{t:"g", m:{n:8,o:8,e:-6}, pay:5, txt:"Maʼlum boʻldiki, Sardor kechalari akasining doʻkonida ishlab, uxlamas ekan. Siz ota-onasi bilan uchrashdingiz, kechki ish toʻxtatildi, haftada 2 marta qoʻshimcha dars belgiladingiz. Chorak oxirida bahosi yana «4»ga koʻtarildi."}},
-  {l:"Eʼtibor bermayman: oʻzi xohlamasa, majburlab boʻlmaydi", o:{t:"b", m:{n:-8,o:-4}, pay:-5, txt:"Sardorning baholari tushishda davom etdi.", later:{n:2,h:"Sardor chorakni «2» bilan yakunladi",txt:"Ota-onasi direktorga shikoyat qildi: «Nega sinf rahbari bizga oldinroq aytmadi?»", m:{o:-6,m:-6}, pay:-5}}}
- ],
- les:"Oʻquvchi xulqi ortida koʻpincha sabab boʻladi: charchoq, oiladagi muammo, ish. Avval yakka suhbat va ota-ona bilan aloqa, keyin chora.",
- hint:"Baholari birdan tushgan boʻlsa, sababi nima boʻlishi mumkin?"},
-{ty:"doc", tt:"Nazorat ishini tekshirish", tg:["diq","his"],
- fr:{n:"Kamola", r:"pedagogika universiteti amaliyotchi talabasi", f:1},
- msg:"Domla, Malika Tursunovaning nazorat ishini tekshirib, «5» qoʻydim. Jurnalga kiritaymi? Baholash mezoni: 4 ta toʻgʻri javob «5», 3 ta «4», 2 ta «3», 1 ta va undan kam «2».",
- docs:[{t:"Nazorat ishi, 9-«B»", no:"Malika Tursunova", f:[["1-misol","3x + 5 = 20  →  x = 5"],["2-misol","2(x − 3) = 10  →  x = 8"],["3-misol","240 ning 15 foizi  =  32",1,"240 × 0,15 = 36. Oʻquvchi 32 deb yozgan: javob xato."],["4-misol","Uchburchakning ikki burchagi 50° va 60°, uchinchisi = 80°",1,"180° − 50° − 60° = 70°. Javob 80° emas, 70°."]]}],
- acts:[["b5","«5» qoldirish"],["b4","«4» qoʻyish"],["b3","«3» qoʻyish"]],
- out:{
-  b5:{t:"b", m:{m:-8,n:-2}, pay:-5, txt:"«5» jurnalga kiritildi. Ertasi kuni Malikaning dugonasi xuddi shunday xatolar uchun «3» olganini aytib, sinfda janjal chiqdi. Direktor baholash adolatini tekshirdi."},
-  b4:{t:"m", m:{m:-2}, pay:0, txt:"Siz bitta xatoni topdingiz, ikkinchisi eʼtibordan chetda qoldi. Baho bir pogʻona yuqori chiqdi."},
-  b3:{t:"g", m:{m:6,n:4,o:2}, pay:5, txt:"Toʻgʻri: 2 ta xato bor, demak baho «3». Siz Malika va amaliyotchi bilan xatolarni tahlil qildingiz. Keyingi ishida Malika «5» oldi."}
- },
- les:"Baholash mezonini oldindan eʼlon qiling va har bir ishni oʻzingiz tekshiring. Bir xil xato uchun bir xil baho adolat asosidir.",
- hint:"Har bir misolni oʻzingiz yechib koʻring, keyin toʻgʻri javoblar sonini mezon bilan solishtiring."},
-{ty:"ch", tt:"Ota-onaning «sovgʻasi»", tg:["hal"], eth:1,
- fr:{n:"Ota-ona", r:"9-«B» sinf oʻquvchisining onasi", f:1},
- msg:"Domla, bu kichkina sovgʻa, yangi telefon. Qizim chorakda «4» olyapti, «5» qoʻyib bera olmaysizmi? Grant uchun hammasi «5» boʻlishi kerak.",
- ops:[
-  {l:"Sovgʻani olaman va «5» qoʻyaman", o:{t:"b", m:{o:2,m:-6}, pay:0, txt:"Baho oʻzgartirildi.", later:{n:1,h:"Sinfda «sotib olingan baho» haqida gap tarqaldi",txt:"Boshqa ota-onalar adolatsizlikdan shikoyat qildi. Direktor va Korrupsiyaga qarshi kurashish agentligi holatni oʻrganmoqda.", m:{m:-14,o:-10}, pay:-20}}},
-  {l:"Muloyim rad etaman va qiziga qoʻshimcha dars taklif qilaman", o:{t:"g", m:{o:6,n:4,e:-4}, pay:5, txt:"Ona avval xafa boʻldi, keyin rozi boʻldi. Qizi haftada 2 marta qoʻshimcha darsga qatnab, chorakni haqiqiy «5» bilan yakunladi."}},
-  {l:"Rad etaman va bu holatni direktorga maʼlum qilaman", o:{t:"g", m:{m:8,o:2}, pay:5, txt:"Direktor sizning halolligingizni ota-onalar yigʻilishida namuna sifatida keltirdi."}}
- ],
- les:"Baho evaziga sovgʻa qiymatidan qatʼi nazar pora hisoblanadi. Oʻqituvchi bahoni faqat bilimga qarab qoʻyadi.",
- hint:"Sovgʻa qanday maqsadda berilyapti?"},
-{ty:"al", tt:"Haftalik boʻsh vaqtingizni rejalang", tg:["str"],
- fr:{n:"Kundalik reja", r:"oʻzingiz", ic:"clock"},
- msg:"Darslardan tashqari haftada 10 soat vaqtingiz bor. Hammasiga ulgurish imkonsiz. Vaqtni qanday taqsimlaysiz?",
- tot:10, u:"soat",
- it:[["Dars rejasi va materiallar tayyorlash","Sifatli dars asosi",30],["Ortda qolgan oʻquvchilar bilan qoʻshimcha dars","5 nafar oʻquvchi ortda qolmoqda",25],["Dam olish va oila","Charchagan oʻqituvchi yaxshi dars bera olmaydi",20],["Olimpiadaga tayyorlash","2 nafar iqtidorli oʻquvchi",15],["Hisobot qogʻozlari","Maʼmuriyat talab qiladi",10]],
- tiers:{
-  g:{m:{n:8,e:6,m:2}, pay:5, txt:"Muvozanat topildi: darslar sifatli, ortda qolganlar yetib olmoqda, oʻzingiz ham charchamadingiz."},
-  m:{m:{n:2,e:-2}, pay:0, txt:"Reja ishladi, lekin biror narsa yetishmay qoldi."},
-  b:{m:{e:-14,n:-4}, pay:-5, txt:"Bir oyda juda charchadingiz yoki asosiy ishga vaqt qolmadi."}},
- les:"Yaxshi oʻqituvchi oʻz vaqtini ham rejalashtiradi: dars tayyorgarligi, yordamga muhtoj oʻquvchilar va dam olish natijaga birdek taʼsir qiladi.",
- hint:"Dam olishni nolga tushirmang: energiya ham koʻrsatkich."},
-{ty:"ch", tt:"Ochiq dars va inspektor", tg:["hal","mul"],
- fr:{n:"Maktab direktori", r:"rahbar"},
- msg:"Ertaga tumandan inspektor ochiq darsingizga keladi. Direktor: «Oʻquvchilarga savol-javobni oldindan yodlatib qoʻying, hamma qoʻl koʻtarib tursin. Maktab sharafi sizning qoʻlingizda.»",
- ops:[
-  {l:"Savol-javobni yodlataman: «spektakl» qoʻyamiz", o:{t:"m", m:{m:6,n:-4,e:-4}, pay:0, txt:"Dars chiroyli oʻtdi. Lekin oʻquvchilar soxtalikni his qildi, ikki kishi tanaffusda buni inspektorga aytib qoʻydi."}},
-  {l:"Odatdagi, lekin yaxshi tayyorlangan interfaol dars oʻtaman", o:{t:"g", m:{n:6,m:6,o:2}, pay:6, txt:"Baʼzi oʻquvchilar xato javob berdi, lekin siz ularni muhokamaga jalb qildingiz. Inspektor xulosasi: «Haqiqiy, jonli dars. Tajriba sifatida tavsiya etiladi.»"}},
-  {l:"Ertaga kasal boʻlib qolaman", o:{t:"b", m:{m:-12,e:4}, pay:-5, txt:"Direktor ochiq dars boshqa kunga koʻchirilganidan norozi boʻldi. Endi inspektor kutilmaganda keladi."}}
- ],
- les:"Ochiq dars namoyish emas, tajriba almashish. Xatolari bilan haqiqiy dars soxta «spektakl»dan qimmatroq.",
- hint:"Inspektor nimani koʻrishi kerak: yodlangan javoblarnimi yoki oʻquvchilar qanday fikrlashinimi?"}
-],
-course:{t:"Zamonaviy oʻqituvchi", les:[
- ["Xulq ortida sabab bor","Baholari keskin tushgan oʻquvchi bilan avval yakka suhbat qiling. Sabab koʻpincha maktabdan tashqarida boʻladi."],
- ["Adolatli baholash","Mezonni oldindan eʼlon qiling, ishni oʻzingiz tekshiring, bir xil xatoga bir xil baho qoʻying."],
- ["Baho sotilmaydi","Baho evaziga sovgʻa qiymatidan qatʼi nazar pora. Muloyim rad eting va oʻquvchiga haqiqiy yordam taklif qiling."]],
- q:[["Oʻquvchining baholari birdan tushdi. Birinchi qadam?",["Sinf oldida tanbeh","Yakka suhbat","Ota-onani maktabga chaqirib urishish","Eʼtibor bermaslik"],1],
-    ["4 ta misoldan 2 tasi toʻgʻri. «4 ta — 5, 3 ta — 4, 2 ta — 3» mezonida baho qanday?",["5","4","3","2"],2],
-    ["Ota-ona «5» uchun sovgʻa taklif qildi.",["Olaman, kichik sovgʻa","Rad etib, qoʻshimcha dars taklif qilaman","Yarim ball qoʻshaman","Boshqa oʻqituvchiga yoʻnaltiraman"],1]]}
+note:"Bu oʻyin. Maktab, ismlar va voqealar toʻqima.",
+tasks:[]
 });
 
 PROFS.push({
 id:"shifokor", n:"Shifokor", c:"#d23f3f",
 av:{sk:"#d9a27f",hair:"scarf",hc:"#8fbcd4",out:"#f3f6f8",acc:"steth",ac:"#4a5560",f:1},
-d:"Oilaviy poliklinikada aholiga birlamchi tibbiy yordam koʻrsatadi.",
-job:"Siz oilaviy poliklinikada umumiy amaliyot shifokorisiz. Kuniga 30–40 bemor, navbat, retseptlar va maʼlumotnomalar. Har bir qaror kimningdir sogʻligʻiga taʼsir qiladi.",
-news:"Tuman tibbiyot birlashmasi axborotnomasi",
-sal:8000000, lad:["Umumiy amaliyot shifokori","Boʻlim mudiri","Bosh shifokor"],
-ms:[{k:"s",l:"Bemorlar salomatligi",i:"heart"},{k:"i",l:"Bemorlar ishonchi",i:"people"},{k:"p",l:"Protokolga rioya",i:"shield"},{k:"e",l:"Energiya",i:"bolt"}],
+d:"5 kunlik ish haftasi: 3D poliklinikada bemorni soʻrash, koʻrish, bosim va EKG oʻlchash, uyga chaqiruv, yurak massaji. Kechqurun oila.",
+job:"Siz Toshkentdagi oilaviy poliklinikada shifokorsiz. Navbatdan eng ogʻirini tanlaysiz, soʻraysiz, asbob bilan tekshirasiz va qaror qilasiz.",
+news:"Poliklinika xabarlari",
+sal:0, salT:"Oilaviy poliklinika", lad:["Oilaviy shifokor","Boʻlim mudiri","Bosh shifokor"],
+ms:[{k:"s",l:"Bemorlar salomatligi",i:"heart"},{k:"i",l:"Bemorlar ishonchi",i:"people"},{k:"p",l:"Qoidalar",i:"shield"},{k:"e",l:"Quvvat",i:"bolt"}],
 w:{diq:3,his:1,mul:3,hal:2,str:1,bil:3},
 note:"Bu oʻyin. Undagi holatlar tibbiy maslahat emas.",
-tasks:[
-{ty:"rk", tt:"Ertalabki navbat: kim birinchi?", tg:["diq","bil"],
- fr:{n:"Dilnoza", r:"navbatchi hamshira", f:1},
- msg:"Qabulxonada 5 bemor kutmoqda. Ularni shoshilinchlik darajasiga qarab tartiblang: kimni birinchi koʻrasiz?",
- its:[["Erkak, 58 yosh","Koʻkrak qafasida 20 daqiqadan beri siquvchi ogʻriq, sovuq ter","Infarkt belgilari boʻlishi mumkin: darhol tez yordam (103) chaqiriladi, har daqiqa muhim."],["Ayol, 30 yosh, homiladorlik 32 hafta","Kuchli bosh ogʻrigʻi, oyoq-qoʻllari shishgan","Homiladorlikda bosh ogʻrigʻi va shish xavfli asorat belgisi boʻlishi mumkin: shoshilinch koʻrik."],["Bola, 4 yosh","2 kundan beri 39,5° isitma, suv ichishdan bosh tortmoqda","Kichik bolada yuqori isitma va suvsizlanish tez ogʻirlashishi mumkin."],["Erkak, 62 yosh","Qon bosimi dorisi tugagan, retseptni yangilash kerak","Muhim, lekin hozir shikoyati yoʻq: shoshilinch emas."],["Erkak, 45 yosh","3 kundan beri tishi ogʻriyapti","Stomatologga yoʻllanma beriladi, shoshilinch emas."]],
- tiers:{
-  g:{m:{s:10,i:4,p:4}, pay:6, txt:"Toʻgʻri tartib. Erkak 12 daqiqada kardiologiyaga yetkazildi: shifokorlar u oʻz vaqtida yetib kelganini aytdi."},
-  m:{m:{s:2,p:-2}, pay:0, txt:"Tartib qisman toʻgʻri. Hammaga yordam berildi, lekin ogʻir bemorlardan biri keragidan koʻp kutdi."},
-  b:{m:{s:-14,p:-8}, pay:-10, txt:"Ogʻir bemorlar navbat oxirida qoldi.", later:{n:1,h:"Navbatda kutgan bemor reanimatsiyaga tushdi",txt:"Ichki tekshiruv shoshilinch belgilarga ega bemor 40 daqiqa kutganini aniqladi. Triaj tartibi xodimlarga qayta oʻrgatilmoqda.", m:{p:-8,i:-8}, pay:-10}}},
- les:"Triaj navbatni kelish tartibiga emas, xavf darajasiga qarab tuzish demak. Koʻkrak ogʻrigʻi, homiladorlikdagi ogʻir belgilar va bolalardagi suvsizlanish «qizil bayroq» hisoblanadi.",
- hint:"Qaysi bemorning ahvoli daqiqalar ichida ogʻirlashishi mumkin?"},
-{ty:"ch", tt:"«Antibiotik yozib bering!»", tg:["bil","mul"],
- fr:{n:"Otabek", r:"3 yoshli bemorning otasi"},
- msg:"Doktor, oʻgʻlimning tumovi va yoʻtali bor, isitmasi 37,8. Antibiotik yozib bering, tezroq tuzalsin, qoʻshnimiz ham shunday qilgan. (Koʻrikda bakterial infeksiya belgilari yoʻq, virusli shamollash belgilari bor.)",
- ops:[
-  {l:"Ota talab qilyapti, antibiotik yozaman", o:{t:"b", m:{i:4,s:-6,p:-10}, pay:-5, txt:"Bola antibiotik ichdi, lekin u virusga taʼsir qilmadi: tuzalish odatdagi muddatda boʻldi, ustiga ichak buzilishi qoʻshildi."}},
-  {l:"Antibiotik nega kerak emasligini tushuntiraman, simptomlarni yengillatish va 2 kundan keyin qayta koʻrik tayinlayman", o:{t:"g", m:{s:6,p:8,i:4,e:-4}, pay:5, txt:"Ota avval norozi edi, tushuntirishdan keyin rozi boʻldi. 4 kunda bola tuzaldi, qayta koʻrikda asorat topilmadi."}},
-  {l:"Boshqa shifokorga yuboraman, bahslashgim kelmaydi", o:{t:"m", m:{i:-6,e:2}, pay:0, txt:"Ota boshqa shifokor navbatida yana 2 soat kutdi va sizdan norozi boʻlib ketdi."}}
- ],
- les:"Antibiotiklar virusga taʼsir qilmaydi. Keraksiz antibiotik nojoʻya taʼsir beradi va bakteriyalarning dorilarga chidamliligini oshiradi.",
- hint:"Infeksiya virusli boʻlsa, antibiotik yordam beradimi?"},
-{ty:"doc", tt:"Ishga kirish uchun tibbiy maʼlumotnoma", tg:["diq","hal"],
- fr:{n:"Akmal Rustamov", r:"ishga kirmoqchi, 28 yosh"},
- msg:"Doktor, ertaga ishga chiqishim kerak, maʼlumotnomani hoziroq imzolab bering. Mana, hammasi joyida. Kerak boʻlsa, rahmatimni ham qilaman.",
- docs:[{t:"Tibbiy koʻrik varaqasi", no:"Rustamov A., 1998", f:[["Terapevt koʻrigi","Oʻtgan, sogʻlom"],["Qon tahlili","Meʼyorda, 2 kun oldin"],["Flyuorografiya","2024-yil 3-fevral",1,"Flyuorografiya natijasi 2 yildan eski. Varaqa talabiga koʻra u bir yildan eski boʻlmasligi kerak."],["Narkolog koʻrigi","Imzo va muhr yoʻq",1,"Narkolog koʻrigi oʻtkazilmagan: imzo va muhr yoʻq. Toʻliq boʻlmagan koʻrik bilan maʼlumotnoma berilmaydi."],["Koʻz shifokori","Oʻtgan"]]}],
- acts:[["ok","Imzolab berish"],["back","Yetishmayotgan koʻriklarga yoʻnaltirish"],["no","Rad etish"]],
- out:{
-  ok:{t:"b", m:{p:-14,i:2}, pay:-5, txt:"Maʼlumotnoma berildi.", later:{n:2,h:"Tekshiruv toʻliq boʻlmagan tibbiy maʼlumotnomalarni aniqladi",txt:"Ichki audit flyuorografiyasi eskirgan va narkolog imzosi yoʻq maʼlumotnomani topdi. Shifokorga hayfsan eʼlon qilindi.", m:{p:-10,i:-4}, pay:-15}},
-  back:{t:"g", m:{p:10,s:4}, pay:5, txt:"Siz Akmalni flyuorografiya va narkologga yoʻnaltirdingiz, «rahmat»ni muloyim rad etdingiz. Ertasi kuni u barcha koʻriklar bilan qaytdi va maʼlumotnomani oldi."},
-  no:{t:"m", m:{p:4,i:-8}, pay:0, txt:"Rad etildi, lekin nima yetishmasligi tushuntirilmadi. Akmal sababini bilmay, boshqa poliklinikaga ketdi."}
- },
- les:"Toʻliq boʻlmagan koʻrik bilan hujjat imzolanmaydi. Bemorga aynan nima yetishmasligini tushuntirib, yoʻllanma bering. Imzo evaziga «rahmat» pora hisoblanadi.",
- hint:"Har bir koʻrikning sanasi va imzosini tekshiring."},
-{ty:"ch", tt:"Insulin zaxirasi tugayapti", tg:["str","mul"],
- fr:{n:"Shahlo", r:"poliklinika dorixonasi mudiri", f:1},
- msg:"Poliklinikada insulin zaxirasi 10 kunga qoldi. Navbatdagi yetkazib berish 3 haftadan keyin. Roʻyxatda insulin oladigan 46 nafar bemor bor.",
- ops:[
-  {l:"Yuqori tashkilotga hisobot yozaman va kutaman", o:{t:"b", m:{s:-14,i:-6}, pay:-5, txt:"Hisobot yuborildi, javob kelmadi.", later:{n:1,h:"Insulin olmay qolgan bemorlar shifoxonaga tushdi",txt:"Ikki bemorning qondagi qand miqdori keskin oshib, shifoxonaga yotqizildi. Tekshiruv chora oʻz vaqtida koʻrilmaganini aniqladi.", m:{s:-8,p:-6}, pay:-10}}},
-  {l:"Tuman sogʻliqni saqlash boʻlimiga shoshilinch soʻrov yuboraman, qoʻshni poliklinikadan vaqtincha olaman va bemorlarni xavf darajasiga qarab nazoratga olaman", o:{t:"g", m:{s:10,i:6,p:4,e:-8}, pay:6, txt:"Qoʻshni poliklinika 2 haftalik zaxira berdi, boʻlim navbatdan tashqari yetkazib berishni tashkil qildi. Birorta bemor dorisiz qolmadi."}},
-  {l:"Bemorlarga «dorixonadan oʻzingiz sotib oling» deyman", o:{t:"m", m:{i:-12,s:-4}, pay:0, txt:"Koʻp bemor dorini oʻzi sotib oldi, lekin kam taʼminlangan oilalar qiynalib, shikoyat yozdi."}}
- ],
- les:"Dori taqchilligida shifokor kutib oʻtirmaydi: zaxirani qayta taqsimlash, shoshilinch soʻrov va xavfli bemorlarni nazoratga olish bir vaqtda qilinadi.",
- hint:"Kutish emas, bir nechta yoʻlni bir vaqtda ishga solish kerak."},
-{ty:"ca", tt:"Tana massasi indeksini hisoblang", tg:["his","bil"],
- fr:{n:"Bemor, 41 yosh", r:"profilaktik koʻrik"},
- msg:"Profilaktik koʻrikda bemorning boʻyi va vaznini oʻlchadingiz. Tana massasi indeksini (TMI) hisoblang: TMI = vazn (kg) ÷ boʻy² (m).",
- data:[["Boʻyi","1,70 m"],["Vazni","92 kg"],["Meʼyor","18,5–24,9"],["Semizlik","30 va undan yuqori"]],
- q:"Bemorning TMI qancha?", u:"kg/m²", ans:31.8, tol:0.2,
- sol:"1,70 × 1,70 = 2,89. 92 ÷ 2,89 ≈ 31,8. Bu semizlik darajasiga toʻgʻri keladi.",
- g:{m:{s:6,p:4}, pay:5, txt:"Toʻgʻri: TMI ≈ 31,8. Siz bemor bilan ovqatlanish va jismoniy faollik rejasini tuzdingiz va qandni tekshirish uchun tahlilga yoʻnaltirdingiz."},
- b:{m:{s:-4,p:-4}, pay:-5, txt:"Hisob xato chiqdi, bemorga «hammasi joyida» deyildi. Xavf omili eʼtibordan chetda qoldi."},
- les:"TMI = vazn ÷ boʻyning kvadrati. 30 dan yuqori koʻrsatkich qandli diabet va yurak kasalliklari xavfini oshiradi, shuning uchun profilaktika muhim.",
- hint:"Avval boʻyni oʻz-oʻziga koʻpaytiring, keyin vaznni shu songa boʻling."}
-],
-course:{t:"Birlamchi tibbiy yordam", les:[
- ["Triaj va «qizil bayroqlar»","Navbat xavf darajasiga qarab tuziladi. Koʻkrak ogʻrigʻi va sovuq ter, homiladorlikda kuchli bosh ogʻrigʻi va shish, bolalarda suvsizlanish shoshilinch belgilardir."],
- ["Antibiotiklar","Antibiotik bakteriyaga taʼsir qiladi, virusga emas. Keraksiz antibiotik dorilarga chidamlilikni oshiradi."],
- ["Hujjat va halollik","Koʻrik toʻliq boʻlmasa, maʼlumotnoma imzolanmaydi. «Rahmat» evaziga imzo qoʻyish pora hisoblanadi."]],
- q:[["Qaysi bemor birinchi koʻriladi?",["Tishi ogʻriyotgan","Retseptni yangilash uchun kelgan","Koʻkragida siquvchi ogʻriq va sovuq ter bor","Profilaktik koʻrikka kelgan"],2],
-    ["Virusli shamollashda antibiotik...",["har doim kerak","yordam bermaydi","isitmani darhol tushiradi","faqat bolalarga kerak"],1],
-    ["Boʻyi 1,60 m, vazni 64 kg. TMI qancha?",["25","40","20","30"],0]]}
+tasks:[]
 });
 
 PROFS.push({
@@ -894,221 +710,40 @@ course:{t:"Chegara nazorati amaliyoti", les:[
 PROFS.push({
 id:"soliq", n:"Soliq inspektori", c:"#6a4ca0",
 av:{sk:"#d8a57f",hair:"short",hc:"#141414",out:"#2f2a45",acc:"tie+folder",ac:"#6a4ca0"},
-d:"Soliqlar toʻgʻri va adolatli toʻlanishini nazorat qiladi.",
-job:"Siz tuman davlat soliq inspeksiyasining inspektorisiz. Vazifangiz soliq toʻgʻri va adolatli toʻlanishini taʼminlash. Halol tadbirkorni qoʻllab-quvvatlash ham, soliqdan qochuvchini topish ham sizning ishingiz.",
+d:"5 kunlik ish haftasi: 3D inspeksiya, doʻkonda kassa va ichimliklar kodini tekshirish, mebel sexida ishchi va taxtalarni sanash. Kechqurun oila.",
+job:"Siz tuman davlat soliq inspeksiyasining inspektorisiz. Halol tadbirkorga yordam berish ham, soliqdan qochuvchini topish ham sizning ishingiz.",
 news:"Soliq xizmati yangiliklari",
-sal:8500000, lad:["Inspektor","Bosh inspektor","Boʻlim boshligʻi"],
-ms:[{k:"b",l:"Byudjet tushumi",i:"coin"},{k:"a",l:"Adolat",i:"scale"},{k:"q",l:"Qonuniylik",i:"shield"},{k:"i",l:"Tadbirkorlar ishonchi",i:"people"}],
-w:{diq:3,his:3,mul:1,hal:3,str:1,bil:1},
-tasks:[
-{ty:"ca", tt:"Aylanmadan olinadigan soliq", tg:["his"],
- fr:{n:"«Oila Market» YaTT", r:"mahalladagi kichik doʻkon", ic:"home"},
- msg:"Kichik doʻkon aylanmadan olinadigan soliq toʻlaydi. Onlayn nazorat-kassa mashinasi maʼlumotiga koʻra yillik tushum 640 mln soʻm. Deklaratsiyada esa toʻlanadigan soliq 18 mln soʻm deb koʻrsatilgan. Stavka (oʻyin uchun soddalashtirilgan): 4%.",
- data:[["Yillik tushum (kassa maʼlumoti)","640 mln soʻm"],["Soliq stavkasi","4%"],["Deklaratsiyada koʻrsatilgan","18 mln soʻm"]],
- q:"Haqiqatda qancha soliq toʻlanishi kerak?", u:"mln soʻm", ans:25.6, tol:0.05,
- sol:"640 × 0,04 = 25,6 mln soʻm. Deklaratsiyada soliq 7,6 mln soʻmga kam koʻrsatilgan.",
- g:{m:{b:6,a:4}, pay:5, txt:"Toʻgʻri: 25,6 mln soʻm. Tadbirkorga xabarnoma yuborildi, u deklaratsiyani oʻzi aniqlashtirib, farqni toʻladi."},
- b:{m:{b:-4,a:-4}, pay:-5, txt:"Hisob xato chiqdi. Tadbirkorga notoʻgʻri summa bilan xat yuborildi, u eʼtiroz bildirdi."},
- les:"Aylanmadan olinadigan soliq = tushum × stavka. Kassa maʼlumotlarini deklaratsiya bilan solishtirish kameral nazoratning asosiy usuli.",
- hint:"Tushumni stavkaga koʻpaytiring: 640 × 4%."},
-{ty:"doc", tt:"QQS deklaratsiyasi", tg:["diq","his"],
- fr:{n:"«Nur Savdo» MChJ", r:"ulgurji savdo korxonasi", ic:"brief"},
- msg:"Korxona choraklik QQS deklaratsiyasini topshirdi va 210 mln soʻm QQSni hisobga olishni (toʻlovdan kamaytirishni) soʻramoqda.",
- docs:[{t:"QQS deklaratsiyasi", no:"III chorak", f:[["Sotuvlar (QQSsiz)","2 000 mln soʻm"],["Hisoblangan QQS (12%)","240 mln soʻm"],["Hisobga olinadigan QQS","210 mln soʻm"],["Toʻlanadigan QQS","30 mln soʻm"]]},{t:"Elektron hisob-fakturalar reestri", no:"9 ta faktura", f:[["Fakturalar boʻyicha jami QQS","120 mln soʻm",1,"Reestrda bor-yoʻgʻi 120 mln soʻm QQS bor, deklaratsiyada esa 210 mln soʻm hisobga olingan. 90 mln soʻm asossiz."],["Yetkazib beruvchilar","7 ta korxona"],["2 ta yetkazib beruvchi holati","Faoliyati toʻxtatilgan",1,"Faoliyati toʻxtatilgan korxonalardan faktura olish soxta tadbirkorlik belgisi."]]}],
- acts:[["ok","Qabul qilish"],["back","Kameral tekshiruv va tushuntirish xati soʻrash"],["no","Darhol eng ogʻir jarimani solish"]],
- out:{
-  ok:{t:"b", m:{b:-10,q:-8}, pay:-10, txt:"Deklaratsiya qabul qilindi, 90 mln soʻm QQS asossiz kamaytirildi.", later:{n:2,h:"Soxta fakturalar zanjiri fosh etildi",txt:"Yuqori organ tahlili «Nur Savdo» faoliyati toʻxtagan korxonalardan faktura olganini aniqladi. Inspektor bu holatni oʻtkazib yuborgani uchun tekshirilmoqda.", m:{q:-8,b:-6}, pay:-10}},
-  back:{t:"g", m:{b:10,q:8,a:4}, pay:8, txt:"Tushuntirish xatida korxona 2 ta faktura boʻyicha dalil bera olmadi. 90 mln soʻm QQS qayta hisoblanib, byudjetga toʻlandi."},
-  no:{t:"m", m:{b:4,a:-8,i:-8}, pay:0, txt:"Jarima tushuntirish soʻralmasdan solindi. Korxona sudga murojaat qildi va tartib buzilgani uchun jarima bekor qilindi."}
- },
- les:"Deklaratsiyadagi hisobga olinadigan QQS elektron hisob-fakturalar bilan tasdiqlanishi shart. Shubha boʻlsa, avval tushuntirish soʻraladi, keyin chora koʻriladi.",
- hint:"Reestrdagi QQSni deklaratsiyadagi summa bilan solishtiring va yetkazib beruvchilar holatiga qarang."},
-{ty:"ch", tt:"Kechikkan deklaratsiya", tg:["mul","hal"],
- fr:{n:"Mahliyo Qodirova", r:"oilaviy tandir nonvoyxonasi egasi", f:1},
- msg:"Kichik nonvoyxona egasi deklaratsiyani 5 kunga kechiktirdi. Bu birinchi marta. Sababi: kasalxonada yotgan, maʼlumotnomasi bor. Soliqning oʻzi oʻz vaqtida toʻlangan.",
- ops:[
-  {l:"Eng ogʻir jarimani qoʻllayman: qonun hamma uchun bir", o:{t:"b", m:{b:2,a:-10,i:-10}, pay:-5, txt:"Jarima solindi. Mahliyo opa yigʻlab ketdi.", later:{n:1,h:"Tadbirkorlar: «Inspeksiya kichik biznesni qoʻllamayapti»",txt:"Mahalla tadbirkorlari guruhida bu holat keng tarqaldi. Ikki tadbirkor faoliyatini «soyaga» oʻtkazishga qaror qildi.", m:{i:-6,b:-4}, pay:-5}}},
-  {l:"Qonun doirasidagi eng yumshoq chorani qoʻllayman va onlayn deklaratsiya topshirishni oʻrgataman", o:{t:"g", m:{a:8,i:10,q:4}, pay:5, txt:"Siz holatni hujjatlashtirdingiz, chora qonun doirasida yengillashtirildi. Endi Mahliyo opa deklaratsiyani telefondan topshiradi."}},
-  {l:"Hech narsa yozmayman, oʻzim bilaman", o:{t:"m", m:{i:4,q:-8}, pay:0, txt:"Tadbirkor xursand, lekin qoidabuzarlik hujjatlashtirilmadi. Keyingi tekshiruvda bu sizning xatoingiz sifatida qayd etildi."}}
- ],
- les:"Adolat qonunni koʻr-koʻrona qoʻllash emas. Birinchi marta, uzrli sabab bilan va soliq toʻlangan boʻlsa, qonun doirasidagi eng yumshoq chorani hujjatlashtirib qoʻllash mumkin.",
- hint:"Qonunni buzmasdan qanday adolatli boʻlish mumkin?"},
-{ty:"ch", tt:"«Konsalting shartnomasi»", tg:["hal"], eth:1,
- fr:{n:"Yirik korxona direktori", r:"tekshiruv paytida"},
- msg:"Tekshiruv paytida direktor shunday dedi: «Siz yaxshi mutaxassissiz. Rafiqangizning firmasi bilan oyiga 20 mln soʻmlik konsalting shartnomasi tuzamiz. Faqat tekshiruv natijasi... yumshoqroq boʻlsin.»",
- ops:[
-  {l:"Rozi boʻlaman: rasmiy shartnoma-ku", o:{t:"b", m:{q:-14,b:-6}, pay:10, txt:"Shartnoma tuzildi, tekshiruv dalolatnomasidagi summa kamaytirildi.", later:{n:2,h:"Inspektor va korxona oʻrtasidagi «konsalting» fosh etildi",txt:"Pul oʻtkazmalari tahlili shartnoma pora ekanini koʻrsatdi. Inspektorga nisbatan jinoyat ishi qoʻzgʻatildi.", m:{q:-22,a:-10}, pay:-50}}},
-  {l:"Rad etaman va tekshiruvni odatdagidek davom ettiraman", o:{t:"g", m:{q:6,b:6}, pay:4, txt:"Tekshiruv toʻliq oʻtkazildi va 1,2 mlrd soʻm yashirilgan tushum aniqlandi."}},
-  {l:"Rad etaman va taklifni rahbariyatga hamda Korrupsiyaga qarshi kurashish agentligiga yozma maʼlum qilaman", o:{t:"g", m:{q:12,b:6,a:4}, pay:8, txt:"Taklif hujjatlashtirildi, holat vakolatli organlarga topshirildi. Siz halollik namunasi sifatida taqdirlandingiz."}}
- ],
- les:"Pora har doim «pora» deb atalmaydi: konsalting, homiylik yoki qarindoshning firmasi orqali toʻlov ham pora boʻlishi mumkin. Taklifni qayd eting.",
- hint:"Shartnoma nima evaziga taklif qilinyapti?"},
-{ty:"rk", tt:"Tekshiruv rejasi: kim birinchi?", tg:["diq","str"],
- fr:{n:"Tahlil boʻlimi", r:"inspeksiya", ic:"chart"},
- msg:"Bu oyda faqat 5 ta korxonani tekshirishga imkon bor. Ularni xavf darajasiga qarab tartiblang: eng xavflisi birinchi.",
- its:[["«Alfa Trade» MChJ","3 mlrd soʻmlik fakturalar faoliyati toʻxtagan korxonalardan olingan","Soxta faktura zanjiri eng yuqori xavf."],["«Yangi Davr» YaTT","Tushumning 95 foizi naqd, kassa mashinasi oʻrnatilmagan","Tushumni yashirish xavfi juda yuqori."],["«Sharq Qurilish» MChJ","Tushumi 70% kamaygan, xodimlar soni esa oshgan","Mantiqsiz oʻzgarish: tushum yashirilgan boʻlishi mumkin."],["«Mehr Tekstil» MChJ","2 yildan beri zarar koʻrsatadi, lekin yangi filial ochgan","Shubhali, lekin izohlanishi mumkin."],["«Barqaror Agro» MChJ","Soliqlarni oʻz vaqtida toʻlaydi, koʻrsatkichlari barqaror","Xavf past: halol tadbirkorni ortiqcha tekshirmaslik uni ragʻbatlantiradi."]],
- tiers:{
-  g:{m:{b:10,a:6,i:4}, pay:8, txt:"Reja aniq: tekshiruvlar koʻp yashirilgan soliqni topdi, halol korxonalar esa ishidan chalgʻitilmadi."},
-  m:{m:{b:3}, pay:0, txt:"Reja qisman samarali: baʼzi xavfli korxonalar navbatda qoldi."},
-  b:{m:{b:-6,i:-10,a:-6}, pay:-10, txt:"Halol korxonalar tekshirildi, xavflilari esa navbat oxirida qoldi. Tadbirkorlar inspeksiyadan norozi."}},
- les:"Risk asosidagi nazorat: cheklangan resurs eng xavfli korxonalarga qaratiladi, halol soliq toʻlovchilar esa ortiqcha tekshiruvdan xoli boʻladi.",
- hint:"Qaysi belgilar soliqdan qochishni eng aniq koʻrsatadi?"}
-],
-course:{t:"Soliq nazorati asoslari", les:[
- ["Aylanmadan olinadigan soliq","Soliq = tushum × stavka. Kassa va bank maʼlumotlari deklaratsiya bilan solishtiriladi."],
- ["Elektron hisob-fakturalar","Hisobga olinadigan QQS faqat haqiqiy elektron hisob-fakturalar bilan tasdiqlanadi. Faoliyati toʻxtagan yetkazib beruvchi xavf belgisi."],
- ["Risk asosidagi nazorat","Hamma emas, xavfli korxonalar tekshiriladi. Avval tushuntirish soʻraladi, keyin chora koʻriladi."]],
- q:[["Tushum 500 mln soʻm, stavka 4%. Soliq qancha?",["2 mln","20 mln","50 mln","4 mln"],1],
-    ["Deklaratsiyada QQS 210 mln, fakturalarda 120 mln. Birinchi qadam?",["Qabul qilish","Tushuntirish soʻrash","Darhol jarima solish","Korxonani yopish"],1],
-    ["Qaysi korxona birinchi tekshiriladi?",["Soliqni oʻz vaqtida toʻlaydigan","Soxta fakturalar bilan ishlagan","Yangi ochilgan","Eng katta"],1]]}
+sal:0, salT:"Davlat soliq inspeksiyasi", lad:["Inspektor","Bosh inspektor","Boʻlim boshligʻi"],
+ms:[{k:"s",l:"Qonun",i:"scale"},{k:"i",l:"Ishonch",i:"people"},{k:"b",l:"Byudjet",i:"coin"},{k:"e",l:"Energiya",i:"bolt"}],
+w:{diq:3,his:3,mul:2,hal:3,str:1,bil:1},
+note:"Bu oʻyin. Odamlar, firmalar va voqealar toʻqima.",
+tasks:[]
 });
 
 PROFS.push({
 id:"bank", n:"Bank kredit mutaxassisi", c:"#1565c0",
 av:{sk:"#e6b996",hair:"long",hc:"#1f1a17",out:"#1d3557",acc:"scarf",ac:"#4fa3e0",f:1},
-d:"Aholi va biznesga kredit berish boʻyicha xulosa tayyorlaydi.",
-job:"Siz tijorat bankining kredit boʻlimida ishlaysiz. Yaxshi kredit oilaga uy, tadbirkorga biznes beradi. Yomon kredit mijozni qarzga botiradi, bankni esa zarar koʻrdiradi.",
+d:"5 kunlik ish haftasi: 3D bank filiali, guvohnoma va daromadni tekshirish, doʻkon va mebel sexiga chiqish, kredit qoʻmitasi. Kechqurun oila.",
+job:"Siz bank filialining kredit mutaxassisisiz. Yaxshi kredit oilaga va biznesga yoʻl ochadi, yomoni esa odamni qarzga botiradi. Qaysi biri ekanini siz ajratasiz.",
 news:"Bank ichki byulleteni",
-sal:11000000, lad:["Kredit mutaxassisi","Bosh mutaxassis","Kredit boʻlimi boshligʻi"],
-ms:[{k:"p",l:"Portfel sifati",i:"shield"},{k:"d",l:"Bank daromadi",i:"coin"},{k:"i",l:"Mijozlar ishonchi",i:"people"},{k:"k",l:"Komplayens",i:"scale"}],
-w:{diq:3,his:3,mul:2,hal:2,str:2,bil:1},
-tasks:[
-{ty:"ca", tt:"Qarz yukini hisoblang", tg:["his"],
- fr:{n:"Doniyor Ergashev", r:"isteʼmol krediti soʻramoqda"},
- msg:"Mijoz maishiy texnika uchun kredit soʻramoqda. Bank qoidasi (oʻyin uchun): barcha oylik kredit toʻlovlari daromadning 50 foizidan oshmasligi kerak.",
- data:[["Oylik daromad (tasdiqlangan)","9 000 000 soʻm"],["Mavjud kredit toʻlovi","2 700 000 soʻm"],["Yangi kredit toʻlovi","2 400 000 soʻm"]],
- q:"Yangi kredit bilan qarz yuki necha foiz boʻladi?", u:"%", ans:56.7, tol:0.4,
- sol:"(2 700 000 + 2 400 000) ÷ 9 000 000 × 100 ≈ 56,7%. Bu 50% chegaradan yuqori: kredit shu shartlarda berilmaydi, summa yoki muddat oʻzgartirilishi kerak.",
- g:{m:{p:8,i:4,k:4}, pay:5, txt:"Toʻgʻri: 56,7%. Siz mijozga muddatni uzaytirishni taklif qildingiz: oylik toʻlov 1,8 mln soʻmga tushdi, qarz yuki 50% boʻldi va kredit berildi."},
- b:{m:{p:-10,k:-4}, pay:-5, txt:"Hisob xato chiqdi va kredit berildi. Toʻrt oydan keyin mijoz toʻlovlarni kechiktira boshladi."},
- les:"Qarz yuki = barcha oylik kredit toʻlovlari ÷ oylik daromad. U oshib ketsa, mijoz qarzni toʻlay olmaydi: bu mijozga ham, bankka ham zarar.",
- hint:"Ikkala toʻlovni qoʻshing va daromadga boʻling."},
-{ty:"doc", tt:"Ipoteka arizasi", tg:["diq"],
- fr:{n:"Otabek Saidov", r:"kvartira uchun ipoteka soʻramoqda"},
- msg:"Ish joyimdan maʼlumotnoma olib keldim, oyligim 12 million. Kvartira tanlab qoʻydim, garovga shu kvartira qoʻyiladi.",
- docs:[{t:"Ish joyidan maʼlumotnoma", no:"«Prime Build» MChJ", f:[["Lavozimi","Loyiha menejeri"],["Oylik ish haqi","12 000 000 soʻm"],["Ish staji","3 yil"]]},{t:"Soliq idorasi maʼlumoti", no:"oxirgi 6 oy", f:[["Oʻrtacha oylik daromad","4 100 000 soʻm",1,"Rasmiy soliq maʼlumotida daromad 4,1 mln soʻm, maʼlumotnomada 12 mln soʻm. Maʼlumotnoma soxta boʻlishi yoki daromad yashirilgan boʻlishi mumkin."],["Ish beruvchi","«Prime Build» MChJ"]]},{t:"Garov baholash hisoboti", no:"kvartira", f:[["Bozor qiymati","850 mln soʻm"],["Baholovchi","«Ekspert Baho» MChJ"],["Baholovchi litsenziyasi","2025-yilda muddati tugagan",1,"Litsenziyasi tugagan baholovchining hisoboti haqiqiy emas: garov qiymati tasdiqlanmagan."]]}],
- acts:[["ok","Kreditni tasdiqlash"],["back","Qoʻshimcha hujjat soʻrash"],["no","Asoslab rad etish"]],
- out:{
-  ok:{t:"b", m:{p:-14,k:-10}, pay:-10, txt:"Ipoteka tasdiqlandi.", later:{n:2,h:"Ipoteka boʻyicha toʻlovlar toʻxtadi",txt:"Mijozning haqiqiy daromadi kreditni toʻlashga yetmadi. Garov qayta baholandi va qiymati 620 mln soʻm chiqdi. Bank zarar koʻrmoqda.", m:{p:-12,d:-8}, pay:-10}},
-  back:{t:"m", m:{k:4,p:2}, pay:0, txt:"Siz rasmiy daromadni tasdiqlovchi hujjat va yangi baholash soʻradingiz. Mijoz boshqa qaytmadi. Yoʻnalish toʻgʻri, lekin daromaddagi uch baravar farq rad etish uchun yetarli asos edi."},
-  no:{t:"g", m:{p:8,k:8}, pay:6, txt:"Siz daromad va baholashdagi nomuvofiqlikni koʻrsatib, arizani asosli rad etdingiz. Bank xavfsizlik xizmati maʼlumotnoma soxta ekanini tasdiqladi."}
- },
- les:"Daromadni mustaqil manba (soliq maʼlumotlari, bank koʻchirmasi) bilan tekshiring. Garovni baholovchining litsenziyasi amal qilishi shart.",
- hint:"Maʼlumotnomadagi oylikni soliq maʼlumoti bilan solishtiring va baholovchi litsenziyasiga qarang."},
-{ty:"ch", tt:"22 yoshli tadbirkor", tg:["str","mul"],
- fr:{n:"Nilufar Abdullayeva", r:"tikuvchilik sexi ochmoqchi", f:1},
- msg:"Nilufar 22 yoshda, kollejni tikuvchilik boʻyicha tamomlagan. Yoshlar biznesi dasturi boʻyicha 150 mln soʻm imtiyozli kredit soʻramoqda. Biznes-reja puxta, mahallada 30 ta buyurtma oldindan yigʻilgan. Garovi yoʻq, boshqa sexda 1 yil ishlagan.",
- ops:[
-  {l:"Garov yoʻq, tajriba kam: rad etaman", o:{t:"m", m:{i:-8,d:-2}, pay:0, txt:"Xavfdan qochildi. Nilufar boshqa bankka bordi va 6 oyda 8 kishilik sex ochdi."}},
-  {l:"Kafolat fondi kafilligi va bosqichli moliyalashtirish bilan tasdiqlayman: avval uskuna, keyin aylanma mablagʻ", o:{t:"g", m:{p:4,d:6,i:10}, pay:6, txt:"Kafolat fondi xavfning bir qismini oʻz zimmasiga oldi, mablagʻ bosqichma-bosqich berildi. Bir yilda sex 9 kishini ish bilan taʼminladi, toʻlovlar oʻz vaqtida."}},
-  {l:"Biznes-reja yaxshi, hech qanday shartsiz toʻliq beraman", o:{t:"m", m:{d:4,p:-6}, pay:0, txt:"Kredit berildi, lekin aylanma mablagʻ birinchi oydayoq ijara va taʼmirga sarflanib ketdi. Toʻlovlar 2 oy kechikdi."}}
- ],
- les:"Garovsiz yosh tadbirkorga kafolat fondi va bosqichli moliyalashtirish orqali kredit berish mumkin: xavf kamayadi, imkoniyat saqlanadi.",
- hint:"Xavfni kamaytirib, imkoniyatni saqlaydigan variant bormi?"},
-{ty:"ch", tt:"Sugʻurta sotish «rejasi»", tg:["hal","mul"], eth:1,
- fr:{n:"Filial boshligʻi", r:"oylik reja yigʻilishi"},
- msg:"Bu oy sugʻurta sotish rejasi bajarilmayapti. Har bir kreditga sugʻurta polisini qoʻshib bering. Mijozga aytib oʻtirmang, shartnomaga kiritib qoʻyasiz.",
- ops:[
-  {l:"Buyruqni bajaraman: reja bajarilishi kerak", o:{t:"b", m:{d:6,i:-10,k:-14}, pay:5, txt:"Reja bajarildi.", later:{n:1,h:"Mijozlar Markaziy bankka shikoyat qildi",txt:"Koʻplab mijoz roziligisiz sugʻurta qoʻshilganini aniqladi. Isteʼmolchilar huquqlari buzilgani uchun bankka jarima va koʻrsatma berildi.", m:{k:-12,i:-8}, pay:-15}}},
-  {l:"Sugʻurtani ixtiyoriy xizmat sifatida taklif qilaman va mijozga rad etish huquqini tushuntiraman", o:{t:"g", m:{i:8,k:8,d:2}, pay:3, txt:"Mijozlarning bir qismi sugʻurtani oʻzi tanladi. Reja toʻliq bajarilmadi, lekin birorta shikoyat boʻlmadi."}},
-  {l:"Bajarmayman va boshliqqa yozma eʼtiroz bildiraman", o:{t:"g", m:{k:10,i:4}, pay:0, txt:"Komplayens boʻlimi eʼtirozingizni qoʻllab-quvvatladi va filialda bunday amaliyotni taqiqladi."}}
- ],
- les:"Mijozning roziligisiz qoʻshimcha xizmatni «qoʻshib sotish» isteʼmolchi huquqlarini buzadi. Har bir xizmat ixtiyoriy va tushuntirilgan boʻlishi kerak.",
- hint:"Mijoz shartnomada nimaga rozi boʻlayotganini biladimi?"},
-{ty:"doc", tt:"Qurilish mollari doʻkoni uchun kredit", tg:["diq","his"],
- fr:{n:"Farrux Ismoilov", r:"«Farrux Qurilish» YaTT"},
- msg:"Doʻkonimni kengaytirmoqchiman, 300 mln soʻm aylanma mablagʻ kerak. 5 yildan beri ishlayman.",
- docs:[{t:"Moliyaviy koʻrsatkichlar", no:"oxirgi 12 oy", f:[["Yillik tushum (kassa)","2,4 mlrd soʻm"],["Sof foyda","290 mln soʻm"],["Mavjud qarzlar","yoʻq"]]},{t:"Kredit tarixi", no:"kredit byurosi", f:[["Oldingi kreditlar","3 ta, hammasi oʻz vaqtida yopilgan"],["Kechikishlar","yoʻq"]]},{t:"Garov", no:"mulk", f:[["Garov turi","Doʻkon binosi"],["Baholash","520 mln soʻm, litsenziyali baholovchi, 2026-yil"]]},{t:"Soʻralgan kredit", no:"ariza", f:[["Summa","300 mln soʻm"],["Muddati","24 oy"],["Oylik toʻlov","taxminan 15,8 mln soʻm"]]}],
- acts:[["ok","Tasdiqlash"],["back","Qoʻshimcha hujjat soʻrash"],["no","Rad etish"]],
- out:{
-  ok:{t:"g", m:{d:8,p:4,i:6}, pay:6, txt:"Hamma koʻrsatkich mos: oyiga oʻrtacha 24 mln soʻm foyda 15,8 mln soʻm toʻlovni bemalol qoplaydi, kredit tarixi toza, garov yetarli. Doʻkon kengaydi, toʻlovlar oʻz vaqtida."},
-  back:{t:"m", m:{i:-4,d:-2}, pay:0, txt:"Qoʻshimcha hujjat soʻraldi, lekin hammasi joyida edi. Mijoz ikki hafta yoʻqotdi va boshqa bankka oʻtishni oʻylay boshladi."},
-  no:{t:"b", m:{d:-8,i:-8}, pay:-5, txt:"Ishonchli mijoz asossiz rad etildi va raqobatchi bankka ketdi. Bank yaxshi daromaddan mahrum boʻldi."}
- },
- les:"Yaxshi kredit mutaxassisi xavfni topadi, lekin ishonchli mijozni ham taniydi. Asossiz rad etish ham bank uchun yoʻqotish.",
- hint:"Oylik toʻlovni oylik foyda bilan solishtiring: 290 mln soʻm yiliga qancha oyiga toʻgʻri keladi?"}
-],
-course:{t:"Kredit tahlili asoslari", les:[
- ["Qarz yuki","Qarz yuki = barcha oylik toʻlovlar ÷ oylik daromad. Chegaradan oshsa, summa yoki muddat oʻzgartiriladi."],
- ["Mustaqil tekshiruv","Maʼlumotnomadagi daromad soliq maʼlumotlari va bank koʻchirmasi bilan solishtiriladi. Baholovchi litsenziyasi amal qilishi shart."],
- ["Mijoz huquqlari","Qoʻshimcha xizmatlar (sugʻurta va boshqalar) faqat mijozning ongli roziligi bilan qoʻshiladi."]],
- q:[["Daromad 10 mln, toʻlovlar 3 mln va 2,5 mln. Qarz yuki necha foiz?",["55%","30%","25%","45%"],0],
-    ["Maʼlumotnomada 12 mln, soliq maʼlumotida 4 mln. Nima qilasiz?",["Maʼlumotnomaga ishonaman","Oʻrtachasini olaman","Nomuvofiqlik sababli rad etaman yoki tekshiraman","Kreditni ikki baravar oshiraman"],2],
-    ["Sugʻurtani kreditga qanday qoʻshish mumkin?",["Mijozga aytmasdan","Faqat mijoz roziligi bilan","Faqat reja bajarilmasa","Har doim majburiy"],1]]}
+sal:0, salT:"Bank filiali", lad:["Kredit mutaxassisi","Bosh mutaxassis","Kredit boʻlimi boshligʻi"],
+ms:[{k:"p",l:"Portfel",i:"shield"},{k:"i",l:"Ishonch",i:"people"},{k:"d",l:"Daromad",i:"coin"},{k:"e",l:"Energiya",i:"bolt"}],
+w:{diq:3,his:3,mul:3,hal:3,str:1,bil:1},
+note:"Bu oʻyin. Bank, odamlar va voqealar toʻqima.",
+tasks:[]
 });
 
 PROFS.push({
 id:"tadbirkor", n:"Tadbirkor", c:"#b5602a",
 av:{sk:"#cf966c",hair:"curly",hc:"#2b1d16",out:"#f1ede6",acc:"apron",ac:"#b5602a"},
-d:"Oʻz biznesini boshlaydi: kafe ochadi, jamoa yigʻadi, mijoz topadi.",
-job:"Siz birinchi kafengizni ochyapsiz. Qoʻlingizda 300 mln soʻm jamgʻarma va bitta gʻoya bor: oilaviy milliy taomlar kafesi. Har bir qaror kassangizdagi pulga taʼsir qiladi.",
+d:"Boʻsh xonadan toʻla zalgacha 5 muhim kun: 3D kafe, ijara shartnomasi, oshpaz tanlash, narx qoʻyish, gavjum tushlik va ikkinchi kafe. Kechqurun oila.",
+job:"Siz birinchi kafengizni ochyapsiz. Qoʻlingizda 300 mln soʻm jamgʻarma va bitta gʻoya bor: oilaviy kafe. Har bir qaror kassaga, mehmonga va jamoangizga taʼsir qiladi.",
 news:"«Biznes dunyosi» kanali",
-sal:10000000, salL:"Oylik foyda", lad:["Kichik kafe egasi","Ikki filialli kafe egasi","Restoranlar tarmogʻi asoschisi"],
-ms:[{k:"k",l:"Kassa",i:"coin"},{k:"m",l:"Mijozlar",i:"people"},{k:"j",l:"Jamoa",i:"star"},{k:"q",l:"Qonuniylik",i:"scale"}],
+sal:0, salT:"Daromad savdoga bogʻliq", lad:["Kichik kafe egasi","Ikki filialli kafe egasi","Restoranlar tarmogʻi asoschisi"],
+ms:[{k:"k",l:"Kassa",i:"coin"},{k:"m",l:"Mijozlar",i:"people"},{k:"j",l:"Jamoa",i:"star"},{k:"q",l:"Qonun",i:"scale"}],
 w:{diq:1,his:2,mul:3,hal:1,str:3,bil:1},
-tasks:[
-{ty:"ch", tt:"Kafeni qayerda ochish kerak?", tg:["str","his"],
- fr:{n:"Rieltor", r:"3 ta joy taklif qildi", ic:"home"},
- msg:"Uchta boʻsh joy bor. Mahallalar xizmatlari xatlovidagi maʼlumotlarni ham koʻrib chiqing: qayerda talab bor, qayerda raqobat kuchli?",
- ctx:[["Markaziy koʻcha","ijara 25 mln, atrofda 6 ta kafe"],["Yangi turar-joy massivi","ijara 9 mln, 12 ming aholi, kafe yoʻq"],["Universitet yoni","ijara 14 mln, yozda 3 oy boʻsh"]],
- ops:[
-  {l:"Markaziy koʻcha: odam koʻp", o:{t:"m", m:{k:-12,m:6}, pay:-10, txt:"Odam koʻp, lekin raqobat kuchli va ijara qimmat. Birinchi oylarda foyda ijaraga zoʻrgʻa yetdi."}},
-  {l:"Yangi turar-joy massivi: talab bor, raqobat yoʻq", o:{t:"g", m:{k:8,m:10}, pay:10, txt:"Toʻgʻri tanlov: atrofda 12 ming aholi bor, lekin birorta umumiy ovqatlanish shoxobchasi yoʻq edi. Ikkinchi oydan kafe toʻla, oilalar doimiy mijozga aylandi."}},
-  {l:"Universitet yoni: talabalar koʻp", o:{t:"m", m:{k:-4,m:4}, pay:0, txt:"Oʻquv yilida yaxshi, lekin yozgi 3 oyda kafe deyarli boʻsh qoldi."}}
- ],
- les:"Joy tanlashda uch narsaga qarang: talab (aholi), raqobat (atrofdagi oʻxshash joylar) va xarajat (ijara). Xizmat yetishmaydigan hudud biznes uchun imkoniyat.",
- hint:"Qayerda odamlar bor-u, kafe yoʻq?"},
-{ty:"ca", tt:"Zararsizlik nuqtasi", tg:["his"],
- fr:{n:"Buxgalter", r:"moliyaviy reja"},
- msg:"Kafe oyiga qancha tushlik sotsa, zararga ishlamaydi? Hisoblang.",
- data:[["Ijara","9 mln soʻm/oy"],["Xodimlar maoshi","18 mln soʻm/oy"],["Kommunal toʻlovlar","3 mln soʻm/oy"],["Bir tushlik narxi","45 000 soʻm"],["Bir tushlik tannarxi (mahsulot)","27 000 soʻm"]],
- q:"Oyiga kamida nechta tushlik sotish kerak?", u:"ta", ans:1667, tol:5,
- sol:"Doimiy xarajat: 9 + 18 + 3 = 30 mln soʻm. Bir tushlikdan qoladigan foyda: 45 000 − 27 000 = 18 000 soʻm. 30 000 000 ÷ 18 000 ≈ 1 667 ta tushlik, yaʼni kuniga taxminan 56 ta.",
- g:{m:{k:6,j:2}, pay:5, txt:"Toʻgʻri: oyiga taxminan 1 667 ta, kuniga 56 ta tushlik. Siz bu maqsadni jamoaga eʼlon qildingiz va kunlik savdoni kuzata boshladingiz."},
- b:{m:{k:-8}, pay:-5, txt:"Hisob xato chiqdi: reja notoʻgʻri tuzildi va ikkinchi oyda kassa boʻshab qoldi."},
- les:"Zararsizlik nuqtasi = doimiy xarajatlar ÷ (narx − oʻzgaruvchan xarajat). Bu raqamni bilmagan tadbirkor koʻr-koʻrona ishlaydi.",
- hint:"Avval barcha doimiy xarajatlarni qoʻshing, keyin bitta tushlikdan qoladigan foydaga boʻling."},
-{ty:"doc", tt:"Goʻsht yetkazib beruvchi", tg:["diq","hal"],
- fr:{n:"«Arzon Goʻsht» MChJ", r:"yetkazib beruvchi", ic:"brief"},
- msg:"Bozordan 15% arzon goʻsht beramiz! Faqat toʻlov oldindan boʻlsin, shartnoma tayyor.",
- docs:[{t:"Yetkazib berish shartnomasi", no:"№ 7", f:[["Mahsulot","Mol goʻshti, 1-nav"],["Narxi","92 000 soʻm/kg (bozorda 108 000)"],["Toʻlov sharti","100% oldindan, qaytarilmaydi",1,"Pulni toʻliq oldindan, qaytarish shartisiz toʻlash katta xavf. Mahsulot sifatsiz chiqsa, pulni qaytara olmaysiz."],["Yetkazish","Haftada 2 marta"]]},{t:"Veterinariya sertifikati", no:"partiya", f:[["Sertifikat raqami","VS-2291"],["Amal qilish muddati","Tugagan (10.11.2026)",1,"Veterinariya sertifikati muddati oʻtgan. Bunday goʻsht bilan ishlash sanitariya talablarini buzadi va mijozlar sogʻligʻiga xavf soladi."],["Soʻyish joyi","Koʻrsatilmagan",1,"Goʻshtning kelib chiqishi nomaʼlum."]]}],
- acts:[["ok","Shartnomani imzolash"],["back","Narxni yanada tushirishga harakat qilish"],["no","Rad etib, boshqa yetkazib beruvchi qidirish"]],
- out:{
-  ok:{t:"b", m:{k:6,q:-10}, pay:5, txt:"Arzon goʻsht keldi, foyda oshdi.", later:{n:1,h:"Kafeda ovqatdan zaharlanish holati",txt:"Uch mijoz ovqatdan zaharlanib, shifokorga murojaat qildi. Sanitariya tekshiruvi kafeni 2 haftaga yopdi va jarima soldi.", m:{m:-18,k:-14,q:-10}, pay:-30}},
-  back:{t:"b", m:{q:-6}, pay:0, txt:"Narx yanada tushdi, lekin muammo narxda emas edi: sertifikat muddati oʻtgan va goʻshtning kelib chiqishi nomaʼlum."},
-  no:{t:"g", m:{q:8,m:4,k:-2}, pay:0, txt:"Siz sertifikati joyida yetkazib beruvchini topdingiz: biroz qimmatroq, lekin xavfsiz. Mijozlar ovqat sifatini maqtadi."}
- },
- les:"Oziq-ovqat biznesida arzonlik xavfsizlikdan muhim emas. Sertifikat, mahsulotning kelib chiqishi va toʻlov shartini doim tekshiring.",
- hint:"Sertifikat muddati va toʻlov shartlariga qarang."},
-{ty:"ch", tt:"«Tekshiruvchi» keldi", tg:["hal","bil"], eth:1,
- fr:{n:"Nomaʼlum shaxs", r:"oʻzini nazorat organi xodimi deb tanishtirdi"},
- msg:"Kafengizda 10 ta qoidabuzarlik topdim. Rasmiylashtirsam, kafe yopiladi. Lekin «kelishib» olsak, 5 million soʻmga hammasi unutiladi. Tekshiruv buyrugʻimi? Keyin olib kelaman.",
- ops:[
-  {l:"Pulni beraman, kafe yopilmasin", o:{t:"b", m:{k:-8,q:-10}, pay:-5, txt:"Pul berildi.", later:{n:1,h:"«Tekshiruvchi» yana keldi",txt:"Bir oydan keyin u yana keldi, bu safar 10 million soʻm soʻradi. Pora bergan tadbirkor doimiy nishonga aylanadi.", m:{k:-10,q:-6}, pay:-10}}},
-  {l:"Tekshiruv buyrugʻini va uning rasmiy roʻyxatdan oʻtganini soʻrayman, shubha boʻlsa Biznes ombudsmanga murojaat qilaman", o:{t:"g", m:{q:10,k:2}, pay:3, txt:"«Tekshiruvchi» hujjat koʻrsata olmadi va ketib qoldi. Murojaatingizdan keyin u firibgar ekani aniqlandi."}},
-  {l:"Haydab chiqaraman va hech kimga aytmayman", o:{t:"m", m:{q:2}, pay:0, txt:"U ketdi, lekin boshqa tadbirkorlarga ham shu usul bilan bordi. Murojaat qilganingizda u ertaroq toʻxtatilgan boʻlardi."}}
- ],
- les:"Tadbirkorlik subyektini tekshirish qonuniy asos va rasmiy buyruq bilan oʻtkaziladi. Buyruqni soʻrash sizning huquqingiz. Shubhali holatda Biznes ombudsmanga murojaat qiling.",
- hint:"Haqiqiy tekshiruvchida qanday hujjat boʻlishi kerak?"},
-{ty:"al", tt:"Birinchi oy byudjeti: 40 mln soʻm", tg:["str","his"],
- fr:{n:"Oʻzingiz", r:"reja", ic:"coin"},
- msg:"Ochilishdan keyingi birinchi oy uchun 40 mln soʻm qoʻshimcha mablagʻingiz bor. Qanday taqsimlaysiz?",
- tot:40, u:"mln soʻm",
- it:[["Yaxshi oshpazga munosib maosh","Ovqat mazasi asosiy reklama",30],["Sanitariya va gigiyena jihozlari","Mijozlar sogʻligʻi va tekshiruvlar",25],["Telegram va Instagram reklama","Massiv aholisiga xabar berish",25],["Interyer bezagi","Qulay muhit",20],["Oʻzingizga yangi avtomobil","Shaxsiy xarajat",0]],
- tiers:{
-  g:{m:{m:10,j:6,k:4}, pay:10, txt:"Ovqat mazali, oshxona toza, odamlar kafe haqida bilishdi. Uchinchi oyda stollar band boʻlib qoldi."},
-  m:{m:{m:3}, pay:0, txt:"Natija oʻrtacha: biror muhim soha yetarli mablagʻ olmadi."},
-  b:{m:{k:-12,m:-6,j:-6}, pay:-15, txt:"Mablagʻ asosiy narsalarga yetmadi: oshpaz ketib qoldi, mijozlar kamaydi."}},
- les:"Yangi biznesda pul avval mahsulot sifatiga, xavfsizlikka va mijozlarga xabar berishga sarflanadi. Shaxsiy xarajatlar foyda chiqqandan keyin.",
- hint:"Mijoz qaytib kelishi uchun nima eng muhim?"}
-],
-course:{t:"Tadbirkorlik asoslari", les:[
- ["Joy tanlash","Talab (aholi), raqobat (atrofdagi oʻxshash joylar) va xarajat (ijara) solishtiriladi. Xizmat yetishmaydigan mahalla biznes uchun imkoniyat."],
- ["Zararsizlik nuqtasi","Doimiy xarajatlar ÷ (narx − oʻzgaruvchan xarajat). Har kuni qancha sotish kerakligini biling."],
- ["Huquqlaringiz","Tekshiruv faqat rasmiy buyruq bilan oʻtkaziladi. Shubhali talab boʻlsa, Biznes ombudsmanga murojaat qiling."]],
- q:[["Doimiy xarajat 20 mln, narx 50 ming, tannarx 30 ming. Oyiga nechta sotish kerak?",["400","1 000","667","2 000"],1],
-    ["Kafe uchun qaysi joy eng yaxshi?",["Atrofida 6 ta kafe bor koʻcha","Aholisi koʻp, kafe yoʻq massiv","Eng qimmat ijarali joy","Eng arzon, lekin odam yoʻq joy"],1],
-    ["«Tekshiruvchi» buyruqsiz pul soʻradi.",["Beraman","Buyruqni soʻrayman va ombudsmanga murojaat qilaman","Kafeni yopaman","Javob bermayman"],1]]}
+note:"Bu oʻyin. Kafe, odamlar, narxlar va voqealar toʻqima.",
+tasks:[]
 });
 
 PROFS.push({
@@ -2088,6 +1723,16 @@ function launchTaksi(){
  s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Taksi rejimini yuklab boʻlmadi. Sahifani yangilang."; app.prepend(m); };
  document.head.appendChild(s);
 }
+function launchShifokor(){
+ const go = () => { document.documentElement.style.overflow = "hidden"; window.ShifokorGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.shifokor; if(!b || r.score > b.sc){ G.best.shifokor = {sc: r.score, st: r.stars}; saveG(); } } }); };
+ if(window.ShifokorGame) return go();
+ const ld = document.createElement("div"); ld.setAttribute("role", "status");
+ ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(18,74,82,.94);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
+ ld.textContent = "Shifokor rejimi yuklanmoqda: 3D poliklinika va 5 kunlik ish haftasi…"; document.body.appendChild(ld);
+ const s = document.createElement("script"); s.src = "shifokor.js"; s.onload = () => { ld.remove(); go(); };
+ s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Shifokor rejimini yuklab boʻlmadi. Sahifani yangilang."; app.prepend(m); };
+ document.head.appendChild(s);
+}
 function launchYpx(){
  const go = () => { document.documentElement.style.overflow = "hidden"; window.YpxGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.ypx; if(!b || r.score > b.sc){ G.best.ypx = {sc: r.score, st: r.stars}; saveG(); } } }); };
  if(window.YpxGame) return go();
@@ -2108,9 +1753,28 @@ function launchHokim(){
  s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Hokim rejimini yuklab boʻlmadi. Sahifani yangilang."; app.prepend(m); };
  document.head.appendChild(s);
 }
+/** 3D kasb oʻyinlari (shhafta.js dvigatelida): fayli kartochka bosilganda yuklanadi. id: [fayl, global nom, kasb nomi, nima yuklanmoqda] */
+const UCH3D = {
+ oqituvchi:["oqituvchi.js", "OqituvchiGame", "Oʻqituvchi", "3D maktab va 5 kunlik ish haftasi"],
+ talim:["talim.js", "TalimGame", "Taʼlim vaziri", "3D vazirlik, maktab va bogʻcha"],
+ soliq:["soliq.js", "SoliqGame", "Soliq inspektori", "3D inspeksiya, doʻkon va mebel sexi"],
+ bank:["bank.js", "BankGame", "Bank kredit mutaxassisi", "3D bank filiali, doʻkon va mebel sexi"],
+ tadbirkor:["tadbirkor.js", "TadbirkorGame", "Tadbirkor", "3D kafe: boʻsh xonadan toʻla zalgacha"],
+};
+function launch3D(id){
+ const [file, name, title, what] = UCH3D[id], html = document.documentElement;
+ const go = () => { html.style.overflow = "hidden"; window[name].start(document.body, { onExit: () => { html.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best[id]; if(!b || r.score > b.sc){ G.best[id] = {sc: r.score, st: r.stars}; saveG(); } } }); };
+ if(window[name]) return go();
+ const ld = document.createElement("div"); ld.setAttribute("role", "status");
+ ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(18,74,82,.94);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
+ ld.textContent = title + " rejimi yuklanmoqda: " + what + "…"; document.body.appendChild(ld);
+ const s = document.createElement("script"); s.src = file; s.onload = () => { ld.remove(); go(); };
+ s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = title + " rejimini yuklab boʻlmadi. Sahifani yangilang."; app.prepend(m); };
+ document.head.appendChild(s);
+}
 const A = {
  home:() => { S = {scr:"home"}; render(); top(); },
- pick:v => { if(v === "hokim") return launchHokim(); if(v === "moliya") return launchVazir(); if(v === "chegarachi") return launchChegara(); if(v === "taksi") return launchTaksi(); if(v === "ypx") return launchYpx(); S = {scr:"brief", pid:v}; render(); top(); },
+ pick:v => { if(v === "hokim") return launchHokim(); if(v === "moliya") return launchVazir(); if(v === "chegarachi") return launchChegara(); if(v === "taksi") return launchTaksi(); if(v === "ypx") return launchYpx(); if(v === "shifokor") return launchShifokor(); if(UCH3D[v]) return launch3D(v); S = {scr:"brief", pid:v}; render(); top(); },
  brief:() => { S = {scr:"brief", pid:S.pid}; render(); top(); },
  start:() => startRun(),
  course:() => { S = {scr:"course", pid:S.pid, cq:[-1,-1,-1], cdone:false}; render(); top(); },

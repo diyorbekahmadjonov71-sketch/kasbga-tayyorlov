@@ -164,76 +164,12 @@ course:{t:"Davlat moliyasi asoslari", les:[
 PROFS.push({
 id:"talim", n:"Ta'lim vaziri", c:"#d9711c",
 av:{sk:"#c99067",hair:"grey",hc:"#a3a8ad",out:"#3b3f46",acc:"tie+glasses",ac:"#d9711c"},
-d:"Maktabgacha va maktab ta'limi, o'qituvchilar va darsliklar siyosatini boshqaradi.",
-job:"Siz Maktabgacha va maktab ta'limi vazirisiz. Millionlab bolaning bilimi va yuz minglab o'qituvchining ishi sizning qarorlaringizga bog'liq.",
+d:"5 kunlik ish haftasi: 3D vazirlik, qishloq maktabida haroratni o'lchash, bog'cha tekshiruvi, matbuot anjumani va Senat. Kechqurun oila.",
+job:"Siz Ta'lim va ilm-fan vazirisiz. Bog'chadan universitetgacha millionlab bolaning bilimi va yuz minglab o'qituvchining ishi sizning qarorlaringizga bog'liq.",
 news:"«Ma'rifat» gazetasi",
-sal:28000000, lad:["Vazir","Bosh vazir o'rinbosari","Bosh vazir"],
-ms:[{k:"s",l:"Ta'lim sifati",i:"book"},{k:"o",l:"O'qituvchilar ishonchi",i:"people"},{k:"b",l:"Byudjet",i:"coin"},{k:"q",l:"Qamrov",i:"home"}],
+sal:0, salT:"Ta'lim va ilm-fan vazirligi", lad:["Vazir","Bosh vazir o'rinbosari","Bosh vazir"],
+ms:[{k:"s",l:"Ta'lim",i:"book"},{k:"i",l:"Ishonch",i:"people"},{k:"b",l:"Byudjet",i:"coin"},{k:"e",l:"Energiya",i:"bolt"}],
 w:{diq:1,his:1,mul:2,hal:2,str:3,bil:3},
-tasks:[
-{ty:"ch", tt:"Xalqaro baholash natijalari past", tg:["str","bil"],
- fr:{n:"Ta'lim sifatini baholash markazi", r:"hisobot", ic:"chart"},
- msg:"15 yoshli o'quvchilar o'rtasidagi xalqaro baholashda matematika va o'qish savodxonligi bo'yicha natijalarimiz o'rtachadan ancha past chiqdi. Matbuot izoh kutmoqda. Qanday chora ko'rasiz?",
- ops:[
-  {l:"Barcha fanlar bo'yicha dars soatlarini haftasiga 4 soatga ko'paytirish", o:{t:"m", m:{s:2,b:-10,o:-6}, pay:0, txt:"O'quvchilar charchadi, o'qituvchilarga yuk oshdi. Natija deyarli o'zgarmadi: muammo soatlarda emas, dars sifatida ekan."}},
-  {l:"O'qituvchilar malakasini oshirish va boshlang'ich sinflarda o'qish va matematikaga e'tiborni kuchaytirish", o:{t:"g", m:{s:12,o:6,b:-5}, pay:6, txt:"Dastur 2 yilga mo'ljallandi. Birinchi yildayoq boshlang'ich sinflarda o'qish tezligi sezilarli o'sdi."}},
-  {l:"Natijalarni e'lon qilmaslik va keyingi baholashdan chiqish", o:{t:"b", m:{s:-6,o:-4}, pay:-5, txt:"Natijalar yashirildi.", later:{n:2,h:"Yashirilgan hisobot matbuotga chiqdi",txt:"Jurnalistlar natijalarni xalqaro tashkilot saytidan topdi. Vazirlikning ochiqligi keskin tanqid qilindi.", m:{o:-8,s:-4}, pay:-10}}},
-  {l:"Milliy imtihonlarni osonlashtirib, yuqori ko'rsatkich ko'rsatish", o:{t:"b", m:{s:-12,o:-4}, pay:-5, txt:"Raqamlar yaxshilandi, bilim esa yo'q. Oliy ta'lim muassasalari birinchi kurs talabalarining tayyorgarligidan shikoyat qila boshladi."}}
- ],
- les:"Ta'lim sifatining eng kuchli omili o'qituvchi va dars sifati. Natijani yashirish yoki testni osonlashtirish muammoni yo'qotmaydi.",
- hint:"Qaysi yo'l bolalar bilimini haqiqatan oshiradi?"},
-{ty:"al", tt:"MTT qamrovi uchun 500 mlrd so'm", tg:["str","his"],
- fr:{n:"Gulnora Saidova", r:"maktabgacha ta'lim departamenti", f:1},
- msg:"3–6 yoshli bolalarning bir qismi hali bog'chaga qamrab olinmagan, ayniqsa qishloqlarda. 500 mlrd so'mni qanday taqsimlaysiz?",
- tot:500, u:"mlrd so'm",
- it:[["Davlat-xususiy sheriklikdagi MTTlarga subsidiya","Tez ochiladi, bir o'rin arzonroq",30],["Oilaviy va mahalla MTT guruhlari","Eng arzon va tez, qishloqqa mos",25],["Yangi davlat MTT binolari","Qimmat va sekin, lekin uzoq muddatli",25],["Qishloq MTTlarini ta'mirlash","Isitish va sanitariya eskirgan",20],["Vazirlik binosi ta'miri","Ofis sharoiti",0]],
- tiers:{
-  g:{m:{q:12,b:-2,s:4}, pay:8, txt:"Bir yilda qo'shimcha o'n minglab bola bog'chaga bordi. Qishloqda oilaviy guruhlar tez ochildi, onalarning ishga chiqishi ham osonlashdi."},
-  m:{m:{q:4,b:-4}, pay:0, txt:"Qamrov biroz oshdi, lekin mablag'ning bir qismi sekin loyihalarga qotib qoldi."},
-  b:{m:{q:-4,b:-8,o:-4}, pay:-10, txt:"Natija sezilmadi: mablag' sekin yoki keraksiz xarajatlarga ketdi."}},
- les:"Qamrovni tez oshirish uchun arzon va tez ochiladigan shakllar (DXSh, oilaviy guruhlar) uzoq muddatli qurilish bilan birga ishlatiladi.",
- hint:"Bir so'mga eng ko'p bola qayerda qamrab olinadi?"},
-{ty:"doc", tt:"Yangi darslik nashri", tg:["diq","bil"],
- fr:{n:"Rustam Nazarov", r:"«Kitob Nashr» MChJ direktori"},
- msg:"5-sinf matematika darsligi tayyor. Sentabrga ulgurishi uchun bugun nashrga ruxsat berishingiz kerak.",
- docs:[
-  {t:"Nashr shartnomasi", no:"№ 88-D", f:[["Darslik","Matematika, 5-sinf"],["Tiraj","600 000 nusxa"],["Bir nusxa narxi","48 000 so'm",1,"O'xshash darsliklar 22–25 ming so'm atrofida. Narx ikki baravar yuqori: 600 ming nusxada farq 14 mlrd so'mdan oshadi."],["Topshirish muddati","15-avgust"]]},
-  {t:"Ekspertiza xulosasi", no:"Ta'lim markazi", f:[["Aniqlangan xatolar","45 ta",1,"45 ta xato topilgan va «tuzatilmagan» deyilgan. Xatoli darslik millionlab bolaga noto'g'ri bilim beradi."],["Holati","Tuzatilmagan"],["Xulosa","Qayta ishlashga tavsiya etiladi"]]}
- ],
- acts:[["ok","Nashrga ruxsat berish"],["back","Xatolarni tuzatish va narxni qayta ko'rishga qaytarish"],["no","Shartnomani bekor qilish"]],
- out:{
-  ok:{t:"b", m:{b:-10,s:-6}, pay:-5, txt:"Darslik nashrga ketdi.", later:{n:1,h:"Darslikdagi xatolar ijtimoiy tarmoqlarda tarqaldi",txt:"Ota-onalar darslikdagi noto'g'ri yechimlarni suratga olib tarqatdi. Darsliklar qaytarib olinib, qayta chop etildi: byudjet ikki marta to'ladi.", m:{s:-8,o:-6,b:-8}, pay:-10}},
-  back:{t:"g", m:{s:8,b:6}, pay:6, txt:"Nashriyot xatolarni 3 haftada tuzatdi, narx bozor darajasiga tushirildi. Darslik sentabrga ulgurdi."},
-  no:{t:"m", m:{s:-4,q:-4}, pay:0, txt:"Shartnoma bekor qilindi, lekin yangi nashriyot topishga vaqt yetmadi: o'quvchilar sentabrda eski darslik bilan o'qidi."}
- },
- les:"Darslikni imzolashdan oldin ekspertiza xulosasi va narxni bozor bilan solishtirish shart. Muddat bosimi xatoli qarorga sabab bo'lmasligi kerak.",
- hint:"Ekspertiza xulosasi nima deydi va narx boshqa darsliklarga nisbatan qanday?"},
-{ty:"ch", tt:"O'qituvchilarni xatlovga jalb qilish", tg:["hal","mul"],
- fr:{n:"Viloyat hokimligi", r:"rasmiy xat", ic:"news"},
- msg:"Viloyatda uy xo'jaliklari xatlovi o'tkazilmoqda. Hokimlik 2 hafta davomida 3 000 o'qituvchini dars vaqtida xatlovga jalb qilishni so'ramoqda: «Odam yo'q, boshqa iloj yo'q».",
- ops:[
-  {l:"Rozi bo'laman: davlat ishi muhim", o:{t:"b", m:{s:-10,o:-12}, pay:-5, txt:"Ikki hafta davomida yuzlab sinflarda dars o'tilmadi.", later:{n:1,h:"Ota-onalar: «Farzandlarimiz 2 hafta darssiz qoldi»",txt:"Shikoyatlar ko'paydi. Prokuratura o'qituvchilarni o'z vazifasiga aloqasi yo'q ishga jalb qilish holatini o'rganmoqda.", m:{o:-6,s:-4}, pay:-10}}},
-  {l:"Rad etaman: o'qituvchilarni kasbiga aloqasi yo'q ishga jalb qilish taqiqlangan. Hokimlikka haq evaziga talabalarni jalb qilishni taklif qilaman", o:{t:"g", m:{o:12,s:6}, pay:6, txt:"Hokimlik pedagogika universiteti talabalarini haq evaziga jalb qildi. Darslar to'xtamadi, o'qituvchilar vazirlikka ishonchini bildirdi."}},
-  {l:"Faqat dam olish kunlari, ixtiyoriy asosda", o:{t:"m", m:{o:-4}, pay:0, txt:"«Ixtiyoriy» so'zi amalda majburiyga aylandi: ko'p o'qituvchi dam ololmay qoldi."}}
- ],
- les:"O'qituvchilarni kasbiy vazifasiga aloqasi yo'q ishlarga (xatlov, obodonlashtirish va boshqalar) jalb qilish qonunchilikda taqiqlangan. Vazir o'qituvchining vaqtini himoya qiladi.",
- hint:"O'qituvchining asosiy vazifasi nima va uni kim himoya qilishi kerak?"},
-{ty:"rk", tt:"Qaysi maktab birinchi ta'mirlanadi?", tg:["str","diq"],
- fr:{n:"Akmal To'rayev", r:"kapital qurilish bo'limi"},
- msg:"Bu yil mablag' 5 ta maktabni navbat bilan ta'mirlashga yetadi. Ro'yxatni eng muhimidan boshlab tartiblang.",
- its:[["№ 12 maktab","Tom konstruksiyasida yoriq, qulash xavfi bor. 1 200 o'quvchi","Hayot xavfi doim birinchi."],["№ 7 maktab","Isitish tizimi ishlamaydi, qishda darslar to'xtaydi. 900 o'quvchi","Isitishsiz qishda o'qish imkonsiz: sog'liq va dars to'xtaydi."],["№ 31 maktab","Hojatxonalar hovlida, suv yo'q. 650 o'quvchi","Sanitariya sog'liq va bolalar qadr-qimmati masalasi."],["№ 3 maktab","Sport zali eskirgan, pol shikastlangan. 800 o'quvchi","Muhim, lekin darslar davom etadi."],["№ 19 maktab","Fasad bo'yog'i ko'chgan. 1 100 o'quvchi","Ko'rinish masalasi, xavf yo'q."]],
- tiers:{
-  g:{m:{s:6,o:4,q:4}, pay:6, txt:"Tartib to'g'ri: avval xavf, keyin isitish va sanitariya. Qish xavfsiz o'tdi."},
-  m:{m:{s:2}, pay:0, txt:"Tartib qisman to'g'ri, lekin ba'zi og'ir muammolar navbatda kutib qoldi."},
-  b:{m:{s:-8,o:-6}, pay:-10, txt:"Xavfli maktablar navbat oxirida qoldi.", later:{n:1,h:"№ 12 maktabda shiftning bir qismi qulab tushdi",txt:"Baxtga, voqea dam olish kuni sodir bo'ldi. Ammo savol bitta: nega xavfli maktab navbatning oxirida edi?", m:{s:-6,o:-6}, pay:-10}}},
- les:"Ustuvorlik: avval hayot xavfi, keyin o'qishni to'xtatadigan muammolar (issiqlik, suv), keyin qulaylik va tashqi ko'rinish.",
- hint:"Har bir muammo bolalar hayoti va darsga qanchalik ta'sir qiladi?"}
-],
-course:{t:"Ta'lim siyosati asoslari", les:[
- ["Sifatning asosiy omili","Tadqiqotlar maktab ichidagi eng kuchli omil o'qituvchi ekanini ko'rsatadi. Malaka oshirish va boshlang'ich sinflarga e'tibor eng katta samara beradi."],
- ["O'qituvchi vaqti himoyada","Pedagoglarni kasbiga aloqasi yo'q ishlarga jalb qilish taqiqlangan. Vazir bu qoidani amalda himoya qiladi."],
- ["Ta'mir ustuvorligi","Avval hayot xavfi, keyin issiqlik va sanitariya, eng oxirida ko'rinish. Bir so'mga eng ko'p bola qamrab olinadigan yechimni tanlang."]],
- q:[["Ta'lim sifatiga eng kuchli ta'sir qiluvchi omil?",["Dars soatlari soni","O'qituvchi sifati","Bino rangi","Imtihon qiyinligi"],1],
-    ["Hokimlik o'qituvchilarni dars vaqtida xatlovga so'rasa?",["Rozi bo'laman","Rad etib, boshqa yechim taklif qilaman","Faqat yosh o'qituvchilarni beraman","Javob bermayman"],1],
-    ["Qaysi maktab birinchi ta'mirlanadi?",["Fasadi ko'chgan","Sport zali eski","Tomida qulash xavfi bor","Bo'yog'i oqargan"],2]]}
+note:"Bu o'yin. Odamlar, maktablar va voqealar to'qima.",
+tasks:[]
 });
