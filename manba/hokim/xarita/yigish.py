@@ -14,7 +14,9 @@ MAN = [("ypx", "ypx", "yur"), ("ypxf", "g_ypxf", "tur"), ("man", "man_rig", None
 KLIN = [("dok", "r_dok", "tel"), ("dokf", "r_dokf", "otgap"), ("ham", "r_ham", "bosh"), ("tez", "r_tez", "turt"), ("hom", "r_hom", "yiqil")]
 # the school's people: two teachers and six pupils
 MAKT = [("oqi", "r_oqi", "ochiq"), ("oqif", "r_oqif", "jonli"), ("ob1", "r_ob1", "uyqu"), ("ob2", "r_ob2", "itar"), ("ob3", "r_ob3", "yugur"), ("qz1", "r_qz1", "qarsak"), ("qz2", "r_qz2", "salom"), ("qz3", "r_qz3", "suhbat")]
-OWN = {"shifokor": KLIN, "oqituvchi": MAKT}
+# umumiy kattalar: bir nechta kasb o'yini ishlatadi (assets/kasb, kasb-odam.js)
+KASB = [("ota", "r_ota", "kotar"), ("ayol", "r_ayol", "ochiqo")]
+OWN = {"shifokor": KLIN, "oqituvchi": MAKT, "kasb": KASB}
 WALK, SIT, ONCE = ("yur", "yurf", "tez", "turt", "yugur"), ("otir", "otgap"), ("yiqil", "itar")
 def delta(a, k):
     d = a.astype(np.int64).copy(); d[k:] -= a[:-k].astype(np.int64); return d.astype(a.dtype)

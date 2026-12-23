@@ -1,4 +1,4 @@
-// O'qituvchi o'yini: dist/oqituvchi.js (window.OqituvchiGame), xonasi, hovlisi va odamlari: oqituvchi-xona.js, oqituvchi-hovli.js, oqituvchi-odam.js. Shahar odamlari va uy (shahar-odam.js, shahar-uy.js) umumiy, build-shahar.mjs yig'adi.
+// O'qituvchi o'yini: dist/oqituvchi.js (window.OqituvchiGame), xonasi, hovlisi va odamlari: oqituvchi-xona.js, oqituvchi-hovli.js, oqituvchi-odam.js; kasb-odam.js: boshqa kasblar bilan umumiy kattalar. Shahar odamlari va uy (shahar-odam.js, shahar-uy.js) umumiy, build-shahar.mjs yig'adi.
 // Bizning matnlardagi ' belgisi ʻ va ʼ ga aylanadi. --faqat: faqat oqituvchi.js, --ochiq: siqilmagan.
 import * as esbuild from "esbuild";
 import fs from "fs";
@@ -15,5 +15,6 @@ if (!process.argv.includes("--faqat")) {
   put("oqituvchi-xona", "ShMaktab", { ...pics("klinika", ["pol", "shift", "yog", "eshik", "tashqi"]), ...pics("maktab", ["parket", "kitob", "yorug"]), ficus: img("shahar/u_ficus.webp"), uchlar: b64("maktab/yorug.bin") });
   if (fs.existsSync("assets/maktab/hyorug.bin")) put("oqituvchi-hovli", "ShHovli", { ...pics("shahar", ["daraxt_s", "buta", "yolak", "asfalt", "maysa", "osmon_s"]), yorug: img("maktab/hyorug.webp"), uchlar: b64("maktab/hyorug.bin") });
   if (fs.existsSync("assets/maktab/oqituvchi.bin")) put("oqituvchi-odam", "ShOqituvchi", { bin: b64("maktab/oqituvchi.bin"), ...pics("maktab", ["oqi", "oqif", "ob1", "ob2", "ob3", "qz1", "qz2", "qz3"], "o_") });
+  put("kasb-odam", "ShKasb", { bin: b64("kasb/kasb.bin"), ...pics("kasb", ["ota", "ayol"], "o_") });
   if (!fs.existsSync("dist/shahar-odam.js") || !fs.existsSync("dist/shahar-uy.js")) await import("./build-shahar.mjs");
 }

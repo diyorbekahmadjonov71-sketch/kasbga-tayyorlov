@@ -15,7 +15,7 @@ with sync_playwright() as p:
     g.evaluate(SIM); want = [x for x in E("VAZIYAT", "").split(",") if x]; days = g.evaluate("()=>window[BOT_G].C.DAYS.map(d=>d.ev)"); allp = []
     if E("AYOL"): g.evaluate("()=>{window[BOT_G].S.ayol=true;if(window[BOT_G].me){window[BOT_G].me.remove();window[BOT_G].me=null}}")
     def rasm(n):
-        g.evaluate("()=>SIM(1.6)"); r = g.evaluate("()=>{const G=window[BOT_G];G.mute=false;const r=G.snap();G.mute=true;return [r.calls,Math.round(r.triangles/1000)]}"); f = f"{P}/{n}.jpg"; g.screenshot(path=f, type="jpeg", quality=88); allp.append(f); print(n, r, g.evaluate(KENG), flush=True)
+        g.evaluate("()=>SIM(1.6)"); r = g.evaluate("()=>{const G=window[BOT_G];G.mute=false;if(G.home){G.homeShot();const r=G.renderer.info.render;G.mute=true;return [r.calls,Math.round(r.triangles/1000)]}const r=G.snap();G.mute=true;return [r.calls,Math.round(r.triangles/1000)]}"); f = f"{P}/{n}.jpg"; g.screenshot(path=f, type="jpeg", quality=88); allp.append(f); print(n, r, g.evaluate(KENG), flush=True)
     def play(js, name, lim=260):
         g.evaluate(js); g.evaluate("y=>{const G=window[BOT_G];G.mute=true;G.turbo=6;BOT.start({rasm:true,yaxshi:y,tez:true})}", float(E("YAXSHI", "1"))); t = time.time(); last = t; k = 0
         while time.time() - t < lim:
