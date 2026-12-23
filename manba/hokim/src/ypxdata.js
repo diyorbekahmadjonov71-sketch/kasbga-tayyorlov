@@ -11,6 +11,8 @@
 //  Road deaths: 1 569 in January-September 2026 (gazeta.uz, 1.12.2026). Causes in January-March 2026 (gazeta.uz, 13.04.2026).
 //  Bribe refused in Navoiy, reward of 30 BHM (12 360 000 so'm) (zamin.uz, 30.05.2026).
 //  Senate approved tougher penalties on 27.11.2026; not in force in the game (gazeta.uz, 1.12.2026).
+import { AREAS, CALL_AT, CRASH2, CASES2, WEEK2, WEEK3 } from "./ypxdata2.js";
+export { AREAS };
 
 export const BHM = 440000;
 export const FINES = {
@@ -35,7 +37,7 @@ export const METERS = [
   ["h", ["Halollik", "Честность", "Integrity"]]
 ];
 
-// ---------- the week: every day is a list of calls ----------
+// ---------- the week: every day is a list of calls (the first week; ypxdata2.js has the second and third) ----------
 export const DAYS = [
   { n: ["Dushanba", "Понедельник", "Monday"], h: 8, light: "day", calls: ["school", "phone", "belt", "birth"],
     note: ["Ertalabki tig'iz payt. Maktab oldida bolalar ko'p, haydovchilar shoshadi.", "Утренний час пик. У школы много детей, водители спешат.", "Morning rush hour. Many children near the school, and drivers are in a hurry."] },
@@ -173,6 +175,7 @@ export const CASES = {
       { t: ["Videoni o'chirtirib, qo'yib yuboraman", "Заставлю удалить видео и отпущу", "Make him delete the video and let him go"], d: { i: -6, x: -12, q: -14 }, r: ["Dalil yo'qoldi, poygachi esa ertasi kuni yana chiqdi.", "Доказательство пропало, а гонщик на следующий день выехал снова.", "The evidence was gone, and he was racing again the next day."] }
     ] }
 };
+Object.assign(CASES, CASES2);
 
 // ---------- scenes without a stop ----------
 export const FATHER = {
@@ -210,6 +213,7 @@ export const CRASH = {
     photo: ["Izlar yo'qoldi: mashinalar surilishidan oldin suratga olish kerak edi.", "Следы пропали: фотографировать нужно до перемещения машин.", "The traces are gone: take photos before moving the cars."]
   }
 };
+Object.assign(CRASH, CRASH2);
 
 export const UI = {
   title: ["YPX inspektori", "Инспектор ДПС (YPX)", "Road patrol inspector (YPX)"],
@@ -259,6 +263,8 @@ export const UI = {
   source: ["Manbalar", "Источники", "Sources"], kmh: ["km/soat", "км/ч", "km/h"], som: ["so'm", "сум", "soums"], nav: { s: ["to'g'riga", "прямо", "straight on"], r: ["o'ngga", "направо", "right"], l: ["chapga", "налево", "left"], e: ["manzil", "место", "destination"], u: ["orqaga buriling", "разворот", "make a U-turn"], a: ["m dan keyin", "м, затем", "m, then"] },
   post: ["YPX posti", "Пост YPX", "YPX post"], you: ["Siz", "Вы", "You"], duty: ["Navbatchi", "Дежурный", "Duty officer"]
 };
+UI.callAt = CALL_AT;
+export const WEEKS = [DAYS, WEEK2, WEEK3];
 
 export const RULES = [
   [["To'xtatish asosi", "Основание остановки", "Grounds to stop"], ["qoidabuzarlik ko'rilsa yoki asbob qayd etsa; qidiruv; YTH guvohi; maxsus tadbir; hujjatlarni tekshirish. Boshqa asosda to'xtatish mumkin emas", "нарушение видно или записано прибором; розыск; свидетель ДТП; спецмероприятие; проверка документов. По другим причинам останавливать нельзя", "a violation seen or recorded; a wanted car; a crash witness; a special operation; a document check. No other reason is allowed"]],
@@ -267,6 +273,6 @@ export const RULES = [
   [["Mastlik", "Опьянение", "Drunkenness"], ["alkotester bodikamera ostida; rozi bo'lmasa, tibbiy ko'rik", "алкотестер под запись; при несогласии — медосвидетельствование", "breath test on camera; if disputed, a medical test"]],
   [["Nima uchun", "Зачем", "Why it matters"], ["2026-yilning 9 oyida yo'llarda 1 569 kishi halok bo'lgan. I chorakdagi YTHlarning 32,9 foiziga tezlik, 22,4 foiziga svetofor, 13,6 foiziga piyodaga yo'l bermaslik sabab bo'lgan", "за 9 месяцев 2026 года на дорогах погибли 1 569 человек. В I квартале причиной 32,9% ДТП была скорость, 22,4% — светофор, 13,6% — непропуск пешехода", "1,569 people died on the roads in the first nine months of 2026. In the first quarter 32.9% of crashes were caused by speed, 22.4% by ignoring lights and 13.6% by not giving way to pedestrians"]]
 ];
-export const SOURCES = ["Bazaviy hisoblash miqdori va jarimalar: PF-115 (23.06.2026), osonprava.uz, avtoelon.uz (2026). Mast holda boshqarish va tekshiruvdan bosh tortish: MJtK 131 va 136-moddalar, lex.uz. To'xtash talabini bajarmaslik: MJtK 194-modda, gazeta.uz (22.02.2025). Huquqsiz va hujjatsiz haydash: advice.uz. Inspektorning majburiyatlari: Vazirlar Mahkamasining 975-son qarori (1.12.2018), advice.uz. Alkotester: kun.uz. YTH statistikasi: gazeta.uz (13.04.2026 va 1.12.2026). Navoiydagi voqealar: zamin.uz (30.05.2026), daryo.uz (22.04.2026). Senat 2026-yil 27-noyabrda jazolarni kuchaytiruvchi qonunni ma'qullagan: o'yinda undan oldingi miqdorlar. Ko'chalar va binolarning joyi: © OpenStreetMap contributors (ODbL). Binolarning ko'rinishi va chiroqlarning vaqti taxminiy; odamlar, vaziyatlar, do'kon yozuvlari va YPX posti to'qima; ball va vaqtlar o'yin uchun.",
-  "БРВ и штрафы: УП-115 (23.06.2026), osonprava.uz, avtoelon.uz (2026). Вождение в нетрезвом виде и отказ от проверки: ст. 131 и 136 КоАО, lex.uz. Невыполнение требования остановиться: ст. 194 КоАО, gazeta.uz (22.02.2025). Езда без права и без документов: advice.uz. Обязанности инспектора: постановление Кабинета Министров № 975 (1.12.2018), advice.uz. Алкотестер: kun.uz. Статистика ДТП: gazeta.uz (13.04.2026 и 1.12.2026). События в Навои: zamin.uz (30.05.2026), daryo.uz (22.04.2026). 27 ноября 2026 года Сенат одобрил закон об ужесточении наказаний: в игре суммы до него. Улицы и расположение зданий: © OpenStreetMap contributors (ODbL). Вид зданий и время светофоров приблизительные; люди, ситуации, вывески и пост вымышлены; баллы и время условные.",
-  "Base unit (BHM) and fines: decree PF-115 (23.06.2026), osonprava.uz, avtoelon.uz (2026). Drunk driving and refusing the test: articles 131 and 136 of the Administrative Code, lex.uz. Refusing to stop: article 194, gazeta.uz (22.02.2025). Driving without a right or papers: advice.uz. Inspector's duties: Cabinet of Ministers decree 975 (1.12.2018), advice.uz. Breath test: kun.uz. Crash statistics: gazeta.uz (13.04.2026 and 1.12.2026). Events in Navoiy: zamin.uz (30.05.2026), daryo.uz (22.04.2026). On 27 November 2026 the Senate approved tougher penalties: the game uses the amounts before that law. Streets and building positions: © OpenStreetMap contributors (ODbL). The look of the buildings and the timing of the lights are approximate; people, situations, shop signs and the patrol post are invented; points and times are for the game only."];
+export const SOURCES = ["Bazaviy hisoblash miqdori va jarimalar: PF-115 (23.06.2026), osonprava.uz, avtoelon.uz (2026). Mast holda boshqarish va tekshiruvdan bosh tortish: MJtK 131 va 136-moddalar, lex.uz. To'xtash talabini bajarmaslik: MJtK 194-modda, gazeta.uz (22.02.2025). Huquqsiz va hujjatsiz haydash: advice.uz. Inspektorning majburiyatlari: Vazirlar Mahkamasining 975-son qarori (1.12.2018), advice.uz. Diplomatik daxlsizlik: Diplomatik munosabatlar to'g'risidagi Vena konvensiyasi (1961), 31-modda. Alkotester: kun.uz. YTH statistikasi: gazeta.uz (13.04.2026 va 1.12.2026). Navoiydagi voqealar: zamin.uz (30.05.2026), daryo.uz (22.04.2026). Senat 2026-yil 27-noyabrda jazolarni kuchaytiruvchi qonunni ma'qullagan: o'yinda undan oldingi miqdorlar. Ko'chalar va binolarning joyi: © OpenStreetMap contributors (ODbL). Binolarning ko'rinishi va chiroqlarning vaqti taxminiy; odamlar, vaziyatlar, do'kon yozuvlari va YPX posti to'qima; ball va vaqtlar o'yin uchun.",
+  "БРВ и штрафы: УП-115 (23.06.2026), osonprava.uz, avtoelon.uz (2026). Вождение в нетрезвом виде и отказ от проверки: ст. 131 и 136 КоАО, lex.uz. Невыполнение требования остановиться: ст. 194 КоАО, gazeta.uz (22.02.2025). Езда без права и без документов: advice.uz. Обязанности инспектора: постановление Кабинета Министров № 975 (1.12.2018), advice.uz. Дипломатический иммунитет: Венская конвенция о дипломатических сношениях (1961), ст. 31. Алкотестер: kun.uz. Статистика ДТП: gazeta.uz (13.04.2026 и 1.12.2026). События в Навои: zamin.uz (30.05.2026), daryo.uz (22.04.2026). 27 ноября 2026 года Сенат одобрил закон об ужесточении наказаний: в игре суммы до него. Улицы и расположение зданий: © OpenStreetMap contributors (ODbL). Вид зданий и время светофоров приблизительные; люди, ситуации, вывески и пост вымышлены; баллы и время условные.",
+  "Base unit (BHM) and fines: decree PF-115 (23.06.2026), osonprava.uz, avtoelon.uz (2026). Drunk driving and refusing the test: articles 131 and 136 of the Administrative Code, lex.uz. Refusing to stop: article 194, gazeta.uz (22.02.2025). Driving without a right or papers: advice.uz. Inspector's duties: Cabinet of Ministers decree 975 (1.12.2018), advice.uz. Diplomatic immunity: Vienna Convention on Diplomatic Relations (1961), article 31. Breath test: kun.uz. Crash statistics: gazeta.uz (13.04.2026 and 1.12.2026). Events in Navoiy: zamin.uz (30.05.2026), daryo.uz (22.04.2026). On 27 November 2026 the Senate approved tougher penalties: the game uses the amounts before that law. Streets and building positions: © OpenStreetMap contributors (ODbL). The look of the buildings and the timing of the lights are approximate; people, situations, shop signs and the patrol post are invented; points and times are for the game only."];
