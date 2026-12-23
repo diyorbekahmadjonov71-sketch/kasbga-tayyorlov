@@ -1,5 +1,6 @@
 // MyNextJob: kasb tanlash aylanasi uchun har kasbning o'yin turi va «O'yinda nimalarni o'rganasiz».
 // Kasb egasining rasmi kasb/<id>.webp (manba: rasm/<id>.webp, manba/hokim/ichki/kasbrasm.py chizadi).
+// Kasb 3D o'yinga o'tsa (engine.js dagi UCH3D), «5 ta topshiriq» o'rniga o'zi «3D o'yin · 5 kunlik ish haftasi» chiqadi.
 // Yangi kasb qo'shilsa, shu yerga ham qator qo'shing; qatori yo'q kasb aylanada eski multfilm portreti bilan chiqadi.
 window.MNJ = {
 hokim:{fy:0.206, fmt:"3D o'yin · 5 yillik karyera", learn:[
@@ -27,9 +28,9 @@ chegarachi:{fy:0.194, fmt:"3D o'yin · 5 yillik karyera", learn:[
  "Soxta hujjat, yolg'iz voyaga yetmagan yo'lovchi va odam savdosi belgilarini sezish",
  "Pora taklifini rad etib qayd etish, halol yo'lovchini asossiz ushlamaslik"]},
 soliq:{fy:0.184, fmt:"5 ta topshiriq: hujjat va qaror", learn:[
- "Aylanmadan olinadigan soliqni hisoblash va kassani deklaratsiya bilan solishtirish",
- "QQS hisob-fakturalarini tekshirish va tekshiruvni xavf darajasiga qarab rejalash",
- "«Konsalting» yoki «homiylik» ko'rinishidagi porani tanish"]},
+ "Kassa va cheklarni hisobot bilan solishtirib, yashirilgan tushumni topish",
+ "Tekshiruvni xavf darajasiga qarab rejalash: kuch eng xavfli korxonalarga, halol tadbirkorga ortiqcha tekshiruv yo'q",
+ "«Sovg'a», «konsalting» yoki «homiylik» ko'rinishidagi porani tanish va rad etish"]},
 bank:{fy:0.241, fmt:"5 ta topshiriq: hujjat va qaror", learn:[
  "Mijozning qarz yukini hisoblash: oylik to'lovlar daromadning qancha qismi",
  "Daromad va garovni mustaqil manbadan tekshirish",

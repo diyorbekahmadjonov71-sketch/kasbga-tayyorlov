@@ -998,6 +998,7 @@ tasks:[]
 
 // MyNextJob: kasb tanlash aylanasi uchun har kasbning oʻyin turi va «Oʻyinda nimalarni oʻrganasiz».
 // Kasb egasining rasmi kasb/<id>.webp (manba: rasm/<id>.webp, manba/hokim/ichki/kasbrasm.py chizadi).
+// Kasb 3D oʻyinga oʻtsa (engine.js dagi UCH3D), «5 ta topshiriq» oʻrniga oʻzi «3D oʻyin · 5 kunlik ish haftasi» chiqadi.
 // Yangi kasb qoʻshilsa, shu yerga ham qator qoʻshing; qatori yoʻq kasb aylanada eski multfilm portreti bilan chiqadi.
 window.MNJ = {
 hokim:{fy:0.206, fmt:"3D oʻyin · 5 yillik karyera", learn:[
@@ -1025,9 +1026,9 @@ chegarachi:{fy:0.194, fmt:"3D oʻyin · 5 yillik karyera", learn:[
  "Soxta hujjat, yolgʻiz voyaga yetmagan yoʻlovchi va odam savdosi belgilarini sezish",
  "Pora taklifini rad etib qayd etish, halol yoʻlovchini asossiz ushlamaslik"]},
 soliq:{fy:0.184, fmt:"5 ta topshiriq: hujjat va qaror", learn:[
- "Aylanmadan olinadigan soliqni hisoblash va kassani deklaratsiya bilan solishtirish",
- "QQS hisob-fakturalarini tekshirish va tekshiruvni xavf darajasiga qarab rejalash",
- "«Konsalting» yoki «homiylik» koʻrinishidagi porani tanish"]},
+ "Kassa va cheklarni hisobot bilan solishtirib, yashirilgan tushumni topish",
+ "Tekshiruvni xavf darajasiga qarab rejalash: kuch eng xavfli korxonalarga, halol tadbirkorga ortiqcha tekshiruv yoʻq",
+ "«Sovgʻa», «konsalting» yoki «homiylik» koʻrinishidagi porani tanish va rad etish"]},
 bank:{fy:0.241, fmt:"5 ta topshiriq: hujjat va qaror", learn:[
  "Mijozning qarz yukini hisoblash: oylik toʻlovlar daromadning qancha qismi",
  "Daromad va garovni mustaqil manbadan tekshirish",
@@ -1692,8 +1693,9 @@ function vHome(){
 }
 function ringInfo(p){
  const m = MJ(p.id) || {}, b = G.best[p.id];
+ const f = m.fmt && !/^3D/.test(m.fmt) && typeof UCH3D !== "undefined" && UCH3D[p.id] ? "3D oʻyin · 5 kunlik ish haftasi" : m.fmt;
  const pay = p.salT ? p.salT : `${(p.salL || "Oylik maosh")}: ${fmt(p.sal)} soʻm`;
- return `${m.fmt ? `<p class="mnj-fmt">${m.fmt}</p>` : ""}<h2>${p.n}</h2>
+ return `${f ? `<p class="mnj-fmt">${f}</p>` : ""}<h2>${p.n}</h2>
  <div class="mnj-act"><button class="btn pri" data-a="pick" data-v="${p.id}">Oʻynash</button>${b ? `<span>${stars(b.st)}</span>` : ""}${G.cert[p.id] ? `<span class="cbadge" style="position:static">Sertifikat</span>` : ""}</div>
  <p class="mnj-job">${p.job}</p>
  ${m.learn ? `<h3>Oʻyinda nimalarni oʻrganasiz</h3><ul class="mnj-learn">${m.learn.map(l => `<li>${l}</li>`).join("")}</ul>` : ""}

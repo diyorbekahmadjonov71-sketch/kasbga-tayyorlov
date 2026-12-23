@@ -118,8 +118,9 @@ function vHome(){
 }
 function ringInfo(p){
  const m = MJ(p.id) || {}, b = G.best[p.id];
+ const f = m.fmt && !/^3D/.test(m.fmt) && typeof UCH3D !== "undefined" && UCH3D[p.id] ? "3D o'yin · 5 kunlik ish haftasi" : m.fmt;
  const pay = p.salT ? p.salT : `${(p.salL || "Oylik maosh")}: ${fmt(p.sal)} so'm`;
- return `${m.fmt ? `<p class="mnj-fmt">${m.fmt}</p>` : ""}<h2>${p.n}</h2>
+ return `${f ? `<p class="mnj-fmt">${f}</p>` : ""}<h2>${p.n}</h2>
  <div class="mnj-act"><button class="btn pri" data-a="pick" data-v="${p.id}">O'ynash</button>${b ? `<span>${stars(b.st)}</span>` : ""}${G.cert[p.id] ? `<span class="cbadge" style="position:static">Sertifikat</span>` : ""}</div>
  <p class="mnj-job">${p.job}</p>
  ${m.learn ? `<h3>O'yinda nimalarni o'rganasiz</h3><ul class="mnj-learn">${m.learn.map(l => `<li>${l}</li>`).join("")}</ul>` : ""}
