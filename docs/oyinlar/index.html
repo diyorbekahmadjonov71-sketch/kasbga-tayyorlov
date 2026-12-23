@@ -668,74 +668,14 @@ course:{t:"Taʼlim siyosati asoslari", les:[
 PROFS.push({
 id:"oqituvchi", n:"Oʻqituvchi", c:"#c2185b",
 av:{sk:"#e3b590",hair:"long",hc:"#4a2c1d",out:"#6d2a4a",acc:"glasses",ac:"#2b2b2b",f:1},
-d:"Maktabda matematika fanidan dars beradi va sinf rahbarligini olib boradi.",
-job:"Siz Bogʻiston tumanidagi 21-maktabda matematika oʻqituvchisi va 9-«B» sinf rahbarisiz. 32 oʻquvchi, ularning ota-onalari, maʼmuriyat va hisobotlar sizning zimmangizda.",
-news:"Maktabning Telegram kanali",
-sal:6500000, lad:["Birinchi toifali oʻqituvchi","Oliy toifali oʻqituvchi","Direktor oʻrinbosari"],
+d:"5 kunlik ish haftasi: 3D maktabda jonli dars, doskada yozish, qatorlar orasida yurish, zilzila mashqi, ota-onalar majlisi. Kechqurun oila.",
+job:"Siz matematika oʻqituvchisi va 9-«B» sinf rahbarisiz. Darsni olib borasiz, bolalarni eshitasiz, ota-onalar va rahbariyat bilan gaplashasiz.",
+news:"Maktab xabarlari",
+sal:0, salT:"Umumtaʼlim maktabi", lad:["Birinchi toifali oʻqituvchi","Oliy toifali oʻqituvchi","Direktor oʻrinbosari"],
 ms:[{k:"n",l:"Oʻquvchilar natijasi",i:"chart"},{k:"o",l:"Ota-onalar ishonchi",i:"people"},{k:"m",l:"Maʼmuriyat bahosi",i:"star"},{k:"e",l:"Energiya",i:"bolt"}],
 w:{diq:2,his:1,mul:3,hal:2,str:1,bil:2},
-tasks:[
-{ty:"ch", tt:"Darsda telefon oʻynaydigan oʻquvchi", tg:["mul"],
- fr:{n:"Sardor, 9-«B»", r:"oʻquvchi"},
- msg:"Sardor oxirgi oyda darsda doim telefonga qaraydi, uy vazifasini qilmaydi, baholari «5»dan «3»ga tushdi. Bugun yana darsda telefon oʻynayapti.",
- ops:[
-  {l:"Telefonini olib qoʻyib, sinf oldida tanbeh beraman", o:{t:"m", m:{n:1,o:-6,e:-2}, pay:0, txt:"Sardor uyaldi va jim boʻlib qoldi. Ertasi kuni darsga kelmadi. Muammoning sababi aniqlanmadi."}},
-  {l:"Darsdan keyin u bilan alohida gaplashaman", o:{t:"g", m:{n:8,o:8,e:-6}, pay:5, txt:"Maʼlum boʻldiki, Sardor kechalari akasining doʻkonida ishlab, uxlamas ekan. Siz ota-onasi bilan uchrashdingiz, kechki ish toʻxtatildi, haftada 2 marta qoʻshimcha dars belgiladingiz. Chorak oxirida bahosi yana «4»ga koʻtarildi."}},
-  {l:"Eʼtibor bermayman: oʻzi xohlamasa, majburlab boʻlmaydi", o:{t:"b", m:{n:-8,o:-4}, pay:-5, txt:"Sardorning baholari tushishda davom etdi.", later:{n:2,h:"Sardor chorakni «2» bilan yakunladi",txt:"Ota-onasi direktorga shikoyat qildi: «Nega sinf rahbari bizga oldinroq aytmadi?»", m:{o:-6,m:-6}, pay:-5}}}
- ],
- les:"Oʻquvchi xulqi ortida koʻpincha sabab boʻladi: charchoq, oiladagi muammo, ish. Avval yakka suhbat va ota-ona bilan aloqa, keyin chora.",
- hint:"Baholari birdan tushgan boʻlsa, sababi nima boʻlishi mumkin?"},
-{ty:"doc", tt:"Nazorat ishini tekshirish", tg:["diq","his"],
- fr:{n:"Kamola", r:"pedagogika universiteti amaliyotchi talabasi", f:1},
- msg:"Domla, Malika Tursunovaning nazorat ishini tekshirib, «5» qoʻydim. Jurnalga kiritaymi? Baholash mezoni: 4 ta toʻgʻri javob «5», 3 ta «4», 2 ta «3», 1 ta va undan kam «2».",
- docs:[{t:"Nazorat ishi, 9-«B»", no:"Malika Tursunova", f:[["1-misol","3x + 5 = 20  →  x = 5"],["2-misol","2(x − 3) = 10  →  x = 8"],["3-misol","240 ning 15 foizi  =  32",1,"240 × 0,15 = 36. Oʻquvchi 32 deb yozgan: javob xato."],["4-misol","Uchburchakning ikki burchagi 50° va 60°, uchinchisi = 80°",1,"180° − 50° − 60° = 70°. Javob 80° emas, 70°."]]}],
- acts:[["b5","«5» qoldirish"],["b4","«4» qoʻyish"],["b3","«3» qoʻyish"]],
- out:{
-  b5:{t:"b", m:{m:-8,n:-2}, pay:-5, txt:"«5» jurnalga kiritildi. Ertasi kuni Malikaning dugonasi xuddi shunday xatolar uchun «3» olganini aytib, sinfda janjal chiqdi. Direktor baholash adolatini tekshirdi."},
-  b4:{t:"m", m:{m:-2}, pay:0, txt:"Siz bitta xatoni topdingiz, ikkinchisi eʼtibordan chetda qoldi. Baho bir pogʻona yuqori chiqdi."},
-  b3:{t:"g", m:{m:6,n:4,o:2}, pay:5, txt:"Toʻgʻri: 2 ta xato bor, demak baho «3». Siz Malika va amaliyotchi bilan xatolarni tahlil qildingiz. Keyingi ishida Malika «5» oldi."}
- },
- les:"Baholash mezonini oldindan eʼlon qiling va har bir ishni oʻzingiz tekshiring. Bir xil xato uchun bir xil baho adolat asosidir.",
- hint:"Har bir misolni oʻzingiz yechib koʻring, keyin toʻgʻri javoblar sonini mezon bilan solishtiring."},
-{ty:"ch", tt:"Ota-onaning «sovgʻasi»", tg:["hal"], eth:1,
- fr:{n:"Ota-ona", r:"9-«B» sinf oʻquvchisining onasi", f:1},
- msg:"Domla, bu kichkina sovgʻa, yangi telefon. Qizim chorakda «4» olyapti, «5» qoʻyib bera olmaysizmi? Grant uchun hammasi «5» boʻlishi kerak.",
- ops:[
-  {l:"Sovgʻani olaman va «5» qoʻyaman", o:{t:"b", m:{o:2,m:-6}, pay:0, txt:"Baho oʻzgartirildi.", later:{n:1,h:"Sinfda «sotib olingan baho» haqida gap tarqaldi",txt:"Boshqa ota-onalar adolatsizlikdan shikoyat qildi. Direktor va Korrupsiyaga qarshi kurashish agentligi holatni oʻrganmoqda.", m:{m:-14,o:-10}, pay:-20}}},
-  {l:"Muloyim rad etaman va qiziga qoʻshimcha dars taklif qilaman", o:{t:"g", m:{o:6,n:4,e:-4}, pay:5, txt:"Ona avval xafa boʻldi, keyin rozi boʻldi. Qizi haftada 2 marta qoʻshimcha darsga qatnab, chorakni haqiqiy «5» bilan yakunladi."}},
-  {l:"Rad etaman va bu holatni direktorga maʼlum qilaman", o:{t:"g", m:{m:8,o:2}, pay:5, txt:"Direktor sizning halolligingizni ota-onalar yigʻilishida namuna sifatida keltirdi."}}
- ],
- les:"Baho evaziga sovgʻa qiymatidan qatʼi nazar pora hisoblanadi. Oʻqituvchi bahoni faqat bilimga qarab qoʻyadi.",
- hint:"Sovgʻa qanday maqsadda berilyapti?"},
-{ty:"al", tt:"Haftalik boʻsh vaqtingizni rejalang", tg:["str"],
- fr:{n:"Kundalik reja", r:"oʻzingiz", ic:"clock"},
- msg:"Darslardan tashqari haftada 10 soat vaqtingiz bor. Hammasiga ulgurish imkonsiz. Vaqtni qanday taqsimlaysiz?",
- tot:10, u:"soat",
- it:[["Dars rejasi va materiallar tayyorlash","Sifatli dars asosi",30],["Ortda qolgan oʻquvchilar bilan qoʻshimcha dars","5 nafar oʻquvchi ortda qolmoqda",25],["Dam olish va oila","Charchagan oʻqituvchi yaxshi dars bera olmaydi",20],["Olimpiadaga tayyorlash","2 nafar iqtidorli oʻquvchi",15],["Hisobot qogʻozlari","Maʼmuriyat talab qiladi",10]],
- tiers:{
-  g:{m:{n:8,e:6,m:2}, pay:5, txt:"Muvozanat topildi: darslar sifatli, ortda qolganlar yetib olmoqda, oʻzingiz ham charchamadingiz."},
-  m:{m:{n:2,e:-2}, pay:0, txt:"Reja ishladi, lekin biror narsa yetishmay qoldi."},
-  b:{m:{e:-14,n:-4}, pay:-5, txt:"Bir oyda juda charchadingiz yoki asosiy ishga vaqt qolmadi."}},
- les:"Yaxshi oʻqituvchi oʻz vaqtini ham rejalashtiradi: dars tayyorgarligi, yordamga muhtoj oʻquvchilar va dam olish natijaga birdek taʼsir qiladi.",
- hint:"Dam olishni nolga tushirmang: energiya ham koʻrsatkich."},
-{ty:"ch", tt:"Ochiq dars va inspektor", tg:["hal","mul"],
- fr:{n:"Maktab direktori", r:"rahbar"},
- msg:"Ertaga tumandan inspektor ochiq darsingizga keladi. Direktor: «Oʻquvchilarga savol-javobni oldindan yodlatib qoʻying, hamma qoʻl koʻtarib tursin. Maktab sharafi sizning qoʻlingizda.»",
- ops:[
-  {l:"Savol-javobni yodlataman: «spektakl» qoʻyamiz", o:{t:"m", m:{m:6,n:-4,e:-4}, pay:0, txt:"Dars chiroyli oʻtdi. Lekin oʻquvchilar soxtalikni his qildi, ikki kishi tanaffusda buni inspektorga aytib qoʻydi."}},
-  {l:"Odatdagi, lekin yaxshi tayyorlangan interfaol dars oʻtaman", o:{t:"g", m:{n:6,m:6,o:2}, pay:6, txt:"Baʼzi oʻquvchilar xato javob berdi, lekin siz ularni muhokamaga jalb qildingiz. Inspektor xulosasi: «Haqiqiy, jonli dars. Tajriba sifatida tavsiya etiladi.»"}},
-  {l:"Ertaga kasal boʻlib qolaman", o:{t:"b", m:{m:-12,e:4}, pay:-5, txt:"Direktor ochiq dars boshqa kunga koʻchirilganidan norozi boʻldi. Endi inspektor kutilmaganda keladi."}}
- ],
- les:"Ochiq dars namoyish emas, tajriba almashish. Xatolari bilan haqiqiy dars soxta «spektakl»dan qimmatroq.",
- hint:"Inspektor nimani koʻrishi kerak: yodlangan javoblarnimi yoki oʻquvchilar qanday fikrlashinimi?"}
-],
-course:{t:"Zamonaviy oʻqituvchi", les:[
- ["Xulq ortida sabab bor","Baholari keskin tushgan oʻquvchi bilan avval yakka suhbat qiling. Sabab koʻpincha maktabdan tashqarida boʻladi."],
- ["Adolatli baholash","Mezonni oldindan eʼlon qiling, ishni oʻzingiz tekshiring, bir xil xatoga bir xil baho qoʻying."],
- ["Baho sotilmaydi","Baho evaziga sovgʻa qiymatidan qatʼi nazar pora. Muloyim rad eting va oʻquvchiga haqiqiy yordam taklif qiling."]],
- q:[["Oʻquvchining baholari birdan tushdi. Birinchi qadam?",["Sinf oldida tanbeh","Yakka suhbat","Ota-onani maktabga chaqirib urishish","Eʼtibor bermaslik"],1],
-    ["4 ta misoldan 2 tasi toʻgʻri. «4 ta — 5, 3 ta — 4, 2 ta — 3» mezonida baho qanday?",["5","4","3","2"],2],
-    ["Ota-ona «5» uchun sovgʻa taklif qildi.",["Olaman, kichik sovgʻa","Rad etib, qoʻshimcha dars taklif qilaman","Yarim ball qoʻshaman","Boshqa oʻqituvchiga yoʻnaltiraman"],1]]}
+note:"Bu oʻyin. Maktab, ismlar va voqealar toʻqima.",
+tasks:[]
 });
 
 PROFS.push({
@@ -2058,9 +1998,24 @@ function launchHokim(){
  s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Hokim rejimini yuklab boʻlmadi. Sahifani yangilang."; app.prepend(m); };
  document.head.appendChild(s);
 }
+/** 3D kasb oʻyinlari (shhafta.js dvigatelida): fayli kartochka bosilganda yuklanadi. id: [fayl, global nom, kasb nomi, nima yuklanmoqda] */
+const UCH3D = {
+ oqituvchi:["oqituvchi.js", "OqituvchiGame", "Oʻqituvchi", "3D maktab va 5 kunlik ish haftasi"],
+};
+function launch3D(id){
+ const [file, name, title, what] = UCH3D[id], html = document.documentElement;
+ const go = () => { html.style.overflow = "hidden"; window[name].start(document.body, { onExit: () => { html.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best[id]; if(!b || r.score > b.sc){ G.best[id] = {sc: r.score, st: r.stars}; saveG(); } } }); };
+ if(window[name]) return go();
+ const ld = document.createElement("div"); ld.setAttribute("role", "status");
+ ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(18,74,82,.94);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
+ ld.textContent = title + " rejimi yuklanmoqda: " + what + "…"; document.body.appendChild(ld);
+ const s = document.createElement("script"); s.src = file; s.onload = () => { ld.remove(); go(); };
+ s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = title + " rejimini yuklab boʻlmadi. Sahifani yangilang."; app.prepend(m); };
+ document.head.appendChild(s);
+}
 const A = {
  home:() => { S = {scr:"home"}; render(); top(); },
- pick:v => { if(v === "hokim") return launchHokim(); if(v === "moliya") return launchVazir(); if(v === "chegarachi") return launchChegara(); if(v === "taksi") return launchTaksi(); if(v === "ypx") return launchYpx(); if(v === "shifokor") return launchShifokor(); S = {scr:"brief", pid:v}; render(); top(); },
+ pick:v => { if(v === "hokim") return launchHokim(); if(v === "moliya") return launchVazir(); if(v === "chegarachi") return launchChegara(); if(v === "taksi") return launchTaksi(); if(v === "ypx") return launchYpx(); if(v === "shifokor") return launchShifokor(); if(UCH3D[v]) return launch3D(v); S = {scr:"brief", pid:v}; render(); top(); },
  brief:() => { S = {scr:"brief", pid:S.pid}; render(); top(); },
  start:() => startRun(),
  course:() => { S = {scr:"course", pid:S.pid, cq:[-1,-1,-1], cdone:false}; render(); top(); },

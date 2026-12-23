@@ -9,7 +9,7 @@ Foydalanuvchi bilan o'zbek tilida (lotin yozuvida) gaplashing.
 - `docs/` — tayyor sayt: `index.html` (Bilga platformasi), `oyinlar/` (Kasb sinovi o'yinlari). Bu yig'ilgan natija, qo'lda tahrirlanmaydi.
 - `manba/bilga/` — Bilga platformasi manbasi (`src/`, `i18n/`, `test/`, `build.py`).
 - `manba/kasb-sinovi/` — Kasb sinovi menyusi va 2D kasb sinovlari (`src.html`, `d1.js`–`d3.js`, `engine.js`, `sc.js`, `scenes.js`). `kasb-sinovi.html` shulardan yig'iladi, uni qo'lda tahrirlamang.
-- `manba/hokim/` — 3D o'yinlar: hokim, vazir, chegarachi (`build.mjs`) YPX xodimi (`build-ypx.mjs`; `src/ypx.js`, `ypxdata.js`, `ypxhome.js` va haqiqiy Toshkent shahri `src/sh*.js`; rasm va modellari `assets/shahar/`, tushuntirish `HOLAT.md` da), taksi haydovchisi (`build-taksi.mjs`; `src/taksi.js`, `taksidata.js`, Cobalt mashinasi `shtaksi.js`; shahri YPX bilan umumiy) va shifokor (`build-shifokor.mjs`; `src/shif*.js`, xonalari `shklinika.js`, `shmahalla.js`, ichki xona asbobi `shichki.js`, `shichyur.js`, `shui.js`; rasm va yorug'ligi `assets/klinika/`, `assets/mahalla/`).
+- `manba/hokim/` — 3D o'yinlar: hokim, vazir, chegarachi (`build.mjs`) YPX xodimi (`build-ypx.mjs`; `src/ypx.js`, `ypxdata.js`, `ypxhome.js` va haqiqiy Toshkent shahri `src/sh*.js`; rasm va modellari `assets/shahar/`, tushuntirish `HOLAT.md` da), taksi haydovchisi (`build-taksi.mjs`; `src/taksi.js`, `taksidata.js`, Cobalt mashinasi `shtaksi.js`; shahri YPX bilan umumiy), shifokor (`build-shifokor.mjs`; `src/shif*.js`, xonalari `shklinika.js`, `shmahalla.js`, ichki xona asbobi `shichki.js`, `shichyur.js`, `shui.js`; rasm va yorug'ligi `assets/klinika/`, `assets/mahalla/`) va o'qituvchi (`build-oqituvchi.mjs`; `src/oq*.js`, maktab va hovli `shmaktab.js`, `shmhovli.js`; `assets/maktab/`). `src/shhafta.js` — o'qituvchi va undan keyingi kasblar uchun umumiy dvigatel.
 - `server/` — Bilga serveri (yig'ilgan).
 
 ## Yig'ish va tekshirish
@@ -20,11 +20,13 @@ Foydalanuvchi bilan o'zbek tilida (lotin yozuvida) gaplashing.
 - Faqat taksi o'yini: `cd manba/hokim && npm install && node build-taksi.mjs`, keyin `cp dist/taksi.js dist/shahar-*.js ../../docs/oyinlar/`.
 - Faqat YPX o'yini: `cd manba/hokim && npm install && node build-ypx.mjs`, keyin `cp dist/ypx.js dist/shahar-*.js ../../docs/oyinlar/`.
 - Faqat shifokor o'yini: `cd manba/hokim && npm install && node build-shifokor.mjs`, keyin `cp dist/shifokor*.js ../../docs/oyinlar/`.
+- Faqat o'qituvchi o'yini: `cd manba/hokim && npm install && node build-oqituvchi.mjs`, keyin `cp dist/oqituvchi*.js dist/kasb-odam.js ../../docs/oyinlar/`.
 - Bilga testlari (Playwright, Chrome): saytni `python3 -m http.server 8766` bilan oching, so'ng `manba/bilga/test/*.py`; mantiq testlari `node manba/bilga/test/tiers-core.cjs`, server testi `node manba/bilga/test/server-test.mjs`.
 - 3D o'yinlarni sinash sahifalari `manba/hokim/test/pages/` da: ularni `manba/hokim/dist/` ga ko'chirib, o'sha yerda `python3 -m http.server 8777` ni oching.
 - Taksi o'yini testlari (`tk.html` ni `dist/` ga ko'chiring): `manba/hokim/test/tk/hafta.py` (butun hafta), `qoida.py` (yoqilg'i, haydash, kamera jarimasi), `korinish.py` (ekran rasmlari: tashqari, kabina, telefon, tun).
 - YPX testlari: `manba/hokim/test/yp/hafta.py` (butun hafta), `tugma.py` (klaviatura va telefon tugmalari), `qadam.py` (bitta sahna), `uy.py` (uydagi kechqurun), `node test/yp/harakat2.mjs 40` (harakat: to'qnashuv 0 bo'lishi kerak); batafsil `HOLAT.md` da.
 - Shifokor testlari (`sf.html` ni `dist/` ga ko'chiring): `manba/hokim/test/sf/hafta.py` (butun hafta; `YAXSHI=1|0.6|0`, `TIL`, `AYOL`), `korinish.py` (ekran rasmlari); batafsil `HOLAT.md` da.
+- O'qituvchi va `shhafta.js` dvigatelidagi keyingi kasblar testlari: `manba/hokim/test/umum/hafta.py` va `korinish.py` (`OYIN=oq`; `oq.html` ni `dist/` ga ko'chiring); batafsil `HOLAT.md` da.
 - Hokim o'yini harakati: `cd manba/hokim && node test/hokim/yol.mjs` (yo'l topish) va `python3 test/hokim/avtobus.py 14` (avtobus sayohatlari, piyodalar): hamma xato 0 bo'lishi kerak.
 
 ## Kod qoidalari
@@ -51,11 +53,11 @@ Foydalanuvchi bilan o'zbek tilida (lotin yozuvida) gaplashing.
 
 - Ishni boshlashdan oldin `git pull`.
 - 1-akkaunt: Bilga (`manba/bilga`). 2-akkaunt: o'yinlar (`manba/hokim`, `manba/kasb-sinovi`). Boshqa qismga tegish kerak bo'lsa, avval foydalanuvchi bilan kelishiladi.
-- Taksi o'yinini haqiqiy Toshkent shahriga 1-akkaunt ko'chirgan edi (foydalanuvchi qarori, 2026-12-22; 9-pull request `main` ga qo'shilgan, istisno tugadi). `shdunyo.js` dagi `car` va `patrol: false` sozlamalari YPX'ni o'zgartirmaydi. `shodam.js`, `shuy.js`, `shxona.js` ni YPX, taksi va shifokor birga ishlatadi: o'zgartirsangiz, uchalasini qayta yig'ib sinang.
+- Taksi o'yinini haqiqiy Toshkent shahriga 1-akkaunt ko'chirgan edi (foydalanuvchi qarori, 2026-12-22; 9-pull request `main` ga qo'shilgan, istisno tugadi). `shdunyo.js` dagi `car` va `patrol: false` sozlamalari YPX'ni o'zgartirmaydi. `shodam.js`, `shuy.js`, `shxona.js` ni YPX, taksi, shifokor va o'qituvchi birga ishlatadi, `shichki.js`, `shichyur.js`, `shui.js`, `ichki.css` ni esa shifokor va o'qituvchi: o'zgartirsangiz, hammasini qayta yig'ib sinang.
 - Har bir ish alohida branch'da (`bilga/...` yoki `oyin/...`), tugagach `main` ga pull request.
 - Ikkala branch ham `docs/` ni o'zgartirgan bo'lsa, birlashtirishda ziddiyat chiqadi: `main` da `./build.sh` ni qayta ishga tushirib, natijani commit qiling.
 - Muhim qaror yoki yangi qoida chiqsa, shu faylga yozing, aks holda ikkinchi akkaunt uni bilmaydi.
 
 ## Ko'rib chiqish uchun artefaktlar
 
-Claude'dagi «Bilga platformasi» va «Kasb sinovi» artefaktlari 1-akkauntga tegishli va ularni faqat shu akkaunt yangilaydi: `main` dan yig'ilgan fayllarni yuklaydi. YPX, taksi va shifokor o'yinlari uchun `oyinlar/ypx.js`, `oyinlar/taksi.js`, `oyinlar/shifokor*.js` (4 ta) bilan birga `oyinlar/shahar-*.js` fayllarining hammasi yuklanadi, aks holda o'yin ochilmaydi. Artefaktdagi `oyinlar/index.html` shriftlarni Google Fonts'dan oladi, repodagi versiya esa `docs/oyinlar/fonts/` dan; farqi faqat `<head>` dagi shrift qatorlarida.
+Claude'dagi «Bilga platformasi» va «Kasb sinovi» artefaktlari 1-akkauntga tegishli va ularni faqat shu akkaunt yangilaydi: `main` dan yig'ilgan fayllarni yuklaydi. YPX, taksi, shifokor va o'qituvchi o'yinlari uchun `oyinlar/ypx.js`, `oyinlar/taksi.js`, `oyinlar/shifokor*.js` (4 ta), `oyinlar/oqituvchi*.js` (4 ta), `oyinlar/kasb-odam.js` bilan birga `oyinlar/shahar-*.js` fayllarining hammasi yuklanadi, aks holda o'yin ochilmaydi. Artefaktdagi `oyinlar/index.html` shriftlarni Google Fonts'dan oladi, repodagi versiya esa `docs/oyinlar/fonts/` dan; farqi faqat `<head>` dagi shrift qatorlarida.

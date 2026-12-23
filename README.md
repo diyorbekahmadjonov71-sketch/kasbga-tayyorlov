@@ -7,7 +7,7 @@ Repozitoriyda ikki qism bor:
 
 ## Kasb sinovi
 
-Yoshlar uchun kasb simulyatori: o'yinchi 10 ta kasbdan birini tanlaydi, real vaziyatlarda qaror qabul qiladi va natijasini darhol ko'radi.
+Yoshlar uchun kasb simulyatori: o'yinchi 11 ta kasbdan birini tanlaydi, real vaziyatlarda qaror qabul qiladi va natijasini darhol ko'radi.
 «Tuman hokimi» kasbi — alohida 5 yillik karyera rejimi («Hokim: 5 yil»): 3D tuman, real demografik ma'lumotlar, vaqt bosimi, inqirozlar va noqonuniy buyruq bilan vijdon sinovi.
 
 ## Saytni ishga tushirish (GitHub Pages)
@@ -123,6 +123,16 @@ O'yinchi Toshkentdagi oilaviy poliklinikada ishlaydi: yo'lak, qabul xonasi, muol
 Qarorlar bemorlar sog'lig'i, ishonch, qoidalar va quvvatga ta'sir qiladi. Kun oxirida hisobot, kechqurun uyda oila bilan suhbat, hafta oxirida yulduzlar. Pul olgan shifokor ishdan chetlatiladi (birinchi marta ogohlantirish).
 
 Bemorlar, poliklinika va natijalar to'qima, o'yin tibbiy maslahat emas (boshlash va yakun oynalarida yozilgan). Raqamlar manbasi va sanasi bilan o'yindagi «Qo'llanma» oynasida, manbada `shifdata.js` dagi `SRC` da: JSST, Yevropa kardiologiya jamiyati, Yevropa reanimatsiya kengashi, Resuscitation Council UK, Yevropa insult tashkiloti, 265-I-son qonunning 45-moddasi, Gazeta.uz, Yuz.uz va Kun.uz xabarlari.
+
+## O'qituvchi rejimi: «5 kunlik ish haftasi»
+
+Kasblar ro'yxatida «O'qituvchi» kartasi bosilganda 3D rejim ochiladi (`docs/oyinlar/oqituvchi.js` va `oqituvchi-xona.js`, `oqituvchi-hovli.js`, `oqituvchi-odam.js`, `kasb-odam.js`; odamlar va uy uchun YPX bilan umumiy `shahar-odam.js`, `shahar-uy.js`; manbasi `manba/hokim/src/oq*.js` va umumiy dvigatel `shhafta.js`; yig'ish: `node build-oqituvchi.mjs`). O'yin uch tilda, til boshlash oynasida tanlanadi. O'qituvchi erkak yoki ayol.
+
+O'yinchi matematika o'qituvchisi va 9-«B» sinf rahbari. Uchta to'liq dars bor: doskaga yechimni qatorma-qator bo'r bilan yozadi (xato yozilsa, sinf payqaydi), qatorlar orasida yurib diqqati qochgan yoki qo'l ko'targan o'quvchining yoniga boradi, savoldan keyin qancha kutishni o'zi tanlaydi. Boshqa vaziyatlar: 26 o'quvchini joylashtirish, uxlayotgan o'quvchi bilan suhbat, yozma ishni tekshirish, sovg'a taklifi, yo'lakdagi janjal, takrorlash rejasi, zilzila mashqi va hovlida sanash, AI yozgan vazifa, qizini o'qitmoqchi bo'lmagan ota, «sifat foizini ko'taring» degan talab, yodlangan ochiq dars, bulling, dars o'rniga hashar, iqtidorli o'quvchi, chorak bahosi, ota-onalar majlisi.
+
+Qarorlar o'quvchilar natijasi, ota-onalar ishonchi, ma'muriyat bahosi va energiyaga ta'sir qiladi. Kun oxirida hisobot, kechqurun uyda oila, hafta oxirida yulduzlar. Baho uchun sovg'a olish yoki soxta baho ikkinchi marta takrorlansa, o'yin ishdan bo'shatish bilan tugaydi.
+
+Maktab, ismlar va voqealar to'qima. Qonun, tartib va raqamlar manbasi va sanasi bilan o'yindagi «Yo'riqnoma» oynasida, manbada `oqdata.js` dagi `SRC` da: Maktabgacha va maktab ta'limi vazirining buyruqlari (etika qoidalari 187-son, 12.06.2024; baholash tartibi 1-mh-son, 04.02.2025), Mehnat kodeksi, O'RQ-901, O'RQ-996, O'RQ-637, O'RQ-419, Vazirlar Mahkamasining 139-son qarori, FVV tavsiyasi, YUNESKO hisobotlari va pedagogika tadqiqotlari.
 
 ## Chegarachi rejimi: «Chegarachi: 5 yil»
 

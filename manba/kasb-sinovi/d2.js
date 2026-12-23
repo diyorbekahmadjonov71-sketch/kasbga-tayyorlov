@@ -1,74 +1,14 @@
 PROFS.push({
 id:"oqituvchi", n:"O'qituvchi", c:"#c2185b",
 av:{sk:"#e3b590",hair:"long",hc:"#4a2c1d",out:"#6d2a4a",acc:"glasses",ac:"#2b2b2b",f:1},
-d:"Maktabda matematika fanidan dars beradi va sinf rahbarligini olib boradi.",
-job:"Siz Bog'iston tumanidagi 21-maktabda matematika o'qituvchisi va 9-«B» sinf rahbarisiz. 32 o'quvchi, ularning ota-onalari, ma'muriyat va hisobotlar sizning zimmangizda.",
-news:"Maktabning Telegram kanali",
-sal:6500000, lad:["Birinchi toifali o'qituvchi","Oliy toifali o'qituvchi","Direktor o'rinbosari"],
+d:"5 kunlik ish haftasi: 3D maktabda jonli dars, doskada yozish, qatorlar orasida yurish, zilzila mashqi, ota-onalar majlisi. Kechqurun oila.",
+job:"Siz matematika o'qituvchisi va 9-«B» sinf rahbarisiz. Darsni olib borasiz, bolalarni eshitasiz, ota-onalar va rahbariyat bilan gaplashasiz.",
+news:"Maktab xabarlari",
+sal:0, salT:"Umumta'lim maktabi", lad:["Birinchi toifali o'qituvchi","Oliy toifali o'qituvchi","Direktor o'rinbosari"],
 ms:[{k:"n",l:"O'quvchilar natijasi",i:"chart"},{k:"o",l:"Ota-onalar ishonchi",i:"people"},{k:"m",l:"Ma'muriyat bahosi",i:"star"},{k:"e",l:"Energiya",i:"bolt"}],
 w:{diq:2,his:1,mul:3,hal:2,str:1,bil:2},
-tasks:[
-{ty:"ch", tt:"Darsda telefon o'ynaydigan o'quvchi", tg:["mul"],
- fr:{n:"Sardor, 9-«B»", r:"o'quvchi"},
- msg:"Sardor oxirgi oyda darsda doim telefonga qaraydi, uy vazifasini qilmaydi, baholari «5»dan «3»ga tushdi. Bugun yana darsda telefon o'ynayapti.",
- ops:[
-  {l:"Telefonini olib qo'yib, sinf oldida tanbeh beraman", o:{t:"m", m:{n:1,o:-6,e:-2}, pay:0, txt:"Sardor uyaldi va jim bo'lib qoldi. Ertasi kuni darsga kelmadi. Muammoning sababi aniqlanmadi."}},
-  {l:"Darsdan keyin u bilan alohida gaplashaman", o:{t:"g", m:{n:8,o:8,e:-6}, pay:5, txt:"Ma'lum bo'ldiki, Sardor kechalari akasining do'konida ishlab, uxlamas ekan. Siz ota-onasi bilan uchrashdingiz, kechki ish to'xtatildi, haftada 2 marta qo'shimcha dars belgiladingiz. Chorak oxirida bahosi yana «4»ga ko'tarildi."}},
-  {l:"E'tibor bermayman: o'zi xohlamasa, majburlab bo'lmaydi", o:{t:"b", m:{n:-8,o:-4}, pay:-5, txt:"Sardorning baholari tushishda davom etdi.", later:{n:2,h:"Sardor chorakni «2» bilan yakunladi",txt:"Ota-onasi direktorga shikoyat qildi: «Nega sinf rahbari bizga oldinroq aytmadi?»", m:{o:-6,m:-6}, pay:-5}}}
- ],
- les:"O'quvchi xulqi ortida ko'pincha sabab bo'ladi: charchoq, oiladagi muammo, ish. Avval yakka suhbat va ota-ona bilan aloqa, keyin chora.",
- hint:"Baholari birdan tushgan bo'lsa, sababi nima bo'lishi mumkin?"},
-{ty:"doc", tt:"Nazorat ishini tekshirish", tg:["diq","his"],
- fr:{n:"Kamola", r:"pedagogika universiteti amaliyotchi talabasi", f:1},
- msg:"Domla, Malika Tursunovaning nazorat ishini tekshirib, «5» qo'ydim. Jurnalga kiritaymi? Baholash mezoni: 4 ta to'g'ri javob «5», 3 ta «4», 2 ta «3», 1 ta va undan kam «2».",
- docs:[{t:"Nazorat ishi, 9-«B»", no:"Malika Tursunova", f:[["1-misol","3x + 5 = 20  →  x = 5"],["2-misol","2(x − 3) = 10  →  x = 8"],["3-misol","240 ning 15 foizi  =  32",1,"240 × 0,15 = 36. O'quvchi 32 deb yozgan: javob xato."],["4-misol","Uchburchakning ikki burchagi 50° va 60°, uchinchisi = 80°",1,"180° − 50° − 60° = 70°. Javob 80° emas, 70°."]]}],
- acts:[["b5","«5» qoldirish"],["b4","«4» qo'yish"],["b3","«3» qo'yish"]],
- out:{
-  b5:{t:"b", m:{m:-8,n:-2}, pay:-5, txt:"«5» jurnalga kiritildi. Ertasi kuni Malikaning dugonasi xuddi shunday xatolar uchun «3» olganini aytib, sinfda janjal chiqdi. Direktor baholash adolatini tekshirdi."},
-  b4:{t:"m", m:{m:-2}, pay:0, txt:"Siz bitta xatoni topdingiz, ikkinchisi e'tibordan chetda qoldi. Baho bir pog'ona yuqori chiqdi."},
-  b3:{t:"g", m:{m:6,n:4,o:2}, pay:5, txt:"To'g'ri: 2 ta xato bor, demak baho «3». Siz Malika va amaliyotchi bilan xatolarni tahlil qildingiz. Keyingi ishida Malika «5» oldi."}
- },
- les:"Baholash mezonini oldindan e'lon qiling va har bir ishni o'zingiz tekshiring. Bir xil xato uchun bir xil baho adolat asosidir.",
- hint:"Har bir misolni o'zingiz yechib ko'ring, keyin to'g'ri javoblar sonini mezon bilan solishtiring."},
-{ty:"ch", tt:"Ota-onaning «sovg'asi»", tg:["hal"], eth:1,
- fr:{n:"Ota-ona", r:"9-«B» sinf o'quvchisining onasi", f:1},
- msg:"Domla, bu kichkina sovg'a, yangi telefon. Qizim chorakda «4» olyapti, «5» qo'yib bera olmaysizmi? Grant uchun hammasi «5» bo'lishi kerak.",
- ops:[
-  {l:"Sovg'ani olaman va «5» qo'yaman", o:{t:"b", m:{o:2,m:-6}, pay:0, txt:"Baho o'zgartirildi.", later:{n:1,h:"Sinfda «sotib olingan baho» haqida gap tarqaldi",txt:"Boshqa ota-onalar adolatsizlikdan shikoyat qildi. Direktor va Korrupsiyaga qarshi kurashish agentligi holatni o'rganmoqda.", m:{m:-14,o:-10}, pay:-20}}},
-  {l:"Muloyim rad etaman va qiziga qo'shimcha dars taklif qilaman", o:{t:"g", m:{o:6,n:4,e:-4}, pay:5, txt:"Ona avval xafa bo'ldi, keyin rozi bo'ldi. Qizi haftada 2 marta qo'shimcha darsga qatnab, chorakni haqiqiy «5» bilan yakunladi."}},
-  {l:"Rad etaman va bu holatni direktorga ma'lum qilaman", o:{t:"g", m:{m:8,o:2}, pay:5, txt:"Direktor sizning halolligingizni ota-onalar yig'ilishida namuna sifatida keltirdi."}}
- ],
- les:"Baho evaziga sovg'a qiymatidan qat'i nazar pora hisoblanadi. O'qituvchi bahoni faqat bilimga qarab qo'yadi.",
- hint:"Sovg'a qanday maqsadda berilyapti?"},
-{ty:"al", tt:"Haftalik bo'sh vaqtingizni rejalang", tg:["str"],
- fr:{n:"Kundalik reja", r:"o'zingiz", ic:"clock"},
- msg:"Darslardan tashqari haftada 10 soat vaqtingiz bor. Hammasiga ulgurish imkonsiz. Vaqtni qanday taqsimlaysiz?",
- tot:10, u:"soat",
- it:[["Dars rejasi va materiallar tayyorlash","Sifatli dars asosi",30],["Ortda qolgan o'quvchilar bilan qo'shimcha dars","5 nafar o'quvchi ortda qolmoqda",25],["Dam olish va oila","Charchagan o'qituvchi yaxshi dars bera olmaydi",20],["Olimpiadaga tayyorlash","2 nafar iqtidorli o'quvchi",15],["Hisobot qog'ozlari","Ma'muriyat talab qiladi",10]],
- tiers:{
-  g:{m:{n:8,e:6,m:2}, pay:5, txt:"Muvozanat topildi: darslar sifatli, ortda qolganlar yetib olmoqda, o'zingiz ham charchamadingiz."},
-  m:{m:{n:2,e:-2}, pay:0, txt:"Reja ishladi, lekin biror narsa yetishmay qoldi."},
-  b:{m:{e:-14,n:-4}, pay:-5, txt:"Bir oyda juda charchadingiz yoki asosiy ishga vaqt qolmadi."}},
- les:"Yaxshi o'qituvchi o'z vaqtini ham rejalashtiradi: dars tayyorgarligi, yordamga muhtoj o'quvchilar va dam olish natijaga birdek ta'sir qiladi.",
- hint:"Dam olishni nolga tushirmang: energiya ham ko'rsatkich."},
-{ty:"ch", tt:"Ochiq dars va inspektor", tg:["hal","mul"],
- fr:{n:"Maktab direktori", r:"rahbar"},
- msg:"Ertaga tumandan inspektor ochiq darsingizga keladi. Direktor: «O'quvchilarga savol-javobni oldindan yodlatib qo'ying, hamma qo'l ko'tarib tursin. Maktab sharafi sizning qo'lingizda.»",
- ops:[
-  {l:"Savol-javobni yodlataman: «spektakl» qo'yamiz", o:{t:"m", m:{m:6,n:-4,e:-4}, pay:0, txt:"Dars chiroyli o'tdi. Lekin o'quvchilar soxtalikni his qildi, ikki kishi tanaffusda buni inspektorga aytib qo'ydi."}},
-  {l:"Odatdagi, lekin yaxshi tayyorlangan interfaol dars o'taman", o:{t:"g", m:{n:6,m:6,o:2}, pay:6, txt:"Ba'zi o'quvchilar xato javob berdi, lekin siz ularni muhokamaga jalb qildingiz. Inspektor xulosasi: «Haqiqiy, jonli dars. Tajriba sifatida tavsiya etiladi.»"}},
-  {l:"Ertaga kasal bo'lib qolaman", o:{t:"b", m:{m:-12,e:4}, pay:-5, txt:"Direktor ochiq dars boshqa kunga ko'chirilganidan norozi bo'ldi. Endi inspektor kutilmaganda keladi."}}
- ],
- les:"Ochiq dars namoyish emas, tajriba almashish. Xatolari bilan haqiqiy dars soxta «spektakl»dan qimmatroq.",
- hint:"Inspektor nimani ko'rishi kerak: yodlangan javoblarnimi yoki o'quvchilar qanday fikrlashinimi?"}
-],
-course:{t:"Zamonaviy o'qituvchi", les:[
- ["Xulq ortida sabab bor","Baholari keskin tushgan o'quvchi bilan avval yakka suhbat qiling. Sabab ko'pincha maktabdan tashqarida bo'ladi."],
- ["Adolatli baholash","Mezonni oldindan e'lon qiling, ishni o'zingiz tekshiring, bir xil xatoga bir xil baho qo'ying."],
- ["Baho sotilmaydi","Baho evaziga sovg'a qiymatidan qat'i nazar pora. Muloyim rad eting va o'quvchiga haqiqiy yordam taklif qiling."]],
- q:[["O'quvchining baholari birdan tushdi. Birinchi qadam?",["Sinf oldida tanbeh","Yakka suhbat","Ota-onani maktabga chaqirib urishish","E'tibor bermaslik"],1],
-    ["4 ta misoldan 2 tasi to'g'ri. «4 ta — 5, 3 ta — 4, 2 ta — 3» mezonida baho qanday?",["5","4","3","2"],2],
-    ["Ota-ona «5» uchun sovg'a taklif qildi.",["Olaman, kichik sovg'a","Rad etib, qo'shimcha dars taklif qilaman","Yarim ball qo'shaman","Boshqa o'qituvchiga yo'naltiraman"],1]]}
+note:"Bu o'yin. Maktab, ismlar va voqealar to'qima.",
+tasks:[]
 });
 
 PROFS.push({

@@ -9,10 +9,10 @@ const V = (a) => new THREE.Vector3(a[0], a[1], a[2]), hex = (c) => { const k = n
 export const RANGE = 2.4, ATLAS = 1024; // the brightest value the light picture can hold; its width
 /** mats: { id: { c: average colour, t: picture, s: metres per repeat, e: light it gives, g: gloss, lod, f0, two } } */
 export function createKit(mats) {
-  const Q = [], G = [], A = [], solids = [], lights = [], portals = [], T = [new THREE.Matrix4()]; let zone = "a", seed = 7; for (const k in mats) mats[k].rgb = hex(mats[k].c || "#ffffff");
+  const Q = [], G = [], A = [], solids = [], lights = [], portals = [], clocks = [], T = [new THREE.Matrix4()]; let zone = "a", seed = 7; for (const k in mats) mats[k].rgb = hex(mats[k].c || "#ffffff");
   const top = () => T[T.length - 1], pt = (a) => V(a).applyMatrix4(top()), dir = (a) => V(a).transformDirection(top()).multiplyScalar(V(a).length());
   const K = {
-    rnd: () => (seed = (seed * 16807) % 2147483647) / 2147483647, zone(z) { zone = z; }, solids,
+    THREE, rnd: () => (seed = (seed * 16807) % 2147483647) / 2147483647, zone(z) { zone = z; }, solids,
     /** everything drawn inside f is moved to x, y, z and turned */
     at(x, y, z, ry, f) { T.push(top().clone().multiply(new THREE.Matrix4().makeRotationY(ry || 0).setPosition(x, y, z))); f(); T.pop(); },
     /** a rectangle: corner, two edges; it is seen from the side u × v points to. d: light texels per metre */
@@ -35,6 +35,8 @@ export function createKit(mats) {
     portal(o, u, v) { portals.push({ o: pt(o), u: dir(u), v: dir(v) }); },
     /** a pane of glass: only its shine is drawn */
     glass(o, u, v) { A.push({ zone, o: pt(o), u: dir(u), v: dir(v) }); },
+    /** a wall clock hangs here (its middle, the wall behind): the game puts moving hands on it */
+    clock(r) { clocks.push({ m: top().clone(), r }); },
     /** where people cannot walk */
     solid(x0, z0, x1, z1) { const a = pt([x0, 0, z0]), b = pt([x1, 0, z1]); solids.push([Math.min(a.x, b.x), Math.min(a.z, b.z), Math.max(a.x, b.x), Math.max(a.z, b.z)]); },
     /** a wall from a to b (the room is on the left hand when walking from a to b seen from above is on the right...): p(s, y) gives points; holes: [from, to, y0, y1] along it */
@@ -47,7 +49,7 @@ export function createKit(mats) {
     pack() { // places for every rectangle in the light picture
       const l = Q.map((q, i) => { q.w = Math.max(2, Math.round(q.u.length() * q.d)); q.h = Math.max(2, Math.round(q.v.length() * q.d)); while (q.w > ATLAS - 2) { q.w = ATLAS - 2; } return i; }).sort((a, b) => Q[b].h - Q[a].h || Q[b].w - Q[a].w || a - b); let x = 0, y = 0, H = 0; for (const i of l) { const q = Q[i]; if (x + q.w + 2 > ATLAS) { x = 0; y += H; H = 0; } q.px = x + 1; q.py = y + 1; x += q.w + 2; H = Math.max(H, q.h + 2); } K.H = Math.ceil((y + H) / 4) * 4; return K.H;
     },
-    Q, G, A, lights, portals, mats,
+    Q, G, A, lights, portals, clocks, mats,
   };
   return K;
 }

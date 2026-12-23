@@ -2,6 +2,7 @@
 # Yengillashtirilgan mashina va odamlarni (past.py natijasi) ixcham fayllarga yig'adi: mashina.bin, odam.bin va webp teksturalar.
 # python3 yigish.py <past papkasi> <skeletli GLB papkasi> <chiqish papkasi> [mashina|patrul|odam|uy ...]     (qism aytilmasa, hammasi)
 # python3 yigish.py <past> <skeletli GLB> assets/klinika shifokor     (poliklinika odamlari: shifokor.bin, o_dok.webp ...)
+# python3 yigish.py <past> <skeletli GLB> assets/maktab oqituvchi     (maktab odamlari: oqituvchi.bin, o_oqi.webp ...)
 import sys, os, json, struct, zlib, numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from glb import load; from eshik import cut
@@ -11,7 +12,12 @@ CAR = ["cobalt", "gentra", "spark", "damas", "tracker", "vaz", "bus", "truck", "
 MAN = [("ypx", "ypx", "yur"), ("ypxf", "g_ypxf", "tur"), ("man", "man_rig", None), ("biz", "g_biz", "gap"), ("qiz", "g_qiz", "yurf"), ("opa", "g_opa", None), ("bobo", "g_bobo", "otir"), ("yigit", "g_yigit", "jahl"), ("bola", "g_bola", "tez"), ("qizcha", "g_qizcha", None)]
 # the clinic's people: same bones, their own file
 KLIN = [("dok", "r_dok", "tel"), ("dokf", "r_dokf", "otgap"), ("ham", "r_ham", "bosh"), ("tez", "r_tez", "turt"), ("hom", "r_hom", "yiqil")]
-WALK, SIT, ONCE = ("yur", "yurf", "tez", "turt"), ("otir", "otgap"), ("yiqil",)
+# the school's people: two teachers and six pupils
+MAKT = [("oqi", "r_oqi", "ochiq"), ("oqif", "r_oqif", "jonli"), ("ob1", "r_ob1", "uyqu"), ("ob2", "r_ob2", "itar"), ("ob3", "r_ob3", "yugur"), ("qz1", "r_qz1", "qarsak"), ("qz2", "r_qz2", "salom"), ("qz3", "r_qz3", "suhbat")]
+# umumiy kattalar: bir nechta kasb o'yini ishlatadi (assets/kasb, kasb-odam.js)
+KASB = [("ota", "r_ota", "kotar"), ("ayol", "r_ayol", "ochiqo")]
+OWN = {"shifokor": KLIN, "oqituvchi": MAKT, "kasb": KASB}
+WALK, SIT, ONCE = ("yur", "yurf", "tez", "turt", "yugur"), ("otir", "otgap"), ("yiqil", "itar")
 def delta(a, k):
     d = a.astype(np.int64).copy(); d[k:] -= a[:-k].astype(np.int64); return d.astype(a.dtype)
 class Pack:
@@ -48,23 +54,39 @@ if "patrul" in ALL:
         pk.h.append(h); tot += tex(f"{P}/{n}_c.png", f"{O}/p_{n}.webp", z, q)
     pk.save(f"{O}/patrul.bin"); print("patrul teksturalari", tot)
 # ---- people
-for PART in [q for q in ("odam", "shifokor") if q in ALL]:
-    if PART == "shifokor": MAN = KLIN
+for PART in [q for q in ("odam", *OWN) if q in ALL]:
+    MAN = OWN.get(PART, MAN)
     def quat(q): x, y, z, w = q; return np.array([[1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w)], [2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w)], [2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)]])
-    pk = Pack(); tot = 0; names = None; clips = []
+    from scipy.spatial.transform import Rotation as Ro
+    q_of = lambda m: Ro.from_matrix(m).as_quat()
+    def world(T, Q): # rest frames of all joints
+        R = [None]*24; X = [None]*24
+        for k in range(24): r = quat(Q[k]); R[k], X[k] = (R[pr[k]]@r, X[pr[k]]+R[pr[k]]@T[k]) if pr[k] >= 0 else (r, T[k])
+        return R, X
+    def head(T, Q): # some skeletons come with the head bone lying on its side: it is turned upright like in the others; gives the change
+        h = names.index("Head"); R, X = world(T, Q)
+        if R[h][1, 1] > .7: return None
+        new = REF; C = R[h].T@new; T, Q = T.copy(), Q.copy(); Q[h] = q_of(R[pr[h]].T@new)
+        for c in range(24):
+            if pr[c] == h: at_ = X[h]+np.array([.015, .243, .03]) if names[c] == "head_end" else X[c]; T[c] = new.T@(at_-X[h]); Q[c] = q_of(new.T@(new if names[c] == "head_end" else R[c]))
+        return T, Q, C, h
+    pk = Pack(); tot = 0; names = None; clips = []; REF = None
     from scipy.spatial import cKDTree
     for n, f, clip in MAN:
         j, acc = load(f"{G}/{f}.glb"); N = j["nodes"]; sk = j["skins"][0]; J = sk["joints"]; par = {c: i for i, q in enumerate(N) for c in q.get("children", [])}; nm = [N[i]["name"] for i in J]
         if names is None: names = nm; pr = [nm.index(N[par[i]]["name"]) if par.get(i) in J else -1 for i in J]
         ix = [nm.index(q) for q in names]; at = j["meshes"][0]["primitives"][0]["attributes"]; V = acc(at["POSITION"]).astype(float); wj = acc(at["JOINTS_0"]).astype(int); ww = acc(at["WEIGHTS_0"]).astype(float); ww = ww/ww.max(1, keepdims=True)*1.0; back = {a: b for b, a in enumerate(ix)}; wj = np.vectorize(back.get)(wj)
         T = np.array([N[J[k]].get("translation", [0, 0, 0]) for k in ix])*.01; Q = np.array([N[J[k]].get("rotation", [0, 0, 0, 1]) for k in ix])
+        if REF is None: REF = world(T, Q)[0][names.index("Head")]
+        fx = head(T, Q)
+        if fx: T, Q = fx[0], fx[1]; print("   bosh suyagi to'g'rilandi:", n)
         d = np.load(f"{P}/{n}.npz"); p = d["bp"].astype(float); h = V[:, 1].max()-V[:, 1].min(); s = h/p[:, 1].max(); p = p*s; c = [(V[:, 0].min()+V[:, 0].max())/2, V[:, 1].min(), (V[:, 2].min()+V[:, 2].max())/2]; p = p+c
         t = cKDTree(V); dd, ii = t.query(p, k=6); w = 1/(dd+1e-4)**2; M = np.zeros((len(p), 24)); 
         for a in range(6):
             for b in range(4): np.add.at(M, (np.arange(len(p)), wj[ii[:, a], b]), w[:, a]*ww[ii[:, a], b])
         top = np.argsort(-M, 1)[:, :4]; tw = np.take_along_axis(M, top, 1); tw[:, 3] = 0; tw = tw/tw.sum(1, keepdims=True); q8 = np.round(tw*15).astype(int)*17; q8[:, 0] += 255-q8.sum(1); top[q8 == 0] = 0
         S = float(np.abs(p).max()*1.02); cnt = mesh(pk, p, d["bn"], d["bu"], d["bi"], S, tuple(x[:, e].astype(np.uint8).copy() for x in (top, q8) for e in range(3))); pk.add(np.concatenate([T, Q], 1).astype(np.float32)); pk.h.append(dict(name=n, S=round(S, 4), h=round(h, 3), n=cnt)); print(n, "far", round(float(dd[:, 0].max()), 3))
-        tot += tex(f"{P}/{n}_c.png", f"{O}/o_{n}.webp", 768, 80 if PART == "shifokor" else 52, uv=(d["bu"], d["bi"]) if PART == "shifokor" else None)
+        tot += tex(f"{P}/{n}_c.png", f"{O}/o_{n}.webp", 768 if n in ("oqi", "oqif") or PART != "oqituvchi" else 640, 80 if PART in OWN else 52, uv=(d["bu"], d["bi"]) if PART in OWN else None)
         if clip:
             a = j["animations"][0]; ch = {(N[q["target"]["node"]]["name"], q["target"]["path"]): a["samplers"][q["sampler"]] for q in a["channels"]}; dur = max(j["accessors"][q["input"]]["max"][0] for q in a["samplers"]); fps = 20 if clip in WALK else 15 if clip in ONCE else 10; nf = int(round(dur*fps))+1; ts = np.linspace(0, dur, nf); R = np.zeros((nf, 24, 4)); H = np.zeros((nf, 3))
             for k, b in enumerate(names):
@@ -74,12 +96,16 @@ for PART in [q for q in ("odam", "shifokor") if q in ALL]:
                 for m in range(1, len(v)):
                     if v[m]@v[m-1] < 0: v[m] = -v[m]
                 for e in range(4): R[:, k, e] = np.interp(ts, tt, v[:, e])
-            R /= np.linalg.norm(R, axis=2, keepdims=True); x = ch[("Hips", "translation")]; tt, v = acc(x["input"])[:, 0], acc(x["output"])*.01; H = np.stack([np.interp(ts, tt, v[:, e]) for e in range(3)], 1); clips.append((clip, fps, R, H, float(T[0, 1]))); print("  ", clip, "dur", round(dur, 2), "hips from", H[0].round(3), "to", H[-1].round(3), "min", H.min(0).round(2), "max", H.max(0).round(2))
+            R /= np.linalg.norm(R, axis=2, keepdims=True)
+            if fx: # its own clip: the head turns in the new frame, what hangs on it stays still
+                for m in range(nf): R[m, fx[3]] = q_of(quat(R[m, fx[3]])@fx[2])
+                for c in range(24): R[:, c] = Q[c] if pr[c] == fx[3] else R[:, c]
+            x = ch[("Hips", "translation")]; tt, v = acc(x["input"])[:, 0], acc(x["output"])*.01; H = np.stack([np.interp(ts, tt, v[:, e]) for e in range(3)], 1); clips.append((clip, fps, R, H, float(T[0, 1]))); print("  ", clip, "dur", round(dur, 2), "hips from", H[0].round(3), "to", H[-1].round(3), "min", H.min(0).round(2), "max", H.max(0).round(2))
     # cut the clips so that they repeat without a jump
     def dist(R, a, b): return float(np.minimum(((R[a]-R[b])**2).sum(1), ((R[a]+R[b])**2).sum(1)).sum())
     CL = []
     for name, fps, R, H, hy in clips:
-        n = len(R); walk = name in WALK; lo = min(n-1, int(fps*(.8 if walk else 2.4))) if name != "otir" else 1; best = (1e9, 0, n-1)
+        n = len(R); walk = name in WALK; lo = min(n-1, int(fps*(.8 if walk else 5 if name == "jonli" else 2.4))) if name != "otir" else 1; best = (1e9, 0, n-1)
         for a in range(0, n-lo if name not in ONCE else 0): 
             for b in range(a+lo, min(n, a+int(fps*(1.45 if walk else 7 if name != "otir" else .3)))): v = dist(R, a, b)+(0 if walk else 30*((H[a, 1]-H[b, 1])**2)); best = min(best, (v, a, b))
         v, a, b = best; r = R[a:b].copy(); q = H[a:b].copy(); m = b-a; sp = np.linalg.norm((H[b]-H[a])[[0, 2]])/(m/fps); u = np.arange(m)/m; off = H[b]-H[a]
