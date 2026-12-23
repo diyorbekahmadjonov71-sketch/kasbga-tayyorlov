@@ -1,0 +1,203 @@
+# v_kirish
+Birinchi kun
+Первый день
+First day
+
+Prezident farmoni bilan siz O'zbekiston Respublikasining Iqtisodiyot va moliya vaziri etib tayinlandingiz.
+Указом Президента вы назначены министром экономики и финансов Республики Узбекистан.
+By presidential decree you have been appointed Minister of Economy and Finance of the Republic of Uzbekistan.
+
+Ertalab soat to'qqiz. Lift beshinchi qavatda to'xtadi. Lift holida bir necha xodim kutib turibdi, kimdir gul ushlagan.
+Девять утра. Лифт остановился на пятом этаже. В холле ждут несколько сотрудников, у кого-то в руках цветы.
+Nine in the morning. The lift stops on the fifth floor. A few members of staff are waiting in the lobby; someone is holding flowers.
+
+Xush kelibsiz, {ayol:vazir xonim|vazir janoblari}! Men Dilfuza, yordamchingizman. Bugun hech qanday shoshilinch ish yo'q: avval xonangizni ko'rsataman, bemalol joylashib oling.
+Добро пожаловать, {ayol:госпожа министр|господин министр}! Я Дилфуза, ваша помощница. Сегодня ничего срочного нет: сначала покажу ваш кабинет, располагайтесь спокойно.
+Welcome, Minister! I'm Dilfuza, your assistant. Nothing urgent today: I'll show you your office first, take your time settling in.
+
+Mashinangiz pastda, vazir. Qayerga kerak bo'lsa — kechasimi, kunduzimi — men shu yerdaman. Rashid aka deyavering.
+Машина внизу, {ayol:госпожа министр|господин министр}. Куда бы ни понадобилось, хоть днём, хоть ночью, я здесь. Зовите меня просто Рашид-ака.
+Your car is downstairs, Minister. Wherever you need to go, day or night, I'm here. Just call me Rashid aka.
+
+Xodimlar bilan birma-bir qo'l berib ko'rishaman
+Поздороваюсь с каждым сотрудником за руку
+Shake hands with every member of staff
+
+Xodimlar bir-biriga qarab qo'yishdi: oldingi vazirlar odatda to'g'ri kabinetga o'tib ketardi.
+Сотрудники переглянулись: прежние министры обычно сразу проходили в кабинет.
+The staff exchange glances: previous ministers usually walked straight to their office.
+
+Rahmat. Kabinetni ko'rsating
+Спасибо. Покажите кабинет
+Thank you. Show me the office
+
+Marhamat, mana bu yoqqa.
+Прошу вас, сюда.
+This way, please.
+
+# v_joylash
+Joylashish
+Обустройство
+Settling in
+
+Vazir kabineti keng va yorug'. Derazadan Toshkent ko'rinadi: teleminora, Tashkent City minoralari, uzoqda Chimyon tog'lari.
+Кабинет министра просторный и светлый. Из окна виден Ташкент: телебашня, башни Tashkent City, вдали горы Чимгана.
+The minister's office is large and bright. The window looks over Tashkent: the TV tower, the towers of Tashkent City, the Chimgan mountains in the distance.
+
+Stolda faqat bitta papka: «Vazirlik tuzilmasi». Javonlarda oldingi vazirdan qolgan budjet qonunlari.
+На столе одна папка: «Структура министерства». На полках законы о бюджете, оставшиеся от прежнего министра.
+There is a single folder on the desk: “Structure of the Ministry”. The shelves hold budget laws left by the previous minister.
+
+Oldingi vazir mebelni o'zgartirmagan ekan. Xohlasangiz, yangilarini buyurtma qilamiz — qanday bo'lsin?
+Прежний министр мебель не менял. Если хотите, закажем новую. Какой она должна быть?
+The previous minister never changed the furniture. If you like, we'll order something new. What would you prefer?
+
+Hech narsa kerak emas: stol-stul bor, pul budjetda qolsin
+Ничего не нужно: стол и стулья есть, пусть деньги останутся в бюджете
+Nothing: there's a desk and chairs, let the money stay in the budget
+
+Xodimlar orasida bu gap tez tarqaladi. Yaxshi ma'noda.
+Среди сотрудников это быстро разойдётся. В хорошем смысле.
+Word of this will spread fast among the staff. In a good way.
+
+Faqat stolni deraza yoniga suring: yorug'lik kerak
+Только передвиньте стол к окну: нужен свет
+Just move the desk to the window: I need the light
+
+Ikki xodim stolni surdi. Endi qog'ozga quyosh tushadi.
+Двое сотрудников передвинули стол. Теперь на бумаги падает солнце.
+Two members of staff move the desk. Now the sun falls on the papers.
+
+Yangi mebel va katta ekran buyurtma qilinsin
+Закажите новую мебель и большой экран
+Order new furniture and a big screen
+
+Buyurtma beraman. Faqat xaridlar bo'limi buni ham «davlat xaridi» sifatida rasmiylashtiradi.
+Закажу. Только отдел закупок и это оформит как «государственную закупку».
+I'll place the order. But the procurement office will register this as a “public purchase” too.
+
+Choy damlab qo'ydim. Yarim soatdan keyin kollegiya zalida jamoa bilan tanishasiz. Shoshilmang: bugun faqat tanishuv.
+Чай я заварила. Через полчаса в зале коллегии познакомитесь с командой. Не торопитесь: сегодня только знакомство.
+I've made some tea. In half an hour you'll meet the team in the board room. No rush: today is only for introductions.
+
+# v_tanishuv
+Jamoa bilan tanishuv
+Знакомство с командой
+Meeting the team
+
+Kollegiya zalida departament rahbarlari to'plangan. Bugun raqamlar ham, muammolar ham yo'q — faqat tanishuv.
+В зале коллегии собрались руководители департаментов. Сегодня ни цифр, ни проблем, только знакомство.
+The heads of department have gathered in the board room. No figures and no problems today, only introductions.
+
+Sanjar Nazarov, birinchi o'rinbosar. Davlat budjeti: har bir so'm qayerdan kelib, qayerga ketishi — mening ishim.
+Санжар Назаров, первый заместитель. Государственный бюджет: откуда приходит и куда уходит каждый сум — моя работа.
+Sanjar Nazarov, first deputy. The state budget: where every soum comes from and where it goes is my job.
+
+Aziza Yo'ldosheva, o'rinbosar. Davlat qarzi va xalqaro moliya: obligatsiyalar, Jahon banki, XVF, reyting agentliklari.
+Азиза Юлдашева, заместитель. Государственный долг и международные финансы: облигации, Всемирный банк, МВФ, рейтинговые агентства.
+Aziza Yoldosheva, deputy minister. Public debt and international finance: bonds, the World Bank, the IMF, the rating agencies.
+
+Farhod Ergashev, G'aznachilik. Davlatning hamyoni: maosh, pensiya, har bir to'lov biz orqali o'tadi.
+Фарход Эргашев, Казначейство. Кошелёк государства: зарплаты, пенсии, каждый платёж проходит через нас.
+Farhod Ergashev, the Treasury. The state's wallet: salaries, pensions, every payment goes through us.
+
+Shohruh Qodirov, soliq-budjet siyosati. Qaysi soliq qancha keltirishini va imtiyozlar qancha «yeyishini» hisoblaymiz.
+Шохрух Кадыров, налогово-бюджетная политика. Считаем, сколько приносит каждый налог и сколько «съедают» льготы.
+Shohruh Qodirov, fiscal policy. We work out how much each tax brings in and how much the tax breaks “eat”.
+
+Bobur Mirzayev, davlat xaridlari va ichki audit. Pul qonun bo'yicha sarflanyaptimi — shunga qaraymiz.
+Бобур Мирзаев, государственные закупки и внутренний аудит. Смотрим, по закону ли тратятся деньги.
+Bobur Mirzayev, public procurement and internal audit. We check whether money is spent by the law.
+
+Nigora Usmonova, makroprognoz: iqtisodiy o'sish, inflyatsiya va daromad prognozlari.
+Нигора Усмонова, макропрогноз: экономический рост, инфляция и прогнозы доходов.
+Nigora Usmonova, macro forecasting: economic growth, inflation and revenue forecasts.
+
+Lola Hasanova, «Ochiq budjet» markazi. Fuqarolar budjetni ko'radi va o'z mahallasi loyihalariga ovoz beradi.
+Лола Хасанова, центр «Открытый бюджет». Граждане видят бюджет и голосуют за проекты своей махалли.
+Lola Hasanova, the Open Budget centre. Citizens can see the budget and vote for projects in their own mahalla.
+
+Endi siz bir og'iz gapiring, vazir. Jamoa sizni tinglaydi.
+Теперь пару слов от вас, {ayol:госпожа министр|господин министр}. Команда вас слушает.
+Now a few words from you, Minister. The team is listening.
+
+«Mendan bitta talab: raqamlar halol va ochiq bo'lsin»
+«У меня одно требование: цифры должны быть честными и открытыми»
+“I ask for one thing: honest and open numbers”
+
+Zalda kimdir bosh irg'adi, kimdir yonidagiga qarab qo'ydi.
+Кто-то в зале кивнул, кто-то взглянул на соседа.
+Someone in the room nods, someone glances at a neighbour.
+
+«Avval sizlarni tinglayman: har bir departamentga o'zim boraman»
+«Сначала послушаю вас: {ayol:сама|сам} приду в каждый департамент»
+“First I'll listen: I'll visit every department myself”
+
+Departament boshliqlari stollarini tartibga keltirishga shoshildi.
+Начальники департаментов поспешили навести порядок на столах.
+The heads of department hurry off to tidy their desks.
+
+«Natija bo'lsa — mukofot, natija bo'lmasa — talab»
+«Есть результат — премия, нет результата — спрос»
+“Good results mean a bonus; no results mean questions”
+
+Zal jim bo'lib qoldi. Hamma tushundi.
+Зал притих. Все поняли.
+The room goes quiet. Everyone understood.
+
+# v_brifing
+Ish bilan tanishuv
+Первый рабочий брифинг
+Getting to know the job
+
+Fevral boshi. Birinchi oy jamoa va departamentlar bilan tanishuvga ketdi. Endi uch o'rinbosar kabinetga birinchi ish brifingi bilan keldi.
+Начало февраля. Первый месяц ушёл на знакомство с командой и департаментами. Теперь три заместителя пришли в кабинет с первым рабочим брифингом.
+Early February. The first month went on meeting the team and the departments. Now three deputies are in your office for the first working briefing.
+
+2027-yil budjeti 1-yanvardan kuchga kirgan. G'aznaning yagona hisobvarag'ida {gazna_t} trln so'm bor.
+Бюджет 2027 года действует с 1 января. На едином казначейском счёте {gazna_t} трлн сумов.
+The 2027 budget has been in force since 1 January. The single treasury account holds {gazna_t} trillion soums.
+
+Qisqa qilib aytsam: daromad 416 trln, xarajat 464,7 trln. Qarzga olib beriladigan kreditlar bilan umumiy taqchillik YaIMning 3 foizi, ya'ni qonundagi chegarada. Bir so'm ortiqcha va'da — chegaradan chiqish degani.
+Если коротко: доходы 416 трлн, расходы 464,7 трлн. Вместе с кредитами, которые мы выдаём из заёмных денег, общий дефицит — 3 процента ВВП, то есть ровно предел по закону. Один лишний обещанный сум — и мы за чертой.
+In short: revenue 416 trillion, spending 464.7 trillion. Together with the loans we pass on from borrowed money, the overall deficit is 3 per cent of GDP, exactly the legal limit. One soum too many promised and we are over the line.
+
+Bu yil yangi qarzga bitta umumiy limit bor: 85 trln so'm. Shuning ichida Evrobond ham, ichki auksion ham. Qarzning o'zini qaytarishga esa 43,9 trln ketadi.
+В этом году на новые займы один общий лимит: 85 трлн сумов. В него входят и евробонды, и внутренние аукционы. А на возврат самого долга уйдёт 43,9 трлн.
+This year there is one overall limit on new borrowing: 85 trillion soums. It covers both Eurobonds and domestic auctions. Repaying the debt itself will take 43.9 trillion.
+
+Vazirlikning eng katta muammosi — budjetni yil oxirigacha yetkazish. Pul har oy kirib-chiqib turadi, lekin yanvar-fevralda tushum kam, dekabrda esa hamma birdan to'lov so'raydi.
+Главная проблема министерства — дотянуть бюджет до конца года. Деньги приходят и уходят каждый месяц, но в январе и феврале поступлений мало, а в декабре все разом просят платежи.
+The ministry's biggest problem is making the budget last until the end of the year. Money flows in and out every month, but little comes in during January and February, and in December everyone asks for payment at once.
+
+Vazir faqat shu binoda o'tirmaydi: yil davomida viloyatlarga uchib borib, muammolarni joyida hal qilasiz. Birinchi safar mart oyida.
+Министр сидит не только в этом здании: в течение года вы будете летать в регионы и решать проблемы на месте. Первая поездка в марте.
+A minister doesn't just sit in this building: during the year you'll fly to the regions and solve problems on the spot. The first trip is in March.
+
+Har oy kollegiya: raqamlar ochiq, muammo yashirilmaydi
+Коллегия каждый месяц: цифры открыты, проблемы не прячем
+A board meeting every month: open figures, no hidden problems
+
+Kollegiya jadvali bugunoq tuziladi. Har oy birinchi dushanba.
+График коллегий составим сегодня же. Первый понедельник каждого месяца.
+The schedule will be ready today. The first Monday of every month.
+
+Birinchi oy hamma departamentni o'zim aylanib chiqaman
+В первый месяц {ayol:сама|сам} обойду все департаменты
+In the first month I'll go round every department myself
+
+Xodimlar vazirni o'z stolida ko'rishga o'rganmagan. Yaxshi boshlanish.
+Сотрудники не привыкли видеть министра у своего стола. Хорошее начало.
+The staff aren't used to seeing a minister at their desks. A good start.
+
+O'rinbosarlarga ishonaman, men faqat katta qarorlarni olaman
+Доверяю заместителям, за мной только крупные решения
+I trust my deputies; I'll take only the big decisions
+
+Tushunarli. Lekin katta qarorlar ham kichik raqamlardan boshlanadi.
+Понятно. Но и большие решения начинаются с маленьких цифр.
+Understood. But big decisions start with small numbers too.
+
+Har oy vazirlik qavatida bir necha departamentda hal qilinmagan masala kutadi: ular sariq «!» belgisi bilan ko'rinadi. Bir kunda ikkitasiga ulgurasiz.
+Каждый месяц на этаже министерства в нескольких департаментах ждут нерешённые вопросы: они отмечены жёлтым знаком «!». За день вы успеете в два.
+Every month unsolved matters are waiting in several departments on this floor: they are marked with a yellow “!”. You'll have time for two in a day.

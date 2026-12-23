@@ -28,7 +28,7 @@ Qaytgan migrantlar ish so'rab bandlik markazlariga kelmoqda. Hokimlar jamoat ish
 Markaziy bank raisining o'rinbosari bilan maxfiy uchrashuv. #kind:kabinet #title:So'm bosim ostida
 So'm bir oyda 4 foizga qadrsizlandi. Bu tashqi qarzni so'mda oshiradi. Biz foiz stavkasini ko'tarishimiz mumkin, lekin budjet ham yordam berishi kerak: xarajatlarni oshirmang. #who:mb
 Tashqi qarzning katta qismi dollarda. Kurs 10 foiz tushsa, qarz/YaIM bir necha punktga oshadi. #who:aziza #mood:worried
-+ [Byudjet xarajatlarini shu yil o'smaydi, deb rasmiy e'lon qilamiz]
++ [Budjet xarajatlari shu yil o'smaydi, deb rasmiy e'lon qilamiz]
   ~ tejash(3)
   ~ infl(-0.4)
   ~ reyt(2)

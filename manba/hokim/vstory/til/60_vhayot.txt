@@ -1,0 +1,329 @@
+# vs_dilfuza
+«Siz ketmaguningizcha...»
+«Пока вы не уйдёте...»
+“Until you leave...”
+
+Kech soat sakkizdan oshdi. Dilfuza kabinetga paltosini qo'lida ushlab kirdi.
+Уже больше восьми вечера. Дилфуза вошла в кабинет с пальто в руках.
+It's past eight in the evening. Dilfuza comes in with her coat over her arm.
+
+Vazir, uzr. Siz ketmaguningizcha qabulxonadan hech kim chiqmaydi: departament boshliqlari ham, men ham. O'g'limni bugun ham qo'shnim maktabdan olib ketdi.
+{ayol:Госпожа министр|Господин министр}, простите. Пока вы не уйдёте, из приёмной никто не выходит: ни начальники департаментов, ни я. Сына и сегодня забрала из школы соседка.
+Minister, I'm sorry. Until you leave, nobody goes home: not the heads of department, not me. My neighbour had to pick my son up from school again today.
+
+Bundan buyon 18:30 da hamma ketsin, faqat navbatchi qoladi
+Отныне в 18:30 все уходят, остаётся только дежурный
+From now on everyone leaves at 18:30, only the duty officer stays
+
+Rahmat, vazir. Ertaga hamma dam olgan holda keladi.
+Спасибо, {ayol:госпожа министр|господин министр}. Завтра все придут отдохнувшими.
+Thank you, Minister. Tomorrow everyone will come in rested.
+
+Bugun hamma qoladi: ertaga hukumat yig'ilishi
+Сегодня остаются все: завтра заседание правительства
+Everyone stays today: there's a government meeting tomorrow
+
+Dilfuza indamay chiqdi. Koridordagi chiroqlar yarim tungacha yondi.
+Дилфуза молча вышла. Свет в коридорах горел до полуночи.
+Dilfuza left without a word. The corridor lights burned until midnight.
+
+Siz keting, qolganini o'zim tugataman
+Идите, остальное я закончу {ayol:сама|сам}
+You go, I'll finish the rest myself
+
+Vazir, ish tugamaydi. Siz ham uyga boring.
+{ayol:Госпожа министр|Господин министр}, работа не кончается. Идите и вы домой.
+Minister, the work never ends. You should go home too.
+
+# vs_rashid
+Rashid aka kutmoqda
+Рашид-ака ждёт
+Rashid aka is waiting
+
+Soat to'qqiz. Haydovchi Rashid aka qabulxonada mashina kalitini aylantirib o'tiribdi.
+Девять часов. Водитель Рашид-ака сидит в приёмной и крутит в руках ключ от машины.
+Nine o'clock. Your driver, Rashid aka, sits in the reception turning the car key in his fingers.
+
+Vazir, kechirasiz... Kampir uchinchi marta qo'ng'iroq qildi. Bugun nevaramning beshigi to'yi edi. Ertalab olti yarimdan beri rul ortidaman.
+{ayol:Госпожа министр|Господин министр}, извините... Жена звонила уже третий раз. Сегодня у внука был бешик-туй, праздник колыбели. А я за рулём с половины седьмого утра.
+Minister, forgive me... My wife has called three times. Today was my grandson's beshik toy, the cradle feast. I've been at the wheel since half past six this morning.
+
+Rashid aka, uyga boring. Men taksida ketaman
+Рашид-ака, поезжайте домой. Я доберусь на такси
+Go home, Rashid aka. I'll take a taxi
+
+Rashid aka qo'lingizni ikki qo'llab siqdi.
+Рашид-ака двумя руками пожал вам руку.
+Rashid aka shook your hand with both of his.
+
+Ikkinchi haydovchi olamiz: kechki qatnovlar smena bilan
+Возьмём второго водителя: вечерние поездки по сменам
+We'll hire a second driver: evening trips in shifts
+
+Endi kampirim sizni duo qiladi.
+Теперь моя старушка будет за вас молиться.
+My wife will be praying for you now.
+
+Yarim soat, Rashid aka
+Полчаса, Рашид-ака
+Half an hour, Rashid aka
+
+Yarim soat bir yarim soatga cho'zildi.
+Полчаса растянулись на полтора.
+Half an hour turned into an hour and a half.
+
+# vs_jasurbek
+Yarim tun
+Полночь
+Midnight
+
+Yarim tun. Budjet departamentida yolg'iz chiroq yonib turibdi. Bosh mutaxassis Jasurbek jadval ustida uxlab qolgan.
+Полночь. В бюджетном департаменте горит одинокая лампа. Главный специалист Жасурбек уснул над таблицей.
+Midnight. A single lamp is on in the budget department. Chief specialist Jasurbek has fallen asleep over a table.
+
+Vazir? Kechirasiz... Uch haftadan beri har kuni shu yerdaman. Xotinim «yo ish, yo oila» dedi. Ish yaxshi, lekin ikkinchi farzandimizning birinchi qadamini ko'rmadim.
+{ayol:Госпожа министр|Господин министр}? Простите... Уже три недели я здесь каждый день до ночи. Жена сказала: «Или работа, или семья». Работа хорошая, но я не увидел первых шагов нашего второго ребёнка.
+Minister? I'm sorry... I've been here like this every day for three weeks. My wife says “the job or the family”. It's a good job, but I missed our second child's first steps.
+
+Budjet mavsumida ham smena: kim qaysi kuni kech qolishi jadval bilan
+Смены и в бюджетный сезон: кто в какой день задерживается, по графику
+Shifts in budget season too: a schedule for who stays late on which day
+
+Jasurbek jilmaydi: «Bu birinchi marta eshitayotgan gapim».
+Жасурбек улыбнулся: «Такое я слышу впервые».
+Jasurbek smiles: “That's the first time I've heard that.”
+
+Budjet mavsumi — hamma uchun og'ir. Mukofot beramiz
+Бюджетный сезон тяжёлый для всех. Дадим премию
+Budget season is hard on everyone. You'll get a bonus
+
+Pul yaxshi, lekin uyga erta borish yaxshiroq edi.
+Деньги — это хорошо, но прийти домой пораньше было бы лучше.
+Money is good, but getting home earlier would have been better.
+
+# vh_kech
+Kech qaytdingiz
+Вы вернулись поздно
+You're home late
+
+Soat {kech_vaqt}. Uyda ovqat sovib qolgan, bolalar o'z xonalarida.
+{kech_vaqt}. Ужин дома остыл, дети в своих комнатах.
+{kech_vaqt}. Dinner has gone cold and the children are in their rooms.
+
+Yana kech. Bolalar sizni kutib-kutib, televizorda yangiliklardan ko'rishdi: «{ayol:oyimiz|dadamiz} televizorda».
+Опять поздно. Дети ждали-ждали и увидели вас в новостях: «{ayol:Мама|Папа} в телевизоре».
+Late again. The children waited and waited, then saw you on the news: “{ayol:Mum|Dad} is on TV”.
+
+Kechirasan. Budjet mavsumi tugasa, hammasi o'zgaradi
+Прости. Кончится бюджетный сезон, и всё изменится
+I'm sorry. Everything will change when budget season is over
+
+Budjet mavsumi har yili keladi.
+Бюджетный сезон наступает каждый год.
+Budget season comes every year.
+
+Bolalarning xonasiga kirib, har biri bilan gaplashaman
+Захожу к детям и говорю с каждым
+Go to the children's rooms and talk to each of them
+
+Mohinur ko'zini ochib: «{ayol:Oyi|Dada}, bugun ham davlatni qutqardingizmi?» dedi.
+Мохинур открыла глаза: «{ayol:Мама|Папа}, вы и сегодня спасали государство?»
+Mohinur opens her eyes: “{ayol:Mum|Dad}, did you save the country again today?”
+
+Men ham dam olmayapman-ku!
+Я ведь тоже не отдыхаю!
+I'm not exactly resting either!
+
+Hech kim sizni dam olyapsan demadi.
+Никто и не говорил, что вы отдыхаете.
+Nobody said you were resting.
+
+# vh_telefon
+To'qqiz qo'ng'iroq
+Девять звонков
+Nine calls
+
+Soat {kech_vaqt}. Telefoningizda to'qqizta javobsiz qo'ng'iroq: hammasi uydan.
+{kech_vaqt}. На телефоне девять пропущенных, все из дома.
+{kech_vaqt}. Nine missed calls on your phone, all from home.
+
+Nega telefonni olmaysiz? Vazir bo'lsangiz ham, bitta xabar yozish mumkin-ku!
+Почему вы не берёте трубку? Даже министр может написать одно сообщение!
+Why don't you pick up? Even a minister can write one message!
+
+Kechir. Bundan buyon kech qolsam, albatta yozaman
+Прости. Теперь, если задержусь, обязательно напишу
+I'm sorry. From now on I'll always write if I'm late
+
+Bitta xabar. Ko'p so'ramayman.
+Одно сообщение. Я много не прошу.
+One message. I'm not asking for much.
+
+Hukumat yig'ilishida telefon o'chiq edi, tushun
+На заседании правительства телефон был выключен, пойми
+The phone was off at the government meeting, please understand
+
+Tushunaman. Siz ham bizni tushuning.
+Понимаю. Поймите и вы нас.
+I understand. Understand us too.
+
+# vh_janjal
+Janjal
+Ссора
+A quarrel
+
+Soat {kech_vaqt}. Ostonadan o'tishingiz bilan janjal boshlandi.
+{kech_vaqt}. Едва вы переступили порог, началась ссора.
+{kech_vaqt}. The quarrel starts as soon as you step through the door.
+
+Butun mamlakat budjetini hisoblaysiz, lekin o'z uyingizga vaqt topolmaysiz! Bolalarning maktabi, onangizning dorisi, uyning hamma ishi — menda.
+Вы считаете бюджет целой страны, а на собственный дом времени не находите! Школа детей, лекарства вашей матери, все дела по дому — всё на мне.
+You count the budget of a whole country, but you can't find time for your own home! The children's school, your mother's medicine, everything in the house is on me.
+
+Haqsan. Dam olish kunlari telefonni o'chiraman
+{ayol:Ты прав|Ты права}. По выходным буду выключать телефон
+You're right. I'll switch my phone off at weekends
+
+Va'dalaringizni ko'p eshitganman.
+Ваших обещаний я уже {ayol:наслушался|наслушалась}.
+I've heard plenty of your promises.
+
+Bu uydagi hamma narsa shu ish tufayli!
+Всё в этом доме есть благодаря этой работе!
+Everything in this house comes from this job!
+
+Eshik qattiq yopildi. Bolalar xonasidan yig'i eshitildi.
+Хлопнула дверь. Из детской послышался плач.
+The door slams. Crying is heard from the children's room.
+
+Indamay eshitaman, keyin kechirim so'rayman
+Молча слушаю, потом прошу прощения
+Listen in silence, then apologise
+
+Oxirida u charchab o'tirdi: «Men sizni sog'inaman, xolos».
+{ayol:Под конец он устало сел|Под конец она устало села}: «Я просто скучаю по вам, вот и всё».
+In the end {ayol:he|she} sits down, tired out: “I miss you, that's all.”
+
+# vh_tugilgan
+Unutilgan kun
+Забытый день
+The forgotten day
+
+Soat {kech_vaqt}. Stolda shami o'chib qolgan tort.
+{kech_vaqt}. На столе торт с погасшими свечами.
+{kech_vaqt}. On the table there's a cake with its candles burnt out.
+
+Bugun Jasurning tug'ilgan kuni edi. U sizni kutib, uch marta eshikka chiqdi.
+Сегодня у Жасура был день рождения. Он ждал вас и трижды выходил к двери.
+It was Jasur's birthday today. He waited for you and went to the door three times.
+
+Jasurni uyg'otib, ertangi kunni unga ajrataman
+Бужу Жасура и обещаю ему завтрашний день
+Wake Jasur and give him the whole of tomorrow
+
+Jasur ko'zini ishqab: «Rostdanmi? Ertaga futbolga boramizmi?»
+Жасур трёт глаза: «Правда? Завтра пойдём на футбол?»
+Jasur rubs his eyes: “Really? Can we go to the football tomorrow?”
+
+Ertaga yaxshi sovg'a olib beraman
+Завтра куплю хороший подарок
+I'll buy him a nice present tomorrow
+
+Sovg'ani oldi, «rahmat» deb xonasiga kirib ketdi.
+Подарок он взял, сказал «спасибо» и ушёл к себе.
+He took the present, said “thank you” and went to his room.
+
+# vh_ultimatum
+Jiddiy gap
+Серьёзный разговор
+A serious talk
+
+Soat {kech_vaqt}. Turmush o'rtog'ingiz oshxonada kutib o'tiribdi.
+{kech_vaqt}. {ayol:Муж|Жена} ждёт вас на кухне.
+{kech_vaqt}. Your {ayol:husband|wife} is waiting in the kitchen.
+
+Uch oydan beri bolalar sizni kechki ovqatda ko'rmadi. Men bolalarni olib onamnikiga ketmoqchiman. Bir oz o'ylab olishim kerak.
+Три месяца дети не видели вас за ужином. Я хочу уехать с детьми к своей маме. Мне нужно немного подумать.
+For three months the children haven't seen you at dinner. I want to take them to my mother's. I need some time to think.
+
+Ketma. Har haftada uch kun kechki ovqatda bo'laman — bu so'zim
+Не уезжай. Три дня в неделю буду дома к ужину, даю слово
+Don't go. I'll be home for dinner three days a week, I give you my word
+
+Ko'ramiz. Bu safar so'zingizda turing.
+Посмотрим. На этот раз сдержите слово.
+We'll see. Keep your word this time.
+
+Oilaviy psixologga birga boramiz
+Пойдём вместе к семейному психологу
+Let's go to a family counsellor together
+
+Birinchi suhbatdan keyin u yig'lamay gapirdi.
+После первой беседы {ayol:он говорил спокойно, без надрыва|она говорила уже без слёз}.
+After the first session {ayol:he spoke calmly|she spoke without crying}.
+
+Hozir boshqa iloji yo'q
+Сейчас по-другому никак
+There's no other way right now
+
+Ertasi kuni uy bo'm-bo'sh edi. Stolda xat qoldi.
+На следующий день дом был пуст. На столе осталось письмо.
+The next day the house was empty. A letter lay on the table.
+
+# vh_sovuq
+Kutilmagan erta kelish
+Неожиданно рано
+Unexpectedly early
+
+Bugun soat yettida uyga keldingiz. Bolalar hayron qarashdi.
+Сегодня вы пришли домой в семь. Дети смотрят с удивлением.
+You came home at seven today. The children stare in surprise.
+
+Uydamisiz? Kalendarga belgilab qo'yaman.
+Вы дома? Отмечу в календаре.
+You're home? I'll mark it on the calendar.
+
+Hammaga kiyinglar: kechki sayrga chiqamiz
+Одевайтесь все: идём на вечернюю прогулку
+Coats on, everyone: we're going for an evening walk
+
+Kechki bog'da Mohinur charxpalakka chiqdi, Jasur esa sizga yangi o'yinini ko'rsatdi.
+В вечернем парке Мохинур каталась на колесе обозрения, а Жасур показал вам свою новую игру.
+In the evening park Mohinur rode the big wheel, and Jasur showed you his new game.
+
+Charchadim, dam olaman
+Устал{ayol:а|}, отдохну
+I'm tired, I'll rest
+
+Erta kelganingiz hech narsani o'zgartirmadi.
+То, что вы пришли рано, ничего не изменило.
+Coming home early changed nothing.
+
+# vh_kechki
+Kechki ovqat
+Ужин
+Dinner
+
+Oddiy kechki ovqat. Hamma joyida.
+Обычный ужин. Все на своих местах.
+An ordinary dinner. Everyone is in their place.
+
+{ayol:Oyi|Dada}, maktabda o'qituvchi «davlat qarzi» haqida gapirdi. Bizning qarzimiz ko'pmi?
+{ayol:Мама|Папа}, учитель в школе рассказывал про «государственный долг». Наш долг большой?
+{ayol:Mum|Dad}, our teacher talked about “public debt” at school. Do we owe a lot?
+
+Qog'oz olib, bolalarga budjetni tushuntiraman
+Беру бумагу и объясняю детям бюджет
+Take some paper and explain the budget to the children
+
+Jasur hammasini tushunmadi, lekin «qarzni qaytarish kerak» degan gapni yaxshi esladi.
+Жасур понял не всё, но слова «долг надо возвращать» запомнил хорошо.
+Jasur didn't understand everything, but he remembers one thing well: “debts must be paid back”.
+
+Bugun charchadim, keyin
+Сегодня устал{ayol:а|}, потом
+I'm tired today, another time
+
+Jasur qoshiq bilan tarelkani chertib o'tirdi.
+Жасур сидел и постукивал ложкой по тарелке.
+Jasur sat tapping his plate with a spoon.

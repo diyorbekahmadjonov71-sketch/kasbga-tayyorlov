@@ -1,0 +1,512 @@
+# vh_birinchi_kech
+Birinchi kechki ovqat
+Первый ужин
+The first dinner
+
+{kech_qoldi:Soat {kech_vaqt}. Birinchi kun cho'zildi, lekin uyda hech kim yotmagan.|Birinchi ish kunidan keyin uydasiz.} Darvozadan kirasiz: hovlida chiroqlar, basseyn suvi yoritilgan, oshxonadan palov hidi. Butun oila dasturxon atrofida.
+{kech_qoldi:{kech_vaqt}. Первый день затянулся, но дома никто не лёг спать.|После первого рабочего дня вы дома.} Входите в ворота: во дворе огни, вода в бассейне подсвечена, из кухни пахнет пловом. Вся семья за дастарханом.
+{kech_qoldi:{kech_vaqt}. The first day was a long one, but nobody at home has gone to bed.|You're home after your first day at work.} You come in through the gate: lights in the yard, the pool glowing, the smell of palov from the kitchen. The whole family is at the table.
+
+Xo'sh, vazirimiz, birinchi kun qalay o'tdi? Bolalar kun bo'yi televizordan sizni qidirishdi.
+Ну что, {ayol:наша госпожа министр|наш министр}, как прошёл первый день? Дети весь день искали вас в телевизоре.
+Well, Minister, how was the first day? The children looked for you on television all day.
+
+Stol ustidagi planshet jiringladi. Bostonda hozir tong: Bekzod darsga ketayotib qo'ng'iroq qildi.
+Планшет на столе зазвонил. В Бостоне сейчас утро: Бекзод звонит по дороге на занятия.
+The tablet on the table rings. It's morning in Boston: Bekzod is calling on his way to class.
+
+{ayol:Oyi|Dada}, tabriklayman! Bu yerdagi o'zbek talabalar ham yangilikni ko'rishdi. Endi hamma mendan budjet haqida so'raydi.
+{ayol:Мама|Папа}, поздравляю! Узбекские студенты здесь тоже видели новость. Теперь все расспрашивают меня про бюджет.
+{ayol:Mum|Dad}, congratulations! The Uzbek students here saw the news too. Now everyone asks me about the budget.
+
+«O'qishingni qo'yma. Bu yerdagi ishlar bizga qoladi»
+«Учёбу не запускай. Здешние дела предоставь нам»
+“Keep up your studies. Leave things here to us”
+
+Xo'p. Faqat bitta gap: kuzgi semestr hisobi avgustda keladi. Bu yil biroz qimmatlashdi.
+Хорошо. Только одно: счёт за осенний семестр придёт в августе. В этом году немного дороже.
+All right. Just one thing: the bill for the autumn semester comes in August. It's a bit higher this year.
+
+«Bugun hech kim ish haqida gapirmasin: palov soviyapti»
+«Сегодня никто не говорит о работе: плов остывает»
+“Nobody talks about work tonight: the palov is getting cold”
+
+Mohinur planshetni akasiga palovni ko'rsatish uchun aylantirdi. Bekzod «adolatsizlik» deb kuldi.
+Мохинур повернула планшет, чтобы показать брату плов. Бекзод засмеялся: «Так нечестно».
+Mohinur turns the tablet to show her brother the palov. Bekzod laughs: “That's not fair.”
+
+Yangi vazifa — yangi hayot. Lekin bu hovli, uchta qimmat maktab va Amerikadagi o'qish — hammasi bitta maoshga qarab turibdi.
+Новая должность — новая жизнь. Но этот дом с двором, три дорогие школы и учёба в Америке — всё держится на одной зарплате.
+A new post, a new life. But this house, three expensive schools and the studies in America all hang on one salary.
+
+# vh_maktab_narx
+Maktab narxi oshdi
+Школа подорожала
+School fees have gone up
+
+Kechki ovqatda turmush o'rtog'ingiz maktabdan kelgan xatni stol ustiga qo'ydi.
+За ужином {ayol:муж положил|жена положила} на стол письмо из школы.
+At dinner your {ayol:husband|wife} puts a letter from the school on the table.
+
+Sevaraning xalqaro maktabi kelasi o'quv yildan to'lovni 15 foiz oshiryapti. Yana xalqaro imtihonlar uchun alohida pul. Jasur bilan Mohinurning maktabi ham narxni ko'tarmoqchi.
+Международная школа Севары со следующего учебного года повышает плату на 15 процентов. И отдельно деньги за международные экзамены. Школа Жасура и Мохинур тоже собирается поднять цену.
+Sevara's international school is raising its fees by 15 per cent from next year. And there's a separate charge for the international exams. Jasur and Mohinur's school is planning a rise too.
+
+{ayol:Oyi|Dada}, men shu maktabda qolishim kerak. Bir yil qoldi, imtihonlarga tayyorlanyapman. Do'stlarim hammasi shu yerda.
+{ayol:Мама|Папа}, мне нужно остаться в этой школе. Остался год, я готовлюсь к экзаменам. Все мои друзья здесь.
+{ayol:Mum|Dad}, I have to stay at this school. There's one year left and I'm studying for my exams. All my friends are here.
+
+Hammasini to'laymiz: bolalarning ta'limi — eng muhim
+Платим за всё: образование детей важнее всего
+Pay for everything: the children's education comes first
+
+Sevara yengil nafas oldi. Turmush o'rtog'ingiz esa kalkulyatorni qo'ldan qo'ymadi.
+Севара вздохнула с облегчением. А {ayol:муж так и не выпустил|жена так и не выпустила} калькулятор из рук.
+Sevara breathes a sigh of relief. Your {ayol:husband|wife} doesn't let go of the calculator.
+
+Sevara qolsin, Jasur va Mohinur yaxshi davlat maktabiga o'tsin
+Севара остаётся, Жасур и Мохинур идут в хорошую государственную школу
+Sevara stays; Jasur and Mohinur move to a good state school
+
+Jasur yig'lab xonasiga kirib ketdi: «Do'stlarim qolyapti!» Ertasi kuni yangi maktabda futbol jamoasiga yozildi.
+Жасур в слезах убежал к себе: «Мои друзья остаются там!» На следующий день в новой школе он записался в футбольную команду.
+Jasur ran to his room in tears: “My friends are staying there!” The next day he joined the football team at his new school.
+
+Sevara ham ixtisoslashgan davlat maktabiga imtihon topshirsin
+Пусть и Севара сдаёт экзамен в специализированную госшколу
+Let Sevara take the exam for a specialised state school too
+
+Sevara uch hafta tayyorlanib, imtihondan o'tdi. «Bu yerda o'qituvchilar zo'r ekan», dedi bir oydan keyin.
+Севара три недели готовилась и сдала экзамен. «Учителя здесь отличные», — сказала она через месяц.
+Sevara studied for three weeks and passed. “The teachers here are great,” she said a month later.
+
+# vh_aqsh_tolov
+Semestr hisobi
+Счёт за семестр
+The semester bill
+
+Planshetda Bekzod. Bostonda ertalab, uning yuzida xavotir.
+На планшете Бекзод. В Бостоне утро, лицо у него встревоженное.
+Bekzod is on the tablet. It's morning in Boston and he looks worried.
+
+{ayol:Oyi|Dada}, universitetdan kuzgi semestr hisobi keldi: {semestr_t} mln so'mga to'g'ri keladi. Oyiga yashash puli alohida. Dollar ham qimmatlashdi.
+{ayol:Мама|Папа}, из университета пришёл счёт за осенний семестр: это {semestr_t} млн сумов. Деньги на жизнь каждый месяц отдельно. И доллар подорожал.
+{ayol:Mum|Dad}, the university has sent the bill for the autumn semester: it comes to {semestr_t} million soums. My monthly living costs are on top. And the dollar has gone up.
+
+Hisobda {hamyon_t} mln qoldi. Bu yilgi to'lovni to'lasak, ikki yilga yetadigan jamg'arma qolmaydi.
+На счету осталось {hamyon_t} млн. Если оплатим этот год, сбережений на два года не останется.
+There are {hamyon_t} million left in the account. If we pay for this year, there won't be enough saved for two more.
+
+To'laymiz. O'g'limiz eng yaxshi joyda o'qisin
+Платим. Пусть сын учится в лучшем месте
+Pay it. Our son should study at the best place
+
+Rahmat, {ayol:oyi|dada}. Sizni uyaltirmayman.
+Спасибо, {ayol:мама|папа}. Я вас не подведу.
+Thank you, {ayol:Mum|Dad}. I won't let you down.
+
+Universitetga moddiy yordam uchun ariza ber: hujjatlarni tayyorlaymiz
+Подай заявление на финансовую помощь университета: документы подготовим
+Apply for the university's financial aid: we'll prepare the papers
+
+Uch haftadan keyin javob keldi: grant berildi, to'lov ancha kamaydi. Lekin daromad deklaratsiyangizni ham so'rashdi.
+Через три недели пришёл ответ: грант дали, плата заметно снизилась. Но попросили и вашу декларацию о доходах.
+The answer came in three weeks: he got a grant and the fee is much lower. But they asked for your income declaration too.
+
+Kampusda yarim kunlik ish top: yashash pulini o'zing ishlab top
+Найди подработку в кампусе: на жизнь зарабатывай сам
+Find a part-time job on campus: earn your own living costs
+
+Kutubxonada ish topdim. Kechqurun to'rt soat. Uyquga kamroq vaqt qoladi, lekin mayli.
+Нашёл работу в библиотеке. Четыре часа по вечерам. На сон останется меньше, но ладно.
+I found a job in the library. Four hours in the evening. Less time to sleep, but all right.
+
+Kelasi yildan arzonroq davlat universitetiga o'tkazishni o'ylab ko'r
+Подумай о переводе в университет подешевле со следующего года
+Think about moving to a cheaper state university next year
+
+Bekzod uzoq jim turdi. «Hamma do'stlarim shu yerda... Xo'p, o'ylab ko'raman.» Bir oydan keyin hujjat topshirdi.
+Бекзод долго молчал. «Все мои друзья здесь... Хорошо, подумаю». Через месяц он подал документы.
+Bekzod was silent for a long time. “All my friends are here... All right, I'll think about it.” A month later he applied.
+
+# vh_bekzod_tun
+Tungi qo'ng'iroq
+Ночной звонок
+A call in the night
+
+Tungi soat ikki. Telefon jiringladi: Bekzod.
+Два часа ночи. Зазвонил телефон: Бекзод.
+Two in the morning. The phone rings: it's Bekzod.
+
+{ayol:Oyi|Dada}, uyg'otib yubordimmi? Bu yerda hammasi qiyin. Ikkita imtihondan yomon baho oldim. Hamma o'z oilasi bilan bayramga ketdi, men yotoqxonada yolg'izman.
+{ayol:Мама|Папа}, я вас разбудил? Здесь всё трудно. Два экзамена сдал плохо. Все разъехались на праздник к семьям, а я один в общежитии.
+{ayol:Mum|Dad}, did I wake you? Everything's hard here. I did badly in two exams. Everyone has gone home to their families for the holiday, and I'm alone in the dormitory.
+
+Ba'zan o'ylayman: qaytib, Toshkentda o'qisam-chi? Pulingiz ham shuncha ketmasdi.
+Иногда думаю: может, вернуться и учиться в Ташкенте? И денег у вас уходило бы меньше.
+Sometimes I think: what if I came back and studied in Tashkent? It wouldn't cost you so much either.
+
+Qishki ta'tilda oldingga uchib boraman
+На зимних каникулах прилечу к тебе
+I'll fly over to see you in the winter holidays
+
+Rostdanmi? Unda sizga Bostonni ko'rsataman!
+Правда? Тогда я покажу вам Бостон!
+Really? Then I'll show you Boston!
+
+Chida, o'g'lim. Har kuni kechqurun video qo'ng'iroq qilamiz
+Держись, сынок. Каждый вечер будем созваниваться по видео
+Hang on, son. We'll have a video call every evening
+
+Xo'p. Faqat siz ham qo'ng'iroqni o'tkazib yubormang.
+Хорошо. Только и вы не пропускайте звонки.
+All right. But don't you miss the calls either.
+
+Xohlasang, qayt. Toshkentdagi xalqaro universitetga o'tkazamiz
+Хочешь — возвращайся. Переведём тебя в международный университет в Ташкенте
+Come back if you want. We'll move you to an international university in Tashkent
+
+Bekzod yig'lab yubordi, keyin kulib: «Onamning oshini sog'indim». Bir oydan keyin u uyda edi.
+Бекзод расплакался, а потом засмеялся: «Соскучился по маминому плову». Через месяц он был дома.
+Bekzod burst into tears, then laughed: “I miss Mum's cooking.” A month later he was home.
+
+# vh_jurnalist
+«Vazir o'g'lini qanday o'qitadi?»
+«На какие деньги министр учит детей?»
+“How does the minister afford it?”
+
+Kechki ovqat paytida turmush o'rtog'ingiz telefonini sizga uzatdi. Mashhur telegram kanalda post.
+За ужином {ayol:муж протянул|жена протянула} вам телефон. Пост в известном телеграм-канале.
+At dinner your {ayol:husband|wife} hands you a phone. There's a post on a well-known Telegram channel.
+
+«Moliya vazirining {aqsh:o'g'li AQShda o'qiydi|o'g'li AQShda o'qigan}, qizi xalqaro maktabda, oilasi hovlida yashaydi. Yiliga yuz minglab dollar. Vazirning maoshi bunga yetadimi?» Ostida ming izoh.
+«Сын министра финансов {aqsh:учится в США|учился в США}, дочь в международной школе, семья живёт в доме с двором и бассейном. Сотни тысяч долларов в год. Хватает ли на это зарплаты министра?» Под постом тысяча комментариев.
+“The finance minister's {aqsh:son studies in the USA|son studied in the USA}, the daughter goes to an international school, the family lives in a big house. Hundreds of thousands of dollars a year. Is a minister's salary enough for that?” There are a thousand comments below.
+
+Maktabda ham hamma shuni so'radi. Bir bola «dadang davlat pulini o'g'irlaydimi» dedi.
+В школе тоже все об этом спрашивали. Один мальчик сказал: «Твой папа ворует у государства?»
+Everyone asked about it at school too. One boy said, “Does your dad steal from the state?”
+
+Daromad va xarajat deklaratsiyamni ochiq e'lon qilaman
+Открыто публикую декларацию о доходах и расходах
+Publish my declaration of income and spending
+
+Ertasi kuni deklaratsiya chop etildi: maosh, jamg'arma, hovli qachon olingani. Izohlar ikkiga bo'lindi, lekin savol yopildi.
+На следующий день декларацию опубликовали: зарплата, сбережения, когда купили дом. Комментарии разделились, но вопрос был закрыт.
+The declaration came out the next day: salary, savings, when the house was bought. Opinions were divided, but the question was closed.
+
+Javob bermayman: bu oilaviy masala
+Не отвечаю: это семейное дело
+No answer: it's a family matter
+
+Post yana bir hafta aylandi. «Jim turibdi — demak, rost» degan izohlar ko'paydi.
+Пост гулял ещё неделю. Прибавилось комментариев: «Молчит — значит, правда».
+The post went round for another week. More and more comments said, “Silence means it's true.”
+
+Bekzodni kelasi yildan grant bilan o'qishga o'tkazamiz
+Со следующего года переведём Бекзода на учёбу по гранту
+From next year Bekzod will study on a grant
+
+Bekzod: «Tushundim, {ayol:oyi|dada}. Grant uchun ariza beraman. Faqat meni ham tushuning.»
+Бекзод: «Понял, {ayol:мама|папа}. Подам на грант. Только поймите и меня».
+Bekzod: “I understand, {ayol:Mum|Dad}. I'll apply for a grant. Just try to understand me too.”
+
+# vh_sinfdosh
+Boy sinfdoshlar
+Богатые одноклассники
+Rich classmates
+
+Mohinur maktabdan yig'lab keldi.
+Мохинур пришла из школы в слезах.
+Mohinur comes home from school crying.
+
+Sinfdoshimning tug'ilgan kuni Dubayda bo'larkan. Hamma boryapti, faqat men emas!
+У моей одноклассницы день рождения будет в Дубае. Все едут, только я нет!
+My classmate is having her birthday in Dubai. Everyone's going except me!
+
+Jasurning sinfida ham hammada eng yangi telefon. Bir sinfdoshining otasi — katta qurilish firmasi egasi — «vazirning bolasi bilan do'st bo'lsin» deb Jasurni yozgi lagerga taklif qilibdi. Bepul.
+В классе Жасура тоже у всех самые новые телефоны. Отец одного мальчика, владелец крупной строительной фирмы, пригласил Жасура в летний лагерь: «пусть дружит с сыном министра». Бесплатно.
+Everyone in Jasur's class has the newest phone too. One boy's father owns a big construction firm; he has invited Jasur to a summer camp so that “our boys can be friends”. Free of charge.
+
+Dubayga ham, lagerga ham yo'q. Bayramni o'zimiz uyda qilamiz
+Ни в Дубай, ни в лагерь. Праздник устроим дома сами
+No to Dubai and no to the camp. We'll have our own party at home
+
+Mohinur kechqurun hovlida do'stlari bilan bayram qildi. Basseyn yonidagi tort Dubaydan qolishmadi.
+Вечером Мохинур праздновала во дворе с друзьями. Торт у бассейна был не хуже дубайского.
+In the evening Mohinur had a party in the yard with her friends. The cake by the pool was as good as Dubai.
+
+Mohinurni Dubayga yuboramiz, lagerni rad etamiz
+Мохинур отпускаем в Дубай, от лагеря отказываемся
+Send Mohinur to Dubai, turn the camp down
+
+Mohinur baxtdan sakrardi. Turmush o'rtog'ingiz esa hisobni ko'rib, bosh chayqadi.
+Мохинур прыгала от счастья. А {ayol:муж посмотрел|жена посмотрела} на счёт и {ayol:покачал|покачала} головой.
+Mohinur jumped for joy. Your {ayol:husband|wife} looked at the account and shook {ayol:his|her} head.
+
+Jasur lagerga borsin: bolalar do'stligi
+Пусть Жасур едет в лагерь: это детская дружба
+Let Jasur go to the camp: it's just children being friends
+
+Ikki oydan keyin o'sha firma vazirlikka katta davlat shartnomasi bo'yicha xat yozdi. Xatda «hurmat bilan, Jasurning do'stining otasi».
+Через два месяца та фирма написала в министерство письмо о крупном госконтракте. С подписью: «С уважением, отец друга Жасура».
+Two months later that firm wrote to the ministry about a big state contract. The letter was signed: “With respect, the father of Jasur's friend”.
+
+# vh_villa_xarajat
+Hovli xarajati
+Расходы на дом
+The cost of the house
+
+Qish. Hovlidagi gaz va elektr hisobi, qorovul, bog'bon, uy ishlariga yordamchi — hammasining hisobi bir kunda keldi.
+Зима. Счета за газ и свет, охранник, садовник, помощница по дому — всё пришло в один день.
+Winter. Gas and electricity, the guard, the gardener, the housekeeper: all the bills came on the same day.
+
+Bu hovli bizni yeb qo'yyapti. Basseyn isitgichi buzildi, tomni ta'mirlash kerak. Har oy faqat uy uchun shuncha pul ketadi.
+Этот дом нас съедает. Сломался подогрев бассейна, надо чинить крышу. Каждый месяц столько денег уходит только на дом.
+This house is eating us up. The pool heater is broken and the roof needs repair. So much money goes on the house alone every month.
+
+Eski kvartiramiz bo'sh turibdi. Uni ijaraga bersak bo'lardi.
+Наша старая квартира стоит пустая. Можно было бы её сдавать.
+Our old flat is standing empty. We could rent it out.
+
+Kvartirani ijaraga beramiz
+Сдаём квартиру
+Rent out the flat
+
+Bir haftada ijarachi topildi: yosh shifokor oila.
+Через неделю нашлись жильцы: молодая семья врачей.
+Tenants were found in a week: a young family of doctors.
+
+Xizmatchilarni qisqartiramiz, basseynni qishga yopamiz
+Сокращаем помощников, бассейн на зиму закрываем
+Fewer staff, and close the pool for winter
+
+Bog'bon ketayotib qo'lingizni siqdi. Endi hovlini dam olish kunlari o'zingiz supurasiz.
+Садовник на прощание пожал вам руку. Теперь по выходным вы сами подметаете двор.
+The gardener shook your hand when he left. Now you sweep the yard yourself at weekends.
+
+Hovlini sotib, kichikroq uyga ko'chamiz
+Продаём дом и переезжаем в жильё поменьше
+Sell the house and move to a smaller one
+
+Bolalar yig'ladi: «Bu bizning uyimiz-ku!» Lekin hisobda birdan pul paydo bo'ldi.
+Дети плакали: «Это же наш дом!» Зато на счету вдруг появились деньги.
+The children cried: “But this is our home!” Suddenly there was money in the account.
+
+Hammasi qolsin: vazir oilasi shunday yashashi kerak
+Всё остаётся: семья министра должна жить так
+Keep everything: this is how a minister's family should live
+
+Usta kelib basseynni tuzatdi. Hisob esa keyingi oyga qoldi.
+Пришёл мастер и починил бассейн. А счёт остался на следующий месяц.
+A repairman came and fixed the pool. The bill was left for next month.
+
+# vh_bekzod_bitiruv
+Bekzod bitirdi
+Бекзод закончил учёбу
+Bekzod graduates
+
+Planshetda Bekzod — qora mantiya va to'rtburchak qalpoqda. Bostonda bitiruv kuni.
+На планшете Бекзод в чёрной мантии и квадратной шапочке. В Бостоне день выпуска.
+Bekzod is on the tablet in a black gown and a square cap. It's graduation day in Boston.
+
+{ayol:Oyi|Dada}, diplom qo'limda! Ikki firma ish taklif qildi: biri shu yerda, Bostonda, maoshi yaxshi. Ikkinchisi Toshkentda, IT Parkdagi kompaniya.
+{ayol:Мама|Папа}, диплом у меня в руках! Две компании предложили работу: одна здесь, в Бостоне, зарплата хорошая. Вторая в Ташкенте, в IT Park.
+{ayol:Mum|Dad}, I've got my diploma! Two companies have offered me a job: one here in Boston, good pay. The other in Tashkent, at IT Park.
+
+Men qaytishingni xohlayman. Lekin qaror seniki.
+Я хочу, чтобы ты вернулся. Но решать тебе.
+I want you to come back. But it's your decision.
+
+Toshkentga qayt: o'z yurtingda ishla
+Возвращайся в Ташкент: работай на родине
+Come back to Tashkent: work in your own country
+
+Bekzod bir oydan keyin uyda edi. Birinchi maoshiga Mohinurga velosiped oldi.
+Через месяц Бекзод был дома. С первой зарплаты купил Мохинур велосипед.
+Bekzod was home in a month. With his first salary he bought Mohinur a bicycle.
+
+Bostonda qol, tajriba orttir
+Оставайся в Бостоне, набирайся опыта
+Stay in Boston and get some experience
+
+Endi u o'zini o'zi boqadi. Siz uchun bitta xarajat kamaydi, lekin dasturxonda bitta stul bo'sh qoldi.
+Теперь он обеспечивает себя сам. У вас одним расходом меньше, но за дастарханом один стул остался пустым.
+Now he supports himself. That's one expense fewer for you, but one chair at the table stays empty.
+
+# vh_bekzod_bitiruv_uy
+Bekzod Toshkentdagi universitetni imtiyozli diplom bilan bitirdi. Butun oila bitiruv kechasida.
+Бекзод с отличием окончил университет в Ташкенте. Вся семья на выпускном вечере.
+Bekzod has graduated with honours from a university in Tashkent. The whole family is at the graduation party.
+
+{ayol:Oyi|Dada}, AQShdan qaytganimga afsuslanmayman. IT Parkdagi kompaniya meni ishga oldi. Birinchi maoshim bilan sizni restoranga olib boraman!
+{ayol:Мама|Папа}, я не жалею, что вернулся из США. Компания в IT Park взяла меня на работу. С первой зарплаты поведу вас в ресторан!
+{ayol:Mum|Dad}, I don't regret coming back from the USA. A company at IT Park has hired me. I'll take you to a restaurant with my first salary!
+
+Tabriklayman, o'g'lim. Bugun men to'layman
+Поздравляю, сынок. Сегодня плачу я
+Congratulations, son. Tonight is on me
+
+Bekzod kuldi: «Vazir to'laydi — budjetdan emas, cho'ntagidan!»
+Бекзод засмеялся: «Платит министр, и не из бюджета, а из своего кармана!»
+Bekzod laughs: “The minister is paying, and out of {ayol:her|his} own pocket, not the budget!”
+
+Birinchi maoshingning bir qismini jamg'arishni o'rgan
+Учись откладывать часть первой зарплаты
+Learn to save part of your first salary
+
+Xo'p, {ayol:oyi|dada}. Lekin restoranga baribir boramiz.
+Хорошо, {ayol:мама|папа}. Но в ресторан мы всё равно пойдём.
+All right, {ayol:Mum|Dad}. But we're still going to the restaurant.
+
+# vh_sevara_chet
+Sevaraning tanlovi
+Выбор Севары
+Sevara's choice
+
+Sevara maktabni bitirdi. Qo'lida xat bilan yugurib kirdi.
+Севара окончила школу. Она вбежала с письмом в руках.
+Sevara has finished school. She runs in with a letter in her hand.
+
+{ayol:Oyi|Dada}! Londondagi universitetga qabul qilindim! Lekin grant faqat qisman: yiliga bir necha ming funt to'lash kerak.
+{ayol:Мама|Папа}! Меня приняли в университет в Лондоне! Но грант только частичный: надо платить несколько тысяч фунтов в год.
+{ayol:Mum|Dad}! I've been accepted by a university in London! But it's only a partial grant: we'd have to pay a few thousand pounds a year.
+
+{aqsh:Bekzodga shuncha yil to'layapmiz. Endi Sevaraga ham.|Bekzod qaytgani yaxshi bo'ldi. Endi Sevara.} Hisobda {hamyon_t} mln qoldi.
+{aqsh:Столько лет платим за Бекзода. Теперь и за Севару.|Хорошо, что Бекзод вернулся. Теперь Севара.} На счету осталось {hamyon_t} млн.
+{aqsh:We've been paying for Bekzod all these years. Now Sevara too.|It's good that Bekzod came back. Now Sevara.} There are {hamyon_t} million left in the account.
+
+Londonga boradi. Qizim o'g'limdan kam emas
+Поедет в Лондон. Дочь у меня не хуже сына
+She goes to London. My daughter deserves as much as my son
+
+Sevara sizni quchoqladi. Avgustda u ham planshet ekraniga ko'chdi.
+Севара обняла вас. В августе и она переехала на экран планшета.
+Sevara hugged you. In August she too moved to the tablet screen.
+
+Toshkentdagi xalqaro universitet filialida o'qisin
+Пусть учится в ташкентском филиале международного университета
+Let her study at an international university's Tashkent branch
+
+Sevara bir hafta gaplashmadi. Keyin do'stlari ham shu yerda qolishini bildi va yumshadi.
+Севара неделю не разговаривала. Потом узнала, что и друзья остаются здесь, и смягчилась.
+Sevara didn't speak for a week. Then she found out her friends were staying too, and she softened.
+
+Davlat granti bilan Toshkentdagi universitetga topshirsin
+Пусть поступает в ташкентский университет на госгрант
+Let her apply to a university in Tashkent on a state grant
+
+Sevara grantga kirdi. «Vazirning qizi grantda o'qiydi» degan xabar telegramda ijobiy izohlar bilan tarqaldi.
+Севара прошла на грант. Новость «Дочь министра учится по гранту» разошлась в телеграме с добрыми комментариями.
+Sevara won a grant. The news that “the minister's daughter studies on a grant” went round Telegram with kind comments.
+
+# vh_mohinur_olimpiada
+Mohinurning medali
+Медаль Мохинур
+Mohinur's medal
+
+Mohinur oltin medal bilan keldi: shahar matematika olimpiadasida birinchi o'rin.
+Мохинур пришла с золотой медалью: первое место на городской олимпиаде по математике.
+Mohinur comes home with a gold medal: first place in the city maths olympiad.
+
+{ayol:Oyi|Dada}, meni yozgi matematika lageriga taklif qilishdi. Singapurda! Lekin pullik...
+{ayol:Мама|Папа}, меня пригласили в летний математический лагерь. В Сингапуре! Но он платный...
+{ayol:Mum|Dad}, I've been invited to a summer maths camp. In Singapore! But it isn't free...
+
+Boradi. Bunday imkoniyat har kuni bo'lmaydi
+Поедет. Такой случай бывает не каждый день
+She goes. A chance like this doesn't come every day
+
+Mohinur Singapurdan medal va yangi do'stlar bilan qaytdi.
+Мохинур вернулась из Сингапура с медалью и новыми друзьями.
+Mohinur came back from Singapore with a medal and new friends.
+
+Toshkentdagi bepul olimpiada maktabiga yozilsin
+Пусть запишется в бесплатную олимпиадную школу в Ташкенте
+Let her join the free olympiad school in Tashkent
+
+U yerda Qashqadaryodan kelgan qiz bilan do'st bo'ldi. Ikkovi endi har kuni masala yechadi.
+Там она подружилась с девочкой из Кашкадарьи. Теперь они вдвоём каждый день решают задачи.
+There she made friends with a girl from Qashqadaryo. Now the two of them solve problems together every day.
+
+# vh_jasur_tanlov
+Jasurning yo'li
+Дорога Жасура
+Jasur's road
+
+Jasur to'qqizinchi sinfni bitiryapti. Kechki ovqatda katta gap boshladi.
+Жасур заканчивает девятый класс. За ужином он завёл серьёзный разговор.
+Jasur is finishing ninth grade. At dinner he starts a serious conversation.
+
+{ayol:Oyi|Dada}, men xususiy maktabda qolmayman. Texnika universiteti qoshidagi akademik litseyga imtihon topshirmoqchiman: muhandis bo'laman. U yer bepul.
+{ayol:Мама|Папа}, я не останусь в частной школе. Хочу сдать экзамен в академический лицей при техническом университете: буду инженером. Там бесплатно.
+{ayol:Mum|Dad}, I'm not staying at the private school. I want to take the exam for the academic lyceum at the technical university: I'm going to be an engineer. It's free there.
+
+Akasi va opasiga shuncha pul ketdi. Jasur o'zi tanlayapti — bu yaxshi.
+На его брата и сестру ушло столько денег. Жасур выбирает сам, и это хорошо.
+So much money went on his brother and sister. Jasur is choosing for himself, and that's good.
+
+Qaroringni hurmat qilaman. Tayyorlan
+Уважаю твоё решение. Готовься
+I respect your decision. Start preparing
+
+Jasur imtihondan o'tdi va kulib yubordi: «Bu birinchi marta tortishmaganingiz».
+Жасур сдал экзамен и рассмеялся: «Впервые вы со мной не спорили».
+Jasur passed the exam and laughed: “That's the first time you haven't argued with me.”
+
+Xususiy maktabda qol: chet el universitetiga yo'l ochiq bo'ladi
+Оставайся в частной школе: откроется дорога в зарубежный вуз
+Stay at the private school: it opens the way to a university abroad
+
+Jasur jim bo'lib qoldi. Ertasi kuni u baribir litseyga hujjat topshirdi.
+Жасур замолчал. На следующий день он всё равно подал документы в лицей.
+Jasur went quiet. The next day he applied to the lyceum anyway.
+
+# vh_pul_tanqis
+Pul yetmayapti
+Денег не хватает
+Money is short
+
+Turmush o'rtog'ingiz bank ilovasini ochib sizga ko'rsatdi.
+{ayol:Муж открыл приложение банка и показал|Жена открыла приложение банка и показала} вам.
+Your {ayol:husband|wife} opens the bank app and shows you.
+
+Hisobda {hamyon_t} mln qoldi. Maosh katta, lekin hovli, uchta maktab va chet eldagi o'qish undan ko'p yeydi. Yana uch oydan keyin semestr hisobi keladi.
+На счету осталось {hamyon_t} млн. Зарплата большая, но дом, три школы и учёба за границей съедают больше. А через три месяца снова счёт за семестр.
+There are {hamyon_t} million left in the account. The salary is good, but the house, three schools and the studies abroad eat more than that. And in three months the semester bill comes again.
+
+Kecha Akbar tog'a keldi. «Bir tanish tadbirkor bor, Bekzodning o'qishini o'z bo'yniga oladi, hech narsa so'ramaydi» deydi.
+Вчера приходил Акбар-тога. Говорит: «Есть знакомый предприниматель, возьмёт учёбу Бекзода на себя и ничего не попросит».
+Uncle Akbar came yesterday. He says: “I know a businessman who will pay for Bekzod's studies and ask for nothing.”
+
+Bankdan kredit olamiz: uch yilda qaytaramiz
+Берём кредит в банке: вернём за три года
+Take a bank loan: pay it back in three years
+
+Bank menejeri o'zi uyga keldi: «Vazir uchun eng yaxshi foiz». Shartnomani o'qib chiqib, oddiy foizni so'radingiz.
+Менеджер банка сам приехал домой: «Для министра лучший процент». Вы прочитали договор и попросили обычный.
+The bank manager came to the house himself: “The best rate for the minister.” You read the contract and asked for the ordinary one.
+
+Xarajatni qisqartiramiz: kichik bolalar arzonroq maktabga, xizmatchilar kamayadi
+Сокращаем расходы: младшие идут в школу подешевле, помощников меньше
+Cut spending: a cheaper school for the younger ones, fewer staff
+
+Bolalar norozi bo'ldi, lekin oyning oxirida hisob birinchi marta minusga tushmadi.
+Дети были недовольны, зато в конце месяца счёт впервые не ушёл в минус.
+The children weren't happy, but for the first time the account wasn't in the red at the end of the month.
+
+Ikkinchi mashinani va oilaviy oltinni sotamiz
+Продаём вторую машину и семейное золото
+Sell the second car and the family gold
+
+Onangiz to'yda taqqan bilaguzukni ham olib keldi: «Nevaramning o'qishi muhimroq».
+Мать принесла и браслет, который надевала на свадьбу: «Учёба внука важнее».
+Your mother brought the bracelet she wore at her wedding too: “My grandson's studies matter more.”
+
+Tadbirkorning yordamini qabul qilamiz
+Принимаем помощь предпринимателя
+Accept the businessman's help
+
+Pul ertasi kuni keldi. Bir oydan keyin o'sha tadbirkor qabulingizga yozildi: soliq imtiyozi bo'yicha.
+Деньги пришли на следующий день. Через месяц тот предприниматель записался к вам на приём: по поводу налоговой льготы.
+The money came the next day. A month later that businessman asked for an appointment: about a tax break.

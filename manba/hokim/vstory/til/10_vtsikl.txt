@@ -1,0 +1,389 @@
+# k_yil_boshi
+O'tgan yil yakunlari
+Итоги прошлого года
+Results of the past year
+
+Yanvar. Kollegiya zalida o'tgan yil yakunlari.
+Январь. В зале коллегии подводят итоги прошлого года.
+January. The results of the past year are being reviewed in the board room.
+
+O'tgan yil umumiy taqchillik YaIMga nisbatan {otgan_t} foiz bo'ldi, davlat qarzi {otgan_qarz} foiz. Reyting: {reyting}.
+В прошлом году общий дефицит составил {otgan_t} процента ВВП, государственный долг — {otgan_qarz} процента. Рейтинг: {reyting}.
+Last year the overall deficit was {otgan_t} per cent of GDP and public debt {otgan_qarz} per cent. The rating: {reyting}.
+
+{taqchil > 3.05:Hisob palatasi chegaradan chiqqanimizni yozadi. Bu yil xarajatni ushlamasak, savol rahbariyatdan keladi.|Chegara ichida qoldik. Endi asosiy savol: bu yil qayerdan tejaymiz va qayerga sarflaymiz?}
+{taqchil > 3.05:Счётная палата напишет, что мы вышли за предел. Если в этом году не удержим расходы, спрашивать будет уже руководство.|Мы остались в пределах. Теперь главный вопрос: на чём экономим в этом году и на что тратим?}
+{taqchil > 3.05:The Accounts Chamber will report that we broke the limit. If we don't hold spending this year, the questions will come from the top.|We stayed within the limit. Now the main question: where do we save this year and where do we spend?}
+
+Yil boshida tushum kam, xarajat esa tushmaydi: maosh, pensiya, nafaqa — hammasi vaqtida ketishi shart.
+В начале года поступлений мало, а расходы не падают: зарплаты, пенсии, пособия — всё должно уйти вовремя.
+Little comes in at the start of the year, but spending doesn't drop: salaries, pensions and benefits must all go out on time.
+
+Bu yil — tejamkorlik yili: 3 oy ixtiyoriy xarajatlar muzlatiladi
+Это год экономии: на 3 месяца замораживаем необязательные расходы
+A year of saving: optional spending is frozen for 3 months
+
+Hokimlar qo'ng'iroq qila boshlaydi, lekin g'azna nafas oladi.
+Начнут звонить хокимы, зато казна вздохнёт.
+The regional heads will start calling, but the treasury can breathe.
+
+Daromadga e'tibor: soliq ma'muriyatchiligini kuchaytiramiz
+Внимание на доходы: усиливаем налоговое администрирование
+Focus on revenue: tighter tax administration
+
+Soliqchilar xursand, tadbirkorlar xavotirda.
+Налоговики рады, предприниматели встревожены.
+The tax people are happy, business owners are worried.
+
+O'sish yili: davlat investitsiyalarini oldinroq moliyalashtiramiz
+Год роста: раньше обычного финансируем государственные инвестиции
+A year of growth: fund public investment earlier than usual
+
+Qurilish maydonlari jonlanadi. Faqat g'aznani yanvarda ehtiyot qiling.
+Стройки оживут. Только берегите казну в январе.
+The building sites will come alive. Just be careful with the treasury in January.
+
+# q_bozor
+Qarz olish oynasi
+Окно для займов
+A window for borrowing
+
+Aprel. Xalqaro bozorda «oyna» ochildi: investorlar rivojlanayotgan bozorlarga pul qo'ymoqda.
+Апрель. На международном рынке открылось «окно»: инвесторы вкладывают деньги в развивающиеся рынки.
+April. A “window” has opened on the international market: investors are putting money into emerging markets.
+
+Ikki yo'l bor. Dollarda 10 yillik Evrobond: taxminan {yusd_t} foiz. Yoki so'mda 3 yillik xalqaro obligatsiya: taxminan {yuzs_t} foiz. Limitdan {limit_qoldi} trln qoldi.
+Есть два пути. Десятилетние евробонды в долларах: примерно под {yusd_t} процента. Или трёхлетние международные облигации в сумах: примерно под {yuzs_t} процента. Из лимита осталось {limit_qoldi} трлн.
+There are two ways. Ten-year Eurobonds in dollars at about {yusd_t} per cent. Or three-year international bonds in soums at about {yuzs_t} per cent. We have {limit_qoldi} trillion of the limit left.
+
+Dollar arzonroq ko'rinadi, lekin kurs xavfi bizda qoladi. So'mdagi qarz qimmat, ammo kurs tushsa qarz oshmaydi.
+Доллары кажутся дешевле, но валютный риск остаётся на нас. Долг в сумах дороже, зато он не вырастет, если курс упадёт.
+Dollars look cheaper, but we carry the exchange-rate risk. Debt in soums costs more, but it won't grow if the soum weakens.
+
+Dollarda 1 mlrd: arzon, uzoq muddatli
+1 млрд в долларах: дёшево и надолго
+1 billion in dollars: cheap and long-term
+
+Talab taklifdan uch baravar ko'p bo'ldi. Lekin har yili kurs o'zgarishi qarzni so'mda oshirib boradi.
+Спрос втрое превысил предложение. Но с каждым изменением курса долг в сумах будет расти.
+Demand was three times the offer. But every year exchange-rate changes will push the debt up in soums.
+
+So'mda: kurs xavfi yo'q, ichki bozorni ham rivojlantiradi
+В сумах: валютного риска нет, и внутренний рынок развивается
+In soums: no exchange-rate risk, and it develops our own market too
+
+So'mdagi obligatsiyalar uchun xorijiy investorlar navbatda turdi. Reyting agentliklari buni ijobiy baholaydi.
+За облигациями в сумах выстроилась очередь иностранных инвесторов. Рейтинговые агентства оценивают это положительно.
+Foreign investors queued up for bonds in soums. The rating agencies see this as a good sign.
+
+Bu yil chiqmaymiz: faqat ichki auksionlar
+В этом году не выходим: только внутренние аукционы
+We stay out this year: domestic auctions only
+
+Unda kuzda g'azna tor bo'ladi. Dekabrni oldindan rejalashtirishim kerak.
+Тогда осенью в казне будет тесно. Декабрь мне придётся планировать заранее.
+Then the treasury will be tight in autumn. I'll have to plan December well ahead.
+
+# f_strategiya
+Fiskal strategiya
+Фискальная стратегия
+Fiscal strategy
+
+Iyun. Kelgusi uch yillik fiskal strategiya loyihasi stolingizda.
+Июнь. На вашем столе проект фискальной стратегии на следующие три года.
+June. The draft fiscal strategy for the next three years is on your desk.
+
+Asosiy savol bitta: kelasi yillarda taqchillikni qancha ushlaymiz? Har bir variant — kimningdir maoshi, kimningdir yo'li.
+Главный вопрос один: на каком уровне держим дефицит в ближайшие годы? За каждым вариантом чья-то зарплата или чья-то дорога.
+There is one main question: what deficit do we aim for in the coming years? Every option is somebody's salary or somebody's road.
+
+Qarzga xizmat ko'rsatish xarajati har yili o'smoqda. Hisob palatasi buni bir necha bor yozdi.
+Расходы на обслуживание долга растут каждый год. Счётная палата писала об этом уже несколько раз.
+The cost of servicing the debt grows every year. The Accounts Chamber has written about it several times.
+
+3 foiz: hozirgi chegara saqlanadi
+3 процента: сохраняем нынешний предел
+3 per cent: keep the current limit
+
+Barqaror, tushunarli variant.
+Стабильный, понятный вариант.
+A stable, clear option.
+
+2,5 foiz: qarzni sekinlashtiramiz, xarajatlar o'sishi cheklanadi
+2,5 процента: замедляем долг, рост расходов ограничен
+2.5 per cent: slow the debt, limit the growth of spending
+
+Investorlar buni darhol sezadi. Vazirliklar esa kuzda baqiradi.
+Инвесторы заметят это сразу. А осенью поднимут крик министерства.
+Investors will notice at once. The ministries will be shouting in autumn.
+
+3,5 foiz: ijtimoiy xarajat va investitsiya uchun ko'proq joy
+3,5 процента: больше места для социальных расходов и инвестиций
+3.5 per cent: more room for social spending and investment
+
+Bu uchun qonundagi chegarani o'zgartirish kerak bo'ladi. Reyting agentliklari savol beradi.
+Для этого придётся менять предел в законе. Рейтинговые агентства зададут вопросы.
+That means changing the limit in the law. The rating agencies will ask questions.
+
+# b_sorovlar
+Budjet so'rovlari
+Бюджетные заявки
+Budget requests
+
+Iyul. Kelasi yil budjeti uchun vazirlik va idoralardan so'rovlar keldi.
+Июль. Министерства и ведомства прислали заявки на бюджет следующего года.
+July. Ministries and agencies have sent their requests for next year's budget.
+
+Hammasini qo'shsak, belgilangan chegaralardan 38 trln so'm ortiq. Har biri «Prezident topshirig'i» deb yozgan.
+Если сложить всё, выходит на 38 трлн сумов больше установленных пределов. И каждый написал: «Поручение Президента».
+Added together, they are 38 trillion soums over the set ceilings. And every one of them says “Instruction of the President”.
+
+Jadvallar tayyor, lekin har bir so'rov bo'yicha yig'ilish o'tkazsak, avgustgacha kechqurun ishlaymiz.
+Таблицы готовы, но если проводить совещание по каждой заявке, до августа будем работать вечерами.
+The tables are ready, but if we hold a meeting on every request, we'll be working evenings until August.
+
+Chegaralar qat'iy: kim oshirsa, o'zining boshqa moddasidan qisqartiradi
+Пределы жёсткие: кто превысил, сокращает другую свою статью
+The ceilings are firm: whoever goes over cuts something else of their own
+
+Vazirliklar norozi, lekin jadval toza.
+Министерства недовольны, зато таблица чистая.
+The ministries aren't pleased, but the table is clean.
+
+Har bir so'rov bo'yicha alohida muzokara
+Отдельные переговоры по каждой заявке
+Separate talks on every request
+
+Xodimlar bu oy kechgacha qoladi.
+В этом месяце сотрудники будут сидеть допоздна.
+The staff will be staying late this month.
+
+So'rovlarning uchdan birini qondiramiz
+Удовлетворим треть заявок
+Grant a third of the requests
+
+Hamma biroz xursand. Faqat taqchillik ham biroz «xursand».
+Все немного довольны. Только и дефицит немного «доволен».
+Everyone is a little happy. The trouble is, so is the deficit.
+
+# h_parametr
+Budjet parametrlari
+Параметры бюджета
+Budget parameters
+
+Avgust. Hukumat yig'ilishi videoselektor orqali. Kelasi yil budjetining asosiy parametrlari.
+Август. Заседание правительства по видеосвязи. Основные параметры бюджета следующего года.
+August. A government meeting by video link. The main parameters of next year's budget.
+
+Rahbariyat ikki narsani so'rayapti: taqchillik chegarada qolsin, ijtimoiy xarajatlar kamaymasin. Daromad prognozini qanday olasiz?
+Руководство просит двух вещей: дефицит в пределах нормы и социальные расходы без сокращений. Какой прогноз доходов вы берёте?
+The leadership wants two things: the deficit within the limit and no cuts in social spending. What revenue forecast are you using?
+
+Daromadning bir qismi oltin va mis narxiga bog'liq. Narxni yuqori olsak, chiroyli ko'rinadi. Past olsak, keyin ortib qolishi mumkin.
+Часть доходов зависит от цен на золото и медь. Возьмём цену выше — будет выглядеть красиво. Возьмём ниже — потом может остаться излишек.
+Part of the revenue depends on gold and copper prices. If we assume a high price, it looks good. If we assume a low one, we may have money left over later.
+
+Ehtiyotkor prognoz: oltin narxini past olamiz
+Осторожный прогноз: берём низкую цену на золото
+A cautious forecast: assume a low gold price
+
+Raqam kamtarroq chiqdi, lekin xavf kam.
+Цифра вышла скромнее, зато риска меньше.
+The figure is more modest, but there is less risk.
+
+Real prognoz: bozor kutganicha
+Реалистичный прогноз: как ожидает рынок
+A realistic forecast: what the market expects
+
+Bu parametrlar bilan ishlasa bo'ladi.
+С такими параметрами можно работать.
+We can work with these parameters.
+
+Optimistik prognoz: xarajatlarga ko'proq joy qoladi
+Оптимистичный прогноз: больше места для расходов
+An optimistic forecast: more room for spending
+
+Chiroyli raqamlar. Faqat bozor ular bilan kelishadimi?
+Красивые цифры. Вот только согласится ли с ними рынок?
+Beautiful figures. But will the market agree with them?
+
+# n_prognoz_xato
+«Budjet daromadlari reja bo'yicha bajarilmayapti»
+«Доходы бюджета не выполняются по плану»
+“Budget revenue is falling short of the plan”
+
+Optimistik prognoz asosida tuzilgan budjetda tushum rejadan orqada qoldi. Ekspertlar oltin narxi prognozini haddan ortiq yuqori deb hisoblaydi.
+В бюджете, составленном по оптимистичному прогнозу, поступления отстают от плана. Эксперты считают, что прогноз цены на золото был слишком высоким.
+Revenue is running behind plan in a budget built on an optimistic forecast. Experts say the gold price forecast was far too high.
+
+# b_muzokara
+Vazirliklar bilan muzokara
+Переговоры с министерствами
+Talks with the ministries
+
+Sentyabr. Kabinetingizga ikki vazir birga kirdi.
+Сентябрь. В ваш кабинет вошли сразу два министра.
+September. Two ministers walk into your office together.
+
+Maktablarda o'rinlar yetishmaydi, o'qituvchilar maoshi bozor bilan raqobat qila olmayapti. Bizga qo'shimcha 6 trln kerak.
+В школах не хватает мест, зарплата учителей не выдерживает конкуренции с рынком. Нам нужно ещё 6 трлн.
+Schools are short of places, and teachers' pay can't compete with the market. We need another 6 trillion.
+
+Shifoxonalarda dori, poliklinikalarda shifokor yo'q. Bizga ham 6 trln. Bitta pul ikkiga bo'linmaydi, men bilaman.
+В больницах нет лекарств, в поликлиниках врачей. Нам тоже нужно 6 трлн. Одни деньги на двоих не разделишь, я понимаю.
+Hospitals have no medicines and clinics have no doctors. We need 6 trillion too. I know the same money can't be spent twice.
+
+Chegaradan atigi 5 trln joy qoldi. Undan ortig'i — qarz.
+До предела осталось всего 5 трлн. Всё, что сверху, — долг.
+There are only 5 trillion left before the ceiling. Anything above that is debt.
+
+Teng bo'lamiz: har biriga 2,5 trln
+Делим поровну: каждому по 2,5 трлн
+Share it equally: 2.5 trillion each
+
+Ikkalasi ham to'liq rozi emas. Demak, adolatli.
+Оба не до конца довольны. Значит, справедливо.
+Neither is fully satisfied. That means it's fair.
+
+Ta'lim birinchi: 4 trln ta'limga, 1 trln sog'liqqa
+Образование прежде всего: 4 трлн образованию, 1 трлн здравоохранению
+Education first: 4 trillion for education, 1 trillion for health
+
+Sog'liqni saqlash vaziri eshikni sekin yopdi.
+Министр здравоохранения тихо закрыл дверь.
+The health minister closed the door quietly.
+
+Hech kimga yangi pul yo'q: avval samaradorlik auditi
+Новых денег никому: сначала аудит эффективности
+No new money for anyone: an efficiency audit first
+
+Ikkala vazir ham rahbariyatga yozadi. Lekin audit natijasi kelgusida asos bo'ladi.
+Оба министра напишут руководству. Зато на результаты аудита можно будет опереться потом.
+Both ministers will write to the leadership. But the audit will give us something to stand on later.
+
+# b_15oktyabr
+15-oktyabr
+15 октября
+15 October
+
+Oktyabr. Budjet kodeksiga ko'ra, Davlat budjeti loyihasi va budjetnoma 15-oktyabrgacha Oliy Majlisga kiritilishi kerak.
+Октябрь. По Бюджетному кодексу проект бюджета и бюджетное послание вносят в Олий Мажлис до 15 октября.
+October. Under the Budget Code, the draft state budget and the budget statement must reach the Oliy Majlis by 15 October.
+
+Hamma ilovalar tayyor. Bugun kechqurun Vazirlar Mahkamasiga yuboramiz.
+Все приложения готовы. Сегодня вечером отправляем в Кабинет Министров.
+All the annexes are ready. We're sending it to the Cabinet of Ministers this evening.
+
+Loyiha {tayyor_p} foiz tayyor. Ilovalar, budjetnoma, qarz limitlari — hali ishlash kerak.
+Проект готов на {tayyor_p} процентов. Приложения, бюджетное послание, лимиты долга — ещё нужно работать.
+The draft is {tayyor_p} per cent ready. The annexes, the budget statement, the debt limits: there's still work to do.
+
+Bugun tun bo'yi butun jamoa bilan ishlaymiz
+Сегодня работаем всей командой всю ночь
+The whole team works through the night
+
+Ertalab soat 5 da oxirgi ilova imzolandi. Xodimlarning ko'zlari qizil, lekin muddat buzilmadi.
+В 5 утра подписали последнее приложение. У сотрудников красные глаза, но срок не сорван.
+The last annex was signed at 5 in the morning. Everyone's eyes are red, but the deadline was kept.
+
+Bor holicha kiritamiz, kamchiliklarni parlamentda tuzatamiz
+Вносим как есть, недостатки исправим в парламенте
+Submit it as it is and fix the gaps in parliament
+
+Deputatlar xatolarni topadi. Tayyorlaning.
+Депутаты найдут ошибки. Готовьтесь.
+The deputies will find the mistakes. Be prepared.
+
+Muddatni 10 kunga uzaytirishni so'raymiz
+Просим продлить срок на 10 дней
+Ask for 10 more days
+
+Rahbariyat xursand emas. Matbuot «budjet yana kechikdi» deb yozadi.
+Руководство недовольно. Пресса пишет: «Бюджет снова опоздал».
+The leadership isn't pleased. The press writes: “The budget is late again”.
+
+Muddatdan oldin. Bu vazirlikda ko'p bo'lmagan hodisa.
+Раньше срока. В этом министерстве такое бывало нечасто.
+Ahead of the deadline. That hasn't happened often in this ministry.
+
+# p_birinchi
+Oliy Majlisda
+В Олий Мажлисе
+In the Oliy Majlis
+
+Noyabr. Qonunchilik palatasining Budjet va iqtisodiy masalalar qo'mitasi. Budjet loyihasi birinchi o'qishda.
+Ноябрь. Комитет Законодательной палаты по бюджету и экономическим вопросам. Проект бюджета в первом чтении.
+November. The Legislative Chamber's Committee on Budget and Economic Affairs. The draft budget is in its first reading.
+
+Vazir, qarzga xizmat ko'rsatish xarajati har yili oshmoqda. Hisob palatasi 2029-yilda u daromadning chorak qismiga yaqinlashishini yozdi. Bunga qanday javob berasiz?
+{ayol:Госпожа министр|Господин министр}, расходы на обслуживание долга растут каждый год. Счётная палата пишет, что в 2029 году они приблизятся к четверти доходов. Что вы на это ответите?
+Minister, the cost of servicing the debt rises every year. The Accounts Chamber says that in 2029 it will be close to a quarter of revenue. What is your answer?
+
+{xom:Bundan tashqari, ilovalarda raqamlar bir-biriga to'g'ri kelmayapti. Biz qanday hujjatga ovoz beramiz?|}
+{xom:Кроме того, цифры в приложениях не сходятся друг с другом. За какой документ мы голосуем?|}
+{xom:Besides, the figures in the annexes don't match each other. What document are we voting for?|}
+
+Ochiq javob: xavfni tan olaman va qarz limitini har chorak hisobot qilaman
+Открытый ответ: признаю риск и буду отчитываться о лимите долга каждый квартал
+An open answer: I admit the risk and will report on the debt limit every quarter
+
+Deputatlar bosh irg'adi. Kamdan-kam vazir «xavf bor» deydi.
+Депутаты кивнули. Редкий министр говорит: «Риск есть».
+The deputies nod. Few ministers ever say “there is a risk”.
+
+Qarz/YaIM 30 foizdan past, xavotirga o'rin yo'q
+Долг ниже 30 процентов ВВП, причин для тревоги нет
+Debt is below 30 per cent of GDP, there is no reason to worry
+
+Javob rasmiy. Qo'mita a'zolari ishonmagan holda qo'l ko'tardi.
+Ответ казённый. Члены комитета подняли руки без особой веры.
+A formal answer. The committee members raised their hands without much faith in it.
+
+Deputatlarning mahalliy loyihalarini qo'llab-quvvatlashga va'da beraman
+Обещаю поддержать местные проекты депутатов
+I promise to support the deputies' local projects
+
+Loyiha osonroq o'tdi. Ertaga har bir deputat o'z «va'da»sini so'rab keladi.
+Проект прошёл легче. Завтра каждый депутат придёт за своим «обещанием».
+The draft passed more easily. Tomorrow every deputy will come to collect on your “promise”.
+
+# d_yil_oxiri
+Yil oxiri
+Конец года
+End of the year
+
+Dekabr. G'aznachilikda yil oxiri ko'chkisi: vazirliklar yil davomida sarflamagan pulini bir oyda sarflashga shoshilmoqda.
+Декабрь. В Казначействе предновогодняя лавина: министерства спешат за месяц потратить то, что не потратили за год.
+December. The year-end avalanche at the Treasury: ministries are rushing to spend in one month what they didn't spend all year.
+
+Navbatda {gazna < 15:g'azna qoldig'idan ko'p|} to'lov so'rovlari bor: mebel, mashina, «konferensiya», ta'mir. Qoida bo'yicha ular rejadagi pul.
+В очереди заявки на оплату{gazna < 15:, их больше, чем денег в казне|}: мебель, машины, «конференция», ремонт. По правилам это плановые деньги.
+The queue holds payment requests{gazna < 15: for more money than the treasury has|}: furniture, cars, a “conference”, repairs. By the rules, this is planned money.
+
+Agar to'xtatsak, kelasi yil ular shu summani yana so'raydi. To'xtatmasak, yanvarda g'azna bo'sh qoladi.
+Если остановим, в следующем году они снова попросят ту же сумму. Если не остановим, в январе казна останется пустой.
+If we stop them, they'll ask for the same amount again next year. If we don't, the treasury will be empty in January.
+
+Faqat maosh, pensiya, dori va kommunal to'lovlar o'tsin; qolganini muzlatamiz
+Проводим только зарплаты, пенсии, лекарства и коммунальные платежи; остальное замораживаем
+Only salaries, pensions, medicines and utilities go through; freeze the rest
+
+Telefonlar to'xtamadi, lekin g'azna yanvarga to'la kirdi.
+Телефоны не умолкали, зато в январь казна вошла полной.
+The phones never stopped, but the treasury entered January full.
+
+Reja — bu reja: hammasi o'tadi
+План есть план: проводим всё
+A plan is a plan: everything goes through
+
+Vazirliklar mamnun. Hisob palatasi esa «dekabr xaridlari»ni yana o'rganadi.
+Министерства довольны. А Счётная палата снова займётся «декабрьскими закупками».
+The ministries are pleased. The Accounts Chamber will be looking into “December purchases” again.
+
+Har bir yirik to'lovni ichki audit tekshirib o'tkazadi
+Каждый крупный платёж проходит через внутренний аудит
+Every large payment goes through internal audit
+
+Auditorlar uch kun kechgacha ishladi. 1,2 trln asossiz to'lov topildi.
+Аудиторы три дня работали допоздна. Нашли необоснованных платежей на 1,2 трлн.
+The auditors worked late for three days. They found 1.2 trillion of unjustified payments.

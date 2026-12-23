@@ -1,0 +1,636 @@
+# t_gazna_navbat
+Kim birinchi?
+Кто первый?
+Who comes first?
+
+G'aznachilik. Katta ekranda to'lovlar navbati.
+Казначейство. На большом экране очередь платежей.
+The Treasury. The payment queue is on the big screen.
+
+G'azna qoldig'i {gazna_t} trln. Bugun navbatda 9 trln to'lov: maosh, nafaqa, viloyatlarga transfert, pudratchilarga qarz, tashqi qarz foizi. Hammasini bugun o'tkaza olmaymiz.
+В казне {gazna_t} трлн. Сегодня в очереди платежей на 9 трлн: зарплаты, пособия, трансферты областям, долги подрядчикам, проценты по внешнему долгу. Всё сегодня провести не сможем.
+The treasury holds {gazna_t} trillion. Today's queue is 9 trillion: salaries, benefits, transfers to the regions, debts to contractors, interest on foreign debt. We can't put everything through today.
+
+Tashqi qarz foizini kechiktirib bo'lmaydi: bir kun kechiksa, defolt deb yozishadi.
+Проценты по внешнему долгу откладывать нельзя: опоздаем на день — напишут «дефолт».
+Interest on foreign debt can't wait: one day late and they'll call it a default.
+
+Tartib: qarz foizi, maosh va nafaqa, keyin transfertlar, oxirida pudratchilar
+Порядок такой: проценты по долгу, зарплаты и пособия, потом трансферты, в конце подрядчики
+The order: debt interest, salaries and benefits, then transfers, contractors last
+
+To'g'ri tartib. Pudratchilar bir hafta kutadi.
+Верный порядок. Подрядчики подождут неделю.
+The right order. The contractors will wait a week.
+
+Pudratchilarni ham to'laymiz: ular ishchilarga oylik bera olmayapti
+Платим и подрядчикам: им нечем платить рабочим
+Pay the contractors too: they can't pay their workers
+
+Hamma mamnun. G'azna qoldig'i esa xavfli chiziqqa yaqinlashdi.
+Все довольны. А остаток казны подошёл к опасной черте.
+Everyone is happy. The treasury balance is close to the danger line.
+
+To'lovlarni avtomatik kalendarga o'tkazamiz: har to'lovning muddati oldindan ma'lum bo'lsin
+Переводим платежи на автоматический календарь: срок каждого известен заранее
+Move payments to an automatic calendar: every due date known in advance
+
+Ikki oy ish, keyin har oyning kassa rejasi oldindan ko'rinadi.
+Два месяца работы, и кассовый план каждого месяца будет виден заранее.
+Two months of work, and then we'll see each month's cash plan in advance.
+
+# t_gazna_dekabr
+Dekabr ko'chkisi
+Декабрьская лавина
+The December avalanche
+
+G'aznachilik. Dekabr navbati ekranga sig'mayapti.
+Казначейство. Декабрьская очередь не помещается на экран.
+The Treasury. The December queue doesn't fit on the screen.
+
+O'tgan haftada bir vazirlik 40 ta yangi mashina uchun to'lov yubordi. Mashinalar mart oyida keladi, lekin pul hozir chiqsin deyapti: «aks holda yil oxirida pul kuyadi».
+На прошлой неделе одно министерство прислало платёж за 40 новых машин. Машины придут в марте, но деньги просят сейчас: «иначе в конце года сгорят».
+Last week one ministry sent a payment for 40 new cars. The cars arrive in March, but they want the money out now: “otherwise it burns at the end of the year”.
+
+Kuyadigan pul — bu tejalgan pul. Lekin qoida shunday: yil oxirida ishlatilmagan mablag' qaytadi va kelasi yil smetasi kamayadi.
+Деньги, которые «сгорают», — это сэкономленные деньги. Но правило такое: неиспользованное в конце года возвращается, и смета на следующий год уменьшается.
+Money that “burns” is money saved. But that's the rule: whatever is unused at year-end goes back, and next year's budget is cut.
+
+Qoidani o'zgartiramiz: tejalgan pulning yarmi kelasi yil o'sha tashkilotda qoladi
+Меняем правило: половина сэкономленного остаётся организации на следующий год
+Change the rule: half of what an organisation saves stays with it next year
+
+Birinchi marta vazirliklar tejashdan manfaatdor bo'ladi.
+Впервые министерствам станет выгодно экономить.
+For the first time the ministries will gain from saving.
+
+Mashinalar xaridini to'xtataman
+Останавливаю покупку машин
+I'm stopping the car purchase
+
+Vazirlik «vazir bizni nishonga oldi» dedi.
+В министерстве сказали: «Министр взялся за нас».
+The ministry says “the minister is picking on us”.
+
+Qoida — qoida: to'lov o'tsin
+Правило есть правило: пусть платёж пройдёт
+Rules are rules: let the payment through
+
+Pul ketdi. Mashinalar baharda keladi.
+Деньги ушли. Машины придут весной.
+The money is gone. The cars will come in spring.
+
+# t_gazna_soxta
+Bir xil hisob raqam
+Один и тот же счёт
+The same account number
+
+G'aznachilikda bosh mutaxassis sizni kutib turibdi.
+В Казначействе вас ждёт главный специалист.
+A chief specialist is waiting for you at the Treasury.
+
+Tizim g'alati narsani ko'rsatdi: uchta turli tuman hokimligi «obodonlashtirish» uchun bitta firmaga to'lov qilgan. Firma uch oy oldin ochilgan, ustavida qurilish yo'q.
+Система показала странное: три разных районных хокимията заплатили за «благоустройство» одной и той же фирме. Фирму открыли три месяца назад, строительства в уставе нет.
+The system has shown something odd: three different district hokimiyats paid one and the same firm for “landscaping”. The firm was opened three months ago and its charter doesn't mention construction.
+
+To'lovlarni to'xtatib, ichki auditga va prokuraturaga
+Останавливаем платежи и передаём внутреннему аудиту и прокуратуре
+Stop the payments and hand it to internal audit and the prosecutor
+
+Tekshiruv boshlandi. G'azna tizimiga yangi xavf belgisi qo'shildi.
+Проверка началась. В систему Казначейства добавили новый признак риска.
+The investigation has begun. A new risk flag was added to the Treasury system.
+
+Tumanlarning o'z ishi, biz faqat to'lovchimiz
+Это дело районов, мы только платим
+That's the districts' business, we only make the payments
+
+To'lovlar davom etdi.
+Платежи продолжились.
+The payments went on.
+
+# n_soxta_firma
+«Tuman hokimliklaridan bir firmaga milliardlab so'm: g'aznachilik nega ko'rmadi?»
+«Миллиарды сумов от районных хокимиятов одной фирме: почему не увидело Казначейство?»
+“Billions of soums from district hokimiyats to one firm: why didn't the Treasury notice?”
+
+Jurnalistik surishtiruv uch tumandan bitta firmaga o'tkazilgan to'lovlarni topdi. Iqtisodiyot va moliya vazirligi «to'lovlar qonuniy rasmiylashtirilgan» dedi.
+Журналистское расследование нашло платежи трёх районов одной фирме. В Министерстве экономики и финансов сказали: «Платежи оформлены законно».
+A journalists' investigation found payments from three districts to a single firm. The Ministry of Economy and Finance said “the payments were made lawfully”.
+
+# t_gazna_kassa
+Kassa rejasi
+Кассовый план
+The cash plan
+
+G'aznachilikda kassa rejasi bo'yicha yig'ilish.
+Совещание в Казначействе по кассовому плану.
+A meeting on the cash plan at the Treasury.
+
+Keyingi uch oyda tushum va to'lovlarni kunma-kun ko'rdik. Agar hozirgidek ketsa, g'azna qoldig'i {gazna < 8:bir oyda|uch oyda} xavfli darajaga tushadi.
+Мы посмотрели поступления и платежи следующих трёх месяцев по дням. Если всё пойдёт как сейчас, остаток казны упадёт до опасного уровня через {gazna < 8:месяц|три месяца}.
+We went through receipts and payments for the next three months day by day. If things go on as they are, the balance will drop to a dangerous level in {gazna < 8:one month|three months}.
+
+Ichki auksionlarni oldinga suramiz: qarzni oldinroq olamiz
+Переносим внутренние аукционы вперёд: занимаем раньше
+Bring the domestic auctions forward: borrow earlier
+
+Qimmatroq foizda, lekin g'azna to'ladi.
+Процент выше, зато казна наполнится.
+At a higher rate, but the treasury will fill up.
+
+Ixtiyoriy xarajatlarga 2 oy moratoriy
+Мораторий на необязательные расходы на 2 месяца
+A 2-month moratorium on optional spending
+
+Hokimlar qo'ng'iroq qiladi.
+Будут звонить хокимы.
+The regional heads will be calling.
+
+Hozircha kuzatamiz
+Пока наблюдаем
+Just keep watching for now
+
+Mayli. Har dushanba raqamni sizga yuboraman.
+Хорошо. Буду присылать вам цифру каждый понедельник.
+All right. I'll send you the figure every Monday.
+
+# t_qarz_auksion
+Auksion
+Аукцион
+The auction
+
+Davlat qarzi departamenti. Ekranda ichki obligatsiyalar auksioni.
+Департамент государственного долга. На экране аукцион внутренних облигаций.
+The public debt department. A domestic bond auction is on the screen.
+
+Bugun 3 trln so'mlik obligatsiya auksioni. Banklar {yuzs_t} foizdan yuqori so'rayapti. Agar taklifni qabul qilmasak, auksion bo'sh qoladi.
+Сегодня аукцион облигаций на 3 трлн сумов. Банки просят больше {yuzs_t} процента. Если не примем предложение, аукцион не состоится.
+Today we're auctioning 3 trillion soums of bonds. The banks want more than {yuzs_t} per cent. If we turn down their bids, the auction fails.
+
+Bozor narxida to'liq hajm
+Весь объём по рыночной цене
+The full amount at the market price
+
+G'azna to'ldi, foiz xarajati oshdi.
+Казна наполнилась, расходы на проценты выросли.
+The treasury filled up, and interest costs went up.
+
+Hajmni yarmiga qisqartiramiz, foizni ushlab qolamiz
+Сокращаем объём вдвое и держим процент
+Halve the amount and hold the rate
+
+Bozorga signal: hukumat har qanday narxda qarz olmaydi.
+Сигнал рынку: правительство не занимает по любой цене.
+A signal to the market: the government won't borrow at any price.
+
+Auksionni bekor qilamiz
+Отменяем аукцион
+Cancel the auction
+
+G'aznachilik bu qarorni yoqtirmaydi.
+Казначейству это решение не понравится.
+The Treasury won't like this decision.
+
+# t_qarz_valyuta
+Qarz qaysi valyutada?
+В какой валюте долг?
+Debt in which currency?
+
+Davlat qarzi departamenti. Tahlilchilar valyuta tarkibini ko'rsatmoqda.
+Департамент государственного долга. Аналитики показывают валютный состав.
+The public debt department. Analysts are showing the currency mix.
+
+Qarzning qariyb 80 foizi xorijiy valyutada. Kurs 10 foiz tushsa, qarz/YaIM bir necha punktga sakraydi.
+Почти 80 процентов долга в иностранной валюте. Если курс упадёт на 10 процентов, долг к ВВП подскочит на несколько пунктов.
+Almost 80 per cent of the debt is in foreign currency. If the soum falls by 10 per cent, debt to GDP jumps by several points.
+
+So'mdagi qarz ulushini yiliga 5 punktga oshirish strategiyasi
+Стратегия: доля долга в сумах растёт на 5 пунктов в год
+A strategy: raise the share of soum debt by 5 points a year
+
+Qimmatroq, lekin xavfsizroq.
+Дороже, но безопаснее.
+More expensive, but safer.
+
+Valyuta xavfini xedjlash: qisman svop shartnomalari
+Хеджируем валютный риск: частично через свопы
+Hedge the currency risk: partly with swaps
+
+Sug'urta pul turadi.
+Страховка стоит денег.
+Insurance costs money.
+
+# t_qarz_kafolat
+Yashirin qarzlar
+Скрытые долги
+Hidden debts
+
+Davlat qarzi departamenti. Davlat korxonalari kafolatlari reyestri.
+Департамент государственного долга. Реестр гарантий по госкомпаниям.
+The public debt department. The register of guarantees for state companies.
+
+Davlat kafolati ostidagi qarzlar reyestri uch xil jadvalda yuritiladi, bittasi qo'lda. Qaysi korxona qachon to'lashini aniq ayta olmaymiz.
+Реестр долгов под госгарантией ведётся в трёх разных таблицах, одна из них вручную. Мы не можем точно сказать, какая компания когда платит.
+The register of guaranteed debts is kept in three different tables, one of them by hand. We can't say exactly which company has to pay when.
+
+Yagona elektron reyestr va choraklik xavf hisoboti
+Единый электронный реестр и квартальный отчёт о рисках
+A single electronic register and a quarterly risk report
+
+Endi har kafolatning narxi ko'rinadi.
+Теперь видна цена каждой гарантии.
+Now we can see what every guarantee costs.
+
+Keyinroq, hozir budjet mavsumi
+Позже, сейчас бюджетный сезон
+Later, it's budget season now
+
+Jadvallar kutadi. Xavflar esa kutmaydi.
+Таблицы подождут. А риски не ждут.
+The tables can wait. The risks won't.
+
+# t_budjet_smeta
+Smetalar
+Сметы
+The estimates
+
+Budjet departamenti. Stollar ustida smeta papkalari.
+Бюджетный департамент. На столах папки со сметами.
+The budget department. Folders of estimates cover the desks.
+
+Bir vazirlik smetasida «xizmat safari» moddasi uch yilda to'rt baravar oshgan. Boshqasida bo'sh lavozimlar uchun ham maosh rejalashtirilgan.
+В смете одного министерства статья «командировки» за три года выросла вчетверо. В другом зарплата запланирована даже на пустующие должности.
+In one ministry's estimate the “business travel” line has grown fourfold in three years. Another has planned salaries even for vacant posts.
+
+Barcha vazirliklar smetasini natijaga yo'naltirilgan formatga o'tkazamiz
+Переводим сметы всех министерств на формат, ориентированный на результат
+Move every ministry's estimate to a results-based format
+
+Endi har modda yonida natija ko'rsatkichi turadi.
+Теперь рядом с каждой статьёй стоит показатель результата.
+Now every line has a result indicator next to it.
+
+Shu ikki vazirlikni qisqartiramiz
+Сокращаем эти два министерства
+Cut these two ministries
+
+Tez va aniq.
+Быстро и точно.
+Quick and precise.
+
+# t_budjet_qoldiq
+Ishlatilmagan pul
+Неиспользованные деньги
+Unspent money
+
+Budjet departamenti. Mahalliy budjetlar qoldiqlari jadvali.
+Бюджетный департамент. Таблица остатков местных бюджетов.
+The budget department. A table of balances left in local budgets.
+
+Ba'zi viloyatlar hisobida yil boshida katta qoldiq turibdi, ayni paytda respublikadan transfert so'rayapti.
+У некоторых областей на начало года большой остаток на счёте, и при этом они просят трансферт из республики.
+Some regions started the year with large balances, and yet they're asking for transfers from the national budget.
+
+Transfertni qoldiqni hisobga olib beramiz
+Даём трансферт с учётом остатка
+Give transfers minus what they already have
+
+Viloyat moliya boshqarmalari norozi, lekin raqamlar aniq.
+Областные финуправления недовольны, но цифры точны.
+The regional finance offices aren't happy, but the figures are right.
+
+Hozircha tegmaymiz
+Пока не трогаем
+Leave it for now
+
+Hokimlar bilan janjal kerak emas.
+Ссора с хокимами нам не нужна.
+We don't need a quarrel with the governors.
+
+# t_budjet_kechki
+Kechki ofis
+Вечерний офис
+The office at night
+
+Budjet departamentida soat 19:40. Hamma hali o'z joyida.
+Бюджетный департамент, 19:40. Все ещё на своих местах.
+The budget department, 19:40. Everyone is still at their desk.
+
+Vazir, kelasi haftadagi hukumat yig'ilishi uchun jadvallar. Siz ketmaguningizcha hech kim ketmaydi, o'zingiz bilasiz.
+{ayol:Госпожа министр|Господин министр}, таблицы к заседанию правительства на следующей неделе. Пока вы не уйдёте, никто не уйдёт, вы же знаете.
+Minister, the tables for next week's government meeting. Nobody leaves until you leave, you know that.
+
+Hamma uyga: qolgan ishni ertaga ertalab
+Все домой: остальное завтра утром
+Everyone go home: the rest can wait till morning
+
+Xodimlar bir zumda kompyuterlarni o'chirdi. Ertalab ish tezroq bo'ldi.
+Сотрудники вмиг выключили компьютеры. Утром работа пошла быстрее.
+The staff switched off their computers in seconds. Work went faster in the morning.
+
+Bugun hamma qoladi
+Сегодня остаются все
+Everyone stays tonight
+
+Kechki ovqat buyurtma qilindi. Uyda esa hech kim buyurtma qilmadi.
+Заказали ужин. А дома никто ничего не заказал.
+Dinner was ordered. At home, nobody ordered anything.
+
+# t_budjet_dastur
+Dasturlar
+Программы
+Programmes
+
+Budjet departamenti. Davlat dasturlari ro'yxati.
+Бюджетный департамент. Список государственных программ.
+The budget department. The list of state programmes.
+
+Hozir 300 dan ortiq davlat dasturi moliyalashtiriladi. Ularning qariyb uchdan birida natija ko'rsatkichi yo'q.
+Сейчас финансируется больше 300 государственных программ. Почти у трети из них нет показателя результата.
+More than 300 state programmes are being funded now. Almost a third of them have no result indicator.
+
+Natijasiz dasturlarni yopish uchun ro'yxat tayyorlaymiz
+Готовим список программ без результата на закрытие
+Draw up a list of programmes without results to close
+
+Har bir dasturning himoyachisi bor. Ro'yxat jangsiz o'tmaydi.
+У каждой программы есть защитник. Без боя список не пройдёт.
+Every programme has its defender. The list won't pass without a fight.
+
+Dasturlarni birlashtiramiz, yopmaymiz
+Объединяем программы, не закрываем
+Merge the programmes, don't close them
+
+Murosa.
+Компромисс.
+A compromise.
+
+# t_soliq_prognoz
+Daromad prognozi
+Прогноз доходов
+Revenue forecast
+
+Soliq-budjet siyosati departamenti. Daromadlar prognozi.
+Департамент налогово-бюджетной политики. Прогноз доходов.
+The fiscal policy department. The revenue forecast.
+
+Choraklik prognozni yangiladik. Daromadlar {gazna < 10:rejadan orqada|reja atrofida}. Inflyatsiya {infl_t} foiz.
+Мы обновили квартальный прогноз. Доходы {gazna < 10:отстают от плана|близки к плану}. Инфляция {infl_t} процента.
+We've updated the quarterly forecast. Revenue is {gazna < 10:behind plan|close to plan}. Inflation is {infl_t} per cent.
+
+Hisob kitob bo'yicha, soliq imtiyozlari yiliga o'nlab trillion so'm daromadni «yeydi».
+По нашим расчётам, налоговые льготы «съедают» десятки триллионов сумов доходов в год.
+By our calculations, tax breaks “eat” tens of trillions of soums of revenue every year.
+
+Prognozni har oy ochiq e'lon qilamiz
+Каждый месяц открыто публикуем прогноз
+Publish the forecast every month
+
+Bozor uchun bashorat qilish osonlashadi.
+Рынку станет легче предсказывать.
+It will be easier for the market to plan.
+
+Prognoz ichki hujjat bo'lib qolsin
+Пусть прогноз остаётся внутренним документом
+Keep the forecast as an internal document
+
+Mayli.
+Хорошо.
+All right.
+
+# t_soliq_imtiyoz
+Imtiyozlar
+Льготы
+Tax breaks
+
+Soliq-budjet siyosati departamenti. Imtiyoz so'ragan xatlar qutisi.
+Департамент налогово-бюджетной политики. Ящик писем с просьбами о льготах.
+The fiscal policy department. A box of letters asking for tax breaks.
+
+Bu oy 14 ta korxona soliq imtiyozi so'radi: hammasi «strategik». Uchtasining egasi bir xil odam.
+В этом месяце льготу попросили 14 компаний, и все «стратегические». У трёх из них один и тот же владелец.
+This month 14 companies asked for a tax break, all of them “strategic”. Three of them belong to the same person.
+
+Hech kimga individual imtiyoz yo'q: faqat qonundagi umumiy tartib
+Никаких индивидуальных льгот: только общий порядок по закону
+No individual tax breaks: only the general rules in the law
+
+Adolatli. Lobbistlar boshqa yo'l qidiradi.
+Справедливо. Лоббисты поищут другой путь.
+Fair. The lobbyists will look for another way.
+
+Eksportchilarga ruxsat, qolganlariga yo'q
+Экспортёрам разрешаем, остальным нет
+Yes for exporters, no for the rest
+
+O'rtacha yo'l.
+Средний путь.
+A middle way.
+
+# t_soliq_aksiz
+Aksiz
+Акциз
+Excise duty
+
+Soliq-budjet siyosati departamenti. Aksiz stavkalari jadvali.
+Департамент налогово-бюджетной политики. Таблица ставок акциза.
+The fiscal policy department. A table of excise rates.
+
+Tamaki va shirin ichimliklarga aksizni oshirsak, daromad oshadi va sog'liq yaxshilanadi. Lekin kontrabanda ham ko'payishi mumkin.
+Если поднять акциз на табак и сладкие напитки, вырастут доходы и люди станут здоровее. Но может вырасти и контрабанда.
+If we raise excise duty on tobacco and sugary drinks, revenue goes up and health improves. But smuggling may grow too.
+
+Aksizni 15 foiz oshiramiz, markirovkani kuchaytiramiz
+Поднимаем акциз на 15 процентов и усиливаем маркировку
+Raise the duty by 15 per cent and tighten product marking
+
+Sog'liqni saqlash vaziri qo'ng'iroq qilib rahmat aytdi.
+Позвонил министр здравоохранения и поблагодарил.
+The health minister called to say thank you.
+
+Bu yil o'zgartirmaymiz
+В этом году не меняем
+No change this year
+
+Barqarorlik ham siyosat.
+Стабильность — тоже политика.
+Stability is a policy too.
+
+# t_xarid_mashina
+Xizmat mashinalari
+Служебные машины
+Official cars
+
+Davlat xaridlari bo'limi. Stolda xizmat avtomobillari xaridi bo'yicha arizalar.
+Отдел госзакупок. На столе заявки на покупку служебных автомобилей.
+The procurement office. Requests for official cars are on the desk.
+
+Vazirliklar bu yil 1 200 ta yangi xizmat avtomobili so'radi. Ko'pchiligida eski mashinalar hali yuribdi.
+В этом году министерства попросили 1 200 новых служебных автомобилей. У большинства старые машины ещё ездят.
+This year the ministries asked for 1,200 new official cars. In most of them the old cars still run.
+
+Xizmat avtomobillariga moratoriy: taksi va xizmat haqi
+Мораторий на служебные автомобили: такси и компенсация
+A moratorium on official cars: taxis and travel allowances
+
+Kabinetlar ichida norozilik. Aholi esa bu yangilikni yoqtirdi.
+В кабинетах недовольны. А людям эта новость понравилась.
+There's grumbling in the offices. The public liked the news.
+
+Faqat eskirganlari almashtiriladi
+Меняем только изношенные
+Replace only the worn-out ones
+
+Mantiqiy.
+Логично.
+Makes sense.
+
+# t_xarid_bitta
+Bitta yetkazib beruvchi
+Один поставщик
+A single supplier
+
+Davlat xaridlari bo'limi. Bitta yetkazib beruvchi.
+Отдел госзакупок. Один поставщик.
+The procurement office. A single supplier.
+
+Bir viloyatda maktab ovqatlanishi uchun xaridlarning 90 foizi bitta firmaga ketgan. Narxlar bozordan 30 foiz yuqori.
+В одной области 90 процентов закупок школьного питания ушли одной фирме. Цены на 30 процентов выше рыночных.
+In one region 90 per cent of school meal purchases went to a single firm. Prices are 30 per cent above the market.
+
+Ochiq tanlov majburiy, natijalari internetda
+Открытый конкурс обязателен, результаты в интернете
+Open tenders are compulsory, with the results online
+
+Firma sudga berdi va yutqazdi.
+Фирма подала в суд и проиграла.
+The firm went to court and lost.
+
+Viloyat bilan gaplashaman, xat kerak emas
+Поговорю с областью, письмо не нужно
+I'll speak to the region, no letter needed
+
+Viloyat hokimligi «hammasi qonuniy» deb javob berdi.
+Областной хокимият ответил: «Всё законно».
+The regional administration replied that “everything is lawful”.
+
+# t_xarid_it
+Uchta bir xil dastur
+Три одинаковые программы
+Three identical programs
+
+Ichki audit. IT tizimlari xaridi.
+Внутренний аудит. Закупка ИТ-систем.
+Internal audit. The purchase of IT systems.
+
+Uch xil vazirlik bir xil vazifa uchun uchta alohida dastur buyurtma qilgan. Har biri 40 mlrd so'm.
+Три министерства заказали для одной и той же задачи три отдельные программы. Каждая по 40 млрд сумов.
+Three ministries ordered three separate programs for the same job. Each costs 40 billion soums.
+
+Yagona davlat platformasi: endi IT xaridi vazirlik kelishuvi bilan
+Единая государственная платформа: ИТ-закупки только по согласованию с министерством
+One state platform: IT purchases only with this ministry's approval
+
+Birinchi marta IT xaridlari ro'yxati tuzildi.
+Впервые составили список ИТ-закупок.
+For the first time there's a list of IT purchases.
+
+Har vazirlik o'zi biladi
+Каждое министерство решает само
+Each ministry decides for itself
+
+# t_ochiq_bot
+Ovoz uchun pul
+Деньги за голос
+Money for votes
+
+«Ochiq budjet» markazi. Ekranda ovozlar real vaqtda o'sib bormoqda.
+Центр «Открытый бюджет». На экране голоса растут в реальном времени.
+The Open Budget centre. Votes are climbing on the screen in real time.
+
+Ovoz berish boshlandi va Telegramda «har bir ovoz uchun 10 ming so'm» degan botlar paydo bo'ldi. Odamlar pul olmay qolib, bizga shikoyat yozmoqda. Ba'zi mahallalar bir kechada 20 ming ovoz to'pladi.
+Голосование началось, и в Telegram появились боты: «10 тысяч сумов за каждый голос». Люди не получают денег и жалуются нам. Некоторые махалли за ночь собрали 20 тысяч голосов.
+Voting has begun, and bots have appeared on Telegram offering “10 thousand soums for every vote”. People don't get the money and complain to us. Some mahallas collected 20 thousand votes in one night.
+
+Shubhali ovozlarni bekor qilish va hududni vaqtincha cheklash
+Отменить подозрительные голоса и временно ограничить территорию
+Cancel the suspicious votes and suspend those areas for a while
+
+Uchta tuman ovoz berishdan vaqtincha chetlatildi. Ular norozi, qolganlar mamnun.
+Три района временно отстранили от голосования. Они недовольны, остальные довольны.
+Three districts have been suspended from voting. They're unhappy, everyone else is pleased.
+
+Ogohlantirish e'lon qilamiz, natijalarni o'zgartirmaymiz
+Публикуем предупреждение, результаты не меняем
+Publish a warning, leave the results as they are
+
+Ogohlantirish chiqdi. Botlar yangi nom bilan qaytdi.
+Предупреждение вышло. Боты вернулись под новым именем.
+The warning is out. The bots are back under a new name.
+
+Ovoz berishni bir kishi — bir ovoz: shaxs tasdig'i bilan
+Один человек — один голос: с подтверждением личности
+One person, one vote: with identity checks
+
+Ovozlar kamaydi, lekin har biri haqiqiy.
+Голосов стало меньше, зато каждый настоящий.
+There are fewer votes, but every one is real.
+
+# t_ochiq_komissiya
+Asossiz rad etish
+Отказ без причины
+Rejected without reason
+
+«Ochiq budjet» markazi. Loyiha qabul qilish bosqichi.
+Центр «Открытый бюджет». Этап приёма проектов.
+The Open Budget centre. Projects are being accepted.
+
+Ba'zi tumanlarda ishchi komissiyalar fuqarolarning loyihalarini asossiz rad etgan, o'zlariga yoqqanlarini esa mezonlarga zid bo'lsa ham o'tkazgan.
+В некоторых районах рабочие комиссии без оснований отклонили проекты граждан, а те, что им нравятся, пропустили вопреки критериям.
+In some districts the working commissions rejected citizens' projects without grounds and let through their own favourites, even against the criteria.
+
+Shu tumanlarni ovoz berishdan to'xtatib, loyihalarni qayta ko'rib chiqtiramiz
+Останавливаем там голосование и требуем пересмотреть проекты
+Stop voting in those districts and have the projects reviewed again
+
+Komissiyalar loyihalarni qayta ko'rib chiqdi. Ovoz berish tiklandi.
+Комиссии пересмотрели проекты. Голосование возобновлено.
+The commissions reviewed the projects. Voting is open again.
+
+Komissiyalarga ogohlantirish xati
+Письмо с предупреждением комиссиям
+A warning letter to the commissions
+
+Xat ketdi.
+Письмо ушло.
+The letter has gone.
+
+# t_kol_intizom
+Ijro intizomi
+Исполнительская дисциплина
+Getting things done
+
+Kollegiya zali. Departament boshliqlari ijro intizomi bo'yicha.
+Зал коллегии. Начальники департаментов обсуждают исполнение поручений.
+The board room. The heads of department are discussing how orders are carried out.
+
+Vazirlik topshiriqlarining qariyb chorak qismi muddatida bajarilmagan. Sabab: bir topshiriq uchun uchta mas'ul, oxirida hech kim.
+Почти четверть поручений министерства не выполнена в срок. Причина: на одно поручение трое ответственных, а в итоге никого.
+Almost a quarter of the ministry's tasks were not done on time. The reason: three people responsible for one task, and in the end nobody.
+
+Har topshiriqqa bitta mas'ul va muddat, haftalik nazorat
+На каждое поручение один ответственный и срок, контроль каждую неделю
+One person and one deadline for every task, checked weekly
+
+Jadval bitta sahifaga sig'di.
+Таблица уместилась на одной странице.
+The table fits on one page.
+
+Kechikkan departamentlarga hayfsan
+Выговор опоздавшим департаментам
+A reprimand for the late departments
+
+Qo'rquv vaqtincha ishlaydi.
+Страх работает недолго.
+Fear works for a while.

@@ -1,0 +1,394 @@
+# c_dori
+Dori uchun pul
+Деньги на лекарства
+Money for medicines
+
+Sog'liqni saqlash vaziri kabinetingizga shoshib kirdi.
+Министр здравоохранения поспешно вошёл в ваш кабинет.
+The health minister hurries into your office.
+
+Budjetda dori va vaksinalarga mablag' ikki baravar oshirilgan, rahmat. Lekin narxlar ham oshdi: tuman shifoxonalarida insulin va onkologik dorilar mart oyiga yetmaydi. Yana 2,5 trln kerak.
+В бюджете средства на лекарства и вакцины увеличены вдвое, спасибо. Но и цены выросли: инсулина и онкологических препаратов в районных больницах не хватит и до марта. Нужно ещё 2,5 трлн.
+The budget doubled the money for medicines and vaccines, thank you. But prices rose too: insulin and cancer drugs in the district hospitals won't last until March. We need another 2.5 trillion.
+
+Zaxira jamg'armasida pul bor, lekin yil endi boshlandi. Hozir sarflasak, yozgi favqulodda holatga hech narsa qolmaydi.
+В Резервном фонде деньги есть, но год только начался. Если потратим сейчас, на летнюю чрезвычайную ситуацию ничего не останется.
+There is money in the reserve fund, but the year has only just begun. If we spend it now, nothing will be left for an emergency in summer.
+
+Zaxira jamg'armasidan 2,5 trln: dori kutib turmaydi
+2,5 трлн из Резервного фонда: лекарства не ждут
+2.5 trillion from the reserve fund: medicine can't wait
+
+Shifoxonalarda navbat qisqardi. Zaxira esa yupqalashdi.
+Очереди в больницах сократились. А резерв похудел.
+The queues in hospitals got shorter. The reserve got thinner.
+
+Markazlashgan xarid orqali tejash: pul emas, narx muammosi
+Экономия через централизованную закупку: дело не в деньгах, а в цене
+Save through central purchasing: the problem is the price, not the money
+
+Xarid tizimini o'zgartirish uch oy oladi, lekin dorilar 20 foiz arzonlashadi.
+Перестройка закупок займёт три месяца, зато лекарства подешевеют на 20 процентов.
+Changing the purchasing system will take three months, but medicines will be 20 per cent cheaper.
+
+Yo'q: vazirlik o'z smetasi ichida qayta taqsimlasin
+Нет: пусть министерство перераспределит внутри своей сметы
+No: the ministry should move money around within its own budget
+
+Vazir indamay chiqib ketdi.
+Министр молча вышел.
+The minister leaves without a word.
+
+# n_dori_yoq
+«Tuman shifoxonalarida insulin yetishmayapti»
+«В районных больницах не хватает инсулина»
+“District hospitals are short of insulin”
+
+Bemorlar dorini xususiy dorixonalardan qimmatiga sotib olmoqda. Sog'liqni saqlash vazirligi «moliyalashtirish yetarli emas» dedi.
+Пациенты покупают лекарства втридорога в частных аптеках. В Министерстве здравоохранения заявили: «Финансирование недостаточное».
+Patients are buying the drugs from private pharmacies at high prices. The Ministry of Health says “funding is insufficient”.
+
+# c_qqs
+QQS qaytmayapti
+НДС не возвращают
+VAT isn't being refunded
+
+Tadbirkorlar assotsiatsiyasi raisi Bahodir Sultonov uchrashuv so'radi.
+Председатель ассоциации предпринимателей Баходир Султонов попросил о встрече.
+Bahodir Sultonov, chairman of the entrepreneurs' association, has asked for a meeting.
+
+Vazir, eksportchilarning QQSi oylab qaytmayapti. Pul aylanmada emas, davlat hisobida yotibdi. Ba'zilar kredit olib ish haqi to'layapti. Agar shunday davom etsa, biz aylanmadan 6 foiz soliqqa o'tishni so'raymiz.
+{ayol:Госпожа министр|Господин министр}, экспортёрам месяцами не возвращают НДС. Деньги не в обороте, а лежат на счету государства. Некоторые платят зарплату в кредит. Если так пойдёт и дальше, мы попросим перевести нас на налог 6 процентов с оборота.
+Minister, exporters wait months for their VAT refunds. The money sits in a state account instead of working. Some people borrow to pay wages. If this goes on, we'll ask to be moved to a 6 per cent turnover tax.
+
+Soliqchilar ehtiyot: noto'g'ri qaytarilgan QQS uchun javobgarlik bor. Soxta hisobvaraq-fakturalar bilan «QQS yaratish» sxemalari ham ko'p.
+Налоговики осторожничают: за неверно возвращённый НДС отвечают они. И схем, где НДС «создают» по фальшивым счетам-фактурам, тоже много.
+The tax officers are cautious: they answer for any VAT refunded by mistake. And there are plenty of schemes that “create” VAT with fake invoices.
+
+Avtomatik qaytarish: xavfsiz to'lovchilarga 2 kunda, tekshiruv keyin
+Автоматический возврат: надёжным плательщикам за 2 дня, проверка потом
+Automatic refunds: 2 days for low-risk taxpayers, checks afterwards
+
+Tadbirkorlar uchun bu yilning eng yaxshi yangiligi. Soxta sxemalar ham buni eshitdi.
+Для предпринимателей это лучшая новость года. Мошенники её тоже услышали.
+The best news of the year for business. The fraudsters heard it too.
+
+Qaytarish muddatini 15 kunga qisqartiramiz, lekin kameral tekshiruv qoladi
+Сокращаем срок возврата до 15 дней, но камеральная проверка остаётся
+Cut the refund period to 15 days, but keep the desk audit
+
+O'rtacha yo'l: kechikish qisqaradi, xavf nazoratda.
+Средний путь: задержка меньше, риск под контролем.
+A middle way: shorter delays, and the risk is under control.
+
+Budjet qiyin: qaytarishni hozircha sekinlashtiramiz
+Бюджету трудно: пока замедляем возврат
+The budget is tight: slow the refunds for now
+
+Bu yashirin qarz: davlat tadbirkorning pulini ishlatmoqda. Bahodir aka buni matbuotga aytadi.
+Это скрытый долг: государство пользуется деньгами предпринимателя. Баходир-ака расскажет об этом прессе.
+That is hidden debt: the state is using business people's money. Bahodir aka will tell the press.
+
+# t_qqs_sxema
+Soxta QQS
+Фальшивый НДС
+Fake VAT
+
+Soliq qo'mitasidan shoshilinch xat: avtomatik qaytarish orqali soxta korxonalar zanjiri topildi.
+Срочное письмо из Налогового комитета: через автоматический возврат работала цепочка фиктивных фирм.
+An urgent letter from the Tax Committee: a chain of shell companies has been found using the automatic refunds.
+
+Bitta viloyatda 125 mlrd so'mlik QQS «yaratishga» urinish aniqlandi. Pulning bir qismi qaytarib bo'lingan.
+В одной области выявили попытку «создать» НДС на 125 млрд сумов. Часть денег уже возвращена.
+In one region we uncovered an attempt to “create” 125 billion soums of VAT. Part of the money has already been paid out.
+
+Avtomatik tizimni to'xtatmaymiz, skoring va xavf mezonlarini kuchaytiramiz
+Автоматическую систему не останавливаем, усиливаем скоринг и критерии риска
+Keep the automatic system, tighten the scoring and risk criteria
+
+Halol tadbirkor jabr ko'rmaydi, soxtalari filtrdan o'tmaydi.
+Честный предприниматель не пострадает, а фальшивые не пройдут фильтр.
+Honest businesses won't suffer, and the fake ones won't get through the filter.
+
+Avtomatik qaytarishni vaqtincha to'xtatamiz
+Временно останавливаем автоматический возврат
+Suspend automatic refunds for a while
+
+Hamma bitta soxta zanjir uchun jazolandi.
+За одну фальшивую цепочку наказали всех.
+Everyone was punished for one fake chain.
+
+# c_xvf_tarif
+XVF missiyasi
+Миссия МВФ
+IMF mission
+
+XVF missiyasi vazirlikda. Kollegiya zalida taqdimot.
+Миссия МВФ в министерстве. В зале коллегии презентация.
+The IMF mission is at the ministry. There's a presentation in the board room.
+
+Iqtisodiyot kuchli o'smoqda. Lekin energiya tariflari hali xarajatni qoplamaydi: farqni budjet subsidiya bilan to'ldiradi. Biz tariflarni bosqichma-bosqich oshirishni va eng muhtojlarga maqsadli yordamni tavsiya qilamiz.
+Экономика растёт быстро. Но тарифы на энергию всё ещё не покрывают затрат: разницу бюджет закрывает субсидиями. Мы рекомендуем поднимать тарифы поэтапно и адресно помогать самым нуждающимся.
+The economy is growing strongly. But energy tariffs still don't cover costs, and the budget fills the gap with subsidies. We recommend raising tariffs step by step, with targeted help for those most in need.
+
+Bu yil yirik subsidiyalarga 29,2 trln rejalashtirilgan. Gazga subsidiya kamaygan, lekin hali katta.
+В этом году на крупные субсидии запланировано 29,2 трлн. Субсидия на газ сократилась, но всё ещё велика.
+This year 29.2 trillion is planned for major subsidies. The gas subsidy has shrunk, but it's still large.
+
+Tarifni oshirsak, inflyatsiya ko'tariladi va odamlar buni darhol sezadi. Oshirmasak, subsidiya qarz bilan to'lanadi.
+Поднимем тариф — вырастет инфляция, и люди почувствуют это сразу. Не поднимем — субсидию оплатим из займов.
+If we raise the tariff, inflation goes up and people feel it at once. If we don't, the subsidy is paid with borrowed money.
+
+Tariflar 10 foizga oshadi, muhtoj oilalarga kompensatsiya
+Тарифы растут на 10 процентов, нуждающимся семьям компенсация
+Raise tariffs by 10 per cent, with compensation for families in need
+
+Inflyatsiya bir necha oy yuqori bo'ladi. Lekin subsidiya teshigi kichrayadi.
+Несколько месяцев инфляция будет выше. Зато дыра субсидий уменьшится.
+Inflation will be higher for a few months. But the subsidy gap will get smaller.
+
+Tarif inflyatsiya darajasida, 10 foizdan oshmaydi: amaldagi tartib
+Тариф по уровню инфляции, не больше 10 процентов: действующий порядок
+Raise tariffs with inflation, no more than 10 per cent: the current rule
+
+Mavjud tartib bo'yicha. Missiya «sekin» deb yozadi.
+По существующему порядку. Миссия напишет: «медленно».
+As the current rule says. The mission will write “slow”.
+
+Bu yil tariflarga tegmaymiz
+В этом году тарифы не трогаем
+Leave the tariffs alone this year
+
+Missiya hisobotida «islohot to'xtadi» degan jumla paydo bo'ladi.
+В отчёте миссии появится фраза «реформа остановилась».
+The mission's report will say “reform has stalled”.
+
+# c_kafolat
+Davlat kafolati
+Государственная гарантия
+State guarantee
+
+«Milliy energiya» AJ boshqaruv raisi davlat kafolati so'rab keldi.
+Председатель правления АО «Миллий энергия» пришёл просить государственную гарантию.
+The chairman of Milliy Energiya JSC has come to ask for a state guarantee.
+
+Yangi elektr stansiyasi uchun xorijiy bankdan 800 mln dollar kredit olmoqchimiz. Bank davlat kafolatini so'rayapti. Kafolat bo'lmasa, foiz 3 punktga qimmat.
+Хотим взять в иностранном банке кредит 800 млн долларов на новую электростанцию. Банк просит государственную гарантию. Без гарантии процент дороже на 3 пункта.
+We want to borrow 800 million dollars from a foreign bank for a new power station. The bank wants a state guarantee. Without it the rate is 3 points higher.
+
+Kafolat — bu yashirin qarz. Kompaniya to'lay olmasa, budjet to'laydi. Bu kompaniya oxirgi ikki yil zararda.
+Гарантия — это скрытый долг. Если компания не заплатит, заплатит бюджет. А эта компания последние два года в убытке.
+A guarantee is hidden debt. If the company can't pay, the budget pays. And this company has been losing money for the past two years.
+
+Kafolat beramiz: elektr kerak
+Даём гарантию: электричество нужно
+Give the guarantee: we need the electricity
+
+Shartnoma imzolandi. Kafolat budjet hujjatlarida «shartli majburiyat» qatorida turadi.
+Договор подписан. В бюджетных документах гарантия стоит в строке «условные обязательства».
+The agreement is signed. In the budget documents the guarantee sits in the line “contingent liabilities”.
+
+Kafolat yo'q: avval xalqaro audit (MHXS), keyin o'zi bozordan olsin
+Гарантии не будет: сначала международный аудит (МСФО), потом пусть занимает на рынке сама
+No guarantee: an international audit first (IFRS), then let it borrow on the market itself
+
+Kompaniya norozi, lekin Evrobond chiqarish uchun o'zi ham audit qilishi kerak edi.
+Компания недовольна, но для выпуска евробондов аудит был нужен ей и так.
+The company isn't happy, but it needed that audit for its own Eurobond anyway.
+
+Kafolat beramiz, lekin tariflar va boshqaruv islohoti sharti bilan
+Даём гарантию, но при условии реформы тарифов и управления
+Give the guarantee on condition that tariffs and management are reformed
+
+Shartlar qog'ozda yaxshi. Bajarilishini kim nazorat qiladi?
+На бумаге условия хорошие. Кто проследит за выполнением?
+The conditions look good on paper. Who will check that they're met?
+
+# c_kafolat_tolov
+Kafolat ishga tushdi
+Гарантия сработала
+The guarantee is called in
+
+«Milliy energiya» AJ kafolatlangan kreditning navbatdagi to'lovini to'lay olmasligini bildirdi.
+АО «Миллий энергия» сообщило, что не сможет внести очередной платёж по гарантированному кредиту.
+Milliy Energiya JSC says it can't make the next payment on the guaranteed loan.
+
+Kompaniyaning hisobida pul yo'q. Bank kafolatchidan, ya'ni bizdan 1,8 trln so'm talab qilmoqda. To'lamasak, butun mamlakat reytingi tushadi.
+На счету компании денег нет. Банк требует 1,8 трлн сумов с гаранта, то есть с нас. Не заплатим — упадёт рейтинг всей страны.
+There's no money in the company's account. The bank is demanding 1.8 trillion soums from the guarantor, and that's us. If we don't pay, the whole country's rating falls.
+
+To'laymiz va kompaniya rahbariyatini almashtirishni talab qilamiz
+Платим и требуем сменить руководство компании
+Pay, and demand that the company's management be replaced
+
+Pul ketdi. Bu safar nima uchun ketganini hamma ko'rdi.
+Деньги ушли. На этот раз все увидели, почему.
+The money is gone. This time everyone could see why.
+
+To'laymiz, lekin summani kompaniyaga qarz sifatida yozamiz
+Платим, но записываем сумму как долг компании
+Pay, but book the amount as the company's debt to us
+
+Qog'ozda qarz. Amalda bu pul qaytmasligini hamma biladi.
+На бумаге это долг. На деле все знают, что деньги не вернутся.
+It's a debt on paper. In practice everyone knows the money won't come back.
+
+# c_bogiston
+Tumandan qo'ng'iroq
+Звонок из района
+A call from a district
+
+Videoqo'ng'iroq: Bog'iston tumani hokimi.
+Видеозвонок: хоким Багистанского района.
+Video call: the hokim of Bogiston district.
+
+Vazir, assalomu alaykum. Maktab va bog'chalarga qishga ko'mir olishimiz kerak, tuman budjetida pul yetmayapti. Majburiy xarajatlar budjetni yilning o'rtasida yeb bo'ldi. Viloyat «vazirlikka murojaat qiling» dedi.
+Здравствуйте, {ayol:госпожа министр|господин министр}. Нам нужно купить на зиму уголь для школ и детских садов, а в районном бюджете денег не хватает. Обязательные расходы съели бюджет к середине года. В области сказали: «Обращайтесь в министерство».
+Good day, Minister. We have to buy coal for the schools and kindergartens for winter, and the district budget is short. Compulsory spending ate the budget by the middle of the year. The region told us to “apply to the ministry”.
+
+Hududlarga transfertlar vazirlik orqali o'tadi. Lekin bitta tumanga bersak, ertaga 200 ta tuman qo'ng'iroq qiladi.
+Трансферты регионам идут через министерство. Но если дать одному району, завтра позвонят 200.
+Transfers to the regions go through the ministry. But if we give to one district, 200 districts will call tomorrow.
+
+Ko'mir uchun maqsadli transfert: faqat maktab va bog'chalarga
+Целевой трансферт на уголь: только школам и детским садам
+A targeted transfer for coal: schools and kindergartens only
+
+Rahmat! Bolalar qishni issiq o'tkazadi.
+Спасибо! Дети перезимуют в тепле.
+Thank you! The children will have a warm winter.
+
+Barcha tumanlar uchun qishki isitish mezonini ishlab chiqamiz
+Разработаем норматив зимнего отопления для всех районов
+Work out a winter heating standard for every district
+
+Bitta qo'ng'iroq butun mamlakat uchun qoida bo'ldi.
+Один звонок стал правилом для всей страны.
+One phone call became a rule for the whole country.
+
+Tuman o'z budjeti ichida hal qilsin
+Пусть район решает в рамках своего бюджета
+Let the district manage within its own budget
+
+Tushundim. Unda boshqa xarajatlarni qisqartiramiz.
+Понял. Тогда сократим другие расходы.
+Understood. Then we'll cut other spending.
+
+# c_oltin
+Oltin narxi
+Цена на золото
+The price of gold
+
+Oktyabr. Jahon bozorida oltin narxi keskin oshdi.
+Октябрь. Цена золота на мировом рынке резко выросла.
+October. The world price of gold has jumped.
+
+Oltin bo'yicha soliq va dividendlardan rejadan ortiq 6 trln kelishi kutilmoqda. Vazirliklar allaqachon «qo'shimcha pul bor ekan» deb xat yozmoqda.
+По налогам и дивидендам с золота ожидаем на 6 трлн больше плана. Министерства уже пишут письма: «Оказывается, есть лишние деньги».
+We expect 6 trillion more than planned from gold taxes and dividends. The ministries are already writing: “We hear there's extra money”.
+
+Narx doim baland turmaydi. Oxirgi o'n yilda u bir necha marta tushgan.
+Цена не всегда будет высокой. За последние десять лет она падала несколько раз.
+The price won't stay high for ever. It has fallen several times in the past ten years.
+
+Ortiqcha tushumni Tiklanish jamg'armasiga: qora kunlar uchun
+Излишек в Фонд восстановления: на чёрный день
+Put the surplus in the recovery fund for a rainy day
+
+Hech kim xursand emas, faqat keyingi vazir.
+Никто не рад, кроме следующего министра.
+Nobody is pleased, except the next minister.
+
+Qarzni muddatidan oldin qaytaramiz
+Досрочно возвращаем долг
+Repay debt early
+
+Foiz xarajati kelasi yildan kamayadi.
+Со следующего года расходы на проценты снизятся.
+Interest costs will be lower from next year.
+
+Maktab va shifoxonalar qurilishiga sarflaymiz
+Тратим на строительство школ и больниц
+Spend it on building schools and hospitals
+
+Tantanali ochilishlar bo'ladi. Narx tushganda esa yangi binolarning kommunal xarajati qoladi.
+Будут торжественные открытия. А когда цена упадёт, останутся коммунальные расходы новых зданий.
+There will be opening ceremonies. When the price falls, the running costs of the new buildings will remain.
+
+# c_hisob_xarid
+Davlat xaridlari auditi
+Аудит госзакупок
+Audit of public procurement
+
+Hisob palatasi auditori xulosani shaxsan olib keldi.
+Аудитор Счётной палаты лично принёс заключение.
+An auditor from the Accounts Chamber has brought the report in person.
+
+G'aznachilikda ro'yxatdan o'tgan xarid shartnomalarining yarmidan ko'pi raqobatsiz, to'g'ridan-to'g'ri tuzilgan. Narxlar bozordan 20–40 foiz yuqori bo'lgan holatlar bor.
+Больше половины договоров закупки, зарегистрированных в Казначействе, заключены напрямую, без конкурса. Есть случаи, когда цены на 20–40 процентов выше рыночных.
+More than half of the purchase contracts registered at the Treasury were signed directly, without competition. In some cases prices are 20–40 per cent above the market.
+
+Bu yil to'qqiz oyda xaridlarda o'n sakkiz mingdan ortiq qoidabuzarlik topildi. Biz natijani Prezident Administratsiyasiga ham yuboramiz.
+За девять месяцев этого года в закупках нашли больше восемнадцати тысяч нарушений. Результат мы отправим и в Администрацию Президента.
+In nine months of this year more than eighteen thousand violations were found in procurement. We are sending the result to the Presidential Administration as well.
+
+To'g'ridan-to'g'ri shartnomani g'aznachilik ro'yxatdan o'tkazmaydi: faqat qonundagi istisnolar
+Казначейство не регистрирует прямые договоры: только исключения по закону
+The Treasury won't register direct contracts, except those the law allows
+
+Vazirliklar «ish to'xtaydi» deb qichqiradi. Ikki oydan keyin narxlar tushadi.
+Министерства кричат: «Работа встанет». Через два месяца цены пойдут вниз.
+The ministries shout “work will stop”. In two months prices will come down.
+
+Har bir vazirlikka ichki audit topshirig'i beramiz
+Даём каждому министерству задание по внутреннему аудиту
+Order an internal audit in every ministry
+
+Qog'oz ko'payadi, natija sekin.
+Бумаг станет больше, результат придёт медленно.
+More paper, slow results.
+
+Xulosani yumshatishni so'rayman: vazirlik obro'si muhim
+Прошу смягчить заключение: важен авторитет министерства
+Ask them to soften the report: the ministry's reputation matters
+
+Auditor ko'zoynagini yechdi: «Biz xulosani yumshatmaymiz, vazir».
+Аудитор снял очки: «Мы не смягчаем заключений, {ayol:госпожа министр|господин министр}».
+The auditor takes off his glasses: “We don't soften our reports, Minister.”
+
+# c_pensiya
+Pensiyalar
+Пенсии
+Pensions
+
+Dekabr. Pensiya va nafaqalarni indeksatsiya qilish masalasi.
+Декабрь. Вопрос об индексации пенсий и пособий.
+December. The indexation of pensions and benefits.
+
+Inflyatsiya {infl_t} foiz atrofida. Pensiyalarni kamida shuncha oshirmasak, pensionerlar real daromadni yo'qotadi. Bu Pensiya jamg'armasiga transfertni oshiradi.
+Инфляция около {infl_t} процента. Если не поднять пенсии хотя бы на столько же, реальный доход пенсионеров упадёт. А трансферт Пенсионному фонду вырастет.
+Inflation is about {infl_t} per cent. If pensions don't rise by at least that much, pensioners lose real income. It will mean a larger transfer to the Pension Fund.
+
+Inflyatsiyaga teng: 7 foiz
+Наравне с инфляцией: 7 процентов
+In line with inflation: 7 per cent
+
+Pensionerlar xarid quvvatini saqlaydi.
+Пенсионеры сохранят покупательную способность.
+Pensioners keep their purchasing power.
+
+Inflyatsiyadan yuqori: 12 foiz, eng kam pensiyalarga ustama
+Выше инфляции: 12 процентов, к минимальным пенсиям надбавка
+Above inflation: 12 per cent, with a supplement for the lowest pensions
+
+Mahallalarda minnatdorlik. G'aznada esa har oy 0,24 trln qo'shimcha chiqim.
+В махаллях благодарны. А из казны каждый месяц уходит на 0,24 трлн больше.
+People in the mahallas are grateful. The treasury pays out an extra 0.24 trillion every month.
+
+Faqat eng kam pensiyalar oshadi, qolganlari keyin
+Растут только минимальные пенсии, остальные потом
+Raise only the lowest pensions, the rest later
+
+Arzon, lekin pensionerlar norozi.
+Дёшево, но пенсионеры недовольны.
+Cheap, but pensioners are unhappy.

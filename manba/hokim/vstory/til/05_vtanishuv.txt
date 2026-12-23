@@ -1,0 +1,197 @@
+# tn_gazna
+G'aznachilik qanday ishlaydi
+Как работает Казначейство
+How the Treasury works
+
+G'aznachilik. Uzun zalda o'nlab xodim ekranlar oldida o'tiribdi.
+Казначейство. В длинном зале десятки сотрудников сидят перед экранами.
+The Treasury. In a long hall dozens of people sit in front of screens.
+
+Xush kelibsiz, vazir. Bu — davlatning hamyoni. Har bir maktab, shifoxona, hokimlik pulni o'zi to'lamaydi: to'lov topshirig'i bizga keladi, biz tekshirib o'tkazamiz.
+Добро пожаловать, {ayol:госпожа министр|господин министр}. Это кошелёк государства. Школы, больницы, хокимияты не платят сами: платёжное поручение приходит к нам, мы проверяем и проводим.
+Welcome, Minister. This is the state's wallet. Schools, hospitals and hokimiyats don't pay on their own: the payment order comes to us, we check it and send the money.
+
+Kuniga o'n minglab to'lov: maosh, pensiya, nafaqa, pudratchilarga haq. Ekrandagi yashil chiziq — bugungi g'azna qoldig'i. Uni har kuni ertalab sizga yuboramiz.
+В день десятки тысяч платежей: зарплаты, пенсии, пособия, оплата подрядчикам. Зелёная линия на экране — сегодняшний остаток казны. Мы присылаем его вам каждое утро.
+Tens of thousands of payments a day: salaries, pensions, benefits, money for contractors. The green line on the screen is today's treasury balance. We send it to you every morning.
+
+Bir kunlik to'lov qanday tekshiriladi, ko'rsating
+Покажите, как проверяют платежи за один день
+Show me how one day's payments are checked
+
+Xodim bitta topshiriqni ochdi: smeta, shartnoma, imzo. Bittasi mos kelmasa, to'lov qaytadi.
+Сотрудник открыл одно поручение: смета, договор, подпись. Если что-то не сходится, платёж возвращается.
+An employee opens one order: estimate, contract, signature. If any of them doesn't match, the payment goes back.
+
+Rahmat. Ertalabki hisobot kanda bo'lmasin
+Спасибо. Утренний отчёт пусть приходит без пропусков
+Thank you. I want the morning report without fail
+
+Ertaga soat sakkizda stolingizda bo'ladi.
+Завтра в восемь будет у вас на столе.
+It will be on your desk at eight tomorrow.
+
+# tn_qarz
+Davlat qarzi bilan tanishuv
+Знакомство с госдолгом
+Meeting the public debt team
+
+Davlat qarzi departamenti. Devorda jahon bozorlari va valyuta kurslari ko'rsatilgan ekranlar.
+Департамент государственного долга. На стене экраны с мировыми рынками и курсами валют.
+The public debt department. Screens on the wall show world markets and exchange rates.
+
+Bu yerda davlat qarz oladi va qaytaradi. Tashqi bozorda Evrobond chiqaramiz, ichkarida — davlat obligatsiyalari auksioni. Xalqaro banklar bilan kreditlar ham shu yerda.
+Здесь государство берёт в долг и возвращает. На внешнем рынке выпускаем евробонды, внутри страны проводим аукционы гособлигаций. Кредиты международных банков тоже здесь.
+This is where the state borrows and repays. Abroad we issue Eurobonds, at home we auction government bonds. Loans from international banks are handled here too.
+
+Asosiy qoida oddiy: qarz qonundagi limitdan oshmasin va har bir to'lov kunida pul tayyor tursin. Bir kun kechiksa ham, butun dunyo eshitadi.
+Главное правило простое: долг не должен превышать предел по закону, а в день каждого платежа деньги должны быть наготове. Опоздаем хоть на день — услышит весь мир.
+The main rule is simple: the debt must stay within the legal limit, and the money must be ready on every payment day. If we're even a day late, the whole world will hear.
+
+Qarz to'lovlari jadvalini menga ham bering
+Дайте и мне график платежей по долгу
+Give me the repayment schedule too
+
+Besh yillik jadval: qaysi oyda qancha qaytariladi. Papkaga solib qo'yaman.
+График на пять лет: в каком месяце сколько возвращаем. Положу в папку.
+A five-year schedule: how much we repay in which month. I'll put it in your folder.
+
+Reyting agentliklari bilan kim gaplashadi?
+Кто разговаривает с рейтинговыми агентствами?
+Who talks to the rating agencies?
+
+Men. Har yili ular kelib, budjetni ham, sizni ham savolga tutadi.
+Я. Каждый год они приезжают и расспрашивают и про бюджет, и про вас.
+I do. They come every year and ask hard questions, about the budget and about you.
+
+# tn_budjet
+Budjet qanday tuziladi
+Как составляют бюджет
+How the budget is made
+
+Budjet departamenti. Stollar ustida qalin papkalar: vazirliklar va viloyatlarning smetalari.
+Бюджетный департамент. На столах толстые папки: сметы министерств и областей.
+The budget department. The desks are covered with thick folders: estimates from ministries and regions.
+
+Budjet bir kunda tuzilmaydi, vazir. Bahorda vazirliklar talab yuboradi, yozda biz qisqartiramiz, kuzda hukumat va parlament ko'radi. Yil boshidan esa ijrosi boshlanadi.
+Бюджет за один день не составить, {ayol:госпожа министр|господин министр}. Весной министерства присылают заявки, летом мы сокращаем, осенью смотрят правительство и парламент. А с начала года начинается исполнение.
+A budget isn't made in a day, Minister. In spring the ministries send their requests, in summer we cut them, in autumn the government and parliament examine them. And from January it has to be carried out.
+
+Har bir tashkilotning smetasi bor: qancha maosh, qancha kommunal, qancha ta'mir. Yil davomida ular shu smetadan chiqmasligi kerak.
+У каждой организации своя смета: сколько на зарплату, на коммунальные услуги, на ремонт. В течение года выходить за неё нельзя.
+Every organisation has its own estimate: so much for salaries, for utilities, for repairs. They mustn't go beyond it during the year.
+
+O'tgan yilgi budjet ijrosini o'qib chiqaman
+Прочитаю отчёт об исполнении прошлогоднего бюджета
+I'll read how last year's budget was carried out
+
+Hisobotni bugunoq olib kiramiz. Qayerda pul ortgan, qayerda yetmagan — hammasi bor.
+Отчёт занесём сегодня же. Где деньги остались, где не хватило — там всё есть.
+We'll bring you the report today. Where money was left over, where it fell short: it's all there.
+
+Kuzgi mavsum qachon boshlanadi?
+Когда начинается осенний сезон?
+When does the autumn season start?
+
+Avgust oxirida. O'shanda bu xonada chiroq tun yarmigacha o'chmaydi.
+В конце августа. Тогда свет в этой комнате не гаснет до полуночи.
+At the end of August. Then the lights in this room stay on until midnight.
+
+# tn_soliq
+Soliq siyosati va prognoz
+Налоговая политика и прогноз
+Tax policy and forecasts
+
+Soliq siyosati va makroprognoz. Doskada grafiklar: o'sish, inflyatsiya, tushumlar.
+Налоговая политика и макропрогноз. На доске графики: рост, инфляция, поступления.
+Tax policy and macro forecasting. Charts on the board: growth, inflation, revenue.
+
+Davlat daromadining asosiy qismi soliqlardan: qo'shilgan qiymat solig'i 12 foiz, foyda solig'i 15 foiz, jismoniy shaxslar daromad solig'i 12 foiz. Biz hisoblaymiz: qaysi o'zgarish qancha pul keltiradi yoki olib ketadi.
+Основная часть доходов государства — налоги: НДС 12 процентов, налог на прибыль 15 процентов, налог на доходы физических лиц 12 процентов. Мы считаем, сколько денег принесёт или отнимет каждое изменение.
+Most of the state's revenue comes from taxes: VAT at 12 per cent, corporate income tax at 15 per cent, personal income tax at 12 per cent. We work out how much money each change would bring in or take away.
+
+Men esa iqtisodiyot qanday o'sishini prognoz qilaman. Prognoz noto'g'ri bo'lsa, butun budjet noto'g'ri bo'ladi.
+А я прогнозирую, как будет расти экономика. Если прогноз неверен, неверен и весь бюджет.
+And I forecast how the economy will grow. If the forecast is wrong, the whole budget is wrong.
+
+Prognozlar o'tgan yillarda qanchalik to'g'ri chiqqan?
+Насколько точными были прогнозы прошлых лет?
+How accurate were the forecasts in past years?
+
+Halol javob beraman: ko'pincha biroz optimistik. Shuning uchun men har doim ehtiyotkor varianti ham tayyorlayman.
+Отвечу честно: чаще всего чуть оптимистичными. Поэтому я всегда готовлю и осторожный вариант.
+I'll be honest: usually a little optimistic. That's why I always prepare a cautious version as well.
+
+Soliq imtiyozlari ro'yxatini ko'rmoqchiman
+Хочу увидеть список налоговых льгот
+I'd like to see the list of tax breaks
+
+Ro'yxat uzun, vazir. Har bir imtiyoz — budjetga kelmagan pul. Bir haftada jamlab beraman.
+Список длинный, {ayol:госпожа министр|господин министр}. Каждая льгота — деньги, не пришедшие в бюджет. Соберу за неделю.
+It's a long list, Minister. Every tax break is money the budget never received. I'll have it ready in a week.
+
+# tn_xarid
+Davlat xaridlari
+Государственные закупки
+Public procurement
+
+Davlat xaridlari va ichki audit. Xona tinch, devorda «Shaffoflik — ishonch» degan yozuv.
+Государственные закупки и внутренний аудит. В комнате тихо, на стене надпись «Прозрачность — это доверие».
+Public procurement and internal audit. The room is quiet; a sign on the wall says “Transparency is trust”.
+
+Davlat har yili trillionlab so'mlik tovar va xizmat sotib oladi: dori, kompyuter, yo'l qurilishi. Xaridlar elektron tizimda o'tadi, biz qoidaga rioya qilinishini kuzatamiz.
+Каждый год государство покупает товары и услуги на триллионы сумов: лекарства, компьютеры, строительство дорог. Закупки идут в электронной системе, мы следим, чтобы соблюдались правила.
+Every year the state buys goods and services worth trillions of soums: medicines, computers, road building. Purchases go through an electronic system, and we make sure the rules are followed.
+
+Ichki audit esa vazirlikning o'zini tekshiradi. Sizni ham, vazir. Bu yerda hech kim istisno emas.
+А внутренний аудит проверяет само министерство. И вас тоже, {ayol:госпожа министр|господин министр}. Исключений здесь нет ни для кого.
+Internal audit checks the ministry itself. You too, Minister. Nobody is an exception here.
+
+Shunday bo'lsin: mendan ham boshlang
+Пусть так и будет: начните с меня
+Good. Start with me
+
+Bobur aka jilmaydi: «Buni birinchi marta eshityapman».
+Бобур-ака улыбнулся: «Такое слышу впервые».
+Bobur aka smiles: “That's the first time I've heard that.”
+
+Eng ko'p qoida buziladigan joy qayer?
+Где правила нарушают чаще всего?
+Where are the rules broken most often?
+
+Bitta yetkazib beruvchi bilan to'g'ridan-to'g'ri shartnoma. «Shoshilinch» degan so'z bilan boshlanadi.
+Прямой договор с одним поставщиком. Начинается всё со слова «срочно».
+Direct contracts with a single supplier. They start with the word “urgent”.
+
+# tn_ochiq
+Ochiq budjet
+Открытый бюджет
+Open budget
+
+«Ochiq budjet» markazi. Katta ekranda xarita: har bir mahalladan ovozlar soni.
+Центр «Открытый бюджет». На большом экране карта: число голосов из каждой махалли.
+The Open Budget centre. A map on the big screen shows the number of votes from every mahalla.
+
+Bu yerda fuqarolar budjetning bir qismini o'zi taqsimlaydi. Mahalla yo'l, bog'cha yoki suv quvuri uchun loyiha yozadi, odamlar ovoz beradi, g'olib loyihaga pul ajratiladi.
+Здесь граждане сами распределяют часть бюджета. Махалля пишет проект — дорога, детский сад или водопровод, — люди голосуют, и победитель получает деньги.
+Here citizens share out part of the budget themselves. A mahalla writes a project for a road, a kindergarten or a water pipe, people vote, and the winning project gets the money.
+
+Yiliga ikki mavsum: bahor va kuz. Mavsumda bu xonada telefonlar to'xtamaydi.
+Два сезона в год: весна и осень. В сезон телефоны в этой комнате не умолкают.
+There are two seasons a year: spring and autumn. In season the phones in this room never stop.
+
+Odamlar natijani ko'ra oladimi: pul qayerga ketdi?
+Видят ли люди результат: куда ушли деньги?
+Can people see the result: where did the money go?
+
+Ha, har bir g'olib loyiha xaritada: qancha ajratildi, ish qay holatda.
+Да, каждый победивший проект на карте: сколько выделено и как идёт работа.
+Yes, every winning project is on the map: how much was given and how the work is going.
+
+Ovozlar halolligi qanday tekshiriladi?
+Как проверяют честность голосов?
+How do you check that the votes are fair?
+
+Bitta telefon raqamdan bir ovoz. Lekin sotib olingan ovozlar ham bo'ladi — buni keyin batafsil gaplashamiz.
+С одного номера телефона — один голос. Но бывают и купленные голоса, об этом потом поговорим подробнее.
+One phone number, one vote. But some votes are bought too; we'll talk about that in detail later.

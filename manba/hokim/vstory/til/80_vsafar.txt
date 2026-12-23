@@ -1,0 +1,565 @@
+# s_navoiy
+Navoiy: dividend va yangi kon
+Навои: дивиденды и новый рудник
+Navoiy: dividends and a new mine
+
+Navoiy. Togʻ-kon kombinati maydonchasi. Vazir va yordamchilar viloyat hokimi bilan konga keldi.
+Навои. Площадка горно-металлургического комбината. Вместе с помощниками и хокимом области вы приехали на рудник.
+Navoiy. The site of the mining combine. You and your aides have come to the mine with the regional governor.
+
+Xush kelibsiz, vazir. Viloyat budjeti asosan shu kombinatga suyanadi. Bugun ular sizga bir taklif bilan chiqmoqchi.
+Добро пожаловать, {ayol:госпожа министр|господин министр}. Бюджет области держится в основном на этом комбинате. Сегодня у них к вам предложение.
+Welcome, Minister. The regional budget rests mainly on this combine. Today they have a proposal for you.
+
+Yangi kon ochish uchun bu yilgi dividendni davlatga emas, investitsiyaga qoldirishni so'raymiz. Uch yildan keyin ishlab chiqarish ikki baravar bo'ladi, soliq ham shunga yarasha.
+Мы просим оставить дивиденды этого года не государству, а на инвестиции: откроем новый рудник. Через три года добыча удвоится, и налоги тоже.
+We ask to keep this year's dividend for investment instead of paying it to the state: we want to open a new mine. In three years output will double, and so will the taxes.
+
+Davlat korxonalaridan budjetga tushadigan dividendlarning katta qismi togʻ-kon sohasidan keladi. Bu yil uni bermasak, taqchillik ko'tariladi.
+Большая часть дивидендов госкомпаний идёт в бюджет от горной отрасли. Если в этом году их не получим, дефицит вырастет.
+Most of the dividends the budget gets from state companies come from mining. If we don't take them this year, the deficit goes up.
+
+Dividendning yarmi budjetga, yarmi yangi konga
+Половину дивидендов в бюджет, половину на новый рудник
+Half the dividend to the budget, half to the new mine
+
+Murosa. Kombinat ham, g'azna ham to'liq rozi emas.
+Компромисс. И комбинат, и казна довольны не до конца.
+A compromise. Neither the combine nor the treasury is entirely happy.
+
+Dividend to'liq budjetga: hozir g'aznaga kerak
+Все дивиденды в бюджет: казне деньги нужны сейчас
+The full dividend to the budget: the treasury needs it now
+
+G'azna to'ldi. Kon esa yana bir yil kutadi.
+Казна наполнилась. А рудник подождёт ещё год.
+The treasury filled up. The mine will wait another year.
+
+To'liq investitsiyaga, lekin loyiha xalqaro audit va ochiq tender bilan
+Всё на инвестиции, но с международным аудитом и открытым тендером
+All of it for investment, but with an international audit and an open tender
+
+Bu yil budjet kamroq oladi. Kelajakda — ko'proq, agar loyiha halol bo'lsa.
+В этом году бюджет получит меньше. В будущем — больше, если проект будет честным.
+The budget gets less this year. More in future, if the project is honest.
+
+Samolyot kechqurun Toshkentga qaytdi.
+Вечером самолёт вернулся в Ташкент.
+In the evening the plane returned to Tashkent.
+
+# s_sirdaryo
+Sirdaryo: tibbiy sug'urta
+Сырдарья: медицинское страхование
+Sirdaryo: health insurance
+
+Guliston. Viloyat ko'p tarmoqli tibbiyot markazi.
+Гулистан. Областной многопрофильный медицинский центр.
+Guliston. The regional multi-specialty medical centre.
+
+Davlat tibbiy sug'urtasi birinchi bo'lib bizning viloyatda sinovdan o'tgan. Endi uni kengaytirish so'ralmoqda, lekin pul yetmayapti.
+Государственное медицинское страхование первым испытали в нашей области. Теперь просят его расширить, но денег не хватает.
+State health insurance was tested first in our region. Now they want it extended, but there isn't enough money.
+
+Kafolatlangan paket bo'yicha har bir xizmat uchun jamg'armadan pul olamiz. Lekin tarif xarajatni qoplamaydi: dori va jihoz o'z hisobimizdan. Shifokorlar ketib qolmoqda.
+За каждую услугу гарантированного пакета фонд нам платит. Но тариф не покрывает затрат: лекарства и оборудование за свой счёт. Врачи уходят.
+The fund pays us for every service in the guaranteed package. But the rate doesn't cover the cost: medicines and equipment come out of our own money. Doctors are leaving.
+
+Kafolatlangan paket tarifini 20 foiz oshiramiz
+Поднимаем тариф гарантированного пакета на 20 процентов
+Raise the rate for the guaranteed package by 20 per cent
+
+Shifoxonalar nafas oladi. Paketni boshqa viloyatlarga yoyish qimmatroq bo'ladi.
+Больницы вздохнут. Распространить пакет на другие области будет дороже.
+The hospitals can breathe. Extending the package to other regions will cost more.
+
+Tarif o'zgarmaydi, avval xarajatlar auditi
+Тариф не меняем, сначала аудит затрат
+Keep the rate, audit the costs first
+
+Audit uch oy oladi. Bosh shifokor jim qoldi.
+Аудит займёт три месяца. Главный врач промолчала.
+The audit will take three months. The chief doctor said nothing.
+
+Tizimni yana uchta viloyatga kengaytiramiz, tarifni qayta hisoblab
+Расширяем систему ещё на три области и пересчитываем тариф
+Extend the system to three more regions and recalculate the rate
+
+Katta qadam. Uni har yili moliyalashtirish kerak bo'ladi.
+Большой шаг. Финансировать его придётся каждый год.
+A big step. It will have to be funded every year.
+
+# s_fargona
+Farg'ona: tashabbusli budjet
+Фергана: инициативный бюджет
+Fergana: the citizens' budget
+
+Farg'ona. Mahalla guzari. «Tashabbusli budjet» ovoz berish bosqichi qizigan payt.
+Фергана. Центр махалли. Голосование «Инициативного бюджета» в самом разгаре.
+Fergana. The mahalla centre. Voting for the “Initiative Budget” is in full swing.
+
+Vazir, mahallamiz yo'l uchun loyiha kiritdi. Komissiya «mezonga to'g'ri kelmaydi» deb rad etdi. Qo'shni mahallaning xuddi shunday loyihasi esa ovozga o'tdi.
+{ayol:Госпожа министр|Господин министр}, наша махалля подала проект дороги. Комиссия отклонила: «не соответствует критериям». А точно такой же проект соседней махалли прошёл на голосование.
+Minister, our mahalla submitted a road project. The commission rejected it: “doesn't meet the criteria”. But exactly the same project from the next mahalla went through to the vote.
+
+Komissiya qarorlarini qayta ko'rib chiqishga tayyormiz. Faqat butun viloyatni ovozdan to'xtatmang.
+Мы готовы пересмотреть решения комиссии. Только не останавливайте голосование по всей области.
+We're ready to review the commission's decisions. Just don't stop the vote for the whole region.
+
+Rad etilgan loyihalarning uchdan biri asossiz rad etilganga o'xshaydi.
+Похоже, треть отклонённых проектов отклонили без оснований.
+It looks as if a third of the rejected projects were rejected without grounds.
+
+Shahar bo'yicha ovozni vaqtincha to'xtatib, barcha loyihalarni qayta ko'rib chiqtiramiz
+Временно останавливаем голосование в городе и пересматриваем все проекты
+Suspend the vote in the city and have every project reviewed
+
+Ikki haftadan keyin ovoz berish tiklandi. Saodat opaning mahallasi ham ro'yxatda.
+Через две недели голосование возобновили. Махалля Саодат-опы тоже в списке.
+Two weeks later the vote was open again. Saodat opa's mahalla is on the list too.
+
+Faqat shu loyihani qayta ko'rib chiqing
+Пересмотрите только этот проект
+Review just this one project
+
+Bitta mahalla xursand. Qolganlari hamon kutmoqda.
+Одна махалля рада. Остальные всё ещё ждут.
+One mahalla is happy. The others are still waiting.
+
+Komissiya qarori yakuniy
+Решение комиссии окончательное
+The commission's decision is final
+
+Saodat opa videoni telefonda yozib oldi.
+Саодат-опа сняла всё на телефон.
+Saodat opa recorded it all on her phone.
+
+# s_qoraqalpogiston
+Qoraqalpog'iston: ichimlik suvi
+Каракалпакстан: питьевая вода
+Karakalpakstan: drinking water
+
+Nukus atrofi. Cho'l chetidagi qishloq. Ichimlik suvi minorasi bo'sh.
+Окрестности Нукуса. Посёлок на краю пустыни. Водонапорная башня пуста.
+Near Nukus. A village at the edge of the desert. The water tower is empty.
+
+Bu qishloqqa suv haftada ikki kun keladi. Orol bo'yida yer ostidagi suv sho'r, ichib bo'lmaydi. Magistral quvur loyihasi yillardan beri qog'ozda.
+В этот посёлок вода приходит два дня в неделю. В Приаралье подземная вода солёная, пить нельзя. Проект магистрального водопровода годами лежит на бумаге.
+Water reaches this village two days a week. Around the Aral Sea the groundwater is salty and undrinkable. The plan for a main pipeline has been on paper for years.
+
+Bolalar sho'r suvdan kasal bo'lmoqda. Biz suvni bochkada sotib olamiz.
+Дети болеют от солёной воды. Воду покупаем бочками.
+The children fall ill from salty water. We buy water by the barrel.
+
+Quvur loyihasi qimmat. Xalqaro taraqqiyot banklari imtiyozli kredit beradi, lekin tayyorgarlik bir yil oladi.
+Водопровод дорогой. Международные банки развития дадут льготный кредит, но подготовка займёт год.
+The pipeline is expensive. International development banks will give a soft loan, but preparing it takes a year.
+
+Imtiyozli kredit bilan magistral quvur, tayyorgarlikni tezlashtiramiz
+Магистральный водопровод на льготный кредит, ускоряем подготовку
+A main pipeline with a soft loan, and speed up the preparation
+
+Uzoq, lekin arzon pul. Qishloqqa suv ikki yildan keyin keladi.
+Долгие, но дешёвые деньги. Вода придёт в посёлок через два года.
+Slow money, but cheap. Water will reach the village in two years.
+
+Hoziroq budjetdan tozalash qurilmalari va suv tashish
+Сразу из бюджета: очистные установки и подвоз воды
+Water treatment units and tankers from the budget right now
+
+Bir oyda qurilmalar o'rnatildi. Muammoning ildizi esa qoldi.
+За месяц установки поставили. А корень проблемы остался.
+The units were installed in a month. The root of the problem remained.
+
+Ikkalasi ham: kredit va vaqtincha qurilmalar
+И то и другое: кредит и временные установки
+Both: the loan and temporary units
+
+Qimmat, lekin to'g'ri.
+Дорого, но правильно.
+Expensive, but right.
+
+# s_samarqand
+Samarqand: turizm va mehmonxonalar
+Самарканд: туризм и гостиницы
+Samarkand: tourism and hotels
+
+Samarqand. Tarixiy markaz yonidagi qurilish maydoni.
+Самарканд. Стройплощадка рядом с историческим центром.
+Samarkand. A building site next to the historic centre.
+
+Turistlar soni o'smoqda, mehmonxonalar yetishmaydi. Investorlar besh yillik soliq imtiyozi va arzon kredit so'ramoqda.
+Туристов всё больше, гостиниц не хватает. Инвесторы просят налоговую льготу на пять лет и дешёвый кредит.
+There are more and more tourists and not enough hotels. Investors are asking for five years of tax breaks and a cheap loan.
+
+Imtiyoz bersangiz, uch yilda yigirma mehmonxona quramiz. Bermasangiz, investitsiya qo'shni davlatlarga ketadi.
+Дадите льготу — построим двадцать гостиниц за три года. Не дадите — инвестиции уйдут в соседние страны.
+Give us the tax break and we'll build twenty hotels in three years. If you don't, the investment goes to neighbouring countries.
+
+Imtiyozlar yiliga o'nlab trillion so'm daromadni yeydi. Har biri samaradorligini isbotlashi kerak.
+Льготы съедают десятки триллионов сумов доходов в год. Каждая должна доказать свою пользу.
+Tax breaks eat tens of trillions of soums of revenue a year. Each one has to prove that it works.
+
+Imtiyoz yo'q, lekin turistik yig'imni mahalliy budjetda qoldirib, infratuzilmaga yo'naltiramiz
+Льготы не будет, но туристический сбор остаётся в местном бюджете и идёт на инфраструктуру
+No tax break, but the tourist fee stays in the local budget and pays for infrastructure
+
+Hokim xursand: yo'l va kanalizatsiya uchun o'z pulimiz bo'ladi.
+Хоким доволен: на дороги и канализацию будут свои деньги.
+The governor is pleased: we'll have our own money for roads and sewers.
+
+Uch yillik imtiyoz, faqat ish o'rni va investitsiya majburiyati bilan
+Льгота на три года, только под обязательства по рабочим местам и инвестициям
+A three-year tax break, only with commitments on jobs and investment
+
+Shartnomada har bir mehmonxonaning majburiyati yozildi. Bajarmasa, imtiyoz qaytariladi.
+В договоре записали обязательства каждой гостиницы. Не выполнит — вернёт льготу.
+The contract lists every hotel's commitments. If it doesn't meet them, it pays the tax break back.
+
+Besh yillik to'liq imtiyoz
+Полная льгота на пять лет
+A full tax break for five years
+
+Investorlar bayram qildi. Ulardan biri hokimning qarindoshi ekani keyin ma'lum bo'ldi.
+Инвесторы праздновали. Потом выяснилось, что один из них родственник хокима.
+The investors celebrated. Later it turned out that one of them was the governor's relative.
+
+# s_surxondaryo
+Surxondaryo: chegara savdosi
+Сурхандарья: приграничная торговля
+Surxondaryo: border trade
+
+Termiz. Chegara oldidagi xalqaro savdo markazi.
+Термез. Международный торговый центр у границы.
+Termez. An international trade centre by the border.
+
+Savdo markazi orqali yuk aylanmasi o'sdi, lekin omborlar va bojxona postlari eskirgan. Yuk mashinalari chegarada kunlab turadi.
+Грузооборот через торговый центр вырос, но склады и таможенные посты устарели. Грузовики стоят на границе сутками.
+More freight goes through the trade centre now, but the warehouses and customs posts are out of date. Lorries stand at the border for days.
+
+Har kuni kutish — pul. Biz yuklarni boshqa yo'lga burishni o'ylayapmiz.
+Каждый день ожидания — это деньги. Мы подумываем направить грузы другой дорогой.
+Every day of waiting costs money. We're thinking of sending our cargo another way.
+
+Bojxona postini kengaytirish va elektron navbat: budjetdan
+Расширить таможенный пост и ввести электронную очередь: из бюджета
+Extend the customs post and set up an electronic queue: from the budget
+
+Bir yildan keyin xarajat o'zini qoplaydi.
+Через год расходы окупятся.
+It will pay for itself in a year.
+
+DXSH: xususiy operator quradi, yig'im oladi
+ГЧП: строит частный оператор и берёт сбор
+A PPP: a private operator builds it and charges a fee
+
+Budjetdan pul ketmaydi, lekin yig'im narxi savol tug'diradi.
+Из бюджета деньги не уйдут, но размер сбора вызовет вопросы.
+No money leaves the budget, but the size of the fee will raise questions.
+
+Hozircha kutamiz: viloyat o'z mablag'i bilan
+Пока ждём: пусть область делает на свои средства
+Wait for now: the region can use its own money
+
+Yuk mashinalari navbati qisqarmadi.
+Очередь грузовиков не сократилась.
+The queue of lorries didn't get any shorter.
+
+# s_namangan
+Namangan: maktab o'rinlari
+Наманган: места в школах
+Namangan: school places
+
+Namangan. Uch smenada ishlaydigan maktab.
+Наманган. Школа, работающая в три смены.
+Namangan. A school that works in three shifts.
+
+Aholi zich, bolalar ko'p. Bu maktab 900 o'ringa qurilgan, o'qiyotgani 2 400. Kichik sinflar kechki soat oltigacha o'qiydi.
+Население плотное, детей много. Школа построена на 900 мест, а учатся 2 400. Младшие классы занимаются до шести вечера.
+It's a crowded area with many children. This school was built for 900, and 2,400 study here. The youngest classes stay until six in the evening.
+
+Viloyatda yana o'nlab maktab kerak. Budjetdan har yili bir-ikkitasini qurish mumkin.
+Области нужны ещё десятки школ. Из бюджета в год можно построить одну-две.
+The region needs dozens more schools. The budget can build one or two a year.
+
+DXSH maktablar: xususiy quruvchi, davlat 15 yil ijara to'laydi
+Школы по ГЧП: частный застройщик, государство 15 лет платит аренду
+PPP schools: a private builder, and the state pays rent for 15 years
+
+Ikki yilda o'n maktab. Ijara esa 15 yil har oy keladi.
+За два года десять школ. А аренда будет приходить каждый месяц 15 лет.
+Ten schools in two years. The rent will come every month for 15 years.
+
+Budjetdan uchta maktab, kelasi yilgi investitsiya dasturiga
+Три школы из бюджета, в инвестпрограмму следующего года
+Three schools from the budget, in next year's investment programme
+
+Kamroq, lekin qarzsiz.
+Меньше, зато без долга.
+Fewer, but without debt.
+
+Mavjud maktablarga qo'shimcha binolar: tez va arzon
+Пристройки к действующим школам: быстро и дёшево
+Extensions to existing schools: quick and cheap
+
+Uchinchi smena olib tashlandi.
+Третью смену отменили.
+The third shift is gone.
+
+# s_jizzax
+Jizzax: imtiyozlar samaradorligi
+Джизак: есть ли толк от льгот
+Jizzax: do tax breaks work?
+
+Jizzax. Erkin iqtisodiy zona. Ko'p sexlar yopiq turibdi.
+Джизак. Свободная экономическая зона. Многие цеха стоят закрытыми.
+Jizzax. A free economic zone. Many of the workshops stand closed.
+
+Zonadagi korxonalar soliq va bojxona imtiyozlarini olgan. Lekin rejadagi ish o'rinlarining yarmi ham yaratilmagan.
+Предприятия зоны получили налоговые и таможенные льготы. Но не создано и половины запланированных рабочих мест.
+The companies in the zone were given tax and customs breaks. But not even half of the planned jobs were created.
+
+Bizga elektr va gaz kerak. Ulanish bo'lmasa, ishlab chiqarish qanday bo'lsin?
+Нам нужны электричество и газ. Как производить без подключения?
+We need electricity and gas. How can we produce anything without a connection?
+
+Infratuzilmaga pul ajratilgan edi. Qayerga ketganini tekshiryapmiz.
+На инфраструктуру деньги выделяли. Проверяем, куда они ушли.
+Money was given for infrastructure. We're checking where it went.
+
+Majburiyatini bajarmagan korxonalardan imtiyozlarni qaytarib olamiz
+Забираем льготы у тех, кто не выполнил обязательства
+Take the tax breaks back from companies that broke their commitments
+
+Uchta korxona sudga berdi. Qolganlari ishlay boshladi.
+Три предприятия подали в суд. Остальные заработали.
+Three companies went to court. The others got to work.
+
+Avval infratuzilma: elektr va gaz ulanishi budjetdan
+Сначала инфраструктура: подключение к электричеству и газу из бюджета
+Infrastructure first: electricity and gas connections from the budget
+
+Ulanishdan keyin uchta sex ochildi.
+После подключения открылись три цеха.
+Three workshops opened once they were connected.
+
+Infratuzilma pulining sarflanishini Hisob palatasi tekshirsin
+Пусть Счётная палата проверит, как потратили деньги на инфраструктуру
+Let the Accounts Chamber check how the infrastructure money was spent
+
+Auditorlar keyingi haftada keladi.
+Аудиторы приедут на следующей неделе.
+The auditors will be here next week.
+
+# n_jizzax_audit
+«Hisob palatasi: erkin zona infratuzilmasi uchun ajratilgan mablag'ning bir qismi boshqa maqsadlarga sarflangan»
+«Счётная палата: часть средств на инфраструктуру свободной зоны потратили на другие цели»
+“Accounts Chamber: part of the free zone's infrastructure money was spent on other things”
+
+Audit natijasida bir necha mas'ul shaxsga nisbatan ish qo'zg'atildi, mablag'ning bir qismi qaytarildi.
+По итогам аудита возбуждены дела против нескольких ответственных лиц, часть средств возвращена.
+After the audit, cases were opened against several officials and part of the money was returned.
+
+# s_xorazm
+Xorazm: suv va nasoslar
+Хорезм: вода и насосы
+Xorazm: water and pumps
+
+Xorazm. Sug'orish kanali va nasos stansiyasi.
+Хорезм. Оросительный канал и насосная станция.
+Xorazm. An irrigation canal and a pumping station.
+
+Daryo quyi oqimida suv kam. Nasoslar eski, elektr xarajati katta. Yozda dehqonlar suvni navbat bilan oladi.
+В низовьях реки воды мало. Насосы старые, расходы на электричество большие. Летом дехкане берут воду по очереди.
+There's little water on the lower river. The pumps are old and use a lot of electricity. In summer farmers take turns for water.
+
+O'tgan yozda paxtam yarmi suvsiz qoldi. Tomchilatib sug'orishga o'tmoqchiman, lekin pul yo'q.
+Прошлым летом половина моего хлопка осталась без воды. Хочу перейти на капельное орошение, но денег нет.
+Last summer half my cotton got no water. I want to switch to drip irrigation, but I haven't got the money.
+
+Tomchilatib sug'orishga subsidiya: fermer xarajatining yarmi
+Субсидия на капельное орошение: половина расходов фермера
+A subsidy for drip irrigation: half of the farmer's cost
+
+Abdurahmon aka birinchi bo'lib ariza yozdi.
+Абдурахмон-ака первым написал заявление.
+Abdurahmon aka was the first to apply.
+
+Nasos stansiyalarini almashtirish: imtiyozli kredit
+Замена насосных станций: льготный кредит
+Replace the pumping stations: a soft loan
+
+Yangi nasoslar keyingi bahorda ishga tushadi.
+Новые насосы заработают следующей весной.
+The new pumps will be running next spring.
+
+Suv taqsimotini raqamli hisoblagichlar bilan nazorat qilamiz
+Контролируем распределение воды цифровыми счётчиками
+Control the sharing of water with digital meters
+
+Endi kim qancha suv olgani ko'rinadi.
+Теперь видно, кто сколько воды взял.
+Now everyone can see who took how much water.
+
+# s_qashqadaryo
+Qashqadaryo: mahalliy budjet
+Кашкадарья: местный бюджет
+Qashqadaryo: the local budget
+
+Qarshi. Viloyat moliya boshqarmasi.
+Карши. Областное финансовое управление.
+Qarshi. The regional finance office.
+
+Viloyatda neft-gaz bor, lekin soliqlarning katta qismi respublika budjetiga ketadi. Mahalliy budjetda maosh fondi ham zo'rg'a yetmoqda.
+В области есть нефть и газ, но большая часть налогов уходит в республиканский бюджет. Местного бюджета едва хватает на зарплаты.
+The region has oil and gas, but most of the taxes go to the national budget. The local budget barely covers salaries.
+
+Qishloq maktablarida o'qituvchi yetishmaydi: maosh past, yo'l uzoq.
+В сельских школах не хватает учителей: зарплата низкая, дорога длинная.
+Village schools are short of teachers: the pay is low and the road is long.
+
+Mahalliy budjetga ulush normativini oshiramiz
+Повышаем долю налогов, которая остаётся области
+Let the region keep a larger share of taxes
+
+Hokim xursand. Boshqa viloyatlar ham shuni so'raydi.
+Хоким доволен. Другие области попросят того же.
+The governor is pleased. Other regions will ask for the same.
+
+Ulush o'zgarmaydi, lekin qishloq o'qituvchilariga maqsadli ustama
+Долю не меняем, но сельским учителям адресная надбавка
+Keep the share, but pay village teachers a targeted supplement
+
+Pul to'g'ri odamga boradi.
+Деньги дойдут до нужного человека.
+The money goes to the right people.
+
+Avval mahalliy daromadni oshiring: yer va mol-mulk solig'i bazasi
+Сначала поднимите местные доходы: база земельного и имущественного налога
+Raise local revenue first: the land and property tax base
+
+Hokim jim qoldi. Yer reyestrini tozalash bir yil oladi.
+Хоким промолчал. На очистку земельного реестра уйдёт год.
+The governor said nothing. Cleaning up the land register will take a year.
+
+# s_andijon
+Andijon: zavod va eksport
+Андижан: завод и экспорт
+Andijan: a factory and its exports
+
+Andijon. Sanoat zonasidagi avtomobil butlovchi qismlar zavodi.
+Андижан. Завод автокомпонентов в промышленной зоне.
+Andijan. A car parts factory in the industrial zone.
+
+Eksport buyurtmasi bor, lekin aylanma mablag' yetmaydi. Bank davlat kafolati bilan kredit beradi. 1 200 kishi ishlaydi.
+Экспортный заказ есть, а оборотных средств не хватает. Банк даст кредит под государственную гарантию. У нас работают 1 200 человек.
+We have an export order but not enough working capital. The bank will lend with a state guarantee. 1,200 people work here.
+
+Viloyatda ish o'rinlari kam, yoshlar chet elga ketmoqda. Zavod yopilsa, katta zarba.
+Рабочих мест в области мало, молодёжь уезжает за границу. Если завод закроется, это сильный удар.
+There are few jobs in the region and young people are going abroad. If the factory closes, it's a heavy blow.
+
+Kafolat beramiz, eksport tushumi garov bo'ladi
+Даём гарантию, залогом будет экспортная выручка
+Give the guarantee, with the export income as security
+
+Zavod ishladi. Kafolat budjet hujjatlarida yana bir qator bo'ldi.
+Завод работает. В бюджетных документах гарантией стало больше.
+The factory is running. There's one more guarantee in the budget documents.
+
+Kafolat yo'q: eksportni sug'urtalash agentligi va tijorat krediti
+Гарантии не будет: агентство экспортного страхования и коммерческий кредит
+No guarantee: the export insurance agency and a commercial loan
+
+Qimmatroq, lekin davlat xavfni o'ziga olmaydi.
+Дороже, зато государство не берёт риск на себя.
+More expensive, but the state doesn't carry the risk.
+
+Zavodga bir martalik subsidiya
+Разовая субсидия заводу
+A one-off subsidy for the factory
+
+Bugun yordam berdik. Ertaga boshqa zavodlar ham keladi.
+Сегодня помогли. Завтра придут и другие заводы.
+We helped today. Tomorrow other factories will come too.
+
+# s_buxoro
+Buxoro: issiqlik va eski tarmoqlar
+Бухара: тепло и старые сети
+Bukhara: heat and old pipes
+
+Buxoro. Tarixiy markaz. Qishda issiqlik ta'minoti uzilib qoladi.
+Бухара. Исторический центр. Зимой отопление отключается.
+Bukhara. The historic centre. In winter the heating keeps failing.
+
+Issiqlik tarmoqlari 40 yillik. Har qishda quvur yoriladi, ko'p qavatli uylar sovuq qoladi. Turistlar ham mehmonxonalarda shikoyat qilyapti.
+Тепловым сетям 40 лет. Каждую зиму трубы лопаются, многоэтажные дома остаются в холоде. Туристы в гостиницах тоже жалуются.
+The heating network is 40 years old. Every winter pipes burst and the apartment blocks go cold. Tourists in the hotels complain too.
+
+O'tgan qishda nevaralarim uch kun paltoda uxladi.
+Прошлой зимой мои внуки три дня спали в пальто.
+Last winter my grandchildren slept in their coats for three days.
+
+Tarmoqlarni almashtirish: uch yillik dastur, budjetdan
+Замена сетей: программа на три года из бюджета
+Replace the network: a three-year programme from the budget
+
+Har yili bir mahalla.
+Каждый год одна махалля.
+One mahalla a year.
+
+Har bir uyga alohida qozon: subsidiya bilan
+В каждый дом свой котёл: с субсидией
+A boiler for every home: with a subsidy
+
+Tez, lekin gaz iste'moli oshadi.
+Быстро, но расход газа вырастет.
+Quick, but gas use will go up.
+
+Hozircha avariya ta'miri
+Пока аварийный ремонт
+Emergency repairs for now
+
+Keyingi qish yana shu suhbat bo'ladi.
+Следующей зимой будет тот же разговор.
+We'll have the same conversation next winter.
+
+# s_toshkent_v
+Toshkent viloyati: ekologiya
+Ташкентская область: экология
+Tashkent region: the environment
+
+Toshkent viloyati. Sanoat shaharchasi yonidagi mahalla. Havoda chang.
+Ташкентская область. Махалля рядом с промышленным городком. В воздухе пыль.
+Tashkent region. A mahalla next to an industrial town. There's dust in the air.
+
+Kombinat kengaymoqda, mahallada chang va shovqin ko'paydi. Odamlar ko'chirishni yoki kompensatsiyani so'ramoqda.
+Комбинат расширяется, в махалле стало больше пыли и шума. Люди просят переселения или компенсации.
+The combine is expanding, and there's more dust and noise in the mahalla. People are asking to be moved or paid compensation.
+
+Kengayish loyihasi mamlakat uchun muhim. Lekin chang filtrlari loyihada keyingi bosqichga qoldirilgan.
+Проект расширения важен для страны. Но пылевые фильтры в проекте отложены на следующий этап.
+The expansion matters to the country. But the dust filters have been left for the next stage of the project.
+
+Filtrlar birinchi bosqichda bo'lmasa, budjetdan hech qanday kafolat yo'q
+Нет фильтров на первом этапе — нет никаких гарантий из бюджета
+No filters in the first stage, no guarantee from the budget
+
+Loyiha uch oyga kechikdi, lekin filtrlar birinchi bo'lib o'rnatildi.
+Проект задержался на три месяца, зато фильтры поставили первыми.
+The project was three months late, but the filters went in first.
+
+Ekologik to'lovni oshirib, pulni mahallaga yo'naltiramiz
+Повышаем экологический платёж и направляем деньги махалле
+Raise the environmental charge and give the money to the mahalla
+
+Mahallada yangi poliklinika va bog' qurildi. Chang esa qoldi.
+В махалле построили новую поликлинику и сад. А пыль осталась.
+The mahalla got a new clinic and a garden. The dust stayed.
+
+Loyiha muhim, kutib turamiz
+Проект важный, подождём
+The project is important, let's wait
+
+Mahalla faollari Prezident virtual qabulxonasiga yozdi.
+Активисты махалли написали в виртуальную приёмную Президента.
+Mahalla activists wrote to the President's virtual reception.

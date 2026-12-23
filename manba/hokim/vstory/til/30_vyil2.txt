@@ -1,0 +1,345 @@
+# c_otkazma
+Pul o'tkazmalari tushdi
+Денежные переводы упали
+Remittances have fallen
+
+Fevral. Qo'shni mamlakatlardan pul o'tkazmalari keskin kamaydi: u yerda iqtisodiy inqiroz, migrantlar uyga qaytmoqda.
+Февраль. Переводы из соседних стран резко сократились: там экономический кризис, мигранты возвращаются домой.
+February. Money sent home from neighbouring countries has dropped sharply: there's an economic crisis there and migrants are coming back.
+
+Iste'mol kamayadi, demak QQS va aksiz tushumi ham tushadi. Taxminan olti oy davomida daromad 5 foizga kam bo'lishi mumkin. So'm ham bosim ostida.
+Потребление снизится, значит, упадут и поступления НДС и акциза. Около полугода доходы могут быть на 5 процентов меньше. Сум тоже под давлением.
+People will spend less, so VAT and excise revenue will fall too. For about six months revenue could be 5 per cent lower. The soum is under pressure as well.
+
+Qaytgan migrantlar ish so'rab bandlik markazlariga kelmoqda. Hokimlar jamoat ishlari uchun pul so'rayapti.
+Вернувшиеся мигранты идут в центры занятости искать работу. Хокимы просят деньги на общественные работы.
+Returning migrants are coming to the job centres. The regional heads are asking for money for public works.
+
+Jamoat ishlari va kasbga o'qitish dasturi (1,5 trln)
+Программа общественных работ и обучения профессиям (1,5 трлн)
+Public works and vocational training (1.5 trillion)
+
+Ishsizlik o'sishi sekinlashdi. Taqchillik esa tezlashdi.
+Рост безработицы замедлился. А рост дефицита ускорился.
+Unemployment is rising more slowly. The deficit is rising faster.
+
+Xarajatni ham tushum bilan birga qisqartiramiz: 4 oy tejash
+Сокращаем и расходы вместе с доходами: 4 месяца экономии
+Cut spending along with revenue: 4 months of saving
+
+Budjet muvozanatda, ko'chalarda esa noroziliklar ko'paydi.
+Бюджет в равновесии, а недовольства на улицах прибавилось.
+The budget is in balance, but there's more discontent on the streets.
+
+Hech narsa qilmaymiz: inqiroz o'tib ketadi
+Ничего не делаем: кризис пройдёт сам
+Do nothing: the crisis will pass
+
+Inqiroz o'tdi, lekin uni boshqarmaganimiz esda qoldi.
+Кризис прошёл, но все запомнили, что мы им не управляли.
+The crisis passed, but people remember that we didn't manage it.
+
+# c_kurs
+So'm bosim ostida
+Сум под давлением
+The soum under pressure
+
+Markaziy bank raisining o'rinbosari bilan maxfiy uchrashuv.
+Закрытая встреча с заместителем председателя Центрального банка.
+A confidential meeting with the deputy chairman of the Central Bank.
+
+So'm bir oyda 4 foizga qadrsizlandi. Bu tashqi qarzni so'mda oshiradi. Biz foiz stavkasini ko'tarishimiz mumkin, lekin budjet ham yordam berishi kerak: xarajatlarni oshirmang.
+За месяц сум обесценился на 4 процента. Внешний долг в сумах от этого растёт. Мы можем поднять ставку, но и бюджет должен помочь: не увеличивайте расходы.
+The soum has lost 4 per cent in a month. That pushes up our foreign debt in soums. We can raise the interest rate, but the budget has to help too: don't increase spending.
+
+Tashqi qarzning katta qismi dollarda. Kurs 10 foiz tushsa, qarz/YaIM bir necha punktga oshadi.
+Большая часть внешнего долга в долларах. Если курс упадёт на 10 процентов, долг к ВВП вырастет на несколько пунктов.
+Most of the foreign debt is in dollars. If the soum falls by 10 per cent, debt to GDP goes up by several points.
+
+Budjet xarajatlari shu yil o'smaydi, deb rasmiy e'lon qilamiz
+Официально объявляем: расходы бюджета в этом году не вырастут
+Announce officially that budget spending won't grow this year
+
+Bozor xabarni ijobiy qabul qildi. Kurs barqarorlashdi.
+Рынок принял новость хорошо. Курс стабилизировался.
+The market took the news well. The exchange rate has steadied.
+
+So'mdagi qarzga o'tamiz: bu yil yangi tashqi qarz faqat so'mda
+Переходим на долг в сумах: новые внешние займы этого года только в сумах
+Switch to debt in soums: this year's new foreign borrowing only in soums
+
+Qimmatroq, lekin kurs xavfi kamayadi.
+Дороже, зато валютный риск меньше.
+More expensive, but less exchange-rate risk.
+
+Bu Markaziy bankning ishi, biz aralashmaymiz
+Это дело Центрального банка, мы не вмешиваемся
+That's the Central Bank's job, we stay out of it
+
+Markaziy bank yolg'iz qoldi. Kurs yana ikki oy tushdi.
+Центральный банк остался один. Курс падал ещё два месяца.
+The Central Bank was left alone. The soum fell for another two months.
+
+# c_dxsh
+DXSH shifoxona
+Больница по ГЧП
+A PPP hospital
+
+Viloyat hokimi davlat-xususiy sheriklik loyihasini olib keldi.
+Областной хоким привёз проект государственно-частного партнёрства.
+The regional governor has brought a public-private partnership project.
+
+Xususiy kompaniya 500 o'rinli shifoxona quradi, davlat esa 20 yil har yili ijara to'laydi. Bugun budjetdan bir so'm ham ketmaydi!
+Частная компания строит больницу на 500 коек, а государство 20 лет ежегодно платит аренду. Сегодня из бюджета не уйдёт ни сума!
+A private company builds a 500-bed hospital, and the state pays rent every year for 20 years. Not a single soum leaves the budget today!
+
+Bugun ketmaydi, lekin 20 yil ketadi. Ijara jami qurilish narxidan uch baravar qimmat. Bu ham qarz, faqat statistikada ko'rinmaydi.
+Сегодня не уйдёт, зато будет уходить 20 лет. Вся аренда втрое дороже самого строительства. Это тоже долг, только в статистике его не видно.
+Not today, but for the next 20 years it will. The total rent is three times the cost of building. This is debt too, it just doesn't show in the statistics.
+
+DXSH majburiyatlari uchun alohida chegara bor: 6 mlrd dollar.
+На обязательства по ГЧП есть отдельный предел: 6 млрд долларов.
+There's a separate limit on PPP commitments: 6 billion dollars.
+
+Imzolaymiz: shifoxona kerak
+Подписываем: больница нужна
+Sign it: we need the hospital
+
+Lenta kesiladi. Ijara to'lovi har oy keladi.
+Ленточку перережут. Счёт за аренду будет приходить каждый месяц.
+The ribbon will be cut. The rent bill will come every month.
+
+Shartlarni qayta ko'rib chiqamiz: narx tahlili va raqobatli tanlov
+Пересматриваем условия: анализ цены и открытый конкурс
+Review the terms: a price analysis and an open tender
+
+Tanlovda uch kompaniya qatnashdi. Ijara 35 foizga arzonladi.
+В конкурсе участвовали три компании. Аренда подешевела на 35 процентов.
+Three companies took part in the tender. The rent came down by 35 per cent.
+
+Yo'q: oddiy budjet loyihasi sifatida, navbatda
+Нет: как обычный бюджетный проект, в порядке очереди
+No: as an ordinary budget project, when its turn comes
+
+Viloyat hokimi rahbariyatga yozadi.
+Областной хоким напишет руководству.
+The governor will write to the leadership.
+
+# c_xususiy
+Xususiylashtirish
+Приватизация
+Privatisation
+
+Davlat aktivlarini boshqarish agentligi bilan birga davlat bankining ulushini sotish masalasi.
+Вместе с Агентством по управлению государственными активами решаете вопрос о продаже доли государства в банке.
+Together with the State Assets Management Agency you are considering the sale of the state's share in a bank.
+
+Bankning davlatga tegishli ulushiga xalqaro tanlov o'tkazsak, 5–6 trln tushadi, lekin 9 oy ketadi.
+Если провести международный конкурс на долю государства, выручим 5–6 трлн, но уйдёт 9 месяцев.
+If we hold an international tender for the state's share, we'll get 5–6 trillion, but it will take 9 months.
+
+Kechqurun telefoningizga notanish raqamdan xabar keldi: «Ulushni bizning fondga to'g'ridan-to'g'ri sotsangiz, sizni ham unutmaymiz. Dubaydagi kvartira masalasi hal».
+Вечером вам на телефон пришло сообщение с незнакомого номера: «Продайте долю напрямую нашему фонду, и мы вас не забудем. Вопрос с квартирой в Дубае решён».
+In the evening a message came to your phone from an unknown number: “Sell the share directly to our fund and we won't forget you. The flat in Dubai is settled.”
+
+Ochiq xalqaro tanlov, maslahatchi bilan
+Открытый международный конкурс с консультантом
+An open international tender with an adviser
+
+Tanlov e'lon qilindi. Xabar yuborgan raqam endi javob bermayapti.
+Конкурс объявлен. Номер, с которого писали, больше не отвечает.
+The tender has been announced. The number that sent the message no longer answers.
+
+Tezroq: to'g'ridan-to'g'ri sotamiz, «minnatdorchilik»dan voz kechmayman
+Быстрее: продаём напрямую и от «благодарности» не отказываюсь
+Faster: sell directly, and I won't refuse the “thank-you”
+
+Pul budjetga tushdi. Sizning ismingiz esa bitta fondning hujjatlarida qoldi.
+Деньги поступили в бюджет. А ваше имя осталось в документах одного фонда.
+The money reached the budget. And your name stayed in the papers of a certain fund.
+
+Sotishni kechiktiramiz: bank hali o'zgartirilmagan
+Откладываем продажу: банк ещё не реформирован
+Postpone the sale: the bank hasn't been reformed yet
+
+Agentlik rejasini bir yilga surdi.
+Агентство сдвинуло план на год.
+The agency has moved its plan back a year.
+
+# n_xususiy_ok
+«Davlat bankining ulushi xalqaro tanlovda sotildi»
+«Доля государства в банке продана на международном конкурсе»
+“State share in bank sold at international tender”
+
+Tanlovda to'rt xalqaro investor qatnashdi. Tushgan mablag' budjet taqchilligini moliyalashtirishga yo'naltiriladi.
+В конкурсе участвовали четыре международных инвестора. Выручку направят на финансирование дефицита бюджета.
+Four international investors took part. The proceeds will be used to finance the budget deficit.
+
+# c_shaffof
+Fiskal shaffoflik
+Фискальная прозрачность
+Fiscal transparency
+
+Avgust. AQSh Davlat departamentining fiskal shaffoflik hisoboti chiqdi.
+Август. Вышел доклад Госдепартамента США о фискальной прозрачности.
+August. The US State Department's fiscal transparency report is out.
+
+Hisobotda yozilgan: yirik davlat korxonalarining qarzlari to'liq oshkor qilinmaydi, tashqi kreditlar shartlari e'lon qilinmaydi. Investorlar savol bermoqda.
+В докладе сказано: долги крупных госкомпаний раскрыты не полностью, условия внешних кредитов не публикуются. Инвесторы задают вопросы.
+The report says that the debts of large state companies are not fully disclosed and the terms of foreign loans are not published. Investors are asking questions.
+
+Shaffoflik bepul emas: har bir oshkor qilingan raqamga keyin javob berishga to'g'ri keladi.
+Прозрачность не бывает бесплатной: за каждую открытую цифру потом придётся отвечать.
+Transparency isn't free: we'll have to answer for every figure we publish.
+
+Davlat korxonalari qarzi va kredit shartlarini har chorak e'lon qilamiz
+Каждый квартал публикуем долги госкомпаний и условия кредитов
+Publish state companies' debts and loan terms every quarter
+
+Birinchi hisobot chiqqan kuni bloger va iqtisodchilar savollarini yog'dirdi. Ikki oydan keyin esa xorijiy investorlar ko'paydi.
+В день первого отчёта блогеры и экономисты засыпали нас вопросами. А через два месяца иностранных инвесторов стало больше.
+On the day of the first report, bloggers and economists flooded us with questions. Two months later there were more foreign investors.
+
+Faqat umumiy raqamlar, korxonalar kesimisiz
+Только общие цифры, без разбивки по компаниям
+Only the totals, without a breakdown by company
+
+Yarim qadam. Keyingi hisobotda ham shu jumla turadi.
+Полшага. В следующем докладе будет та же фраза.
+Half a step. The same sentence will be in the next report.
+
+Bu tijorat siri, e'lon qilmaymiz
+Это коммерческая тайна, публиковать не будем
+It's a trade secret, we won't publish it
+
+Investorlar qarzni qimmatroq baholaydi.
+Инвесторы оценят долг дороже.
+Investors will charge more for our debt.
+
+# c_oqituvchi
+O'qituvchining xati
+Письмо учительницы
+A teacher's letter
+
+Oktyabr. Qashqadaryodagi bir maktab o'qituvchisi vazirlik qabulxonasiga kelib, vazir bilan gaplashishni so'radi.
+Октябрь. Учительница школы из Кашкадарьи пришла в приёмную министерства и попросила разговора с министром.
+October. A teacher from a school in Qashqadaryo has come to the ministry's reception and asked to speak to the minister.
+
+Vazir, men 22 yildan beri dars beraman. Oyligim 5 million. Kvartira ijarasi 3 million. Yosh o'qituvchilar ketib qolmoqda: bozorda sotuvchi ko'proq oladi. Biz faqat «vaqtida to'lanadi» degan va'dani emas, yashashga yetadigan maoshni so'raymiz.
+{ayol:Госпожа министр|Господин министр}, я преподаю 22 года. Моя зарплата 5 миллионов. Аренда квартиры 3 миллиона. Молодые учителя уходят: продавец на базаре получает больше. Мы просим не обещания «платить вовремя», а зарплату, на которую можно жить.
+Minister, I've been teaching for 22 years. My salary is 5 million. Rent is 3 million. Young teachers are leaving: a seller at the bazaar earns more. We aren't asking for a promise to “pay on time”, we're asking for a salary we can live on.
+
+Barcha o'qituvchilar maoshini 15 foiz oshirish yiliga taxminan 7 trln.
+Поднять зарплату всем учителям на 15 процентов — это около 7 трлн в год.
+Raising every teacher's salary by 15 per cent costs about 7 trillion a year.
+
+Kelasi yil 15 foiz: budjetda joy topamiz
+Со следующего года 15 процентов: найдём место в бюджете
+15 per cent from next year: we'll find room in the budget
+
+Zarifa opa yig'lab yubordi. Siz esa boshqa joydan 7 trln qidirishingiz kerak.
+Зарифа-опа расплакалась. А вам теперь искать 7 трлн в другом месте.
+Zarifa opa burst into tears. And now you have to find 7 trillion somewhere else.
+
+Qishloq va olis hududlardagi o'qituvchilarga ustama: maqsadli
+Надбавка учителям в сёлах и отдалённых районах: адресно
+A supplement for teachers in villages and remote areas: targeted
+
+Pul eng kerakli joyga boradi. Shahar o'qituvchilari kutib turadi.
+Деньги пойдут туда, где нужнее всего. Городские учителя подождут.
+The money goes where it's needed most. City teachers will have to wait.
+
+Hozir imkon yo'q, maktablar o'z daromadini topsin
+Сейчас возможности нет, пусть школы зарабатывают сами
+Not possible now, let the schools earn their own money
+
+Zarifa opa indamay chiqib ketdi. Ertasi kuni uning xati ijtimoiy tarmoqda tarqaldi.
+Зарифа-опа молча вышла. На следующий день её письмо разошлось по соцсетям.
+Zarifa opa left without a word. The next day her letter was all over social media.
+
+# c_pudratchi
+Sovg'a
+Подарок
+A gift
+
+Qurilish kompaniyasi egasi kabinetga «kichik sovg'a» bilan kirdi.
+Владелец строительной компании вошёл в кабинет с «небольшим подарком».
+The owner of a construction company walks in with a “small gift”.
+
+Vazir, viloyatdagi yo'l loyihasi kelasi yil budjetiga kirsa, butun mamlakat yutadi. Bu esa sizga — hurmat belgisi. Stol ustiga qalin konvert qo'ydi.
+{ayol:Госпожа министр|Господин министр}, если проект дороги в области войдёт в бюджет следующего года, выиграет вся страна. А это вам, в знак уважения. И положил на стол толстый конверт.
+Minister, if the regional road project gets into next year's budget, the whole country wins. And this is for you, a mark of respect. He puts a thick envelope on the desk.
+
+Konvertni qaytaraman va Korrupsiyaga qarshi kurashish agentligiga xabar beraman
+Возвращаю конверт и сообщаю в Агентство по противодействию коррупции
+Return the envelope and report it to the Anti-Corruption Agency
+
+Pudratchi rangi o'chdi. Agentlik bir haftada tekshiruv boshladi.
+Подрядчик побледнел. Через неделю агентство начало проверку.
+The contractor turned pale. Within a week the agency opened an investigation.
+
+Qaytaraman, lekin hech kimga aytmayman
+Возвращаю, но никому не скажу
+Return it, but tell no one
+
+Konvert qaytdi. Pudratchi boshqa eshikni taqillatadi.
+Конверт вернулся. Подрядчик постучит в другую дверь.
+The envelope went back. The contractor will knock on another door.
+
+Olaman va loyihani ro'yxatga kiritaman
+Беру и включаю проект в список
+Take it and put the project on the list
+
+Konvert sumkangizga tushdi. Kamera yo'q edi. Ehtimol.
+Конверт лёг в вашу сумку. Камеры не было. Наверное.
+The envelope went into your bag. There was no camera. Probably.
+
+# c_qarindosh
+Qarindosh
+Родственник
+A relative
+
+Dekabr. Qishloqdan Akbar tog'a keldi.
+Декабрь. Из кишлака приехал Акбар-тога.
+December. Your uncle Akbar has come from the village.
+
+Jiyanim, o'g'lim iqtisodchi bo'lib bitirdi. Vazirlikda biror o'rin topilmaydimi? Begona emas-ku, o'zimizniki.
+{ayol:Племянница|Племянник}, сын мой выучился на экономиста. Не найдётся ли ему местечко в министерстве? Не чужой ведь, свой.
+My dear {ayol:niece|nephew}, my son has graduated as an economist. Isn't there some place for him at the ministry? He's no stranger, he's one of ours.
+
+Bo'sh lavozimlar faqat ochiq tanlov orqali to'ldiriladi.
+Вакансии заполняются только через открытый конкурс.
+Vacancies are filled only through open competition.
+
+Ochiq tanlovda qatnashsin, hammadek
+Пусть участвует в открытом конкурсе, как все
+Let him apply in the open competition like everyone else
+
+Tog'a xafa bo'ldi. Oila davrasida bu gap uzoq aylanadi.
+Дядя обиделся. В кругу семьи об этом будут говорить ещё долго.
+Your uncle was offended. The family will be talking about it for a long time.
+
+Tanlovsiz olaylik, bitta o'rin muammo emas
+Возьмём без конкурса, одно место не проблема
+Hire him without a competition, one place is no problem
+
+Xodimlar orasida gap tarqaldi: «vazirning jiyani».
+Среди сотрудников пошёл разговор: «родственник министра».
+Word went round the staff: “the minister's relative”.
+
+Xususiy sektorda tanishlarim orqali joy topishga yordam beraman
+Помогу найти место в частном секторе через знакомых
+Help him find a job in the private sector through people I know
+
+O'rtacha yo'l. Tog'a mamnun.
+Средний путь. Дядя доволен.
+A middle way. Your uncle is pleased.
+
+# n_qarindosh_fosh
+«Vazirlikda tanish-bilishchilik: vazirning jiyani tanlovsiz ishga olingan»
+«Кумовство в министерстве: родственника министра взяли без конкурса»
+“Favouritism at the ministry: minister's relative hired without competition”
+
+Bloger Madina Tursunova vazirlikdagi ishga qabul qilish hujjatlarini e'lon qildi. Vazirlik izoh bermadi.
+Блогер Мадина Турсунова опубликовала документы о приёме на работу. Министерство комментариев не дало.
+Blogger Madina Tursunova published the hiring documents. The ministry gave no comment.

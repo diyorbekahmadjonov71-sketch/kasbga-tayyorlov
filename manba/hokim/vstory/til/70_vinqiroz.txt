@@ -1,0 +1,135 @@
+# b_kassa
+G'aznada pul tugadi
+В казне кончились деньги
+The treasury has run out of money
+
+G'aznachilik boshlig'i kabinetga qog'ozsiz kirdi. Bu yomon belgi.
+Начальник Казначейства вошёл в кабинет без бумаг. Это плохой знак.
+The head of the Treasury walks in without any papers. That's a bad sign.
+
+G'azna qoldig'i {gazna_t} trln. Ertaga maosh va nafaqa kuni. Hammasini to'lashga pul yetmaydi. Qarz limitidan {limit_qoldi} trln qoldi.
+В казне {gazna_t} трлн. Завтра день зарплат и пособий. На всё денег не хватит. От лимита долга осталось {limit_qoldi} трлн.
+The treasury holds {gazna_t} trillion. Tomorrow is the day for salaries and benefits. There isn't enough for everything. There are {limit_qoldi} trillion left of the debt limit.
+
+Vazirlarning eng katta qo'rquvi shu: budjet bor, qonun bor, lekin kassada pul yo'q.
+Это самый большой страх министров: бюджет есть, закон есть, а денег в кассе нет.
+This is what ministers fear most: there's a budget, there's a law, but no money in the till.
+
+Shoshilinch ichki auksion: 8 trln, qimmat foizda
+Срочный внутренний аукцион: 8 трлн под высокий процент
+An emergency domestic auction: 8 trillion at a high rate
+
+Banklar foizni ikki punkt yuqori so'radi. Pul ertalabgacha tushdi.
+Банки запросили на два пункта больше. Деньги пришли к утру.
+The banks asked for two points more. The money was there by morning.
+
+Oliy Majlisdan qarz limitini oshirishni so'rayman (10 trln)
+Прошу Олий Мажлис поднять лимит долга (10 трлн)
+Ask the Oliy Majlis to raise the debt limit (10 trillion)
+
+Deputatlar ovoz berdi, lekin har biri savol berdi. Matbuot: «hukumat yana qarz oladi».
+Депутаты проголосовали, но у каждого был вопрос. Пресса: «Правительство снова берёт в долг».
+The deputies voted for it, but each of them had a question. The press: “The government is borrowing again”.
+
+Maoshlar o'tadi, pudratchilar va transfertlar ikki hafta kutadi
+Зарплаты проходят, подрядчики и трансферты ждут две недели
+Salaries go through; contractors and transfers wait two weeks
+
+Bu yashirin qarz: pudratchilar ishchilariga oylik bera olmaydi.
+Это скрытый долг: подрядчикам нечем платить своим рабочим.
+That's hidden debt: the contractors can't pay their workers.
+
+Ixtiyoriy xarajatlar 3 oy muzlatiladi va Markaziy bankdagi depozitlar qaytariladi
+Необязательные расходы заморожены на 3 месяца, депозиты из Центрального банка возвращаем
+Freeze optional spending for 3 months and bring back our deposits from the Central Bank
+
+Vazirliklar qisildi. G'azna nafas oldi.
+Министерства сжались. Казна вздохнула.
+The ministries tightened their belts. The treasury can breathe.
+
+# n_kechikish
+«Davlat pudratchilariga to'lovlar kechikmoqda: quruvchilar oylik ololmayapti»
+«Платежи государственным подрядчикам задерживаются: строители не получают зарплату»
+“Payments to state contractors delayed: builders go unpaid”
+
+Bir necha viloyatda maktab va yo'l qurilishi to'xtadi. Pudratchilar g'aznachilikdan to'lovlar kechikayotganini aytmoqda.
+В нескольких областях остановилось строительство школ и дорог. Подрядчики говорят, что платежи из Казначейства запаздывают.
+Work on schools and roads has stopped in several regions. Contractors say payments from the Treasury are late.
+
+# n_reyting_tush
+«Xalqaro reyting agentligi O'zbekiston reytingini {reyting} ga tushirdi»
+«Международное рейтинговое агентство снизило рейтинг Узбекистана до {reyting}»
+“International rating agency cuts Uzbekistan's rating to {reyting}”
+
+Agentlik qarz yukining o'sishi, taqchillik chegaradan chiqqani va g'aznadagi kassa uzilishlarini sabab qilib ko'rsatdi. Endi tashqi qarz qimmatlashadi.
+Агентство назвало причины: рост долговой нагрузки, дефицит выше предела и кассовые разрывы в казне. Теперь внешние займы подорожают.
+The agency pointed to the growing debt burden, a deficit above the limit and cash gaps in the treasury. Foreign borrowing will now cost more.
+
+# n_reyting_kot
+«O'zbekistonning suveren reytingi {reyting} ga ko'tarildi»
+«Суверенный рейтинг Узбекистана повышен до {reyting}»
+“Uzbekistan's sovereign rating raised to {reyting}”
+
+Agentlik fiskal intizom, budjet shaffofligi va islohotlar davom etayotganini qayd etdi. Davlat va banklar uchun qarz arzonlashadi.
+Агентство отметило фискальную дисциплину, прозрачность бюджета и продолжение реформ. Займы для государства и банков подешевеют.
+The agency noted fiscal discipline, budget transparency and continuing reform. Borrowing will be cheaper for the state and the banks.
+
+# n_taqchil
+«Hisob palatasi: o'tgan yil fiskal taqchillik qonundagi chegaradan oshgan»
+«Счётная палата: в прошлом году фискальный дефицит превысил предел по закону»
+“Accounts Chamber: last year's fiscal deficit broke the legal limit”
+
+Hisob palatasi budjet ijrosi bo'yicha xulosasida taqchillik YaIMning {otgan_t} foiziga yetganini va asosiy sabab yil oxiridagi xarajatlar bo'lganini qayd etdi.
+В заключении об исполнении бюджета Счётная палата отметила, что дефицит достиг {otgan_t} процента ВВП, а главной причиной стали расходы конца года.
+In its report on the budget the Accounts Chamber noted that the deficit reached {otgan_t} per cent of GDP, mainly because of year-end spending.
+
+# n_yaxshi_yil
+«Budjet chegarada bajarildi: Hisob palatasi xulosasi»
+«Бюджет исполнен в пределах нормы: заключение Счётной палаты»
+“Budget kept within the limit, says Accounts Chamber”
+
+Hisob palatasi o'tgan yil budjeti taqchillik chegarasida bajarilganini tasdiqladi. Ekspertlar qarzni boshqarish yaxshilanganini qayd etmoqda.
+Счётная палата подтвердила, что бюджет прошлого года исполнен в пределах установленного дефицита. Эксперты отмечают, что управление долгом улучшилось.
+The Accounts Chamber confirmed that last year's budget stayed within the deficit limit. Experts note that debt management has improved.
+
+# m_pora_fosh
+Tekshiruv
+Проверка
+The investigation
+
+Kabinet eshigi taqillamay ochildi. Ikki kishi guvohnoma ko'rsatdi.
+Дверь кабинета открылась без стука. Двое показали удостоверения.
+The office door opens without a knock. Two people show their identity cards.
+
+Vazir, Korrupsiyaga qarshi kurashish agentligi. Sizga bog'liq hisob raqamlar va bitimlar bo'yicha savollarimiz bor. Telefoningizni stolga qo'ying.
+{ayol:Госпожа министр|Господин министр}, Агентство по противодействию коррупции. У нас вопросы по счетам и сделкам, связанным с вами. Положите телефон на стол.
+Minister, the Anti-Corruption Agency. We have questions about accounts and deals connected with you. Put your phone on the desk.
+
+Advokat chaqiraman
+Вызываю адвоката
+Call my lawyer
+
+Advokat ham bu hujjatlarni ko'rib, uzoq jim qoldi.
+Адвокат тоже долго молчал, увидев эти документы.
+When the lawyer saw the documents, he too was silent for a long time.
+
+Hammasini tan olaman va tergovga yordam beraman
+Признаю всё и помогаю следствию
+Admit everything and help the investigation
+
+Tan olish jazoni yengillashtiradi, lekin lavozimni qaytarmaydi.
+Признание смягчит наказание, но должность не вернёт.
+A confession will soften the punishment, but it won't bring back your post.
+
+# v_yakun
+Besh yil
+Пять лет
+Five years
+
+Dekabr oxiri. Besh yillik vazirlik tugadi. Kabinetdagi stolda oxirgi kollegiya bayonnomasi.
+Конец декабря. Пять лет в министерстве позади. На столе в кабинете протокол последней коллегии.
+The end of December. Five years at the ministry are over. The minutes of the last board meeting lie on the desk.
+
+Besh yil oldin g'aznada 22 trln bor edi. Bugun {gazna_t} trln. Qarz {qarz_t} foiz, reyting {reyting}. Siz bilan ishlagan xodimlar zalda kutmoqda.
+Пять лет назад в казне было 22 трлн. Сегодня {gazna_t} трлн. Долг {qarz_t} процента, рейтинг {reyting}. В зале вас ждут сотрудники, которые с вами работали.
+Five years ago the treasury held 22 trillion. Today it holds {gazna_t} trillion. Debt is {qarz_t} per cent, the rating {reyting}. The people who worked with you are waiting in the hall.

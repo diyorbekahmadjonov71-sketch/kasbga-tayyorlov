@@ -1,0 +1,625 @@
+# c_qarz_xizmat
+Qarz xizmati
+Обслуживание долга
+Servicing the debt
+
+Fevral. Davlat qarzi departamentining yillik tahlili.
+Февраль. Ежегодный анализ департамента государственного долга.
+February. The public debt department's yearly analysis.
+
+Davlat qarzi YaIMning {qarz_t} foizi. O'zi past ko'rinadi. Lekin qarzni qaytarish va foizlarga ketadigan pul daromadning beshdan biridan oshdi. Har besh so'm soliqdan bittasi o'tgan yillar qarziga ketyapti.
+Государственный долг — {qarz_t} процента ВВП. Само по себе это немного. Но возврат долга и проценты уже забирают больше пятой части доходов. Из каждых пяти сумов налогов один уходит на долги прошлых лет.
+Public debt is {qarz_t} per cent of GDP. That looks low. But repayments and interest now take more than a fifth of revenue. One soum in every five of tax goes on the debts of past years.
+
+Agar shunday ketsa, yangi maosh oshirishlarga joy qolmaydi.
+Если так пойдёт дальше, на новые повышения зарплат места не останется.
+If this goes on, there will be no room for further pay rises.
+
+Qarz strategiyasi: uzoq muddatli, arzon, imtiyozli manbalar; qisqa qarzni almashtiramiz
+Долговая стратегия: длинные, дешёвые, льготные источники; короткий долг замещаем
+A debt strategy: long, cheap, concessional sources; replace the short-term debt
+
+Jahon banki va OTB bilan muzokaralar boshlandi. Natija sekin, lekin barqaror.
+Начались переговоры со Всемирным банком и АБР. Результат медленный, но устойчивый.
+Talks with the World Bank and the ADB have begun. Slow results, but steady ones.
+
+Yangi qarzni kamaytiramiz: limitni o'zimiz 15 foizga qisqartiramiz
+Меньше новых займов: сами сокращаем лимит на 15 процентов
+Borrow less: cut our own limit by 15 per cent
+
+Investorlar olqishladi. G'aznachilik esa kuzni qo'rquv bilan kutadi.
+Инвесторы аплодировали. А Казначейство ждёт осени со страхом.
+Investors applauded. The Treasury is dreading the autumn.
+
+Hozircha yaxshi: qarz/YaIM past
+Пока всё хорошо: долг к ВВП низкий
+It's fine for now: debt to GDP is low
+
+Raqamning bitta tomoniga qarash — xavfli odat.
+Смотреть только на одну сторону цифры — опасная привычка.
+Looking at only one side of a figure is a dangerous habit.
+
+# c_zilzila
+Zilzila
+Землетрясение
+Earthquake
+
+Mart. Kechasi bir viloyatda kuchli zilzila bo'ldi. Uylar va maktablar shikastlangan.
+Март. Ночью в одной из областей произошло сильное землетрясение. Повреждены дома и школы.
+March. A strong earthquake struck one of the regions at night. Homes and schools are damaged.
+
+Favqulodda vaziyatlar vazirligi dastlabki zararni 4 trln so'm deb baholadi. Odamlar ko'chada, kechalari sovuq.
+Министерство по чрезвычайным ситуациям предварительно оценило ущерб в 4 трлн сумов. Люди на улице, ночи холодные.
+The Ministry of Emergency Situations puts the first estimate of the damage at 4 trillion soums. People are out in the open and the nights are cold.
+
+Zaxira jamg'armasida pul bor, lekin yil boshida. Yetmasa, xalqaro tashkilotlardan imtiyozli kredit so'rash mumkin.
+В Резервном фонде деньги есть, но год только начался. Если не хватит, можно попросить льготный кредит у международных организаций.
+There's money in the reserve fund, but the year has just begun. If it isn't enough, we can ask international organisations for a soft loan.
+
+Zaxira jamg'armasidan 4 trln, bugunoq
+4 трлн из Резервного фонда, сегодня же
+4 trillion from the reserve fund, today
+
+Chodirlar va isitgichlar ertasi kuni yetib bordi.
+Палатки и обогреватели прибыли на следующий день.
+Tents and heaters arrived the next day.
+
+Zaxiradan 2 trln va Osiyo taraqqiyot bankidan 2 trln imtiyozli kredit
+2 трлн из резерва и 2 трлн льготного кредита Азиатского банка развития
+2 trillion from the reserve and 2 trillion as a soft loan from the Asian Development Bank
+
+Kredit uch haftada keldi. Shu uch hafta odamlarga uzoq tuyuldi.
+Кредит пришёл через три недели. Людям эти три недели показались долгими.
+The loan came in three weeks. Those three weeks felt long to people.
+
+Viloyat o'z budjetidan boshlasin, keyin baholaymiz
+Пусть область начнёт со своего бюджета, потом оценим
+Let the region start with its own budget, then we'll see
+
+Televizorda chodir oldida yig'layotgan ayolni ko'rsatishdi. Rahbariyatdan qo'ng'iroq bo'ldi.
+По телевизору показали женщину, плачущую у палатки. Был звонок от руководства.
+Television showed a woman crying outside a tent. There was a call from the leadership.
+
+# c_reyting
+Reyting agentligi
+Рейтинговое агентство
+The rating agency
+
+May. Xalqaro reyting agentligining tahlilchilari vazirlikda.
+Май. В министерстве аналитики международного рейтингового агентства.
+May. Analysts from an international rating agency are at the ministry.
+
+Hozirgi reyting {reyting}. Qarz/YaIM {qarz_t} foiz, taqchillik {taqchil_t} foiz. Bizni uchta narsa qiziqtiradi: davlat korxonalarining qarzi, budjetning shaffofligi va islohotlar davom etadimi?
+Нынешний рейтинг {reyting}. Долг к ВВП {qarz_t} процента, дефицит {taqchil_t} процента. Нас интересуют три вещи: долги госкомпаний, прозрачность бюджета и то, продолжатся ли реформы.
+The current rating is {reyting}. Debt is {qarz_t} per cent of GDP, the deficit {taqchil_t} per cent. Three things interest us: the debts of state companies, the transparency of the budget, and whether reforms will continue.
+
+{ochiqlik_bor:Davlat korxonalari bo'yicha choraklik hisobotlaringizni o'qidik. Bu yaxshi signal.|}
+{ochiqlik_bor:Мы читали ваши квартальные отчёты по госкомпаниям. Это хороший сигнал.|}
+{ochiqlik_bor:We've read your quarterly reports on state companies. That's a good signal.|}
+
+Hamma ma'lumotni ochiq beramiz, zaif joylarni ham
+Открыто даём все данные, и слабые места тоже
+Give them all the data openly, weak spots included
+
+Tahlilchi hisobotiga «hukumat ochiq muloqot qildi» deb yozdi.
+Аналитик записал в отчёте: «Правительство вело открытый диалог».
+The analyst wrote in the report: “The government was open in discussion.”
+
+Faqat yaxshi raqamlarni ko'rsatamiz
+Показываем только хорошие цифры
+Show only the good figures
+
+Tahlilchilar bunday taqdimotlarni ko'p ko'rgan.
+Таких презентаций аналитики видели много.
+The analysts have seen many presentations like this.
+
+# c_amnistiya
+Soliq amnistiyasi
+Налоговая амнистия
+Tax amnesty
+
+Iyun. Soliq amnistiyasi taklifi.
+Июнь. Предложение о налоговой амнистии.
+June. A proposal for a tax amnesty.
+
+Yashirin iqtisodiyotdagi biznes oqlansa, jarima va penyalar kechilsa, bir martada 3 trln tushum bo'ladi va soliq bazasi kengayadi.
+Если бизнес выйдет из тени, а штрафы и пени простят, разом поступит 3 трлн, и налоговая база расширится.
+If businesses come out of the shadows and fines and penalties are forgiven, we get 3 trillion at once and a wider tax base.
+
+Amnistiya halol soliq to'laganlarga «ahmoq ekansiz» degan signal. Keyingi safar ham amnistiya kutib, to'lamay yurishadi.
+Амнистия говорит честным плательщикам: «Вы были дураками». И в следующий раз не будут платить, ожидая новой амнистии.
+An amnesty tells honest taxpayers “you were fools”. Next time people will wait for another amnesty and not pay.
+
+Bir martalik amnistiya, keyin qat'iy nazorat
+Разовая амнистия, потом жёсткий контроль
+A one-off amnesty, then strict control
+
+Ko'p kompaniya yorug'likka chiqdi. Halol to'lovchilar xafa.
+Многие компании вышли из тени. Честные плательщики обижены.
+Many companies came into the open. Honest taxpayers feel hurt.
+
+Amnistiya yo'q: soliq ma'muriyatchiligini raqamlashtiramiz
+Амнистии не будет: цифровизируем налоговое администрирование
+No amnesty: make tax administration digital
+
+Sekinroq, lekin adolatli.
+Медленнее, но справедливо.
+Slower, but fair.
+
+# c_qqs_stavka
+QQS stavkasi
+Ставка НДС
+The VAT rate
+
+Iyul. Hukumat yig'ilishida QQS stavkasini 12 foizdan 10 foizga tushirish taklifi muhokama qilinmoqda.
+Июль. На заседании правительства обсуждают снижение ставки НДС с 12 до 10 процентов.
+July. A government meeting is discussing a cut in the VAT rate from 12 to 10 per cent.
+
+Stavka tushsa, biznes yengil nafas oladi, narxlar biroz tushadi. Lekin har bir punkt — yiliga 10 trln dan ortiq daromad.
+Если ставка снизится, бизнес вздохнёт свободнее, цены немного упадут. Но каждый пункт — это больше 10 трлн доходов в год.
+With a lower rate, business can breathe and prices will fall a little. But each point is worth more than 10 trillion a year in revenue.
+
+QQS eng katta daromad manbai. Ikki punkt — taqchillikka deyarli butun bir foiz YaIM.
+НДС — самый крупный источник доходов. Два пункта добавят к дефициту почти целый процент ВВП.
+VAT is the biggest source of revenue. Two points add almost a full per cent of GDP to the deficit.
+
+Stavka o'zgarmaydi, QQSni qaytarishni tezlashtiramiz
+Ставку не меняем, ускоряем возврат НДС
+Keep the rate, speed up VAT refunds
+
+Biznes uchun kutilganidek emas, lekin pul aylanmaga qaytadi.
+Бизнес ждал другого, но деньги возвращаются в оборот.
+Not what business was hoping for, but the money goes back to work.
+
+1 punkt pasaytiramiz, imtiyozlarni bekor qilib qoplaymiz
+Снижаем на 1 пункт и покрываем отменой льгот
+Cut it by 1 point and pay for it by ending tax breaks
+
+Imtiyoz olganlar baqiradi, qolganlar xursand.
+Те, у кого были льготы, кричат, остальные рады.
+Those who had tax breaks are shouting, the rest are pleased.
+
+10 foizga tushiramiz
+Снижаем до 10 процентов
+Cut it to 10 per cent
+
+Tadbirkorlar bayram qildi. Reyting agentliklari esa «fiskal bufer kamaydi» deb yozdi.
+Предприниматели празднуют. А рейтинговые агентства написали: «фискальный буфер уменьшился».
+Business is celebrating. The rating agencies wrote “the fiscal buffer has shrunk”.
+
+# c_hudud_maosh
+Maosh kechikdi
+Зарплата задержалась
+Salaries are late
+
+Sentyabr. Bir viloyatda shifokorlar va tarbiyachilarning avgust oyligi kechikdi.
+Сентябрь. В одной из областей врачам и воспитателям задержали зарплату за август.
+September. In one region the August salaries of doctors and kindergarten teachers are late.
+
+Viloyat budjetida daromad rejadan 12 foizga kam. Hokim ixtiyoriy xarajatlarni to'xtatmasdan, maoshni kechiktirgan.
+Доходы областного бюджета на 12 процентов ниже плана. Хоким не остановил необязательные расходы, а задержал зарплату.
+The regional budget's revenue is 12 per cent below plan. The governor didn't stop optional spending; he delayed the salaries.
+
+Ijtimoiy tarmoqlarda shifokorlar videosi tarqaldi.
+В соцсетях разошлось видео врачей.
+A video by the doctors is spreading on social media.
+
+Respublika budjetidan qisqa muddatli ssuda, viloyatga tejash rejasi bilan
+Краткосрочная ссуда из республиканского бюджета и план экономии для области
+A short-term loan from the national budget, with a savings plan for the region
+
+Maosh ertasi kuni tushdi. Hokim tejash rejasini imzoladi.
+Зарплата пришла на следующий день. Хоким подписал план экономии.
+The salaries arrived the next day. The governor signed the savings plan.
+
+Ssuda beramiz va hokimni javobgarlikka tortishni so'raymiz
+Даём ссуду и просим привлечь хокима к ответственности
+Give the loan and ask for the governor to be held responsible
+
+Hamma hokimlar xatni o'qidi. Keyingi oydan maosh birinchi qatorda.
+Письмо прочитали все хокимы. Со следующего месяца зарплата в первой строке.
+Every governor has read the letter. From next month salaries come first.
+
+Viloyat o'zi topsin
+Пусть область найдёт сама
+Let the region find the money itself
+
+Kechikish ikki haftaga cho'zildi.
+Задержка растянулась на две недели.
+The delay dragged on for two weeks.
+
+# c_soe_zarar
+Davlat korxonasi zararda
+Госкомпания в убытке
+A loss-making state company
+
+Noyabr. Zarar ko'rayotgan davlat aviakompaniyasi yana budjetdan yordam so'ramoqda.
+Ноябрь. Убыточная государственная авиакомпания снова просит помощи из бюджета.
+November. The loss-making state airline is asking the budget for help again.
+
+Uch yildir zarar. Yangi samolyotlar lizingi, yoqilg'i qimmat. 2 trln bermasak, reyslar to'xtaydi.
+Третий год убытков. Лизинг новых самолётов, дорогое топливо. Не дадите 2 трлн — рейсы остановятся.
+Losses for three years. New aircraft leases, expensive fuel. Without 2 trillion, the flights will stop.
+
+Davlat korxonalarining yarmidan ko'pi foyda ko'rmaydi. Har yili shu suhbat takrorlanadi.
+Больше половины госкомпаний не приносят прибыли. Этот разговор повторяется каждый год.
+More than half of state companies make no profit. We have this conversation every year.
+
+Pul beramiz, lekin xususiylashtirish va boshqaruvni almashtirish sharti bilan
+Даём деньги, но при условии приватизации и смены управления
+Give the money on condition of privatisation and new management
+
+Bu yil oxirgi marta, deb yozildi. Ko'ramiz.
+В документе написали: «в последний раз». Посмотрим.
+The paper says “for the last time”. We'll see.
+
+Yo'q: bankrotlik yoki xususiy investor
+Нет: банкротство или частный инвестор
+No: bankruptcy or a private investor
+
+Ikki oy reyslar qisqardi, keyin xususiy investor topildi.
+Два месяца рейсов было меньше, потом нашёлся частный инвестор.
+There were fewer flights for two months, then a private investor was found.
+
+Indamay beramiz
+Даём без разговоров
+Give it without a word
+
+Kelasi yil u yana keladi.
+В следующем году они придут снова.
+They'll be back next year.
+
+# c_saylov
+Saylov oldidan
+Перед выборами
+Before the elections
+
+Fevral. Kelasi yil umumxalq saylovi. Hukumatda maosh va nafaqalarni tezroq oshirish g'oyasi ko'p eshitilmoqda.
+Февраль. В следующем году всенародные выборы. В правительстве всё чаще говорят, что зарплаты и пособия надо поднять поскорее.
+February. There are national elections next year. In the government there is more and more talk of raising salaries and benefits quickly.
+
+Barcha budjet xodimlari maoshini 20 foiz, nafaqalarni 25 foiz oshirish taklifi bor. Yiliga taxminan 18 trln.
+Есть предложение поднять зарплату всем бюджетникам на 20 процентов, а пособия на 25 процентов. Это около 18 трлн в год.
+There's a proposal to raise all public-sector salaries by 20 per cent and benefits by 25 per cent. That's about 18 trillion a year.
+
+Bu chegarani buzadi. Bir yilgi quvonch, besh yilgi qarz.
+Это нарушит предел. Радость на год, долг на пять лет.
+That breaks the limit. A year of joy, five years of debt.
+
+Faqat qonunda belgilangan indeksatsiya: fiskal qoida hammadan ustun
+Только индексация по закону: фискальное правило выше всего
+Only the indexation set by law: the fiscal rule comes first
+
+Yig'ilishda sukunat cho'kdi. Lekin protokolda «fiskal qoida saqlansin» qatori qoldi.
+На совещании повисла тишина. Но в протоколе осталась строка: «фискальное правило сохранить».
+Silence fell over the meeting. But the minutes kept the line “the fiscal rule is to be preserved”.
+
+Bosqichma-bosqich: 10 foiz, manbasi aniq bo'lsa
+Поэтапно: 10 процентов, если ясен источник
+Step by step: 10 per cent, if the source is clear
+
+Kelishildi. Manbasini qidirish sizga qoldi.
+Договорились. Искать источник осталось вам.
+Agreed. Finding the source is up to you.
+
+Taklifni to'liq qo'llab-quvvatlayman
+Полностью поддерживаю предложение
+I fully support the proposal
+
+Mamlakat bo'ylab xursandchilik. Qarz departamentida esa sukunat.
+По всей стране радость. А в департаменте долга тишина.
+Joy all over the country. Silence in the debt department.
+
+# c_ipoteka
+Ipoteka subsidiyasi
+Ипотечная субсидия
+Mortgage subsidy
+
+Mart. Banklar orqali imtiyozli ipoteka subsidiyasi masalasi.
+Март. Вопрос о субсидиях на льготную ипотеку через банки.
+March. The question of subsidies for low-interest mortgages through the banks.
+
+Har yili budjet foizning bir qismini qoplaydi. Talab katta, navbat uzun. Qurilishchilar dasturni ikki baravar oshirishni so'ramoqda.
+Каждый год бюджет покрывает часть процентов. Спрос большой, очередь длинная. Строители просят удвоить программу.
+Every year the budget covers part of the interest. Demand is high, the queue is long. Builders are asking to double the programme.
+
+Subsidiya uy narxini oshiradi: pul quruvchiga ketadi, xaridorga emas.
+Субсидия поднимает цены на жильё: деньги достаются застройщику, а не покупателю.
+The subsidy pushes up house prices: the money goes to the builder, not the buyer.
+
+Dastur saqlanadi, faqat birinchi uy va o'rtacha daromadlilar uchun
+Программу сохраняем, только для первого жилья и людей со средним доходом
+Keep the programme, but only for first homes and people on average incomes
+
+Pul kerakli odamga borishi uchun mezon kerak edi.
+Чтобы деньги дошли до того, кому нужны, требовался критерий.
+A clear test was needed so that the money reaches the right people.
+
+Ikki baravar oshiramiz
+Увеличиваем вдвое
+Double it
+
+Uylar ko'proq quriladi va qimmatlashadi.
+Домов построят больше, и они подорожают.
+More homes will be built, and they'll cost more.
+
+# c_xvf2
+XVF: ikkinchi missiya
+МВФ: вторая миссия
+IMF: the second mission
+
+May. XVF yana missiya bilan keldi.
+Май. МВФ снова прислал миссию.
+May. The IMF has sent another mission.
+
+{tarif_oshdi:Tarif islohoti to'g'ri yo'lda. Subsidiyalar kamaydi, maqsadli yordam ishlayapti. Endi davlat korxonalari va soliq imtiyozlari navbatda.|Energiya subsidiyalari hali ham katta. Bu yil siz tariflarni qayta ko'rib chiqasizmi?}
+{tarif_oshdi:Тарифная реформа на верном пути. Субсидии сократились, адресная помощь работает. Теперь очередь за госкомпаниями и налоговыми льготами.|Энергетические субсидии всё ещё велики. Пересмотрите ли вы тарифы в этом году?}
+{tarif_oshdi:The tariff reform is on the right track. Subsidies are down and targeted help is working. State companies and tax breaks are next.|Energy subsidies are still large. Will you review the tariffs this year?}
+
+Soliq imtiyozlarini qayta ko'rib chiqish dasturi
+Программа пересмотра налоговых льгот
+A programme to review tax breaks
+
+Imtiyozlar ro'yxati 40 sahifa. Har sahifada kimningdir manfaati.
+Список льгот на 40 страниц. На каждой чей-то интерес.
+The list of tax breaks is 40 pages long. Somebody's interest is on every page.
+
+Tariflarni yana bir bosqich oshiramiz
+Поднимаем тарифы ещё на одну ступень
+Raise tariffs one more step
+
+Inflyatsiya yana bir chorak ko'tariladi.
+Ещё один квартал инфляция будет выше.
+Inflation will be higher for another quarter.
+
+Bu yil yangi islohot yo'q: saylov yili
+В этом году без новых реформ: год выборов
+No new reforms this year: it's an election year
+
+Missiya hisobotida «islohotlar sekinlashdi».
+В отчёте миссии: «реформы замедлились».
+The mission's report says “reforms have slowed”.
+
+# c_fond
+Jamg'arma
+Фонд
+The fund
+
+Iyun. Tiklanish va taraqqiyot jamg'armasidagi mablag'larni qanday ishlatish masalasi.
+Июнь. Как использовать средства Фонда реконструкции и развития.
+June. How to use the money in the Fund for Reconstruction and Development.
+
+Jamg'armada yillar davomida yig'ilgan zaxira bor. Hokimlar va vazirliklar uni infratuzilmaga sarflashni so'ramoqda.
+В фонде накопленный за годы резерв. Хокимы и министерства просят потратить его на инфраструктуру.
+The fund holds reserves saved over many years. Governors and ministries want to spend them on infrastructure.
+
+Bu — inqiroz yostig'i. Uni tinch yilda ishlatsak, inqirozda bo'sh qo'l qolamiz.
+Это подушка на случай кризиса. Потратим её в спокойный год — в кризис останемся с пустыми руками.
+It's our cushion for a crisis. If we use it in a calm year, we'll be empty-handed in a bad one.
+
+Zaxira tegilmaydi, faqat qoidaga ko'ra inqirozda
+Резерв не трогаем, только в кризис и по правилам
+Leave the reserve alone, for a crisis only and by the rules
+
+Hokimlar norozi, reyting agentliklari mamnun.
+Хокимы недовольны, рейтинговые агентства довольны.
+The governors are unhappy, the rating agencies are pleased.
+
+Bir qismini suv va elektr tarmoqlariga: o'sish uchun
+Часть — на водопроводные и электрические сети: ради роста
+Put part of it into water and power networks: for growth
+
+Qurilish boshlandi. Yostiq yupqaroq.
+Стройка началась. Подушка стала тоньше.
+Building has started. The cushion is thinner.
+
+# c_suv
+Nasos stansiyalari
+Насосные станции
+Pumping stations
+
+Iyul. Suv xo'jaligi vazirligi nasos stansiyalarini almashtirish uchun pul so'radi.
+Июль. Министерство водного хозяйства просит деньги на замену насосных станций.
+July. The Ministry of Water Resources is asking for money to replace its pumping stations.
+
+Nasoslar 40 yillik. Har yozda bitta-ikkitasi buziladi, minglab gektar ekin suvsiz qoladi. Elektr energiyasining katta qismini ular yeydi.
+Насосам 40 лет. Каждое лето один-два ломаются, и тысячи гектаров остаются без воды. И электричества они съедают очень много.
+The pumps are 40 years old. One or two break down every summer and thousands of hectares of crops go without water. They also eat up a great deal of electricity.
+
+Yangi nasoslar elektrni 30 foiz tejaydi: 6 yilda o'zini qoplaydi.
+Новые насосы экономят 30 процентов электричества: окупятся за 6 лет.
+New pumps use 30 per cent less electricity: they pay for themselves in 6 years.
+
+Xalqaro imtiyozli kredit bilan, 10 yilga
+На международный льготный кредит, на 10 лет
+With an international soft loan over 10 years
+
+Uzoq, lekin arzon pul.
+Долгие, но дешёвые деньги.
+Slow money, but cheap.
+
+Budjetdan, bosqichma-bosqich
+Из бюджета, поэтапно
+From the budget, step by step
+
+Har yili bir qismi.
+Каждый год по части.
+A part every year.
+
+Hozircha ta'mirlash bilan
+Пока обойдёмся ремонтом
+Just repair them for now
+
+Yana bir yoz.
+Ещё одно лето.
+One more summer.
+
+# n_nasos
+«Nasos stansiyasi ishdan chiqdi: 12 ming gektar ekin suvsiz»
+«Насосная станция вышла из строя: 12 тысяч гектаров без воды»
+“Pumping station fails: 12 thousand hectares without water”
+
+Dehqonlar zararni hisoblamoqda. Ta'mir uch hafta davom etadi.
+Дехкане подсчитывают убытки. Ремонт займёт три недели.
+Farmers are counting their losses. The repair will take three weeks.
+
+# c_gazna_it
+G'azna tizimi to'xtadi
+Система Казначейства остановилась
+The Treasury system is down
+
+Noyabr. Oylik to'lanadigan kun ertalab g'aznachilik axborot tizimi ishdan chiqdi.
+Ноябрь. Утром в день зарплаты вышла из строя информационная система Казначейства.
+November. On the morning of payday the Treasury's information system fails.
+
+Serverlar qayta yuklanmayapti. Butun mamlakatdagi budjet tashkilotlarining to'lovlari navbatda turibdi: 2 million odamning oyligi.
+Серверы не перезагружаются. Платежи бюджетных организаций всей страны стоят в очереди: зарплата 2 миллионов человек.
+The servers won't restart. Payments for public organisations all over the country are stuck in the queue: the salaries of 2 million people.
+
+Zaxira tizim bor, lekin u 3 yil oldin oxirgi marta sinalgan.
+Резервная система есть, но последний раз её проверяли 3 года назад.
+There is a backup system, but it was last tested 3 years ago.
+
+Zaxira tizimga o'tamiz va hamma xodimlar tun bo'yi qo'lda tekshiradi
+Переходим на резервную систему, сотрудники всю ночь проверяют вручную
+Switch to the backup, with staff checking by hand all night
+
+Ertalab soat 6 da birinchi oyliklar o'tdi.
+В 6 утра прошли первые зарплаты.
+The first salaries went through at 6 in the morning.
+
+IT pudratchini chaqiramiz, to'lovlar ertaga
+Вызываем ИТ-подрядчика, платежи завтра
+Call the IT contractor, pay tomorrow
+
+Bir kunlik kechikish ijtimoiy tarmoqlarni portlatdi.
+Задержка на один день взорвала соцсети.
+One day's delay blew up social media.
+
+# c_yashil
+Yashil obligatsiyalar
+Зелёные облигации
+Green bonds
+
+Fevral. «Yashil» obligatsiyalar chiqarish taklifi.
+Февраль. Предложение выпустить «зелёные» облигации.
+February. A proposal to issue “green” bonds.
+
+Quyosh va shamol stansiyalari, suvni tejash loyihalari uchun maxsus obligatsiya. Investorlar bunday qog'ozlar uchun foizni biroz pastroq so'raydi.
+Специальные облигации на солнечные и ветровые станции и проекты по экономии воды. За такие бумаги инвесторы просят чуть меньший процент.
+Special bonds for solar and wind power and for water-saving projects. Investors ask a slightly lower rate for such papers.
+
+Har bir so'm qayerga ketganini xalqaro auditor tekshiradi. Hisobot qat'iy.
+Куда ушёл каждый сум, проверит международный аудитор. Отчётность строгая.
+An international auditor checks where every soum went. The reporting is strict.
+
+Chiqaramiz va hisobotni ochiq qilamiz
+Выпускаем и делаем отчёт открытым
+Issue them and make the reports public
+
+Talab kutilganidan yuqori.
+Спрос выше ожидаемого.
+Demand is higher than expected.
+
+Hozircha oddiy obligatsiyalar yetadi
+Пока хватит обычных облигаций
+Ordinary bonds are enough for now
+
+Mayli. Bozor kutib turadi.
+Хорошо. Рынок подождёт.
+All right. The market can wait.
+
+# c_bbb
+Investitsion daraja?
+Инвестиционный рейтинг?
+Investment grade?
+
+Aprel. Reyting agentligidan qo'ng'iroq.
+Апрель. Звонок из рейтингового агентства.
+April. A call from the rating agency.
+
+{reyting == "BB+":Biz O'zbekistonni investitsion darajaga ko'tarishni ko'rib chiqmoqdamiz. Bitta savol: taqchillikni keyingi ikki yil 3 foizdan past ushlashga rasmiy majburiyat olasizmi?|Hozircha investitsion daraja haqida gapirish erta. Qarz va taqchillik dinamikasi bizni xavotirga solmoqda.}
+{reyting == "BB+":Мы рассматриваем повышение Узбекистана до инвестиционного уровня. Один вопрос: возьмёте ли вы официальное обязательство держать дефицит ниже 3 процентов ближайшие два года?|Говорить об инвестиционном уровне пока рано. Динамика долга и дефицита нас беспокоит.}
+{reyting == "BB+":We are considering raising Uzbekistan to investment grade. One question: will you formally commit to keeping the deficit below 3 per cent for the next two years?|It's too early to talk about investment grade. We're concerned about how debt and the deficit are moving.}
+
+Majburiyat olaman: fiskal qoida qonunga kiritiladi
+Беру обязательство: фискальное правило войдёт в закон
+I commit to it: the fiscal rule goes into law
+
+Telefon o'chgach, Aziza opa jilmayib qo'ydi: «Bu siz ishlagan besh yilning eng yaxshi qo'ng'irog'i».
+Положив трубку, Азиза-опа улыбнулась: «Это лучший звонок за все пять лет вашей работы».
+When the call ended, Aziza opa smiled: “That's the best call in your five years here.”
+
+Hozircha majburiyat ololmaymiz
+Пока не можем взять такое обязательство
+We can't commit to that yet
+
+Tushunamiz. Keyingi ko'rib chiqishda yana gaplashamiz.
+Понимаем. Поговорим при следующем пересмотре.
+We understand. We'll talk again at the next review.
+
+# c_meros
+Besh yil hisoboti
+Отчёт за пять лет
+The five-year report
+
+Iyun. Kollegiyada besh yillik islohotlar hisobotini tayyorlash.
+Июнь. На коллегии готовят отчёт о реформах за пять лет.
+June. The board is preparing a report on five years of reform.
+
+Besh yilda nima qoldi? Qarz {qarz_t} foiz, reyting {reyting}. {ochiqlik_bor:Budjet ochiq, choraklik hisobotlar odatga aylandi.|Budjet hujjatlari hali ham yopiq.}
+Что осталось после пяти лет? Долг {qarz_t} процента, рейтинг {reyting}. {ochiqlik_bor:Бюджет открыт, квартальные отчёты вошли в привычку.|Бюджетные документы всё ещё закрыты.}
+What is left after five years? Debt at {qarz_t} per cent, a rating of {reyting}. {ochiqlik_bor:The budget is open and quarterly reports have become a habit.|The budget documents are still closed.}
+
+Siz ketganingizdan keyin ham ishlaydigan narsa — qoidalar. Odamlar o'zgaradi.
+Что будет работать и после вашего ухода — это правила. Люди меняются.
+What will still work after you leave is the rules. People change.
+
+Fiskal qoidalarni qonun darajasiga ko'taramiz
+Поднимаем фискальные правила до уровня закона
+Turn the fiscal rules into law
+
+Qonun loyihasi parlamentga ketdi.
+Законопроект ушёл в парламент.
+The bill has gone to parliament.
+
+Kadrlar: yosh mutaxassislarni xorijda o'qitish dasturi
+Кадры: программа обучения молодых специалистов за рубежом
+People: a programme to train young specialists abroad
+
+Jasurbek birinchi bo'lib ariza yozdi.
+Жасурбек первым написал заявление.
+Jasurbek was the first to apply.
+
+# c_vorisi
+Keyingi qadam
+Следующий шаг
+The next step
+
+Sentyabr. Prezident Administratsiyasidan maxfiy suhbat.
+Сентябрь. Доверительный разговор с Администрацией Президента.
+September. A confidential conversation with the Presidential Administration.
+
+Rahbariyat sizning besh yilingizni baholamoqda. Ikki yo'l bor: vazir sifatida qolish yoki hukumatda yuqoriroq lavozim. Lekin bitta savol: budjetning eng og'ir paytida siz nimani tanlardingiz?
+Руководство оценивает ваши пять лет. Есть два пути: остаться министром или занять более высокий пост в правительстве. Но один вопрос: что бы вы выбрали в самое тяжёлое для бюджета время?
+The leadership is weighing up your five years. There are two paths: stay on as minister or take a higher post in the government. But one question: in the budget's hardest hour, what would you choose?
+
+Qoidani: hatto qiyin bo'lsa ham
+Правило: даже если трудно
+The rule, even when it's hard
+
+Javob qayd etildi.
+Ответ записан.
+Your answer has been noted.
+
+Odamlarni: maosh va nafaqa birinchi
+Людей: сначала зарплаты и пособия
+The people: salaries and benefits first
+
+Rahbariyat nima desa, shuni
+То, что скажет руководство
+Whatever the leadership says
+
+Javob qayd etildi. Suhbatdosh hech narsa demadi.
+Ответ записан. Собеседник ничего не сказал.
+Your answer has been noted. The other side said nothing more.
