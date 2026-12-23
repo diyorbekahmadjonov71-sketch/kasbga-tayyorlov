@@ -462,6 +462,7 @@ const UCH3D = {
  talim:["talim.js", "TalimGame", "Ta'lim vaziri", "3D vazirlik, maktab va bog'cha"],
  soliq:["soliq.js", "SoliqGame", "Soliq inspektori", "3D inspeksiya, do'kon va mebel sexi"],
  bank:["bank.js", "BankGame", "Bank kredit mutaxassisi", "3D bank filiali, do'kon va mebel sexi"],
+ tadbirkor:["tadbirkor.js", "TadbirkorGame", "Tadbirkor", "3D kafe: bo'sh xonadan to'la zalgacha"],
 };
 function launch3D(id){
  const [file, name, title, what] = UCH3D[id], html = document.documentElement;

@@ -164,6 +164,16 @@ Qarorlar portfel, ishonch, daromad va energiyaga ta'sir qiladi. Pora olinsa, uch
 
 Bank, odamlar, summalar va voqealar to'qima; «O'quv banki» haqiqiy bank emas. Qoida va raqamlar 2026-yil dekabr holatiga, manbasi va sanasi bilan o'yindagi «Yo'riqnoma» oynasida, manbada `bkdata.js` dagi `SRC` va `bkdata2.js` dagi `SRC2` da: Markaziy bankning 3030-, 2886- va 3759-son nizomlari, «Bank siri to'g'risida»gi va omonatlarni kafolatlash qonunlari, Oila va Fuqarolik kodekslari, Markaziy bank xabarlari. O'yin moliyaviy maslahat emas.
 
+## Tadbirkor rejimi: «Bo'sh xonadan to'la zalgacha»
+
+Kasblar ro'yxatida «Tadbirkor» kartasi bosilganda 3D rejim ochiladi (`docs/oyinlar/tadbirkor.js`, `kafe-xona.js`, `kafe-odam.js`; bank filiali va qolgan odamlar boshqa o'yinlarning fayllaridan: `bank-xona.js`, `savdo-odam.js`, `idora-odam.js`, `kasb-odam.js`; manbasi `manba/hokim/src/tadbirkor.js`, `kf*.js`, `shkafe.js`; umumiy dvigatel `shhafta.js` va umumiy vaziyat turlari `kasbish.js`; yig'ish: `node build-tadbirkor.mjs`). O'yin uch tilda, tadbirkor erkak yoki ayol.
+
+Besh muhim kun, 20 vaziyat. **Ochilishga 60 kun:** joy tanlash (ijara va savdo hisobi), bo'sh xonada tok, tom, suv va chiqishni o'z ko'zi bilan tekshirish, ijara shartnomasidagi mayda harflar, zararsizlik nuqtasi. **Ochilishga 5 kun:** zalga to'qqizta stol qo'yish, uch oshpazdan birini tanlash, arzon go'shtning hujjatlari, oshning narxi va porsiyasi. **Ochilish kuni:** oshxonadagi eng xavfli beshta narsani tuzatish, gavjum tushlikda taom tarqatish, sho'rvadagi soch, cheksiz savdo haqida qo'shnining maslahati. **Ikkinchi oy:** kechasi tok o'chgandan keyin nimasi tashlanadi, soxta tekshiruvchi, internetdagi sharhlar, shartnomasiz ofitsiant. **Yarim yildan keyin:** ro'paradagi arzon kafe, foyda bor-u pul yo'q, to'yga uch yuz kishilik osh, ikkinchi kafe uchun kredit. Kechqurun uyda oila.
+
+Qarorlar kassa, mijozlar, jamoa va qonunga ta'sir qiladi. Pora berilsa, uch yulduz berilmaydi.
+
+Kafe, odamlar, narxlar va voqealar to'qima; «Oila oshxonasi» o'yindagi kafe. Qoida va raqamlar 2026-yil dekabr holatiga, manbasi va sanasi bilan o'yindagi «Yo'riqnoma» oynasida, manbada `kfdata.js` dagi `SRC` va `kfdata2.js` dagi `SRC2` da. O'yin huquqiy yoki moliyaviy maslahat emas.
+
 ## Chegarachi rejimi: «Chegarachi: 5 yil»
 
 Kasblar ro'yxatida «Chegarachi» kartasi bosilganda 3D rejim ochiladi. Siz DXX Chegara qo'shinlarining yosh leytenantisiz (erkak yoki ayol), o'tkazish punktida pasport nazoratida ishlaysiz. O'yin 60 oy (2027–2031). Har yili buyruq bilan boshqa punktga o'tkazilasiz, oila ham siz bilan ko'chadi:

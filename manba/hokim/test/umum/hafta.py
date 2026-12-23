@@ -20,4 +20,5 @@ with sync_playwright() as p:
         if not r["on"]: break
         if time.time() - last > 60: print("TO'XTAB QOLDI", g.evaluate("()=>{const G=window[BOT_G];return [G.D.id,G.mode,document.querySelector('.ik-talk').innerText.slice(0,200),document.querySelector('.ik-tool').innerText.slice(0,200),G.me&&[G.me.x,G.me.z],G.spots.map(s=>[s.x,s.z,s.r]),G.U.modalOpen]}")); g.evaluate("()=>{window[BOT_G].mute=false}"); g.wait_for_timeout(1500); g.screenshot(path=f"/tmp/{N}_qotdi.png"); ok = False; break
         g.wait_for_timeout(250)
+    g.evaluate("()=>{window[BOT_G].turbo=1;window[BOT_G].mute=false}"); g.wait_for_timeout(1500)  # yakun oynasi ortidagi manzara ham xatosiz chizilishi kerak
     txt = g.evaluate("()=>{const m=document.querySelector('.ik-ov:not([hidden]) .md');return m?m.innerText:''}"); print(txt[:700]); print("natija", g.evaluate("()=>JSON.stringify(window.NATIJA)"), "holatlar", n, f"{time.time()-t:.0f} s", g.evaluate("()=>{const S=window[BOT_G].S;return JSON.stringify({ok:S.ok,part:S.part,bad:S.bad,hand:S.hand,fam:S.fam,pora:S.pora})}")); print("PASS" if ok and not err and g.evaluate("()=>!!window.NATIJA") else "FAIL"); b.close()

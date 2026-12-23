@@ -16,6 +16,8 @@ Sozlamalar (ranglar 0..255):
   soch: [r,g,b]                soch rangi; sochpast: yelkaga tushgan soch qaysi balandlikkacha (metr)
   soqol: 0..1, moylov: 0..1    soqol va mo'ylov quyuqligi; soqolrang: [r,g,b]; burun, ogiz: burun osti va lab chizig'i burun uchidan qancha past (metr)
   tana: [r,g,b]                beldan yuqoridagi kiyim, rangi qanday bo'lmasin (bo'yin va qo'llar qoladi)
+  xalat: [r,g,b]               oshpaz xalati: beldan yuqorisi va yenglar bir xil rang (eski naqsh ko'rinmaydi)
+  fartuk: {"rang": [r,g,b]}    fartuk; en: yarim eni (metr), past, yuqori, bel: balandligi (bo'yning ulushi)
   bugdoy: 0..1                 teri qorayishi
   tish: [x0, x1, y0, y1]       tishlar ko'rinmasin, og'iz yopiq: og'izning o'rni burun uchidan (metr)
   sifat: 72                    webp sifati (mayda gulli matoga 58 yetadi)
@@ -128,6 +130,15 @@ def odam(a, js, C):
     if "soch" in C: low = sm(C.get("sochpast", 9) - .02, C.get("sochpast", 9), y); dye(np.maximum(head * (1 - sm(-.004, .012, F["ny"] + .055 * s - y) * face), low * (1 - head)) * (1 - sm(.26, .36, v)), C["soch"], .55, 3.0)
     if "tish" in C: x0, x1, y0, y1 = [q * s for q in C["tish"]]; Y = y - F["ny"]; k = head * sm(x0 - .003, x0 + .003, x) * (1 - sm(x1 - .003, x1 + .003, x)) * sm(-y1 - .002, -y1 + .002, Y) * (1 - sm(-y0 - .002, -y0 + .002, Y)) * sm(.46, .56, v) * (1 - sm(.20, .27, sat)); dye(k, [172, 104, 98], .55, .45)
     if "tana" in C: neck = sm(F["chin"] - .085, F["chin"] - .065, y) * (1 - sm(.065, .085, ax)) * skin; dye(body * sm(.850, .872, y) * (1 - neck) * sm(.26, .38, v), C["tana"], .20, 1.0)
+    def yangi(m, c, k): # eski matoning naqshi ko'rinmaydigan yangi mato; faqat mayda burmalar soyasi qoladi
+        nonlocal out; from scipy.ndimage import gaussian_filter as GF; d = np.clip(GF(lum, 1.5) / (GF(lum, 14) + .03), .5, 1.5); m = np.clip(m, 0, 1)[..., None]; out = out * (1 - m) + np.clip(np.array(c, np.float32) / 255 * (1 - k + k * d[..., None]), 0, 1) * m
+    t = F["top"]; Yb = y / t; arm = np.maximum(M[..., 4], M[..., 5])
+    if "xalat" in C: # oshpaz xalati: beldan pastgacha, yengi bilakkacha; bo'yin va panja qoladi
+        yq = 1 - sm(.050, .066, ax) * 0; neck = (sm(F["chin"] - .060, F["chin"] - .045, y) * (1 - sm(.062, .078, ax))); k = (hd < .4) * sm(.462, .468, Yb) * (1 - sm(.35, .6, M[..., 4])) * (1 - neck) * (np.where(ax < .24, 1, 1)); yangi(k, C["xalat"], .16); lab = k * (1 - sm(.0016, .003, abs(ax - .0) )) * (z > 0) * .35; dye(lab, [60, 60, 60], .6, .3)
+    if "fartuk" in C: # old tomonga yopilgan fartuk: ko'krak qismi, bo'yin va bel tasmasi; bel: odam bo'yining ulushi
+        q = C["fartuk"]; bel = q.get("bel", .60); y1 = q.get("yuqori", .785); y0 = q.get("past", .33); w = np.interp(Yb, [y0, bel - .015, bel + .012, y1], [q.get("en", .20), q.get("en", .20), .135, .098]); on = (1 - sm(.3, .5, arm)) * (hd < .3); fr = sm(q.get("z0", .0) - .004, q.get("z0", .0) + .004, z)
+        m = on * fr * (1 - sm(w - .003, w + .003, ax)) * sm(y0 - .003, y0 + .003, Yb) * (1 - sm(y1 - .003, y1 + .003, Yb)); tie = on * (1 - sm(.010, .014, abs(Yb - bel))) * (1 - fr) * (ax < q.get("belen", .215)); strap = on * (1 - sm(.011, .015, abs(ax - np.interp(Yb, [y1, .86], [.086, .070])))) * sm(y1 - .004, y1, Yb) * (1 - sm(.855, .865, Yb))
+        edge = m * np.maximum(sm(w - .010, w - .006, ax), 1 - sm(y0 + .005, y0 + .008, Yb)); pocket = m * (1 - sm(.0014, .0026, abs(Yb - (bel - .085)))) * (ax < .085); yangi(np.maximum.reduce([m, tie, strap]), q["rang"], .14); yangi(np.maximum(edge * .45, pocket * .75), [v * .5 for v in q["rang"]], .1)
     if C.get("bugdoy"): m = (sm(-25, -10, hh) * (1 - sm(45, 60, hh)) * sm(.10, .20, sat) * sm(.22, .40, v) * np.maximum(head, skin) * C["bugdoy"])[..., None]; out = out * (1 - m) + out * np.array([.84, .74, .66], np.float32) * m
     if C.get("soqol") or C.get("moylov"):
         nb, og = C["burun"] * s, C["ogiz"] * s; Y = y - F["ny"]; grain = 1 + .22 * (np.random.default_rng(7).random((H, W)).astype(np.float32) - .5); front = sm(.04, .25, hd) * sm(F["ez"] + .002, F["ez"] + .020, z); c = np.array(C.get("soqolrang", [36, 29, 26]), np.float32) / 255
