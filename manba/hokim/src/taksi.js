@@ -210,7 +210,7 @@ export async function start(host, opts = {}){
   const mix = list => list.map((o, i) => [o, i, R()]).sort((a, b) => a[2] - b[2]).map(q => q[0]);
   /** a conversation from TALK: the person speaks, the player answers, the person answers back */
   async function talk(o, id){
-    const T = TALK[id], list = mix(T.opts), i = await ask(o.who, o.fem && T.sayF ? T.sayF : T.say, list.map(x => x.t)), op = list[i], out = eff(op.d);
+    const T = TALK[id], list = mix(T.opts), i = await ask(o.who, S.ayol && T.sayF ? T.sayF : T.say, list.map(x => x.t)), op = list[i], out = eff(op.d);
     await ask(o.who, op.r, [UI.next], chips(out)); closeTalk(); return op;
   }
 
