@@ -191,7 +191,7 @@ export function createSportCar(scene, C, env, { hi = true, plate = "01 A 021 FB"
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(SPORT.W * 1.0, SPORT.L * 1.08).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ alphaMap: soft, color: "#000", transparent: true, opacity: .62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); sh.position.y = .03; sh.renderOrder = 1; g.add(sh);
 
   const hide = [body, glass, doorG, cab, sh, flash, ...spr, ...heads, bar, ...wheels.map((w) => w.p)];
-  const S = { group: g, body, cab, cabin, hands, wheels, siren: false, C: { L: SPORT.L, W: SPORT.W, R }, eye: cabin.eye, get inside() { return !!S.eyes; }, setMap: cabin.setMap, gauges: (d) => cabin.gauges({ ...d, top: SPORT.top, rmax: 8000, step: 40 }),
+  const S = { group: g, body, cab, cabin, hands, wheels, siren: false, C: { L: SPORT.L, W: SPORT.W, R }, eye: cabin.eye, screen: cabin.screen, get inside() { return !!S.eyes; }, setMap: cabin.setMap, gauges: (d) => cabin.gauges({ ...d, top: SPORT.top, rmax: 8000, step: 40 }),
     open: 0, setDoor(u) { S.open = u; doorG.rotation.y = cabin.pivot.rotation.y = -1.12 * u; if (!S.eyes) { cab.visible = u > .01; hands.g.visible = false; } },
     inside_(on) { S.eyes = on; hands.g.visible = on; cab.visible = on || S.open > .01; sh.visible = !on; for (const q of [...spr, ...heads]) q.visible = !on; },
     update(d, dt, t) {

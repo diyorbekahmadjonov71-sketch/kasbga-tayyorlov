@@ -114,7 +114,7 @@ Voqealar Toshkent markazining haqiqiy ko'chalarida bo'ladi: xarita OpenStreetMap
 
 Mashinani tashqaridan yoki kabinadan haydash mumkin («Kamera» tugmasi). Ish kuni tugagach inspektor uyiga, oilasi yoniga qaytadi.
 
-**Musiqa.** Yuqoridagi «Musiqa» tugmasi (klaviaturada M, telefonda ♪) panel ochadi: o'yinchi YouTube'dagi istalgan playlist yoki qo'shiq havolasini qo'yadi, YouTube'ning o'z pleyeri panelda ko'rinib turib chaladi. Oxirgi beshta havola eslab qolinadi. Panel yopilsa, musiqa to'xtaydi (YouTube qoidasi: pleyer ko'rinib turishi kerak). Tashqi pleyerga ruxsat bermaydigan sahifada, masalan Claude artefaktida, pleyer o'rniga «YouTube'da ochish» havolasi chiqadi va musiqa yangi oynada chaladi.
+**Musiqa.** Yuqoridagi «Musiqa» tugmasi (klaviaturada M, telefonda ♪) panel ochadi: o'yinchi qo'shiq yoki ijrochi nomini yozib qidiradi (yoki YouTube havolasini qo'yadi), topilganini darhol qo'yadi yoki navbatga qo'shadi; qo'shiq tugasa, navbatdagisi boshlanadi. Chalayotganda pleyer 200×200 gacha kichrayadi (YouTube ruxsat bergan eng kichik o'lcham), kabinadan qaralganda markaziy ekran ustida turadi. Panel yopilsa, musiqa to'xtaydi (YouTube qoidasi: pleyer ko'rinib turishi kerak). Qidiruv uchun `manba/hokim/musiqa-kalit.json` ga YouTube Data API kaliti qo'yiladi. Tashqi pleyerga ruxsat bermaydigan sahifada, masalan Claude artefaktida, pleyer o'rniga YouTube'dagi qidiruv va «YouTube'da ochish» havolalari chiqadi.
 
 Jarimalar BHM 440 000 so'm bo'yicha, moddasi bilan (`ypxdata.js`); manbalar va sanalari fayl boshida va o'yindagi «Qoidalar» oynasida.
 

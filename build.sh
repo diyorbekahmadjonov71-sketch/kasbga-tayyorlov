@@ -14,6 +14,7 @@ cp manba/hokim/dist/vazir.js docs/oyinlar/vazir.js
 cp manba/hokim/dist/chegara.js docs/oyinlar/chegara.js
 cp manba/hokim/dist/taksi.js docs/oyinlar/taksi.js
 cp manba/hokim/dist/ypx.js docs/oyinlar/ypx.js
+cp manba/hokim/musiqa-kalit.json docs/oyinlar/musiqa-kalit.json   # taksi va YPX musiqasi: YouTube qidiruvi kaliti (bo'sh bo'lsa, qidiruv o'chiq)
 cp manba/hokim/dist/shifokor.js manba/hokim/dist/shifokor-*.js docs/oyinlar/   # shifokor: o'yin, xonalar va odamlar
 cp manba/hokim/dist/oqituvchi.js manba/hokim/dist/oqituvchi-*.js manba/hokim/dist/kasb-odam.js docs/oyinlar/   # o'qituvchi: o'yin, maktab, hovli va odamlar; kasb-odam: bir nechta kasb uchun umumiy kattalar
 cp manba/hokim/dist/talim.js manba/hokim/dist/talim-*.js manba/hokim/dist/idora-odam.js docs/oyinlar/   # ta'lim vaziri: o'yin, vazirlik, bog'cha va vazirlar; idora-odam: bir nechta kasb uchun umumiy idora xodimlari (maktab sahnalari o'qituvchi fayllaridan)

@@ -569,7 +569,7 @@ export async function start(host, opts = {}){
     snd.drive({ rpm: car.rpm, thr: car.thr, v: Math.abs(car.u), skid: running && !busy ? car.skid : 0, on: running && !dead && ov.hidden, inside: pat.inside, sport: W.fast, shifted: car.shifted, red: SPORT.red, siren: siren && running && !busy && ov.hidden, wail: D.phase === "chase" }, dt);
   }
   let view = null, clockT = performance.now(), frameN = 0;
-  function drawWorld(dt, t){ const f = cam.getWorldDirection(tq); W.draw(cam, dt, t, simT); W.S.light(cam.position.x, cam.position.z, f.x, f.z); if(W.cars) holdBaton(); pat.mirror(renderer, scene, dt); renderer.render(scene, cam); }
+  function drawWorld(dt, t){ const f = cam.getWorldDirection(tq); W.draw(cam, dt, t, simT); W.S.light(cam.position.x, cam.position.z, f.x, f.z); if(W.cars) holdBaton(); pat.mirror(renderer, scene, dt); renderer.render(scene, cam); music.follow(pat.screen, cam, cv, pat.inside && !me); }
   const mainView = { render(dt, t){ if(dead || (opts.test && window.YPG && window.YPG.mute)) return; step(dt, t); W.pose(dt, t); updateCam(dt); if(D){ if((hudT -= dt) <= 0){ hudT = .12; drawHud(); } navigate(dt); if((mapT -= dt) <= 0 && !busy){ mapT = lowPower ? .12 : .05; drawMap(); } if(mk.visible) mk.children[1].scale.setScalar(1 + sin(t * 3) * .06); } tuneQuality(dt); drawWorld(dt, t); } };
   function frame(){ if(dead) return; requestAnimationFrame(frame); const n = performance.now(), dt = Math.min(.05, (n - clockT) / 1000); clockT = n; frameN++; if(view) view.render(dt, n / 1000); }
 
