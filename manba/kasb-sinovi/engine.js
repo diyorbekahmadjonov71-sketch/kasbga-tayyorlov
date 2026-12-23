@@ -426,6 +426,16 @@ function launchTaksi(){
  s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Taksi rejimini yuklab bo'lmadi. Sahifani yangilang."; app.prepend(m); };
  document.head.appendChild(s);
 }
+function launchShifokor(){
+ const go = () => { document.documentElement.style.overflow = "hidden"; window.ShifokorGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.shifokor; if(!b || r.score > b.sc){ G.best.shifokor = {sc: r.score, st: r.stars}; saveG(); } } }); };
+ if(window.ShifokorGame) return go();
+ const ld = document.createElement("div"); ld.setAttribute("role", "status");
+ ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(18,74,82,.94);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
+ ld.textContent = "Shifokor rejimi yuklanmoqda: 3D poliklinika va 5 kunlik ish haftasi…"; document.body.appendChild(ld);
+ const s = document.createElement("script"); s.src = "shifokor.js"; s.onload = () => { ld.remove(); go(); };
+ s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Shifokor rejimini yuklab bo'lmadi. Sahifani yangilang."; app.prepend(m); };
+ document.head.appendChild(s);
+}
 function launchYpx(){
  const go = () => { document.documentElement.style.overflow = "hidden"; window.YpxGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.ypx; if(!b || r.score > b.sc){ G.best.ypx = {sc: r.score, st: r.stars}; saveG(); } } }); };
  if(window.YpxGame) return go();
@@ -448,7 +458,7 @@ function launchHokim(){
 }
 const A = {
  home:() => { S = {scr:"home"}; render(); top(); },
- pick:v => { if(v === "hokim") return launchHokim(); if(v === "moliya") return launchVazir(); if(v === "chegarachi") return launchChegara(); if(v === "taksi") return launchTaksi(); if(v === "ypx") return launchYpx(); S = {scr:"brief", pid:v}; render(); top(); },
+ pick:v => { if(v === "hokim") return launchHokim(); if(v === "moliya") return launchVazir(); if(v === "chegarachi") return launchChegara(); if(v === "taksi") return launchTaksi(); if(v === "ypx") return launchYpx(); if(v === "shifokor") return launchShifokor(); S = {scr:"brief", pid:v}; render(); top(); },
  brief:() => { S = {scr:"brief", pid:S.pid}; render(); top(); },
  start:() => startRun(),
  course:() => { S = {scr:"course", pid:S.pid, cq:[-1,-1,-1], cdone:false}; render(); top(); },

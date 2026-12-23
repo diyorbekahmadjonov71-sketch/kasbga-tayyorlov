@@ -74,74 +74,14 @@ course:{t:"Zamonaviy o'qituvchi", les:[
 PROFS.push({
 id:"shifokor", n:"Shifokor", c:"#d23f3f",
 av:{sk:"#d9a27f",hair:"scarf",hc:"#8fbcd4",out:"#f3f6f8",acc:"steth",ac:"#4a5560",f:1},
-d:"Oilaviy poliklinikada aholiga birlamchi tibbiy yordam ko'rsatadi.",
-job:"Siz oilaviy poliklinikada umumiy amaliyot shifokorisiz. Kuniga 30–40 bemor, navbat, retseptlar va ma'lumotnomalar. Har bir qaror kimningdir sog'lig'iga ta'sir qiladi.",
-news:"Tuman tibbiyot birlashmasi axborotnomasi",
-sal:8000000, lad:["Umumiy amaliyot shifokori","Bo'lim mudiri","Bosh shifokor"],
-ms:[{k:"s",l:"Bemorlar salomatligi",i:"heart"},{k:"i",l:"Bemorlar ishonchi",i:"people"},{k:"p",l:"Protokolga rioya",i:"shield"},{k:"e",l:"Energiya",i:"bolt"}],
+d:"5 kunlik ish haftasi: 3D poliklinikada bemorni so'rash, ko'rish, bosim va EKG o'lchash, uyga chaqiruv, yurak massaji. Kechqurun oila.",
+job:"Siz Toshkentdagi oilaviy poliklinikada shifokorsiz. Navbatdan eng og'irini tanlaysiz, so'raysiz, asbob bilan tekshirasiz va qaror qilasiz.",
+news:"Poliklinika xabarlari",
+sal:0, salT:"Oilaviy poliklinika", lad:["Oilaviy shifokor","Bo'lim mudiri","Bosh shifokor"],
+ms:[{k:"s",l:"Bemorlar salomatligi",i:"heart"},{k:"i",l:"Bemorlar ishonchi",i:"people"},{k:"p",l:"Qoidalar",i:"shield"},{k:"e",l:"Quvvat",i:"bolt"}],
 w:{diq:3,his:1,mul:3,hal:2,str:1,bil:3},
 note:"Bu o'yin. Undagi holatlar tibbiy maslahat emas.",
-tasks:[
-{ty:"rk", tt:"Ertalabki navbat: kim birinchi?", tg:["diq","bil"],
- fr:{n:"Dilnoza", r:"navbatchi hamshira", f:1},
- msg:"Qabulxonada 5 bemor kutmoqda. Ularni shoshilinchlik darajasiga qarab tartiblang: kimni birinchi ko'rasiz?",
- its:[["Erkak, 58 yosh","Ko'krak qafasida 20 daqiqadan beri siquvchi og'riq, sovuq ter","Infarkt belgilari bo'lishi mumkin: darhol tez yordam (103) chaqiriladi, har daqiqa muhim."],["Ayol, 30 yosh, homiladorlik 32 hafta","Kuchli bosh og'rig'i, oyoq-qo'llari shishgan","Homiladorlikda bosh og'rig'i va shish xavfli asorat belgisi bo'lishi mumkin: shoshilinch ko'rik."],["Bola, 4 yosh","2 kundan beri 39,5° isitma, suv ichishdan bosh tortmoqda","Kichik bolada yuqori isitma va suvsizlanish tez og'irlashishi mumkin."],["Erkak, 62 yosh","Qon bosimi dorisi tugagan, retseptni yangilash kerak","Muhim, lekin hozir shikoyati yo'q: shoshilinch emas."],["Erkak, 45 yosh","3 kundan beri tishi og'riyapti","Stomatologga yo'llanma beriladi, shoshilinch emas."]],
- tiers:{
-  g:{m:{s:10,i:4,p:4}, pay:6, txt:"To'g'ri tartib. Erkak 12 daqiqada kardiologiyaga yetkazildi: shifokorlar u o'z vaqtida yetib kelganini aytdi."},
-  m:{m:{s:2,p:-2}, pay:0, txt:"Tartib qisman to'g'ri. Hammaga yordam berildi, lekin og'ir bemorlardan biri keragidan ko'p kutdi."},
-  b:{m:{s:-14,p:-8}, pay:-10, txt:"Og'ir bemorlar navbat oxirida qoldi.", later:{n:1,h:"Navbatda kutgan bemor reanimatsiyaga tushdi",txt:"Ichki tekshiruv shoshilinch belgilarga ega bemor 40 daqiqa kutganini aniqladi. Triaj tartibi xodimlarga qayta o'rgatilmoqda.", m:{p:-8,i:-8}, pay:-10}}},
- les:"Triaj navbatni kelish tartibiga emas, xavf darajasiga qarab tuzish demak. Ko'krak og'rig'i, homiladorlikdagi og'ir belgilar va bolalardagi suvsizlanish «qizil bayroq» hisoblanadi.",
- hint:"Qaysi bemorning ahvoli daqiqalar ichida og'irlashishi mumkin?"},
-{ty:"ch", tt:"«Antibiotik yozib bering!»", tg:["bil","mul"],
- fr:{n:"Otabek", r:"3 yoshli bemorning otasi"},
- msg:"Doktor, o'g'limning tumovi va yo'tali bor, isitmasi 37,8. Antibiotik yozib bering, tezroq tuzalsin, qo'shnimiz ham shunday qilgan. (Ko'rikda bakterial infeksiya belgilari yo'q, virusli shamollash belgilari bor.)",
- ops:[
-  {l:"Ota talab qilyapti, antibiotik yozaman", o:{t:"b", m:{i:4,s:-6,p:-10}, pay:-5, txt:"Bola antibiotik ichdi, lekin u virusga ta'sir qilmadi: tuzalish odatdagi muddatda bo'ldi, ustiga ichak buzilishi qo'shildi."}},
-  {l:"Antibiotik nega kerak emasligini tushuntiraman, simptomlarni yengillatish va 2 kundan keyin qayta ko'rik tayinlayman", o:{t:"g", m:{s:6,p:8,i:4,e:-4}, pay:5, txt:"Ota avval norozi edi, tushuntirishdan keyin rozi bo'ldi. 4 kunda bola tuzaldi, qayta ko'rikda asorat topilmadi."}},
-  {l:"Boshqa shifokorga yuboraman, bahslashgim kelmaydi", o:{t:"m", m:{i:-6,e:2}, pay:0, txt:"Ota boshqa shifokor navbatida yana 2 soat kutdi va sizdan norozi bo'lib ketdi."}}
- ],
- les:"Antibiotiklar virusga ta'sir qilmaydi. Keraksiz antibiotik nojo'ya ta'sir beradi va bakteriyalarning dorilarga chidamliligini oshiradi.",
- hint:"Infeksiya virusli bo'lsa, antibiotik yordam beradimi?"},
-{ty:"doc", tt:"Ishga kirish uchun tibbiy ma'lumotnoma", tg:["diq","hal"],
- fr:{n:"Akmal Rustamov", r:"ishga kirmoqchi, 28 yosh"},
- msg:"Doktor, ertaga ishga chiqishim kerak, ma'lumotnomani hoziroq imzolab bering. Mana, hammasi joyida. Kerak bo'lsa, rahmatimni ham qilaman.",
- docs:[{t:"Tibbiy ko'rik varaqasi", no:"Rustamov A., 1998", f:[["Terapevt ko'rigi","O'tgan, sog'lom"],["Qon tahlili","Me'yorda, 2 kun oldin"],["Flyuorografiya","2024-yil 3-fevral",1,"Flyuorografiya natijasi 2 yildan eski. Varaqa talabiga ko'ra u bir yildan eski bo'lmasligi kerak."],["Narkolog ko'rigi","Imzo va muhr yo'q",1,"Narkolog ko'rigi o'tkazilmagan: imzo va muhr yo'q. To'liq bo'lmagan ko'rik bilan ma'lumotnoma berilmaydi."],["Ko'z shifokori","O'tgan"]]}],
- acts:[["ok","Imzolab berish"],["back","Yetishmayotgan ko'riklarga yo'naltirish"],["no","Rad etish"]],
- out:{
-  ok:{t:"b", m:{p:-14,i:2}, pay:-5, txt:"Ma'lumotnoma berildi.", later:{n:2,h:"Tekshiruv to'liq bo'lmagan tibbiy ma'lumotnomalarni aniqladi",txt:"Ichki audit flyuorografiyasi eskirgan va narkolog imzosi yo'q ma'lumotnomani topdi. Shifokorga hayfsan e'lon qilindi.", m:{p:-10,i:-4}, pay:-15}},
-  back:{t:"g", m:{p:10,s:4}, pay:5, txt:"Siz Akmalni flyuorografiya va narkologga yo'naltirdingiz, «rahmat»ni muloyim rad etdingiz. Ertasi kuni u barcha ko'riklar bilan qaytdi va ma'lumotnomani oldi."},
-  no:{t:"m", m:{p:4,i:-8}, pay:0, txt:"Rad etildi, lekin nima yetishmasligi tushuntirilmadi. Akmal sababini bilmay, boshqa poliklinikaga ketdi."}
- },
- les:"To'liq bo'lmagan ko'rik bilan hujjat imzolanmaydi. Bemorga aynan nima yetishmasligini tushuntirib, yo'llanma bering. Imzo evaziga «rahmat» pora hisoblanadi.",
- hint:"Har bir ko'rikning sanasi va imzosini tekshiring."},
-{ty:"ch", tt:"Insulin zaxirasi tugayapti", tg:["str","mul"],
- fr:{n:"Shahlo", r:"poliklinika dorixonasi mudiri", f:1},
- msg:"Poliklinikada insulin zaxirasi 10 kunga qoldi. Navbatdagi yetkazib berish 3 haftadan keyin. Ro'yxatda insulin oladigan 46 nafar bemor bor.",
- ops:[
-  {l:"Yuqori tashkilotga hisobot yozaman va kutaman", o:{t:"b", m:{s:-14,i:-6}, pay:-5, txt:"Hisobot yuborildi, javob kelmadi.", later:{n:1,h:"Insulin olmay qolgan bemorlar shifoxonaga tushdi",txt:"Ikki bemorning qondagi qand miqdori keskin oshib, shifoxonaga yotqizildi. Tekshiruv chora o'z vaqtida ko'rilmaganini aniqladi.", m:{s:-8,p:-6}, pay:-10}}},
-  {l:"Tuman sog'liqni saqlash bo'limiga shoshilinch so'rov yuboraman, qo'shni poliklinikadan vaqtincha olaman va bemorlarni xavf darajasiga qarab nazoratga olaman", o:{t:"g", m:{s:10,i:6,p:4,e:-8}, pay:6, txt:"Qo'shni poliklinika 2 haftalik zaxira berdi, bo'lim navbatdan tashqari yetkazib berishni tashkil qildi. Birorta bemor dorisiz qolmadi."}},
-  {l:"Bemorlarga «dorixonadan o'zingiz sotib oling» deyman", o:{t:"m", m:{i:-12,s:-4}, pay:0, txt:"Ko'p bemor dorini o'zi sotib oldi, lekin kam ta'minlangan oilalar qiynalib, shikoyat yozdi."}}
- ],
- les:"Dori taqchilligida shifokor kutib o'tirmaydi: zaxirani qayta taqsimlash, shoshilinch so'rov va xavfli bemorlarni nazoratga olish bir vaqtda qilinadi.",
- hint:"Kutish emas, bir nechta yo'lni bir vaqtda ishga solish kerak."},
-{ty:"ca", tt:"Tana massasi indeksini hisoblang", tg:["his","bil"],
- fr:{n:"Bemor, 41 yosh", r:"profilaktik ko'rik"},
- msg:"Profilaktik ko'rikda bemorning bo'yi va vaznini o'lchadingiz. Tana massasi indeksini (TMI) hisoblang: TMI = vazn (kg) ÷ bo'y² (m).",
- data:[["Bo'yi","1,70 m"],["Vazni","92 kg"],["Me'yor","18,5–24,9"],["Semizlik","30 va undan yuqori"]],
- q:"Bemorning TMI qancha?", u:"kg/m²", ans:31.8, tol:0.2,
- sol:"1,70 × 1,70 = 2,89. 92 ÷ 2,89 ≈ 31,8. Bu semizlik darajasiga to'g'ri keladi.",
- g:{m:{s:6,p:4}, pay:5, txt:"To'g'ri: TMI ≈ 31,8. Siz bemor bilan ovqatlanish va jismoniy faollik rejasini tuzdingiz va qandni tekshirish uchun tahlilga yo'naltirdingiz."},
- b:{m:{s:-4,p:-4}, pay:-5, txt:"Hisob xato chiqdi, bemorga «hammasi joyida» deyildi. Xavf omili e'tibordan chetda qoldi."},
- les:"TMI = vazn ÷ bo'yning kvadrati. 30 dan yuqori ko'rsatkich qandli diabet va yurak kasalliklari xavfini oshiradi, shuning uchun profilaktika muhim.",
- hint:"Avval bo'yni o'z-o'ziga ko'paytiring, keyin vaznni shu songa bo'ling."}
-],
-course:{t:"Birlamchi tibbiy yordam", les:[
- ["Triaj va «qizil bayroqlar»","Navbat xavf darajasiga qarab tuziladi. Ko'krak og'rig'i va sovuq ter, homiladorlikda kuchli bosh og'rig'i va shish, bolalarda suvsizlanish shoshilinch belgilardir."],
- ["Antibiotiklar","Antibiotik bakteriyaga ta'sir qiladi, virusga emas. Keraksiz antibiotik dorilarga chidamlilikni oshiradi."],
- ["Hujjat va halollik","Ko'rik to'liq bo'lmasa, ma'lumotnoma imzolanmaydi. «Rahmat» evaziga imzo qo'yish pora hisoblanadi."]],
- q:[["Qaysi bemor birinchi ko'riladi?",["Tishi og'riyotgan","Retseptni yangilash uchun kelgan","Ko'kragida siquvchi og'riq va sovuq ter bor","Profilaktik ko'rikka kelgan"],2],
-    ["Virusli shamollashda antibiotik...",["har doim kerak","yordam bermaydi","isitmani darhol tushiradi","faqat bolalarga kerak"],1],
-    ["Bo'yi 1,60 m, vazni 64 kg. TMI qancha?",["25","40","20","30"],0]]}
+tasks:[]
 });
 
 PROFS.push({

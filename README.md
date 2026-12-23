@@ -114,6 +114,16 @@ Mashinani tashqaridan yoki kabinadan haydash mumkin («Kamera» tugmasi). Ish ku
 
 Jarimalar BHM 440 000 so'm bo'yicha, moddasi bilan (`ypxdata.js`); manbalar va sanalari fayl boshida va o'yindagi «Qoidalar» oynasida.
 
+## Shifokor rejimi: «5 kunlik ish haftasi»
+
+Kasblar ro'yxatida «Shifokor» kartasi bosilganda 3D rejim ochiladi (`docs/oyinlar/shifokor.js` va `shifokor-xona.js`, `shifokor-mahalla.js`, `shifokor-odam.js`; odamlar va uy uchun YPX bilan umumiy `shahar-odam.js`, `shahar-uy.js`; manbasi `manba/hokim/src/shif*.js`; yig'ish: `node build-shifokor.mjs`). O'yin uch tilda, til boshlash oynasida tanlanadi. Shifokor erkak yoki ayol.
+
+O'yinchi Toshkentdagi oilaviy poliklinikada ishlaydi: yo'lak, qabul xonasi, muolaja xonasi. Besh kunda 20 ta vaziyat bor: navbatdan eng og'irini tanlash (triaj), bemorlar qabuli, tibbiy hujjatni tekshirish, dori firmasi vakili, korxona rahbarining «kasalligini ayting» degan so'rovi, sog'lom odamga kasallik varaqasi, uyga ikki chaqiruv (insult va is gazi; mahalla uyi), allergik shok va yurak to'xtashi. Qabulda bemor bilan gaplashiladi, ko'rik asboblarini o'yinchi o'zi ishlatadi: qon bosimini tinglab o'lchaydi, o'pkani olti nuqtadan eshitadi, EKG tasmasini taqqoslaydi, yurak massajini bir maromda bosadi. Har javobdan keyin natija, izoh va manba ko'rsatiladi.
+
+Qarorlar bemorlar sog'lig'i, ishonch, qoidalar va quvvatga ta'sir qiladi. Kun oxirida hisobot, kechqurun uyda oila bilan suhbat, hafta oxirida yulduzlar. Pul olgan shifokor ishdan chetlatiladi (birinchi marta ogohlantirish).
+
+Bemorlar, poliklinika va natijalar to'qima, o'yin tibbiy maslahat emas (boshlash va yakun oynalarida yozilgan). Raqamlar manbasi va sanasi bilan o'yindagi «Qo'llanma» oynasida, manbada `shifdata.js` dagi `SRC` da: JSST, Yevropa kardiologiya jamiyati, Yevropa reanimatsiya kengashi, Resuscitation Council UK, Yevropa insult tashkiloti, 265-I-son qonunning 45-moddasi, Gazeta.uz, Yuz.uz va Kun.uz xabarlari.
+
 ## Chegarachi rejimi: «Chegarachi: 5 yil»
 
 Kasblar ro'yxatida «Chegarachi» kartasi bosilganda 3D rejim ochiladi. Siz DXX Chegara qo'shinlarining yosh leytenantisiz (erkak yoki ayol), o'tkazish punktida pasport nazoratida ishlaysiz. O'yin 60 oy (2027–2031). Har yili buyruq bilan boshqa punktga o'tkazilasiz, oila ham siz bilan ko'chadi:
@@ -179,6 +189,7 @@ docs/                     tayyor sayt (GitHub Pages shu yerdan ko'rsatadi)
   oyinlar/taksi.js        «Taksi haydovchisi» rejimi (Toshkent shahri, yo'lovchi va taom yetkazish), «Taksi haydovchisi» kartasi bosilganda yuklanadi; shahar fayllari shahar-*.js YPX bilan umumiy
   oyinlar/ypx.js          «YPX xodimi» rejimi (haqiqiy Toshkent ko'chalarida patrul, ta'qib, YTH, chorraha), «YPX xodimi» kartasi bosilganda yuklanadi
   oyinlar/shahar-*.js     YPX o'yinining shahri: xarita (OpenStreetMap), rasmlar, mashina va odam modellari; o'yin o'zi yuklaydi
+  oyinlar/shifokor*.js    «Shifokor» rejimi (3D poliklinika, 5 kun) va uning xonalari, mahalla uyi, odamlari; shahar-odam.js va shahar-uy.js ham kerak
   oyinlar/fonts/          Inter va Rubik shriftlari
   oyinlar/ovoz/           ovoz fayllari (index.json va mp3), yaratilgandan keyin
 server/                   Bilga serveri (yig'ilgan): server.mjs, core.cjs, data.cjs, public/index.html; ma'lumot server/data/ da
