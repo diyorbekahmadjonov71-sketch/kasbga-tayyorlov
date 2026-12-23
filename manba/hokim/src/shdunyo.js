@@ -1,5 +1,6 @@
 // Dunyo: shahar, harakat, piyodalar, patrul mashinasi va kamerani birga yig'adi. YPX va taksi o'yinlari shu yerdan foydalanadi.
 // car: o'yinchi mashinasining o'lchami va kuchi (createDrive uchun); patrol: false bo'lsa patrul mashinalari qurilmaydi (kabina qismlari W.PC da qoladi).
+// fast: tezkor patrul mashinasini quradigan funksiya va uning kuchi ({ make, spec }, YPX beradi). W.useCar("fast" | "std") mashinani almashtiradi; W.patrol doim hozirgi mashinani ko'rsatadi.
 import * as THREE from "three";
 import { createShahar, QUALITY } from "./shahar.js";
 import { openCars, openPeople, openPatrol } from "./shmodel.js";
@@ -14,12 +15,17 @@ import { addStatue } from "./shjoy.js";
 import { cutTo } from "./shdaraxt.js";
 export { QUALITY, KIND };
 
-export async function createWorld({ scene, renderer, q = QUALITY.high, packs, on = {}, car = {}, patrol: withPatrol = true }) {
+export async function createWorld({ scene, renderer, q = QUALITY.high, packs, on = {}, car = {}, patrol: withPatrol = true, fast = null }) {
   const S = await createShahar({ scene, renderer, map: packs.map, pack: packs.tex, q }), M = S.M, env = S.env, hi = q.hi, glow = S.furn.glow, soft = S.furn.soft, W = { S, M, env, q, THREE };
-  const PC = (W.PC = await openPatrol(packs.patrol)), pat = withPatrol ? createPatrolCar(scene, PC, env, { hi, glow, soft }) : null; W.patrol = pat; if (PC.haykal) addStatue(S, { geo: PC.haykal.body, map: PC.haykal.map }, hi);
+  const PC = (W.PC = await openPatrol(packs.patrol)), std = withPatrol ? createPatrolCar(scene, PC, env, { hi, glow, soft }) : null, quick = std && fast ? fast.make(scene, PC, env, { hi, glow, soft }) : null; let cur = std;
+  // the car the player drives now, seen through one object: the game keeps it from the start
+  const pat = std && { get group() { return cur.group; }, get eye() { return cur.eye; }, get inside() { return cur.inside; }, get open() { return cur.open; }, get C() { return cur.C; }, get siren() { return cur.siren; }, set siren(v) { std.siren = v; if (quick) quick.siren = v; }, get dim() { return cur.dim; }, set dim(v) { std.dim = v; if (quick) quick.dim = v; },
+    setDoor: (u) => cur.setDoor(u), inside_: (v) => cur.inside_(v), setMap: (cv) => { std.setMap(cv); if (quick) quick.setMap(cv); }, gauges: (d) => cur.gauges(d), update: (d, dt, t) => cur.update(d, dt, t), mirror: (r, sc, dt) => cur.mirror(r, sc, dt) };
+  W.patrol = pat; W.fast = false; if (PC.haykal) addStatue(S, { geo: PC.haykal.body, map: PC.haykal.map }, hi);
   // the second crew: stands where the game puts it
   const mate = (W.mate = withPatrol ? createPatrolCar(scene, PC, env, { hi, glow, soft, plate: "01 117 YPX", cabin: false }) : null), mateP = (W.mateAt = { on: false, x: 0, y: 0, z: 0, h: 0, pitch: 0, roll: 0, sus: [0, 0, 0, 0], steer: .35, spin: 0, brk: 1, u: 0, L: 4.92, W: 1.85, v: 0 }); if (mate) mate.group.visible = false;
   const ground = (W.ground = createGround(S)), drive = (W.drive = createDrive(S, ground, car));
+  W.useCar = (k) => { const nx = k === "fast" && quick ? quick : std; if (!nx || nx === cur) return; const ins = cur.inside; cur.inside_(false); cur.setDoor(0); cur.group.visible = false; cur = nx; cur.group.visible = true; cur.setDoor(0); cur.inside_(ins); W.fast = cur === quick; drive.setSpec(W.fast ? fast.spec : undefined); drive.rpm = drive.spec().idle; };
   const traffic = (W.traffic = createTraffic(M, S.signals, { max: q.name === "high" ? 64 : q.name === "mid" ? 42 : 26, ring: [130, Math.min(340, q.view * .8)], on })); W.cars = null; W.people = null;
   W.extraCars = []; // cars of the current scene: drawn, but not part of the traffic
   W.self = []; // drawn with the city's cars, but neither the physics nor the traffic see them

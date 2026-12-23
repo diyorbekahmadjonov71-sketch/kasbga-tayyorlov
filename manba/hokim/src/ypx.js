@@ -8,11 +8,14 @@ import { createWorld, createChase, QUALITY } from "./shdunyo.js";
 import { createNav, createMap, latin } from "./shyol.js";
 import { createHome } from "./shuy.js";
 import { createSound } from "./shovoz.js";
+import { createMotor } from "./shmotor.js";
+import { createSportCar, SPORT } from "./shsport.js";
 import { HOME, HUI, FAMILY } from "./ypxhome.js";
 import { BHM, FINES, fineSum, METERS, DAYS, CASES, FATHER, CRASH, UI, RULES, SOURCES } from "./ypxdata.js";
 import { createMusic } from "./musiqa.js";
 
-const KEY = "kasb-ypx-v1", LKEY = "bilga-lang", LANGS = ["uz", "ru", "en"];
+// FKEY: bajarilgan chaqiruvlar soni haftadan haftaga saqlanadi; FAST_N tasidan keyin keyingi smenadan tezkor patrul mashinasi beriladi
+const FKEY = "kasb-ypx-tezkor-v1", FAST_N = 20, KEY = "kasb-ypx-v1", LKEY = "bilga-lang", LANGS = ["uz", "ru", "en"];
 const BASE = (() => { try { return document.currentScript.src.replace(/[^/]*$/, ""); } catch(e){ return ""; } })();
 const fmt = n => Math.round(n).toLocaleString("ru-RU");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
@@ -109,7 +112,7 @@ export async function start(host, opts = {}){
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(58, 1, .25, 6500);
   const resize = () => { const w = cv.clientWidth, h = cv.clientHeight; if(w && h) renderer.setSize(w, h, false); }; const ro = new ResizeObserver(resize); ro.observe(cv); resize();
   let simT = 0, D = null, dead = false, mark = null; // mark: the car the current call is about
-  const W = await createWorld({ scene, renderer, q, packs: { map: window.ShXarita, tex: window.ShRasm, patrol: window.ShPatrul }, on: { busStop: () => {} } }); prog(.76);
+  const W = await createWorld({ scene, renderer, q, packs: { map: window.ShXarita, tex: window.ShRasm, patrol: window.ShPatrul }, on: { busStop: () => {} }, fast: { make: createSportCar, spec: SPORT } }); prog(.76);
   const M = W.M, traffic = W.traffic, net = traffic.net, car = W.drive, pat = W.patrol, nav = createNav(M), map = createMap(M, mapCv), names = i => (i < 0 ? "" : latin(M.names[i].replace("Srkver", "Skver").replace(/\u200b/g, "").replace(/\s+/g, " ")).replace(/([oOgG])['’ʻ‘`]/g, "$1ʻ").replace(/['’‘`]/g, "ʼ"));
   const o1 = {}, R = Math.random, dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), sin = Math.sin, cos = Math.cos;
   /** a place by road e, s metres along it, off metres to the right for those who go in direction d */
@@ -128,7 +131,7 @@ export async function start(host, opts = {}){
   car.set(POST.road.x, POST.road.z, POST.road.h); W.setTime(9); W.S.start(); prog(.82); await new Promise(r => setTimeout(r, 0));
   for(let k = 0; k < 400 && W.S.stream(car.x, car.z, 120) > 0; k++){ prog(.82 + Math.min(.08, k * .004)); await new Promise(r => setTimeout(r, 0)); }
   await W.addModels({ cars: window.ShMashina, people: window.ShOdam }); prog(.97); const people = W.people, P = people.Odam; pat.setMap(mapCv);
-  const snd = createSound(), chase = createChase(M);
+  const snd = createSound({ motor: createMotor }), chase = createChase(M);
 
   // a soft light on faces during a conversation in the dark
   const face = new THREE.PointLight("#fff1dc", 0, 9, 1.5); if(q.hi) scene.add(face);
@@ -144,6 +147,8 @@ export async function start(host, opts = {}){
   // ---------- state ----------
   let S = fresh(), saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+  let F = { n: 0, own: false, met: false }; try { Object.assign(F, JSON.parse(localStorage.getItem(FKEY) || "{}")); } catch(e){} if(opts.tezkor || /tezkor/.test(location.hash)) F.own = true;
+  const saveF = () => { try { localStorage.setItem(FKEY, JSON.stringify(F)); } catch(e){} };
   let running = false, camMode = 0, idleT = 0, busy = false, shot = null, warnT = {}, siren = false, me = null; // me: the inspector while he is out of the car
   const keys = {}, tweens = [], extras = []; // extras: how to take away the people and things of the current scene
   const tween = (sec, fn) => new Promise(res => tweens.push({ t: 0, sec: opts.fast ? .01 : sec, fn, res })), wait = sec => tween(sec, () => {});
@@ -187,6 +192,7 @@ export async function start(host, opts = {}){
     if(CASES[id]) beginStop(id); else if(id === "accident" || id === "accident2") beginCrash(id === "accident" ? "a" : "b"); else if(id === "lights") beginLights(); else if(id === "school") beginSchool(); else if(id === "father") beginFather(); }
   function done(){ // back on patrol
     clearScene(); D.phase = "patrol"; D.gap = 6; D.t += 38; radio(UI.wait, UI.patrol); running = true; busy = false; shot = null; closeTalk(); cv.focus();
+    F.n++; if(!F.own && F.n >= FAST_N){ F.own = true; toast(t_(UI.fastT), t_(UI.fastX), "ok"); } saveF();
   }
   /** people and things of a scene */
   const person = (type, x, z, h, clip = "tur", o = {}) => { const p = new P(type, { x, z, h, y: gy(x, z), clip, still: clip === "otir" ? "otir" : undefined, ...o }); extras.push(() => p.remove()); return p; };
@@ -560,7 +566,7 @@ export async function start(host, opts = {}){
     runTweens(dt); if(!D) return; setLight();
     if(running){ simT += dt; const inp = busy ? null : { gas: keys.gas ? 1 : 0, brake: keys.brake ? 1 : 0, steer: (keys.left ? 1 : 0) - (keys.right ? 1 : 0), hand: keys.hand ? 1 : 0 };
       if(me && me.ob){ me.ob.x = me.x; me.ob.z = me.z; me.ob.r = foot.on || shot ? .5 : .1; } W.step(dt, simT, inp); if(!busy){ drivingRules(dt); flow(dt); D.t += dt / 9; } if(D.tick) D.tick(dt); if(D.sign && me) signal(me, D.sign, dt); }
-    snd.drive({ rpm: car.rpm, thr: car.thr, v: Math.abs(car.u), skid: running && !busy ? car.skid : 0, on: running && !dead && ov.hidden, inside: pat.inside, siren: siren && running && !busy && ov.hidden, wail: D.phase === "chase" }, dt);
+    snd.drive({ rpm: car.rpm, thr: car.thr, v: Math.abs(car.u), skid: running && !busy ? car.skid : 0, on: running && !dead && ov.hidden, inside: pat.inside, sport: W.fast, shifted: car.shifted, red: SPORT.red, siren: siren && running && !busy && ov.hidden, wail: D.phase === "chase" }, dt);
   }
   let view = null, clockT = performance.now(), frameN = 0;
   function drawWorld(dt, t){ const f = cam.getWorldDirection(tq); W.draw(cam, dt, t, simT); W.S.light(cam.position.x, cam.position.z, f.x, f.z); if(W.cars) holdBaton(); pat.mirror(renderer, scene, dt); renderer.render(scene, cam); }
@@ -570,11 +576,11 @@ export async function start(host, opts = {}){
   // ---------- days ----------
   const dayName = d => (d = Math.min(d, 4), `${li === 2 ? "Day " + (d + 1) : d + 1 + t_(UI.day)} · ${t_(DAYS[d].n)}`);
   async function dayIntro(){
-    const dd = DAYS[S.day]; await fade(async () => { newDay(); for(let k = 0; k < 60 && W.S.stream(car.x, car.z, 60) > 0; k++) if(k % 4 === 3) await new Promise(r => setTimeout(r, 0)); }); drawTop(); setBody(false); radio(UI.wait, UI.patrol); W.pose(.01, simT);
+    const dd = DAYS[S.day], first = F.own && !F.met; await fade(async () => { W.useCar(F.own ? "fast" : "std"); newDay(); for(let k = 0; k < 60 && W.S.stream(car.x, car.z, 60) > 0; k++) if(k % 4 === 3) await new Promise(r => setTimeout(r, 0)); }); drawTop(); setBody(false); radio(UI.wait, UI.patrol); W.pose(.01, simT);
     offFoot(); me = new P(S.ayol ? "ypxf" : "ypx", { x: POST.door.x, z: POST.door.z, y: .15, h: POST.h + Math.PI / 2, far: true }); me.ob = obst(me.x, me.z, .3); busy = true; running = true;
     { const F = { x: POST.x, z: POST.z, h: POST.h }, a = off(F, -7.2, 7.5), b = off(F, -1.4, -.6); setShot(clearView(b, [[a.x, 2.3, a.z], ...[[-8.5, 3], [-7, -7.5], [-9.5, 0]].map(([u, f]) => { const p = off(F, u, f); return [p.x, 2.3, p.z]; })]), V3(b.x, 1.35, b.z), 50); cut = true; }
-    const md = modal(`<div class="yr">${dayName(S.day).toUpperCase()} · ${hhmm(dd.h * 60)}</div><h2>${t_(S.day ? UI.shift : UI.first)}</h2><p>${t_(dd.note)}</p><table><tr><td>${t_(UI.callsN)}</td><td>${dd.calls.length}</td></tr>${METERS.map(([k, n]) => `<tr><td>${t_(n)}</td><td>${Math.round(S.m[k])}</td></tr>`).join("")}</table><p class="sub">${touch ? t_(S.day ? UI.tip2 : UI.tip1).replace(" (K)", "") : t_(S.day ? UI.tip2 : UI.tip1)}</p><div class="acts"><button class="mbtn pri" data-v="go">${t_(UI.begin)}</button><button class="mbtn" data-v="help">${t_(UI.rules)}</button></div>`);
-    let v = await btnWait(md, "[data-v]"); closeModal(); if(v === "help") await helpModal();
+    const md = modal(`<div class="yr">${dayName(S.day).toUpperCase()} · ${hhmm(dd.h * 60)}</div><h2>${t_(S.day ? UI.shift : UI.first)}</h2><p>${t_(dd.note)}</p>${first ? `<p><b>${t_(UI.fastT)}.</b> ${t_(UI.fastDay)}</p>` : ""}<table><tr><td>${t_(UI.callsN)}</td><td>${dd.calls.length}</td></tr>${METERS.map(([k, n]) => `<tr><td>${t_(n)}</td><td>${Math.round(S.m[k])}</td></tr>`).join("")}</table><p class="sub">${touch ? t_(S.day ? UI.tip2 : UI.tip1).replace(" (K)", "") : t_(S.day ? UI.tip2 : UI.tip1)}</p><div class="acts"><button class="mbtn pri" data-v="go">${t_(UI.begin)}</button><button class="mbtn" data-v="help">${t_(UI.rules)}</button></div>`);
+    let v = await btnWait(md, "[data-v]"); closeModal(); if(first){ F.met = true; saveF(); } if(v === "help") await helpModal();
     // out of the post, round the car, in at the driver's door
     const w = me; shot = null; cut = true; foot.on = true; foot.h = w.h; await getIn(); cv.focus();
   }
@@ -621,7 +627,7 @@ export async function start(host, opts = {}){
     const pm = portrait("ypx"), pf = portrait("ypxf"); newDay(); running = true; busy = true; D.gap = 1e9; W.pose(.01, 0); { const a = side(4.6, 1.5, 5.2); setShot(a, side(0, .9, 0), 44); cut = true; } radio(UI.wait, UI.patrol); prog(1);
     if(opts.test) window.YPG = { sim(sec, inp = {}, fps = 30){ Object.assign(keys, inp); for(let k = 0; k < Math.round(sec * fps); k++){ step(1 / fps, simT + 1 / fps); if(people && k % 3 === 0) people.update(3 / fps, cam); } for(const k of Object.keys(inp)) keys[k] = false; if(D && running) navigate(sec); },
       shotNow(all = true){ W.pose(.016, simT); for(let k = 0; k < 90; k++) updateCam(.05); if(D){ drawHud(); navT = 0; navigate(.01); map.draw(car, { all: true }); drawMap(); } if(all) W.S.fill(cam.position.x, cam.position.z); pat.gauges({ rpm: car.rpm, kmh: Math.abs(car.u) * 3.6, gear: car.gear, limit: D.limit, siren, t: simT }); gT = -1; updateCam(.01); W.pose(.016, simT); drawWorld(.016, simT); drawWorld(.016, simT); return renderer.info.render; },
-      jump(d, k){ S.day = d; newDay(); D.k = k - 1; D.gap = 0; S.body = true; busy = false; shot = null; offFoot(); running = true; }, get S(){ return S; }, get D(){ return D; }, get mark(){ return mark; }, get busy(){ return busy; }, get me(){ return me; }, get shot(){ return shot; }, get siren(){ return siren; }, DATA: { CASES, FATHER, HOME, CRASH, UI }, get running(){ return running; }, homeEvening, setCam: v => { camMode = v; }, get goal(){ return goal; }, get route(){ return route; }, car, W, M, nav, net, traffic, people, keys, act, action, setSiren, setBody, nextCall, scene, cam, look, renderer, POST, SCHOOL, CROSS, WARD, chase, step, updateCam, drawWorld, setRun: v => { running = v; }, get simT(){ return simT; } };
+      jump(d, k){ S.day = d; newDay(); D.k = k - 1; D.gap = 0; S.body = true; busy = false; shot = null; offFoot(); running = true; }, get S(){ return S; }, get F(){ return F; }, finish: done, get D(){ return D; }, get mark(){ return mark; }, get busy(){ return busy; }, get me(){ return me; }, get shot(){ return shot; }, get siren(){ return siren; }, DATA: { CASES, FATHER, HOME, CRASH, UI }, get running(){ return running; }, homeEvening, setCam: v => { camMode = v; }, get goal(){ return goal; }, get route(){ return route; }, car, W, M, nav, net, traffic, people, keys, act, action, setSiren, setBody, nextCall, scene, cam, look, renderer, POST, SCHOOL, CROSS, WARD, chase, step, updateCam, drawWorld, setRun: v => { running = v; }, get simT(){ return simT; } };
     view = mainView; frame();
     const can = saved && saved.v === 1 && !saved.ended && saved.day > 0 && saved.day < DAYS.length; let v;
     for(;;){ // redrawn when the language changes

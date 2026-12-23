@@ -1,0 +1,13 @@
+// Tezkor patrul mashinasining fizikasi (brauzersiz): node test/yp/tezkor-fizika.mjs. 0–100, 300 km/soat cheklovi, oddiy mashinaga qaytish, 300 km/soatda to'qnashuv.
+import * as esbuild from "esbuild";
+await esbuild.build({ stdin: { contents: `export { createDrive } from "./src/shfizika.js"; export { SPORT } from "./src/shsport.js";`, resolveDir: process.cwd() }, bundle: true, format: "esm", platform: "node", outfile: "/tmp/tezkor-f.mjs", logLevel: "error" });
+const { createDrive, SPORT } = await import("/tmp/tezkor-f.mjs?" + Date.now());
+const S = { M: { inB: () => -1, wallD: () => 99, tileAt: () => -1 }, structures: { walls: [] } }, gr = () => ({ y: 0, k: "r" }), dt = 1 / 60; let bad = 0;
+const ok = (c, s) => { console.log((c ? "OK   " : "XATO ") + s); if (!c) bad++; };
+const run = (d, sec, inp, list = []) => { const o = { t100: 0, top: 0, hit: 0, pass: false }; for (let t = 0; t < sec; t += dt) { d.update(dt, inp, list); const v = d.u * 3.6; if (!o.t100 && v >= 100) o.t100 = t; o.top = Math.max(o.top, v); o.hit = Math.max(o.hit, d.hit || 0); for (const q of list) if (d.z > q.z + 2 && Math.abs(d.x - q.x) < 2) o.pass = true; } return o; };
+const mk = (fast) => { const d = createDrive(S, gr); if (fast) d.setSpec(SPORT); d.set(0, 0, 0); return d; };
+{ const d = mk(true), r = run(d, 45, { gas: 1 }); ok(r.t100 > 2.8 && r.t100 < 4.2, `0–100: ${r.t100.toFixed(2)} s`); ok(Math.abs(r.top - 300) < 1e-6, `eng yuqori tezlik ${r.top.toFixed(3)} km/soat (uzatma ${d.gear}, ${Math.round(d.rpm)} ayl/daq)`); const r2 = run(d, 20, { gas: 1 }); ok(r2.top <= 300 + 1e-6, `yana 20 s gazda ham ${r2.top.toFixed(3)} km/soat`); }
+{ const a = mk(false), b = mk(true); b.setSpec(); b.set(0, 0, 0); const ra = run(a, 25, { gas: 1 }), rb = run(b, 25, { gas: 1 }); ok(Math.abs(ra.top - rb.top) < 1e-9 && ra.t100 === rb.t100 && a.L === b.L && Math.abs(ra.top - 62 * 3.6) < 40, `oddiy mashinaga qaytganda hammasi avvalgidek: ${ra.top.toFixed(1)} = ${rb.top.toFixed(1)} km/soat, 0–100 ${ra.t100.toFixed(2)} s`); }
+{ const d = mk(true); d.u = 300 / 3.6; const q = { x: 0, z: 60, h: 0, L: 4.5, W: 1.8, v: 0 }, r = run(d, 2, { gas: 1 }, [q]); ok(r.hit > 0 && !r.pass, `300 km/soatda turgan mashinaga urildi, o'tib ketmadi (zarba ${r.hit.toFixed(1)}, to'xtadi z=${d.z.toFixed(1)})`); }
+{ const d = mk(true); d.u = 300 / 3.6; const q = { x: .4, z: 80, h: Math.PI, L: 4.5, W: 1.8, v: 16 }; let pass = false, hit = 0; for (let t = 0; t < 2; t += dt) { q.z -= q.v * dt; d.update(dt, { gas: 1 }, [q]); hit = Math.max(hit, d.hit || 0); if (d.z > q.z + 3 && Math.abs(d.x - q.x) < 1.5) pass = true; } ok(hit > 0 && !pass, `qarshidan kelayotgan mashina: o'tib ketmadi (zarba ${hit.toFixed(1)})`); }
+process.exit(bad ? 1 : 0);
