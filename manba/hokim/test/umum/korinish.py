@@ -27,7 +27,7 @@ with sync_playwright() as p:
     for d, evs in enumerate(days):
         for c in evs:
             if want and c not in want: continue
-            play(f"""async()=>{{const G=window[BOT_G];window.TUGADI=0;G.U.close();G.S.day={d};G.startDay();await G.C.morning(G,G.C.DAYS[{d}]);G.D.id="{c}";G.run("{c}").then(()=>{{window.TUGADI=1}}).catch(e=>{{console.error("VAZIYAT {c}: "+e.stack);window.TUGADI=1}});}}""", f"{d+1}_{c}")
+            play(f"""async()=>{{const G=window[BOT_G];window.TUGADI=0;G.U.close();G.S.day={d};G.startDay();G.U.me(null,G.UI.title,[0,1,2].map(()=>(G.U.li===2?"Day {d+1}":"{d+1}"+G.t_(G.UI.day))+" · "+G.t_(G.UI.days[{d}])));await G.C.morning(G,G.C.DAYS[{d}]);if(G.C.CASES["{c}"].at)G.till(G.C.CASES["{c}"].at);G.D.id="{c}";G.run("{c}").then(()=>{{window.TUGADI=1}}).catch(e=>{{console.error("VAZIYAT {c}: "+e.stack);window.TUGADI=1}});}}""", f"{d+1}_{c}")
         if E("UY") and (not want or f"uy{d}" in want or "uy" in want): play(f"""()=>{{const G=window[BOT_G];window.TUGADI=0;G.U.close();G.S.day={d};G.startDay();G.D.id="uy";G.evening({d}).then(()=>{{window.TUGADI=1}}).catch(e=>{{console.error("UY: "+e.stack);window.TUGADI=1}});}}""", f"{d+1}_uy")
     b.close()
 w = 480 if W > H else 260; h = round(w * H / W); cols = 4 if W > H else 7
