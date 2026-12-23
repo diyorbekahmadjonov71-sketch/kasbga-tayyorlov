@@ -8,3 +8,4 @@ manba/kasb-sinovi/kasb-sinovi.html
 server/data/
 .env
 server/node_modules/
+__pycache__/

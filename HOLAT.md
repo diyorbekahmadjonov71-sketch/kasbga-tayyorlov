@@ -13,11 +13,11 @@ Holat: 2026-yil 22-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar di
 | Tuman hokimi (`hokim`) | 3D, «Hokim: 5 yil» | `game.js`, `world.js`, `office.js`, `home.js`, `hot.js`, `map.js`, `sim.js`, `data.js`, hikoya `story/*.ink` |
 | Moliya vaziri (`moliya`) | 3D, «Vazir: 5 yil» | `vgame.js`, `ministry.js`, `trip.js`, `airport.js`, `vstage.js`, `vsim.js`, `vdata.js`, hikoya `vstory/` |
 | Chegarachi (`chegarachi`) | 3D, «Chegarachi: 5 yil», YPX grafikasi va odamlari bilan | `cgame.js` (o'yin), `chpost.js` (post), `chuy.js` (uy va yotoqxona), `chodam.js` (odamlar, forma), `chstage.js`, `cdata.js`, hikoya `cstory/`; YPX ning `shahar-*.js` fayllaridan foydalanadi |
-| Taksi haydovchisi (`taksi`) | 3D, «5 kunlik ish haftasi» | `taksi.js`, `tkcity.js`, `tkcar.js`, `tkdata.js`, `tkkit.js` |
+| Taksi haydovchisi (`taksi`) | 3D, haqiqiy Toshkent markazi (YPX shahri), Chevrolet Cobalt, «5 kunlik ish haftasi», uch tilda | `taksi.js`, `taksidata.js`, `shtaksi.js` va shahar `sh*.js`; fayllari `docs/oyinlar/taksi.js` va `shahar-*.js` |
 | YPX xodimi (`ypx`) | 3D, haqiqiy Toshkent markazi, «5 kunlik smena», uch tilda | `ypx.js`, `ypxdata.js`, `ypxhome.js` va shahar: `sh*.js` (quyida «YPX o'yini» bo'limida); fayllari `docs/oyinlar/ypx.js` va `shahar-*.js` |
 | Ta'lim vaziri, O'qituvchi, Shifokor, Soliq inspektori, Bank kredit mutaxassisi, Tadbirkor | 2D: hujjat va vaziyat bo'yicha vazifalar | `manba/kasb-sinovi`: vazifalar `d1.js`–`d3.js` (`PROFS`), sahnalar `scenes.js`, `sc.js`, dvigatel `engine.js`, sahifa `src.html` |
 
-Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yxatdan olib tashlandi, boshqa yangi kasb qo'shilmaydi. Hokim o'yinidagi avtobus va piyodalar 3-pull requestda tuzatilgan. YPX haqiqiy Toshkentga 8-pull requestda ko'chirilgan (4-sini ham o'z ichiga oladi). Keyingi ish: foydalanuvchi YPX ni sinab ko'rgach, taksi o'yinini shu shaharga ko'chirish, so'ng qolgan 2D kasblarni bittadan 3D qilish, avval Shifokor (har biri alohida branch va pull request).
+Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yxatdan olib tashlandi, boshqa yangi kasb qo'shilmaydi. Hokim o'yinidagi avtobus va piyodalar 3-pull requestda tuzatilgan. YPX haqiqiy Toshkentga 8-pull requestda ko'chirilgan (4-sini ham o'z ichiga oladi). Taksi o'yinini shu Toshkent shahriga foydalanuvchi qarori bilan (2026-yil 22-dekabr) 1-akkaunt ko'chirdi: branch `oyin/taksi-toshkent`, 9-pull request, mashina Chevrolet Cobalt. Eski katakli shahar (`tkcity.js`, `tkcar.js`, `tkgrid.js`, `tktraffic.js`, `tkdata.js`) va uning testlari olib tashlandi. Pull request `main` ga qo'shilguncha 2-akkaunt taksi fayllariga (`taksi.js`, `taksidata.js`, `shtaksi.js`, `build-taksi.mjs`, `test/tk/`) tegmasin, umumiy shahar fayllarini o'zgartirsa, avval foydalanuvchiga aytsin. Keyingi ish (2-akkaunt): qolgan 2D kasblarni bittadan 3D qilish, avval Shifokor (har biri alohida branch va pull request).
 
 3D fayllarning hammasi `manba/hokim/src/` da.
 
@@ -40,31 +40,32 @@ Foydalanuvchi qarori (2026-yil 23-dekabr): chegarachi o'yini YPX dagi grafika va
 - `assets/` dagi Kenney modellari faqat hokim tumanida ishlatiladi (litsenziyasi `LICENSES.txt` da).
 - Hokim o'yinidagi harakat (`world.js`: `lineBus`, `takeBus`): hokim minadigan avtobus oddiy shahar avtobusi, o'z yo'lagida va qizil chiroqqa qarab yuradi, yo'lda vaqt tezlashadi. Piyodalar bino ichidan o'tmaydi, chorrahalar tuzatilgan.
 - Ovozlar `ovoz/` da: oldindan yaratilgan mp3 fayllar ro'yxati `index.json`. Hozir ro'yxat bo'sh, shuning uchun brauzerning o'z ovozi ishlaydi.
-- O'zbekcha tutuq belgisi: manbada oddiy `'` yoziladi, build uni ʻ va ʼ ga aylantiradi (`scripts_compile.cjs`, `build-taksi.mjs`).
+- O'zbekcha tutuq belgisi: manbada oddiy `'` yoziladi, build uni ʻ va ʼ ga aylantiradi (`scripts_compile.cjs`, `build-taksi.mjs`, `build-ypx.mjs`).
 
 ## 2D kasbni 3D qilish: tavsiya etilgan yo'l
 
-1. Namuna sifatida taksi o'yinini oling: u eng yengili (815 KB) va boshqa o'yinlarga bog'liq emas.
+1. Namuna sifatida taksi yoki YPX o'yinini oling: ikkalasi ham haqiqiy Toshkent shahri (`shdunyo.js`) ustida qurilgan, taksi soddaroq (o'yin fayli ≈1 MB, shahar fayllari umumiy).
 2. Yangi fayllar: `src/<kasb>.js` (o'yin: sahna, kamera, interfeys, kunlar), `src/<kasb>data.js` (raqamlar, matnlar, manbalar), `build-<kasb>.mjs` (`build-taksi.mjs` nusxasi), natija `dist/<kasb>.js` va `window.<Kasb>Game`.
 3. Menyuga ulash (`manba/kasb-sinovi/engine.js`): `launch<Kasb>()` funksiyasi (`launchTaksi` nusxasi) va `pick` dagi `if(v === "<id>") return launch<Kasb>();`. Kasbning `d*.js` dagi yozuvi qoladi: karta matni, avatar (`av`), ko'rsatkichlar (`ms`).
 4. `build.sh` ga yig'ish va `docs/oyinlar/` ga nusxa ko'chirish qatorlarini qo'shing.
 5. Bilga'dagi o'yin kartasi `manba/bilga/src/data.js` dagi `GAMES` ro'yxatida (3D o'yinlarda `big: true`). Bu 1-akkaunt qismi: o'zgartirish kerak bo'lsa, foydalanuvchiga ayting.
 
-Talablar: real amaldorlarning ismi ishlatilmaydi; jarima, maosh, narx kabi raqamlar faqat manbasi va sanasi bilan, taxminiy raqam «taxminiy» deb yoziladi (`tkdata.js` dagi kabi). O'yin ichida «Qoidalar» oynasida manbalar ko'rsatiladi.
+Talablar: real amaldorlarning ismi ishlatilmaydi; jarima, maosh, narx kabi raqamlar faqat manbasi va sanasi bilan, taxminiy raqam «taxminiy» deb yoziladi (`taksidata.js` dagi kabi). O'yin ichida «Qoidalar» oynasida manbalar ko'rsatiladi.
 
 ## Tekshirish
 
 - Kompyuterda GPU bo'lmasa, Chrome'ni dasturiy grafika bilan ishga tushiring: `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`. Sekin (4–5 kadr/s), lekin to'g'ri ishlaydi.
-- Sinov sahifalari `manba/hokim/test/pages/` da. Ularni `dist/` ga ko'chirib, `dist` ichida `python3 -m http.server 8777` ni ishga tushiring. Taksi uchun `tk.html` (`?fast` animatsiyalarni o'tkazib yuboradi, `?touch` telefon tugmalarini ko'rsatadi). Test rejimida `window.TKG` bor: `sim(soniya)`, `D` (kun), `S` (saqlangan holat), `car`, `camAt` (kamerani qo'lda qo'yish).
-- Taksi testlari: `test/tk/t2.py` (to'liq kun: buyurtma, yo'lovchi, jarima, yoqilg'i, kun yakuni), `car.py` (mashina to'rt tomondan), `walk.py` (haydovchi uydan chiqib mashinaga o'tirishi).
+- Sinov sahifalari `manba/hokim/test/pages/` da. Ularni `dist/` ga ko'chirib, `dist` ichida `python3 -m http.server 8777` ni ishga tushiring. Taksi uchun `tk.html` (`?fast` animatsiyalarni o'tkazib yuboradi, `?touch` telefon tugmalarini ko'rsatadi, `?lang=ru`). Test rejimida `window.TKG` bor: `sim(soniya, tugmalar)`, `D` (kun), `S` (saqlangan holat), `car`, `taxi`, `park()` (mashinani joriy buyurtma yoki shoxobcha yoniga qo'yadi), `act()`, `accept()`, `jump(kun)`, `shotNow()`, `camAt` (kamerani qo'lda qo'yish).
+- Taksi testlari: `test/tk/hafta.py [urug']` (butun hafta: hamma buyurtmalar, suhbatlar, unutilgan telefon, yoqilg'i), `qoida.py` (yoqilg'i quyish, haydash va sarf, qizil chiroq va kamar jarimasi), `korinish.py` (ekran rasmlari). Rasmlar `/tmp/tk` da.
 - Hokim va vazir uchun eski test skriptlari `test/` da. Chegarachi hikoyasining mantiq testi: `node test/cwalk.mjs` (200 ta avtomatik o'yin).
 
 ## Foydalanuvchi talab qilgan va bajarilgan narsalar (taksi)
 
-- Haydovchi erkak yoki ayol. Har kuni uydan chiqib mashinasigacha yuradi, eshikni ochib o'tiradi.
-- Ikki xil buyurtma: yo'lovchi (orqa o'rindiqqa o'tiradi) va taom yetkazish (haydovchi oshxonaga kirib sumkani oladi).
+- Haydovchi erkak yoki ayol. Har kuni trotuardan mashinasigacha yuradi, eshikni ochib o'tiradi.
+- Ikki xil buyurtma: yo'lovchi (orqa o'rindiqqa o'tiradi) va taom yetkazish (haydovchi oshxonaga kirib sumkani oladi va mijozga o'zi topshiradi).
 - Benzin va metan shoxobchalari, haqiqiy narxlar, jarimalar BHM bo'yicha, 15 kun ichida to'lansa 50% chegirma.
 - Kun oxirida sarflangan yoqilg'i hisoblanadi (bakda qolgani ertangi kunga o'tadi).
+- 2026-yil 22-dekabr: o'yin YPX o'yinidagi haqiqiy Toshkent shahriga, o'sha grafika va odamlar bilan ko'chirildi; mashina Chevrolet Cobalt (shahar mashinalarining modeli, kabina patrul mashinasi qismlaridan, haydovchi eshigi ochiladi). Xaritadagi beshta shoxobcha OpenStreetMap'dan, ikkitasi o'yin uchun metan deb olingan (o'yindagi «Qoidalar» da yozilgan). Telefonda tugmalardagi klaviatura harflari ko'rinmaydi.
 
 ## YPX o'yini: bilish kerak bo'lganlar
 
@@ -74,7 +75,7 @@ Foydalanuvchi so'rovi (2026-yil 22-dekabr): grafika va haydash GTA 6 ga imkon qa
 
 | Fayl (`manba/hokim/src/`) | Vazifasi |
 |---|---|
-| `shdunyo.js` | hammasini yig'adi (`createWorld`), quvib boruvchi kamera. Taksi o'yini ham keyin shu orqali shu shaharga ko'chiriladi |
+| `shdunyo.js` | hammasini yig'adi (`createWorld`), quvib boruvchi kamera. Taksi ham shu orqali: `createWorld({ car: COBALT, patrol: false })` |
 | `shahar.js`, `shxarita.js` | xarita bo'laklarini o'yinchi atrofida quradi; sifat darajalari `QUALITY` (high, mid, low) |
 | `shyer.js`, `shkoprik.js`, `shbino.js`, `shjoy.js`, `shdevor.js`, `shpark.js` | yer va yo'l, ko'prik va tunnel, binolar, taniqli joylar (mehmonxona, muzey, Chorsu, sirk...), mahalla devorlari, turgan mashinalar |
 | `shdaraxt.js`, `shjihoz.js`, `shchiroq.js`, `shosmon.js`, `shtex.js` | daraxtlar, svetofor, fonar va belgilar, tungi yorug'lik, osmon va vaqt, teksturalar |
@@ -102,6 +103,5 @@ Foydalanuvchi so'rovi (2026-yil 22-dekabr): grafika va haydash GTA 6 ga imkon qa
 
 ## Ochiq takliflar (foydalanuvchi hali javob bermagan)
 
-- Taksi: Toshkentning taniqli joylari (teleminora, Amir Temur xiyoboni), mashina tanlash.
-- Taksi: telefonda tugma yozuvlaridagi klaviatura harflarini (B, E, Q) yashirish.
+- Taksi: mashina tanlash (hozir faqat Cobalt), orqa eshiklarning ochilishi, yo'lovchilarning old o'rindiqqa ham o'tirishi.
 - Bilga (1-akkaunt): talaba menyusidan «Keyslar» ni olib tashlash, o'yin qahramonlari qatoriga Tadbirkorni qo'shish, ish beruvchilar sahifasidagi 3-qadamni qoldirish yoki olib tashlash.
