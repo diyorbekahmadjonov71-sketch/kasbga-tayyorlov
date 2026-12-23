@@ -134,6 +134,16 @@ Qarorlar o'quvchilar natijasi, ota-onalar ishonchi, ma'muriyat bahosi va energiy
 
 Maktab, ismlar va voqealar to'qima. Qonun, tartib va raqamlar manbasi va sanasi bilan o'yindagi «Yo'riqnoma» oynasida, manbada `oqdata.js` dagi `SRC` da: Maktabgacha va maktab ta'limi vazirining buyruqlari (etika qoidalari 187-son, 12.06.2024; baholash tartibi 1-mh-son, 04.02.2025), Mehnat kodeksi, O'RQ-901, O'RQ-996, O'RQ-637, O'RQ-419, Vazirlar Mahkamasining 139-son qarori, FVV tavsiyasi, YUNESKO hisobotlari va pedagogika tadqiqotlari.
 
+## Ta'lim vaziri rejimi: «5 kunlik ish haftasi»
+
+Kasblar ro'yxatida «Ta'lim vaziri» kartasi bosilganda 3D rejim ochiladi (`docs/oyinlar/talim.js` va `talim-xona.js`, `talim-bogcha.js`, `talim-odam.js`, `idora-odam.js`; maktab sahnalari o'qituvchi o'yinining fayllaridan; manbasi `manba/hokim/src/talim.js`, `tv*.js` va umumiy dvigatel `shhafta.js`; yig'ish: `node build-talim.mjs`). O'yin uch tilda, vazir erkak yoki ayol.
+
+Besh kun: vazirlik (ta'mir navbati, darslik shartnomasi, eski kursdoshning iltimosi, PISA natijalari), qishloq maktabi (sovuq sinfda haroratni uch joyda o'lchash, vazir uchun tayyorlangan ko'rgazma dars, o'n birta hisobot, hovlidagi hojatxona), chorshanba (hokimlikning uch ming o'qituvchi so'rovi video aloqada, vaqtli matbuot anjumani, ustama hisobi, sovuq kechada qaror), bog'cha (o'nta joyni o'z ko'zi bilan tekshirish, zaharlanish, aravachadagi bola, 500 mlrd so'mni taqsimlash), juma (beshta xatni saralash, o'quvchi qizning qo'ng'irog'i, shubhali tender, Senat oldida hisobot). Kechqurun uyda oila.
+
+Qarorlar ta'lim, ishonch, budjet va energiyaga ta'sir qiladi. Tanish-bilishchilik yoki sovg'a olish ikkinchi marta takrorlansa, o'yin lavozimdan ozod qilish bilan tugaydi.
+
+Odamlar, maktablar, shartnomalar va voqealar to'qima, televizordagi suratlar namuna. Raqamlar manbasi va sanasi bilan o'yindagi «Yo'riqnoma» oynasida, manbada `tvdata.js` dagi `SRC` da: PF-213 va PF-265 farmonlari, Hisob palatasi, PISA-2025, O'RQ-445, O'RQ-641, O'RQ-684, O'RQ-901, O'RQ-931, O'RQ-996 qonunlari, Gazeta.uz, Daryo.uz va Norma.uz xabarlari.
+
 ## Chegarachi rejimi: «Chegarachi: 5 yil»
 
 Kasblar ro'yxatida «Chegarachi» kartasi bosilganda 3D rejim ochiladi. Siz DXX Chegara qo'shinlarining yosh leytenantisiz (erkak yoki ayol), o'tkazish punktida pasport nazoratida ishlaysiz. O'yin 60 oy (2027–2031). Har yili buyruq bilan boshqa punktga o'tkazilasiz, oila ham siz bilan ko'chadi:

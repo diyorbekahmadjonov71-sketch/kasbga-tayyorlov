@@ -459,6 +459,7 @@ function launchHokim(){
 /** 3D kasb o'yinlari (shhafta.js dvigatelida): fayli kartochka bosilganda yuklanadi. id: [fayl, global nom, kasb nomi, nima yuklanmoqda] */
 const UCH3D = {
  oqituvchi:["oqituvchi.js", "OqituvchiGame", "O'qituvchi", "3D maktab va 5 kunlik ish haftasi"],
+ talim:["talim.js", "TalimGame", "Ta'lim vaziri", "3D vazirlik, maktab va bog'cha"],
 };
 function launch3D(id){
  const [file, name, title, what] = UCH3D[id], html = document.documentElement;

@@ -82,7 +82,10 @@ export async function createWeek(host, opts, C) {
   // ---------------------------------------------------------------- what a profession uses to tell its situations
   /** the player goes there himself; with a label he also has to press the button */
   const walkTo = (x, z, { r = .85, label = null, goal = null } = {}) => new Promise((res) => { control(true); spots = [{ x, z, r, label, fn: () => { control(false); snd.click(); res(); } }]; if (C.mark) C.mark([[x, z]], G); if (goal) U.goal(goal, hhmm()); });
-  const shot = (n, sec = 3.2) => { const [p, l, f] = Array.isArray(n) ? n : C.SHOT[n]; eye.shot(p, l, f || 52, sec); };
+  /** little room for the picture: a phone held upright, or lying with the panel at its side */
+  const narrow = () => cv.clientWidth < cv.clientHeight || cv.clientHeight <= 520;
+  /** a named camera place; "name_t" is its version for such a screen */
+  const place = (n) => C.SHOT[narrow() && C.SHOT[n + "_t"] ? n + "_t" : n], shot = (n, sec = 3.2) => { const [p, l, f] = Array.isArray(n) ? n : place(n); eye.shot(p, l, f || 52, sec); };
   const speak = (a, text, how = "") => { if (!a) return; a.speak(true, how); const s = clamp(String(t_(text)).length / 17, 1.2, 4.2); sleep(s).then(() => { if (a.how === how) a.speak(false, how); }); };
   const mix = (l) => { const o = l.map((_, i) => i); if (opts.order) return o; for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
   const hero = () => have(C.heroes[S.ayol ? 1 : 0]), mein = (x, z, h) => { if (!me) me = person(hero(), { x, z, h }); me.p.on = true; if (me.st !== "idle") me.stand(true); me.mode = null; me.extra = null; me.put(x, z, h); return me; };
@@ -144,7 +147,7 @@ export async function createWeek(host, opts, C) {
   function exit() { if (dead) return; dead = true; clearInterval(topI); snd.stop(); ro.disconnect(); try { renderer.dispose(); renderer.forceContextLoss(); } catch (e) {} U.destroy(); quit(); }
   let faces = [];
 
-  const G = { THREE, V, clamp, wrap, U, UI, C, t_, h_, esc, snd, opts, hi, q, phone, scene, camera, renderer, cast, people, eye, grid, rooms, data, person, room, crew, enter, tex, file, sleep, tickers, eff, hhmm, spend, till, control, walkTo, shot, speak, tell, mix, hero, mein, by, ask, decide, result, lesson, talk, steps, save, meters, evening, day, help, three, exit, draw, portrait,
+  const G = { THREE, V, clamp, wrap, U, UI, C, t_, h_, esc, snd, opts, hi, q, phone, scene, camera, renderer, cast, people, eye, grid, rooms, data, person, room, crew, enter, tex, file, sleep, tickers, eff, hhmm, spend, till, control, walkTo, shot, place, narrow, speak, tell, mix, hero, mein, by, ask, decide, result, lesson, talk, steps, save, meters, evening, day, help, three, exit, draw, portrait,
     get S() { return S; }, set S(v) { S = v; }, get D() { return D; }, get me() { return me; }, set me(v) { me = v; }, get mode() { return mode; }, get spots() { return spots; }, set spots(v) { spots = v; }, get simT() { return simT; }, get cur() { return cur; }, /** is the evening at home on? homeShot draws it once (for tests) */ get home() { return view !== main; }, homeShot() { for (let i = 0; i < 40; i++) Hm.render(.05, 0, i === 39); }, get dead() { return dead; }, set turbo(v) { turbo = v; }, set mute(v) { mute = v; }, get moving() { return moving; },
     run: (id) => C.KIND[CASES[id].k](G, id, CASES[id]), goDay: (d) => { S.day = d; }, startDay: () => { D = { t: 0, ok: 0, bad: 0, part: 0, log: [], before: { ...S.m }, tick: null }; }, snap() { draw(.05); for (let i = 0; i < 60; i++) eye.step(.05, cv.clientWidth, cv.clientHeight, false); draw(.016); return renderer.info.render; } };
   await room(first); prog(.92); enter(first); if (C.init) await C.init(G); faces = C.heroes.map((t) => portrait(t)); prog(1); if (opts.test) window[C.hook] = G;
