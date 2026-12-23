@@ -16,8 +16,14 @@ KLIN = [("dok", "r_dok", "tel"), ("dokf", "r_dokf", "otgap"), ("ham", "r_ham", "
 MAKT = [("oqi", "r_oqi", "ochiq"), ("oqif", "r_oqif", "jonli"), ("ob1", "r_ob1", "uyqu"), ("ob2", "r_ob2", "itar"), ("ob3", "r_ob3", "yugur"), ("qz1", "r_qz1", "qarsak"), ("qz2", "r_qz2", "salom"), ("qz3", "r_qz3", "suhbat")]
 # umumiy kattalar: bir nechta kasb o'yini ishlatadi (assets/kasb, kasb-odam.js)
 KASB = [("ota", "r_ota", "kotar"), ("ayol", "r_ayol", "ochiqo")]
-OWN = {"shifokor": KLIN, "oqituvchi": MAKT, "kasb": KASB}
-WALK, SIT, ONCE = ("yur", "yurf", "tez", "turt", "yugur"), ("otir", "otgap"), ("yiqil", "itar")
+# idora xodimlari (assets/idora, idora-odam.js): bank va soliq xodimlari, vazirlik zalidagilar
+IDORA = [("bank", "r_bank", "tinglar"), ("bankf", "r_bankf", "kassa"), ("sol", "r_sol", "yelka"), ("solf", "r_solf", "qolbel")]
+# savdo va ish odamlari (assets/savdo, savdo-odam.js): tadbirkor (erkak, ayol), dehqon, sotuvchi, usta
+SAVDO = [("tad", "r_tad", "qolishqa"), ("tadf", "r_tadf", "hayr"), ("dehqon", "r_dehqon", "sugur"), ("sotuv", "r_sotuv", "chaqir"), ("usta", "r_usta", "egil")]
+# ta'lim vaziri: erkak va ayol
+TALIM = [("vaz", "r_vaz", "tasdiq"), ("vazf", "r_vazf", "belda")]
+OWN = {"shifokor": KLIN, "oqituvchi": MAKT, "kasb": KASB, "idora": IDORA, "savdo": SAVDO, "talim": TALIM}
+WALK, SIT, ONCE = ("yur", "yurf", "tez", "turt", "yugur"), ("otir", "otgap"), ("yiqil", "itar", "egil", "sugur", "hayr")
 def delta(a, k):
     d = a.astype(np.int64).copy(); d[k:] -= a[:-k].astype(np.int64); return d.astype(a.dtype)
 class Pack:
@@ -55,7 +61,7 @@ if "patrul" in ALL:
     pk.save(f"{O}/patrul.bin"); print("patrul teksturalari", tot)
 # ---- people
 for PART in [q for q in ("odam", *OWN) if q in ALL]:
-    MAN = OWN.get(PART, MAN)
+    MAN = OWN.get(PART, MAN); no = [q[1] for q in MAN if not os.path.exists(f"{G}/{q[1]}.glb")]; MAN = [q for q in MAN if q[1] not in no]; no and print("skeletli fayli yo'q, qoldirildi:", *no)
     def quat(q): x, y, z, w = q; return np.array([[1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w)], [2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w)], [2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)]])
     from scipy.spatial.transform import Rotation as Ro
     q_of = lambda m: Ro.from_matrix(m).as_quat()

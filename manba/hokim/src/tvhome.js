@@ -8,7 +8,8 @@ export const FAMILY = {
   girl: { n: ["Qizingiz Oysha, 7 yosh", "Ваша дочь Ойша, 7 лет", "Your daughter Oysha, 7"], seat: "s3" },
   mother: { n: ["Onangiz", "Ваша мама", "Your mother"], seat: "ona" },
 };
-const O = (t, who, r, d) => ({ t, who, r, d }), ALL = ["wife", "son", "girl", "mother"];
+/** pora: a present taken from a stranger */
+const O = (t, who, r, d, pora) => ({ t, who, r, d, pora }), ALL = ["wife", "son", "girl", "mother"];
 export const HOME = [
   { who: ALL, steps: [
     { who: "girl", say: ["Dada, televizorda sizni ko'rsatishdi! Endi hamma maktabni tuzatasizmi?", "Папа, вас показали по телевизору! Теперь вы почините все школы?", "Daddy, you were on TV! Will you fix all the schools now?"], sayF: ["Oyi, televizorda sizni ko'rsatishdi! Endi hamma maktabni tuzatasizmi?", "Мама, вас показали по телевизору! Теперь вы почините все школы?", "Mummy, you were on TV! Will you fix all the schools now?"], opts: [
@@ -44,7 +45,7 @@ export const HOME = [
       O(["Bilmadim, ko'ramiz", "Не знаю, посмотрим", "I do not know, we shall see"], "mother", ["Bolaga aniq javob kerak.", "Ребёнку нужен ясный ответ.", "A child needs a clear answer."], { o: -2 })] },
     { who: "mother", say: ["Eshik oldiga bir quti tashlab ketishibdi. «Rahmat, vazirimizga» deb yozilgan, ichida soat bor.", "У двери оставили коробку. Написано: «Спасибо нашему министру», внутри часы.", "Somebody left a box at the door. It says \"Thanks to our minister\", and there is a watch inside."], opts: [
       O(["Tegmaymiz. Ertaga dalolatnoma bilan topshiraman, kimdanligi aniqlanadi", "Не трогаем. Завтра сдам по акту, пусть выяснят, от кого", "We do not touch it. Tomorrow I hand it in with a record and they find out who sent it"], "son", ["Soat zo'r edi-da… Lekin to'g'ri.", "Часы, конечно, классные… Но правильно.", "It is a great watch… But you are right."], { o: 5, i: 5 }),
-      O(["Mayli, esdalik bo'lib qolsin", "Ладно, пусть останется на память", "Fine, let us keep it as a souvenir"], "wife", ["Ertaga ular evaziga nimani so'raydi?", "А что они завтра попросят взамен?", "And what will they ask for in return tomorrow?"], { o: -5, i: -10 }),
+      O(["Mayli, esdalik bo'lib qolsin", "Ладно, пусть останется на память", "Fine, let us keep it as a souvenir"], "wife", ["Ertaga ular evaziga nimani so'raydi?", "А что они завтра попросят взамен?", "And what will they ask for in return tomorrow?"], { o: -5, i: -10 }, 1),
       O(["Qo'shniga berib yuboring", "Отдайте соседям", "Give it to the neighbours"], "mother", ["Begonaning narsasini-ya?", "Чужую вещь?", "Somebody else's thing?"], { o: -2, i: -4 })] }] },
   { who: ALL, steps: [
     { who: "son", say: ["Senatda sizdan nimani so'rashdi?", "О чём вас спрашивали в Сенате?", "What did they ask you in the Senate?"], opts: [
