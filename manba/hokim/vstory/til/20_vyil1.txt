@@ -366,7 +366,7 @@ Dekabr. Pensiya va nafaqalarni indeksatsiya qilish masalasi.
 December. The indexation of pensions and benefits.
 
 Inflyatsiya {infl_t} foiz atrofida. Pensiyalarni kamida shuncha oshirmasak, pensionerlar real daromadni yo'qotadi. Bu Pensiya jamg'armasiga transfertni oshiradi.
-Инфляция около {infl_t} процента. Если не поднять пенсии хотя бы на столько же, реальный доход пенсионеров упадёт. А трансферт Пенсионному фонду вырастет.
+Инфляция около {infl_t}%. Если не поднять пенсии хотя бы на столько же, реальный доход пенсионеров упадёт. А трансферт Пенсионному фонду вырастет.
 Inflation is about {infl_t} per cent. If pensions don't rise by at least that much, pensioners lose real income. It will mean a larger transfer to the Pension Fund.
 
 Inflyatsiyaga teng: 7 foiz

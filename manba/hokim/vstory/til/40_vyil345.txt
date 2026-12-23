@@ -8,7 +8,7 @@ Fevral. Davlat qarzi departamentining yillik tahlili.
 February. The public debt department's yearly analysis.
 
 Davlat qarzi YaIMning {qarz_t} foizi. O'zi past ko'rinadi. Lekin qarzni qaytarish va foizlarga ketadigan pul daromadning beshdan biridan oshdi. Har besh so'm soliqdan bittasi o'tgan yillar qarziga ketyapti.
-Государственный долг — {qarz_t} процента ВВП. Само по себе это немного. Но возврат долга и проценты уже забирают больше пятой части доходов. Из каждых пяти сумов налогов один уходит на долги прошлых лет.
+Государственный долг — {qarz_t}% ВВП. Само по себе это немного. Но возврат долга и проценты уже забирают больше пятой части доходов. Из каждых пяти сумов налогов один уходит на долги прошлых лет.
 Public debt is {qarz_t} per cent of GDP. That looks low. But repayments and interest now take more than a fifth of revenue. One soum in every five of tax goes on the debts of past years.
 
 Agar shunday ketsa, yangi maosh oshirishlarga joy qolmaydi.
@@ -90,7 +90,7 @@ May. Xalqaro reyting agentligining tahlilchilari vazirlikda.
 May. Analysts from an international rating agency are at the ministry.
 
 Hozirgi reyting {reyting}. Qarz/YaIM {qarz_t} foiz, taqchillik {taqchil_t} foiz. Bizni uchta narsa qiziqtiradi: davlat korxonalarining qarzi, budjetning shaffofligi va islohotlar davom etadimi?
-Нынешний рейтинг {reyting}. Долг к ВВП {qarz_t} процента, дефицит {taqchil_t} процента. Нас интересуют три вещи: долги госкомпаний, прозрачность бюджета и то, продолжатся ли реформы.
+Нынешний рейтинг {reyting}. Долг к ВВП {qarz_t}%, дефицит {taqchil_t}%. Нас интересуют три вещи: долги госкомпаний, прозрачность бюджета и то, продолжатся ли реформы.
 The current rating is {reyting}. Debt is {qarz_t} per cent of GDP, the deficit {taqchil_t} per cent. Three things interest us: the debts of state companies, the transparency of the budget, and whether reforms will continue.
 
 {ochiqlik_bor:Davlat korxonalari bo'yicha choraklik hisobotlaringizni o'qidik. Bu yaxshi signal.|}
@@ -568,7 +568,7 @@ Iyun. Kollegiyada besh yillik islohotlar hisobotini tayyorlash.
 June. The board is preparing a report on five years of reform.
 
 Besh yilda nima qoldi? Qarz {qarz_t} foiz, reyting {reyting}. {ochiqlik_bor:Budjet ochiq, choraklik hisobotlar odatga aylandi.|Budjet hujjatlari hali ham yopiq.}
-Что осталось после пяти лет? Долг {qarz_t} процента, рейтинг {reyting}. {ochiqlik_bor:Бюджет открыт, квартальные отчёты вошли в привычку.|Бюджетные документы всё ещё закрыты.}
+Что осталось после пяти лет? Долг {qarz_t}%, рейтинг {reyting}. {ochiqlik_bor:Бюджет открыт, квартальные отчёты вошли в привычку.|Бюджетные документы всё ещё закрыты.}
 What is left after five years? Debt at {qarz_t} per cent, a rating of {reyting}. {ochiqlik_bor:The budget is open and quarterly reports have become a habit.|The budget documents are still closed.}
 
 Siz ketganingizdan keyin ham ishlaydigan narsa — qoidalar. Odamlar o'zgaradi.

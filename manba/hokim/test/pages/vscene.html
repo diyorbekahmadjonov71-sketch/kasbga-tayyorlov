@@ -2,4 +2,4 @@
 <body style="margin:0"><script src="vazir.js"></script><script>
 const q=new URLSearchParams(location.hash.slice(1));
 window.addEventListener("error",e=>console.error("ERR",e.message));
-VazirGame.start(document.body,{scene:q.get("scene"),m:+(q.get("m")||0),ayol:q.get("ayol")==="1",fast:q.get("fast")==="1",keep:true,onExit:()=>{}}).then(()=>{window.READY=1})</script></body></html>
+VazirGame.start(document.body,{scene:q.get("scene"),m:+(q.get("m")||0),ayol:q.get("ayol")==="1",fast:q.get("fast")==="1",lang:q.get("lang")||undefined,keep:true,onExit:()=>{}}).then(()=>{window.READY=1})</script></body></html>

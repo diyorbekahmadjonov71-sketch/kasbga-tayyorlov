@@ -30,6 +30,7 @@ export const REGIONS = {
 const geo = (lon, lat) => [(lon - 65) * 7.684, (41.5 - lat) * 10]; // map units: 146 x 100 for lon 55.5–74.5, lat 36.5–46.5
 
 export function createTrip(W, opts = {}){
+  const T = opts.T || (s => s); // the names on the map in the language of the game; the signs of the airport and the houses stay Uzbek
   const { renderer } = W;
   const scene = new THREE.Scene(); scene.background = new THREE.Color("#9fcbe6"); scene.fog = new THREE.Fog("#9fcbe6", 140, 320);
   const camera = new THREE.PerspectiveCamera(40, 1, .1, 600);
@@ -61,9 +62,9 @@ export function createTrip(W, opts = {}){
     for(const k in REGIONS){
       const R = REGIONS[k]; if(k === "toshkent_v") continue; const [a, b] = P([R.lon, R.lat]);
       x.fillStyle = k === "toshkent" ? "#c0392b" : "#1d3a6b"; x.beginPath(); x.arc(a, b, k === "toshkent" ? 13 : 9, 0, 7); x.fill(); x.strokeStyle = "#fff"; x.lineWidth = 3; x.stroke();
-      x.fillStyle = "#1a2a33"; x.font = `700 ${k === "toshkent" ? 34 : 28}px ${FONT}`; x.textAlign = "left"; x.textBaseline = "middle"; x.fillText(fixA(R.city), a + 16, b - 2);
+      x.fillStyle = "#1a2a33"; x.font = `700 ${k === "toshkent" ? 34 : 28}px ${FONT}`; x.textAlign = "left"; x.textBaseline = "middle"; x.fillText(T(R.city), a + 16, b - 2);
     }
-    x.fillStyle = "rgba(40,60,70,.55)"; x.font = `800 64px ${FONT}`; x.textAlign = "center"; x.fillText("O" + OK + "ZBEKISTON", ...P([64.8, 42.3]));
+    x.fillStyle = "rgba(40,60,70,.55)"; x.font = `800 64px ${FONT}`; x.textAlign = "center"; x.fillText(T("O" + OK + "ZBEKISTON"), ...P([64.8, 42.3]));
   });
   const world = new THREE.Group(); scene.add(world);
   const mapM = new THREE.Mesh(new THREE.PlaneGeometry(146, 100), new THREE.MeshStandardMaterial({ map: mapTex, roughness: 1 })); mapM.rotation.x = -Math.PI / 2; world.add(mapM);

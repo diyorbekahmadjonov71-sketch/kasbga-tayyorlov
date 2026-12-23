@@ -43,7 +43,7 @@ function marked(src, tb, fix) {
     const k = /^\s*===\s*(\w+)/.exec(ln); if (k) knot = k[1]; const c = ln.search(/(^|\s)\/\/(?!\/)/); if (c === 0) return ln;
     for (const p of texts(ln).sort((a, b) => b.from - a.from)) {
       const tr = tb.get(p.text); if (!tr) { miss.push(knot + ": " + p.text); continue; } used.add(p.text);
-      const id = hash(p.text), v = vars(p.text, ...tr); if (T[id] && T[id][0] !== fix(p.text)) throw new Error("ikki matn bitta kalitda: " + p.text); T[id] = [p.text, ...tr].map(fix);
+      const id = hash(p.text), v = vars(p.text, ...tr); if (T[id] && T[id][0] !== fix(p.text, 0)) throw new Error("ikki matn bitta kalitda: " + p.text); T[id] = [p.text, ...tr].map((x, i) => fix(x, i));
       if (p.kind === "title" && v.length) throw new Error("sarlavhada o'zgaruvchi bo'lmaydi: " + p.text);
       ln = ln.slice(0, p.from) + "§" + id + v.map((x) => `¦${x}={${x}}`).join("") + ln.slice(p.to);
     } return ln;

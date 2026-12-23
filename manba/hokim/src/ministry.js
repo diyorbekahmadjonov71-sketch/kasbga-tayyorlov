@@ -12,7 +12,10 @@ function canvasTex(w, h, draw){
   return t;
 }
 const rr = (x, X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
-const fmt1 = v => (Math.round(v * 10) / 10).toLocaleString("ru-RU");
+// the words and numbers on the screens come in the language of the game (opts.T, opts.f1, opts.fmt); the signs on the walls are Uzbek, as in the real building
+let T = (s, ...v) => s.replace(/\{(\d)\}/g, (m, i) => v[i]), fmt1 = v => (Math.round(v * 10) / 10).toLocaleString("ru-RU"), fmt0 = v => Math.round(v).toLocaleString("ru-RU");
+/** a line of text made smaller until it fits */
+const fitText = (x, t, X, Y, max, wt, fs) => { x.font = `${wt} ${fs}px ${FONT}`; while(x.measureText(t).width > max && fs > 14){ fs--; x.font = `${wt} ${fs}px ${FONT}`; } x.fillText(t, X, Y); };
 
 // x -22..22, z -10..10; the corridor runs along x between z = -1.6 and 1.6
 const ZC = 1.6, ZE = 10, XE = 22;
@@ -36,6 +39,7 @@ ROOMS.qabulxona.mx = -15.6; ROOMS.qabulxona.mz = -5.0;
 ROOMS.lift.mx = -17.2; ROOMS.lift.mz = 4.4;
 
 export function createMinistry(W, opts = {}){
+  if(opts.T) T = opts.T; if(opts.f1) fmt1 = opts.f1; if(opts.fmt) fmt0 = opts.fmt;
   const { renderer } = W;
   const scene = new THREE.Scene(); scene.background = new THREE.Color("#1a2230");
   const camera = new THREE.PerspectiveCamera(38, 1, .1, 140);
@@ -465,35 +469,35 @@ export function createMinistry(W, opts = {}){
       const s = screens[id], x = s.x, w = 1280, h = 720;
       if(opts.paint && opts.paint(id, x, w, h, D)){ s.tex.needsUpdate = true; continue; }
       if(id === "gazna"){
-        head(x, w, "TO'LOVLAR NAVBATI".replace("'", "ʻ"), `G'azna qoldig'i: ${fmt1(D.gazna)} trln`.replace("'", "ʻ"), D.gazna < 5 ? "#a32b2b" : "#1f5f8b");
-        PAY.slice(0, 7).forEach((p, i) => { const y = 140 + i * 78; x.fillStyle = i % 2 ? "#152233" : "#111b29"; x.fillRect(30, y - 30, w - 60, 70); x.fillStyle = "#e6eef6"; x.font = `600 30px ${FONT}`; x.fillText(p.replace(/'/g, "ʻ"), 50, y + 5); const st = (i + Math.floor(t / 2)) % 5; x.fillStyle = st === 0 ? "#e0952a" : st === 4 && D.gazna < 5 ? "#e74c3c" : "#2ecc71"; x.textAlign = "right"; x.fillText(st === 0 ? "kutilmoqda" : st === 4 && D.gazna < 5 ? "to'xtatildi".replace("'", "ʼ") : "o'tkazildi".replace("'", "ʻ"), w - 50, y + 5); x.fillStyle = "#9fb3c8"; x.fillText(fmt1(.2 + r() * 2.4) + " trln", w - 290, y + 5); x.textAlign = "left"; });
+        head(x, w, T("TO'LOVLAR NAVBATI"), T("G'azna qoldig'i: {0} trln", fmt1(D.gazna)), D.gazna < 5 ? "#a32b2b" : "#1f5f8b");
+        PAY.slice(0, 7).forEach((p, i) => { const y = 140 + i * 78; x.fillStyle = i % 2 ? "#152233" : "#111b29"; x.fillRect(30, y - 30, w - 60, 70); x.fillStyle = "#e6eef6"; fitText(x, T(p), 50, y + 5, w - 480, 600, 30); x.font = `600 30px ${FONT}`; const st = (i + Math.floor(t / 2)) % 5; x.fillStyle = st === 0 ? "#e0952a" : st === 4 && D.gazna < 5 ? "#e74c3c" : "#2ecc71"; x.textAlign = "right"; x.fillText(T(st === 0 ? "kutilmoqda" : st === 4 && D.gazna < 5 ? "to'xtatildi" : "o'tkazildi"), w - 50, y + 5); x.fillStyle = "#9fb3c8"; x.fillText(T("{0} trln", fmt1(.2 + r() * 2.4)), w - 290, y + 5); x.textAlign = "left"; });
       } else if(id === "qarz"){
-        head(x, w, "DAVLAT QARZI · BOZOR", `${D.oy} ${D.yil}`);
-        const rows = [["Qarz / YaIM", fmt1(D.qarzYaim) + "%", D.qarzYaim > 35 ? "#e74c3c" : "#2ecc71"], ["Evrobond, $ (10 yil)", fmt1(D.yUSD + (r() - .5) * .06) + "%", "#e6eef6"], ["Evrobond, so'm (3 yil)".replace("'", "ʻ"), fmt1(D.yUZS + (r() - .5) * .08) + "%", "#e6eef6"], ["USD / UZS", Math.round(D.usd + (r() - .5) * 20).toLocaleString("ru-RU"), "#e6eef6"], ["Reyting (S&P / Fitch)", D.rey || "BB / BB", "#f1c40f"]];
-        rows.forEach(([a, b, c], i) => { const y = 170 + i * 104; x.fillStyle = "#9fb3c8"; x.font = `600 36px ${FONT}`; x.fillText(a, 60, y); x.fillStyle = c; x.font = `800 54px ${FONT}`; x.textAlign = "right"; x.fillText(b, w - 60, y); x.textAlign = "left"; x.fillStyle = "#1d2b3c"; x.fillRect(60, y + 36, w - 120, 2); });
+        head(x, w, T("DAVLAT QARZI · BOZOR"), `${D.oy} ${D.yil}`);
+        const rows = [["Qarz / YaIM", fmt1(D.qarzYaim) + "%", D.qarzYaim > 35 ? "#e74c3c" : "#2ecc71"], ["Evrobond, $ (10 yil)", fmt1(D.yUSD + (r() - .5) * .06) + "%", "#e6eef6"], ["Evrobond, so'm (3 yil)", fmt1(D.yUZS + (r() - .5) * .08) + "%", "#e6eef6"], ["USD / UZS", fmt0(D.usd + (r() - .5) * 20), "#e6eef6"], ["Reyting (S&P / Fitch)", D.rey || "BB / BB", "#f1c40f"]];
+        rows.forEach(([a, b, c], i) => { const y = 170 + i * 104; x.fillStyle = "#9fb3c8"; x.font = `600 36px ${FONT}`; x.fillText(T(a), 60, y); x.fillStyle = c; x.font = `800 54px ${FONT}`; x.textAlign = "right"; x.fillText(b, w - 60, y); x.textAlign = "left"; x.fillStyle = "#1d2b3c"; x.fillRect(60, y + 36, w - 120, 2); });
       } else if(id === "ochiq"){
-        head(x, w, "TASHABBUSLI BUDJET", "openbudget.uz", "#1f7a4d");
+        head(x, w, T("TASHABBUSLI BUDJET"), "openbudget.uz", "#1f7a4d");
         const reg = ["Toshkent sh.", "Samarqand", "Farg'ona", "Andijon", "Namangan", "Qashqadaryo", "Surxondaryo", "Buxoro", "Xorazm", "Navoiy", "Jizzax", "Sirdaryo", "Toshkent v.", "Qoraqalpog'iston"];
-        reg.forEach((g, i) => { const y = 135 + i * 41, v = (.3 + rng(i + 3)() * .7) * (D.ovoz || .6); x.fillStyle = "#cfe0f0"; x.font = `600 26px ${FONT}`; x.fillText(g.replace("'", "ʻ"), 50, y + 6); x.fillStyle = "#1d2b3c"; x.fillRect(330, y - 10, 820, 24); x.fillStyle = "#2ecc71"; x.fillRect(330, y - 10, 820 * v, 24); });
+        reg.forEach((g, i) => { const y = 135 + i * 41, v = (.3 + rng(i + 3)() * .7) * (D.ovoz || .6); x.fillStyle = "#cfe0f0"; x.font = `600 26px ${FONT}`; x.fillText(T(g), 50, y + 6); x.fillStyle = "#1d2b3c"; x.fillRect(330, y - 10, 820, 24); x.fillStyle = "#2ecc71"; x.fillRect(330, y - 10, 820 * v, 24); });
       } else if(id === "kollegiya"){
         const sl = D.slide;
         x.fillStyle = "#f4f6f9"; x.fillRect(0, 0, w, h); x.fillStyle = "#18324a"; x.fillRect(0, 0, w, 120); x.fillStyle = "#d9b25c"; x.fillRect(0, 120, w, 8);
-        x.fillStyle = "#fff"; x.font = `800 48px ${FONT}`; x.textBaseline = "middle"; x.textAlign = "left"; x.fillText(sl ? sl.title : "KOLLEGIYA YIG'ILISHI".replace("'", "ʻ"), 50, 62);
+        x.fillStyle = "#fff"; x.font = `800 48px ${FONT}`; x.textBaseline = "middle"; x.textAlign = "left"; x.fillText(sl ? sl.title : T("KOLLEGIYA YIG'ILISHI"), 50, 62);
         const bars = sl ? sl.bars : [["Daromad (reja)", D.daromad[0], Math.max(1, D.daromad[0], D.daromad[1])], ["Daromad (amalda)", D.daromad[1], Math.max(1, D.daromad[0], D.daromad[1])], ["Xarajat (reja)", D.xarajat[0], Math.max(1, D.xarajat[0], D.xarajat[1])], ["Xarajat (amalda)", D.xarajat[1], Math.max(1, D.xarajat[0], D.xarajat[1])]];
-        bars.forEach(([a, v, m], i) => { const y = 200 + i * 120; x.fillStyle = "#33465a"; x.font = `700 34px ${FONT}`; x.fillText(a, 50, y); x.fillStyle = "#dde3ea"; x.fillRect(50, y + 26, 1000, 40); x.fillStyle = i % 2 ? "#e0952a" : "#2f6fb0"; x.fillRect(50, y + 26, 1000 * Math.max(0, Math.min(1, v / m)), 40); x.fillStyle = "#18324a"; x.textAlign = "right"; x.fillText(fmt1(v) + " trln", w - 40, y + 46); x.textAlign = "left"; });
+        bars.forEach(([a, v, m], i) => { const y = 200 + i * 120; x.fillStyle = "#33465a"; x.font = `700 34px ${FONT}`; x.fillText(T(a), 50, y); x.fillStyle = "#dde3ea"; x.fillRect(50, y + 26, 1000, 40); x.fillStyle = i % 2 ? "#e0952a" : "#2f6fb0"; x.fillRect(50, y + 26, 1000 * Math.max(0, Math.min(1, v / m)), 40); x.fillStyle = "#18324a"; x.textAlign = "right"; x.fillText(T("{0} trln", fmt1(v)), w - 40, y + 46); x.textAlign = "left"; });
       } else if(id === "budjet"){
         x.fillStyle = "#fbfbf8"; x.fillRect(0, 0, w, h); x.strokeStyle = "#9aa3ad"; x.lineWidth = 10; x.strokeRect(5, 5, w - 10, h - 10);
-        x.fillStyle = "#1d3a6b"; x.font = `800 52px ${FONT}`; x.textBaseline = "middle"; x.textAlign = "left"; x.fillText(`${D.yil + 1}-YIL BUDJETI LOYIHASI`, 50, 90);
-        x.fillStyle = "#a32b2b"; x.font = `700 40px ${FONT}`; x.fillText("Oliy Majlisga: 15-oktyabrgacha", 50, 170);
+        x.fillStyle = "#1d3a6b"; x.font = `800 52px ${FONT}`; x.textBaseline = "middle"; x.textAlign = "left"; x.fillText(T("{0}-YIL BUDJETI LOYIHASI", D.yil + 1), 50, 90);
+        x.fillStyle = "#a32b2b"; x.font = `700 40px ${FONT}`; x.fillText(T("Oliy Majlisga: 15-oktyabrgacha"), 50, 170);
         x.fillStyle = "#dde3ea"; x.fillRect(50, 240, 1100, 60); x.fillStyle = D.tayyor >= 100 ? "#2ecc71" : "#2f6fb0"; x.fillRect(50, 240, 1100 * Math.min(1, D.tayyor / 100), 60);
-        x.fillStyle = "#18324a"; x.font = `800 40px ${FONT}`; x.fillText(`Tayyorlik: ${Math.round(D.tayyor)}%`, 50, 350);
-        ["Vazirliklar so'rovlari", "Daromadlar prognozi", "Qarz limiti", "Budjetnoma matni"].forEach((s, i) => { const done = D.tayyor >= (i + 1) * 25; x.fillStyle = done ? "#1f7a4d" : "#5b6573"; x.font = `600 34px ${FONT}`; x.fillText((done ? "✓ " : "○ ") + s.replace("'", "ʻ"), 70, 430 + i * 62); });
+        x.fillStyle = "#18324a"; x.font = `800 40px ${FONT}`; x.fillText(T("Tayyorlik: {0}%", Math.round(D.tayyor)), 50, 350);
+        ["Vazirliklar so'rovlari", "Daromadlar prognozi", "Qarz limiti", "Budjetnoma matni"].forEach((s, i) => { const done = D.tayyor >= (i + 1) * 25; x.fillStyle = done ? "#1f7a4d" : "#5b6573"; x.font = `600 34px ${FONT}`; x.fillText((done ? "✓ " : "○ ") + T(s), 70, 430 + i * 62); });
       } else if(id === "soliq"){
         x.fillStyle = "#fbfbf8"; x.fillRect(0, 0, w, h); x.strokeStyle = "#9aa3ad"; x.lineWidth = 10; x.strokeRect(5, 5, w - 10, h - 10);
-        x.fillStyle = "#1d3a6b"; x.font = `800 46px ${FONT}`; x.textBaseline = "middle"; x.textAlign = "left"; x.fillText("Daromadlar tarkibi", 50, 80);
-        const T = [["QQS", 34, "#2f6fb0"], ["Foyda solig'i", 18, "#e0952a"], ["Jismoniy shaxslar", 14, "#1f7a4d"], ["Yer qa'ri", 16, "#8e5ea2"], ["Aksiz", 9, "#c0392b"], ["Boshqa", 9, "#7f8c8d"]];
-        let a0 = -Math.PI / 2; T.forEach(([n, v, c]) => { const a1 = a0 + v / 100 * Math.PI * 2; x.fillStyle = c; x.beginPath(); x.moveTo(330, 400); x.arc(330, 400, 230, a0, a1); x.fill(); a0 = a1; });
-        T.forEach(([n, v, c], i) => { x.fillStyle = c; x.fillRect(640, 200 + i * 70, 36, 36); x.fillStyle = "#18324a"; x.font = `600 34px ${FONT}`; x.fillText(`${n.replace(/'/g, "ʻ")} — ${v}%`, 700, 220 + i * 70); });
+        x.fillStyle = "#1d3a6b"; x.font = `800 46px ${FONT}`; x.textBaseline = "middle"; x.textAlign = "left"; x.fillText(T("Daromadlar tarkibi"), 50, 80);
+        const PT = [["QQS", 34, "#2f6fb0"], ["Foyda solig'i", 18, "#e0952a"], ["Jismoniy shaxslar", 14, "#1f7a4d"], ["Yer qa'ri", 16, "#8e5ea2"], ["Aksiz", 9, "#c0392b"], ["Boshqa", 9, "#7f8c8d"]];
+        let a0 = -Math.PI / 2; PT.forEach(([n, v, c]) => { const a1 = a0 + v / 100 * Math.PI * 2; x.fillStyle = c; x.beginPath(); x.moveTo(330, 400); x.arc(330, 400, 230, a0, a1); x.fill(); a0 = a1; });
+        PT.forEach(([n, v, c], i) => { x.fillStyle = c; x.fillRect(640, 200 + i * 70, 36, 36); x.fillStyle = "#18324a"; x.font = `600 34px ${FONT}`; x.fillText(`${T(n)} — ${v}%`, 700, 220 + i * 70); });
       }
       s.tex.needsUpdate = true;
     }

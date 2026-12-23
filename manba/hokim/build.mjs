@@ -14,16 +14,19 @@ fs.rmSync("build/src", { recursive: true, force: true }); fs.mkdirSync("build/sr
 const OK = "ʻ", TUT = "ʼ";
 for(const f of fs.readdirSync("src")){
   let s = fs.readFileSync("src/" + f, "utf8");
-  if(["data.js", "game.js", "office.js", "hot.js", "vdata.js", "vgame.js", "ministry.js", "trip.js", "checkpoint.js", "cdata.js", "cgame.js"].includes(f)){
+  if(["data.js", "game.js", "office.js", "hot.js", "vdata.js", "vgame.js", "vtil.js", "ministry.js", "trip.js", "checkpoint.js", "cdata.js", "cgame.js"].includes(f)){
     s = s.replace(/([oOgG])'(?=[A-Za-z])/g, "$1" + OK).replace(/([A-Za-z])'(?=[A-Za-z])/g, "$1" + TUT).replace(/([gG])'(?=[\s,.;:!?»"\)\]])/g, "$1" + OK);
   }
+  if(f === "vtil.js") s = s.replace(/([gG])'(?=\|)/g, "$1" + OK); // end of an Uzbek word before the next language
   if(f === "world.js") s = s.replace(/BOG'ISTON/g, "BOG" + OK + "ISTON").replace(/G'ISHT/g, "G" + OK + "ISHT").replace(/BOG'CHA/g, "BOG" + OK + "CHA").replace(/name: "([^"]*)"/g, (m, t) => 'name: "' + t.replace(/([oOgG])'(?=[A-Za-z])/g, "$1" + OK).replace(/([A-Za-z])'(?=[A-Za-z])/g, "$1" + TUT) + '"');
-  s = s.replace("../build/story.json", "../story.json").replace("../build/vstory.json", "../vstory.json").replace("../build/vcast.json", "../vcast.json").replace("../build/cstory.json", "../cstory.json").replace("../build/ccast.json", "../ccast.json");
+  s = s.replace("../build/story.json", "../story.json").replace("../build/vstory.json", "../vstory.json").replace("../build/vcast.json", "../vcast.json").replace("../build/vstorytil.json", "../vstorytil.json").replace("../build/cstory.json", "../cstory.json").replace("../build/ccast.json", "../ccast.json");
   if(f === "kit.js") s = s.replace(/require\("\.\.\/assets\/([\w-]+)\.glb"\)/g, 'require("../glb/$1.glb")').replace(/from "\.\.\/assets\//g, 'from "../../assets/');
   fs.writeFileSync("build/src/" + f, s);
 }
 await esbuild.build({ entryPoints: ["build/src/game.js"], bundle: true, minify: true, outfile: "dist/hokim.js", format: "iife", loader: { ".glb": "base64", ".png": "dataurl", ".css": "text", ".json": "text" }, logLevel: "warning", nodePaths: ["node_modules"], legalComments: "none", target: "es2020" });
-await esbuild.build({ entryPoints: ["build/src/vgame.js"], bundle: true, minify: true, outfile: "dist/vazir.js", format: "iife", loader: { ".glb": "base64", ".png": "dataurl", ".css": "text", ".json": "text" }, logLevel: "warning", nodePaths: ["node_modules"], legalComments: "none", target: "es2020" });
+// the minister's game never loads the town models of kit.js (loadModels): they are left out, the file is twice as small
+const bezModel = { name: "bez-model", setup(b){ b.onLoad({ filter: /\.glb$/ }, () => ({ contents: "", loader: "base64" })); b.onLoad({ filter: /colormap[\w-]*\.png$/ }, () => ({ contents: "", loader: "dataurl" })); } };
+await esbuild.build({ entryPoints: ["build/src/vgame.js"], bundle: true, plugins: [bezModel], minify: true, charset: "utf8", outfile: "dist/vazir.js", format: "iife", loader: { ".glb": "base64", ".png": "dataurl", ".css": "text", ".json": "text" }, logLevel: "warning", nodePaths: ["node_modules"], legalComments: "none", target: "es2020" });
 await esbuild.build({ entryPoints: ["build/src/cgame.js"], bundle: true, minify: true, outfile: "dist/chegara.js", format: "iife", loader: { ".glb": "base64", ".png": "dataurl", ".css": "text", ".json": "text" }, logLevel: "warning", nodePaths: ["node_modules"], legalComments: "none", target: "es2020" });
 console.log("dist/vazir.js", (fs.statSync("dist/vazir.js").size / 1024).toFixed(0), "KB");
 const sz = fs.statSync("dist/hokim.js").size;

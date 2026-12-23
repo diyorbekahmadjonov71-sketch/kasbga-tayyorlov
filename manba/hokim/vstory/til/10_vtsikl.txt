@@ -8,7 +8,7 @@ Yanvar. Kollegiya zalida o'tgan yil yakunlari.
 January. The results of the past year are being reviewed in the board room.
 
 O'tgan yil umumiy taqchillik YaIMga nisbatan {otgan_t} foiz bo'ldi, davlat qarzi {otgan_qarz} foiz. Reyting: {reyting}.
-В прошлом году общий дефицит составил {otgan_t} процента ВВП, государственный долг — {otgan_qarz} процента. Рейтинг: {reyting}.
+В прошлом году общий дефицит составил {otgan_t}% ВВП, государственный долг — {otgan_qarz}%. Рейтинг: {reyting}.
 Last year the overall deficit was {otgan_t} per cent of GDP and public debt {otgan_qarz} per cent. The rating: {reyting}.
 
 {taqchil > 3.05:Hisob palatasi chegaradan chiqqanimizni yozadi. Bu yil xarajatni ushlamasak, savol rahbariyatdan keladi.|Chegara ichida qoldik. Endi asosiy savol: bu yil qayerdan tejaymiz va qayerga sarflaymiz?}
@@ -53,7 +53,7 @@ Aprel. Xalqaro bozorda «oyna» ochildi: investorlar rivojlanayotgan bozorlarga 
 April. A “window” has opened on the international market: investors are putting money into emerging markets.
 
 Ikki yo'l bor. Dollarda 10 yillik Evrobond: taxminan {yusd_t} foiz. Yoki so'mda 3 yillik xalqaro obligatsiya: taxminan {yuzs_t} foiz. Limitdan {limit_qoldi} trln qoldi.
-Есть два пути. Десятилетние евробонды в долларах: примерно под {yusd_t} процента. Или трёхлетние международные облигации в сумах: примерно под {yuzs_t} процента. Из лимита осталось {limit_qoldi} трлн.
+Есть два пути. Десятилетние евробонды в долларах: примерно под {yusd_t}%. Или трёхлетние международные облигации в сумах: примерно под {yuzs_t}%. Из лимита осталось {limit_qoldi} трлн.
 There are two ways. Ten-year Eurobonds in dollars at about {yusd_t} per cent. Or three-year international bonds in soums at about {yuzs_t} per cent. We have {limit_qoldi} trillion of the limit left.
 
 Dollar arzonroq ko'rinadi, lekin kurs xavfi bizda qoladi. So'mdagi qarz qimmat, ammo kurs tushsa qarz oshmaydi.
@@ -275,7 +275,7 @@ Hamma ilovalar tayyor. Bugun kechqurun Vazirlar Mahkamasiga yuboramiz.
 All the annexes are ready. We're sending it to the Cabinet of Ministers this evening.
 
 Loyiha {tayyor_p} foiz tayyor. Ilovalar, budjetnoma, qarz limitlari — hali ishlash kerak.
-Проект готов на {tayyor_p} процентов. Приложения, бюджетное послание, лимиты долга — ещё нужно работать.
+Проект готов на {tayyor_p}%. Приложения, бюджетное послание, лимиты долга — ещё нужно работать.
 The draft is {tayyor_p} per cent ready. The annexes, the budget statement, the debt limits: there's still work to do.
 
 Bugun tun bo'yi butun jamoa bilan ishlaymiz

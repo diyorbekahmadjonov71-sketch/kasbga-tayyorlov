@@ -80,7 +80,7 @@ The agency noted fiscal discipline, budget transparency and continuing reform. B
 “Accounts Chamber: last year's fiscal deficit broke the legal limit”
 
 Hisob palatasi budjet ijrosi bo'yicha xulosasida taqchillik YaIMning {otgan_t} foiziga yetganini va asosiy sabab yil oxiridagi xarajatlar bo'lganini qayd etdi.
-В заключении об исполнении бюджета Счётная палата отметила, что дефицит достиг {otgan_t} процента ВВП, а главной причиной стали расходы конца года.
+В заключении об исполнении бюджета Счётная палата отметила, что дефицит достиг {otgan_t}% ВВП, а главной причиной стали расходы конца года.
 In its report on the budget the Accounts Chamber noted that the deficit reached {otgan_t} per cent of GDP, mainly because of year-end spending.
 
 # n_yaxshi_yil
@@ -131,5 +131,5 @@ Dekabr oxiri. Besh yillik vazirlik tugadi. Kabinetdagi stolda oxirgi kollegiya b
 The end of December. Five years at the ministry are over. The minutes of the last board meeting lie on the desk.
 
 Besh yil oldin g'aznada 22 trln bor edi. Bugun {gazna_t} trln. Qarz {qarz_t} foiz, reyting {reyting}. Siz bilan ishlagan xodimlar zalda kutmoqda.
-Пять лет назад в казне было 22 трлн. Сегодня {gazna_t} трлн. Долг {qarz_t} процента, рейтинг {reyting}. В зале вас ждут сотрудники, которые с вами работали.
+Пять лет назад в казне было 22 трлн. Сегодня {gazna_t} трлн. Долг {qarz_t}%, рейтинг {reyting}. В зале вас ждут сотрудники, которые с вами работали.
 Five years ago the treasury held 22 trillion. Today it holds {gazna_t} trillion. Debt is {qarz_t} per cent, the rating {reyting}. The people who worked with you are waiting in the hall.

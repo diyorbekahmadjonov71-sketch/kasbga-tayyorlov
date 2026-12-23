@@ -45,6 +45,7 @@ export const DOC_KIND = {
 
 export function createOffice(W, opts = {}){
   const { renderer } = W;
+  const T = opts.T || (s => s); // the language of the game: papers and the TV; the name plate and the channel stay Uzbek
   const ME = opts.me || "hokim", AIDE = opts.aide || "nodira", PLATE = opts.plate || "TUMAN HOKIMI", CH = opts.channel || "BOG'ISTON 24";
   const LIVE = !!W.camFor;
   const scene = new THREE.Scene();
@@ -260,7 +261,7 @@ export function createOffice(W, opts = {}){
     const x = docTex.userData.x, w = 1240, h = 886;
     x.fillStyle = "#fbf8f1"; x.fillRect(0, 0, w, h);
     x.fillStyle = "rgba(0,0,0,.05)"; x.fillRect(0, h - 10, w, 10);
-    const [kname, kc] = DOC_KIND[d.kind] || DOC_KIND.masala;
+    const [kn0, kc] = DOC_KIND[d.kind] || DOC_KIND.masala, kname = T(kn0);
     x.fillStyle = "#6b6b6b"; x.font = `600 24px ${FONT}`; x.textAlign = "center"; x.textBaseline = "alphabetic";
     x.fillText("O'ZBEKISTON RESPUBLIKASI · BOG'ISTON TUMANI HOKIMLIGI".replace(/'/g, "ʻ"), w / 2, 58);
     x.fillStyle = kc; x.fillRect(70, 78, w - 140, 4);
@@ -279,7 +280,7 @@ export function createOffice(W, opts = {}){
     x.fillStyle = "#777"; x.font = `500 24px ${FONT}`; x.fillText(d.foot || "", 70, h - 52);
     // stamp
     x.save(); x.translate(w - 210, h - 140); x.rotate(-.2); x.globalAlpha = .55; x.strokeStyle = kc; x.lineWidth = 7; x.beginPath(); x.arc(0, 0, 92, 0, 7); x.stroke(); x.lineWidth = 3; x.beginPath(); x.arc(0, 0, 76, 0, 7); x.stroke();
-    x.fillStyle = kc; let sf = 28; x.font = `800 ${sf}px ${FONT}`; while(x.measureText(d.stamp || "IJRO UCHUN").width > 140 && sf > 14){ sf--; x.font = `800 ${sf}px ${FONT}`; } x.textAlign = "center"; x.fillText(d.stamp || "IJRO UCHUN", 0, 10); x.restore();
+    x.fillStyle = kc; let sf = 28; x.font = `800 ${sf}px ${FONT}`; while(x.measureText(d.stamp || T("IJRO UCHUN")).width > 140 && sf > 14){ sf--; x.font = `800 ${sf}px ${FONT}`; } x.textAlign = "center"; x.fillText(d.stamp || T("IJRO UCHUN"), 0, 10); x.restore();
     docTex.needsUpdate = true;
   }
   function roundRect(x, a, b, w, h, r){ x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
@@ -337,7 +338,7 @@ export function createOffice(W, opts = {}){
   function drawTvCap(label, live = true){
     const x = tvCapTex.userData.x; x.fillStyle = "#0b0f14"; x.fillRect(0, 0, 1024, 72);
     x.textBaseline = "middle"; x.textAlign = "left";
-    if(live){ x.fillStyle = "#d92b2b"; roundRect(x, 14, 14, 110, 44, 8); x.fill(); x.fillStyle = "#fff"; x.font = `800 26px ${FONT}`; x.fillText("JONLI", 34, 37); }
+    if(live){ x.fillStyle = "#d92b2b"; roundRect(x, 14, 14, 110, 44, 8); x.fill(); x.fillStyle = "#fff"; x.font = `800 26px ${FONT}`; { const jn = T("JONLI"); let jf = 26; while(x.measureText(jn).width > 98 && jf > 14){ jf--; x.font = `800 ${jf}px ${FONT}`; } x.textAlign = "center"; x.fillText(jn, 69, 37); x.textAlign = "left"; } }
     x.fillStyle = "#e9eef4"; x.font = `700 30px ${FONT}`; x.fillText(label, live ? 142 : 24, 37);
     x.fillStyle = "#8fa0b3"; x.font = `600 24px ${FONT}`; x.textAlign = "right"; x.fillText(CH.replace("'", "ʻ"), 1004, 37);
     tvCapTex.needsUpdate = true;
@@ -364,7 +365,7 @@ export function createOffice(W, opts = {}){
     if(img){ const im = new Image(); im.onload = () => draw(im); im.src = img; }
     x.fillStyle = "#fff"; x.font = `800 40px ${FONT}`; x.textAlign = "center"; x.fillText(name || "", w / 2, 480);
     x.fillStyle = "#9fb3c8"; x.font = `600 26px ${FONT}`; x.fillText(role || "", w / 2, 522);
-    x.fillStyle = "#2ecc71"; x.beginPath(); x.arc(60, 50, 10, 0, 7); x.fill(); x.fillStyle = "#cfe"; x.font = `700 24px ${FONT}`; x.textAlign = "left"; x.fillText("Video qo'ng'iroq".replace("'", "ʻ").replace("'", "ʻ"), 80, 58);
+    x.fillStyle = "#2ecc71"; x.beginPath(); x.arc(60, 50, 10, 0, 7); x.fill(); x.fillStyle = "#cfe"; x.font = `700 24px ${FONT}`; x.textAlign = "left"; x.fillText(T("Video qo'ng'iroq"), 80, 58);
     callTex.needsUpdate = true; tvMat.map = callTex; tvMat.needsUpdate = true; drawTvCap(name || "", false);
   }
 

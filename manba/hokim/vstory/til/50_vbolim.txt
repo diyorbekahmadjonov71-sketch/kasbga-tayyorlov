@@ -165,7 +165,7 @@ Davlat qarzi departamenti. Ekranda ichki obligatsiyalar auksioni.
 The public debt department. A domestic bond auction is on the screen.
 
 Bugun 3 trln so'mlik obligatsiya auksioni. Banklar {yuzs_t} foizdan yuqori so'rayapti. Agar taklifni qabul qilmasak, auksion bo'sh qoladi.
-Сегодня аукцион облигаций на 3 трлн сумов. Банки просят больше {yuzs_t} процента. Если не примем предложение, аукцион не состоится.
+Сегодня аукцион облигаций на 3 трлн сумов. Банки просят больше {yuzs_t}%. Если не примем предложение, аукцион не состоится.
 Today we're auctioning 3 trillion soums of bonds. The banks want more than {yuzs_t} per cent. If we turn down their bids, the auction fails.
 
 Bozor narxida to'liq hajm
@@ -376,7 +376,7 @@ Soliq-budjet siyosati departamenti. Daromadlar prognozi.
 The fiscal policy department. The revenue forecast.
 
 Choraklik prognozni yangiladik. Daromadlar {gazna < 10:rejadan orqada|reja atrofida}. Inflyatsiya {infl_t} foiz.
-Мы обновили квартальный прогноз. Доходы {gazna < 10:отстают от плана|близки к плану}. Инфляция {infl_t} процента.
+Мы обновили квартальный прогноз. Доходы {gazna < 10:отстают от плана|близки к плану}. Инфляция {infl_t}%.
 We've updated the quarterly forecast. Revenue is {gazna < 10:behind plan|close to plan}. Inflation is {infl_t} per cent.
 
 Hisob kitob bo'yicha, soliq imtiyozlari yiliga o'nlab trillion so'm daromadni «yeydi».
