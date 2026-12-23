@@ -55,13 +55,29 @@ if "patrul" in ALL:
 for PART in [q for q in ("odam", *OWN) if q in ALL]:
     MAN = OWN.get(PART, MAN)
     def quat(q): x, y, z, w = q; return np.array([[1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w)], [2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w)], [2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)]])
-    pk = Pack(); tot = 0; names = None; clips = []
+    from scipy.spatial.transform import Rotation as Ro
+    q_of = lambda m: Ro.from_matrix(m).as_quat()
+    def world(T, Q): # rest frames of all joints
+        R = [None]*24; X = [None]*24
+        for k in range(24): r = quat(Q[k]); R[k], X[k] = (R[pr[k]]@r, X[pr[k]]+R[pr[k]]@T[k]) if pr[k] >= 0 else (r, T[k])
+        return R, X
+    def head(T, Q): # some skeletons come with the head bone lying on its side: it is turned upright like in the others; gives the change
+        h = names.index("Head"); R, X = world(T, Q)
+        if R[h][1, 1] > .7: return None
+        new = REF; C = R[h].T@new; T, Q = T.copy(), Q.copy(); Q[h] = q_of(R[pr[h]].T@new)
+        for c in range(24):
+            if pr[c] == h: at_ = X[h]+np.array([.015, .243, .03]) if names[c] == "head_end" else X[c]; T[c] = new.T@(at_-X[h]); Q[c] = q_of(new.T@(new if names[c] == "head_end" else R[c]))
+        return T, Q, C, h
+    pk = Pack(); tot = 0; names = None; clips = []; REF = None
     from scipy.spatial import cKDTree
     for n, f, clip in MAN:
         j, acc = load(f"{G}/{f}.glb"); N = j["nodes"]; sk = j["skins"][0]; J = sk["joints"]; par = {c: i for i, q in enumerate(N) for c in q.get("children", [])}; nm = [N[i]["name"] for i in J]
         if names is None: names = nm; pr = [nm.index(N[par[i]]["name"]) if par.get(i) in J else -1 for i in J]
         ix = [nm.index(q) for q in names]; at = j["meshes"][0]["primitives"][0]["attributes"]; V = acc(at["POSITION"]).astype(float); wj = acc(at["JOINTS_0"]).astype(int); ww = acc(at["WEIGHTS_0"]).astype(float); ww = ww/ww.max(1, keepdims=True)*1.0; back = {a: b for b, a in enumerate(ix)}; wj = np.vectorize(back.get)(wj)
         T = np.array([N[J[k]].get("translation", [0, 0, 0]) for k in ix])*.01; Q = np.array([N[J[k]].get("rotation", [0, 0, 0, 1]) for k in ix])
+        if REF is None: REF = world(T, Q)[0][names.index("Head")]
+        fx = head(T, Q)
+        if fx: T, Q = fx[0], fx[1]; print("   bosh suyagi to'g'rilandi:", n)
         d = np.load(f"{P}/{n}.npz"); p = d["bp"].astype(float); h = V[:, 1].max()-V[:, 1].min(); s = h/p[:, 1].max(); p = p*s; c = [(V[:, 0].min()+V[:, 0].max())/2, V[:, 1].min(), (V[:, 2].min()+V[:, 2].max())/2]; p = p+c
         t = cKDTree(V); dd, ii = t.query(p, k=6); w = 1/(dd+1e-4)**2; M = np.zeros((len(p), 24)); 
         for a in range(6):
@@ -78,7 +94,11 @@ for PART in [q for q in ("odam", *OWN) if q in ALL]:
                 for m in range(1, len(v)):
                     if v[m]@v[m-1] < 0: v[m] = -v[m]
                 for e in range(4): R[:, k, e] = np.interp(ts, tt, v[:, e])
-            R /= np.linalg.norm(R, axis=2, keepdims=True); x = ch[("Hips", "translation")]; tt, v = acc(x["input"])[:, 0], acc(x["output"])*.01; H = np.stack([np.interp(ts, tt, v[:, e]) for e in range(3)], 1); clips.append((clip, fps, R, H, float(T[0, 1]))); print("  ", clip, "dur", round(dur, 2), "hips from", H[0].round(3), "to", H[-1].round(3), "min", H.min(0).round(2), "max", H.max(0).round(2))
+            R /= np.linalg.norm(R, axis=2, keepdims=True)
+            if fx: # its own clip: the head turns in the new frame, what hangs on it stays still
+                for m in range(nf): R[m, fx[3]] = q_of(quat(R[m, fx[3]])@fx[2])
+                for c in range(24): R[:, c] = Q[c] if pr[c] == fx[3] else R[:, c]
+            x = ch[("Hips", "translation")]; tt, v = acc(x["input"])[:, 0], acc(x["output"])*.01; H = np.stack([np.interp(ts, tt, v[:, e]) for e in range(3)], 1); clips.append((clip, fps, R, H, float(T[0, 1]))); print("  ", clip, "dur", round(dur, 2), "hips from", H[0].round(3), "to", H[-1].round(3), "min", H.min(0).round(2), "max", H.max(0).round(2))
     # cut the clips so that they repeat without a jump
     def dist(R, a, b): return float(np.minimum(((R[a]-R[b])**2).sum(1), ((R[a]+R[b])**2).sum(1)).sum())
     CL = []

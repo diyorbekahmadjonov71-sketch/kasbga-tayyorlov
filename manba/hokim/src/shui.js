@@ -15,6 +15,8 @@ export function createUI(host, { opts = {}, cls = "", extra = "" } = {}) {
     meters(l) { $(".ik-ms").innerHTML = l.map(([k, n, m]) => `<div class="ik-m" data-m="${k}" title="${h_(n)}"><small><span>${h_(m || n)}</span><b></b></small><i><u></u></i></div>`).join(""); }, meter(k, v, d = 0) { const e = $(`[data-m="${k}"]`); if (!e) return; e.querySelector("small b").textContent = Math.round(v); e.querySelector("u").style.width = v + "%"; e.classList.toggle("low", v < 40); if (Math.round(d)) { const q = document.createElement("em"); q.textContent = (d > 0 ? "+" : "−") + Math.abs(Math.round(d)); if (d < 0) q.className = "n"; e.appendChild(q); setTimeout(() => q.remove(), 1950); } },
     goal(a, b = "") { goal.hidden = !a; if (a) { goal.querySelector("span").textContent = t_(a); goal.querySelector("b").textContent = b; } }, clock(b) { goal.querySelector("b").textContent = b; },
     toast(a, b = "", c = "") { const d = document.createElement("div"); d.className = c; d.innerHTML = `<b>${h_(a)}</b>${h_(b)}`; ts.prepend(d); setTimeout(() => d.remove(), 5000); while (ts.children.length > 3) ts.lastChild.remove(); },
+    /** the messages above are taken away */
+    hush() { ts.textContent = ""; },
     say(who, text, sec = 0) { clearTimeout(subT); sub.hidden = !text; if (text) { sub.innerHTML = `<b>${h_(who)}</b>${h_(text)}`; if (sec) subT = setTimeout(() => { sub.hidden = true; }, sec * 1000); } },
     act(label, f, key = "E") { actFn = f; actKey = label; act.hidden = !label; if (label) act.textContent = t_(label) + (touch || !key ? "" : ` (${key})`); }, get acting() { return actFn; },
     /** a question with answers; gives back the number of the chosen one */

@@ -8,11 +8,11 @@ mat3x4 sk(float r){ mat3x4 m=bn(aJ.x,r)*aW.x; if(aW.y>.01) m+=bn(aJ.y,r)*aW.y; i
 const SKIN = `mat3x4 bm=sk(aB.x); if(aB.z>.02) bm=bm*(1.-aB.z)+sk(aB.y)*aB.z; float chh=cos(aA.w), shh=sin(aA.w); mat3 hr=mat3(chh,0.,-shh,0.,1.,0.,shh,0.,chh);`;
 const q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(), v0 = new THREE.Vector3(), v1 = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), Y = new THREE.Vector3(0, 1, 0);
 
-export function createPeople(scene, D, env, { hi = true, max = 46, shadow = true, R = 170, noBag = false } = {}) {
+export function createPeople(scene, D, env, { hi = true, max = 46, shadow = true, R = 170, noBag = false, posed = 40 } = {}) {
   const { men, clips, names, par, nb } = D, J = Object.fromEntries(names.map((n, i) => [n, i])), rows = {}; let total = 0; for (const n in clips) { rows[n] = total; total += clips[n].n; }
   const G = Array.from({ length: nb }, () => new THREE.Matrix4()), L = new THREE.Matrix4(), M = new THREE.Matrix4();
   const chain = (rest, get, hip, inv, out, o) => { for (let j = 0; j < nb; j++) { const r = rest[j]; L.compose(j ? r.t : hip, get(j), one); if (par[j] < 0) G[j].copy(L); else G[j].multiplyMatrices(G[par[j]], L); } if (out) for (let j = 0; j < nb; j++) { M.multiplyMatrices(G[j], inv[j]); const e = M.elements, k = o + j * 12; out[k] = e[0]; out[k + 1] = e[4]; out[k + 2] = e[8]; out[k + 3] = e[12]; out[k + 4] = e[1]; out[k + 5] = e[5]; out[k + 6] = e[9]; out[k + 7] = e[13]; out[k + 8] = e[2]; out[k + 9] = e[6]; out[k + 10] = e[10]; out[k + 11] = e[14]; } };
-  const DYN = 40, dyn = new Float32Array(DYN * nb * 12), tD = new THREE.DataTexture(dyn, nb * 3, DYN, THREE.RGBAFormat, THREE.FloatType); tD.needsUpdate = true; const freeRow = Array.from({ length: DYN }, (_, i) => DYN - 1 - i);
+  const DYN = posed, dyn = new Float32Array(DYN * nb * 12), tD = new THREE.DataTexture(dyn, nb * 3, DYN, THREE.RGBAFormat, THREE.FloatType); tD.needsUpdate = true; const freeRow = Array.from({ length: DYN }, (_, i) => DYN - 1 - i);
   const T = {}, all = new Set();
   for (const n in men) {
     const m = men[n], rest = m.rest, inv = []; chain(rest, (j) => rest[j].q, rest[0].t, null, null, 0); for (let j = 0; j < nb; j++) inv.push(G[j].clone().invert()); m.inv = inv; m.G0 = G.map((g) => g.clone());
@@ -50,7 +50,8 @@ export function createPeople(scene, D, env, { hi = true, max = 46, shadow = true
   const update = (dt, camera) => {
     cam = camera; tick++; const cx = camera.position.x, cz = camera.position.z; for (const n in T) T[n].n = 0; let dirty = false;
     for (const p of all) {
-      p.t += dt * p.rate; if (p.f < 1) { p.f += dt / p.fd; if (p.f >= 1) p.old = null; } if (!p.on) continue; const d = (p.x - cx) ** 2 + (p.z - cz) ** 2; if (d > R * R && !p.far) continue; const t = T[p.type]; if (t.n >= max) continue; const i = t.n++ * 4, c = clips[p.clip];
+      p.t += dt * p.rate; if (p.f < 1) { p.f += dt / p.fd; if (p.f >= 1) p.old = null; } if (!p.on) { if (p.row >= 0) { freeRow.push(p.row); p.row = -1; } continue; } // a hidden person gives the bone row back
+      const d = (p.x - cx) ** 2 + (p.z - cz) ** 2; if (d > R * R && !p.far) continue; const t = T[p.type]; if (t.n >= max) continue; const i = t.n++ * 4, c = clips[p.clip];
       t.A.aA.array.set([p.x, p.y, p.z, p.h], i); let a, b, u, dy = 0; if (p.pose) { let nw = false; if (p.row < 0) { p.row = freeRow.length ? freeRow.pop() : -1; nw = true; } if (p.row >= 0) { /* p.every: a person who hardly moves is worked out once in so many frames */ if (nw || !p.every || (tick + p.row) % p.every === 0) { solve(p); dirty = true; } a = b = p.row; u = 0; dy = 1; } } else if (p.row >= 0) { freeRow.push(p.row); p.row = -1; }
       if (!dy) { const f = ((p.t * c.fps) % c.n + c.n) % c.n; if (p.old && p.f < 1) { const o = clips[p.old[0]]; a = rows[p.old[0]] + Math.floor((p.old[1] * o.fps) % o.n); b = rows[p.clip] + Math.floor(f); u = p.f; } else { a = rows[p.clip] + Math.floor(f); b = rows[p.clip] + (Math.floor(f) + 1) % c.n; u = hi || d < 900 ? f - Math.floor(f) : 0; } }
       t.A.aB.array.set([a, b, u, p.k], i); t.A.aC.array.set([p.tint[0], p.tint[1], p.tint[2], dy], i);

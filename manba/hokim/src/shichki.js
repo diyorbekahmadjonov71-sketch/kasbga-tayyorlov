@@ -12,7 +12,7 @@ export function createKit(mats) {
   const Q = [], G = [], A = [], solids = [], lights = [], portals = [], T = [new THREE.Matrix4()]; let zone = "a", seed = 7; for (const k in mats) mats[k].rgb = hex(mats[k].c || "#ffffff");
   const top = () => T[T.length - 1], pt = (a) => V(a).applyMatrix4(top()), dir = (a) => V(a).transformDirection(top()).multiplyScalar(V(a).length());
   const K = {
-    rnd: () => (seed = (seed * 16807) % 2147483647) / 2147483647, zone(z) { zone = z; }, solids,
+    THREE, rnd: () => (seed = (seed * 16807) % 2147483647) / 2147483647, zone(z) { zone = z; }, solids,
     /** everything drawn inside f is moved to x, y, z and turned */
     at(x, y, z, ry, f) { T.push(top().clone().multiply(new THREE.Matrix4().makeRotationY(ry || 0).setPosition(x, y, z))); f(); T.pop(); },
     /** a rectangle: corner, two edges; it is seen from the side u × v points to. d: light texels per metre */
