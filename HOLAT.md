@@ -6,7 +6,7 @@ Holat: 2026-yil 23-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar di
 
 **Bilga platformasi** (`docs/index.html`, manbasi `manba/bilga`): yoshlar uchun onlayn amaliyot platformasi. Uch tilda (o'zbek, rus, ingliz). Talaba va ish beruvchi alohida ro'yxatdan o'tadi. Sahifalar: Dashboard, Dasturlar (Explorer, Pro, Advanced bosqichlari), Bilim (sertifikatlar katalogi, o'quv markazlari reklamasi), Hamkorlar uchun, Biz haqimizda, talabaning «Sizga mos ishlar» sahifasi, admin bo'limlari. Bu qism 1-akkauntniki.
 
-**MyNextJob** (avvalgi nomi «Kasb sinovi»; `docs/oyinlar/`, manbasi `manba/kasb-sinovi` va `manba/hokim`): 11 kasb. Bosh sahifasi quyidagi «MyNextJob menyusi» bo'limida.
+**MyNextJobs** (avvalgi nomi «Kasb sinovi»; `docs/oyinlar/`, manbasi `manba/kasb-sinovi` va `manba/hokim`): 11 kasb. Bosh sahifasi quyidagi «MyNextJobs menyusi» bo'limida.
 
 | Kasb (`id`) | Hozirgi ko'rinishi | Fayllar |
 |---|---|---|
@@ -36,7 +36,7 @@ Foydalanuvchi qarori (2026-yil 23-dekabr): chegarachi o'yini YPX dagi grafika va
 - `chuy.js`: oila YPX uyida o'tiradi. Dovut-ota yili inspektor postdagi yotoqxonada, oila bilan planshetda video qo'ng'iroq. YPX dagi kabi, ishdan formada keladi.
 - Sinash: `cscene.html#scene=@shift&m=12&fast=1` (smena), `#scene=cg_attest,ct_kinolog&m=11` (xonalar), `#scene=@eve&m=24` (yotoqxona). Sinov sahifasida `window.ChegaraDebug` bor: kim qayerda turgani, `shot(...)`, `setSite(...)`. Odam va kiyim ro'yxati: `test/ch/odamtest.js` (`dist/odamtest.html`). Hikoya sahnalarini bosib o'tib, xatolarni yig'adigan test: `python3 test/ch/sahna.py <knotlar> <oy> <nom>`.
 
-## MyNextJob menyusi (kasb egalari aylanasi)
+## MyNextJobs menyusi (kasb egalari aylanasi)
 
 1-akkaunt qildi (foydalanuvchi so'rovi, 2026-12-23, branch `oyin/mynextjob`).
 

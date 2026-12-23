@@ -1,4 +1,4 @@
-// MyNextJob menyusi uchun kasb egalarining rasmini chizadigan sahifa: dist/kasbrasm.js va do'kon xodimlari modellari dist/savdo-odam.js
+// MyNextJobs menyusi uchun kasb egalarining rasmini chizadigan sahifa: dist/kasbrasm.js va do'kon xodimlari modellari dist/savdo-odam.js
 // (o'yinlarga hali ulanmagan, faqat rasm uchun). Chizish: python3 ichki/kasbrasm.py
 import * as esbuild from "esbuild";
 import fs from "fs";

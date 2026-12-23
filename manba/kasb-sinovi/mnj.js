@@ -1,4 +1,4 @@
-// MyNextJob: kasb tanlash aylanasi uchun har kasbning o'yin turi va «O'yinda nimalarni o'rganasiz».
+// MyNextJobs: kasb tanlash aylanasi uchun har kasbning o'yin turi va «O'yinda nimalarni o'rganasiz».
 // Kasb egasining rasmi kasb/<id>.webp (manba: rasm/<id>.webp, manba/hokim/ichki/kasbrasm.py chizadi).
 // Kasb 3D o'yinga o'tsa (engine.js dagi UCH3D), «5 ta topshiriq» o'rniga o'zi «3D o'yin · 5 kunlik ish haftasi» chiqadi.
 // Yangi kasb qo'shilsa, shu yerga ham qator qo'shing; qatori yo'q kasb aylanada eski multfilm portreti bilan chiqadi.

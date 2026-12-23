@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Butun saytni manbadan yig'ib, docs/ papkasiga joylaydi (GitHub Pages shu papkani ko'rsatadi).
 # docs/index.html        Bilga platformasi (keyslar, sohalar, profil)
-# docs/oyinlar/          Kasb sinovi o'yinlari (hokim, vazir, chegarachi, taksi haydovchisi, YPX xodimi, shifokor, o'qituvchi, ta'lim vaziri, soliq inspektori, bank kredit mutaxassisi, tadbirkor)
+# docs/oyinlar/          MyNextJobs o'yinlari (hokim, vazir, chegarachi, taksi haydovchisi, YPX xodimi, shifokor, o'qituvchi, ta'lim vaziri, soliq inspektori, bank kredit mutaxassisi, tadbirkor)
 set -e
 cd "$(dirname "$0")"
 python3 manba/bilga/build.py docs server
 python3 manba/kasb-sinovi/build.py
 cp manba/kasb-sinovi/kasb-sinovi.html docs/oyinlar/index.html
-mkdir -p docs/oyinlar/kasb && cp manba/kasb-sinovi/rasm/*.webp docs/oyinlar/kasb/   # MyNextJob: kasb egalarining rasmlari
+mkdir -p docs/oyinlar/kasb && cp manba/kasb-sinovi/rasm/*.webp docs/oyinlar/kasb/   # MyNextJobs: kasb egalarining rasmlari
 ( cd manba/hokim && npm install --no-audit --no-fund && node build.mjs && node build-taksi.mjs --faqat && node build-ypx.mjs && node build-shifokor.mjs && node build-oqituvchi.mjs && node build-talim.mjs && node build-soliq.mjs && node build-bank.mjs && node build-tadbirkor.mjs )
 cp manba/hokim/dist/hokim.js docs/oyinlar/hokim.js
 cp manba/hokim/dist/vazir.js docs/oyinlar/vazir.js
