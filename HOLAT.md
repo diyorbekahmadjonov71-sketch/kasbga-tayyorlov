@@ -96,6 +96,14 @@ Foydalanuvchi so'rovi (2026-yil 22-dekabr): grafika va haydash GTA 6 ga imkon qa
 
 **Tekshirilmagan:** haqiqiy telefon va videokartali kompyuterdagi tezlik (bu muhitda videokarta yo'q). Kadr sekin bo'lsa, o'yin sifatni o'zi pasaytiradi (`tuneQuality`).
 
+**Tezkor patrul mashinasi** (foydalanuvchi so'rovi, 2026-12-23; 1-akkaunt qildi, branch `oyin/ypx-tezkor`). 20 ta chaqiruv bajarilgach (haftada 18 ta, demak taxminan 2-haftaning boshida) keyingi smenadan o'yinchiga tezkor patrul mashinasi beriladi.
+- Hisob `localStorage` dagi `kasb-ypx-tezkor-v1` da (`{ n, own, met }`), yangi hafta boshlanganda ham saqlanadi. Har bir chaqiruv `done()` da sanaladi; 20-sida xabar chiqadi, mashina `dayIntro()` da almashadi, birinchi smena oynasida bir qator eslatma. Darhol sinash uchun manzil oxiriga `#tezkor`.
+- Model `src/shsport.js`: shu loyiha uchun kodda chizilgan o'z dizaynimiz (oq-ko'k YPX bo'yog'i, `01 A 021 FB`). Haqiqiy mashina markasi, nomi, belgisi va dizayni ishlatilmagan, ishlatilmasin. Kabina patrul mashinasiniki (`createCabin`), spidometr 320 gacha, taxometr 8000 gacha. Kuzovning ustki qismi kabina ustida ochiq (u yerni oyna va tom yopadi), aks holda ichkaridan asboblar ko'rinmaydi.
+- `shdunyo.js`: `createWorld({ fast: { make, spec } })` ikkinchi mashinani quradi; `W.useCar("fast" | "std")` almashtiradi, `W.patrol` doim hozirgi mashinani ko'rsatadi, `W.fast` qaysi biri ekanini aytadi. Taksi `fast` bermaydi.
+- Fizika `shfizika.js`: `SPEC` (patrul mashinasining avvalgi qiymatlari, o'zgarmagan) va `drive.setSpec(SPORT)` / `drive.setSpec()`. Tezkor mashina: 460 kVt, 8 uzatma, 0–100 taxminan 3,3–3,8 soniya, eng yuqori tezlik aniq 300 km/soat (cheklovchi), 300 km/soatda ham boshqa mashina ichidan o'tib ketmaslik uchun qadam kichikroq va mashinalarga urilish har qadamda tekshiriladi.
+- Ovoz `shmotor.js` (`shovoz.js` ga `createSound({ motor: createMotor })` orqali beriladi, taksida yo'q): 8 silindrli ikki turboli dvigatel; olti aylanish tezligi uchun gaz bosilgan va qo'yib yuborilgan holatdagi sikllar o'yin ochilganda kadrlar orasida hisoblanadi (har biri 0,4 soniyalik halqa), aylanishga qarab ijro etiladi. Ustiga kiritish shovqini, turbina hushtagi, gaz qo'yib yuborilganda klapan shivirlashi, chiqindi trubadagi otilishlar, uzatma almashgandagi zarba va 7200 dagi cheklovchi. Kabinada ovoz bo'g'iqroq.
+- Testlar: `node test/yp/tezkor-fizika.mjs` (0–100, 300 km/soat, oddiy mashinaga qaytish, 300 km/soatda to'qnashuv), `python3 test/yp/tezkor.py` (hisob, xabar, saqlash, eslatma, kabina rasmi), `TEZKOR=1 python3 test/yp/hafta.py` (bot butun haftani tezkor mashinada o'ynaydi).
+
 ## Shifokor o'yini: bilish kerak bo'lganlar
 
 Foydalanuvchi topshirig'i: 2D kasblarni bittadan 3D qilish, real hayotga maksimal yaqin, kechqurun oila bilan. Yangi kasb qo'shilmaydi.

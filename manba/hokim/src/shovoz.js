@@ -1,5 +1,6 @@
 // Ovozlar: dvigatel, shina, shamol, sirena, urilish. Hammasi brauzerning o'zida hosil qilinadi, fayl yuklanmaydi.
-export function createSound() {
+// motor: tezkor mashina dvigatelini quradigan funksiya (shmotor.js dagi createMotor); YPX beradi, taksi bermaydi.
+export function createSound({ motor = null } = {}) {
   let A = null, N = null, T = 0; const v = { on: 0 };
   const noise = () => { const b = A.createBuffer(1, A.sampleRate * 2, A.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; l = l * .6 + w * .4; d[i] = l; } return b; };
   const start = () => {
@@ -12,10 +13,11 @@ export function createSound() {
     beep() { if (!A) return; const o = A.createOscillator(), g = A.createGain(), t = A.currentTime; o.frequency.value = 880; g.gain.setValueAtTime(.05, t); g.gain.exponentialRampToValueAtTime(.0005, t + .22); o.connect(g).connect(N.out); o.start(); o.stop(t + .24); },
     crash(k = .6) { if (!A || A.currentTime < T) return; T = A.currentTime + .22; const s = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain(), t = A.currentTime; s.buffer = N.buf; f.type = "lowpass"; f.frequency.setValueAtTime(1400 + 1800 * k, t); f.frequency.exponentialRampToValueAtTime(160, t + .35); g.gain.setValueAtTime(.5 * k + .06, t); g.gain.exponentialRampToValueAtTime(.001, t + .15 + .4 * k); s.connect(f).connect(g).connect(N.out); s.start(t, Math.random()); s.stop(t + .7); },
     drive(d, dt) {
-      if (!A) return; const t = A.currentTime, on = d.on ? 1 : 0, f = Math.max(22, d.rpm / 60 * 2), set = (p, x, k = .06) => p.setTargetAtTime(x, t, k); for (const [o, k] of N.osc) set(o.frequency, f * k, .04); set(N.low.frequency, 230 + d.rpm * .16 + d.thr * 620, .06); set(N.eng.gain, on * (.030 + d.thr * .055 + Math.min(.03, d.rpm / 6000 * .03)) * (d.inside ? .8 : 1), .08); set(N.wind.gain, on * Math.min(.16, (d.v / 45) ** 2 * .22 + d.v * .0009) * (d.inside ? .6 : 1), .15); set(N.wf.frequency, 260 + d.v * 24, .2);
+      if (!A) return; const t = A.currentTime, on = d.on ? 1 : 0, f = Math.max(22, d.rpm / 60 * 2), set = (p, x, k = .06) => p.setTargetAtTime(x, t, k); for (const [o, k] of N.osc) set(o.frequency, f * k, .04); set(N.low.frequency, 230 + d.rpm * .16 + d.thr * 620, .06); set(N.eng.gain, (d.sport ? 0 : on) * (.030 + d.thr * .055 + Math.min(.03, d.rpm / 6000 * .03)) * (d.inside ? .8 : 1), .08); set(N.wind.gain, on * Math.min(.16, (d.v / 45) ** 2 * .22 + d.v * .0009) * (d.inside ? .6 : 1), .15); set(N.wf.frequency, 260 + d.v * 24, .2);
+      if (d.sport && motor && !N.motor) N.motor = motor(A, N.out); if (N.motor) N.motor.update({ ...d, on: d.sport ? d.on : 0 }, dt);
       set(N.skid.gain, on * Math.min(1, d.skid) * .13, d.skid > .05 ? .04 : .09); v.p = (v.p || 0) + dt; const w = d.wail ? .5 + .5 * Math.sin(v.p * 14) : (v.p % 3.4) / 3.4 < .62 ? (v.p % 3.4) / 2.1 : 1 - ((v.p % 3.4) - 2.1) / 1.3; set(N.so.frequency, 620 + 780 * Math.max(0, Math.min(1, w)), .03); set(N.sir.gain, d.siren ? (d.inside ? .012 : .022) : 0, .05);
     },
-    stop() { try { if (A) A.close(); } catch (e) {} A = null; N = null; },
+    stop() { try { if (N && N.motor) N.motor.stop(); if (A) A.close(); } catch (e) {} A = null; N = null; },
   };
   return S;
 }
