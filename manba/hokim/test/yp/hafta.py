@@ -1,5 +1,5 @@
 # YPX: butun 5 kunni avtomatik o'ynab chiqadi. Bot patrul mashinasini haqiqiy fizika bilan, navigator chizig'i bo'yicha haydaydi va javob tanlaydi.
-# Ishlatish: dist/ ichida `python3 -m http.server 8777`, keyin: python3 test/yp/hafta.py [good|bad|bribe] [uz|ru|en] [papka] [phone]     (muhit: KUN=0..4 qaysi kundan, AYOL=1 ayol inspektor, RASM=0 rasmsiz, TEZKOR=1 tezkor patrul mashinasida)
+# Ishlatish: dist/ ichida `python3 -m http.server 8777`, keyin: python3 test/yp/hafta.py [good|bad|bribe] [uz|ru|en] [papka] [phone]     (muhit: KUN=0..4 qaysi kundan, AYOL=1 ayol inspektor, RASM=0 rasmsiz, TEZKOR=1 tezkor patrul mashinasida, HAFTA=1..3 qaysi hafta rejasi)
 import sys, os, re, time
 from playwright.sync_api import sync_playwright
 MODE=sys.argv[1] if len(sys.argv)>1 else "good"; LANG=sys.argv[2] if len(sys.argv)>2 else "uz"; OUT=sys.argv[3] if len(sys.argv)>3 else "/tmp/shots/yp"; PHONE=len(sys.argv)>4 and sys.argv[4]=="phone"; FROM=int(os.environ.get("KUN","0")); PICS=os.environ.get("RASM","1")=="1"; os.makedirs(OUT,exist_ok=True)
@@ -47,7 +47,7 @@ window.BOT={log:[],shot:null,mode:%r,done:false,msgs:{},hits:[],sim:0,calls:[]};
   if(D.phase==="escort"&&D._e===undefined&&g.car.u>8){D._e=1;await want("kuzatuv")}
   if(D.phase==="find"&&g.mark&&Math.hypot(g.mark.x-g.car.x,g.mark.z-g.car.z)<20&&!seen["f"+D.call]){seen["f"+D.call]=1;await want("topildi-"+D.call)}
   const k=D.call+"/"+D.phase;if(k!==lastK){BOT.log.push("k"+(g.S.day+1)+" "+k+" "+BOT.sim.toFixed(0)+"s"+(cs?" (oldingisi "+(BOT.sim-cs).toFixed(0)+"s)":""));cs=BOT.sim;stuck=0}else stuck+=.1;lastK=k;
-  if(stuck>260){BOT.log.push("TIQILDI "+k+" manzil "+(g.goal?Math.hypot(g.goal.x-g.car.x,g.goal.z-g.car.z).toFixed(0):"-")+" men "+[g.car.x.toFixed(0),g.car.z.toFixed(0),g.car.u.toFixed(1)]);BOT.done=true;await want("tiqildi");break}
+  if(stuck>(D.phase==="area"||D.phase==="escort"||D.phase==="go"?600:260)){BOT.log.push("TIQILDI "+k+" manzil "+(g.goal?Math.hypot(g.goal.x-g.car.x,g.goal.z-g.car.z).toFixed(0):"-")+" men "+[g.car.x.toFixed(0),g.car.z.toFixed(0),g.car.u.toFixed(1)]);BOT.done=true;await want("tiqildi");break}
   if(guard%%2===0)await nap()}
  BOT.end=true})().catch(e=>{BOT.err=String(e&&e.stack||e);BOT.end=true});
 ;0
@@ -56,7 +56,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"])
     ctx=b.new_context(viewport={"width":390,"height":844} if PHONE else {"width":1280,"height":740},has_touch=PHONE,is_mobile=PHONE); pg=ctx.new_page(); errs=[]
     pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append("console:"+m.text) if m.type=="error" and "404" not in m.text else None)
-    pg.goto("http://localhost:8777/yp.html?lang="+LANG+("&touch" if PHONE else "")+("#tezkor" if os.environ.get("TEZKOR")=="1" else "")); pg.wait_for_selector(".gsel", timeout=150000); pg.wait_for_timeout(800); pg.screenshot(path=f"{OUT}/00-boshlanish.png")
+    pg.goto("http://localhost:8777/yp.html?lang="+LANG+("&touch" if PHONE else "")+("&hafta="+os.environ["HAFTA"] if os.environ.get("HAFTA") else "")+("#tezkor" if os.environ.get("TEZKOR")=="1" else "")); pg.wait_for_selector(".gsel", timeout=150000); pg.wait_for_timeout(800); pg.screenshot(path=f"{OUT}/00-boshlanish.png")
     pg.evaluate("YPG.mute=true")
     if os.environ.get("AYOL"): pg.wait_for_selector(".gsel button, .gsel [data-g]", timeout=200000); pg.evaluate("document.querySelectorAll('.gsel button,.gsel [data-g]')[1].click()")
     if FROM: pg.evaluate("d=>{const t=setInterval(()=>{if(YPG.S&&!document.querySelector('[data-v=new]')){YPG.S.day=d;clearInterval(t)}},1)}", FROM)

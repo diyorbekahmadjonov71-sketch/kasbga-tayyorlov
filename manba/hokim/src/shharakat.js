@@ -130,7 +130,7 @@ export function createTraffic(M, sig, { max = 60, net = createNet(M), rnd = Math
   let T1 = 0, T2 = 0;
   const update = (dt, t, pl) => {
     now.t = t; const px = pl.x, pz = pl.z, hx = Math.sin(pl.h), hz = Math.cos(pl.h); listen(dt, t, pl, hx, hz);
-    if ((T1 -= dt) <= 0) { T1 = .22; const n = cars.filter((c) => c.kind === "car" && !c.keep).length; if (n < max) spawn(px, pz, hx, hz); for (let i = cars.length - 1; i >= 0; i--) { const c = cars[i]; if (c.keep || c.manual) continue; const D = hyp(c.x - px, c.z - pz); if (D > ring[1] + 130 || c.gone || !inPlay(c.x, c.z) || (c.wait > 40 && (D > 190 || (D > 60 && (c.x - px) * hx + (c.z - pz) * hz < D * .2)))) { if (c.gone && D < 130 && !(D > 60 && (c.x - px) * hx + (c.z - pz) * hz < 0)) continue; if (c.lineNo) c.lineNo.n--; remove(c); } } }
+    if ((T1 -= dt) <= 0) { T1 = .22; const n = cars.filter((c) => c.kind === "car" && !c.keep).length; if (n < max) spawn(px, pz, hx, hz); for (let i = cars.length - 1; i >= 0; i--) { const c = cars[i]; if (c.keep || c.manual) continue; const D = hyp(c.x - px, c.z - pz); if (D > ring[1] + 130 || c.gone || !inPlay(c.x, c.z) || (c.wait > 40 && (D > 190 || (D > 60 && (c.x - px) * hx + (c.z - pz) * hz < D * .2))) || (c.wait > 90 && D > 45)) { if (c.gone && D < 130 && !(D > 60 && (c.x - px) * hx + (c.z - pz) * hz < 0)) continue; if (c.lineNo) c.lineNo.n--; remove(c); } } }
     if ((T2 -= dt) <= 0) { T2 = 2.1; if (cars.filter((c) => c.kind === "bus").length < Math.max(2, max / 14)) spawnBus(px, pz, hx, hz); }
     for (const c of cars) {
       if (c.manual || !c.seg) continue; if (c.frozen) { c.v = 0; c.brake = 1; continue; }

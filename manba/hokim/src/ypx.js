@@ -11,9 +11,11 @@ import { createSound } from "./shovoz.js";
 import { createMotor } from "./shmotor.js";
 import { createSportCar, SPORT } from "./shsport.js";
 import { HOME, HUI, FAMILY } from "./ypxhome.js";
-import { BHM, FINES, fineSum, METERS, DAYS, CASES, FATHER, CRASH, UI, RULES, SOURCES } from "./ypxdata.js";
+import { BHM, FINES, fineSum, METERS, WEEKS, AREAS, CASES, FATHER, CRASH, UI, RULES, SOURCES } from "./ypxdata.js";
 import { createMusic } from "./musiqa.js";
 
+// WKEY: nechanchi hafta boshlangani; har yangi hafta keyingi reja bilan (WEEKS), uchinchisidan keyin birinchisiga qaytadi
+const WKEY = "kasb-ypx-hafta-v1";
 // FKEY: bajarilgan chaqiruvlar soni haftadan haftaga saqlanadi; FAST_N tasidan keyin keyingi smenadan tezkor patrul mashinasi beriladi
 const FKEY = "kasb-ypx-tezkor-v1", FAST_N = 20, KEY = "kasb-ypx-v1", LKEY = "bilga-lang", LANGS = ["uz", "ru", "en"];
 const BASE = (() => { try { return document.currentScript.src.replace(/[^/]*$/, ""); } catch(e){ return ""; } })();
@@ -23,7 +25,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + 
 const hhmm = m => String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(Math.floor(m % 60)).padStart(2, "0");
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const NAVY = "#1b2a4a";
-const fresh = () => ({ v: 1, day: 0, ayol: false, m: { i: 60, x: 65, q: 70, h: 90 }, days: [], bribe: 0, ended: false, fam: 70 });
+const fresh = () => ({ v: 1, w: 0, day: 0, ayol: false, m: { i: 60, x: 65, q: 70, h: 90 }, days: [], bribe: 0, ended: false, fam: 70 });
 // which figure plays the driver of a stopped car
 const figure = w => w.age === "child" ? "bola" : w.female ? (w.age === "old" ? "opa" : "qiz") : w.age === "old" ? "bobo" : w.age === "young" || w.hat === "cap" ? "yigit" : w.suit ? "biz" : "man";
 const CARS = { phone: "cobalt", belt: "vaz", birth: "gentra", docs: "spark", relative: "tracker", teen: "gentra", blogger: "cobalt", bribe: "gentra", drunk: "gentra", clean: "spark", stolen: "cobalt", tint: "tracker", racer: "gentra" };
@@ -145,6 +147,9 @@ export async function start(host, opts = {}){
   let route = null, navT = 0;
 
   // ---------- state ----------
+  const days = () => WEEKS[(S.w || 0) % WEEKS.length];
+  /** a new week takes the next plan: the tasks don't repeat for three weeks */
+  const newWeek = () => { const f = fresh(); let n = 0; try { n = Number(localStorage.getItem(WKEY)) || 0; } catch(e){} if(opts.hafta) n = Number(opts.hafta) - 1; f.w = ((n % WEEKS.length) + WEEKS.length) % WEEKS.length; try { localStorage.setItem(WKEY, String(f.w + 1)); } catch(e){} return f; };
   let S = fresh(), saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
   let F = { n: 0, own: false, met: false }; try { Object.assign(F, JSON.parse(localStorage.getItem(FKEY) || "{}")); } catch(e){} if(opts.tezkor || /tezkor/.test(location.hash)) F.own = true;
@@ -155,7 +160,7 @@ export async function start(host, opts = {}){
   const runTweens = dt => { for(let i = tweens.length - 1; i >= 0; i--){ const w = tweens[i]; w.t += dt; const u = Math.min(1, w.t / w.sec); w.fn(u); if(u >= 1){ tweens.splice(i, 1); w.res(); } } };
   const fade = async fn => { fadeEl.classList.add("on"); await wait(.35); await fn(); await wait(.15); fadeEl.classList.remove("on"); };
   // the light follows the clock of the shift
-  const hourOf = () => { const d = DAYS[Math.min(S.day, 4)], h = D ? D.t / 60 : 0; return d.light === "night" ? 21.5 : d.light === "eve" ? Math.min(19.7, 17.9 + h * .6) : Math.min(17, d.h + .6 + h); }; let lightT = 0, lightH = -1;
+  const hourOf = () => { const d = days()[Math.min(S.day, 4)], h = D ? D.t / 60 : 0; return d.light === "night" ? 21.5 : d.light === "eve" ? Math.min(19.7, 17.9 + h * .6) : Math.min(17, d.h + .6 + h); }; let lightT = 0, lightH = -1;
   const setLight = () => { const h = hourOf(); if(Math.abs(h - lightH) > .02){ lightH = h; W.setTime(h); } };
 
   // ---------- messages ----------
@@ -187,9 +192,27 @@ export async function start(host, opts = {}){
     if(D && D.nd){ D.nd.hold = false; D.nd.over = null; D.nd.dead = false; D.nd = null; } if(D && D.zeb){ D.zeb.hold = false; D.zeb = null; }
     setGoal(null); arrow.visible = false; phone.classList.remove("hot"); face.intensity = 0; lampAt(0, 0, 0);
   }
-  function nextCall(){ D.k++; const id = DAYS[S.day].calls[D.k]; if(!id){ D.over = true; dayEnd(); return; }
+  function nextCall(){ D.k++; const id = days()[S.day].calls[D.k]; if(!id){ D.over = true; dayEnd(); return; }
     D.call = id; D.hint = D.near = false; D.pullT = 0;
-    if(CASES[id]) beginStop(id); else if(id === "accident" || id === "accident2") beginCrash(id === "accident" ? "a" : "b"); else if(id === "lights") beginLights(); else if(id === "school") beginSchool(); else if(id === "father") beginFather(); }
+    if(id === "father") return beginFather(); // he comes to the post
+    goArea(id); }
+  /** the task itself, once the car is in the place it was called to */
+  function startCase(id){
+    if(CASES[id]) beginStop(id); else if(id === "accident" || id === "accident2") beginCrash(id === "accident" ? "a" : "b"); else if(id.startsWith("crash_")) beginCrash(id.slice(6)); else if(id === "lights") beginLights(); else if(id === "school") beginSchool(); }
+  // ---------- where a call comes from: named places all over the map (AREAS), the street from the map itself ----------
+  const caseRadio = id => CASES[id] ? CASES[id].radio : id === "accident" ? CRASH.a.radio : id === "accident2" ? CRASH.b.radio : id.startsWith("crash_") ? CRASH[id.slice(6)].radio : id === "lights" ? UI.lights : UI.school;
+  const streetAt = (x, z) => { const h = M.near(x, z, 160, e => !e.inner && e.name >= 0); return h ? names(h.e.name) : ""; };
+  function pickArea(){
+    const last = S.areas || [], c = AREAS.map((a, i) => ({ a, i, d: Math.hypot(a.x - car.x, a.z - car.z) })).filter(o => !last.includes(o.i));
+    let l = c.filter(o => o.d > 650 && o.d < 2600); if(!l.length) l = c.filter(o => o.d > 300); if(!l.length) l = c;
+    const o = l[Math.floor(R() * l.length)]; S.areas = [o.i, ...last].slice(0, 4); return o.a;
+  }
+  function goArea(id){
+    const A = pickArea(), pl = lanePlace(25, 190, null, 600, A) || lanePlace(25, 420, null, 900, A), p = pl ? pl.p : { x: A.x, z: A.z }, st = streetAt(A.x, A.z);
+    D.area = { ...A, street: st }; D.phase = "area"; D.stopAt = { x: p.x, z: p.z, d: pl ? pl.L.d : 0 }; setGoal(D.stopAt);
+    const where = [0, 1, 2].map(k => UI.callAt[k].replace("{0}", A.n[k]).replace("{1}", st ? ", " + st : ""));
+    radio(where.map((w, k) => w + " " + caseRadio(id)[k]), UI.duty, `<div class="ln"><span>${t_(UI.toGo)}</span><b class="tk-left"></b></div>`, true); snd.beep();
+  }
   function done(){ // back on patrol
     clearScene(); D.phase = "patrol"; D.gap = 6; D.t += 38; radio(UI.wait, UI.patrol); running = true; busy = false; shot = null; closeTalk(); cv.focus();
     F.n++; if(!F.own && F.n >= FAST_N){ F.own = true; toast(t_(UI.fastT), t_(UI.fastX), "ok"); } saveF();
@@ -201,9 +224,9 @@ export async function start(host, opts = {}){
   const parkCar = (type, x, z, h, col, o = {}) => { const k = { cobalt: [4.48, 1.74], gentra: [4.52, 1.73], ambu: [5.98, 2.08] }[type], c = { type, x, y: 0, z, h, L: k[0], W: k[1], v: 0, col, spin: 0, steer: 0, plate: Math.floor(R() * 64), ...o }; W.extraCars.push(c); for(const f of [-.3, .3]) obst(x + sin(h) * f * k[0], z + cos(h) * f * k[0], k[1] * .62); return c; };
   const coneG = (() => { const col = (g, c) => { const n = g.attributes.position.count, a = new Float32Array(n * 3), k = new THREE.Color(c); for(let i = 0; i < n; i++) a.set([k.r, k.g, k.b], i * 3); g.setAttribute("color", new THREE.BufferAttribute(a, 3)); return g; }; return mergeGeometries([col(new THREE.CylinderGeometry(.035, .16, .66, 14).translate(0, .36, 0), "#ff5a14"), col(new THREE.CylinderGeometry(.092, .118, .13, 14).translate(0, .36, 0), "#ffffff"), col(new THREE.BoxGeometry(.4, .04, .4).translate(0, .02, 0), "#ff5a14")]); })(), coneM = new THREE.MeshLambertMaterial({ vertexColors: true });
   /** a free place on a lane near the player: ok(L, t, p) may refuse or give points */
-  function lanePlace(r0, r1, ok, tries = 420){
-    const l = traffic.near(car.x, car.z, r1 + 60), c = [], fx = sin(car.h), fz = cos(car.h);
-    for(let i = 0; i < tries; i++){ const e = l[Math.floor(R() * l.length)]; if(!e || e.cls || e.prof || e.w < 6.8) continue; const d = e.one || R() < .5 ? 1 : -1, n = d > 0 ? e.lf : e.lb; if(!n) continue; const L = net.lane(e, d, Math.floor(R() * n)); if(L.len < 46) continue; const t = 14 + R() * (L.len - 40), p = net.lanePos(L, t, {}), dd = Math.hypot(p.x - car.x, p.z - car.z); if(dd < r0 || dd > r1 || p.x < M.R0[0] + 60 || p.z < M.R0[1] + 60 || p.x > M.R0[2] - 60 || p.z > M.R0[3] - 60) continue;
+  function lanePlace(r0, r1, ok, tries = 420, at = null){
+    const o = at || car, l = traffic.near(o.x, o.z, r1 + 60), c = [], fx = sin(car.h), fz = cos(car.h);
+    for(let i = 0; i < tries; i++){ const e = l[Math.floor(R() * l.length)]; if(!e || e.cls || e.prof || e.w < 6.8) continue; const d = e.one || R() < .5 ? 1 : -1, n = d > 0 ? e.lf : e.lb; if(!n) continue; const L = net.lane(e, d, Math.floor(R() * n)); if(L.len < 46) continue; const t = 14 + R() * (L.len - 40), p = net.lanePos(L, t, {}), dd = Math.hypot(p.x - o.x, p.z - o.z); if(dd < r0 || dd > r1 || p.x < M.R0[0] + 60 || p.z < M.R0[1] + 60 || p.x > M.R0[2] - 60 || p.z > M.R0[3] - 60) continue;
       const s = ok ? ok(L, t, p) : 0; if(s === false) continue; const a = (p.x - car.x) * fx + (p.z - car.z) * fz; c.push([(a > 0 ? 40 : 0) - Math.abs(dd - (r0 + r1) / 2.4) * .3 + (p.dx * fx + p.dz * fz) * 25 + (s || 0), L, t, p]); }
     c.sort((a, b) => b[0] - a[0]); let best = null; for(const k of c.slice(0, 7)){ const g = nav.plan(car.x, car.z, car.h, k[3].x, k[3].z, k[1].d), v = (g ? g.len : 1e4) - k[0] * 3; if(!best || v < best[0]) best = [v, k[1], k[2], k[3]]; } return best && { L: best[1], t: best[2], p: best[3] };
   }
@@ -211,7 +234,7 @@ export async function start(host, opts = {}){
   // ---------- a car to stop ----------
   const ahead = (c, l) => { let b = null, s = -1; for(const w of l){ const e = w.e, m = w.d > 0 ? N(e.b) : N(e.a); if(w.turn === "u" && l.length > 1) continue; let v = (w.turn === "s" ? 5 : w.turn === "r" ? 1.8 : 1.4) * (e.cls ? .06 : 1) * Math.min(1.5, e.w / 9) * (.5 + R()); if(m.x < M.R0[0] + 120 || m.z < M.R0[1] + 120 || m.x > M.R0[2] - 120 || m.z > M.R0[3] - 120) v *= .01; if(v > s){ s = v; b = w; } } return b; }, N = i => M.N[i];
   function beginStop(id){
-    const cs = CASES[id], pl = lanePlace(70, 210, (L, t, p) => (traffic.freeAt(L, t, 11, 13) && traffic.clearOf(p.x, p.z, 8) ? 0 : false)) || lanePlace(40, 330), c = traffic.add(CARS[id] || "cobalt", { kind: "mark", keep: true, cs, id, pace: .82, col: cs.col, want: ahead });
+    const cs = CASES[id], pl = lanePlace(70, 210, (L, t, p) => (traffic.freeAt(L, t, 11, 13) && traffic.clearOf(p.x, p.z, 8) ? 0 : false)) || lanePlace(40, 330), c = traffic.add(cs.car || CARS[id] || "cobalt", { kind: "mark", keep: true, cs, id, pace: .82, col: cs.col, want: ahead });
     if(pl) traffic.put(c, pl.L, pl.t, 8); if(cs.viol === "red") c.jump = true;
     mark = c; D.phase = "find"; D.tail = 0; D.findT = 0; radio(cs.radio, UI.duty, `<div class="ln"><span>${t_(UI.dist)}</span><b class="tk-left">…</b></div>`); snd.beep();
   }
@@ -313,9 +336,10 @@ export async function start(host, opts = {}){
   }
 
   // ---------- escort to the maternity hospital ----------
-  const WARD = M.places.find(p => p.kind === "h" && /6-son/.test(p.name)) || M.places.find(p => p.kind === "h"); let trail = [];
+  // the maternity hospitals of the map; the escort goes to the nearest one (the call can come from anywhere in the city)
+  const WARDS = M.places.filter(p => p.kind === "h" && /tug.?u?ruqxona|родильн|роддом/i.test(p.name)), WARD0 = M.places.find(p => p.kind === "h"); let trail = [];
   async function escort(c){
-    await getIn(); const e = M.E[WARD.e], d = e.one ? 1 : WARD.side, n = d > 0 ? e.lf : e.lb, L = net.lane(e, d, n - 1), sp = by(e, WARD.s, L.u * d, d), g = nav.plan(car.x, car.z, car.h, sp.x, sp.z, d); D.left = (g ? g.len : dist(car, sp) * 1.4) / 11.5 + 28;
+    await getIn(); const WARD = WARDS.length ? WARDS.reduce((a, b) => (dist(car, a) < dist(car, b) ? a : b)) : WARD0, e = M.E[WARD.e], d = e.one ? 1 : WARD.side, n = d > 0 ? e.lf : e.lb, L = net.lane(e, d, n - 1), sp = by(e, WARD.s, L.u * d, d), g = nav.plan(car.x, car.z, car.h, sp.x, sp.z, d); D.left = (g ? g.len : dist(car, sp) * 1.4) / 11.5 + 28;
     traffic.detach(c); c.manual = true; c.frozen = false; c.parked = false; c.blink = 2; trail = [{ x: c.x, z: c.z }, { x: car.x, z: car.z }]; D.phase = "escort"; D.ob = obst(c.x, c.z, 1.7); if(!siren) setSiren(true); setGoal({ x: sp.x, z: sp.z, d });
     // the car behind first lets the patrol car go ahead
     if((car.x - c.x) * sin(c.h) + (car.z - c.z) * cos(c.h) < 4) await fade(async () => { const p = off(c, 0, 8.5); car.set(p.x, p.z, c.h, c.y); chase.first = true; });
@@ -410,10 +434,10 @@ export async function start(host, opts = {}){
   }
 
   // ---------- children on the way to school ----------
-  const SCHOOL = (() => { let b = null; for(const p of M.places) if(p.kind === "s") for(const z of M.Z){ const d = Math.hypot(z.x - p.x, z.z - p.z), e = M.E[z.e], n = M.N[z.s > e.len / 2 ? e.b : e.a]; if(d > 260 || e.w > 17 || e.prof || z.kind === 2 || (z.kind === 0 && n.c >= 0 && M.C[n.c].lit) || z.s < 22 || e.len - z.s < 22) continue; const v = d + Math.hypot(p.x - 1650, p.z - 1400) * .35 + (e.cls ? 60 : 0) + (z.kind ? 0 : 40); if(!b || v < b.v) b = { v, z, p, e }; } return b; })();
-  let schoolNear = false;
+  const schoolFor = (cx, cz) => { let b = null; for(const p of M.places) if(p.kind === "s") for(const z of M.Z){ const d = Math.hypot(z.x - p.x, z.z - p.z), e = M.E[z.e], n = M.N[z.s > e.len / 2 ? e.b : e.a]; if(d > 260 || e.w > 17 || e.prof || z.kind === 2 || (z.kind === 0 && n.c >= 0 && M.C[n.c].lit) || z.s < 22 || e.len - z.s < 22) continue; const v = d + Math.hypot(p.x - cx, p.z - cz) * .35 + (e.cls ? 60 : 0) + (z.kind ? 0 : 40); if(!b || v < b.v) b = { v, z, p, e }; } return b; };
+  let SCHOOL = schoolFor(1650, 1400), schoolNear = false; // the school call goes to the school by the place it was called to
   function beginSchool(){
-    const { z, e } = SCHOOL, i = M.W.length * 2 + z.i * 2, a = M.ends[i], b = M.ends[i + 1], from = Math.hypot(a.x - car.x, a.z - car.z) > Math.hypot(b.x - car.x, b.z - car.z) ? [a, b] : [b, a], dx = (from[1].x - from[0].x), dz = (from[1].z - from[0].z), l = Math.hypot(dx, dz), u = { x: dx / l, z: dz / l }; D.sc = { z, e, a: from[0], b: from[1], u, l, kids: [] }; D.zeb = z;
+    SCHOOL = schoolFor(car.x, car.z) || SCHOOL; const { z, e } = SCHOOL, i = M.W.length * 2 + z.i * 2, a = M.ends[i], b = M.ends[i + 1], from = Math.hypot(a.x - car.x, a.z - car.z) > Math.hypot(b.x - car.x, b.z - car.z) ? [a, b] : [b, a], dx = (from[1].x - from[0].x), dz = (from[1].z - from[0].z), l = Math.hypot(dx, dz), u = { x: dx / l, z: dz / l }; D.sc = { z, e, a: from[0], b: from[1], u, l, kids: [] }; D.zeb = z;
     for(let k = 0; k < 6; k++){ const s = (k % 2 ? .5 : -.5), f = -.5 - Math.floor(k / 2) * .95, x = from[0].x + u.x * f - u.z * s, y = from[0].z + u.z * f + u.x * s, p = person(k === 5 ? "qiz" : k % 2 ? "qizcha" : "bola", x, y, Math.atan2(u.x, u.z), "tur", { tint: [[1, 1, 1], [.75, .85, 1], [1, .85, .8], [.85, 1, .85], [1, 1, .8], [1, 1, 1]][k], k: .94 + R() * .12 }); p.f0 = f; p.s0 = s; D.sc.kids.push(p); }
     const cand = (e.one ? [1] : [1, -1]).map(d => { const n = d > 0 ? e.lf : e.lb, L = net.lane(e, d, n - 1), t = (d > 0 ? z.s : e.len - z.s) - L.t0 - 14, p = net.lanePos(L, Math.max(5, t), {}), g = nav.plan(car.x, car.z, car.h, p.x, p.z, d); return { x: p.x, z: p.z, h: Math.atan2(p.dx, p.dz), d, len: g ? g.len : 1e5 }; }).sort((p, k) => p.len - k.len)[0];
     D.phase = "go"; D.scene = doSchool; D.stopAt = cand; setGoal(cand); radio(UI.school, UI.duty, `<div class="ln"><span>${t_(UI.toGo)}</span><b class="tk-left"></b></div>`); snd.beep();
@@ -444,6 +468,7 @@ export async function start(host, opts = {}){
   // ---------- per-frame flow ----------
   function flow(dt){
     if(D.phase === "patrol"){ if(!D.over && (D.gap -= dt) <= 0) nextCall(); return; }
+    if(D.phase === "area"){ const e = phoneB.querySelector(".tk-left"), d = Math.min(route ? route.len : 1e9, dist(car, D.stopAt)); if(e) e.textContent = Math.round(d) + " " + t_(UI.metre); if(d < 230 || dist(car, D.area) < 260){ setGoal(null); startCase(D.call); } return; }
     if(D.phase === "find" || D.phase === "pull" || D.phase === "chase" || D.phase === "walk") return flowStop(dt);
     if(D.phase === "escort") return flowEscort(dt);
     if(D.phase === "go"){ const e = phoneB.querySelector(".tk-left"); if(e) e.textContent = Math.round(route ? route.len : dist(car, D.stopAt)) + " " + t_(UI.metre); }
@@ -476,7 +501,7 @@ export async function start(host, opts = {}){
   }
   let homeTxt = "";
   function drawTop(){
-    if(!D) return; const dd = DAYS[Math.min(S.day, 4)]; $(".tk-date").textContent = homeTxt || `${li === 2 ? "Day " + (S.day + 1) : S.day + 1 + t_(UI.day)} · ${t_(dd.n)}, ${hhmm(dd.h * 60 + D.t)}`;
+    if(!D) return; const dd = days()[Math.min(S.day, 4)]; $(".tk-date").textContent = homeTxt || `${li === 2 ? "Day " + (S.day + 1) : S.day + 1 + t_(UI.day)} · ${t_(dd.n)}, ${hhmm(dd.h * 60 + D.t)}`;
     msEl.innerHTML = METERS.map(([k, n]) => `<div class="hk-m ${S.m[k] < 45 ? "bad" : S.m[k] >= 75 ? "ok" : ""}"><small><span>${t_(n)}</span><b>${Math.round(S.m[k])}</b></small><i><u style="width:${S.m[k]}%"></u></i></div>`).join("");
   }
 
@@ -574,9 +599,9 @@ export async function start(host, opts = {}){
   function frame(){ if(dead) return; requestAnimationFrame(frame); const n = performance.now(), dt = Math.min(.05, (n - clockT) / 1000); clockT = n; frameN++; if(view) view.render(dt, n / 1000); }
 
   // ---------- days ----------
-  const dayName = d => (d = Math.min(d, 4), `${li === 2 ? "Day " + (d + 1) : d + 1 + t_(UI.day)} · ${t_(DAYS[d].n)}`);
+  const dayName = d => (d = Math.min(d, 4), `${li === 2 ? "Day " + (d + 1) : d + 1 + t_(UI.day)} · ${t_(days()[d].n)}`);
   async function dayIntro(){
-    const dd = DAYS[S.day], first = F.own && !F.met; await fade(async () => { W.useCar(F.own ? "fast" : "std"); newDay(); for(let k = 0; k < 60 && W.S.stream(car.x, car.z, 60) > 0; k++) if(k % 4 === 3) await new Promise(r => setTimeout(r, 0)); }); drawTop(); setBody(false); radio(UI.wait, UI.patrol); W.pose(.01, simT);
+    const dd = days()[S.day], first = F.own && !F.met; await fade(async () => { W.useCar(F.own ? "fast" : "std"); newDay(); for(let k = 0; k < 60 && W.S.stream(car.x, car.z, 60) > 0; k++) if(k % 4 === 3) await new Promise(r => setTimeout(r, 0)); }); drawTop(); setBody(false); radio(UI.wait, UI.patrol); W.pose(.01, simT);
     offFoot(); me = new P(S.ayol ? "ypxf" : "ypx", { x: POST.door.x, z: POST.door.z, y: .15, h: POST.h + Math.PI / 2, far: true }); me.ob = obst(me.x, me.z, .3); busy = true; running = true;
     { const F = { x: POST.x, z: POST.z, h: POST.h }, a = off(F, -7.2, 7.5), b = off(F, -1.4, -.6); setShot(clearView(b, [[a.x, 2.3, a.z], ...[[-8.5, 3], [-7, -7.5], [-9.5, 0]].map(([u, f]) => { const p = off(F, u, f); return [p.x, 2.3, p.z]; })]), V3(b.x, 1.35, b.z), 50); cut = true; }
     const md = modal(`<div class="yr">${dayName(S.day).toUpperCase()} · ${hhmm(dd.h * 60)}</div><h2>${t_(S.day ? UI.shift : UI.first)}</h2><p>${t_(dd.note)}</p>${first ? `<p><b>${t_(UI.fastT)}.</b> ${t_(UI.fastDay)}</p>` : ""}<table><tr><td>${t_(UI.callsN)}</td><td>${dd.calls.length}</td></tr>${METERS.map(([k, n]) => `<tr><td>${t_(n)}</td><td>${Math.round(S.m[k])}</td></tr>`).join("")}</table><p class="sub">${touch ? t_(S.day ? UI.tip2 : UI.tip1).replace(" (K)", "") : t_(S.day ? UI.tip2 : UI.tip1)}</p><div class="acts"><button class="mbtn pri" data-v="go">${t_(UI.begin)}</button><button class="mbtn" data-v="help">${t_(UI.rules)}</button></div>`);
@@ -591,7 +616,7 @@ export async function start(host, opts = {}){
       <tr><td>${t_(UI.stops)}</td><td>${D.stops}</td></tr><tr><td>${t_(UI.reps)}</td><td>${D.reps.length}</td></tr>${D.reps.map(f => `<tr><td><small>${t_(FINES[f].n)} (${FINES[f].a.replace(/(\d)q$/, "$1")})${FINES[f].court ? " · " + t_(UI.court) : ""}</small></td><td><small>${fmt(fineSum(f))}</small></td></tr>`).join("")}<tr><td>${t_(UI.sum)}</td><td>${fmt(sum)} ${t_(UI.som)}</td></tr><tr><td>${t_(UI.chases)}</td><td>${D.chases}</td></tr><tr><td>${t_(UI.helped)}</td><td>${D.helped}</td></tr>
       ${METERS.map(([k, n]) => { const c = Math.round(S.m[k] - before[k]); return `<tr><td>${t_(n)}</td><td class="${c < 0 ? "neg" : "pos"}">${Math.round(S.m[k])} (${c < 0 ? "−" : "+"}${Math.abs(c)})</td></tr>`; }).join("")}</table>
       <div class="acts"><button class="mbtn pri" data-v="go">${t_(HUI.goHome)}</button><button class="mbtn" data-v="exit">${t_(UI.exit)}</button></div>`, "resm");
-    const v = await btnWait(md, "[data-v]"); closeModal(); if(v === "exit") return exit(); await homeEvening(d); if(S.day >= DAYS.length) return weekEnd(); dayIntro();
+    const v = await btnWait(md, "[data-v]"); closeModal(); if(v === "exit") return exit(); await homeEvening(d); if(S.day >= days().length) return weekEnd(); dayIntro();
   }
   // ---------- the evening at home ----------
   let Hm = null, HmP = null; const homeReady = () => HmP || (HmP = file("uy").then(() => createHome(renderer, cv, window.ShUy, people.data, { lowPower })).then(h => { Hm = h; }).catch(e => { HmP = null; throw e; }));
@@ -613,12 +638,12 @@ export async function start(host, opts = {}){
   async function weekEnd(){
     const avg = METERS.reduce((a, [k]) => a + S.m[k], 0) / 4, stars = avg >= 85 && Math.min(...METERS.map(([k]) => S.m[k])) >= 70 ? 3 : avg >= 62 ? 2 : 1; S.ended = true; save(); if(opts.onFinish) opts.onFinish({ score: Math.round(avg * 10), stars });
     const md = modal(`<div class="yr">${t_(UI.week).toUpperCase()}</div><h2>${"★".repeat(stars)}${"☆".repeat(3 - stars)} ${t_(UI.weekT)}</h2><table>${S.days.map(d => `<tr><td>${dayName(d.day)}</td><td class="${d.diff < 0 ? "neg" : "pos"}">${d.diff < 0 ? "−" : "+"}${Math.abs(d.diff)}</td></tr>`).join("")}${METERS.map(([k, n]) => `<tr><td><b>${t_(n)}</b></td><td>${Math.round(S.m[k])}</td></tr>`).join("")}<tr><td><b>${t_(HUI.fam)}</b></td><td>${Math.round(S.fam ?? 70)}</td></tr><tr><td>${t_(UI.helped)}</td><td>${S.days.reduce((a, d) => a + d.helped, 0)}</td></tr></table><p>${t_(UI.endText)}</p><div class="acts"><button class="mbtn pri" data-v="new">${t_(UI.fresh)}</button><button class="mbtn" data-v="exit">${t_(UI.exit)}</button></div>`, "resm");
-    const v = await btnWait(md, "[data-v]"); closeModal(); if(v === "exit") return exit(); const ay = S.ayol; S = fresh(); S.ayol = ay; save(); dayIntro();
+    const v = await btnWait(md, "[data-v]"); closeModal(); if(v === "exit") return exit(); const ay = S.ayol; S = newWeek(); S.ayol = ay; save(); dayIntro();
   }
   async function bribeEnd(){
     running = false; closeTalk(); S.ended = true; save(); if(opts.onFinish) opts.onFinish({ score: 0, stars: 0 });
     const md = modal(`<div class="yr">${dayName(S.day).toUpperCase()}</div><h2>${t_(UI.endBribe)}</h2><p>${t_(UI.endBribeT)}</p><div class="acts"><button class="mbtn pri" data-v="new">${t_(UI.fresh)}</button><button class="mbtn" data-v="exit">${t_(UI.exit)}</button></div>`, "resm");
-    const v = await btnWait(md, "[data-v]"); closeModal(); if(v === "exit") return exit(); const ay = S.ayol; S = fresh(); S.ayol = ay; save(); dayIntro();
+    const v = await btnWait(md, "[data-v]"); closeModal(); if(v === "exit") return exit(); const ay = S.ayol; S = newWeek(); S.ayol = ay; save(); dayIntro();
   }
 
   // small pictures of the inspector for the top bar and the choice at the start
@@ -627,9 +652,9 @@ export async function start(host, opts = {}){
     const pm = portrait("ypx"), pf = portrait("ypxf"); newDay(); running = true; busy = true; D.gap = 1e9; W.pose(.01, 0); { const a = side(4.6, 1.5, 5.2); setShot(a, side(0, .9, 0), 44); cut = true; } radio(UI.wait, UI.patrol); prog(1);
     if(opts.test) window.YPG = { sim(sec, inp = {}, fps = 30){ Object.assign(keys, inp); for(let k = 0; k < Math.round(sec * fps); k++){ step(1 / fps, simT + 1 / fps); if(people && k % 3 === 0) people.update(3 / fps, cam); } for(const k of Object.keys(inp)) keys[k] = false; if(D && running) navigate(sec); },
       shotNow(all = true){ W.pose(.016, simT); for(let k = 0; k < 90; k++) updateCam(.05); if(D){ drawHud(); navT = 0; navigate(.01); map.draw(car, { all: true }); drawMap(); } if(all) W.S.fill(cam.position.x, cam.position.z); pat.gauges({ rpm: car.rpm, kmh: Math.abs(car.u) * 3.6, gear: car.gear, limit: D.limit, siren, t: simT }); gT = -1; updateCam(.01); W.pose(.016, simT); drawWorld(.016, simT); drawWorld(.016, simT); return renderer.info.render; },
-      jump(d, k){ S.day = d; newDay(); D.k = k - 1; D.gap = 0; S.body = true; busy = false; shot = null; offFoot(); running = true; }, get S(){ return S; }, get F(){ return F; }, finish: done, get D(){ return D; }, get mark(){ return mark; }, get busy(){ return busy; }, get me(){ return me; }, get shot(){ return shot; }, get siren(){ return siren; }, DATA: { CASES, FATHER, HOME, CRASH, UI }, get running(){ return running; }, homeEvening, setCam: v => { camMode = v; }, get goal(){ return goal; }, get route(){ return route; }, car, W, M, nav, net, traffic, people, keys, act, action, setSiren, setBody, nextCall, scene, cam, look, renderer, POST, SCHOOL, CROSS, WARD, chase, step, updateCam, drawWorld, setRun: v => { running = v; }, get simT(){ return simT; } };
+      jump(d, k){ S.day = d; newDay(); D.k = k - 1; D.gap = 0; S.body = true; busy = false; shot = null; offFoot(); running = true; }, get S(){ return S; }, get F(){ return F; }, finish: done, get D(){ return D; }, get mark(){ return mark; }, get busy(){ return busy; }, get me(){ return me; }, get shot(){ return shot; }, get siren(){ return siren; }, DATA: { CASES, FATHER, HOME, CRASH, UI }, get running(){ return running; }, homeEvening, setCam: v => { camMode = v; }, get goal(){ return goal; }, get route(){ return route; }, car, W, M, nav, net, traffic, people, keys, act, action, setSiren, setBody, nextCall, scene, cam, look, renderer, POST, get SCHOOL(){ return SCHOOL; }, CROSS, WARDS, chase, step, updateCam, drawWorld, setRun: v => { running = v; }, get simT(){ return simT; } };
     view = mainView; frame();
-    const can = saved && saved.v === 1 && !saved.ended && saved.day > 0 && saved.day < DAYS.length; let v;
+    const can = saved && saved.v === 1 && !saved.ended && saved.day > 0 && saved.day < 5; let v;
     for(;;){ // redrawn when the language changes
       labels(); drawTop(); drawBar(); $(".hk-me img").src = S.ayol ? pf : pm;
       const md = modal(`<div class="yr">${t_(UI.sub)}</div><h2>${t_(UI.title)}</h2><div class="yp-lang" role="group" aria-label="Til / Язык / Language">${["O'zbekcha", "Русский", "English"].map((n, i) => `<button data-v="l${i}" aria-pressed="${i === li}">${n}</button>`).join("")}</div>
@@ -639,7 +664,7 @@ export async function start(host, opts = {}){
       md.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { S.ayol = b.dataset.g === "f"; md.querySelectorAll("[data-g]").forEach(x => x.setAttribute("aria-pressed", x === b)); $(".hk-me img").src = S.ayol ? pf : pm; });
       v = await btnWait(md, "[data-v]"); snd.wake(); if(v[0] === "l"){ li = +v[1]; try { localStorage.setItem(LKEY, LANGS[li]); } catch(e){} continue; } break;
     }
-    closeModal(); if(v === "exit") return exit(); const ay = S.ayol; S = v === "cont" && can ? Object.assign(fresh(), saved) : fresh(); S.ayol = ay; shot = null; save(); dayIntro();
+    closeModal(); if(v === "exit") return exit(); const ay = S.ayol; S = v === "cont" && can ? Object.assign(fresh(), saved) : newWeek(); S.ayol = ay; shot = null; save(); dayIntro();
   }
   function exit(){ dead = true; running = false; snd.stop(); window.removeEventListener("keydown", onKey); window.removeEventListener("keyup", onKey); ro.disconnect(); try { renderer.dispose(); renderer.forceContextLoss(); } catch(e){} root.remove(); if(opts.onExit) opts.onExit(); }
   await setup();
