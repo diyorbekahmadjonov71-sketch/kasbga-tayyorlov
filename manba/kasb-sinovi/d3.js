@@ -14,75 +14,14 @@ tasks:[]
 PROFS.push({
 id:"bank", n:"Bank kredit mutaxassisi", c:"#1565c0",
 av:{sk:"#e6b996",hair:"long",hc:"#1f1a17",out:"#1d3557",acc:"scarf",ac:"#4fa3e0",f:1},
-d:"Aholi va biznesga kredit berish bo'yicha xulosa tayyorlaydi.",
-job:"Siz tijorat bankining kredit bo'limida ishlaysiz. Yaxshi kredit oilaga uy, tadbirkorga biznes beradi. Yomon kredit mijozni qarzga botiradi, bankni esa zarar ko'rdiradi.",
+d:"5 kunlik ish haftasi: 3D bank filiali, guvohnoma va daromadni tekshirish, do'kon va mebel sexiga chiqish, kredit qo'mitasi. Kechqurun oila.",
+job:"Siz bank filialining kredit mutaxassisisiz. Yaxshi kredit oilaga va biznesga yo'l ochadi, yomoni esa odamni qarzga botiradi. Qaysi biri ekanini siz ajratasiz.",
 news:"Bank ichki byulleteni",
-sal:11000000, lad:["Kredit mutaxassisi","Bosh mutaxassis","Kredit bo'limi boshlig'i"],
-ms:[{k:"p",l:"Portfel sifati",i:"shield"},{k:"d",l:"Bank daromadi",i:"coin"},{k:"i",l:"Mijozlar ishonchi",i:"people"},{k:"k",l:"Komplayens",i:"scale"}],
-w:{diq:3,his:3,mul:2,hal:2,str:2,bil:1},
-tasks:[
-{ty:"ca", tt:"Qarz yukini hisoblang", tg:["his"],
- fr:{n:"Doniyor Ergashev", r:"iste'mol krediti so'ramoqda"},
- msg:"Mijoz maishiy texnika uchun kredit so'ramoqda. Bank qoidasi (o'yin uchun): barcha oylik kredit to'lovlari daromadning 50 foizidan oshmasligi kerak.",
- data:[["Oylik daromad (tasdiqlangan)","9 000 000 so'm"],["Mavjud kredit to'lovi","2 700 000 so'm"],["Yangi kredit to'lovi","2 400 000 so'm"]],
- q:"Yangi kredit bilan qarz yuki necha foiz bo'ladi?", u:"%", ans:56.7, tol:0.4,
- sol:"(2 700 000 + 2 400 000) ÷ 9 000 000 × 100 ≈ 56,7%. Bu 50% chegaradan yuqori: kredit shu shartlarda berilmaydi, summa yoki muddat o'zgartirilishi kerak.",
- g:{m:{p:8,i:4,k:4}, pay:5, txt:"To'g'ri: 56,7%. Siz mijozga muddatni uzaytirishni taklif qildingiz: oylik to'lov 1,8 mln so'mga tushdi, qarz yuki 50% bo'ldi va kredit berildi."},
- b:{m:{p:-10,k:-4}, pay:-5, txt:"Hisob xato chiqdi va kredit berildi. To'rt oydan keyin mijoz to'lovlarni kechiktira boshladi."},
- les:"Qarz yuki = barcha oylik kredit to'lovlari ÷ oylik daromad. U oshib ketsa, mijoz qarzni to'lay olmaydi: bu mijozga ham, bankka ham zarar.",
- hint:"Ikkala to'lovni qo'shing va daromadga bo'ling."},
-{ty:"doc", tt:"Ipoteka arizasi", tg:["diq"],
- fr:{n:"Otabek Saidov", r:"kvartira uchun ipoteka so'ramoqda"},
- msg:"Ish joyimdan ma'lumotnoma olib keldim, oyligim 12 million. Kvartira tanlab qo'ydim, garovga shu kvartira qo'yiladi.",
- docs:[{t:"Ish joyidan ma'lumotnoma", no:"«Prime Build» MChJ", f:[["Lavozimi","Loyiha menejeri"],["Oylik ish haqi","12 000 000 so'm"],["Ish staji","3 yil"]]},{t:"Soliq idorasi ma'lumoti", no:"oxirgi 6 oy", f:[["O'rtacha oylik daromad","4 100 000 so'm",1,"Rasmiy soliq ma'lumotida daromad 4,1 mln so'm, ma'lumotnomada 12 mln so'm. Ma'lumotnoma soxta bo'lishi yoki daromad yashirilgan bo'lishi mumkin."],["Ish beruvchi","«Prime Build» MChJ"]]},{t:"Garov baholash hisoboti", no:"kvartira", f:[["Bozor qiymati","850 mln so'm"],["Baholovchi","«Ekspert Baho» MChJ"],["Baholovchi litsenziyasi","2025-yilda muddati tugagan",1,"Litsenziyasi tugagan baholovchining hisoboti haqiqiy emas: garov qiymati tasdiqlanmagan."]]}],
- acts:[["ok","Kreditni tasdiqlash"],["back","Qo'shimcha hujjat so'rash"],["no","Asoslab rad etish"]],
- out:{
-  ok:{t:"b", m:{p:-14,k:-10}, pay:-10, txt:"Ipoteka tasdiqlandi.", later:{n:2,h:"Ipoteka bo'yicha to'lovlar to'xtadi",txt:"Mijozning haqiqiy daromadi kreditni to'lashga yetmadi. Garov qayta baholandi va qiymati 620 mln so'm chiqdi. Bank zarar ko'rmoqda.", m:{p:-12,d:-8}, pay:-10}},
-  back:{t:"m", m:{k:4,p:2}, pay:0, txt:"Siz rasmiy daromadni tasdiqlovchi hujjat va yangi baholash so'radingiz. Mijoz boshqa qaytmadi. Yo'nalish to'g'ri, lekin daromaddagi uch baravar farq rad etish uchun yetarli asos edi."},
-  no:{t:"g", m:{p:8,k:8}, pay:6, txt:"Siz daromad va baholashdagi nomuvofiqlikni ko'rsatib, arizani asosli rad etdingiz. Bank xavfsizlik xizmati ma'lumotnoma soxta ekanini tasdiqladi."}
- },
- les:"Daromadni mustaqil manba (soliq ma'lumotlari, bank ko'chirmasi) bilan tekshiring. Garovni baholovchining litsenziyasi amal qilishi shart.",
- hint:"Ma'lumotnomadagi oylikni soliq ma'lumoti bilan solishtiring va baholovchi litsenziyasiga qarang."},
-{ty:"ch", tt:"22 yoshli tadbirkor", tg:["str","mul"],
- fr:{n:"Nilufar Abdullayeva", r:"tikuvchilik sexi ochmoqchi", f:1},
- msg:"Nilufar 22 yoshda, kollejni tikuvchilik bo'yicha tamomlagan. Yoshlar biznesi dasturi bo'yicha 150 mln so'm imtiyozli kredit so'ramoqda. Biznes-reja puxta, mahallada 30 ta buyurtma oldindan yig'ilgan. Garovi yo'q, boshqa sexda 1 yil ishlagan.",
- ops:[
-  {l:"Garov yo'q, tajriba kam: rad etaman", o:{t:"m", m:{i:-8,d:-2}, pay:0, txt:"Xavfdan qochildi. Nilufar boshqa bankka bordi va 6 oyda 8 kishilik sex ochdi."}},
-  {l:"Kafolat fondi kafilligi va bosqichli moliyalashtirish bilan tasdiqlayman: avval uskuna, keyin aylanma mablag'", o:{t:"g", m:{p:4,d:6,i:10}, pay:6, txt:"Kafolat fondi xavfning bir qismini o'z zimmasiga oldi, mablag' bosqichma-bosqich berildi. Bir yilda sex 9 kishini ish bilan ta'minladi, to'lovlar o'z vaqtida."}},
-  {l:"Biznes-reja yaxshi, hech qanday shartsiz to'liq beraman", o:{t:"m", m:{d:4,p:-6}, pay:0, txt:"Kredit berildi, lekin aylanma mablag' birinchi oydayoq ijara va ta'mirga sarflanib ketdi. To'lovlar 2 oy kechikdi."}}
- ],
- les:"Garovsiz yosh tadbirkorga kafolat fondi va bosqichli moliyalashtirish orqali kredit berish mumkin: xavf kamayadi, imkoniyat saqlanadi.",
- hint:"Xavfni kamaytirib, imkoniyatni saqlaydigan variant bormi?"},
-{ty:"ch", tt:"Sug'urta sotish «rejasi»", tg:["hal","mul"], eth:1,
- fr:{n:"Filial boshlig'i", r:"oylik reja yig'ilishi"},
- msg:"Bu oy sug'urta sotish rejasi bajarilmayapti. Har bir kreditga sug'urta polisini qo'shib bering. Mijozga aytib o'tirmang, shartnomaga kiritib qo'yasiz.",
- ops:[
-  {l:"Buyruqni bajaraman: reja bajarilishi kerak", o:{t:"b", m:{d:6,i:-10,k:-14}, pay:5, txt:"Reja bajarildi.", later:{n:1,h:"Mijozlar Markaziy bankka shikoyat qildi",txt:"Ko'plab mijoz roziligisiz sug'urta qo'shilganini aniqladi. Iste'molchilar huquqlari buzilgani uchun bankka jarima va ko'rsatma berildi.", m:{k:-12,i:-8}, pay:-15}}},
-  {l:"Sug'urtani ixtiyoriy xizmat sifatida taklif qilaman va mijozga rad etish huquqini tushuntiraman", o:{t:"g", m:{i:8,k:8,d:2}, pay:3, txt:"Mijozlarning bir qismi sug'urtani o'zi tanladi. Reja to'liq bajarilmadi, lekin birorta shikoyat bo'lmadi."}},
-  {l:"Bajarmayman va boshliqqa yozma e'tiroz bildiraman", o:{t:"g", m:{k:10,i:4}, pay:0, txt:"Komplayens bo'limi e'tirozingizni qo'llab-quvvatladi va filialda bunday amaliyotni taqiqladi."}}
- ],
- les:"Mijozning roziligisiz qo'shimcha xizmatni «qo'shib sotish» iste'molchi huquqlarini buzadi. Har bir xizmat ixtiyoriy va tushuntirilgan bo'lishi kerak.",
- hint:"Mijoz shartnomada nimaga rozi bo'layotganini biladimi?"},
-{ty:"doc", tt:"Qurilish mollari do'koni uchun kredit", tg:["diq","his"],
- fr:{n:"Farrux Ismoilov", r:"«Farrux Qurilish» YaTT"},
- msg:"Do'konimni kengaytirmoqchiman, 300 mln so'm aylanma mablag' kerak. 5 yildan beri ishlayman.",
- docs:[{t:"Moliyaviy ko'rsatkichlar", no:"oxirgi 12 oy", f:[["Yillik tushum (kassa)","2,4 mlrd so'm"],["Sof foyda","290 mln so'm"],["Mavjud qarzlar","yo'q"]]},{t:"Kredit tarixi", no:"kredit byurosi", f:[["Oldingi kreditlar","3 ta, hammasi o'z vaqtida yopilgan"],["Kechikishlar","yo'q"]]},{t:"Garov", no:"mulk", f:[["Garov turi","Do'kon binosi"],["Baholash","520 mln so'm, litsenziyali baholovchi, 2026-yil"]]},{t:"So'ralgan kredit", no:"ariza", f:[["Summa","300 mln so'm"],["Muddati","24 oy"],["Oylik to'lov","taxminan 15,8 mln so'm"]]}],
- acts:[["ok","Tasdiqlash"],["back","Qo'shimcha hujjat so'rash"],["no","Rad etish"]],
- out:{
-  ok:{t:"g", m:{d:8,p:4,i:6}, pay:6, txt:"Hamma ko'rsatkich mos: oyiga o'rtacha 24 mln so'm foyda 15,8 mln so'm to'lovni bemalol qoplaydi, kredit tarixi toza, garov yetarli. Do'kon kengaydi, to'lovlar o'z vaqtida."},
-  back:{t:"m", m:{i:-4,d:-2}, pay:0, txt:"Qo'shimcha hujjat so'raldi, lekin hammasi joyida edi. Mijoz ikki hafta yo'qotdi va boshqa bankka o'tishni o'ylay boshladi."},
-  no:{t:"b", m:{d:-8,i:-8}, pay:-5, txt:"Ishonchli mijoz asossiz rad etildi va raqobatchi bankka ketdi. Bank yaxshi daromaddan mahrum bo'ldi."}
- },
- les:"Yaxshi kredit mutaxassisi xavfni topadi, lekin ishonchli mijozni ham taniydi. Asossiz rad etish ham bank uchun yo'qotish.",
- hint:"Oylik to'lovni oylik foyda bilan solishtiring: 290 mln so'm yiliga qancha oyiga to'g'ri keladi?"}
-],
-course:{t:"Kredit tahlili asoslari", les:[
- ["Qarz yuki","Qarz yuki = barcha oylik to'lovlar ÷ oylik daromad. Chegaradan oshsa, summa yoki muddat o'zgartiriladi."],
- ["Mustaqil tekshiruv","Ma'lumotnomadagi daromad soliq ma'lumotlari va bank ko'chirmasi bilan solishtiriladi. Baholovchi litsenziyasi amal qilishi shart."],
- ["Mijoz huquqlari","Qo'shimcha xizmatlar (sug'urta va boshqalar) faqat mijozning ongli roziligi bilan qo'shiladi."]],
- q:[["Daromad 10 mln, to'lovlar 3 mln va 2,5 mln. Qarz yuki necha foiz?",["55%","30%","25%","45%"],0],
-    ["Ma'lumotnomada 12 mln, soliq ma'lumotida 4 mln. Nima qilasiz?",["Ma'lumotnomaga ishonaman","O'rtachasini olaman","Nomuvofiqlik sababli rad etaman yoki tekshiraman","Kreditni ikki baravar oshiraman"],2],
-    ["Sug'urtani kreditga qanday qo'shish mumkin?",["Mijozga aytmasdan","Faqat mijoz roziligi bilan","Faqat reja bajarilmasa","Har doim majburiy"],1]]}
+sal:0, salT:"Bank filiali", lad:["Kredit mutaxassisi","Bosh mutaxassis","Kredit bo'limi boshlig'i"],
+ms:[{k:"p",l:"Portfel",i:"shield"},{k:"i",l:"Ishonch",i:"people"},{k:"d",l:"Daromad",i:"coin"},{k:"e",l:"Energiya",i:"bolt"}],
+w:{diq:3,his:3,mul:3,hal:3,str:1,bil:1},
+note:"Bu o'yin. Bank, odamlar va voqealar to'qima.",
+tasks:[]
 });
 
 PROFS.push({
