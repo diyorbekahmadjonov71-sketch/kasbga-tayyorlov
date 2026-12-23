@@ -7,6 +7,7 @@ import { createWorld, createChase, QUALITY } from "./shdunyo.js";
 import { createNav, createMap, latin } from "./shyol.js";
 import { createSound } from "./shovoz.js";
 import { createTaxiCar, COBALT, SEATS, DOORS } from "./shtaksi.js";
+import { createMusic } from "./musiqa.js";
 import { BHM, FINES, fineSum, TARIFF, COMMISSION, FUEL, TK, METERS, DAYS, NAMES_M, NAMES_F, NAMES_OLD, FOODS, HELLO, RUSH, THANKS, UPSET, TALK, UI, RULES, SOURCES } from "./taksidata.js";
 
 const KEY = "kasb-taksi-v2", LKEY = "bilga-lang", LANGS = ["uz", "ru", "en"];
@@ -85,10 +86,12 @@ export async function start(host, opts = {}){
   const cv = $(".hk-cv"), ov = $(".hk-ov"), topEl = $(".hk-top"), msEl = $(".yp-ms"), phone = $(".tk-phone"), phoneB = $(".tk-ph-b"), phoneS = $(".tk-ph-s"), toasts = $(".tk-toasts"), actBtn = $(".tk-act"), mapCv = $(".tk-map"), navEl = $(".tk-nav"), fadeEl = $(".hk-fade"), talkEl = $(".yp-talk"), bub = $(".tk-bub");
   const lowPower = window.innerWidth < 760 || /Android|iPhone|iPad/i.test(navigator.userAgent), touch = matchMedia("(pointer: coarse)").matches || opts.touch;
   const tx_ = (a, kb) => { const s = t_(a); return touch ? s.replace(/ \([A-Z]\)$/, "") : kb ? s + " (" + kb + ")" : s; };
+  const music = createMusic(root, { lang: () => li, touch }); // YouTube musiqasi: panel va yuqoridagi tugma (musiqa.js)
   function labels(){
     document.documentElement.lang = LANGS[li]; root.setAttribute("aria-label", t_(UI.title)); $(".yp-ti").textContent = t_(UI.title); $(".yp-r").textContent = t_(UI.app); $(".tk-spd small").textContent = t_(UI.kmh);
     const b = a => root.querySelector(`.hk-btns [data-a=${a}]`); b("belt").textContent = tx_(UI.belt, "B"); b("cam").textContent = tx_(UI.view, "C"); b("help").textContent = t_(UI.rules); b("exit").textContent = t_(UI.exit);
     root.querySelectorAll(".tk-touch button").forEach(q => { const n = t_(UI.touch[q.dataset.k]); q.setAttribute("aria-label", n); if(q.dataset.k === "gas" || q.dataset.k === "brake") q.textContent = n; });
+    music.labels();
   }
   labels();
   ov.hidden = false; ov.innerHTML = `<div class="md"><h2>${t_(UI.loading)}</h2><p class="sub">${t_(UI.loading2)}</p><div class="yp-load"><u></u></div></div>`;

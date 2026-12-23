@@ -104,6 +104,8 @@ Raqamlar haqiqiy va manbasi o'yin ichidagi «Qoidalar» oynasida keltirilgan:
 
 Yoqilg'i sarfi, metan ballonining hajmi va har bir shoxobchaning narxi o'yin uchun taxminiy. Kun oxirida hisobot: yo'l haqi, komissiya, shu kuni sarflangan yoqilg'i (bakda qolgani ertangi kunga o'tadi), jarimalar, choychaqa va kunlik reja. Besh kundan keyin haftalik natija va yulduzlar.
 
+**Musiqa.** YPX rejimidagi kabi: «Musiqa» tugmasi YouTube havolasidagi playlist yoki qo'shiqni panelda qo'yadi (`src/musiqa.js`, ikkala o'yinda umumiy).
+
 ## YPX xodimi rejimi: «5 kunlik smena»
 
 Kasblar ro'yxatida «YPX xodimi» kartasi bosilganda ochiladi (`docs/oyinlar/ypx.js` va shahar fayllari `docs/oyinlar/shahar-*.js`; manbasi `manba/hokim/src/ypx.js`, `ypxdata.js`, `ypxhome.js` va `sh*.js`; yig'ish: `node build-ypx.mjs`). O'yin uch tilda, til boshlash oynasida tanlanadi.
@@ -111,6 +113,8 @@ Kasblar ro'yxatida «YPX xodimi» kartasi bosilganda ochiladi (`docs/oyinlar/ypx
 Voqealar Toshkent markazining haqiqiy ko'chalarida bo'ladi: xarita OpenStreetMap'dan (© OpenStreetMap contributors, ODbL), taxminan 5,4 × 5,6 km, ko'cha nomlari haqiqiy. Binolarning ko'rinishi va chiroqlar taxminiy, odamlar, vaziyatlar va YPX posti to'qima. Inspektor har kuni postdan chiqib patrul mashinasiga o'tiradi, chaqiruvlar ratsiyaga keladi: qoidabuzarni to'xtatish va suhbat, qochgan haydovchini quvish, maktab oldida bolalarni o'tkazish, YTH joyi, buzuq svetoforda harakatni tartibga solish, tez yordam mashinasini kuzatib borish, pora taklifi. Qarorlar Ishonch, Xavfsizlik, Qonuniylik va Halollik ko'rsatkichlariga ta'sir qiladi; kun oxirida hisobot, hafta oxirida yulduzlar.
 
 Mashinani tashqaridan yoki kabinadan haydash mumkin («Kamera» tugmasi). Ish kuni tugagach inspektor uyiga, oilasi yoniga qaytadi.
+
+**Musiqa.** Yuqoridagi «Musiqa» tugmasi (klaviaturada M, telefonda ♪) panel ochadi: o'yinchi YouTube'dagi istalgan playlist yoki qo'shiq havolasini qo'yadi, YouTube'ning o'z pleyeri panelda ko'rinib turib chaladi. Oxirgi beshta havola eslab qolinadi. Panel yopilsa, musiqa to'xtaydi (YouTube qoidasi: pleyer ko'rinib turishi kerak). Tashqi pleyerga ruxsat bermaydigan sahifada, masalan Claude artefaktida, pleyer o'rniga «YouTube'da ochish» havolasi chiqadi va musiqa yangi oynada chaladi.
 
 Jarimalar BHM 440 000 so'm bo'yicha, moddasi bilan (`ypxdata.js`); manbalar va sanalari fayl boshida va o'yindagi «Qoidalar» oynasida.
 

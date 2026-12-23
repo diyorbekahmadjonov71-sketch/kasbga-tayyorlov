@@ -57,6 +57,14 @@ Talablar: real amaldorlarning ismi ishlatilmaydi; jarima, maosh, narx kabi raqam
 - Kun oxirida sarflangan yoqilg'i hisoblanadi (bakda qolgani ertangi kunga o'tadi).
 - 2026-yil 22-dekabr: o'yin YPX o'yinidagi haqiqiy Toshkent shahriga, o'sha grafika va odamlar bilan ko'chirildi; mashina Chevrolet Cobalt (shahar mashinalarining modeli, kabina patrul mashinasi qismlaridan, haydovchi eshigi ochiladi). Xaritadagi beshta shoxobcha OpenStreetMap'dan, ikkitasi o'yin uchun metan deb olingan (o'yindagi «Qoidalar» da yozilgan). Telefonda tugmalardagi klaviatura harflari ko'rinmaydi.
 
+## Musiqa (taksi va YPX)
+
+- Foydalanuvchi qarori (2026-yil 23-dekabr): taksi va YPX o'yinlarida YouTube'dan qo'shiq eshitish. O'yinchi havolani o'zi qo'yadi, tayyor playlist yo'q. Ishni 1-akkaunt qildi (branch `oyin/musiqa`).
+- Hammasi `src/musiqa.js` da: yuqoridagi tugma (M, telefonda ♪), panel, havolani tekshirish (`parseYouTube`: youtube.com, youtu.be, music.youtube.com, shorts, faqat video yoki playlist id), oxirgi 5 ta havola (`localStorage` dagi `kasb-musiqa-v1`), uch tildagi matnlar. `taksi.js` va `ypx.js` da faqat import, `createMusic(root, { lang, touch })` va `labels()` ichida `music.labels()`.
+- Pleyer YouTube'ning o'zi (`youtube-nocookie.com/embed`, kamida 200×200, ko'rinib turadi). Panel yopilsa, pleyer o'chiriladi: YouTube qoidasi pleyerni yashirib, faqat ovozini qo'yishga ruxsat bermaydi.
+- Claude artefakti boshqa saytlarning iframe'ini bloklaydi. `securitypolicyviolation` hodisasi kelsa, pleyer o'rniga «YouTube'da ochish» havolasi ko'rsatiladi. GitHub Pages saytida pleyer o'yin ichida chaladi.
+- Telefonda panel ilova yoki ratsiya panelining tagida turadi, joy yetmasa ular ostida qoladi; yotiq telefonda xarita o'rnida. Panelni sarlavhasidan sudrab ko'chirish mumkin. Havola maydoniga yozilgan harflar mashinani haydamaydi.
+
 ## YPX o'yini: bilish kerak bo'lganlar
 
 Foydalanuvchi so'rovi (2026-yil 22-dekabr): grafika va haydash GTA 6 ga imkon qadar yaqin, shahar esa haqiqiy Toshkentga maksimal o'xshash bo'lsin; Higgsfield'dan foydalanishga ruxsat bergan. Shuning uchun o'yin qayta yozildi va haqiqiy xaritaga ko'chirildi.

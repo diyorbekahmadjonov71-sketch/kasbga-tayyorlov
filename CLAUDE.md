@@ -50,6 +50,7 @@ Foydalanuvchi bilan o'zbek tilida (lotin yozuvida) gaplashing.
 - Ishni boshlashdan oldin `git pull`.
 - 1-akkaunt: Bilga (`manba/bilga`). 2-akkaunt: o'yinlar (`manba/hokim`, `manba/kasb-sinovi`). Boshqa qismga tegish kerak bo'lsa, avval foydalanuvchi bilan kelishiladi.
 - Istisno (foydalanuvchi qarori, 2026-12-22): taksi o'yinini haqiqiy Toshkent shahriga 1-akkaunt ko'chirdi (branch `oyin/taksi-toshkent`, 9-pull request). U `main` ga qo'shilguncha 2-akkaunt taksi fayllariga (`taksi.js`, `taksidata.js`, `shtaksi.js`, `build-taksi.mjs`, `test/tk/`) tegmaydi. `shdunyo.js` ga qo'shilgan `car` va `patrol: false` sozlamalari YPX'ni o'zgartirmaydi.
+- Istisno (foydalanuvchi qarori, 2026-12-23): taksi va YPX o'yinlariga musiqa pleyerini (`src/musiqa.js`) 1-akkaunt qo'shdi (branch `oyin/musiqa`). `taksi.js` va `ypx.js` da faqat uch qator o'zgargan: import, `createMusic(...)` va `labels()` ichida `music.labels()`.
 - Har bir ish alohida branch'da (`bilga/...` yoki `oyin/...`), tugagach `main` ga pull request.
 - Ikkala branch ham `docs/` ni o'zgartirgan bo'lsa, birlashtirishda ziddiyat chiqadi: `main` da `./build.sh` ni qayta ishga tushirib, natijani commit qiling.
 - Muhim qaror yoki yangi qoida chiqsa, shu faylga yozing, aks holda ikkinchi akkaunt uni bilmaydi.
