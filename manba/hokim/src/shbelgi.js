@@ -10,8 +10,8 @@ export function createProps(scene, { hi = true, rings: RN = 6 } = {}) {
   const D = {}; const doors = (list, map, root = scene) => { const wood = M("#ffffff", .5, { map }); for (const k in list) { const d = list[k], w = d.w - .015, g = grp(me(box(w, 2.075, .042), wood, w / 2, 1.045, 0)); for (const s of [-1, 1]) g.add(me(rb(.045, .16, .012), met, w - .085, 1.04, s * .027), me(cyl(.009, .05, 8), met, w - .085, 1.06, s * .05, P / 2), me(rb(.12, .02, .018), met, w - .13, 1.06, s * .078)); g.position.set(d.p[0] + .005 * Math.cos(d.a), 0, d.p[1]); g.rotation.y = d.a; root.add(g); D[k] = { g, d, x: d.p[0] + Math.cos(d.a) * d.w / 2, z: d.p[1] - Math.sin(d.a) * d.w / 2, a: 0, open: false, root }; } };
   // ---- a ring on the floor with an arrow
   const gold = new THREE.MeshBasicMaterial({ color: "#f5b921", transparent: true, opacity: .92, depthWrite: false }), arrow = new THREE.MeshBasicMaterial({ color: "#f5b921" }), rings = Array.from({ length: RN }, () => { const g = grp(me(new THREE.RingGeometry(.26, .34, 36), gold, 0, .016, 0, -P / 2), me(new THREE.ConeGeometry(.10, .19, 4), arrow, 0, 1.95, 0, P)); g.visible = false; scene.add(g); return g; });
-  /** l: [[x, z, height of the arrow]] */
-  const mark = (l) => rings.forEach((g, i) => { g.visible = !!(l && l[i]); if (l && l[i]) { g.position.set(l[i][0], 0, l[i][1]); g.userData.y = l[i][2] || 0; } });
+  /** l: [[x, z, height of the arrow, height of the floor there]] */
+  const mark = (l) => rings.forEach((g, i) => { g.visible = !!(l && l[i]); if (l && l[i]) { g.position.set(l[i][0], l[i][3] || 0, l[i][1]); g.userData.y = l[i][2] || 0; } });
   // ---- round signs above people's heads
   const SIGN = {
     qol: ["#2f8f5b", (x) => { x.fillStyle = "#fff"; for (const [a, h] of [[-19, 26], [-7, 36], [5, 34], [17, 26]]) { x.beginPath(); x.roundRect(a - 5, 4 - h, 10, h + 8, 5); x.fill(); } x.beginPath(); x.roundRect(-24, 0, 46, 30, 13); x.fill(); x.save(); x.translate(-22, 14); x.rotate(-.75); x.beginPath(); x.roundRect(-20, -5, 26, 11, 5); x.fill(); x.restore(); }],

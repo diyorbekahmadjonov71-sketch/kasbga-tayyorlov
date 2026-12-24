@@ -9,6 +9,13 @@ for c in C: # every rectangle on its own, so that light does not leak from one w
     x,y,w,hh=[int(v) for v in c[9:]]; a=A[y:y+hh,x:x+w]; m=(a[...,3]>.5).astype(np.float32); r=np.sqrt(np.maximum(a[...,:3],0)); n=0
     while m.min()<1 and m.max()>0 and n<400: # places under furniture take the light of their neighbours
         k=cv2.blur(m,(3,3),borderType=cv2.BORDER_CONSTANT); b=cv2.blur(r*m[...,None],(3,3),borderType=cv2.BORDER_CONSTANT); z=(m<.5)&(k>0); r[z]=b[z]/k[z][:,None]; m[z]=1; n+=1
+    # everything but floors and table tops (their sun and shadows stay sharp): lone bright specks, a ray that happened to find a lamp, take the light around them
+    n3=np.cross(c[3:6],c[6:9]); area=np.linalg.norm(n3); up=n3[1]>.3*area
+    if min(w,hh)>8 and not up:
+        for _ in range(4): b=cv2.medianBlur(r.astype(np.float32),5); z=np.abs(r-b).max(2)>.008+.02*b.max(2); z&=r.max(2)<b.max(2)*1.6; r[z]=b[z]
+    if area>.8 and min(w,hh)>7 and not up: # walls and ceilings: the light changes slowly there, so the grain of the lamps goes
+        for ks in (9,7): b=np.dstack([cv2.medianBlur(np.clip(r[...,q]*150,0,255).astype(np.uint8),ks) for q in range(3)]).astype(np.float32)/150; z=(np.abs(r-b).max(2)>.02)&(r.max(2)<b.max(2)*1.6); r[z]=b[z]
+        r=cv2.bilateralFilter(r.astype(np.float32),17,.16,5,borderType=cv2.BORDER_REPLICATE)
     if min(w,hh)>6:
         for d,sg in ((5,.075),(7,.05)): r=cv2.bilateralFilter(r.astype(np.float32),d,sg,2.2,borderType=cv2.BORDER_REPLICATE)
     L[y-1:y+hh+1,x-1:x+w+1]=np.pad(r,((1,1),(1,1),(0,0)),"edge")

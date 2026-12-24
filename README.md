@@ -67,9 +67,9 @@ Yuqoridagi **Hamyon** tugmasi shaxsiy pulni boshqaradi (omonat, oltin, dollar, a
 
 Raqamlar haqida: maosh, narxlar va foizlar o'yin uchun taxminiy; qonuniy mexanizmlar real (tuman Kengashining yer solig'iga 0,7–3,0 koeffitsiyent qo'llashi, davlat xizmatchisiga intizomiy jazolar, qimor faqat litsenziya asosida). Manbalar «Bilasizmi?» kartalarida.
 
-## Vazir rejimi: «Vazir: 5 yil»
+## Vazir rejimi: «Vazir: 5 yil» (saytdan olingan)
 
-Kasblar ro'yxatida «Moliya vaziri» kartasi bosilganda 3D rejim ochiladi. Siz Iqtisodiyot va moliya vazirisiz (erkak yoki ayol), o'yin 60 oy (2027–2031). Boshlang'ich raqamlar 2027-yil Davlat budjeti loyihasi va budjetnomasidan: daromad 416 trln, xarajat 464,7 trln so'm, YaIM 2 802 trln, umumiy fiskal taqchillik YaIMning 3 foizi, yangi qarz uchun yagona limit 85 trln, qarz foizlari 28,5 trln.
+Bu o'yin 2026-yil 24-dekabrda foydalanuvchi qarori bilan ro'yxatdan olindi, o'rnida «Sudya» (quyida). Manbasi repoda qolgan, shuning uchun tavsifi ham turibdi. Siz Iqtisodiyot va moliya vazirisiz (erkak yoki ayol), o'yin 60 oy (2027–2031). Boshlang'ich raqamlar 2027-yil Davlat budjeti loyihasi va budjetnomasidan: daromad 416 trln, xarajat 464,7 trln so'm, YaIM 2 802 trln, umumiy fiskal taqchillik YaIMning 3 foizi, yangi qarz uchun yagona limit 85 trln, qarz foizlari 28,5 trln.
 
 **Vazirlik binosi.** Vazir asosan vazirlik ichida ishlaydi. Bitta qavat yuqoridan ko'rinadi (old devorlari kesilgan, xonalar shisha to'siqli): lift holli, vazir qabulxonasi va kabinet eshigi, kollegiya zali (oval stol, ekran, bayroqlar), Davlat budjeti siyosati departamenti, Davlat qarzi departamenti (kotirovkalar ekrani), G'aznachilik (to'lovlar navbati ekrani), Soliq-budjet siyosati va makroprognoz departamenti, Davlat xaridlari va ichki audit, «Ochiq budjet» markazi. Derazadan Toshkent ko'rinadi: Tashkent City minoralari va teleminora. Xodimlar kompyuterda ishlaydi, koridorda papka ko'tarib yurishadi. Devordagi ekranlar o'yindagi raqamlarni ko'rsatadi: g'azna qoldig'i, qarz/YaIM, kurs, Evrobond foizi, budjet loyihasining tayyorligi.
 
@@ -178,6 +178,16 @@ Qarorlar kassa, mijozlar, jamoa va qonunga ta'sir qiladi. Pora berilsa, uch yuld
 
 Kafe, odamlar, narxlar va voqealar to'qima; «Oila oshxonasi» o'yindagi kafe. Qoida va raqamlar 2026-yil dekabr holatiga, manbasi va sanasi bilan o'yindagi «Yo'riqnoma» oynasida, manbada `kfdata.js` dagi `SRC` va `kfdata2.js` dagi `SRC2` da. O'yin huquqiy yoki moliyaviy maslahat emas.
 
+## Sudya rejimi: «Yordamchi, advokat, sudya»
+
+Kasblar ro'yxatida «Sudya» kartasi bosilganda 3D rejim ochiladi (`docs/oyinlar/sudya.js`, `sud-xona.js`, `sud-odam.js`; qolgan odamlar va uy xonasi boshqa o'yinlarning fayllaridan: `kasb-odam.js`, `idora-odam.js`, `savdo-odam.js`, `kiyim-odam.js`, `shahar-odam.js`, `shahar-uy.js`; manbasi `manba/hokim/src/sudya.js`, `sd*.js`, `shsud.js`; umumiy dvigatel `shhafta.js` va umumiy vaziyat turlari `kasbish.js`; yig'ish: `node build-sudya.mjs`). O'yin uch tilda, o'yinchi erkak yoki ayol. Huquqshunos, advokat yoki sudya bo'lishni o'ylayotganlar uchun: uchala kursi ham bitta haftada.
+
+Besh kun, 22 ish. **1-kun, sudya yordamchisi:** aliment arizasidagi kamchiliklar, yo'lakdagi konvert, majlisgacha o'n daqiqada zaldagi besh joy, guvoh gapini bayonnomaga aniq yozish. **2-kun, advokat:** gumon qilinuvchi bilan birinchi uchrashuv, yettita dalildan qaysi biri qonuniy, qorovul-guvohni so'roq qilish, himoya nutqi. **3-kun, sudya (jinoyat va ma'muriy ishlar):** davlat bayrog'i oldida qasamyod va sudya libosi, velosiped o'g'risi va yarashuv, ijaraga berilgan mashinaning jarimasi, yo'l hodisasida to'xtash yo'li hisobi, internetdagi soxta do'kon, butun shahar «qamang» degan pora ishi. **4-kun, sudya (oila, meros, mehnat):** ajrim arizasi, o'n yoshli bolani tinglash, tilxatsiz qarz, vasiyat va majburiy ulush, yigirma daqiqa kechikkani uchun ishdan bo'shatish. **5-kun, sudya (davlat va biznes):** yuqoridan qo'ng'iroq, hokimlik qarori va ayvon, kechikkan to'lov uchun penya, ikki firmaning kelishuvi. Kechqurun uyda oila.
+
+Qarorlar qonun, xolislik, ishonch va muddatga ta'sir qiladi. Har ishning oxirida qonun moddasi sodda so'z bilan va manbasi beriladi. Bosimga yoki poraga ko'nilsa, uch yulduz berilmaydi, ikkinchisida o'yin tugaydi.
+
+Odamlar, firmalar va ishlar to'qima. Moddalar 2026-yil dekabr holatiga (lex.uz), manbada `sddata.js` dagi `SRC` va `sddata2.js` dagi `SRC2` da. Haqiqiy sudya bir turdagi ishlarni ko'radi, o'yinda esa har kuni boshqa sudda. O'yin yuridik maslahat emas.
+
 ## Chegarachi rejimi: «Chegarachi: 5 yil»
 
 Kasblar ro'yxatida «Chegarachi» kartasi bosilganda 3D rejim ochiladi. Siz DXX Chegara qo'shinlarining yosh leytenantisiz (erkak yoki ayol), o'tkazish punktida pasport nazoratida ishlaysiz. O'yin 60 oy (2027–2031). Har yili buyruq bilan boshqa punktga o'tkazilasiz, oila ham siz bilan ko'chadi:
@@ -238,7 +248,7 @@ docs/                     tayyor sayt (GitHub Pages shu yerdan ko'rsatadi)
   index.html              Bilga platformasi (brauzer versiyasi): dasturlar, ishlar, biz haqimizda, kabinetlar, profil, sertifikat
   oyinlar/index.html      MyNextJobs: 11 ta kasb o'yini
   oyinlar/hokim.js        «Hokim: 5 yil» rejimi (3D tuman + hikoya), hokim kartasi bosilganda yuklanadi
-  oyinlar/vazir.js        «Vazir: 5 yil» rejimi (3D vazirlik binosi + budjet), «Moliya vaziri» kartasi bosilganda yuklanadi
+  oyinlar/sudya.js        «Sudya» rejimi (3D sud binosi, 22 ta ish), «Sudya» kartasi bosilganda yuklanadi; sud-xona.js va sud-odam.js ham kerak
   oyinlar/chegara.js      «Chegarachi: 5 yil» rejimi (3D o'tkazish punkti + hujjat tekshiruvi), «Chegarachi» kartasi bosilganda yuklanadi
   oyinlar/taksi.js        «Taksi haydovchisi» rejimi (Toshkent shahri, yo'lovchi va taom yetkazish), «Taksi haydovchisi» kartasi bosilganda yuklanadi; shahar fayllari shahar-*.js YPX bilan umumiy
   oyinlar/ypx.js          «YPX xodimi» rejimi (haqiqiy Toshkent ko'chalarida patrul, ta'qib, YTH, chorraha), «YPX xodimi» kartasi bosilganda yuklanadi
@@ -259,7 +269,7 @@ manba/bilga/              platforma manbasi
 manba/kasb-sinovi/        asosiy sahifa manbasi (src.html, d1–d3.js kasblar, engine.js, sahnalar, build.py)
 manba/hokim/              hokim rejimi manbasi
   story/*.ink             barcha voqealar va qarorlar, ink tilida (inkle)
-  vstory/*.ink            vazir rejimi voqealari: budjet tsikli, yillar bo'yicha masalalar, departamentlar, oila, inqirozlar, viloyatlarga safar (80_vsafar.ink)
+  vstory/*.ink            vazir rejimi (saytda yo'q) voqealari: budjet tsikli, yillar bo'yicha masalalar, departamentlar, oila, inqirozlar, viloyatlarga safar (80_vsafar.ink)
   src/trip.js             safar sahnasi: xarita ustida parvoz, aeroport, muammo joyi (src/uzmap.json — Natural Earth chegaralari)
   src/airport.js          aeroport va samolyot modeli, qo'nish va uchish traektoriyalari
   cstory/*.ink            chegarachi rejimi voqealari: 5 ta punkt, oila va xatolar oqibati

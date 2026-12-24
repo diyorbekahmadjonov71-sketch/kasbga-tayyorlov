@@ -11,7 +11,7 @@ Holat: 2026-yil 24-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar di
 | Kasb (`id`) | Hozirgi ko'rinishi | Fayllar |
 |---|---|---|
 | Tuman hokimi (`hokim`) | 3D, «Hokim: 5 yil», odamlari boshqa o'yinlardagi haqiqiy modellar, hokimning qora sedani | `game.js`, `world.js`, `office.js`, `home.js`, `hot.js`, `map.js`, `sim.js`, `data.js`, odamlar `hkodam.js`, mashina `hkmalibu.js`, hikoya `story/*.ink`; boshqa o'yinlardan `shahar-odam.js`, `talim-odam.js`, `idora-odam.js`, `kasb-odam.js`, `savdo-odam.js` |
-| Moliya vaziri (`moliya`) | 3D, «Vazir: 5 yil» | `vgame.js`, `ministry.js`, `trip.js`, `airport.js`, `vstage.js`, `vsim.js`, `vdata.js`, hikoya `vstory/` |
+| Sudya (`sudya`) | 3D sud binosi va advokatlik byurosi, «5 kunlik ish haftasi» (1-kun yordamchi, 2-kun advokat, 3–5-kunlar sudya), 22 ta ish, uch tilda | `sudya.js`, `sddata.js`, `sddata2.js`, `sdhome.js`, `sdnarsa.js`, binosi `shsud.js`, rasmlari `shsdrasm.js`, umumiy `kasbish.js` va dvigatel `shhafta.js` (quyida «Sudya o'yini» bo'limida); fayllari `docs/oyinlar/sudya.js`, `sud-xona.js`, `sud-odam.js`; boshqa o'yinlardan: `kasb-odam.js`, `idora-odam.js`, `savdo-odam.js`, `kiyim-odam.js`, `shahar-odam.js`, `shahar-uy.js` |
 | Chegarachi (`chegarachi`) | 3D, «Chegarachi: 5 yil», YPX grafikasi va odamlari bilan | `cgame.js` (o'yin), `chpost.js` (post), `chuy.js` (uy va yotoqxona), `chodam.js` (odamlar, forma), `chstage.js`, `cdata.js`, hikoya `cstory/`; YPX ning `shahar-*.js` fayllaridan foydalanadi |
 | Taksi haydovchisi (`taksi`) | 3D, haqiqiy Toshkent markazi (YPX shahri), Chevrolet Cobalt, «5 kunlik ish haftasi», uch tilda | `taksi.js`, `taksidata.js`, `shtaksi.js` va shahar `sh*.js`; fayllari `docs/oyinlar/taksi.js` va `shahar-*.js` |
 | YPX xodimi (`ypx`) | 3D, haqiqiy Toshkent markazi, «5 kunlik smena», uch tilda | `ypx.js`, `ypxdata.js`, `ypxhome.js` va shahar: `sh*.js` (quyida «YPX o'yini» bo'limida); fayllari `docs/oyinlar/ypx.js` va `shahar-*.js` |
@@ -26,6 +26,8 @@ Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yx
 
 3D fayllarning hammasi `manba/hokim/src/` da.
 
+Foydalanuvchi qarori (2026-yil 24-dekabr): **Moliya vaziri o'rniga Sudya** (branch `oyin/sudya`, 30-pull request, 29-pull request ustida). «Vazir: 5 yil» o'yini menyudan va saytdan olindi (`docs/oyinlar/vazir.js` va `kasb/moliya.webp` yo'q), manbasi esa repoda turibdi: `vgame.js`, `ministry.js`, `trip.js`, `airport.js`, `vstage.js`, `vsim.js`, `vdata.js`, hikoya `vstory/`; `build.mjs` uni `dist/vazir.js` ga hali ham yig'adi. Qaytarish kerak bo'lsa: `build.sh` ga nusxa qatori, `d1.js` ga karta, `mnj.js` ga qator va rasm (hammasi Git tarixida, `oyin/sudya` dan oldin). Uning ruscha va inglizcha tarjimasi yarmida to'xtatilgan (branch `oyin/vazir-tillar`). O'yinchilarning eski `moliya` natijasi `kasb-sinovi-v1` da qoladi, lekin ko'rinmaydi.
+
 Foydalanuvchi qarori (2026-yil 23-dekabr): chegarachi o'yini YPX dagi grafika va odamlar bilan qayta qilindi. Foydalanuvchi buni to'g'ridan-to'g'ri 1-akkauntdan so'ragani uchun bu ishni 1-akkaunt qildi (`oyin/chegara-real` branch). Ruscha va inglizcha tarjima keyingi alohida ish.
 
 ## Hokim o'yini: odamlar va mashina
@@ -35,7 +37,7 @@ Foydalanuvchi qarori (2026-yil 23-dekabr): chegarachi o'yini YPX dagi grafika va
 - Odamlar (`src/hkodam.js`): hokim o'yini boshida `shahar-odam.js`, `talim-odam.js`, `idora-odam.js`, `kasb-odam.js`, `savdo-odam.js` yuklanadi (`hokim.js` yonidan), `chodam.js` ning kiyim variantlari qo'shiladi. `hkodam.js` da `people.js` bilan bir xil funksiyalar bor (`makePerson`, `animPerson`, `setMood`, `setTalking`, `setUmbrella`, `addSign`, `setPose`): `makePerson` bo'sh langar (`THREE.Group`) qaytaradi, `world.js`, `office.js`, `home.js` uni avvalgidek joylaydi. `drawPeople(scene, camera, dt, { H, floor })` har kadrda langarlarni o'qib, bitta umumiy odamlar tizimidan (`shodam.js`) modellarni o'sha joyga qo'yadi; qaysi sahna chizilsa, odamlar o'sha sahnada. `H`: katta odamning bo'yi sahna birligida (tumanda 1,55, xonalarda 1,84). O'tirganda orqa tik, oyoq polda, qo'l tizzada (`shichyur.js` dagidek); `walk` — yurish, `happy` — qo'l ko'tarib sakrash, `angry` — `jahl`, gaplashganda `gap`, soyabon chap qo'lda, plakat ikki qo'lda.
 - Kim qaysi model: `hkodam.js` dagi `CAST` (hikoyadagi har bir odam, `data.js` dagi `CHARS`), hokim erkak `vaz`, ayol `ayol` (`vazf` ning yuzi yaqindan g'alati), Nodira `solf`; qolganlar yoshi, kiyimi va `seed` bo'yicha (`lookOf`). Hokim va Nodira yuzlari boshqa hech kimga berilmaydi.
 - Portretlar (yuqoridagi rasm, boshlash oynasi, suhbat) `portraitOf`: shu modellardan studiyada chiziladi.
-- Vazir o'yini `office.js`, `home.js` ni ishlatadi, lekin `opts.people` bermaydi: unda eski `people.js` odamlari qoladi.
+- Moliya vaziri o'yini (saytda yo'q, manbasi bor) `office.js`, `home.js` ni ishlatadi, lekin `opts.people` bermaydi: unda eski `people.js` odamlari qoladi.
 - Hokimning mashinasi (`src/hkmalibu.js`): qora, Malibu sinfidagi o'rta-katta sedan, kodda chizilgan o'z dizaynimiz (ishlab chiqaruvchi belgisi va aynan dizayni yo'q), xrom chiziqlar, 18 dyumli kumush g'ildiraklar, raqam `10 A 001 BA`. `world.js` dagi `makeCar()` uni trafikdagi Malibu uzunligiga (0,6) kichraytiradi. Trafikdagi boshqa mashinalar o'zgarmagan.
 - Sinash: `scene.html#scene=v_chiroq&m=3` (kabinet, `&ayol=1` ayol hokim), `#scene=@home&m=6` (uy), `#scene=@walk&m=6` (mashina va piyodalar); `window.HkOdam` da langarlar va `lookOf`. `node test/hokim/yol.mjs` va `python3 test/hokim/avtobus.py 14`: xato 0.
 
@@ -76,8 +78,8 @@ Foydalanuvchi so'rovi (2026-12-24, 2-akkaunt, branch `oyin/odam-yurish`): «odam
 
 ## 3D qanday ishlaydi
 
-- three.js 0.170. Har bir 3D o'yin esbuild bilan bitta IIFE faylga yig'iladi va `window` ga bitta obyekt chiqaradi: `HokimGame`, `VazirGame`, `ChegaraGame` (`build.mjs`), `TaksiGame` (`build-taksi.mjs`), `YpxGame` (`build-ypx.mjs`), `ShifokorGame` (`build-shifokor.mjs`), `OqituvchiGame` (`build-oqituvchi.mjs`), `TalimGame` (`build-talim.mjs`), `SoliqGame` (`build-soliq.mjs`), `BankGame` (`build-bank.mjs`), `TadbirkorGame` (`build-tadbirkor.mjs`).
-- Menyuda karta bosilganda `engine.js` dagi `launchHokim`, `launchVazir`, `launchChegara` yoki `launchTaksi` faylni yuklaydi va `X.start(document.body, { onExit, onFinish })` ni chaqiradi. `onFinish({ score, stars })` natijani menyudagi profilga yozadi.
+- three.js 0.170. Har bir 3D o'yin esbuild bilan bitta IIFE faylga yig'iladi va `window` ga bitta obyekt chiqaradi: `HokimGame`, `VazirGame`, `ChegaraGame` (`build.mjs`), `TaksiGame` (`build-taksi.mjs`), `YpxGame` (`build-ypx.mjs`), `ShifokorGame` (`build-shifokor.mjs`), `OqituvchiGame` (`build-oqituvchi.mjs`), `TalimGame` (`build-talim.mjs`), `SoliqGame` (`build-soliq.mjs`), `BankGame` (`build-bank.mjs`), `TadbirkorGame` (`build-tadbirkor.mjs`), `SudyaGame` (`build-sudya.mjs`).
+- Menyuda karta bosilganda `engine.js` dagi `launchHokim`, `launchChegara`, `launchTaksi`, `launchYpx`, `launchShifokor` yoki `launch3D` (`UCH3D` jadvali) faylni yuklaydi va `X.start(document.body, { onExit, onFinish })` ni chaqiradi. `onFinish({ score, stars })` natijani menyudagi profilga yozadi.
 - Bilga'dan to'g'ridan-to'g'ri ochish: `oyinlar/index.html#p&kasb=<id>` (`engine.js` dagi `deepLink`).
 - Umumiy qismlar: `people.js` (odamlar: o'zbek kiyimlari, yurish, o'tirish), `cars.js` (mashinalar), `kit.js` va uning yengil nusxasi `tkkit.js` (materiallar, matn teksturalari, geometriyani birlashtirish), `voice.js` (ovoz), `style.css` (o'yin interfeysi, `hk-` klasslari).
 - `assets/` dagi Kenney modellari faqat hokim tumanida ishlatiladi (litsenziyasi `LICENSES.txt` da).
@@ -318,7 +320,29 @@ Oilaviy kafe egasi: 5 muhim kun, 20 vaziyat, 5 kechqurun, uch tilda. Boshqa kasb
 
 **Tekshirilmagan:** haqiqiy telefon va videokartali kompyuterdagi tezlik. Bir kadrda 21–136 chizish buyrug'i, 7–154 ming uchburchak.
 
+## Sudya o'yini: bilish kerak bo'lganlar
+
+Huquq sohasiga qiziqqan o'yinchi uchun (foydalanuvchi so'rovi, 2026-12-24): bitta kasb, uchta kursi. 1-kun **sudya yordamchisi** (ariza, yo'lakdagi konvert, zalni tayyorlash, bayonnoma), 2-kun **advokat** (birinchi uchrashuv, dalillar, guvohni so'roq qilish, himoya nutqi), 3–5-kunlar **sudya**: jinoyat va ma'muriy huquqbuzarlik ishlari; oila, meros, qarz va mehnat; hokimlik qarori va iqtisodiy sud. 22 ish, 5 kechqurun, uch tilda. Ko'rsatkichlar: Qonun, Xolislik, Ishonch, Muddat. Pora yoki yuqoridan kelgan bosimga ko'nish hukmni «sotish» hisoblanadi: bir marta bo'lsa, uch yulduz berilmaydi, ikki marta bo'lsa, o'yin lavozimdan ozod etish bilan tugaydi.
+
+| Fayl (`manba/hokim/src/`) | Vazifasi |
+|---|---|
+| `sudya.js` | o'yin sozlamasi `C`, kamera nuqtalari `SHOT`, odamlar (`who`, `put`, `seat`, `crowd`), majlisning borishi (`session`, `look` — sudyaning ko'zi bilan, `rise`, `settle`, `allRise`, `alone` — maslahatxona, `announce` — hukmni tik turib o'qish), uchrashuv joylari `PLACE` (`d` devonxona, `y` yo'lak, `a` advokatlik byurosi, `u` uchrashuv xonasi, `t` telefon; `joy: "m"` — sud majlisi) va o'ziga xos ish turlari: `zal` (majlisgacha zaldagi besh joy), `bayon` (guvoh gapini aniq yozish), `soroq` (guvohni so'roq qilish), `nutq` (himoya nutqi to'rt qismdan), `saralash` (dalillarni qutilarga ajratish), `tartib` (jinoyat ishini ochish tartibi), `jazo` (modda, yengillashtiruvchi va og'irlashtiruvchi holatlar, jazo chegarasi), `bola` (sudyaning xonasida bola bilan suhbat), `kelishuv` (to'rt shartdan ikkala tomon rozi bo'ladigan bitim); `first()` — 3-kun ertalabki qasamyod va libos |
+| `sddata.js`, `sddata2.js`, `sdhome.js` | ishlar, manbalar (`SRC`, `SRC2`), kunlar, interfeys matnlari, kechqurunlar |
+| `sdnarsa.js` | ish papkasi, ochiq hukm papkasi, varaqlar, konvert, ilgichdagi sudya libosi (`robe`), telefon, shtativdagi telefon, ovoz yozish qurilmasi (`rec`), eshiklar |
+| `shsud.js`, `shsdrasm.js` | sud binosi: zal (sudya kursisi 45 sm balandda, kotib stoli, taraflar stollari, guvoh minbari, 26 o'rinli skameykalar), sudyaning xonasi (maslahatxona), devonxona, yo'lak; alohida advokatlik byurosi va himoyachi bilan uchrashuv xonasi. Gerb, girih naqshi, jildlar, lavhalar, devordagi eslatmalar, «Bugungi ishlar» ekrani |
+
+**Odamlar.** Yangi besh model: `sud`, `sudf` (sudya libosida), `yurist`, `yuristf` (kostyumda), `prok` (prokuror) — `assets/sud/`, `sud-odam.js` (`window.ShSud`). O'yinchi 1–2-kunlarda kostyumda, 3-kundan majlisda libosda: `C.heroOf(G)` va `G.robe`. Uning ustozi hamisha teskari jinsdagi sudya. Soqchi `chodam.js` dagi `uniform()` bilan `ypx` modelidan qayta bo'yalgan (belgisiz bir tusli forma).
+
+**Umumiy dvigatelga qo'shilganlar** (`shhafta.js`, `shichyur.js`, `shbelgi.js`; boshqa o'yinlarning ishlashi o'zgarmagan): polning balandligi (`createGrid(..., { level })`, xonada `level`), bosh qahramonning kiyimi kunga qarab (`heroOf`), `looks` bir nechta fayldan (`[{ file, of }]`), modellar yuklangach bo'yash (`people.paint(data)`), belgi balandligi (`mark` ning to'rtinchi qiymati). Telefonda (820 px dan tor) ish tugmasi o'ngga surildi: joystik ustiga chiqmaydi (`ichki.css` dagi `.ik-act`).
+
+**Qonunlar.** Hammasi lex.uz dan 2026-12-24 da o'qilgan: JK, JPK, FPK, FK, Oila kodeksi, Mehnat kodeksi, MJtK, MSIYuK, IPK, «Sudlar to'g'risida»gi O'RQ-703, «Advokatura to'g'risida»gi 349-I, «Davlat boji to'g'risida»gi O'RQ-600, «Ma'muriy tartib-taomillar to'g'risida»gi O'RQ-457, BHM. Modda raqamlari `SRC` va `SRC2` da, o'yinda har natijadan keyin «Manba» qatorida va «Yo'riqnoma» oynasida. **BHM yoki modda o'zgarsa, shu yerda yangilang.** Soddalashtirilgani: haqiqiy sudya bir xil ishlarni ko'radi, o'yinda esa har kuni boshqa sudda (bu haqda boshlash oynasida yozilgan). Zo'ravonlik va jinsiy jinoyat ishlari ataylab olinmagan. Hukm chiqargan sudya, taraflar va firmalar to'qima.
+
+**Yorug'lik** (≈35 daqiqa, bitta yadroda): `node ichki/eksport.mjs sud /tmp/sud.bin && /tmp/yorit /tmp/sud.bin /tmp/sud.out 420 && python3 ichki/yig.py /tmp/sud.out /tmp/sud.bin assets/sud/yorug`. Xona shakli (`shsud.js`) o'zgarsa, qayta hisoblang. `yig.py` endi devor va shiftdagi mayda yorug' dog'larni ham tozalaydi (pol va stol ustidagi quyosh va soyalarga tegmaydi): boshqa xonalar qayta hisoblansa, ularga ham foydasi bor. Ko'rish: `test/pages/kl.html?xona=sud`.
+
+**Yig'ish va sinash.** `node build-sudya.mjs` (faqat o'yin: `--faqat`), `test/pages/sd.html`, testlar `OYIN=sd` bilan (`test/umum/hafta.py`, `korinish.py`, `ekran.py`), o'z oynalari `test/sd/bot.js`. Test rejimida `window.SDG`.
+
 ## Ochiq takliflar (foydalanuvchi hali javob bermagan)
 
 - Taksi: mashina tanlash (hozir faqat Cobalt), orqa eshiklarning ochilishi, yo'lovchilarning old o'rindiqqa ham o'tirishi.
+- Bilga (1-akkaunt), Moliya vaziri o'rniga Sudya: `manba/bilga/src/data.js` dagi `GAMES` da `moliya` yozuvini `sudya` ga almashtirish (`n: "Sudya"`, `big: true`), `SOON` dan `sudya` ni olish, `FIELDS` dagi `huquq` sohasining `games` ro'yxatiga `sudya` ni qo'shish, `iqtisod` sohasidan `moliya` ni olish, `src/app/2-public.js` dagi `RANKS` da `moliya` ni almashtirish. Shungacha Bilga'dagi «Moliya vaziri» kartasi bosilganda MyNextJobs bosh sahifasi ochiladi (xato chiqmaydi).
 - Bilga (1-akkaunt): talaba menyusidan «Keyslar» ni olib tashlash, o'yin qahramonlari qatoriga Tadbirkorni qo'shish, ish beruvchilar sahifasidagi 3-qadamni qoldirish yoki olib tashlash.

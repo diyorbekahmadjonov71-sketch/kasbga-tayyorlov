@@ -5,6 +5,7 @@
   python3 ichki/kiyim.py qol KIRISH.webp CHIQISH.webp MODEL.json             # qo'l terisini shu odamning yuz rangiga moslaydi (yasalgan modellarda qo'l ko'pincha qizg'ish chiqadi); yuzga tegmaydi
   python3 ichki/kiyim.py tekis KIRISH.webp CHIQISH.webp MODEL.json           # yuz va bo'yin terisi bir xil tusda: teksturaning bo'laklari orasidagi rang farqi yo'qoladi (ko'z, qosh va lab o'z holicha)
   python3 ichki/kiyim.py lab KIRISH.webp CHIQISH.webp MODEL.json '{"y":0.029,"w":0.028}'   # buzilgan og'iz o'rniga yopiq, jilmaygan lablar; burun ostidagi qora ajinlar yumshaydi (y: burun uchidan pastga, w: og'izning yarmi, metr)
+  python3 ichki/kiyim.py libos KIRISH.webp CHIQISH.webp MODEL.json '{"rang":[27,29,38]}'   # qop-qora chiqqan mato (sudya libosi) o'rniga burmalari ko'rinadigan to'q mato; soch, yuz, qo'l, naqsh va poyabzalga tegmaydi
   python3 ichki/kiyim.py KIRISH.webp CHIQISH.webp MODEL.json '{...}'         # yangi odam
 
 MODEL.json: modelning tinch holatdagi nuqtalari (pos), uv, idx, bosh, qo'l panjasi va bilak suyagiga tegishliligi (head, hand, arm) — ichki/odam-nuqta.mjs chiqaradi.
@@ -111,6 +112,13 @@ def lab(a, js, C):
     for m, c in ((sm(bot - e, bot + e, Y) * (1 - sm(yc - e, yc + e, Y)), rang), (sm(yc - e, yc + e, Y) * (1 - sm(top - e, top + e, Y)), rang * .88), (np.exp(-((Y - yc) / .0013) ** 2) * .75, rang * .55)): m = (np.clip(m, 0, 1) * ins * .86)[..., None]; out = out * (1 - m) + c * m
     return out
 
+def libos(a, js, C):
+    """pure black cloth hides its folds: it becomes a very dark cloth, darker in the folds. The folds come from the shape: where the surface turns away from the front, and thin vertical lines that a heavy cloth hangs in"""
+    H, W = a.shape[:2]; M, _ = joy(js, W, H); x, y, z, hd, hand = (M[..., k] for k in range(5)); mx = a.max(2); sat = mx - a.min(2)
+    m = (1 - sm(.13, .24, mx)) * (hd < .35) * (hand < .3) * sm(.10, .16, y) * (1 - sm(.10, .2, sat)); r = np.arctan2(x, z + .02)
+    fold = .5 + .5 * np.sin(r * 17 + np.sin(y * 5.1) * .9 + np.sin(y * 2.3 + r * 3) * 1.1); deep = 1 - .30 * (1 - fold) ** 2 * (1 - sm(.95, 1.35, y)) - .12 * (1 - fold) ** 2; c = np.array(C["rang"], np.float32) / 255
+    return a * (1 - m[..., None]) + c * (deep * (1 + .5 * mx / .13 * .3))[..., None] * m[..., None]
+
 def odam(a, js, C):
     H, W = a.shape[:2]; M, F = joy(js, W, H); x, y, z, hd = M[..., 0] - F["cx"], M[..., 1], M[..., 2], M[..., 3]; s = F["s"]; ax = abs(x); body = 1 - sm(.15, .45, hd); head = sm(.35, .6, hd); h, sat, v = hsv(a); lum = a @ np.array([.3, .59, .11], np.float32); out = a.copy(); hh = np.where(h > 180, h - 360, h); free = hd < -.5
     skin = sm(-4, 4, hh) * (1 - sm(36, 44, hh)) * sm(.17, .25, sat) * sm(.34, .46, v)
@@ -151,6 +159,7 @@ def odam(a, js, C):
 if __name__ == "__main__":
     if sys.argv[1] == "teri": save(teri(load(sys.argv[2])), sys.argv[3])
     elif sys.argv[1] == "lab": save(lab(load(sys.argv[2]), sys.argv[4], json.loads(sys.argv[5])), sys.argv[3], 95)
+    elif sys.argv[1] == "libos": save(libos(load(sys.argv[2]), sys.argv[4], json.loads(sys.argv[5])), sys.argv[3], 84)
     elif sys.argv[1] == "tekis": save(tekis(load(sys.argv[2]), sys.argv[4]), sys.argv[3])
     elif sys.argv[1] == "qol": save(qol(load(sys.argv[2]), sys.argv[4]), sys.argv[3], int(sys.argv[5]) if len(sys.argv) > 5 else 80)
     else: save(odam(load(sys.argv[1]), sys.argv[3], C := json.loads(sys.argv[4])), sys.argv[2], C.get("sifat", 72))

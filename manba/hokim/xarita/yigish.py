@@ -22,8 +22,10 @@ IDORA = [("bank", "r_bank", "tinglar"), ("bankf", "r_bankf", "kassa"), ("sol", "
 SAVDO = [("tad", "r_tad", "qolishqa"), ("tadf", "r_tadf", "hayr"), ("dehqon", "r_dehqon", "sugur"), ("sotuv", "r_sotuv", "chaqir"), ("usta", "r_usta", "egil")]
 # ta'lim vaziri: erkak va ayol
 TALIM = [("vaz", "r_vaz", "tasdiq"), ("vazf", "r_vazf", "belda")]
-OWN = {"shifokor": KLIN, "oqituvchi": MAKT, "kasb": KASB, "idora": IDORA, "savdo": SAVDO, "talim": TALIM}
-WALK, SIT, ONCE = ("yur", "yurf", "tez", "turt", "yugur"), ("otir", "otgap"), ("yiqil", "itar", "egil", "sugur", "hayr")
+# sud odamlari (assets/sud, sud-odam.js): huquqshunos erkak va ayol (kostyumda), prokuror, sudya erkak va ayol (libosda; yuzi huquqshunoslarniki bilan bir xil)
+SUD = [("yurist", "r_yur", "oyla"), ("yuristf", "r_yurf", "qaygu"), ("prok", "r_prok", "yoq"), ("sud", "r_sud", None), ("sudf", "r_sudf", "tazim")]
+OWN = {"sud": SUD, "shifokor": KLIN, "oqituvchi": MAKT, "kasb": KASB, "idora": IDORA, "savdo": SAVDO, "talim": TALIM}
+WALK, SIT, ONCE = ("yur", "yurf", "tez", "turt", "yugur"), ("otir", "otgap", "oyla"), ("yiqil", "itar", "egil", "sugur", "hayr", "tazim")
 def delta(a, k):
     d = a.astype(np.int64).copy(); d[k:] -= a[:-k].astype(np.int64); return d.astype(a.dtype)
 class Pack:

@@ -6,7 +6,7 @@
 <title>MyNextJobs</title>
 <meta property="og:title" content="MyNextJobs">
 <meta property="og:site_name" content="MyNextJobs">
-<meta name="claude:search" content="MyNextJobs: yoshlar uchun kasb simulyatori oʻyini. Kasb egalari aylana boʻylab turadi, oʻyinchi ularni chapga-oʻngga surib tanlaydi va kasb haqida oʻqiydi. Oʻyinchi hokim, vazir, oʻqituvchi, shifokor, chegarachi, taksi haydovchisi, YPX xodimi kabi 11 kasbdan birini tanlab, hujjat tekshiradi, qaror qabul qiladi, maoshi natijaga qarab oʻzgaradi. Har topshiriqda animatsion sahna va gazeta yangiliklari bor. Hokim kasbi 5 yillik karyera rejimi: 3D tuman xaritasi, real demografik maʼlumotlar, vaqt bosimi va noqonuniy buyruq bilan vijdon sinovi. Papers, Please va Suzerain uslubidagi taʼlimiy oʻyin.">
+<meta name="claude:search" content="MyNextJobs: yoshlar uchun kasb simulyatori oʻyini. Kasb egalari aylana boʻylab turadi, oʻyinchi ularni chapga-oʻngga surib tanlaydi va kasb haqida oʻqiydi. Oʻyinchi hokim, sudya, taʼlim vaziri, oʻqituvchi, shifokor, chegarachi, taksi haydovchisi, YPX xodimi kabi 11 kasbdan birini tanlab, hujjat tekshiradi, qaror qabul qiladi, maoshi natijaga qarab oʻzgaradi. Har topshiriqda animatsion sahna va gazeta yangiliklari bor. Hokim kasbi 5 yillik karyera rejimi: 3D tuman xaritasi, real demografik maʼlumotlar, vaqt bosimi va noqonuniy buyruq bilan vijdon sinovi. Papers, Please va Suzerain uslubidagi taʼlimiy oʻyin.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE occasion: a bright learning game for teenagers about serious public jobs, playful but respectful
@@ -559,81 +559,16 @@ course:{t:"Hokimlik ishida hujjat va qonun", les:[
 });
 
 PROFS.push({
-id:"moliya", n:"Moliya vaziri", c:"#3949ab",
-av:{sk:"#e0b18e",hair:"bun",hc:"#3b2a22",out:"#2c3350",acc:"brooch",ac:"#e2b33c",f:1},
-d:"5 yillik karyera: 3D vazirlik binosi, real budjet, qarz va gʻazna.",
-job:"Siz Moliya vazirisiz. Har bir qaroringiz millionlab odamning maoshi, narxlar va mamlakat qarziga taʼsir qiladi. Raqamlar bilan ishlash sizning asosiy qurolingiz.",
-news:"«Iqtisodiy sharh» nashri",
-sal:30000000, lad:["Moliya vaziri","Bosh vazir oʻrinbosari","Bosh vazir"],
-ms:[{k:"b",l:"Byudjet balansi",i:"coin"},{k:"o",l:"Iqtisodiy oʻsish",i:"chart"},{k:"n",l:"Narx barqarorligi",i:"tag"},{k:"s",l:"Ijtimoiy himoya",i:"heart"}],
-w:{diq:2,his:3,mul:1,hal:2,str:3,bil:2},
-tasks:[
-{ty:"ca", tt:"Byudjet defitsitini hisoblang", tg:["his"],
- fr:{n:"Sherzod Aliyev", r:"vazirlik byudjet departamenti"},
- msg:"Keyingi yil byudjeti loyihasi tayyor. Parlamentga kiritishdan oldin defitsitni tekshiring. Qoida: defitsit YaIMning 3 foizidan oshmasligi kerak.",
- data:[["Byudjet daromadlari","285 trln soʻm"],["Byudjet xarajatlari","312 trln soʻm"],["Prognoz YaIM","1 450 trln soʻm"]],
- q:"Defitsit YaIMning necha foizini tashkil etadi?", u:"%", ans:1.86, tol:0.06,
- sol:"Defitsit = 312 − 285 = 27 trln soʻm. 27 ÷ 1 450 × 100 ≈ 1,86%. Bu 3% chegaradan past.",
- g:{m:{b:6,o:3}, pay:5, txt:"Toʻgʻri: defitsit taxminan 1,86%. Loyiha qoidaga mos, parlamentga kiritildi."},
- b:{m:{b:-6}, pay:-5, txt:"Hisob xato chiqdi. Parlamentda savollar tugʻildi va loyiha qayta koʻrib chiqishga qaytarildi."},
- les:"Defitsit = xarajatlar − daromadlar. Uni yillar va mamlakatlar oʻrtasida taqqoslash uchun YaIMga nisbatan foizda oʻlchaydi.",
- hint:"Avval xarajatdan daromadni ayiring, keyin natijani YaIMga boʻlib 100 ga koʻpaytiring."},
-{ty:"ch", tt:"Narxlar oʻsayotgan paytda maoshlar", tg:["str","his"],
- fr:{n:"Hukumat yigʻilishi", r:"Bosh vazir topshirigʻi", ic:"people"},
- msg:"Inflyatsiya yillik 10% atrofida. Kasaba uyushmalari maoshlarni oshirishni talab qilmoqda, Markaziy bank esa narxlar yana tezlashishidan ogohlantirmoqda. Qaysi taklifni hukumatga kiritasiz?",
- ops:[
-  {l:"Barcha byudjet tashkilotlari xodimlarining maoshini 30% oshirish", o:{t:"b", m:{b:-14,n:-14,s:6}, pay:-5, txt:"Maoshlar oshdi, lekin talab keskin oʻsib, narxlar ham koʻtarildi.", later:{n:2,h:"Inflyatsiya 14 foizga yetdi",txt:"Ommaviy maosh oshirish narxlarni tezlashtirdi. Maosh oshgani bilan odamlarning xarid qobiliyati deyarli oʻzgarmadi.", m:{n:-8,s:-6}, pay:-5}}},
-  {l:"Maoshlarni inflyatsiya darajasida (10%) indeksatsiya qilish va kam taʼminlangan oilalarga maqsadli nafaqani oshirish", o:{t:"g", m:{b:-4,s:10,n:2}, pay:6, txt:"Xarid qobiliyati saqlab qolindi, eng muhtoj oilalar qoʻshimcha yordam oldi. Byudjetga yuk boshqarsa boʻladigan darajada."}},
-  {l:"Hech narsani oshirmaslik: byudjetni tejash kerak", o:{t:"m", m:{b:6,s:-12}, pay:0, txt:"Byudjet tejaldi, lekin narxlar oʻsgani uchun oʻqituvchi va shifokorlarning real daromadi kamaydi."}},
-  {l:"Maoshlar uchun Markaziy bankdan qoʻshimcha pul chiqarishni soʻrash", o:{t:"b", m:{n:-22,b:-4,o:-4}, pay:-15, txt:"Pul chiqarib xarajatni qoplash gʻoyasi Markaziy bank tomonidan rad etildi, bozor esa xavotirga tushdi: soʻm kursi zaiflashdi."}}
- ],
- les:"Ommaviy maosh oshirish inflyatsiyani tezlashtirishi mumkin. Maqsadli yordam esa kamroq mablagʻ bilan muhtojlarga koʻproq foyda beradi.",
- hint:"Kimga yordam eng koʻp kerak va qaysi yoʻl narxlarni kamroq tezlashtiradi?"},
-{ty:"doc", tt:"Xalqaro kredit shartnomasi", tg:["diq","his"],
- fr:{n:"Dilshod Karimov", r:"davlat qarzi boshqarmasi boshligʻi"},
- msg:"«Osiyo Infratuzilma Fondi» suv tozalash inshootlari uchun imtiyozli kredit ajratmoqda. Hujjatlar imzoga tayyor, ertaga taqdimot.",
- docs:[
-  {t:"Kredit shartnomasi", no:"№ OIF-14", f:[["Kredit summasi","150 mln AQSh dollari"],["Foiz stavkasi","yillik 2,1%"],["Muddati","25 yil, 5 yil imtiyozli davr"],["Valyuta","AQSh dollari"],["Maqsadi","3 viloyatda suv tozalash"]]},
-  {t:"Davlat kafolati xati", no:"loyiha", f:[["Kafolat summasi","250 mln AQSh dollari",1,"Shartnomada kredit 150 mln $, kafolat xatida esa 250 mln $. Davlat keragidan 100 mln $ koʻproq majburiyat oladi."],["Kafolat beruvchi","Hukumat"]]},
-  {t:"Toʻlov jadvali", no:"3-ilova", f:[["Birinchi toʻlov","2032-yil"],["Toʻlovlar valyutasi","Yevro",1,"Shartnoma AQSh dollarida, jadval yevroda. Valyutalar farqi kurs xavfi va qoʻshimcha xarajat keltirib chiqaradi."],["Yillik toʻlov","taxminan 8,6 mln"]]}
- ],
- acts:[["ok","Imzolash"],["back","Hujjatlarni moslashtirishni talab qilish"],["no","Kreditdan voz kechish"]],
- out:{
-  ok:{t:"b", m:{b:-8,n:-2}, pay:-5, txt:"Hujjatlar imzolandi, taqdimot oʻtdi.", later:{n:2,h:"Kafolat va valyutadagi xato qimmatga tushmoqda",txt:"Kafolat 250 mln $ deb roʻyxatga olindi, toʻlovlar yevroda hisoblandi. Kurs farqi tufayli qoʻshimcha 12 mln $ xarajat kutilmoqda.", m:{b:-12}, pay:-10}},
-  back:{t:"g", m:{b:6,o:4}, pay:6, txt:"Kafolat 150 mln $ ga, toʻlov jadvali AQSh dollariga moslashtirildi. Kredit bir haftaga kechikdi, lekin toʻgʻri imzolandi."},
-  no:{t:"m", m:{o:-8,s:-4}, pay:0, txt:"Kreditdan voz kechildi. Xavfdan qochildi, lekin 3 viloyatdagi suv loyihasi toʻxtab qoldi."}
- },
- les:"Kredit shartnomasi, kafolat va toʻlov jadvali bitta summa va bitta valyutada boʻlishi shart. Kafolatdagi ortiqcha summa davlatning yashirin majburiyatiga aylanadi.",
- hint:"Uchala hujjatdagi summa va valyutani bir-biriga solishtiring."},
-{ty:"al", tt:"Qoʻshimcha 20 trln soʻm qayerga?", tg:["str","his"],
- fr:{n:"Bosh vazir topshirigʻi", r:"Hukumat apparati", ic:"news"},
- msg:"Daromadlar prognozdan yuqori boʻldi, qoʻshimcha 20 trln soʻm bor. Taqsimot loyihasini tayyorlang.",
- tot:20, u:"trln soʻm",
- it:[["Sogʻliqni saqlash","Tuman shifoxonalarida uskunalar eskirgan",25],["Taʼlim","MTT va maktablarda oʻrin yetishmaydi",25],["Ijtimoiy himoya","Kam taʼminlangan oilalar soni oʻsgan",20],["Infratuzilma","Qishloq yoʻllari va ichimlik suvi",20],["Zaxira fondi","Kutilmagan inqiroz uchun",10],["Vazirliklar uchun avtomobil va mebel","Apparat xarajatlari",0]],
- tiers:{
-  g:{m:{s:8,o:6,b:4}, pay:8, txt:"Mablagʻ odamlarga eng koʻp foyda beradigan sohalarga yoʻnaltirildi va inqiroz uchun zaxira qoldi."},
-  m:{m:{s:2,o:2}, pay:0, txt:"Taqsimot qabul qilindi, lekin baʼzi zarur sohalar kam mablagʻ oldi."},
-  b:{m:{s:-8,b:-6}, pay:-10, txt:"Mablagʻning katta qismi samarasiz xarajatlarga ketdi.", later:{n:1,h:"Vazirliklar uchun yangi avtomobillar xaridi tanqid qilindi",txt:"Shifoxonalar uskunasiz qolgan bir paytda apparat xarajatlari oshgani ijtimoiy tarmoqlarda keng muhokama qilindi.", m:{s:-6}, pay:-5}}},
- les:"Qoʻshimcha daromadni odamlarga eng koʻp foyda beradigan sohalarga yoʻnaltirish va bir qismini zaxiraga qoldirish inqirozlardan sugʻurtalaydi.",
- hint:"Zaxira fondini unutmang va apparat xarajatlarini kamaytiring."},
-{ty:"ch", tt:"Yil oxiridagi «oʻzlashtirish»", tg:["hal","str"], eth:1,
- fr:{n:"Vazirlik moliya boshqarmasi", r:"rasmiy xat", ic:"news"},
- msg:"Yil tugashiga 2 hafta qoldi. Bir vazirlikda 900 mlrd soʻm ishlatilmay qolgan. Ular «mablagʻ kuyib ketmasin» deb shoshilinch mebel, kompyuter va 40 ta avtomobil xaridiga ruxsat soʻramoqda.",
- ops:[
-  {l:"Ruxsat beraman: mablagʻ baribir ajratilgan", o:{t:"b", m:{b:-10}, pay:-5, txt:"2 haftada shoshilinch xaridlar qilindi.", later:{n:1,h:"Yil oxiridagi xaridlar bozordan 30% qimmat boʻlgan",txt:"Shoshilinch xaridlarda raqobat boʻlmagani uchun narxlar oshib ketgan. Hisob palatasi vazirlik rahbariyatiga savollar yubordi.", m:{b:-6,s:-4}, pay:-10}}},
-  {l:"Ruxsat bermayman: ishlatilmagan mablagʻ byudjetga qaytadi va zaxiraga oʻtkaziladi", o:{t:"g", m:{b:10,n:2}, pay:6, txt:"900 mlrd soʻm zaxira fondiga oʻtkazildi. Keyingi qishda u isitish tizimidagi avariyani bartaraf etishga ishlatildi."}},
-  {l:"Ruxsat beraman, lekin faqat ochiq tender orqali", o:{t:"m", m:{b:-4}, pay:0, txt:"Tender orqali narx biroz tushdi, lekin aslida keraksiz xarid baribir amalga oshdi."}}
- ],
- les:"Yil oxirida «mablagʻni oʻzlashtirish» uchun shoshilinch xarid qilish byudjet intizomining buzilishi. Ishlatilmagan mablagʻ byudjetga qaytariladi.",
- hint:"Xarid haqiqatan kerakmi yoki faqat pul «kuymasin» uchunmi?"}
-],
-course:{t:"Davlat moliyasi asoslari", les:[
- ["Defitsit qanday oʻlchanadi","Defitsit = xarajatlar − daromadlar. U YaIMga nisbatan foizda oʻlchanadi, shunda turli yillar va mamlakatlarni taqqoslash mumkin."],
- ["Pul chiqarish inflyatsiya beradi","Xarajatni yangi pul chiqarib qoplash narxlarni tezlashtiradi. Shuning uchun koʻp mamlakatlarda markaziy bank hukumatdan mustaqil."],
- ["Maqsadli yordam","Hammaga bir xil oshirishdan koʻra muhtoj oilalarga yoʻnaltirilgan yordam kamroq mablagʻ bilan koʻproq natija beradi."]],
- q:[["Daromad 100, xarajat 106, YaIM 300. Defitsit YaIMning necha foizi?",["6%","2%","3%","0,6%"],1],
-    ["Xarajatni pul chiqarib qoplash nimaga olib keladi?",["Narxlar barqarorlashadi","Inflyatsiya tezlashadi","Soliqlar kamayadi","Eksport oshadi"],1],
-    ["Yil oxirida ishlatilmagan mablagʻ bilan nima qilinadi?",["Shoshilinch xarid qilinadi","Mukofot sifatida tarqatiladi","Byudjetga qaytariladi","Keyingi yilgacha naqd saqlanadi"],2]]}
+id:"sudya", n:"Sudya", c:"#7d2a36",
+av:{sk:"#dfb592",hair:"bun",hc:"#2b2019",out:"#20253a",acc:"brooch",ac:"#d8b24a",f:1},
+d:"5 kunlik ish haftasi: 3D sud binosi va 22 ta ish. Avval sudya yordamchisi, keyin advokat, keyin sudya. Kechqurun oila.",
+job:"Siz huquqshunossiz: birinchi kuni sudya yordamchisi, ikkinchi kuni advokat, uchinchi kundan sudya boʻlasiz. Ikki tomonni tinglaysiz, dalilni tekshirasiz va har qarorni qonun moddasi bilan asoslaysiz.",
+news:"Sud xabarlari",
+sal:0, salT:"Sud va advokatlik byurosi", lad:["Sudya yordamchisi","Advokat","Sudya"],
+ms:[{k:"q",l:"Qonun",i:"book"},{k:"h",l:"Xolislik",i:"scale"},{k:"i",l:"Ishonch",i:"people"},{k:"m",l:"Muddat",i:"clock"}],
+w:{diq:3,his:2,mul:3,hal:3,str:2,bil:3},
+note:"Bu oʻyin. Odamlar, firmalar va ishlar toʻqima; qonun moddalari lex.uz dan olingan.",
+tasks:[]
 });
 
 PROFS.push({
@@ -826,10 +761,10 @@ hokim:{fy:0.180, fmt:"3D oʻyin · 5 yillik karyera", learn:[
  "Fuqarolar arizasini hujjatlar bilan solishtirib, adolatli qaror chiqarish",
  "Tuman budjetini taqsimlash: avval hayot va sogʻliq, keyin koʻpchilikning ehtiyoji",
  "Tender, «otkat» va tanish-bilish bosimini tanish, rad etish va xabar berish"]},
-moliya:{fy:0.181, fmt:"3D oʻyin · 5 yillik karyera", learn:[
- "Davlat budjeti: daromad, xarajat va taqchillikni YaIMga nisbatan hisoblash",
- "Qarz olish shartlarini tekshirish: summa, valyuta, foiz va toʻlov jadvali",
- "Qoʻshimcha daromadni eng koʻp foyda beradigan sohaga va zaxiraga yoʻnaltirish"]},
+sudya:{fy:0.222, fmt:"3D oʻyin · 5 kunlik ish haftasi", learn:[
+ "Yordamchi: daʼvo arizasini tekshirish, zalni majlisga tayyorlash, bayonnoma yozish",
+ "Advokat: guvohni soʻroq qilish, qonunsiz olingan dalilni chiqarib tashlash, himoya nutqi",
+ "Sudya: ikki tomonni tinglash, jazo va undiruvni modda boʻyicha belgilash, bosim va porani rad etish"]},
 talim:{fy:0.231, fmt:"3D oʻyin · 5 kunlik ish haftasi", learn:[
  "Maktabni joyida tekshirish: sinfdagi haroratni oʻzingiz oʻlchash, koʻrgazma darsni farqlash",
  "Bogʻchadagi xavfli joylarni topish va cheklangan mablagʻni taqsimlash",
@@ -1870,16 +1805,6 @@ function motion(){
 }
 
 /* ---------- actions ---------- */
-function launchVazir(){
- const go = () => { document.documentElement.style.overflow = "hidden"; window.VazirGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.moliya; if(!b || r.score > b.sc){ G.best.moliya = {sc: r.score, st: r.stars}; saveG(); } } }); };
- if(window.VazirGame) return go();
- const ld = document.createElement("div"); ld.setAttribute("role", "status");
- ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(40,52,110,.94);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
- ld.textContent = "Vazir rejimi yuklanmoqda: 3D vazirlik binosi va 5 yillik budjet…"; document.body.appendChild(ld);
- const s = document.createElement("script"); s.src = "vazir.js"; s.onload = () => { ld.remove(); go(); };
- s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Vazir rejimini yuklab boʻlmadi. Sahifani yangilang."; app.prepend(m); };
- document.head.appendChild(s);
-}
 function launchChegara(){
  const go = () => { document.documentElement.style.overflow = "hidden"; window.ChegaraGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.chegarachi; if(!b || r.score > b.sc){ G.best.chegarachi = {sc: r.score, st: r.stars}; saveG(); } } }); };
  if(window.ChegaraGame) return go();
@@ -1933,6 +1858,7 @@ function launchHokim(){
 /** 3D kasb oʻyinlari (shhafta.js dvigatelida): fayli kartochka bosilganda yuklanadi. id: [fayl, global nom, kasb nomi, nima yuklanmoqda] */
 const UCH3D = {
  oqituvchi:["oqituvchi.js", "OqituvchiGame", "Oʻqituvchi", "3D maktab va 5 kunlik ish haftasi"],
+ sudya:["sudya.js", "SudyaGame", "Sudya", "3D sud binosi va 5 kunlik ish haftasi"],
  talim:["talim.js", "TalimGame", "Taʼlim vaziri", "3D vazirlik, maktab va bogʻcha"],
  soliq:["soliq.js", "SoliqGame", "Soliq inspektori", "3D inspeksiya, doʻkon va mebel sexi"],
  bank:["bank.js", "BankGame", "Bank kredit mutaxassisi", "3D bank filiali, doʻkon va mebel sexi"],
@@ -1952,7 +1878,7 @@ function launch3D(id){
 const A = {
  home:() => { S = {scr:"home"}; render(); top(); },
  ring:v => { if(!RING) return; if(v === "-1" || v === "+1") RING.step(+v); else RING.to(+v); },
- pick:v => { if(v === "hokim") return launchHokim(); if(v === "moliya") return launchVazir(); if(v === "chegarachi") return launchChegara(); if(v === "taksi") return launchTaksi(); if(v === "ypx") return launchYpx(); if(v === "shifokor") return launchShifokor(); if(UCH3D[v]) return launch3D(v); S = {scr:"brief", pid:v}; render(); top(); },
+ pick:v => { if(v === "hokim") return launchHokim(); if(v === "chegarachi") return launchChegara(); if(v === "taksi") return launchTaksi(); if(v === "ypx") return launchYpx(); if(v === "shifokor") return launchShifokor(); if(UCH3D[v]) return launch3D(v); S = {scr:"brief", pid:v}; render(); top(); },
  brief:() => { S = {scr:"brief", pid:S.pid}; render(); top(); },
  start:() => startRun(),
  course:() => { S = {scr:"course", pid:S.pid, cq:[-1,-1,-1], cdone:false}; render(); top(); },

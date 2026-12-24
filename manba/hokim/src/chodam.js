@@ -85,9 +85,11 @@ function vary(PD) {
     for (let k = 0; k < top.length; k++) { if (keep[k]) top[k] = legs[k] = 0; } const mt = mainColour(src, top), ml = mainColour(src, legs);
     VARY[t].forEach(([up, lo], i) => { const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const x = cv.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0, w, h); const d = x.getImageData(0, 0, w, h); recolor(d.data, keep, [{ m: mt, col: hex(up[0]) }, { m: ml, col: lo ? hex(lo[0]) : null }].filter((c) => c.m)); x.putImageData(d, 0, 0); const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.flipY = m.map.flipY; tx.anisotropy = 4; PD.men[t + (i + 1)] = { ...m, map: tx }; }); }
 }
+/** the same body in a plain uniform of another colour, without stripes and badges: from = "ypx" or "ypxf", col = [r, g, b], 0..1 */
+export const uniform = (PD, from, col) => ({ ...PD.men[from], map: repaint(PD.men[from].map.image, col, PD.men[from].geo, PD.names, from === "ypxf" ? [.965, 1.075, .084] : [.90, 1.0, .108]) }); // where the belt and the peak of the cap are on each body
 /** adds the border guard (chg, chgf) and the customs officer (boj, bojf) to the people pack, made from the YPX officers */
 export function addUniforms(PD) {
-  const make = (from, col) => ({ ...PD.men[from], map: repaint(PD.men[from].map.image, col, PD.men[from].geo, PD.names, from === "ypxf" ? [.965, 1.075, .084] : [.90, 1.0, .108]) }); // where the belt and the peak of the cap are on each body
+  const make = (from, col) => uniform(PD, from, col);
   vary(PD); PD.men.chg = make("ypx", [.17, .2, .12]); PD.men.chgf = make("ypxf", [.17, .2, .12]); PD.men.boj = make("ypx", [.085, .11, .21]); PD.men.bojf = make("ypxf", [.085, .11, .21]);
   return PD;
 }

@@ -474,16 +474,6 @@ function motion(){
 }
 
 /* ---------- actions ---------- */
-function launchVazir(){
- const go = () => { document.documentElement.style.overflow = "hidden"; window.VazirGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.moliya; if(!b || r.score > b.sc){ G.best.moliya = {sc: r.score, st: r.stars}; saveG(); } } }); };
- if(window.VazirGame) return go();
- const ld = document.createElement("div"); ld.setAttribute("role", "status");
- ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(40,52,110,.94);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
- ld.textContent = "Vazir rejimi yuklanmoqda: 3D vazirlik binosi va 5 yillik budjet…"; document.body.appendChild(ld);
- const s = document.createElement("script"); s.src = "vazir.js"; s.onload = () => { ld.remove(); go(); };
- s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Vazir rejimini yuklab boʻlmadi. Sahifani yangilang."; app.prepend(m); };
- document.head.appendChild(s);
-}
 function launchChegara(){
  const go = () => { document.documentElement.style.overflow = "hidden"; window.ChegaraGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.chegarachi; if(!b || r.score > b.sc){ G.best.chegarachi = {sc: r.score, st: r.stars}; saveG(); } } }); };
  if(window.ChegaraGame) return go();
@@ -537,6 +527,7 @@ function launchHokim(){
 /** 3D kasb o'yinlari (shhafta.js dvigatelida): fayli kartochka bosilganda yuklanadi. id: [fayl, global nom, kasb nomi, nima yuklanmoqda] */
 const UCH3D = {
  oqituvchi:["oqituvchi.js", "OqituvchiGame", "O'qituvchi", "3D maktab va 5 kunlik ish haftasi"],
+ sudya:["sudya.js", "SudyaGame", "Sudya", "3D sud binosi va 5 kunlik ish haftasi"],
  talim:["talim.js", "TalimGame", "Ta'lim vaziri", "3D vazirlik, maktab va bog'cha"],
  soliq:["soliq.js", "SoliqGame", "Soliq inspektori", "3D inspeksiya, do'kon va mebel sexi"],
  bank:["bank.js", "BankGame", "Bank kredit mutaxassisi", "3D bank filiali, do'kon va mebel sexi"],
@@ -556,7 +547,7 @@ function launch3D(id){
 const A = {
  home:() => { S = {scr:"home"}; render(); top(); },
  ring:v => { if(!RING) return; if(v === "-1" || v === "+1") RING.step(+v); else RING.to(+v); },
- pick:v => { if(v === "hokim") return launchHokim(); if(v === "moliya") return launchVazir(); if(v === "chegarachi") return launchChegara(); if(v === "taksi") return launchTaksi(); if(v === "ypx") return launchYpx(); if(v === "shifokor") return launchShifokor(); if(UCH3D[v]) return launch3D(v); S = {scr:"brief", pid:v}; render(); top(); },
+ pick:v => { if(v === "hokim") return launchHokim(); if(v === "chegarachi") return launchChegara(); if(v === "taksi") return launchTaksi(); if(v === "ypx") return launchYpx(); if(v === "shifokor") return launchShifokor(); if(UCH3D[v]) return launch3D(v); S = {scr:"brief", pid:v}; render(); top(); },
  brief:() => { S = {scr:"brief", pid:S.pid}; render(); top(); },
  start:() => startRun(),
  course:() => { S = {scr:"course", pid:S.pid, cq:[-1,-1,-1], cdone:false}; render(); top(); },
