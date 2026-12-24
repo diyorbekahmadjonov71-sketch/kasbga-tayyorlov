@@ -52,7 +52,7 @@ export async function start(host, opts = {}) {
   const LIT = { y: [[.15, .9, 1], 1.2, 1.85], h: [[-.1, .9, 1], 1.1, 1.8], x: [[-.35, .75, -1], 1.3, 1.75], m: [[.05, .75, -1], 1.25, 1.8], u: [YARD.sun, 1.7, 1.5] }, lit = { d: V(.15, .9, 1), k: 1.5, h: 2.1 };
   // where one can walk: the clinic or the house of a home visit
   const gridC = createGrid([[-9, 0, 9, 3], [-15, -3, -9, 3], [-2.6, -4.9, 2.6, -.16], [2.76, -4.9, 7, -.16], [.55, -.16, 1.45, 0], [3.3, -.16, 4.2, 0]], [...R.K.solids, [-.31, -3.02, .19, -2.5], [-.80, -1.98, -.28, -1.46], [4.05, -3.86, 4.52, -3.38], [-13.2, 2.75, -11, 3]], { r: .21 }); let g0 = gridC; const grid = { ok: (...a) => g0.ok(...a), open: (...a) => g0.open(...a), path: (...a) => g0.path(...a), near: (...a) => g0.near(...a), slide: (...a) => g0.slide(...a), see: (...a) => g0.see(...a) };
-  const cast = createCast(scene, people, grid, { men: data.men, palm: { dok: 1.35, dokf: 1.35, ham: 1.35, tez: 1.35, hom: 1.35 } }), eye = createEye(camera, grid), { Actor } = cast, things = createThings(scene, pics, { hi, doors: DOORS, li: () => U.li, UI });
+  const cast = createCast(scene, people, grid, { men: data.men }), eye = createEye(camera, grid), { Actor } = cast, things = createThings(scene, pics, { hi, doors: DOORS, li: () => U.li, UI });
   const WOMEN = new Set(["qiz", "opa", "dokf", "ham", "hom"]), VOICE = {}; void VOICE;
   /** a person of the clinic; o: x, z, h, k (size), tint */
   const person = (type, o = {}) => { const a = new Actor(type, o); if (WOMEN.has(type)) a.p.gait = "yurf"; a.sp = { opa: .95, bobo: .88, hom: .9, qizcha: 1.15, bola: 1.25 }[type] || 1.25; return a; };

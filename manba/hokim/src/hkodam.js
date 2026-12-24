@@ -109,13 +109,12 @@ function hipsOf(o) {
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 /** two-bone leg: thigh and shin turned so that the ankle comes to point p (person's own space); bend = where the knee goes */
 function limb(t, side, p, bend) { const a = t.pos(side + "UpLeg"), b = t.pos(side + "Leg"), c = t.pos(side + "Foot"), l1 = a.distanceTo(b), l2 = b.distanceTo(c), d = p.clone().sub(a), L = clamp(d.length(), .08, l1 + l2 - .003); d.normalize(); const x = (l1 * l1 - l2 * l2 + L * L) / (2 * L), h = Math.sqrt(Math.max(0, l1 * l1 - x * x)), n = bend.clone().addScaledVector(d, -bend.dot(d)).normalize(), e = a.clone().addScaledVector(d, x).addScaledVector(n, h), g = a.clone().addScaledVector(d, L); t.aim(side + "UpLeg", e.x - a.x, e.y - a.y, e.z - a.z); t.aim(side + "Leg", g.x - e.x, g.y - e.y, g.z - e.z); }
-/** sitting upright on a chair: back straight, feet on the floor, hands on the thighs (moving a little while talking); as in shichyur.js */
+/** sitting on a chair: the feet on the floor, the hands on the thighs (joining in while talking); as in shichyur.js */
 function sitting(t, p, u) {
-  t.aim("Spine02", 0, 1, -.08); t.aim("Spine01", 0, 1, -.05); t.aim("Spine", 0, 1, .02); t.aim("neck", 0, 1, .18); t.aim("Head", 0, 1, .03);
   const fl = (u.floorY - p.y) / p.k + .09;
-  for (const [side, e] of [["Left", 1], ["Right", -1]]) { const h = t.pos(side + "UpLeg"), k = t.pos(side + "Leg"), f = t.pos(side + "Foot"), l1 = h.distanceTo(k), l2 = k.distanceTo(f), y = Math.max(fl, h.y - l2 * .98); void f; limb(t, side, V3(h.x + e * .035, y, h.z + l1 * .93 + (y > fl + .02 ? -.03 : .03)), V3(e * .05, 1, .35)); t.aim(side + "Foot", e * .12, y > fl + .02 ? -.85 : -.46, .86); }
-  const g = u.talking ? 1 : 0, T0 = p.t;
-  for (const [side, e] of [["Left", 1], ["Right", -1]]) { const h = t.pos(side + "UpLeg"), k = t.pos(side + "Leg"), w = side === "Left" ? .10 + .07 * Math.sin(T0 * 3.1) : .17 + .11 * Math.sin(T0 * 2.7 + 1); t.reach(side, V3(h.x + (k.x - h.x) * .62 + e * (.015 + g * .05), h.y + (k.y - h.y) * .62 + (.095 + g * w), h.z + (k.z - h.z) * (.60 + g * .12)), V3(e, -.55, -.75)); }
+  for (const [side, e] of [["Left", 1], ["Right", -1]]) { const h = t.pos(side + "UpLeg"), k = t.pos(side + "Leg"), f = t.pos(side + "Foot"), l1 = h.distanceTo(k), l2 = k.distanceTo(f), y = Math.max(fl, h.y - l2 * .98), hang = y > fl + .02; limb(t, side, V3(h.x + e * .035, y, h.z + l1 * .93 + (hang ? -.03 : .03)), V3(e * .05, 1, .35)); t.foot(side, e * .13, hang ? .5 : 0); }
+  for (const [side, e] of [["Left", 1], ["Right", -1]]) { const h = t.pos(side + "UpLeg"), k = t.pos(side + "Leg"); t.reach(side, V3(h.x + (k.x - h.x) * .62 + e * .015, h.y + (k.y - h.y) * .62 + .095, h.z + (k.z - h.z) * .60), V3(e, -.55, -.75)); }
+  if (u.talking) t.talk(p.t, .85, u.phase);
 }
 function poseOf(u, mh) {
   return (t, p) => {

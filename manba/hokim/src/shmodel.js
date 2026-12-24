@@ -37,12 +37,15 @@ export function carMaterial(c, env, hi, inst = true) {
 }
 
 // ---------------------------------------------------------------- people
+// every clip was recorded on one of the models; the others get it through shmos.js
+const MADE = { yur: "ypx", tur: "ypxf", gap: "biz", yurf: "qiz", otir: "bobo", jahl: "yigit", tez: "bola", tel: "dok", otgap: "dokf", bosh: "ham", turt: "tez", yiqil: "hom", ochiq: "oqi", jonli: "oqif", uyqu: "ob1", itar: "ob2", yugur: "ob3", qarsak: "qz1", salom: "qz2", suhbat: "qz3", kotar: "ota", ochiqo: "ayol", tinglar: "bank", kassa: "bankf", yelka: "sol", qolbel: "solf", qolishqa: "tad", hayr: "tadf", sugur: "dehqon", chaqir: "sotuv", egil: "usta", tasdiq: "vaz", belda: "vazf" };
+const readClips = (o, H, nb, men) => { const clips = {}; for (const c of H.clips) { const k = c.n * nb * 4, a = o.i16(k), q = new Float32Array(k); for (let j = 0; j < nb * 4; j++) { let v = 0; for (let f = 0; f < c.n; f++) { v += a[j * c.n + f]; q[f * nb * 4 + j] = v / (c.q || 2047); } } const p = o.i16r(c.n * 3), hp = new Float32Array(c.n * 3); for (let i = 0; i < hp.length; i++) hp[i] = p[i] / 5000; clips[c.name] = { ...c, q, hp, src: men[MADE[c.name]] || null }; } return clips; };
 /** the same person in other clothes: only the picture differs */
 export const dressed = async (m, name, src) => ({ ...m, name, like: m.name, map: tx(await loadImage(src)) });
 export async function openPeople(P) {
   const o = opener(P.bin), H = o.h, nb = H.names.length, men = {};
   for (const h of H.men) { const g = o.mesh(h.n[0], h.n[1], h.S), m = h.n[0], ji = new Uint8Array(m * 4), jw = new Uint8Array(m * 4); for (const t of [ji, jw]) for (let c = 0; c < 3; c++) { const a = o.u8(m); for (let i = 0; i < m; i++) t[i * 4 + c] = a[i]; } g.setAttribute("aJ", new THREE.BufferAttribute(ji, 4)); g.setAttribute("aW", new THREE.BufferAttribute(jw, 4, true)); const r = o.f32(nb * 7); men[h.name] = { ...h, geo: g, rest: Array.from({ length: nb }, (_, i) => ({ t: new THREE.Vector3(r[i * 7], r[i * 7 + 1], r[i * 7 + 2]), q: new THREE.Quaternion(r[i * 7 + 3], r[i * 7 + 4], r[i * 7 + 5], r[i * 7 + 6]).normalize() })) }; }
-  const clips = {}; for (const c of H.clips) { const k = c.n * nb * 4, a = o.i16(k), q = new Float32Array(k); for (let j = 0; j < nb * 4; j++) { let v = 0; for (let f = 0; f < c.n; f++) { v += a[j * c.n + f]; q[f * nb * 4 + j] = v / 2047; } } const p = o.i16r(c.n * 3), hp = new Float32Array(c.n * 3); for (let i = 0; i < hp.length; i++) hp[i] = p[i] / 5000; clips[c.name] = { ...c, q, hp }; }
+  const clips = readClips(o, H, nb, men); if (P.har) { const h = opener(P.har); Object.assign(clips, readClips(h, h.h, nb, {})); } // har: walking and standing taken from real people (xarita/yurish.py), they replace the old ones
   await Promise.all(Object.values(men).map(async (m) => { m.map = tx(await loadImage(P[m.name])); }));
   return { men, clips, names: H.names, par: H.par, nb };
 }

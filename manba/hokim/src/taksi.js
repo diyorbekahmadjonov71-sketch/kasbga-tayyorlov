@@ -286,13 +286,13 @@ export async function start(host, opts = {}){
   const turnTo = (p, x, z, sec = .35) => { const h0 = p.h, d = wrap(Math.atan2(x - p.x, z - p.z) - h0); return tween(sec, u => { p.h = h0 + d * ease(u); }); };
   const doorAt = k => { const v = taxi.world(DOORS[k].x, 0, DOORS[k].z); return { x: v.x, z: v.z }; }, side = (a, b, c) => taxi.world(a, b, c);
   /** a person on a seat: the head goes where the eyes of someone sitting there would be; follows the car every frame */
-  function seatIn(p, seat){ p.play("otir", .01); p.old = null; p.f = 1; p.x = p.y = p.z = p.h = 0; p.j = p.joint("Head").clone(); p.seat = seat; if(p.ob){ const i = traffic.obst.indexOf(p.ob); if(i > 2) traffic.obst.splice(i, 1); p.ob = null; } placeSeated(p); riders.push(p); }
+  function seatIn(p, seat){ p.play("otirm", .01); p.old = null; p.f = 1; p.x = p.y = p.z = p.h = 0; p.j = p.joint("Head").clone(); p.seat = seat; if(p.ob){ const i = traffic.obst.indexOf(p.ob); if(i > 2) traffic.obst.splice(i, 1); p.ob = null; } placeSeated(p); riders.push(p); }
   function placeSeated(p){ const e = taxi.world(p.seat.x, p.seat.y, p.seat.z), h = car.h, j = p.j, dy = -j.y - .11, dz = -j.z - .10; p.h = h; p.x = e.x + sin(h) * dz - cos(h) * j.x; p.z = e.z + cos(h) * dz + sin(h) * j.x; p.y = e.y + dy; }
   function unseat(p){ const i = riders.indexOf(p); if(i >= 0) riders.splice(i, 1); const d = doorAt("rearR"); p.x = d.x; p.z = d.z; p.y = gy(d.x, d.z, car.y); p.h = car.h - Math.PI / 2; p.play("tur", .3); walkers.push(p); }
   const setShot = (p, l, fov = 44) => { shot = { p, l, fov }; };
   // ---------- the driver on foot ----------
   let me = null; const SH_ME = [[4.0, 1.6, 2.5], [3.6, 1.8, -3.2], [4.8, 2.2, .2], [0, 2.4, 6.5]];
-  const sitAt = (p, seat) => { p.clip = "otir"; p.old = null; p.f = 1; p.x = p.y = p.z = p.h = 0; p.j = p.joint("Head").clone(); p.seat = seat; placeSeated(p); };
+  const sitAt = (p, seat) => { p.clip = "otirm"; p.old = null; p.f = 1; p.x = p.y = p.z = p.h = 0; p.j = p.joint("Head").clone(); p.seat = seat; placeSeated(p); };
   const followMe = () => { shot = { f: me, fov: 52 }; };
   const offFoot = () => { if(me){ const i = traffic.obst.indexOf(me.ob); if(i > 2) traffic.obst.splice(i, 1); if(bagHand === me){ bagHand = null; bag.visible = false; } me.remove(); me = null; } taxi.setDoor(0); };
   /** the door opens in full view, then the driver steps out and straightens up */
@@ -303,7 +303,7 @@ export async function start(host, opts = {}){
   /** back to the door, which opens; he sits down and pulls it shut */
   async function getIn(){ const b = doorAt("driver"); await walkTo(me, b.x, b.z, 1.55); shotAt(SH_ME, [.75, .95, -.1], 46); cut = true; me.h = car.h + Math.PI * .5; await tween(.45, u => taxi.setDoor(ease(u)));
     const a = [me.x, me.y, me.z, me.h], k = {}; { const q = [me.clip, me.old, me.f, me.t]; sitAt(me, SEATS.driver); Object.assign(k, { x: me.x, y: me.y, z: me.z }); [me.clip, me.old, me.f, me.t] = q; [me.x, me.y, me.z, me.h] = a; }
-    me.play("otir", .8); await tween(.9, u => { const e = ease(u); me.x = lerp(a[0], k.x, e); me.z = lerp(a[2], k.z, e); me.y = lerp(a[1], k.y, Math.max(0, e * 1.25 - .25)); me.h = a[3] + wrap(car.h - a[3]) * ease(Math.max(0, u * 1.4 - .4)); });
+    me.play("otirm", .8); await tween(.9, u => { const e = ease(u); me.x = lerp(a[0], k.x, e); me.z = lerp(a[2], k.z, e); me.y = lerp(a[1], k.y, Math.max(0, e * 1.25 - .25)); me.h = a[3] + wrap(car.h - a[3]) * ease(Math.max(0, u * 1.4 - .4)); });
     await tween(.45, u => taxi.setDoor(1 - ease(u))); offFoot(); shot = null; chase.first = true; cut = true; }
   /** the door of a shop by a place on the pavement: the last free step towards the building */
   const shopDoor = sp => { let dx = sp.x - sp.cx, dz = sp.z - sp.cz; const n = Math.hypot(dx, dz) || 1; dx /= n; dz /= n; let x = sp.x, z = sp.z; for(let k = 0; k < 28; k++){ const nx = x + dx * .5, nz = z + dz * .5; if(M.inB(nx, nz) >= 0 || M.wallD(nx, nz, .6) < .45) break; x = nx; z = nz; } return { x, z }; };
