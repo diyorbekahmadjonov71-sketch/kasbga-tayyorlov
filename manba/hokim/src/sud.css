@@ -1,7 +1,7 @@
 /* Sudya o'yinining o'z oynalari */
 .sd{--t:#5a2a22;--t2:#3f1c17}.sd .ik-top{background:linear-gradient(180deg,rgba(44,20,16,.96),rgba(92,44,36,.92))}
 /* savolning o'zi yo'q oynada tugmalar sarlavhaga yopishmaydi */
-.sd .ik-talk .w+.ik-os{margin-top:8px}
+.sd .ik-talk .w+.ik-os,.sd .ik-talk .w+.klr{margin-top:8px}
 /* bitta dalil yoki holat, keyin uni qaysi qutiga qo'yish */
 .ik .krt{background:#fffdf7;border:1px solid #dccfb8;border-left:6px solid #a8792c;border-radius:12px;padding:10px 14px 12px;margin:0 0 9px;box-shadow:0 10px 22px -18px rgba(0,0,0,.7)}.ik .krt small{display:block;font:600 12.5px Inter,sans-serif;color:#7a6650;margin:0 0 3px}.ik .krt b{display:block;font:700 17px/1.35 Rubik,sans-serif;color:#2b211a}.ik .krt.s{padding:7px 12px 8px}.ik .krt.s b{font-size:14.5px}.ik .krt.ok{border-left-color:#2f9a5c}.ik .krt.no{border-left-color:#c2342b}
 .ik .qut{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.ik .qut.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.ik .qut button{min-height:62px;border-radius:14px;border:2px solid #cbb89b;background:#f6efe2;padding:8px 10px;text-align:center;font:700 15.5px/1.25 Rubik,sans-serif!important;color:#2b211a!important;cursor:pointer}.ik .qut .b0{background:#e6f3ea;border-color:#8cc3a0}.ik .qut .b1{background:#fbe9e4;border-color:#dca394}.ik .qut .b2{background:#eceae6;border-color:#bdb6ab}.ik .qut button:hover{filter:brightness(.97)}

@@ -42,7 +42,7 @@ const C = {
   // ---------------------------------------------------------------- the morning: three jobs, three doors
   async morning(G, dd) {
     const d = G.S.day; await G.room("sud"); G.robe = d > 2; tidy(G); titles(G, d); board(G, d); G.th.robe(d === 2); if (G.me && G.me.type !== G.hero()) { G.me.remove(); G.me = null; }
-    if (d === 0) { G.mein(-3.0, 12.62, P2); const g = put(G, "soqchi", POST.x, POST.z + .02, P); g.watch(G.me); const a = put(G, "ayol3", 7.95, 8.72, -2.5); a.host = 1; a.watch(G.me); corridor(G); }
+    if (d === 0) { G.mein(-.35, 12.62, P2); const g = put(G, "soqchi", POST.x, POST.z + .02, P); g.watch(G.me); const a = put(G, "ayol3", 7.95, 8.72, -2.5); a.host = 1; a.watch(G.me); corridor(G); }
     if (d === 1) { G.mein(33.72, -26.52, -P2 - .12); G.th.lay("papka", DESKA.x + .02, .765, -27.42, P2 + .12); const a = put(G, "qiz2", 31.02, -27.35, P2 + .3); a.host = 1; a.watch(G.me); }
     if (d === 2) { G.mein(-1.0, 7.0, P); const u = put(G, who(G, "ustoz"), -1.15, 1.9 + 1.2, -2.2); u.host = 1; }
     if (d === 3) { G.mein(8.35, 3.45, -P2 - .15); const a = put(G, "ayol3", 5.78, 2.35, 1.2); a.host = 1; a.watch(G.me); }
@@ -110,9 +110,9 @@ const PLACE = {
   /** the meeting room before the questioning: a table between the two */
   async u(G, c) { const from = [CELL.you.x, 1.22, CELL.you.z + .04]; let a; await G.U.fade(() => { tidy(G); unseen(G, 32.3, -57.5, P); a = seat(G, c.who, CELL.him); a.watch(point(from)); G.th.lay("qogoz", 31.72, .755, -58.10, .1); G.eye.shot([32.7, 1.72, -57.2], [31.5, 1.0, -58.7], 60, 0); }); await G.sleep(1.0); seeHead(G, a, from, 46, 2.6, .14); return { a, from, out: async () => a.speak(false) }; },
   /** the judge's own telephone; nobody is in the room */
-  async t(G) { let m; await G.U.fade(() => { tidy(G); m = G.mein(DESKJ.x, 3.2, 0); m.sit(DESKJ, true); m.watch({ x: 6.6, y: 1.2, z: 2.4 }); const [h] = m.still("otir", ["Head"]); grip(G, G.th.o.mob, m, { ...EAR, at: [h.x - .105, h.y - .045, h.z + .045] }); G.shotNow("telefon"); G.snd.buzz(); }); return { a: null, from: [6.4, 1.5, 3.2], wide: true, after: async () => { G.th.hold(G.th.o.mob, null); m.extra = null; G.th.lay("mob", DESKX.x + .20, .762, DESKX.z - .30, P2, -P2); }, out: async () => {} }; },
+  async t(G) { let m; await G.U.fade(() => { tidy(G); m = G.mein(DESKJ.x, 3.2, 0); m.sit(DESKJ, true); m.watch({ x: 6.6, y: 1.2, z: 2.4 }); const [h] = m.still("otir", ["Head"]); grip(G, G.th.o.mob, m, { ...EAR, at: [h.x - .105, h.y - .095, h.z + .045] }); G.shotNow("telefon"); G.snd.buzz(); }); return { a: null, from: [6.4, 1.5, 3.2], wide: true, after: async () => { G.th.hold(G.th.o.mob, null); m.extra = null; G.th.lay("mob", DESKX.x + .20, .762, DESKX.z - .30, P2, -P2); }, out: async () => {} }; },
 };
-const EAR = { elbow: [-.60, -1, .35], up: [.12, .95, -.20], face: [1, -.10, .10], along: .075, deep: .018 };
+const EAR = { elbow: [-.60, -1, .35], up: [.12, .95, -.20], face: [1, -.10, .10], along: .118, deep: .020 };
 /** the base kinds of kasbish.js serve the rooms with one visitor; a hearing (joy "m") has its own below */
 const TVS = {};
 kinds(C.KIND, { PLACE, UI, tv: TVS });
