@@ -7,10 +7,10 @@ hokim:{fy:0.180, fmt:"3D o'yin · 5 yillik karyera", learn:[
  "Fuqarolar arizasini hujjatlar bilan solishtirib, adolatli qaror chiqarish",
  "Tuman budjetini taqsimlash: avval hayot va sog'liq, keyin ko'pchilikning ehtiyoji",
  "Tender, «otkat» va tanish-bilish bosimini tanish, rad etish va xabar berish"]},
-moliya:{fy:0.181, fmt:"3D o'yin · 5 yillik karyera", learn:[
- "Davlat budjeti: daromad, xarajat va taqchillikni YaIMga nisbatan hisoblash",
- "Qarz olish shartlarini tekshirish: summa, valyuta, foiz va to'lov jadvali",
- "Qo'shimcha daromadni eng ko'p foyda beradigan sohaga va zaxiraga yo'naltirish"]},
+sudya:{fy:0.222, fmt:"3D o'yin · 5 kunlik ish haftasi", learn:[
+ "Yordamchi: da'vo arizasini tekshirish, zalni majlisga tayyorlash, bayonnoma yozish",
+ "Advokat: guvohni so'roq qilish, qonunsiz olingan dalilni chiqarib tashlash, himoya nutqi",
+ "Sudya: ikki tomonni tinglash, jazo va undiruvni modda bo'yicha belgilash, bosim va porani rad etish"]},
 talim:{fy:0.231, fmt:"3D o'yin · 5 kunlik ish haftasi", learn:[
  "Maktabni joyida tekshirish: sinfdagi haroratni o'zingiz o'lchash, ko'rgazma darsni farqlash",
  "Bog'chadagi xavfli joylarni topish va cheklangan mablag'ni taqsimlash",

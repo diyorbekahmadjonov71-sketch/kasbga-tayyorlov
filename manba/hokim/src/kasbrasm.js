@@ -6,7 +6,7 @@ import { openPeople } from "./shmodel.js";
 import { createPeople } from "./shodam.js";
 import { addUniforms } from "./chodam.js";
 
-const PACKS = ["ShKasb", "ShIdora", "ShTalim", "ShOqituvchi", "ShShifokor", "ShSavdo"];
+const PACKS = ["ShKasb", "ShIdora", "ShTalim", "ShOqituvchi", "ShShifokor", "ShSavdo", "ShSud"];
 const W = 640, H = 1280;
 
 let o_key = 1.45;

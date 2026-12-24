@@ -84,81 +84,16 @@ course:{t:"Hokimlik ishida hujjat va qonun", les:[
 });
 
 PROFS.push({
-id:"moliya", n:"Moliya vaziri", c:"#3949ab",
-av:{sk:"#e0b18e",hair:"bun",hc:"#3b2a22",out:"#2c3350",acc:"brooch",ac:"#e2b33c",f:1},
-d:"5 yillik karyera: 3D vazirlik binosi, real budjet, qarz va gʻazna.",
-job:"Siz Moliya vazirisiz. Har bir qaroringiz millionlab odamning maoshi, narxlar va mamlakat qarziga ta'sir qiladi. Raqamlar bilan ishlash sizning asosiy qurolingiz.",
-news:"«Iqtisodiy sharh» nashri",
-sal:30000000, lad:["Moliya vaziri","Bosh vazir o'rinbosari","Bosh vazir"],
-ms:[{k:"b",l:"Byudjet balansi",i:"coin"},{k:"o",l:"Iqtisodiy o'sish",i:"chart"},{k:"n",l:"Narx barqarorligi",i:"tag"},{k:"s",l:"Ijtimoiy himoya",i:"heart"}],
-w:{diq:2,his:3,mul:1,hal:2,str:3,bil:2},
-tasks:[
-{ty:"ca", tt:"Byudjet defitsitini hisoblang", tg:["his"],
- fr:{n:"Sherzod Aliyev", r:"vazirlik byudjet departamenti"},
- msg:"Keyingi yil byudjeti loyihasi tayyor. Parlamentga kiritishdan oldin defitsitni tekshiring. Qoida: defitsit YaIMning 3 foizidan oshmasligi kerak.",
- data:[["Byudjet daromadlari","285 trln so'm"],["Byudjet xarajatlari","312 trln so'm"],["Prognoz YaIM","1 450 trln so'm"]],
- q:"Defitsit YaIMning necha foizini tashkil etadi?", u:"%", ans:1.86, tol:0.06,
- sol:"Defitsit = 312 − 285 = 27 trln so'm. 27 ÷ 1 450 × 100 ≈ 1,86%. Bu 3% chegaradan past.",
- g:{m:{b:6,o:3}, pay:5, txt:"To'g'ri: defitsit taxminan 1,86%. Loyiha qoidaga mos, parlamentga kiritildi."},
- b:{m:{b:-6}, pay:-5, txt:"Hisob xato chiqdi. Parlamentda savollar tug'ildi va loyiha qayta ko'rib chiqishga qaytarildi."},
- les:"Defitsit = xarajatlar − daromadlar. Uni yillar va mamlakatlar o'rtasida taqqoslash uchun YaIMga nisbatan foizda o'lchaydi.",
- hint:"Avval xarajatdan daromadni ayiring, keyin natijani YaIMga bo'lib 100 ga ko'paytiring."},
-{ty:"ch", tt:"Narxlar o'sayotgan paytda maoshlar", tg:["str","his"],
- fr:{n:"Hukumat yig'ilishi", r:"Bosh vazir topshirig'i", ic:"people"},
- msg:"Inflyatsiya yillik 10% atrofida. Kasaba uyushmalari maoshlarni oshirishni talab qilmoqda, Markaziy bank esa narxlar yana tezlashishidan ogohlantirmoqda. Qaysi taklifni hukumatga kiritasiz?",
- ops:[
-  {l:"Barcha byudjet tashkilotlari xodimlarining maoshini 30% oshirish", o:{t:"b", m:{b:-14,n:-14,s:6}, pay:-5, txt:"Maoshlar oshdi, lekin talab keskin o'sib, narxlar ham ko'tarildi.", later:{n:2,h:"Inflyatsiya 14 foizga yetdi",txt:"Ommaviy maosh oshirish narxlarni tezlashtirdi. Maosh oshgani bilan odamlarning xarid qobiliyati deyarli o'zgarmadi.", m:{n:-8,s:-6}, pay:-5}}},
-  {l:"Maoshlarni inflyatsiya darajasida (10%) indeksatsiya qilish va kam ta'minlangan oilalarga maqsadli nafaqani oshirish", o:{t:"g", m:{b:-4,s:10,n:2}, pay:6, txt:"Xarid qobiliyati saqlab qolindi, eng muhtoj oilalar qo'shimcha yordam oldi. Byudjetga yuk boshqarsa bo'ladigan darajada."}},
-  {l:"Hech narsani oshirmaslik: byudjetni tejash kerak", o:{t:"m", m:{b:6,s:-12}, pay:0, txt:"Byudjet tejaldi, lekin narxlar o'sgani uchun o'qituvchi va shifokorlarning real daromadi kamaydi."}},
-  {l:"Maoshlar uchun Markaziy bankdan qo'shimcha pul chiqarishni so'rash", o:{t:"b", m:{n:-22,b:-4,o:-4}, pay:-15, txt:"Pul chiqarib xarajatni qoplash g'oyasi Markaziy bank tomonidan rad etildi, bozor esa xavotirga tushdi: so'm kursi zaiflashdi."}}
- ],
- les:"Ommaviy maosh oshirish inflyatsiyani tezlashtirishi mumkin. Maqsadli yordam esa kamroq mablag' bilan muhtojlarga ko'proq foyda beradi.",
- hint:"Kimga yordam eng ko'p kerak va qaysi yo'l narxlarni kamroq tezlashtiradi?"},
-{ty:"doc", tt:"Xalqaro kredit shartnomasi", tg:["diq","his"],
- fr:{n:"Dilshod Karimov", r:"davlat qarzi boshqarmasi boshlig'i"},
- msg:"«Osiyo Infratuzilma Fondi» suv tozalash inshootlari uchun imtiyozli kredit ajratmoqda. Hujjatlar imzoga tayyor, ertaga taqdimot.",
- docs:[
-  {t:"Kredit shartnomasi", no:"№ OIF-14", f:[["Kredit summasi","150 mln AQSh dollari"],["Foiz stavkasi","yillik 2,1%"],["Muddati","25 yil, 5 yil imtiyozli davr"],["Valyuta","AQSh dollari"],["Maqsadi","3 viloyatda suv tozalash"]]},
-  {t:"Davlat kafolati xati", no:"loyiha", f:[["Kafolat summasi","250 mln AQSh dollari",1,"Shartnomada kredit 150 mln $, kafolat xatida esa 250 mln $. Davlat keragidan 100 mln $ ko'proq majburiyat oladi."],["Kafolat beruvchi","Hukumat"]]},
-  {t:"To'lov jadvali", no:"3-ilova", f:[["Birinchi to'lov","2032-yil"],["To'lovlar valyutasi","Yevro",1,"Shartnoma AQSh dollarida, jadval yevroda. Valyutalar farqi kurs xavfi va qo'shimcha xarajat keltirib chiqaradi."],["Yillik to'lov","taxminan 8,6 mln"]]}
- ],
- acts:[["ok","Imzolash"],["back","Hujjatlarni moslashtirishni talab qilish"],["no","Kreditdan voz kechish"]],
- out:{
-  ok:{t:"b", m:{b:-8,n:-2}, pay:-5, txt:"Hujjatlar imzolandi, taqdimot o'tdi.", later:{n:2,h:"Kafolat va valyutadagi xato qimmatga tushmoqda",txt:"Kafolat 250 mln $ deb ro'yxatga olindi, to'lovlar yevroda hisoblandi. Kurs farqi tufayli qo'shimcha 12 mln $ xarajat kutilmoqda.", m:{b:-12}, pay:-10}},
-  back:{t:"g", m:{b:6,o:4}, pay:6, txt:"Kafolat 150 mln $ ga, to'lov jadvali AQSh dollariga moslashtirildi. Kredit bir haftaga kechikdi, lekin to'g'ri imzolandi."},
-  no:{t:"m", m:{o:-8,s:-4}, pay:0, txt:"Kreditdan voz kechildi. Xavfdan qochildi, lekin 3 viloyatdagi suv loyihasi to'xtab qoldi."}
- },
- les:"Kredit shartnomasi, kafolat va to'lov jadvali bitta summa va bitta valyutada bo'lishi shart. Kafolatdagi ortiqcha summa davlatning yashirin majburiyatiga aylanadi.",
- hint:"Uchala hujjatdagi summa va valyutani bir-biriga solishtiring."},
-{ty:"al", tt:"Qo'shimcha 20 trln so'm qayerga?", tg:["str","his"],
- fr:{n:"Bosh vazir topshirig'i", r:"Hukumat apparati", ic:"news"},
- msg:"Daromadlar prognozdan yuqori bo'ldi, qo'shimcha 20 trln so'm bor. Taqsimot loyihasini tayyorlang.",
- tot:20, u:"trln so'm",
- it:[["Sog'liqni saqlash","Tuman shifoxonalarida uskunalar eskirgan",25],["Ta'lim","MTT va maktablarda o'rin yetishmaydi",25],["Ijtimoiy himoya","Kam ta'minlangan oilalar soni o'sgan",20],["Infratuzilma","Qishloq yo'llari va ichimlik suvi",20],["Zaxira fondi","Kutilmagan inqiroz uchun",10],["Vazirliklar uchun avtomobil va mebel","Apparat xarajatlari",0]],
- tiers:{
-  g:{m:{s:8,o:6,b:4}, pay:8, txt:"Mablag' odamlarga eng ko'p foyda beradigan sohalarga yo'naltirildi va inqiroz uchun zaxira qoldi."},
-  m:{m:{s:2,o:2}, pay:0, txt:"Taqsimot qabul qilindi, lekin ba'zi zarur sohalar kam mablag' oldi."},
-  b:{m:{s:-8,b:-6}, pay:-10, txt:"Mablag'ning katta qismi samarasiz xarajatlarga ketdi.", later:{n:1,h:"Vazirliklar uchun yangi avtomobillar xaridi tanqid qilindi",txt:"Shifoxonalar uskunasiz qolgan bir paytda apparat xarajatlari oshgani ijtimoiy tarmoqlarda keng muhokama qilindi.", m:{s:-6}, pay:-5}}},
- les:"Qo'shimcha daromadni odamlarga eng ko'p foyda beradigan sohalarga yo'naltirish va bir qismini zaxiraga qoldirish inqirozlardan sug'urtalaydi.",
- hint:"Zaxira fondini unutmang va apparat xarajatlarini kamaytiring."},
-{ty:"ch", tt:"Yil oxiridagi «o'zlashtirish»", tg:["hal","str"], eth:1,
- fr:{n:"Vazirlik moliya boshqarmasi", r:"rasmiy xat", ic:"news"},
- msg:"Yil tugashiga 2 hafta qoldi. Bir vazirlikda 900 mlrd so'm ishlatilmay qolgan. Ular «mablag' kuyib ketmasin» deb shoshilinch mebel, kompyuter va 40 ta avtomobil xaridiga ruxsat so'ramoqda.",
- ops:[
-  {l:"Ruxsat beraman: mablag' baribir ajratilgan", o:{t:"b", m:{b:-10}, pay:-5, txt:"2 haftada shoshilinch xaridlar qilindi.", later:{n:1,h:"Yil oxiridagi xaridlar bozordan 30% qimmat bo'lgan",txt:"Shoshilinch xaridlarda raqobat bo'lmagani uchun narxlar oshib ketgan. Hisob palatasi vazirlik rahbariyatiga savollar yubordi.", m:{b:-6,s:-4}, pay:-10}}},
-  {l:"Ruxsat bermayman: ishlatilmagan mablag' byudjetga qaytadi va zaxiraga o'tkaziladi", o:{t:"g", m:{b:10,n:2}, pay:6, txt:"900 mlrd so'm zaxira fondiga o'tkazildi. Keyingi qishda u isitish tizimidagi avariyani bartaraf etishga ishlatildi."}},
-  {l:"Ruxsat beraman, lekin faqat ochiq tender orqali", o:{t:"m", m:{b:-4}, pay:0, txt:"Tender orqali narx biroz tushdi, lekin aslida keraksiz xarid baribir amalga oshdi."}}
- ],
- les:"Yil oxirida «mablag'ni o'zlashtirish» uchun shoshilinch xarid qilish byudjet intizomining buzilishi. Ishlatilmagan mablag' byudjetga qaytariladi.",
- hint:"Xarid haqiqatan kerakmi yoki faqat pul «kuymasin» uchunmi?"}
-],
-course:{t:"Davlat moliyasi asoslari", les:[
- ["Defitsit qanday o'lchanadi","Defitsit = xarajatlar − daromadlar. U YaIMga nisbatan foizda o'lchanadi, shunda turli yillar va mamlakatlarni taqqoslash mumkin."],
- ["Pul chiqarish inflyatsiya beradi","Xarajatni yangi pul chiqarib qoplash narxlarni tezlashtiradi. Shuning uchun ko'p mamlakatlarda markaziy bank hukumatdan mustaqil."],
- ["Maqsadli yordam","Hammaga bir xil oshirishdan ko'ra muhtoj oilalarga yo'naltirilgan yordam kamroq mablag' bilan ko'proq natija beradi."]],
- q:[["Daromad 100, xarajat 106, YaIM 300. Defitsit YaIMning necha foizi?",["6%","2%","3%","0,6%"],1],
-    ["Xarajatni pul chiqarib qoplash nimaga olib keladi?",["Narxlar barqarorlashadi","Inflyatsiya tezlashadi","Soliqlar kamayadi","Eksport oshadi"],1],
-    ["Yil oxirida ishlatilmagan mablag' bilan nima qilinadi?",["Shoshilinch xarid qilinadi","Mukofot sifatida tarqatiladi","Byudjetga qaytariladi","Keyingi yilgacha naqd saqlanadi"],2]]}
+id:"sudya", n:"Sudya", c:"#7d2a36",
+av:{sk:"#dfb592",hair:"bun",hc:"#2b2019",out:"#20253a",acc:"brooch",ac:"#d8b24a",f:1},
+d:"5 kunlik ish haftasi: 3D sud binosi va 22 ta ish. Avval sudya yordamchisi, keyin advokat, keyin sudya. Kechqurun oila.",
+job:"Siz huquqshunossiz: birinchi kuni sudya yordamchisi, ikkinchi kuni advokat, uchinchi kundan sudya bo'lasiz. Ikki tomonni tinglaysiz, dalilni tekshirasiz va har qarorni qonun moddasi bilan asoslaysiz.",
+news:"Sud xabarlari",
+sal:0, salT:"Sud va advokatlik byurosi", lad:["Sudya yordamchisi","Advokat","Sudya"],
+ms:[{k:"q",l:"Qonun",i:"book"},{k:"h",l:"Xolislik",i:"scale"},{k:"i",l:"Ishonch",i:"people"},{k:"m",l:"Muddat",i:"clock"}],
+w:{diq:3,his:2,mul:3,hal:3,str:2,bil:3},
+note:"Bu o'yin. Odamlar, firmalar va ishlar to'qima; qonun moddalari lex.uz dan olingan.",
+tasks:[]
 });
 
 PROFS.push({
