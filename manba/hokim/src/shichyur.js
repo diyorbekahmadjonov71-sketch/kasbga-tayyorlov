@@ -1,5 +1,6 @@
 // Ichki xonada yurish: devor va jihozdan o'tmaydigan to'r, yo'l topish, odamlarning harakatlari (yurish, o'tirish, yotish, tiz cho'kish), kamera, oyoq ostidagi soya.
 import * as THREE from "three";
+import { SHOULDER } from "./shmodel.js";
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), ease = (u) => u * u * (3 - 2 * u), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), V = (x, y, z) => new THREE.Vector3(x, y, z), P2 = Math.PI / 2;
 
 /** free: rectangles [x0, z0, x1, z1] where one can walk; solids: things standing there; r: half a person */
@@ -46,7 +47,7 @@ export function createCast(scene, people, grid, { men = null, palm = {}, blobs =
   const twist = (a, t, w = 1) => { const k = palm[a.type]; if (!k) return; const in_ = a.sw < 1 && a.st !== "sit" && !a.extra ? .17 * (1 - a.sw) : 0; for (const [s, e] of [["Left", 1], ["Right", -1]]) { if (in_) t.spin(s + "Arm", "z", -e * in_); t.turn(s + "ForeArm", "y", e * k * .42 * w); t.turn(s + "Hand", "y", e * k * .58 * w); } };
   const ankle = (n) => { const m = men && men[n]; if (!m) return .09; if (m.ank === undefined) { const i = people.J.LeftFoot; m.ank = m.G0 ? m.G0[i].elements[13] : .09; } return m.ank; };
   /** upright, arms hanging, breathing; the hands join in while speaking */
-  function standing(a, t, w) { const R = men && men[a.type] ? men[a.type].rest : null; if (R) { for (let j = 0; j < R.length; j++) t.cur[j].slerp(R[j].q, w); t.hip.lerp(R[0].t, w); } const T0 = a.t, g = a.g * w, b = Math.sin(T0 * 1.5) * .012; t.spin("Hips", "z", Math.sin(T0 * .37) * .014 * w); t.spin("Spine01", "x", b * w); t.aim("LeftArm", .19 + b, -1, .03, w); t.aim("RightArm", -.19 - b, -1, .03, w); t.aim("LeftForeArm", .05 - g * .16, -1 + g * (.78 + .16 * Math.sin(T0 * 3.1)), .15 + g * .85, w); t.aim("RightForeArm", -.05 + g * .10, -1 + g * (.98 + .24 * Math.sin(T0 * 2.7 + 1)), .15 + g * .85, w); }
+  function standing(a, t, w) { const R = men && men[a.type] ? men[a.type].rest : null; if (R) { for (let j = 0; j < R.length; j++) t.cur[j].slerp(R[j].q, w); t.hip.lerp(R[0].t, w); t.spin("LeftShoulder", "z", -SHOULDER * w); t.spin("RightShoulder", "z", SHOULDER * w); } /* the model at rest has level collarbones: let them down as in the clips */ const T0 = a.t, g = a.g * w, b = Math.sin(T0 * 1.5) * .012; t.spin("Hips", "z", Math.sin(T0 * .37) * .014 * w); t.spin("Spine01", "x", b * w); t.aim("LeftArm", .19 + b, -1, .03, w); t.aim("RightArm", -.19 - b, -1, .03, w); t.aim("LeftForeArm", .05 - g * .16, -1 + g * (.78 + .16 * Math.sin(T0 * 3.1)), .15 + g * .85, w); t.aim("RightForeArm", -.05 + g * .10, -1 + g * (.98 + .24 * Math.sin(T0 * 2.7 + 1)), .15 + g * .85, w); }
   function pose(a, t, p) {
     if (a.mode !== "lie" && a.mode !== "kneel" && a.sw > .01 && a.st !== "sit") standing(a, t, ease(a.sw)); if (a.st !== "lie" && a.mode !== "kneel") twist(a, t);
     const s = a.st === "sit" ? ease(Math.min(1, a.u)) : 0;
