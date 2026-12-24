@@ -1,6 +1,6 @@
 # Loyiha holati va o'yinlar bo'yicha topshirish
 
-Holat: 2026-yil 23-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar dizaynini tuzatadi va 2D kasblarni 3D qiladi. Avval `CLAUDE.md` ni o'qing (qoidalar), keyin shu faylni.
+Holat: 2026-yil 24-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar dizaynini tuzatadi va 2D kasblarni 3D qiladi. Avval `CLAUDE.md` ni o'qing (qoidalar), keyin shu faylni.
 
 ## Nima tayyor
 
@@ -39,18 +39,22 @@ Foydalanuvchi qarori (2026-yil 23-dekabr): chegarachi o'yini YPX dagi grafika va
 - Hokimning mashinasi (`src/hkmalibu.js`): qora, Malibu sinfidagi o'rta-katta sedan, kodda chizilgan o'z dizaynimiz (ishlab chiqaruvchi belgisi va aynan dizayni yo'q), xrom chiziqlar, 18 dyumli kumush g'ildiraklar, raqam `10 A 001 BA`. `world.js` dagi `makeCar()` uni trafikdagi Malibu uzunligiga (0,6) kichraytiradi. Trafikdagi boshqa mashinalar o'zgarmagan.
 - Sinash: `scene.html#scene=v_chiroq&m=3` (kabinet, `&ayol=1` ayol hokim), `#scene=@home&m=6` (uy), `#scene=@walk&m=6` (mashina va piyodalar); `window.HkOdam` da langarlar va `lookOf`. `node test/hokim/yol.mjs` va `python3 test/hokim/avtobus.py 14`: xato 0.
 
-## Odamlarning yelkasi va baquvvat YPX xodimi (hamma 3D o'yinlar)
+## Odamlar: yelka, yurish, o'tirib-turish (hamma 3D o'yinlar)
 
-1-akkaunt qildi (foydalanuvchi so'rovi, 2026-12-24, branch `oyin/yelka-ypx`): «har bitta 3D modeldagi odamlarning yelkasini normal odamga o'xshatib to'g'rila, ayniqsa YPX xodimini baquvvat qil».
+Foydalanuvchi so'rovi (2026-12-24, 2-akkaunt, branch `oyin/odam-yurish`): «odamlarning yelkasi g'alati, qadam tashlashi ham noto'g'ri: yelkasini va yurishini to'g'rila». Shu kuni 1-akkaunt ham yelkani tushirgan va YPX xodimini baquvvat qilgan edi (28-pull request); uning `relax` va `standing` usuli o'rniga quyidagisi keldi, baquvvat xodim (`BUILD`, `strong`) saqlandi.
 
-- Yelka (`src/shmodel.js`, `relax`): modellarning o'mrov suyaklari (`LeftShoulder`, `RightShoulder`) gorizontal yoki hatto ko'tarilgan edi («tur» da +13°, modelning o'zida 0°), shuning uchun yelka to'rtburchak va baland chiqardi. `openPeople` endi har bir klipda o'mrovni tananing old o'qi atrofida shuncha pastga tushiradiki, klip bo'yicha o'rtacha qiyaligi `SHOULDER_T` (−22°) bo'ladi. O'mrovi o'zi shundan ham qiya klip (masalan, `yur`) o'zgarmaydi; burilish butun klip uchun bir xil, shuning uchun yelka qisish (`yelka`) kabi harakatlar saqlanadi. Yelka suyagi (`LeftArm`) dunyodagi yo'nalishini 80% saqlaydi (`ARM_KEEP`).
-- Tik turish (`tur`) klipida qo'llar tanadan manekendagidek uzoq turardi: yelka suyagi o'rtacha `ARM_T` (−79°) gacha tanaga yaqinlashtiriladi.
-- Xona o'yinlarida tik turgan odam modelning o'z pozasidan olinadi (`shichyur.js` dagi `standing`): unda ham o'mrov `SHOULDER` ga (22°) tushiriladi.
-- Bu hamma 3D o'yinga (YPX, taksi, chegarachi, hokim, shifokor, o'qituvchi, ta'lim vaziri, soliq, bank, tadbirkor) va hamma kliplarga birdan ta'sir qiladi. Sinash uchun sahifada oldindan `globalThis.SH_DROP = 0` (eskicha), `globalThis.SH_T = <gradus>`, `globalThis.SH_ARM = <gradus>` qo'ysa bo'ladi.
-- Kasb egalari rasmlari (`src/kasbrasm.js`): o'mrovni endi alohida tushirmaydi, kliplardagi qiyalik yetarli.
-- Baquvvat YPX xodimi (`src/shmodel.js`, `BUILD`, `strong`): `ypx` modelida o'mrovlar har tomonga 4 sm uzaytirilgan (yelka 8 sm kengroq), ko'krak va orqa kengroq va chuqurroq, qorin tekisroq, bo'yin, yelka do'mbog'i, bilak va yelka mushagi yo'g'onroq. Vertekslar bog'lanish pozasida suyaklarga og'irligiga qarab suriladi, skelet o'sha-o'sha, shuning uchun hamma kliplar va pozalar ishlaydi. `chg` va `boj` (chegarachi, bojxonachi) shu modeldan bo'yalgani uchun ular ham baquvvat. Ayol xodim (`ypxf`) o'zgarmagan. O'chirib solishtirish: `globalThis.SH_BULK = 0`.
-- Menyudagi `ypx.webp` va `chegarachi.webp` rasmlari qayta chizildi (`python3 ichki/kasbrasm.py ypx chegarachi`), qolgan kasblarniki o'zgarmagan.
-- Boshqa modelni ham baquvvat qilish uchun `BUILD` ga uning nomini va sonlarini yozish kifoya.
+**Sabab.** Har bir odam modeli boshqacha holatda yasalgan (qo'li 10 yoki 30 daraja ochiq, kafti oldinga yoki songa qaragan, tovoni tashqariga burilgan), harakatlar esa bitta model skeletida yozilib, burchaklari hammaga o'zicha qo'yilgan. Shuning uchun yelka, qo'l va oyoqlar boshqa modellarda 20–40 daraja qiyshaygan, qadam uzunligi tezlikka to'g'ri kelmay, oyoq sirpangan.
+
+**Hozir qanday (`src/shmos.js`, `src/shodam.js`, `src/shmodel.js`):**
+- Har model uchun «tik turish» holati o'zi hisoblanadi (`neutral`): qo'llar yonda (tana eniga qarab), kaftlar songa qaragan, oyoqlar tik, tovonlar yerda. Harakatlar shu holatdan burilish sifatida o'tkaziladi. Qaysi klip qaysi modelda yozilgani `shmodel.js` dagi `MADE` da: yangi klip qo'shsangiz, shu yerga yozing.
+- Yurish va turish haqiqiy odamlardan yozib olingan: CMU Graphics Lab Motion Capture Database. `xarita/yurish.py` yozuvlarni o'rtachalaydi, chap va o'ng tomonni tenglaydi va `assets/shahar/harakat.bin` ga (29 KB) yozadi; `build-shahar.mjs` uni `shahar-odam.js` ga qo'shadi. Erkak, ayol va bola yurishi alohida (`yur`, `yurf`, `yurk`).
+- Qadam: tezlik uchun yettita uzunlik (`STEPS`) bor, o'yin tezlikka mosini tanlaydi va oyoqni qayta hisoblaydi: yerda turgan tovon joyidan siljimaydi (`levels`, `carry`). Sekin yurganda qadam ham qisqa, ham siyrak bo'ladi.
+- O'tirish va turish (`shichyur.js` dagi `sit`, `stand`): odam stulga orqasini o'girib, oyog'i joyida turgan holda egilib o'tiradi. Stul bilan stol orasida tik turishga joy (`0,42 m`) bo'lsa, `out` nuqtasi kerak emas: odam stul oldida turadi.
+- Gapirganda (`gap`, `suhbat` va boshqalar) oyoq va son joyida qoladi, faqat tana va qo'llar harakatlanadi (`planted`).
+- Baquvvat YPX xodimi (`shmodel.js`, `BUILD`, `strong`) skelet hisobidan oldin qo'llanadi. Sonlari kamaytirildi: qo'llar tabiiy osilganda avvalgi qiymatlar yelkaga yostiq qo'yilgandek ko'rinardi. O'chirib solishtirish: `globalThis.SH_BULK = 0`. Boshqa modelni ham baquvvat qilish uchun `BUILD` ga nomini yozish kifoya.
+- Chegarachi va bojxonachi formasi (`chodam.js`, `repaint`): nur qaytaruvchi chiziqlar o'rni atrofidagi matodan to'ldiriladi (`fillAround`), kepkaning soyaboni va kamar qora charm bo'lib qoladi. Avval chiziq chetlarida qora-yashil dog'lar qolardi.
+
+**Eslatma.** `shmos.js`, `shmodel.js`, `shodam.js`, `shichyur.js` ni hamma 3D o'yinlar ishlatadi: o'zgartirsangiz, hammasini qayta yig'ib sinang. Oldingi va keyingi rasmlar: `manba/hokim/test/odam/rasm/`.
 
 ## Chegarachi o'yini: bilish kerak bo'lganlar
 
@@ -67,7 +71,7 @@ Foydalanuvchi qarori (2026-yil 23-dekabr): chegarachi o'yini YPX dagi grafika va
 - Bosh sahifa (`engine.js` dagi `vHome`, `ringInfo`, `ringInit`): 11 kasb egasi to'liq bo'yi bilan aylana bo'lib turadi. Strelkalar, klaviatura (← →, Enter), sichqoncha yoki barmoq bilan surish va yondagi odamni bosish bilan tanlanadi; oldindagisini bosish yoki «O'ynash» o'yinni ochadi. Yonida: o'yin turi, kasb tavsifi, «O'yinda nimalarni o'rganasiz» (3 band), ko'nikmalar, maosh va lavozim zinapoyasi. Tanlangan kasb `sessionStorage` dagi `mnj-ring` da saqlanadi.
 - Matnlar: `manba/kasb-sinovi/mnj.js` (`window.MNJ`: `fy` — profil sahifasidagi kichik yuz rasmining markazi, `fmt` — o'yin turi, `learn` — 3 band). «O'rganasiz» bandlari topshiriqlardagi `les` matnlari va o'yin tavsiflaridan olingan. Qatori yo'q kasb aylanada eski multfilm portreti bilan chiqadi.
 - Rasmlar: `manba/kasb-sinovi/rasm/<kasb>.webp` (500×1280, shaffof fon), saytda `docs/oyinlar/kasb/`. Ular o'yinlardagi odam modellaridan studiyada chizilgan: `manba/hokim/src/kasbrasm.js` (sahna, yorug'lik, poza), `node build-kasbrasm.mjs`, keyin `dist/` da `python3 -m http.server 8781` va `python3 ichki/kasbrasm.py [kasb ...]`. Qaysi kasbga qaysi model: `ichki/kasbrasm.py` dagi `KASB`. Skript `fy` ni ham chiqaradi, uni `mnj.js` ga yozing.
-- Poza (2026-12-23, foydalanuvchi: «yelkalar xunuk, g'alati figuralar»): avval o'mrov suyaklari pastga tushiriladi (`LeftShoulder`, `RightShoulder`), keyin qo'llar yon tomonga osiladi, kaftlar sonlarga qaragan, bosh va bo'yin yarim yo'lgacha tik. Faqat qo'lni tushirilsa yelka tepasi qirrali bo'lib ko'tariladi; bosh to'liq tik qilinsa ba'zi modellarda orqaga qayriladi. Yuzi buzilgan modellar (biz, vazf, chgf, tadf, man) rasmga olinmaydi; oyog'i yerga botib turgan model `LIFT` bilan ko'tariladi (opa).
+- Poza: o'yinlardagi tik turishning o'zi (yuqoridagi «Odamlar» bo'limi), faqat bosh sal buriladi. Yuzi buzilgan modellar (biz, vazf, chgf, tadf, man) rasmga olinmaydi. 2026-12-24 da hamma rasm qayta chizildi.
 - Yangi kasb qo'shilsa: `KASB` ga model, `mnj.js` ga qator, rasmni chizing, `./build.sh`.
 
 ## 3D qanday ishlaydi

@@ -44,7 +44,7 @@ const G0 = typeof globalThis !== "undefined" ? globalThis : {};
 /** a stronger build for a model (the YPX officer): wider shoulders (longer collarbones), broader and deeper chest, a flatter belly, thicker neck,
  *  rounder shoulders, thicker upper arms and forearms. The vertices move in the bind pose by how much they follow each bone and the collarbones
  *  get longer by as much, so every clip and pose still fits the body */
-export const BUILD = { ypx: { span: .022, chest: 1.13, depth: 1.1, belly: .88, neck: 1.15, delt: .015, arm: 1.18, fore: 1.12 } }; // more than this and the shoulders look padded once the arms hang down by themselves (shmos.js)
+export const BUILD = { ypx: { span: .012, chest: 1.12, depth: 1.1, belly: .88, neck: 1.14, delt: .010, arm: 1.13, fore: 1.10 } }; // more than this and the shoulders look padded once the arms hang down by themselves (shmos.js)
 export function strong(m, names, par, o) {
   const nb = names.length, J = Object.fromEntries(names.map((n, i) => [n, i])), L = new THREE.Matrix4(), one = new THREE.Vector3(1, 1, 1);
   const where = () => { const G = [], at = []; for (let j = 0; j < nb; j++) { L.compose(m.rest[j].t, m.rest[j].q, one); G[j] = par[j] < 0 ? L.clone() : G[par[j]].clone().multiply(L); at[j] = new THREE.Vector3().setFromMatrixPosition(G[j]); } return at; };
