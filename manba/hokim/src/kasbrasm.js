@@ -32,7 +32,7 @@ let S = null;
  *  The shoulders go down first: an arm brought down from the clip's open pose alone pushes the top of the shoulder up into a hard corner. turn = the body's angle to the camera */
 const ease = (o) => (t) => {
   if (o.mode === 0) return;
-  const S = .7; t.spin("LeftShoulder", "z", -S); t.spin("RightShoulder", "z", S); // collarbones down
+  // the collarbones: the clips already slope them (shmodel.js, SHOULDER_T)
   t.aim("LeftArm", .2, -1, .04 + o.arm, 1); t.aim("RightArm", -.2, -1, .04 + o.arm, 1); t.aim("LeftForeArm", .1, -1, .16, 1); t.aim("RightForeArm", -.1, -1, .16, 1); // arms down, elbows a little bent
   t.turn("LeftArm", "y", -.8); t.turn("RightArm", "y", .8); t.turn("LeftForeArm", "y", -.4); t.turn("RightForeArm", "y", .4); // palms turned in to the thighs, not to the front
   t.aim("neck", 0, 1, .06, .5); t.aim("Head", 0, 1, .02, .5); // halfway: fully upright tips some heads back
