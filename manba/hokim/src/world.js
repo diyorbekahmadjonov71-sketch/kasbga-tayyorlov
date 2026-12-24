@@ -1,6 +1,7 @@
 // The 3D district of Bog'iston: terrain, town, mahallas, fields, river, dynamic sites, crowds, weather.
 import { THREE, Batcher, Instancer, loadModels, modelGroup, mat, rbox, box, cyl, sph, cone, textTex, stripeTex, flagTex, rng, ease } from "./kit.js";
-import { personSpec, makePerson, animPerson, addSign, setMood, setUmbrella } from "./people.js";
+import { personSpec, makePerson, animPerson, addSign, setMood, setUmbrella, drawPeople, portraitOf } from "./hkodam.js";
+import { createMalibu } from "./hkmalibu.js";
 import { makeVehicle, carMix } from "./cars.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { ROADS, BRIDGES, MAHALLAS, HOUSES, KILN, MY_HOUSE, DOM, homeSite, CAR_LANE, BUS_LANE, BUS_EDGE, PLACES, GRAPH, LIGHTS, LIGHT_T, STOPS, BARRIERS, UTURNS, MAIN, onRoad, mahallaAt, route, driveRoute, stopNodes, nodesAlong, nearestNode, lightState, siteFor, parkFor, crossesBarrier, nearestRoad, laneOff } from "./map.js";
@@ -1074,16 +1075,15 @@ export async function createWorld(canvas, opts = {}){
   const pl = new THREE.DirectionalLight("#fff2e0", 2.2); pl.position.set(1.5, 3, 4); pScene.add(pl);
   const pCam = new THREE.PerspectiveCamera(30, 1, .1, 20); pCam.position.set(.28, 1.7, 1.55); pCam.lookAt(0, 1.5, 0);
   const pCache = new Map();
-  function portrait(spec0, mood = "calm"){
-    const key = JSON.stringify(spec0) + mood;
+  // the people are the real models (hkodam.js): the mood does not change the face, so one picture per person
+  function portrait(spec0){
+    const key = JSON.stringify(spec0);
     if(pCache.has(key)) return pCache.get(key);
-    const spec = personSpec(spec0.seed || 1, spec0);
-    const p = makePerson(spec, mood); p.rotation.y = .25; pScene.add(p);
-    pr.render(pScene, pCam);
-    const url = pr.domElement.toDataURL("image/png");
-    pScene.remove(p); pCache.set(key, url);
+    const url = portraitOf(pr, personSpec(spec0.seed || 1, spec0));
+    if(url) pCache.set(key, url);
     return url;
   }
+  void pScene; void pl; void pCam;
 
   // ---------- field stage: speakers standing at a location ----------
   const stageG = new THREE.Group(); dyn.add(stageG); const actors = {}; let stageAt = null;
@@ -1135,8 +1135,8 @@ export async function createWorld(canvas, opts = {}){
   const WK = { on: false, me: null, fol: null, car: null, ring: null, inCar: true, lock: false, ctl: { steer: 0, gas: 0, brake: 0 }, v: 0, camHead: 0, sites: {}, target: null, gpsPts: null, gpsLen: 0, gpsT: 0, cb: {},
     zone: undefined, zoneT: 0, nearT: 0, auto: false, revT: 0, prevGas: false, seq: null, jam: null, bus: null, zoom: 1, inBox: new Set(), avoid: null, bump: 0, stuck: 0 };
   function makeCar(){
-    // the hokim's black Chevrolet Malibu (built at traffic scale; the walk scales the car by CAR_S)
-    const g0 = new THREE.Group(), m0 = makeVehicle("malibu", 0, "#0d0f12"); m0.scale.setScalar(1 / CAR_S); g0.add(m0); return g0;
+    // the hokim's black service sedan (hkmalibu.js, in metres): as long as a traffic Malibu (.6); the walk scales the car by CAR_S
+    const g0 = new THREE.Group(), m0 = createMalibu(renderer); m0.scale.setScalar(.6 / 4.92 / CAR_S); g0.add(m0); return g0;
   }
   function makeCarOld(){
     const g = new THREE.Group(); const b = new Batcher();
@@ -1817,6 +1817,7 @@ export async function createWorld(canvas, opts = {}){
       tag.style.transform = `translate(${(tmpV.x * .5 + .5) * w}px, ${(-tmpV.y * .5 + .5) * h}px) translate(-50%, -100%)`;
       tag.style.opacity = tmpV.z < 1 ? 1 : 0;
     }
+    drawPeople(scene, camera, dt, { H: 1.55 });
     renderer.render(scene, camera);
   }
   resize(); setSeason("spring"); setTime("day"); frame();

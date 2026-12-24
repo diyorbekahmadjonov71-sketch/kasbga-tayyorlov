@@ -1,6 +1,6 @@
 // The hokim's home: dinner table with the family, guests come in through the door. Same interface as the office stage.
 import { THREE, Batcher, mat, rbox, box, cyl, sph, rng, ease } from "./kit.js";
-import { personSpec, makePerson, animPerson, setMood, setTalking } from "./people.js";
+import * as CARTOON from "./people.js";
 
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
 function canvasTex(w, h, draw){ const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"); if(draw) draw(x, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.userData = { c, x }; return t; }
@@ -20,6 +20,8 @@ const DOOR = { out: v3(5.6, 0, 2.6), in: v3(3.8, 0, 2.6) };
 const CHAIR_OFF = .06;
 
 export function createHome(W, opts = {}){
+  // the people: the hokim game passes its real models (hkodam.js) as opts.people; the minister's game keeps the cartoon people.js
+  const { personSpec, makePerson, animPerson, setMood, setTalking } = opts.people || CARTOON, drawPeople = opts.people ? opts.people.drawPeople : null;
   const { renderer } = W;
   const scene = new THREE.Scene(); scene.background = new THREE.Color("#141a22");
   const camera = new THREE.PerspectiveCamera(40, 1, .05, 60);
@@ -184,7 +186,7 @@ export function createHome(W, opts = {}){
   const actors = {};
   const tmp = v3(0, 0, 0), tmp2 = v3(0, 0, 0);
   function seatPos(a){ const S = HOME_SEATS[a.seat]; const s = a.scale || 1; a.p.position.set(S.p[0], Math.max(0, .5 - .5 * s), S.p[2]); a.p.rotation.y = S.ry; a.p.userData.pose = "sit"; a.p.userData.anim = "idle"; a.state = "seated"; }
-  function make(id, spec, scale = 1){ const p = makePerson(personSpec(spec.seed || 1, spec), "calm"); p.scale.setScalar(scale); scene.add(p); return { id, p, seat: null, state: "idle", path: null, res: null, scale }; }
+  function make(id, spec, scale = 1){ const p = makePerson(personSpec(spec.seed || 1, spec), "calm"); p.scale.setScalar(scale); if(drawPeople && scale < 1) p.userData.ks = 1; /* the real models: the size of a child is this scale alone */ scene.add(p); return { id, p, seat: null, state: "idle", path: null, res: null, scale }; }
   function setActor(id, spec, seat, scale = 1){ if(actors[id]){ scene.remove(actors[id].p); delete actors[id]; } const a = make(id, spec, scale); actors[id] = a; a.seat = seat; seatPos(a); return a; }
   // someone who does not sit down with the hokim (stands by the door)
   function setStanding(id, spec, x, z, fx, fz, scale = 1){ if(actors[id]){ scene.remove(actors[id].p); delete actors[id]; } const a = make(id, spec, scale); actors[id] = a; a.seat = "stand"; a.state = "seated"; a.p.position.set(x, 0, z); a.p.rotation.y = Math.atan2(fx - x, fz - z); a.p.userData.pose = "stand"; a.p.userData.anim = "idle"; return a; }
@@ -275,6 +277,7 @@ export function createHome(W, opts = {}){
     const shift = bottomInset / 2, fullH = h + 2 * Math.abs(shift);
     if(Math.abs(shift) > .5) camera.setViewOffset(w, fullH, 0, Math.abs(shift) + shift, w, h); else camera.clearViewOffset();
     camera.aspect = w / fullH; camera.updateProjectionMatrix();
+    if(drawPeople) drawPeople(scene, camera, dt, { H: 1.84, floor: 0 });
     renderer.render(scene, camera);
   }
   return {

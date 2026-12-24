@@ -1,6 +1,6 @@
 // Hokim's office: interior with desk, assistant, visitor seats, a TV that shows the district live, and the case document on the desk.
 import { THREE, Batcher, mat, rbox, box, cyl, sph, flagTex, rng, ease } from "./kit.js";
-import { personSpec, makePerson, animPerson, setMood, setTalking } from "./people.js";
+import * as CARTOON from "./people.js";
 
 const FONT = "Rubik, Inter, system-ui, sans-serif";
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -44,6 +44,8 @@ export const DOC_KIND = {
 };
 
 export function createOffice(W, opts = {}){
+  // the people: the hokim game passes its real models (hkodam.js) as opts.people; the minister's game keeps the cartoon people.js
+  const { personSpec, makePerson, animPerson, setMood, setTalking } = opts.people || CARTOON, drawPeople = opts.people ? opts.people.drawPeople : null;
   const { renderer } = W;
   const ME = opts.me || "hokim", AIDE = opts.aide || "nodira", PLATE = opts.plate || "TUMAN HOKIMI", CH = opts.channel || "BOG'ISTON 24";
   const LIVE = !!W.camFor;
@@ -548,6 +550,7 @@ export function createOffice(W, opts = {}){
         W.renderTo(rt, tvCam);
       }
     }
+    if(drawPeople) drawPeople(scene, camera, dt, { H: 1.84, floor: 0 });
     renderer.render(scene, camera);
   }
   function onPointer(e){ const r = renderer.domElement.getBoundingClientRect(); pointer.x = ((e.clientX - r.left) / r.width - .5) * 2; pointer.y = ((e.clientY - r.top) / r.height - .5) * 2; }

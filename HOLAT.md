@@ -10,7 +10,7 @@ Holat: 2026-yil 23-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar di
 
 | Kasb (`id`) | Hozirgi ko'rinishi | Fayllar |
 |---|---|---|
-| Tuman hokimi (`hokim`) | 3D, «Hokim: 5 yil» | `game.js`, `world.js`, `office.js`, `home.js`, `hot.js`, `map.js`, `sim.js`, `data.js`, hikoya `story/*.ink` |
+| Tuman hokimi (`hokim`) | 3D, «Hokim: 5 yil», odamlari boshqa o'yinlardagi haqiqiy modellar, hokimning qora sedani | `game.js`, `world.js`, `office.js`, `home.js`, `hot.js`, `map.js`, `sim.js`, `data.js`, odamlar `hkodam.js`, mashina `hkmalibu.js`, hikoya `story/*.ink`; boshqa o'yinlardan `shahar-odam.js`, `talim-odam.js`, `idora-odam.js`, `kasb-odam.js`, `savdo-odam.js` |
 | Moliya vaziri (`moliya`) | 3D, «Vazir: 5 yil» | `vgame.js`, `ministry.js`, `trip.js`, `airport.js`, `vstage.js`, `vsim.js`, `vdata.js`, hikoya `vstory/` |
 | Chegarachi (`chegarachi`) | 3D, «Chegarachi: 5 yil», YPX grafikasi va odamlari bilan | `cgame.js` (o'yin), `chpost.js` (post), `chuy.js` (uy va yotoqxona), `chodam.js` (odamlar, forma), `chstage.js`, `cdata.js`, hikoya `cstory/`; YPX ning `shahar-*.js` fayllaridan foydalanadi |
 | Taksi haydovchisi (`taksi`) | 3D, haqiqiy Toshkent markazi (YPX shahri), Chevrolet Cobalt, «5 kunlik ish haftasi», uch tilda | `taksi.js`, `taksidata.js`, `shtaksi.js` va shahar `sh*.js`; fayllari `docs/oyinlar/taksi.js` va `shahar-*.js` |
@@ -27,6 +27,17 @@ Foydalanuvchi qarori (2026-yil 22-dekabr): YPX xodimi qo'shildi, Dasturchi ro'yx
 3D fayllarning hammasi `manba/hokim/src/` da.
 
 Foydalanuvchi qarori (2026-yil 23-dekabr): chegarachi o'yini YPX dagi grafika va odamlar bilan qayta qilindi. Foydalanuvchi buni to'g'ridan-to'g'ri 1-akkauntdan so'ragani uchun bu ishni 1-akkaunt qildi (`oyin/chegara-real` branch). Ruscha va inglizcha tarjima keyingi alohida ish.
+
+## Hokim o'yini: odamlar va mashina
+
+1-akkaunt qildi (foydalanuvchi so'rovi, 2026-12-24, branch `oyin/hokim-odamlar`): «hokimlar multik bo'lib qolmasin», «mashina Malibu, faqat qorasi».
+
+- Odamlar (`src/hkodam.js`): hokim o'yini boshida `shahar-odam.js`, `talim-odam.js`, `idora-odam.js`, `kasb-odam.js`, `savdo-odam.js` yuklanadi (`hokim.js` yonidan), `chodam.js` ning kiyim variantlari qo'shiladi. `hkodam.js` da `people.js` bilan bir xil funksiyalar bor (`makePerson`, `animPerson`, `setMood`, `setTalking`, `setUmbrella`, `addSign`, `setPose`): `makePerson` bo'sh langar (`THREE.Group`) qaytaradi, `world.js`, `office.js`, `home.js` uni avvalgidek joylaydi. `drawPeople(scene, camera, dt, { H, floor })` har kadrda langarlarni o'qib, bitta umumiy odamlar tizimidan (`shodam.js`) modellarni o'sha joyga qo'yadi; qaysi sahna chizilsa, odamlar o'sha sahnada. `H`: katta odamning bo'yi sahna birligida (tumanda 1,55, xonalarda 1,84). O'tirganda orqa tik, oyoq polda, qo'l tizzada (`shichyur.js` dagidek); `walk` — yurish, `happy` — qo'l ko'tarib sakrash, `angry` — `jahl`, gaplashganda `gap`, soyabon chap qo'lda, plakat ikki qo'lda.
+- Kim qaysi model: `hkodam.js` dagi `CAST` (hikoyadagi har bir odam, `data.js` dagi `CHARS`), hokim erkak `vaz`, ayol `ayol` (`vazf` ning yuzi yaqindan g'alati), Nodira `solf`; qolganlar yoshi, kiyimi va `seed` bo'yicha (`lookOf`). Hokim va Nodira yuzlari boshqa hech kimga berilmaydi.
+- Portretlar (yuqoridagi rasm, boshlash oynasi, suhbat) `portraitOf`: shu modellardan studiyada chiziladi.
+- Vazir o'yini `office.js`, `home.js` ni ishlatadi, lekin `opts.people` bermaydi: unda eski `people.js` odamlari qoladi.
+- Hokimning mashinasi (`src/hkmalibu.js`): qora, Malibu sinfidagi o'rta-katta sedan, kodda chizilgan o'z dizaynimiz (ishlab chiqaruvchi belgisi va aynan dizayni yo'q), xrom chiziqlar, 18 dyumli kumush g'ildiraklar, raqam `10 A 001 BA`. `world.js` dagi `makeCar()` uni trafikdagi Malibu uzunligiga (0,6) kichraytiradi. Trafikdagi boshqa mashinalar o'zgarmagan.
+- Sinash: `scene.html#scene=v_chiroq&m=3` (kabinet, `&ayol=1` ayol hokim), `#scene=@home&m=6` (uy), `#scene=@walk&m=6` (mashina va piyodalar); `window.HkOdam` da langarlar va `lookOf`. `node test/hokim/yol.mjs` va `python3 test/hokim/avtobus.py 14`: xato 0.
 
 ## Chegarachi o'yini: bilish kerak bo'lganlar
 
