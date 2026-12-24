@@ -19,7 +19,7 @@ const three = (f) => [0, 1, 2].map(f);
 
 const C = {
   id: "oqituvchi", hook: "OQG", cls: "oq", css: CSS, UI, METERS, DAYS, CASES, SRC, HOME, FAMILY, HUI, SHOT, sound, main: ["n", "o", "m"], start: { n: 68, o: 68, m: 70, e: 90 }, state: () => ({ joy: null }), heroes: ["oqi", "oqif"], homeLook: { son: ["ob2", .97] }, face: [3.0, -3.0, -1.35],
-  people: { files: [["oqituvchi-odam", "ShOqituvchi"], ["kasb-odam", "ShKasb"]], max: 9, blobs: 150, women: ["oqif", "ayol", "qz1", "qz2", "qz3"], palm: { ota: 1.35, ayol: 1.35, oqi: 1.35, oqif: 1.35, ob1: 1.35, ob2: 1.35, ob3: 1.35, qz1: 1.35, qz2: 1.35, qz3: 1.35 } },
+  people: { files: [["oqituvchi-odam", "ShOqituvchi"], ["kasb-odam", "ShKasb"]], max: 9, blobs: 150, women: ["oqif", "ayol", "qz1", "qz2", "qz3"] },
   rooms: SCHOOL,
   init(G) {
     const R = G.rooms.maktab; G.board = R.pics.board; G.th = createThings(G, R.pics, SDOORS, R.group); G.K = createClass(G, { low: G.q === "low" }); const e = document.createElement("div"); e.className = "oq-at"; e.hidden = true; G.U.root.insertBefore(e, G.U.$(".ik-ts")); G.att = (v) => { e.hidden = v === null; if (v === null) return; if (!e.firstChild) e.innerHTML = "<span></span><i><u></u></i><b></b>"; e.children[0].textContent = G.t_(UI.attn); e.querySelector("u").style.width = Math.round(v) + "%"; e.children[2].textContent = Math.round(v) + "%"; e.className = "oq-at" + (v < 45 ? " l" : v < 70 ? " m" : ""); };

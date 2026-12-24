@@ -10,8 +10,6 @@ from playwright.sync_api import sync_playwright
 # yuzi buzilgan modellar olinmagan (biz, vazf, chgf, tadf, man: lab va ko'z atrofi g'alati chiqadi), yuzi toza modellar tanlangan
 KASB = {"hokim": "vaz", "moliya": "bank", "talim": "solf", "oqituvchi": "oqi", "shifokor": "dokf", "chegarachi": "chg",
         "soliq": "sol", "bank": "bankf", "tadbirkor": "opa", "taksi": "ota", "ypx": "ypx"}
-# modelning oyog'i yerdan pastda bo'lsa, shuncha metr ko'tariladi (opa ~5 sm botib turadi, rasmda oyog'i kesilardi)
-LIFT = {"opa": .055}
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "kasb-sinovi", "rasm")
 ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--no-sandbox"]
 os.makedirs(OUT, exist_ok=True)
@@ -20,7 +18,7 @@ with sync_playwright() as p:
     g.goto("http://localhost:8781/kasbrasm.html"); g.wait_for_function("window.kasbRasm && window.ShSavdo", timeout=60000)
     for kasb, model in KASB.items():
         if sys.argv[1:] and kasb not in sys.argv[1:]: continue
-        u = g.evaluate(f"kasbRasm({{type: '{model}', turn: .28, y: {LIFT.get(model, 0)}}})")
+        u = g.evaluate(f"kasbRasm({{type: '{model}', turn: .28}})")
         im = Image.open(io.BytesIO(base64.b64decode(u.split(",")[1]))).convert("RGBA")
         bb = im.getbbox(); im = im.crop((70, 0, 570, 1280))  # the same window for everybody: 500 x 1280
         im.save(os.path.join(OUT, kasb + ".webp"), "WEBP", quality=84, method=6)

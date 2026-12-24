@@ -37,46 +37,15 @@ export function carMaterial(c, env, hi, inst = true) {
 }
 
 // ---------------------------------------------------------------- people
-/** how far (radians) the collarbones are let down in every clip: the models came with the shoulders pulled up into a hard corner.
- *  The upper arm is turned back by the same amount, so the arms keep their direction and the clips their movement: only the shoulders drop */
-/** the collarbones of the models stood out level or even raised (in "tur" by 13 degrees, in the model at rest level): the shoulders came out square
- *  and high. Every clip gets its collarbones let down, about the body's forward axis, until on average over the clip they slope by SHOULDER_T
- *  (a clip whose collarbones already slope more, like walking, stays as it is); the turn is the same for the whole clip, so a shrug still shrugs */
+// every clip was recorded on one of the models; the others get it through shmos.js
+const MADE = { yur: "ypx", tur: "ypxf", gap: "biz", yurf: "qiz", otir: "bobo", jahl: "yigit", tez: "bola", tel: "dok", otgap: "dokf", bosh: "ham", turt: "tez", yiqil: "hom", ochiq: "oqi", jonli: "oqif", uyqu: "ob1", itar: "ob2", yugur: "ob3", qarsak: "qz1", salom: "qz2", suhbat: "qz3", kotar: "ota", ochiqo: "ayol", tinglar: "bank", kassa: "bankf", yelka: "sol", qolbel: "solf", qolishqa: "tad", hayr: "tadf", sugur: "dehqon", chaqir: "sotuv", egil: "usta", tasdiq: "vaz", belda: "vazf" };
+const readClips = (o, H, nb, men) => { const clips = {}; for (const c of H.clips) { const k = c.n * nb * 4, a = o.i16(k), q = new Float32Array(k); for (let j = 0; j < nb * 4; j++) { let v = 0; for (let f = 0; f < c.n; f++) { v += a[j * c.n + f]; q[f * nb * 4 + j] = v / (c.q || 2047); } } const p = o.i16r(c.n * 3), hp = new Float32Array(c.n * 3); for (let i = 0; i < hp.length; i++) hp[i] = p[i] / 5000; clips[c.name] = { ...c, q, hp, src: men[MADE[c.name]] || null }; } return clips; };
 const G0 = typeof globalThis !== "undefined" ? globalThis : {};
-export const SHOULDER_T = G0.SH_T !== undefined ? G0.SH_T * Math.PI / 180 : -22 * Math.PI / 180;
-/** how far the collarbones of the model at rest (as the room games stand people) go down to the same slope */
-export const SHOULDER = G0.SH_DROP === 0 ? 0 : Math.max(0, -SHOULDER_T);
-const ARM_T = (G0.SH_ARM !== undefined ? G0.SH_ARM : -79) * Math.PI / 180; // how steeply the upper arm hangs when standing still
-const ARM_KEEP = .8; // the arms follow the collarbone a fifth of the way: they hang a little closer to the body
-function relax(clips, names, par, men) {
-  if (G0.SH_DROP === 0) return; const J = Object.fromEntries(names.map((n, i) => [n, i])), nb = names.length, G = Array.from({ length: nb }, () => new THREE.Quaternion()), q = new THREE.Quaternion(), r = new THREE.Quaternion(), P = new THREE.Quaternion(), s0 = new THREE.Quaternion(), s1 = new THREE.Quaternion(), a0 = new THREE.Quaternion(), Z = new THREE.Vector3(0, 0, 1), d = new THREE.Vector3();
-  const m0 = Object.values(men)[0]; if (!m0) return;
-  const sides = [["LeftShoulder", "LeftArm", -1], ["RightShoulder", "RightArm", 1]].filter(([a, b]) => J[a] !== undefined && J[b] !== undefined && par[J[b]] === J[a]).map(([a, b, sg]) => ({ S: J[a], A: J[b], F: J[b.replace("Arm", "ForeArm")], sg, bone: m0.rest[J[b]].t.clone().normalize() }));
-  const globals = (c, f) => { for (let j = 0; j < nb; j++) { q.fromArray(c.q, (f * nb + j) * 4).normalize(); if (par[j] < 0) G[j].copy(q); else G[j].multiplyQuaternions(G[par[j]], q); } };
-  for (const c of Object.values(clips)) {
-    const drop = sides.map((s) => { let e = 0; for (let f = 0; f < c.n; f++) { globals(c, f); d.copy(s.bone).applyQuaternion(G[s.S]); e += Math.atan2(d.y, Math.hypot(d.x, d.z)); } return Math.max(0, e / c.n - SHOULDER_T); });
-    if (!drop[0] && !drop[1]) continue;
-    for (let f = 0; f < c.n; f++) {
-      globals(c, f); const at = (j) => (f * nb + j) * 4;
-      sides.forEach((s, k) => {
-        if (!drop[k]) return; P.copy(G[par[s.S]]); r.setFromAxisAngle(Z, s.sg * drop[k]);
-        s0.fromArray(c.q, at(s.S)).normalize(); a0.fromArray(c.q, at(s.A)).normalize();
-        s1.copy(P).invert().multiply(r).multiply(P).multiply(s0); // the collarbone turned down about the body's forward axis
-        const a1 = s1.clone().invert().multiply(s0).multiply(a0); a1.copy(a0.clone().slerp(a1, ARM_KEEP)); // the upper arm keeps (most of) its direction in the world
-        s1.toArray(c.q, at(s.S)); a1.toArray(c.q, at(s.A));
-      });
-    }
-  }
-  // standing still ("tur") the arms were held out from the body like a shop dummy's: the upper arms come in until they hang by ARM_T on average
-  const c = clips.tur; if (!c) return; const up = sides.map((s) => s.F !== undefined && par[s.F] === s.A ? m0.rest[s.F].t.clone().normalize() : null);
-  const lift = sides.map((s, k) => { if (!up[k]) return 0; let e = 0; for (let f = 0; f < c.n; f++) { globals(c, f); d.copy(up[k]).applyQuaternion(G[s.A]); e += Math.atan2(d.y, Math.hypot(d.x, d.z)); } return Math.max(0, e / c.n - ARM_T); });
-  for (let f = 0; f < c.n; f++) { globals(c, f); sides.forEach((s, k) => { if (!lift[k]) return; P.copy(G[s.S]); r.setFromAxisAngle(Z, s.sg * lift[k]); a0.fromArray(c.q, (f * nb + s.A) * 4).normalize(); a0.premultiply(P.clone().invert().multiply(r).multiply(P)); a0.toArray(c.q, (f * nb + s.A) * 4); }); }
-}
 /** a stronger build for a model (the YPX officer): wider shoulders (longer collarbones), broader and deeper chest, a flatter belly, thicker neck,
  *  rounder shoulders, thicker upper arms and forearms. The vertices move in the bind pose by how much they follow each bone and the collarbones
  *  get longer by as much, so every clip and pose still fits the body */
-export const BUILD = { ypx: { span: .042, chest: 1.2, depth: 1.14, belly: .88, neck: 1.2, delt: .04, arm: 1.36, fore: 1.22 } };
-function strong(m, names, par, o) {
+export const BUILD = { ypx: { span: .012, chest: 1.12, depth: 1.1, belly: .88, neck: 1.14, delt: .010, arm: 1.13, fore: 1.10 } }; // more than this and the shoulders look padded once the arms hang down by themselves (shmos.js)
+export function strong(m, names, par, o) {
   const nb = names.length, J = Object.fromEntries(names.map((n, i) => [n, i])), L = new THREE.Matrix4(), one = new THREE.Vector3(1, 1, 1);
   const where = () => { const G = [], at = []; for (let j = 0; j < nb; j++) { L.compose(m.rest[j].t, m.rest[j].q, one); G[j] = par[j] < 0 ? L.clone() : G[par[j]].clone().multiply(L); at[j] = new THREE.Vector3().setFromMatrixPosition(G[j]); } return at; };
   const P = m.geo.attributes.position, A = m.geo.attributes.aJ.array, W = m.geo.attributes.aW.array, sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -112,8 +81,8 @@ export const dressed = async (m, name, src) => ({ ...m, name, like: m.name, map:
 export async function openPeople(P) {
   const o = opener(P.bin), H = o.h, nb = H.names.length, men = {};
   for (const h of H.men) { const g = o.mesh(h.n[0], h.n[1], h.S), m = h.n[0], ji = new Uint8Array(m * 4), jw = new Uint8Array(m * 4); for (const t of [ji, jw]) for (let c = 0; c < 3; c++) { const a = o.u8(m); for (let i = 0; i < m; i++) t[i * 4 + c] = a[i]; } g.setAttribute("aJ", new THREE.BufferAttribute(ji, 4)); g.setAttribute("aW", new THREE.BufferAttribute(jw, 4, true)); const r = o.f32(nb * 7); men[h.name] = { ...h, geo: g, rest: Array.from({ length: nb }, (_, i) => ({ t: new THREE.Vector3(r[i * 7], r[i * 7 + 1], r[i * 7 + 2]), q: new THREE.Quaternion(r[i * 7 + 3], r[i * 7 + 4], r[i * 7 + 5], r[i * 7 + 6]).normalize() })) }; }
-  const clips = {}; for (const c of H.clips) { const k = c.n * nb * 4, a = o.i16(k), q = new Float32Array(k); for (let j = 0; j < nb * 4; j++) { let v = 0; for (let f = 0; f < c.n; f++) { v += a[j * c.n + f]; q[f * nb * 4 + j] = v / 2047; } } const p = o.i16r(c.n * 3), hp = new Float32Array(c.n * 3); for (let i = 0; i < hp.length; i++) hp[i] = p[i] / 5000; clips[c.name] = { ...c, q, hp }; }
-  relax(clips, H.names, H.par, men); if (G0.SH_BULK !== 0) for (const n in men) if (BUILD[n]) strong(men[n], H.names, H.par, BUILD[n]);
+  const clips = readClips(o, H, nb, men); if (P.har) { const h = opener(P.har); Object.assign(clips, readClips(h, h.h, nb, {})); } // har: walking and standing taken from real people (xarita/yurish.py), they replace the old ones
+  if (G0.SH_BULK !== 0) for (const n in men) if (BUILD[n]) strong(men[n], H.names, H.par, BUILD[n]); // before the neutral stand is worked out (shmos.js)
   await Promise.all(Object.values(men).map(async (m) => { m.map = tx(await loadImage(P[m.name])); }));
   return { men, clips, names: H.names, par: H.par, nb };
 }
