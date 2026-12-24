@@ -7,6 +7,7 @@ import { createOffice, DOC_KIND } from "./office.js";
 import { createVoice, voiceParams } from "./voice.js";
 import { GROUPS, CHARS, CARDS, PLAN, STAJ, SEASONS, BUDGET_YEAR, ENDINGS, FOLLOW, HOT, MUST } from "./data.js";
 import { createHome } from "./home.js";
+import * as HKODAM from "./hkodam.js";
 import { MORE, MORE_FOLLOW, MORE_MUST, templateSpots, mustTemplates } from "./hot.js";
 import { siteFor, parkFor, homeSite } from "./map.js";
 const ALLHOT = [...HOT, ...MORE, ...templateSpots()], ALLFOL = { ...FOLLOW, ...MORE_FOLLOW }, ALLMUST = [...MUST, ...MORE_MUST], MUSTT = mustTemplates();
@@ -78,10 +79,13 @@ export async function start(host, opts = {}){
   const setTopH = () => root.style.setProperty("--topH", topEl.offsetHeight + "px");
   new ResizeObserver(setTopH).observe(topEl); setTopH();
   const lowPower = window.innerWidth < 760;
+  // the people of the district are the real models of the other games (hkodam.js): their files are loaded first
+  try { await HKODAM.loadPeople(v => { const sub = ov.querySelector(".sub"); if(sub) sub.textContent = `Odamlar yuklanmoqda: ${Math.round(v * 100)}%`; }); }
+  catch(e){ ov.innerHTML = `<div class="md"><h2>Faylni yuklab bo'lmadi</h2><p class="sub">${esc(e.message)}. Sahifani yangilang.</p><div class="acts"><button class="mbtn pri" data-v="x">Chiqish</button></div></div>`; ov.querySelector("button").onclick = () => { root.remove(); if(opts.onExit) opts.onExit(); }; return; }
   const W = await createWorld(cv, { labelHost: root, lowPower, keep: !!opts.keep });
   if(opts.keep) window.HK_W = W;
-  const O = createOffice(W, { lowPower });
-  const Hm = createHome(W, { lowPower });
+  const O = createOffice(W, { lowPower, people: HKODAM });
+  const Hm = createHome(W, { lowPower, people: HKODAM });
   const rnd = () => Math.random();
   const voice = createVoice({ base: opts.voiceBase || "ovoz/" });
 
