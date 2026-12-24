@@ -39,6 +39,19 @@ Foydalanuvchi qarori (2026-yil 23-dekabr): chegarachi o'yini YPX dagi grafika va
 - Hokimning mashinasi (`src/hkmalibu.js`): qora, Malibu sinfidagi o'rta-katta sedan, kodda chizilgan o'z dizaynimiz (ishlab chiqaruvchi belgisi va aynan dizayni yo'q), xrom chiziqlar, 18 dyumli kumush g'ildiraklar, raqam `10 A 001 BA`. `world.js` dagi `makeCar()` uni trafikdagi Malibu uzunligiga (0,6) kichraytiradi. Trafikdagi boshqa mashinalar o'zgarmagan.
 - Sinash: `scene.html#scene=v_chiroq&m=3` (kabinet, `&ayol=1` ayol hokim), `#scene=@home&m=6` (uy), `#scene=@walk&m=6` (mashina va piyodalar); `window.HkOdam` da langarlar va `lookOf`. `node test/hokim/yol.mjs` va `python3 test/hokim/avtobus.py 14`: xato 0.
 
+## Odamlarning yelkasi va baquvvat YPX xodimi (hamma 3D o'yinlar)
+
+1-akkaunt qildi (foydalanuvchi so'rovi, 2026-12-24, branch `oyin/yelka-ypx`): «har bitta 3D modeldagi odamlarning yelkasini normal odamga o'xshatib to'g'rila, ayniqsa YPX xodimini baquvvat qil».
+
+- Yelka (`src/shmodel.js`, `relax`): modellarning o'mrov suyaklari (`LeftShoulder`, `RightShoulder`) gorizontal yoki hatto ko'tarilgan edi («tur» da +13°, modelning o'zida 0°), shuning uchun yelka to'rtburchak va baland chiqardi. `openPeople` endi har bir klipda o'mrovni tananing old o'qi atrofida shuncha pastga tushiradiki, klip bo'yicha o'rtacha qiyaligi `SHOULDER_T` (−22°) bo'ladi. O'mrovi o'zi shundan ham qiya klip (masalan, `yur`) o'zgarmaydi; burilish butun klip uchun bir xil, shuning uchun yelka qisish (`yelka`) kabi harakatlar saqlanadi. Yelka suyagi (`LeftArm`) dunyodagi yo'nalishini 80% saqlaydi (`ARM_KEEP`).
+- Tik turish (`tur`) klipida qo'llar tanadan manekendagidek uzoq turardi: yelka suyagi o'rtacha `ARM_T` (−79°) gacha tanaga yaqinlashtiriladi.
+- Xona o'yinlarida tik turgan odam modelning o'z pozasidan olinadi (`shichyur.js` dagi `standing`): unda ham o'mrov `SHOULDER` ga (22°) tushiriladi.
+- Bu hamma 3D o'yinga (YPX, taksi, chegarachi, hokim, shifokor, o'qituvchi, ta'lim vaziri, soliq, bank, tadbirkor) va hamma kliplarga birdan ta'sir qiladi. Sinash uchun sahifada oldindan `globalThis.SH_DROP = 0` (eskicha), `globalThis.SH_T = <gradus>`, `globalThis.SH_ARM = <gradus>` qo'ysa bo'ladi.
+- Kasb egalari rasmlari (`src/kasbrasm.js`): o'mrovni endi alohida tushirmaydi, kliplardagi qiyalik yetarli.
+- Baquvvat YPX xodimi (`src/shmodel.js`, `BUILD`, `strong`): `ypx` modelida o'mrovlar har tomonga 4 sm uzaytirilgan (yelka 8 sm kengroq), ko'krak va orqa kengroq va chuqurroq, qorin tekisroq, bo'yin, yelka do'mbog'i, bilak va yelka mushagi yo'g'onroq. Vertekslar bog'lanish pozasida suyaklarga og'irligiga qarab suriladi, skelet o'sha-o'sha, shuning uchun hamma kliplar va pozalar ishlaydi. `chg` va `boj` (chegarachi, bojxonachi) shu modeldan bo'yalgani uchun ular ham baquvvat. Ayol xodim (`ypxf`) o'zgarmagan. O'chirib solishtirish: `globalThis.SH_BULK = 0`.
+- Menyudagi `ypx.webp` va `chegarachi.webp` rasmlari qayta chizildi (`python3 ichki/kasbrasm.py ypx chegarachi`), qolgan kasblarniki o'zgarmagan.
+- Boshqa modelni ham baquvvat qilish uchun `BUILD` ga uning nomini va sonlarini yozish kifoya.
+
 ## Chegarachi o'yini: bilish kerak bo'lganlar
 
 - Grafika YPX bilan bir xil: osmon (`shosmon.js`), odamlar (`shodam.js`, `shahar-odam.js`), mashinalar (`shmashina.js`), rasmlar (`shahar-rasm*.js`), uy (`shxona.js`, `shahar-uy.js`). `cgame.js` bu fayllarni o'yin boshida `chegara.js` yonidan yuklaydi: `shahar-odam.js`, `shahar-mashina.js`, `shahar-mashina2.js`, `shahar-rasm.js`, `shahar-rasm-k1.js` (telefonda `shahar-rasm-s.js`), `shahar-uy.js`. Artefaktga ham shular yuklanadi.

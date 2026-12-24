@@ -2,15 +2,15 @@
 // YPX formasidan bo'yab olinadi: nur qaytaruvchi chiziqlar olib tashlanadi, mato rangi o'zgaradi, yuz va qo'llar o'zgarmaydi.
 import * as THREE from "three";
 
-/** where the shoes are on the texture: triangles of the model below the ankles */
-function footMask(geo, w, h) {
+/** where a part of the body is on the texture: triangles whose corners all pass ok(height, vertex) */
+function placeMask(geo, w, h, ok) {
   const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const x = cv.getContext("2d", { willReadFrequently: true }), P = geo.attributes.position, U = geo.attributes.uv, I = geo.index; x.fillStyle = "#fff";
   const n = I ? I.count : P.count, at = (k) => (I ? I.getX(k) : k);
-  for (let k = 0; k < n; k += 3) { const v = [at(k), at(k + 1), at(k + 2)]; if (v.some((q) => P.getY(q) > .115)) continue; x.beginPath(); v.forEach((q, j) => { const px = U.getX(q) * w, py = (1 - U.getY(q)) * h; if (j) x.lineTo(px, py); else x.moveTo(px, py); }); x.closePath(); x.fill(); x.lineWidth = 2; x.strokeStyle = "#fff"; x.stroke(); }
+  for (let k = 0; k < n; k += 3) { const v = [at(k), at(k + 1), at(k + 2)]; if (!v.every((q) => ok(P.getY(q), q))) continue; x.beginPath(); v.forEach((q, j) => { const px = U.getX(q) * w, py = (1 - U.getY(q)) * h; if (j) x.lineTo(px, py); else x.moveTo(px, py); }); x.closePath(); x.fill(); x.lineWidth = 2; x.strokeStyle = "#fff"; x.stroke(); }
   const a = x.getImageData(0, 0, w, h).data, m = new Uint8Array(w * h); for (let i = 0; i < m.length; i++) m[i] = a[i * 4 + 3] > 0 ? 1 : 0; return m;
 }
 /** paints a uniform texture: the cloth takes colour col (sRGB 0..1), stripes and badges become cloth; skin and shoes stay */
-function repaint(img, col, geo) {
+function repaint(img, col, geo, names) {
   const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, cv = document.createElement("canvas"); cv.width = w; cv.height = h;
   const x = cv.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0, w, h); const d = x.getImageData(0, 0, w, h), a = d.data, n = w * h;
   const skin = new Uint8Array(n); for (let i = 0; i < n; i++) { const r = a[i * 4] / 255, g = a[i * 4 + 1] / 255, b = a[i * 4 + 2] / 255, mx = Math.max(r, g, b); if (r > g + .02 && r - b > .08 && mx > .2) skin[i] = 1; }
@@ -18,12 +18,18 @@ function repaint(img, col, geo) {
   const R = 4, t1 = new Uint8Array(n), near = new Uint8Array(n);
   for (let y = 0; y < h; y++) { let c = 0; for (let k = 0; k <= R && k < w; k++) c += skin[y * w + k]; for (let q = 0; q < w; q++) { t1[y * w + q] = c > 0 ? 1 : 0; const o = q - R, p = q + R + 1; if (o >= 0) c -= skin[y * w + o]; if (p < w) c += skin[y * w + p]; } }
   for (let q = 0; q < w; q++) { let c = 0; for (let k = 0; k <= R && k < h; k++) c += t1[k * w + q]; for (let y = 0; y < h; y++) { near[y * w + q] = c > 0 ? 1 : 0; const o = y - R, p = y + R + 1; if (o >= 0) c -= t1[o * w + q]; if (p < h) c += t1[p * w + q]; } }
-  const shoe = footMask(geo, w, h); let sum = 0, cnt = 0; for (let i = 0; i < n; i++) { if (near[i]) continue; const L = (a[i * 4] * .3 + a[i * 4 + 1] * .59 + a[i * 4 + 2] * .11) / 255; if (L < .25) { sum += L; cnt++; } } const L0 = cnt ? sum / cnt : .1;
+  const top = geo.attributes.position.array.reduce((m, v, i) => i % 3 === 1 && v > m ? v : m, 0), k0 = top / 1.8, shoe = placeMask(geo, w, h, (y) => y < .115), belt = placeMask(geo, w, h, (y) => y > .915 * k0 && y < 1.0 * k0), head = placeMask(geo, w, h, (y) => y > top - .36 * k0), cap = placeMask(geo, w, h, (y) => y > top - .1 * k0);
+  // bare skin is only on the head, the neck and the hands: what looks like skin elsewhere is the edge of a stripe
+  const J = geo.attributes.aJ, W4 = geo.attributes.aW, bare = placeMask(geo, w, h, (y, q) => { if (y > top - .42 * k0) return true; for (let c = 0; c < 3; c++) if (W4.array[q * 4 + c] > 60 && /Hand/.test(names[J.array[q * 4 + c]])) return true; return false; }); for (let i = 0; i < n; i++) if (!bare[i]) near[i] = 0;
+  let sum = 0, cnt = 0, blue = 0; for (let i = 0; i < n; i++) { if (near[i]) continue; const L = (a[i * 4] * .3 + a[i * 4 + 1] * .59 + a[i * 4 + 2] * .11) / 255; if (L < .25) { sum += L; cnt++; blue += (a[i * 4 + 2] - a[i * 4]) / 255; } } const L0 = cnt ? sum / cnt : .1, black = blue / cnt < .045; // black: the cloth itself has no colour (the woman officer)
+  // the reflective stripes and the badges, with 3 pixels around them: their soft edges are darker than the cloth and left black specks
+  const band = new Uint8Array(n); for (let i = 0; i < n; i++) { if (near[i] || shoe[i]) continue; const r = a[i * 4] / 255, g = a[i * 4 + 1] / 255, b = a[i * 4 + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b); if (!((g > b + .10 && r > b + .04 && mx > .3) || (mx - mn < .10 && r * .3 + g * .59 + b * .11 > .28))) continue; const X = i % w, Y = i / w | 0; for (let y = Math.max(0, Y - 3); y <= Math.min(h - 1, Y + 3); y++) for (let q = Math.max(0, X - 3); q <= Math.min(w - 1, X + 3); q++) band[y * w + q] = 1; }
   for (let i = 0; i < n; i++) {
-    if (near[i]) continue; if (shoe[i]) { const q = Math.min(a[i * 4], a[i * 4 + 1], a[i * 4 + 2]) * .8; a[i * 4] = a[i * 4 + 1] = q; a[i * 4 + 2] = q * 1.05; continue; } const r = a[i * 4] / 255, g = a[i * 4 + 1] / 255, b = a[i * 4 + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b); let L = r * .3 + g * .59 + b * .11;
-    const stripe = (g > b + .10 && r > b + .04 && mx > .3) || (mx - mn < .10 && L > .28); if (stripe) L = L0 * (.9 + .2 * ((i * 2654435761 >>> 24) / 255));
-    else if (b - r < .045 && L < .1) { const q = L * .9; a[i * 4] = a[i * 4 + 1] = a[i * 4 + 2] = q * 255; continue; } // belt and hair // black shoes, belt and hair stay as they are
-    const k = Math.min(2.4, L / L0); a[i * 4] = Math.min(255, col[0] * k * 255); a[i * 4 + 1] = Math.min(255, col[1] * k * 255); a[i * 4 + 2] = Math.min(255, col[2] * k * 255);
+    if (near[i]) { if (!(a[i * 4 + 1] > a[i * 4] + 4 && a[i * 4 + 1] > a[i * 4 + 2] + 36)) continue; band[i] = 1; } if (shoe[i]) { const q = Math.min(a[i * 4], a[i * 4 + 1], a[i * 4 + 2]) * .8; a[i * 4] = a[i * 4 + 1] = q; a[i * 4 + 2] = q * 1.05; continue; } const r = a[i * 4] / 255, g = a[i * 4 + 1] / 255, b = a[i * 4 + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b); let L = r * .3 + g * .59 + b * .11;
+    if (band[i]) L = L0 * (.9 + .2 * ((i * 2654435761 >>> 24) / 255));
+    else if (belt[i] && (black || b - r < .045)) { const q = Math.min(.17, L * .8); a[i * 4] = q * 272; a[i * 4 + 1] = q * 250; a[i * 4 + 2] = q * 225; continue; } // a leather belt
+    else if (head[i] && b - r < .045 && (L < .1 || !cap[i]) && !(black && cap[i])) { const q = L * .9; a[i * 4] = a[i * 4 + 1] = a[i * 4 + 2] = q * 255; continue; } // hair and the peak of the cap stay as they are
+    const k = Math.min(2.4, Math.max(.45, L / L0)); a[i * 4] = Math.min(255, col[0] * k * 255); a[i * 4 + 1] = Math.min(255, col[1] * k * 255); a[i * 4 + 2] = Math.min(255, col[2] * k * 255);
   }
   x.putImageData(d, 0, 0); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.flipY = true; t.anisotropy = 4; return t;
 }
@@ -67,7 +73,7 @@ function vary(PD) {
 }
 /** adds the border guard (chg, chgf) and the customs officer (boj, bojf) to the people pack, made from the YPX officers */
 export function addUniforms(PD) {
-  const make = (from, col) => ({ ...PD.men[from], map: repaint(PD.men[from].map.image, col, PD.men[from].geo) });
+  const make = (from, col) => ({ ...PD.men[from], map: repaint(PD.men[from].map.image, col, PD.men[from].geo, PD.names) });
   vary(PD); PD.men.chg = make("ypx", [.17, .2, .12]); PD.men.chgf = make("ypxf", [.17, .2, .12]); PD.men.boj = make("ypx", [.085, .11, .21]); PD.men.bojf = make("ypxf", [.085, .11, .21]);
   return PD;
 }
