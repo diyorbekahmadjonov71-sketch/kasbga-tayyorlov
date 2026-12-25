@@ -442,7 +442,7 @@ export function createCheckpoint(W, { lowPower = false, tex, people: PD, cars: C
     const url = W.snap(scene, pcam, 240, 296, () => P.update(0, pcam)); o.remove(); P.update(0, camera); pCache.set(key, url); return url;
   }
   // ---------- camera ----------
-  let aspect = 1, bottomInset = 0, bottomTarget = 0, topInset = 0, shotKey = "booth", shotArg = null, sT = 1, sDur = 1, from = null, curS = null;
+  let aspect = 1, bottomInset = 0, bottomTarget = 0, topInset = 0, rightInset = 0, rightTarget = 0, shotKey = "booth", shotArg = null, sT = 1, sDur = 1, from = null, curS = null;
   const headPos = (m) => m.head(v3()).add(v3(0, .05, 0));
   function compute(kind, arg) {
     const portrait = aspect < 1;
@@ -524,11 +524,12 @@ export function createCheckpoint(W, { lowPower = false, tex, people: PD, cars: C
     const moving = sT < 1; sT = Math.min(1, sT + dt / Math.max(.01, reduce ? .01 : sDur)); const e = ease(sT);
     if (moving) curS = { pos: from.pos.clone().lerp(target.pos, e), tgt: from.tgt.clone().lerp(target.tgt, e), fov: from.fov + (target.fov - from.fov) * e };
     else { const k = Math.min(1, dt * 4); curS.pos.lerp(target.pos, k); curS.tgt.lerp(target.tgt, k); curS.fov += (target.fov - curS.fov) * k; }
-    bottomInset += (bottomTarget - bottomInset) * Math.min(1, dt * 7);
+    bottomInset += (bottomTarget - bottomInset) * Math.min(1, dt * 7); rightInset += (rightTarget - rightInset) * Math.min(1, dt * 7);
     camera.fov = curS.fov; camera.position.copy(curS.pos); camera.lookAt(curS.tgt); ceiling.visible = camera.position.y < H - .1;
     const shift = (bottomInset - topInset) / 2, fullH = h + 2 * Math.abs(shift);
-    if (Math.abs(shift) > .5) camera.setViewOffset(w, fullH, 0, Math.abs(shift) + shift, w, h); else camera.clearViewOffset();
-    camera.aspect = w / fullH; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    const fullW = w + rightInset; /* the picture sits in the free part: above the answers, below the bubble, beside the desk */
+    if (Math.abs(shift) > .5 || rightInset > .5) camera.setViewOffset(fullW, fullH, rightInset, Math.abs(shift) + shift, w, h); else camera.clearViewOffset();
+    camera.aspect = fullW / fullH; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     env.follow(camera); env.sun.position.copy(env.dir).multiplyScalar(70).add(v3(0, 0, 8)); env.sun.target.position.set(0, 0, 8); env.sun.target.updateMatrixWorld();
     P.update(dt, camera); cars.update(carList, camera);
     if (!noDraw) renderer.render(scene, camera);
@@ -544,7 +545,7 @@ export function createCheckpoint(W, { lowPower = false, tex, people: PD, cars: C
   return {
     /** programs, pictures and shadows of the post are made ready behind the start window */
     warm: async () => { await warm(renderer, scene, camera); rehearse(renderer, scene, camera, (o) => o.geometry && o.geometry.instanceCount === 0); },
-    scene, camera, render, setBottomInset: (px) => { bottomTarget = px; }, setTopInset: (px) => { topInset = px; },
+    scene, camera, render, setBottomInset: (px) => { bottomTarget = px; }, setTopInset: (px) => { topInset = px; }, setRightInset: (px) => { rightTarget = px; },
     setSite, site: () => site, setTOD, setSeason: () => {}, setLane: (l) => { lane = l; paintLane(); }, setClock: (c) => { clock = c; },
     setMe, placeMe, cur: () => cur, setQueue, setQueueCount, queueLen: () => queueN, callNext, dismiss, atWindow: () => !!atWin,
     has, enter, leaveGuests, anchor, talk, mood, lookAll, shot, shotKey: () => shotKey, portrait, people: P, dispose: () => {}

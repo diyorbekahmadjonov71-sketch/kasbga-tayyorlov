@@ -73,7 +73,8 @@ export async function start(host, opts = {}){
   .cg-desk .hint{background:#fff7dc;border:1px solid #e8c96a;border-radius:10px;padding:7px 9px;margin:8px 0 0;font-size:12.5px}
   .cg .orient{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}.cg .orient div{background:#fff;border:1px solid #d6ddd6;border-radius:12px;padding:8px;display:grid;grid-template-columns:54px 1fr;gap:8px;align-items:center;font-size:12.5px}.cg .orient img{width:54px;height:64px;border-radius:8px;object-fit:cover;background:#e3e9e4}
   .cg .tb2 td{padding:4px 6px;border-bottom:1px solid #e3e7e3;font-size:13px;vertical-align:top}.cg .tb2 .y{color:#1b8a4c;font-weight:800}.cg .tb2 .n{color:#c0392b;font-weight:800}
-  @media (max-width:760px){.cg-desk{left:0;right:0;top:auto;bottom:0;width:auto;height:58%;border-radius:18px 18px 0 0}.ppb{grid-template-columns:78px 1fr}.ppb img{width:78px;height:96px}.cg-act button{min-height:42px;font-size:13px}}`;
+  @media (max-width:760px){.cg-desk{left:0;right:0;top:auto;bottom:0;width:auto;height:58%;border-radius:18px 18px 0 0}.ppb{grid-template-columns:78px 1fr}.ppb img{width:78px;height:96px}.cg-act button{min-height:42px;font-size:13px}.mrz{letter-spacing:.02em;font-size:11px}}
+  @media (max-height:500px) and (min-width:761px){.cg-desk{right:8px;top:calc(var(--topH,44px) + 6px);bottom:6px;width:min(420px,50%);border-radius:14px}.cg-dh{padding:4px 10px;flex-wrap:nowrap}.cg-dh b{font-size:13.5px}.cg-tabs{padding:5px 8px 0}.cg-tabs button{padding:4px 9px}.cg-body{padding:0 8px 6px}.cg-doc{padding:6px}.pp{padding:7px 8px}.pph{margin-bottom:5px;padding-bottom:3px}.ppb{grid-template-columns:78px 1fr}.ppb img{width:78px;height:96px}.ppb dl{gap:0 8px;font-size:12px}.ppb dd{font-size:12px}.mrz{margin-top:5px;padding:3px 6px;letter-spacing:.02em}.cg-tools{gap:5px;margin:6px 0 4px}.cg-tools button{min-height:34px;padding:4px 6px}.cg-act{grid-template-columns:repeat(4,1fr);gap:4px;padding:5px}.cg-act button{min-height:40px;padding:2px 4px;font-size:12px;line-height:1.15;border-radius:10px}}`;
   root.appendChild(extra);
   const $ = s => root.querySelector(s);
   const cv = $(".hk-cv"), ov = $(".hk-ov"), bub = $(".hk-bub"), bubTx = $(".hk-bub .tx"), tailEl = $(".hk-bub .tl"), cap = $(".hk-cap"), capP = $(".hk-cap p"), chEl = $(".hk-ch"), bot = $(".hk-bot"), nextBtn = $(".hk-next"), fadeEl = $(".hk-fade"), caseEl = $(".hk-case"), fxs = $(".hk-fxs"), cardsEl = $(".hk-cards"), topEl = $(".hk-top"), desk = $(".cg-desk");
@@ -183,15 +184,16 @@ export async function start(host, opts = {}){
     const w = root.clientWidth - deskW, h = root.clientHeight - (!desk.hidden && root.clientWidth <= 760 ? desk.offsetHeight : 0), bw = bub.offsetWidth, bh = bub.offsetHeight;
     let x = w / 2, y = h * .32, tail = false;
     if(p && cam){ p.project(cam); if(p.z < 1 && Math.abs(p.x) < 1.25 && Math.abs(p.y) < 1.25){ x = (p.x * .5 + .5) * root.clientWidth; y = (-p.y * .5 + .5) * root.clientHeight; tail = true; } }
-    const topMin = topEl.offsetHeight + (caseEl.hidden ? 8 : caseEl.offsetHeight + 16), botMax = h - (desk.hidden ? bot.offsetHeight : 0) - 10; Hm.setTopInset(topMin + bh);
-    let left = Math.max(8, Math.min(w - bw - 8, x - bw / 2)), top = y - bh - 18; if(top < topMin) top = topMin; if(top + bh > botMax) top = Math.max(topMin, botMax - bh);
+    const low = root.clientHeight <= 500 && root.clientWidth > 560, side = low && !caseEl.hidden ? caseEl.offsetLeft + caseEl.offsetWidth + 8 : 8; // a phone held sideways: the bubble is wide and flat, beside the case card, so that the face under it stays in view
+    const topMin = topEl.offsetHeight + (low ? 6 : caseEl.hidden ? 8 : caseEl.offsetHeight + 16), botMax = h - (desk.hidden ? bot.offsetHeight : 0) - 10; bub.style.maxWidth = low ? Math.max(260, w - side - 8) + "px" : ""; Hm.setTopInset(topMin + bh);
+    let left = Math.max(side, Math.min(w - bw - 8, x - bw / 2)), top = y - bh - 18; if(top < topMin) top = topMin; if(top + bh > botMax) top = Math.max(topMin, botMax - bh);
     if(bubPos && !snap){ left = bubPos[0] + (left - bubPos[0]) * .25; top = bubPos[1] + (top - bubPos[1]) * .25; }
     bubPos = [left, top]; bub.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)`;
     tailEl.hidden = !tail || top + bh > y - 4 || y - (top + bh) > 260; tailEl.style.left = Math.max(14, Math.min(bw - 30, x - left - 8)) + "px";
   }
   W.onFrame(() => { placeBubble(false); });
   function setTalk(id, on){ if(id) room().talk(id, on); }
-  function updateInset(){ const mob = root.clientWidth <= 760; const h = !desk.hidden && mob ? desk.offsetHeight : bot.offsetHeight; room().setBottomInset(h * .9); }
+  function updateInset(){ const mob = root.clientWidth <= 760; const h = !desk.hidden && mob ? desk.offsetHeight : bot.offsetHeight; room().setBottomInset(h * .9); if(C.setRightInset) C.setRightInset(desk.hidden || mob ? 0 : desk.offsetWidth + 24); /* the traveller stays in the free part beside the desk */ }
   // ---------- typing + waiting ----------
   async function typeInto(el, text){
     const reduce = opts.fast || window.matchMedia("(prefers-reduced-motion: reduce)").matches;

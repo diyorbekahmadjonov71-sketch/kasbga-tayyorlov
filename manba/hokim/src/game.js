@@ -314,9 +314,10 @@ export async function start(host, opts = {}){
     const w = root.clientWidth, h = root.clientHeight, bw = bub.offsetWidth, bh = bub.offsetHeight;
     let x = w / 2, y = h * .32, tail = false;
     if(p && cam){ p.project(cam); if(p.z < 1 && Math.abs(p.x) < 1.25 && Math.abs(p.y) < 1.25){ x = (p.x * .5 + .5) * w; y = (-p.y * .5 + .5) * h; tail = true; } }
-    const topMin = topEl.offsetHeight + (caseEl.hidden ? 8 : caseEl.offsetHeight + 16), botMax = h - bot.offsetHeight - 10;
+    const low = h <= 500 && w > 560, side = low && !caseEl.hidden ? caseEl.offsetLeft + caseEl.offsetWidth + 8 : 8; // a phone held sideways: the bubble is wide and flat, beside the case card, so that the face under it stays in view
+    const topMin = topEl.offsetHeight + (low ? 6 : caseEl.hidden ? 8 : caseEl.offsetHeight + 16), botMax = h - bot.offsetHeight - 10; bub.style.maxWidth = low ? Math.max(260, w - side - 8) + "px" : "";
     if(isRoom()) room().setTopInset(topMin + bh); // the speaker's face stays below the bubble
-    let left = Math.max(8, Math.min(w - bw - 8, x - bw / 2));
+    let left = Math.max(side, Math.min(w - bw - 8, x - bw / 2));
     let top = y - bh - 18; if(top < topMin){ top = topMin; } if(top + bh > botMax) top = Math.max(topMin, botMax - bh);
     if(bubPos && !snap){ left = bubPos[0] + (left - bubPos[0]) * .25; top = bubPos[1] + (top - bubPos[1]) * .25; }
     bubPos = [left, top];

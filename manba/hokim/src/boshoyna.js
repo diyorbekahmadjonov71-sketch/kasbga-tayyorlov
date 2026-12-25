@@ -3,10 +3,10 @@
 const NAMES = ["Oʻzbekcha", "Русский", "English"], CLS = { ik: ["lang", "ik-load", "ik-ph"], yp: ["yp-lang", "yp-load", "yp-ph"], hk: ["", "hk-load", "hk-ph"] };
 /**
  * ov: the layer of the windows; t_: a text in the chosen language, ready for html; feat: [[title, text]…]; load: "Loading…"; note: true shows UI.note; skin: "ik" (rooms) or "yp" (city)
- * can: the day a saved week can go on from (0 = none); cont: the words of the "go on" button if they are not "Resume (Day N)"; contFirst: that button is the main one
+ * can: the day a saved week can go on from (0 = none); cont: the words of the "go on" button if they are not "Resume (Day N)"; contFirst: that button is the main one (Enter must not wipe a saved week)
  * lang: { get, set } or nothing for a game in one language; redraw(): the bars above in the new language; wake(): a touch may switch the sound on; leave(): the player went away before the game was ready
  */
-export function createStart({ ov, t_, UI, feat, load, note = false, skin = "ik", can = 0, cont = "", contFirst = false, ayol = false, lang = null, redraw = () => {}, wake = () => {}, leave }) {
+export function createStart({ ov, t_, UI, feat, load, note = false, skin = "ik", can = 0, cont = "", contFirst = true, ayol = false, lang = null, redraw = () => {}, wake = () => {}, leave }) {
   const st = { ayol, gone: false }, faces = [], [LANG, LOAD, PH] = CLS[skin]; let part = 0, early = null, ready = false, done = null, onFace = () => {};
   const pct = () => `${t_(load)} ${Math.round(part * 100)}%`, face = (i) => (faces[i] ? `<img alt="" src="${faces[i]}">` : `<i class="${PH}"></i>`), $ = (s) => ov.querySelector(s);
   const draw = () => {
