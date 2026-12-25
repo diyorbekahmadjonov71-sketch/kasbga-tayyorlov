@@ -4,7 +4,7 @@ random.seed(int(sys.argv[1]) if len(sys.argv) > 1 else 1)
 with sync_playwright() as p:
     b, g, er = ochish(p); yoqilgi(g)
     for day in range(5):
-        for _ in range(200):
+        for _ in range(500):
             g.evaluate("TKG.sim(.2)")
             if g.evaluate("TKG.modalOpen"):
                 if g.query_selector(".md.resm"): break
@@ -20,7 +20,7 @@ with sync_playwright() as p:
                 if g.evaluate("(TKG.action()||[])[0]"): g.evaluate("TKG.act()")
                 else: print("   XATO: tugma yo'q", st)
         r = g.evaluate("TKG.S.days[TKG.S.days.length-1]"); print(f"{day + 1}-kun:", json.dumps(r, ensure_ascii=False))
-        assert r and r["trips"] == 4, "kun to'liq o'tmadi"
+        assert r and r["trips"] - r.get("more", 0) == 4, "kun to'liq o'tmadi"
         g.wait_for_timeout(300); g.screenshot(path=f"{OUT}/kun{day + 1}.png"); g.click(".md.resm [data-v=go]")
         if day < 4: kut(g, "!!document.querySelector('[data-v=go]')", 20); g.click("[data-v=go]"); kut(g, "!TKG.busy", 60); yoqilgi(g)
     g.wait_for_timeout(400); g.screenshot(path=f"{OUT}/hafta.png"); print("hafta:", g.inner_text(".md h2"))

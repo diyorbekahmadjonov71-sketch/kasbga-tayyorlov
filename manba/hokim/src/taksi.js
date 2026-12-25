@@ -12,7 +12,7 @@ import { createMusic } from "./musiqa.js";
 import { warm, rehearse, createPace, ratioSteps } from "./isit.js";
 import { fayl, fayllar, bigNow, bigLater } from "./yukla.js";
 import { createStart } from "./boshoyna.js";
-import { BHM, FINES, fineSum, TARIFF, COMMISSION, FUEL, TK, METERS, DAYS, NAMES_M, NAMES_F, NAMES_OLD, FOODS, HELLO, RUSH, THANKS, UPSET, TALK, UI, RULES, SOURCES } from "./taksidata.js";
+import { BHM, FINES, fineSum, TARIFF, TARIFF2, MORE, COMMISSION, FUEL, TK, METERS, DAYS, NAMES_M, NAMES_F, NAMES_OLD, FOODS, HELLO, RUSH, THANKS, UPSET, TALK, UI, RULES, SOURCES } from "./taksidata.js";
 
 const KEY = "kasb-taksi-v2", LKEY = "bilga-lang", LANGS = ["uz", "ru", "en"];
 const BASE = (() => { try { return document.currentScript.src.replace(/[^/]*$/, ""); } catch(e){ return ""; } })();
@@ -231,12 +231,13 @@ export async function start(host, opts = {}){
 
   // ---------- the phone ----------
   function radio(text, status = "", html = ""){ phoneB.innerHTML = `${text ? `<div class="st">${esc(t_(text))}</div>` : ""}${html}`; phoneS.textContent = t_(status) || ""; }
-  const tariffNote = () => `<div class="mu">«${TARIFF.name}»: ${fmt(TARIFF.min)} ${t_(UI.som)} + ${fmt(TARIFF.km)} ${t_(UI.som)}/${t_(UI.km)} + ${fmt(TARIFF.minute)} ${t_(UI.som)}/${t_(UI.min)} · ${t_(UI.comm)} ~${Math.round(COMMISSION * 100)}%</div>`;
+  const tfLine = f => `«${f.name}»: ${fmt(f.min)} ${t_(UI.som)} + ${fmt(f.km)} ${t_(UI.som)}/${t_(UI.km)} + ${fmt(f.minute)} ${t_(UI.som)}/${t_(UI.min)}`;
+  const tariffNote = () => `<div class="mu">${tfLine(TARIFF)}<br>${tfLine(TARIFF2)} · ${t_(UI.comm)} ~${Math.round(COMMISSION * 100)}%</div>`;
   const phoneIdle = () => radio(UI.wait, UI.online, tariffNote());
   const kmT = m => (m / 1000).toFixed(1).replace(".", li === 2 ? "." : ",") + " " + t_(UI.km);
   function phoneOffer(o){
     phoneB.innerHTML = `<div class="ty">${o.food ? `<i class="f">${t_(UI.food)}</i>${esc(t_(o.shop))}` : `<i>${t_(UI.pass)}</i>${esc(t_(o.who))}`}</div>
-      <div class="pr">${fmt(o.price)} ${t_(UI.som)}${o.surge > 1 ? `<span class="sg">${t_(UI.surge)} ×${String(o.surge).replace(".", li === 2 ? "." : ",")}</span>` : ""}</div>
+      <div class="pr">${fmt(o.price)} ${t_(UI.som)}${o.tf && o.tf !== TARIFF.name ? `<span class="sg">«${o.tf}»</span>` : ""}${o.surge > 1 ? `<span class="sg">${t_(UI.surge)} ×${String(o.surge).replace(".", li === 2 ? "." : ",")}</span>` : ""}</div>
       <div class="ln"><span>${t_(o.food ? UI.toShop : UI.toClient)}</span><b>${kmT(o.toPick)}</b></div><div class="ln"><span>${t_(UI.trip)}</span><b>${kmT(o.len)} · ~${Math.round(o.mins)} ${t_(UI.min)}</b></div>
       <div class="ln"><span>${t_(UI.from)}</span><b>${esc(t_(o.from.label))}</b></div><div class="ln"><span>${t_(UI.to)}</span><b>${esc(t_(o.to.label))}</b></div><div class="ln"><span>${t_(UI.pay)}</span><b>${t_(o.cash ? UI.cash : UI.card)}</b></div>
       <div class="tm"><u style="width:${o.t / o.t0 * 100}%"></u></div><div class="bt"><button data-a="no">${tx_(UI.decline)}</button><button class="ok" data-a="yes">${tx_(UI.accept)}</button></div>`;
@@ -259,13 +260,15 @@ export async function start(host, opts = {}){
   function makeOffer(kind){
     const food = kind === "food", type = food ? null : personOf(kind), fem = WOMEN.includes(type); let from = null, to = null, shop = null;
     if(food){ shop = pick(FOODS); from = streetSpot(car, 260, 900, "shop"); if(from) from.label = shop.map((n, i) => `${n}, ${from.label[i]}`); to = from && streetSpot(from, 600, 2000); }
-    else if(kind === "bags"){ from = placeSpot(car, 220, 1100, "m"); to = from && streetSpot(from, 700, 2100); }
-    else { from = streetSpot(car, 220, 850); to = from && (R() < .55 ? placeSpot(from, 800, 2500) : null) || (from && streetSpot(from, 800, 2400)); }
+    else if(kind === "bags"){ from = placeSpot(car, 220, 1100, "m") || placeSpot(car, 220, 3000, "m"); to = from && streetSpot(from, 700, 2100); } // after a long ride the nearest metro may be farther
+    else if(kind === "far"){ from = streetSpot(car, 220, 850); to = from && (R() < .5 ? placeSpot(from, 4300, 7000) : null) || (from && streetSpot(from, 4300, 7000, "uy", null, 400)) || (from && streetSpot(from, 3000, 7000, "uy", null, 400)); }
+    else { from = streetSpot(car, 220, 850); to = from && (R() < .55 ? placeSpot(from, 1200, 3400) : null) || (from && streetSpot(from, 1200, 3200, "uy", null, 240)); }
     if(!from || !to) return null;
     const g = nav.plan(from.cx, from.cz, from.ch, to.cx, to.cz, to.d), len = g ? g.len : dist(from, to) * 1.35, gp = nav.plan(car.x, car.z, car.h, from.cx, from.cz, from.d), toPick = gp ? gp.len : dist(car, from) * 1.35;
-    const km = len / 1000, mins = km / FUEL.kmh * 60 + 1.5, surge = DAYS[S.day].peak && R() < .55 ? pick([1.2, 1.3, 1.4]) : 1, price = r100((TARIFF.min + km * TARIFF.km + mins * TARIFF.minute) * surge);
+    // a long ride usually comes in the Comfort fare; at rush hour the trip takes longer and the fare grows with the minutes
+    const km = len / 1000, mins = km / (DAYS[S.day].kmh || FUEL.kmh) * 60 + 1.5, surge = DAYS[S.day].peak && (kind === "far" || R() < .55) ? pick(kind === "far" ? [1.2, 1.3, 1.4, 1.5] : [1.2, 1.3, 1.4]) : 1, tf = kind === "far" ? TARIFF2 : TARIFF, price = r100((tf.min + km * tf.km + mins * tf.minute) * surge);
     const who = food ? null : type === "opa" || type === "bobo" ? (kind === "bags" ? pick(NAMES_OLD[type]) : pick(NAMES_OLD[type])) : pick(fem ? NAMES_F : NAMES_M);
-    return { kind, food, type, fem, who: food ? null : [who, who, who], shop, from, to, len, km, mins, price, surge, cash: R() < .45, toPick, t: 24, t0: 24, ev: { hit: 0, wall: 0, red: 0, cam: 0, harsh: 0, ped: 0 }, flags: {} };
+    return { kind, food, type, fem, who: food ? null : [who, who, who], shop, from, to, len, km, mins, price, surge, tf: tf.name, cash: R() < .45, toPick, t: 24, t0: 24, ev: { hit: 0, wall: 0, red: 0, cam: 0, harsh: 0, ped: 0 }, flags: {} };
   }
   function nextOffer(){ const id = DAYS[S.day].orders[D.k + 1]; if(!id){ D.over = true; return; } let o = null; for(let i = 0; i < 6 && !o; i++) o = makeOffer(id); if(!o){ D.gap = 3; return; } D.offer = o; phoneOffer(o); snd.beep(); }
   function accept(){
@@ -350,8 +353,19 @@ export async function start(host, opts = {}){
     taxi.free = true; setGoal(null); D.order = null; busy = false; drawTop(); cv.focus();
     if(o.kind === "forgot"){ await wait(1.2); const op = await talk({ who: UI.app }, "forgot"); if(op.flag === "return"){ const p = new P(o.type, { x: o.to.x, z: o.to.z, y: gy(o.to.x, o.to.z), h: o.to.h, clip: "tur" }); walkers.push(p); D.ret = { spot: o.to, p, who: o.who }; setGoal(o.to, "#ffcf1f"); radio(UI.goReturn, UI.online, `<div class="ln"><span>${t_(UI.left)}</span><b class="tk-left">…</b></div>`); D.gap = 1e9; return; } if(op.flag === "kept"){ D.kept = true; toast(t_(UI.honest), t_(UI.keptT), "w"); } }
     if(D.k + 1 >= DAYS[S.day].orders.length){ D.over = true; radio(UI.shiftOver, UI.online, `<div class="mu">${esc(t_(UI.shiftOverT))}</div>`); await wait(2.2); dayEnd(); return; }
-    D.gap = 3 + R() * 3; phoneIdle();
+    busy = true; await moreRides(); busy = false; D.gap = 3 + R() * 3; phoneIdle();
   }
+  // the ordinary rides of the shift between two shown orders: counted, not played (taxminiy). Each is priced by the Start fare
+  // (on average it comes near the average check), the fuel is methane, the clock moves on and the car waits where it stopped
+  async function moreRides(){
+    const dd = DAYS[S.day], n = (dd.more || 0) + (R() < .5 ? 1 : 0); if(!n) return; let g = 0, f = 0, t = 0;
+    for(let i = 0; i < n; i++){ const km = MORE.km[0] + R() * (MORE.km[1] - MORE.km[0]), mins = km / FUEL.kmh * 60 + 1.5, sg = dd.peak && R() < .25 ? pick([1.2, 1.3]) : 1; // most of the shift is outside the rush hour
+      g += r100((TARIFF.min + km * TARIFF.km + mins * TARIFF.minute) * sg); f += (km + MORE.empty) * FUEL.cng100 / 100 * FUEL.cngPrice; t += mins + MORE.wait; }
+    car.u = car.v = car.r = 0; await fade(async () => { D.t += t; setLight(); });
+    D.gross += g; D.comm += g * COMMISSION; D.fuel += f; D.trips += n; D.more += n; D.moreG += g; drawTop();
+    toast(`+${fmt(g)} ${t_(UI.som)} · ${t_(UI.moreN).replace("{0}", n)}`, t_(UI.moreT).replace("{0}", hm(t)).replace("{1}", fmt(g * COMMISSION)).replace("{2}", fmt(f)), "ok"); await wait(1.6);
+  }
+  const hm = m => { const h = Math.floor(m / 60), r = Math.round(m % 60); return t_(UI.hm).replace("{0}", h).replace("{1}", r); };
   async function giveBack(){ const r = D.ret; busy = true; car.u = car.v = car.r = 0; const w = doorAt("front"); shotAt(SH_DOOR, [-1.2, .95, -.6], 46); await walkTo(r.p, w.x, w.z, 1.7); await turnTo(r.p, car.x, car.z); await wait(.4); say(r.who, TALK.forgot.opts[0].r, 3); toast(t_(UI.returned), "", "ok"); leave(r.p, r.spot); await wait(.6); shot = null; D.ret = null; setGoal(null); busy = false;
     if(D.k + 1 >= DAYS[S.day].orders.length){ D.over = true; await wait(1.5); dayEnd(); return; } D.gap = 3; phoneIdle(); }
 
@@ -534,7 +548,7 @@ export async function start(host, opts = {}){
   // ---------- days ----------
   function newDay(){
     dropPeople(); traffic.cars.slice().forEach(c => traffic.remove(c)); W.walkers.clear(); setGoal(null); closeTalk(); bub.hidden = true; shot = null; talkLook = null;
-    D = { day: S.day, t: 0, k: -1, gap: 4, offer: null, order: null, ret: null, over: false, trips: 0, deliv: 0, gross: 0, comm: 0, tips: 0, fuel: 0, paid: 0, fines: [], ratings: [], m: 0, belt: false, smoke: false, kept: false, before: { ...S.m } };
+    D = { day: S.day, t: 0, k: -1, gap: 4, offer: null, order: null, ret: null, over: false, trips: 0, deliv: 0, more: 0, moreG: 0, gross: 0, comm: 0, tips: 0, fuel: 0, paid: 0, fines: [], ratings: [], m: 0, belt: false, smoke: false, kept: false, before: { ...S.m } };
     car.set(START.x, START.z, START.h); chase.first = true; cut = true; lightH = -1; setLight(); traffic.fill(car.x, car.z, car.h); W.walkers.fill(car.x, car.z, car.h); taxi.free = true; taxi.update(car, .01, simT); drawBelt(); phoneIdle();
   }
   async function dayIntro(){
@@ -546,9 +560,9 @@ export async function start(host, opts = {}){
   }
   async function dayEnd(){
     running = false; dropPeople(); toasts.innerHTML = ""; bub.hidden = true; navEl.hidden = true; setGoal(null); const d = S.day, n = netOf(), dd = DAYS[d], fines = D.fines.reduce((a, f) => a + fineSum(f) / 2, 0), avgR = D.ratings.length ? D.ratings.reduce((a, b) => a + b, 0) / D.ratings.length : 5;
-    const res = { day: d, trips: D.trips, deliv: D.deliv, gross: D.gross, comm: D.comm, fuel: D.fuel, paid: D.paid, fines: D.fines.length, fineSum: fines, tips: D.tips, net: n, goal: dd.goal, r: Math.round(avgR * 10) / 10, kept: D.kept }; S.days[d] = res; S.day++; save();
+    const res = { day: d, trips: D.trips, more: D.more, moreG: D.moreG, deliv: D.deliv, gross: D.gross, comm: D.comm, fuel: D.fuel, paid: D.paid, fines: D.fines.length, fineSum: fines, tips: D.tips, net: n, goal: dd.goal, r: Math.round(avgR * 10) / 10, kept: D.kept }; S.days[d] = res; S.day++; save();
     const md = modal(`<div class="yr">${t_(UI.dayEnd)} · ${dayName(d).toUpperCase()}</div><h2>${t_(n >= dd.goal && avgR >= 4.5 ? UI.good : n >= dd.goal * .7 ? UI.mid : UI.poor)}</h2><table>
-      <tr><td>${t_(UI.trips)}</td><td>${D.trips}${D.deliv ? ` (${t_(UI.deliv).toLowerCase()}: ${D.deliv})` : ""}</td></tr><tr><td>${t_(UI.gross)}</td><td>${fmt(D.gross)}</td></tr><tr><td>${t_(UI.comm)} (~${Math.round(COMMISSION * 100)}%)</td><td class="neg">−${fmt(D.comm)}</td></tr><tr><td>${t_(UI.fuelCost)}</td><td class="neg">−${fmt(D.fuel)}</td></tr>
+      <tr><td>${t_(UI.trips)}</td><td>${D.trips}${D.deliv ? ` (${t_(UI.deliv).toLowerCase()}: ${D.deliv})` : ""}</td></tr><tr><td>${t_(UI.gross)}</td><td>${fmt(D.gross)}</td></tr>${D.more ? `<tr><td><small>${t_(UI.moreRow).replace("{0}", D.more)}</small></td><td><small>${fmt(D.moreG)}</small></td></tr>` : ""}<tr><td>${t_(UI.comm)} (~${Math.round(COMMISSION * 100)}%)</td><td class="neg">−${fmt(D.comm)}</td></tr><tr><td>${t_(UI.fuelCost)}</td><td class="neg">−${fmt(D.fuel)}</td></tr>
       ${D.fines.map(f => `<tr><td><small>${t_(FINES[f].n)} ${FINES[f].a ? `(${artOf(f)}) ` : ""}· ${t_(UI.half).toLowerCase()}</small></td><td class="neg"><small>−${fmt(fineSum(f) / 2)}</small></td></tr>`).join("")}${D.tips ? `<tr><td>${t_(UI.tips)}</td><td class="pos">+${fmt(D.tips)}</td></tr>` : ""}
       <tr class="t"><td>${t_(UI.net)}</td><td class="${n < 0 ? "neg" : "pos"}">${fmt(n)} ${t_(UI.som)}</td></tr><tr><td>${t_(UI.goal)}</td><td>${fmt(dd.goal)} · ${t_(n >= dd.goal ? UI.goalOk : UI.goalNo)}</td></tr><tr><td>${t_(UI.ratingD)}</td><td>★ ${avgR.toFixed(1)}</td></tr>
       ${METERS.map(([k, nm]) => { const c = Math.round((S.m[k] - D.before[k]) * (k === "r" ? 100 : 1)) / (k === "r" ? 100 : 1); return `<tr><td>${t_(nm)}</td><td class="${c < 0 ? "neg" : "pos"}">${k === "r" ? S.m.r.toFixed(2) : Math.round(S.m[k])} (${c < 0 ? "−" : "+"}${Math.abs(c)})</td></tr>`; }).join("")}</table>${D.kept ? `<p class="sub">${t_(UI.keptT)}</p>` : ""}
@@ -556,7 +570,7 @@ export async function start(host, opts = {}){
     const v = await btnWait(md, "[data-v]"); closeModal(); if(v === "exit") return exit(); if(S.day >= DAYS.length) return weekEnd(); dayIntro();
   }
   async function weekEnd(){
-    const netSum = S.days.reduce((a, d) => a + d.net, 0), goalSum = DAYS.reduce((a, d) => a + d.goal, 0), stars = netSum >= goalSum && S.m.r >= 4.75 && S.m.h >= 80 ? 3 : netSum >= goalSum * .7 && S.m.r >= 4.4 && S.m.h >= 55 ? 2 : 1; S.ended = true; save();
+    const netSum = S.days.reduce((a, d) => a + d.net, 0), goalSum = S.days.reduce((a, d) => a + (d.goal || DAYS[d.day].goal), 0) || 1, stars = netSum >= goalSum && S.m.r >= 4.75 && S.m.h >= 80 ? 3 : netSum >= goalSum * .7 && S.m.r >= 4.4 && S.m.h >= 55 ? 2 : 1; S.ended = true; save();
     if(opts.onFinish) opts.onFinish({ score: Math.round(Math.max(0, Math.min(1, netSum / goalSum)) * 500 + Math.max(0, Math.min(1, (S.m.r - 3) / 1.9)) * 250 + S.m.h * 2.5), stars });
     const md = modal(`<div class="yr">${t_(UI.week).toUpperCase()}</div><h2>${"★".repeat(stars)}${"☆".repeat(3 - stars)} ${t_(UI.weekT)}</h2><table>${S.days.map(d => `<tr><td>${dayName(d.day)}</td><td class="${d.net < d.goal ? "neg" : "pos"}">${fmt(d.net)} / ${fmt(d.goal)}</td></tr>`).join("")}<tr class="t"><td>${t_(UI.net)}</td><td>${fmt(netSum)} ${t_(UI.som)}</td></tr><tr><td>${t_(UI.trips)}</td><td>${S.days.reduce((a, d) => a + d.trips, 0)}</td></tr><tr><td>${t_(UI.fines)}</td><td>${S.days.reduce((a, d) => a + d.fines, 0)}</td></tr><tr><td><b>${t_(METERS[0][1])}</b></td><td>★ ${S.m.r.toFixed(2)}</td></tr><tr><td><b>${t_(METERS[1][1])}</b></td><td>${Math.round(S.m.h)}</td></tr></table><p>${t_(UI.endText)}</p><div class="acts"><button class="mbtn pri" data-v="new">${t_(UI.fresh)}</button><button class="mbtn" data-v="exit">${t_(UI.exit)}</button></div>`, "resm");
     const v = await btnWait(md, "[data-v]"); closeModal(); if(v === "exit") return exit(); const ay = S.ayol; S = fresh(); S.ayol = ay; save(); dayIntro();
@@ -572,7 +586,7 @@ export async function start(host, opts = {}){
       shotNow(all = true){ pose(.016, simT); for(let k = 0; k < 90; k++) updateCam(.05); if(D){ drawHud(); navT = 0; navigate(.01); map.draw(car, { all: true }); drawMap(); } if(all) W.S.fill(cam.position.x, cam.position.z); taxi.gauges({ rpm: car.rpm, kmh: Math.abs(car.u) * 3.6, gear: car.gear, limit: D.limit, t: simT }); gT = -1; updateCam(.01); pose(.016, simT); drawWorld(.016, simT); drawWorld(.016, simT); return renderer.info.render; },
       /** puts the car where the current order (or a station) wants it, stopped */
       park(sp){ const t = sp || (D.ret ? D.ret.spot : D.order ? (D.order.st === "pick" ? D.order.from : D.order.to) : nearestStation(car)); car.set(t.cx, t.cz, t.ch, 0); car.u = car.v = car.r = 0; chase.first = true; cut = true; for(let k = 0; k < 40 && W.S.stream(car.x, car.z, 60) > 0; k++); },
-      jump(d){ S.day = d; newDay(); running = true; busy = false; shot = null; }, get S(){ return S; }, get D(){ return D; }, get busy(){ return busy; }, get shot(){ return shot; }, get running(){ return running; }, setCam: v => { camMode = v; }, get goal(){ return goal; }, get route(){ return route; }, get talkOpen(){ return !talkEl.hidden; }, get modalOpen(){ return !ov.hidden; },
+      jump(d){ S.day = d; newDay(); running = true; busy = false; shot = null; }, get S(){ return S; }, get D(){ return D; }, offerOf: k => makeOffer(k), get busy(){ return busy; }, get shot(){ return shot; }, get running(){ return running; }, setCam: v => { camMode = v; }, get goal(){ return goal; }, get route(){ return route; }, get talkOpen(){ return !talkEl.hidden; }, get modalOpen(){ return !ov.hidden; },
       car, taxi, W, M, nav, net, traffic, people, keys, act, action, accept, decline, toggleBelt, nextOffer, STATIONS, START, scene, cam, look, renderer, step, updateCam, drawWorld, riders, walkers, setRun: v => { running = v; }, get simT(){ return simT; }, DATA: { TALK, DAYS, UI } };
     view = mainView; frame(); const fh = setInterval(() => { if(dead) clearInterval(fh); else fuelHook(); }, 400);
     if(start0.st.gone) return exit(); labels(); drawTop(); drawBelt(); const v = await start0.go([pm, pf], () => { S.ayol = start0.st.ayol; $(".hk-me img").src = S.ayol ? pf : pm; });

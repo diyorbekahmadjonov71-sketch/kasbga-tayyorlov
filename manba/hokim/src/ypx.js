@@ -26,6 +26,7 @@ const FKEY = "kasb-ypx-tezkor-v1", FAST_N = 20, KEY = "kasb-ypx-v1", LKEY = "bil
 const BASE = (() => { try { return document.currentScript.src.replace(/[^/]*$/, ""); } catch(e){ return ""; } })();
 const fmt = n => Math.round(n).toLocaleString("ru-RU");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+const FLEE_K = 1.3; // the runaway drives this much faster than its own pace in the data (cs.flee, m/s): 80–96 km/h in town
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, ease = u => u * u * (3 - 2 * u), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 const hhmm = m => String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(Math.floor(m % 60)).padStart(2, "0");
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -258,27 +259,79 @@ export async function start(host, opts = {}){
       const back = (car.x - c.x) * sin(c.h) + (car.z - c.z) * cos(c.h);
       if(siren && (d < 17 || (d < 24 && back < 2))) D.tail += dt; else D.tail = Math.max(0, D.tail - dt * .5);
       if(D.tail > 1.1){
-        if(cs.flee){ c.kind = "flee"; c.fast = cs.flee; D.phase = "chase"; D.chases++; D.prog = 0; D.helpT = -1; D.chT = 0; D.far = 0; D.risk = 0;
+        if(cs.flee){ c.kind = "flee"; c.fast = D.fleeV = cs.flee * FLEE_K; D.phase = "chase"; D.chases++; D.prog = 0; D.helpT = -1; D.chT = 0; D.far = 0; D.risk = 0; D.trail = []; D.cop = D.block = null; D.copT = D.blkT = 0; c.want = fleeWant;
           radio(UI.chaseT, UI.chase, `<div class="ln"><span>${t_(UI.dist)}</span><b class="tk-left">…</b></div><div class="bar"><u></u></div><div class="bt"><button class="ok" data-a="backup">${label("help", "").replace(" (R)", touch ? "" : " (R)")}</button><button data-a="quit">${touch ? t_(UI.quit).replace(" (X)", "") : t_(UI.quit)}</button></div>`, true); snd.beep(); }
         else { c.pull = true; c.jump = false; c.pace = .8; D.phase = "pull"; radio(UI.pulling, UI.duty); }
       } else if(d < 55 && !D.hint){ D.hint = true; radio(UI.behind, UI.duty, `<div class="ln"><span>${t_(UI.dist)}</span><b class="tk-left">…</b></div>`); }
     }
     if(D.phase === "chase") chaseFlow(dt, c, d);
     if(D.phase === "pull"){ D.pullT = (D.pullT || 0) + dt; if(D.pullT > 32 && c.v < 1.5 && c.seg.lane) c.parked = true; if(c.parked){ c.frozen = true; D.phase = "walk"; radio(UI.parkB, UI.duty); } }
+    // he stands, but the way to him is a long loop (we shot past, or he is on the road next to ours): the game takes us round instead of a drive round the blocks
+    if(D.phase === "walk" && !busy){ D.wayT = d > 24 && route && route.len > d + 110 ? (D.wayT || 0) + dt : 0; if(D.wayT > (D.why ? 3.5 : 12)){ D.wayT = -1e9; comeRound(c); } }
+  }
+  function comeRound(c){ // puts the patrol car behind the stopped one, on the road and clear of the other cars; ordinary cars in the way are taken off while the screen is dark
+    const spots = []; for(const u of [0, 3.3, -3.3]) for(const f of [-12, -13.5, -15, -16.5, -18]){ const p = off(c, u, f), n = M.near(p.x, p.z, 14, e => !e.inner); if(!n || Math.abs(n.side) > n.e.w / 2 - .9 || M.inB(p.x, p.z) >= 0) continue; const o = traffic.cars.filter(q => q !== c && Math.hypot(q.x - p.x, q.z - p.z) < 3 + q.L / 2); if(!o.some(q => q.keep || q.cop || q.kind === "bus")) spots.push([o.length * 3 + Math.abs(u) * .2 + Math.abs(f + 13) * .05, p, o]); }
+    if(!spots.length) return; const [, p, o] = spots.sort((a, b) => a[0] - b[0])[0]; fade(async () => { if(D.phase !== "walk" || mark !== c) return; for(const q of o) traffic.remove(q); car.set(p.x, p.z, c.h, gy(p.x, p.z, c.y)); chase.first = true; cut = true; navT = 0; toast(t_(D.why ? UI.chase : UI.duty), t_(UI.round), "ok"); });
+  }
+  // the chase: the runaway drives fast and takes its own turns; close behind it with the siren the bar fills, a second crew joins (sooner if called),
+  // and when the bar is full a third crew stands across the road ahead and the runaway has to stop there
+  const lkey = (e, d) => e.i * 2 + (d > 0 ? 0 : 1);
+  function copWant(c){ return (q, l) => { // a crew takes the same roads as the runaway, then the turn it has already chosen; off its way, the road that leads closest to it
+    const P = D.trail.map(x => x.key); if(c.seg && c.seg.lane && c.way) P.push(lkey(c.way.e, c.way.d)); const L = q.seg, i = L ? P.lastIndexOf(lkey(L.e, L.d)) : -1;
+    if(i >= 0 && i + 1 < P.length){ const w = l.find(v => lkey(v.e, v.d) === P[i + 1]); if(w) return w; }
+    let best = null, bd = 1e9; for(const v of l){ const p = v.e.p, n = p.length, x = v.d > 0 ? p[n - 2] : p[0], z = v.d > 0 ? p[n - 1] : p[1], dd = Math.hypot(x - c.x, z - c.z); if(dd < bd){ bd = dd; best = v; } } return best; }; }
+  function fleeWant(q, l){ // the runaway keeps to big roads that go on, mostly straight, and turns back into town near the edge of the map
+    const [x0, z0, x1, z1] = M.R0, m = 260, g = l.map(w => { const e = w.e, n = w.d > 0 ? N(e.b) : N(e.a);
+      let v = (w.turn === "s" ? 3 : w.turn === "u" ? .03 : 1.2) * (e.cls ? .3 : 1) * ((w.d > 0 ? e.lf : e.lb) >= 2 ? 1.6 : .2); /* two lanes or more: room to overtake */ if(!net.nexts(e, w.d).length) v = 0; if(n.x < x0 + m || n.z < z0 + m || n.x > x1 - m || n.z > z1 - m) v *= .04; return v; });
+    let t = g.reduce((a, b) => a + b, 0); if(t <= 0) return null; let r = R() * t; for(let i = 0; i < l.length; i++) if((r -= g[i]) <= 0) return l[i]; return l[0];
+  }
+  function copCar(){ const q = traffic.add("gentra", { kind: "chase", cop: true, keep: true, col: "#f4f6f8", pace: 1, L: 4.92, W: 1.86, wb: 2.77 }); extras.push(() => traffic.remove(q)); return q; } // the size of the patrol car it is drawn as
+  function joinCop(c){ // behind the runaway: on the next lane, on its own lane, or at the end of the road it has just left; never on top of us
+    const S = c.seg; if(!S || !S.lane) return null; const tries = [];
+    for(const k of [S.k + 1, S.k - 1]) if(k >= 0 && k < S.n) tries.push([net.lane(S.e, S.d, k), c.t - 11]);
+    tries.push([S, c.t - 16]); const pv = D.trail[D.trail.length - 2]; if(pv){ const n = pv.d > 0 ? pv.e.lf : pv.e.lb; if(n){ const L = net.lane(pv.e, pv.d, n >> 1); tries.push([L, L.len - 14]); } }
+    for(const [L, t] of tries){ if(t < 3 || t > L.len - 2) continue; const p = net.lanePos(L, t, {}); if(Math.hypot(p.x - car.x, p.z - car.z) < 10 || !traffic.freeAt(L, t, 7, 9) || !traffic.clearOf(p.x, p.z, 3)) continue;
+      const q = copCar(); traffic.put(q, L, t, Math.max(8, c.v * .9)); q.fast = c.fast * 1.08; q.want = copWant(c); return q; }
+    return null;
+  }
+  function sideCop(c){ // a crew left far behind comes back from a side street into the junction the runaway is heading for, out of our sight
+    const S = c.seg; if(!S || !S.lane) return null; const m0 = S.d > 0 ? S.e.b : S.e.a, seen = new Set([m0]), q = [m0], tries = [];
+    while(q.length){ const m = q.pop(); for(const i of M.N[m].e){ const f = M.E[i]; if(f.inner){ const b = f.a === m ? f.b : f.a; if(!seen.has(b)){ seen.add(b); q.push(b); } continue; } if(f === S.e) continue;
+      for(const g of f.one ? [1] : [1, -1]){ if((g > 0 ? f.b : f.a) !== m) continue; const n = g > 0 ? f.lf : f.lb; for(let k = 0; k < n; k++){ const L = net.lane(f, g, k); if(L.len > 36) tries.push([L, L.len - 30]); } } } }
+    for(const [L, t] of tries){ const p = net.lanePos(L, t, {}); if(Math.hypot(p.x - car.x, p.z - car.z) < 70 || !traffic.freeAt(L, t, 7, 9) || !traffic.clearOf(p.x, p.z, 3)) continue;
+      const k = copCar(); traffic.put(k, L, t, 9); k.fast = c.fast * 1.15; k.want = copWant(c); return k; }
+    return null;
+  }
+  function blockRoad(c){ // ahead of the runaway, on the road it is about to take, across the lanes
+    const S = c.seg; if(!S) return null; let L = null, t = 0;
+    if(S.lane && S.len - c.t > 80){ L = S; t = c.t + 62; } else { const B = S.lane ? c.cv && c.cv.B : S.B; if(B && B.lane && B.len > 34){ L = B; t = Math.min(46, B.len - 8); } }
+    if(!L) return null; const p = net.lanePos(L, t, {}), by = traffic.cars.filter(o => o !== c && Math.hypot(o.x - p.x, o.z - p.z) < 9); if(by.some(o => o.cop || o.keep)) return null; for(const o of by) traffic.remove(o); /* the other crew is just there: a moment later */
+    const q = copCar(); traffic.put(q, L, t, 0); q.frozen = true; q.h += R() < .5 ? 1.15 : -1.15; q.blink = 2; return q;
   }
   function chaseFlow(dt, c, d){
-    D.chT += dt; D.prog = clamp(D.prog + dt * (d < 36 && siren ? .046 : d < 70 ? .02 : d > 110 ? -.03 : 0) * (D.helpT >= 0 ? 1.6 : 1), 0, 1);
-    if(D.helpT >= 0) D.helpT += dt; D.far = d > 210 ? D.far + dt : 0; const u = phoneB.querySelector(".bar u"); if(u) u.style.width = D.prog * 100 + "%";
+    const help = D.helpT >= 0; D.chT += dt; D.prog = clamp(D.prog + dt * (d < 38 && siren ? .022 : d < 75 ? .012 : d > 120 ? -.03 : 0) * (help ? 1.3 : 1), 0, 1);
+    if(help) D.helpT += dt; D.far = d > 230 ? D.far + dt : 0; const u = phoneB.querySelector(".bar u"); if(u) u.style.width = D.prog * 100 + "%";
+    if(c.seg && c.seg.lane){ const k = lkey(c.seg.e, c.seg.d), l = D.trail[D.trail.length - 1]; if(!l || l.key !== k){ D.trail.push({ key: k, e: c.seg.e, d: c.seg.d }); if(D.trail.length > 40) D.trail.shift(); } }
     if(schoolNear || W.walkers.list.some(p => p.st === "c" && dist(p, car) < 16)) D.risk = 14; D.risk = Math.max(0, D.risk - dt);
     // he hits somebody: the chase is over
-    for(const o of traffic.cars) if(o !== c && Math.abs(o.x - c.x) < 14 && Math.abs(o.z - c.z) < 14 && D.chT > 3 && traffic.touch(c, o, 0, 0)){ o.frozen = true; D.stay = o; snd.crash(.8); caught(c, UI.crashed); eff({ x: -4 }); return; }
-    if(D.prog >= 1 && c.seg && c.seg.lane){ caught(c, UI.blocked); } else if(D.far > 7 || D.chT > 150) endChase(UI.lost, { x: -1, i: -3 });
+    for(const o of traffic.cars) if(o !== c && !o.cop && Math.abs(o.x - c.x) < 14 && Math.abs(o.z - c.z) < 14 && D.chT > 3 && traffic.touch(c, o, 0, 0)){ o.frozen = true; D.stay = o; snd.crash(.8); caught(c, UI.crashed); eff({ x: -4 }); return; }
+    if(!D.cop && (D.prog > .45 || (help && D.helpT > 6)) && (D.copT -= dt) <= 0){ D.copT = 1; const q = joinCop(c); if(q){ D.cop = q; radio(UI.joined, UI.duty); snd.beep(); } }
+    if(D.cop && !D.cop.frozen){ const s = dist(D.cop, c); D.cop.fast = c.fast * (s > 80 ? 1.3 : s > 30 ? 1.15 : .98);
+      if(s > 150 && dist(D.cop, car) > 90 && (D.reT = (D.reT || 0) - dt) <= 0){ D.reT = 1; const q = sideCop(c); if(q){ traffic.remove(D.cop); D.cop = q; } } } // catches up, then keeps behind it
+    D.jam = c.v < 1 && !D.block ? (D.jam || 0) + dt : 0; if(D.jam > 6 && d < 45 && D.chT > 20){ caught(c, UI.jammed); return; } // stuck in traffic with us right behind
+    if(D.prog >= 1 && !D.block && (D.blkT -= dt) <= 0){ D.blkT = .5; const q = blockRoad(c); if(q){ D.block = q; radio(UI.ahead, UI.duty); snd.beep(); } }
+    if(D.block){ const b = D.block, s = dist(b, c), ahead = (b.x - c.x) * sin(c.h) + (b.z - c.z) * cos(c.h) > 0;
+      if(s < 48 && ahead){ c.kind = "chase"; c.fast = Math.max(1.2, (s - 9) * .75); } // he sees the crew across the road and brakes
+      if(s < 11 || (c.kind === "chase" && c.v < 1.2 && s < 24)){ caught(c, UI.blocked); return; }
+      if(!ahead && s > 30){ traffic.remove(b); D.block = null; D.blkT = 0; c.kind = "flee"; c.fast = D.fleeV; } // slipped past: the crew goes ahead again
+    }
+    if(D.far > 8 || D.chT > 220) endChase(UI.lost, { x: -1, i: -3 });
   }
   function caught(c, text){
-    c.kind = "mark"; c.pull = false; c.frozen = c.parked = true; c.v = 0; c.blink = 2; D.phase = "walk";
-    // the second crew stands across the lanes in front of it
-    const f = off(c, 0, 7.2), m = W.mateAt; Object.assign(m, { on: true, x: f.x, z: f.z, y: gy(f.x, f.z, c.y), h: c.h + 1.2 }); W.extraCars.push(m); obst(f.x, f.z, 2.3);
-    for(const o of traffic.cars.slice()) if(o !== c && !o.keep && Math.hypot(o.x - f.x, o.z - f.z) < 6.5) traffic.remove(o);
+    D.why = text[0]; c.kind = "mark"; c.pull = false; c.frozen = c.parked = true; c.v = 0; c.blink = 2; D.phase = "walk"; if(D.cop){ D.cop.frozen = true; D.cop.v = 0; }
+    if(!D.block){ // the second crew stands across the lanes in front of it
+      const f = off(c, 0, 7.2), m = W.mateAt; Object.assign(m, { on: true, x: f.x, z: f.z, y: gy(f.x, f.z, c.y), h: c.h + 1.2 }); W.extraCars.push(m); obst(f.x, f.z, 2.3);
+      for(const o of traffic.cars.slice()) if(o !== c && !o.keep && Math.hypot(o.x - f.x, o.z - f.z) < 6.5) traffic.remove(o); }
     radio(text, UI.duty); toast(t_(UI.chase), t_(text), "ok"); snd.beep();
   }
   function endChase(text, d){ const out = eff(d); toast(t_(UI.chase), t_(text), out.some(q => q[1] < 0) ? "w" : "ok"); done(); radio(text, UI.duty); }
@@ -574,7 +627,7 @@ export async function start(host, opts = {}){
   }
   let hudT = 0, mapT = 0; const north = ["Sh", "С", "N"], strEl = $(".yp-str");
   function drawMap(){
-    const dots = []; for(const c of traffic.cars) if(c !== mark && dist(c, car) < 210) dots.push({ x: c.x, z: c.z, c: "#7e8d99", r: 3 }); dots.push({ x: POST.x, z: POST.z, c: "#4f86e0", r: 6 }); if(W.mateAt.on) dots.push({ x: W.mateAt.x, z: W.mateAt.z, c: "#4f86e0", r: 6 });
+    const dots = []; for(const c of traffic.cars) if(c !== mark && dist(c, car) < 210) dots.push(c.cop ? { x: c.x, z: c.z, c: "#4f86e0", r: 5 } : { x: c.x, z: c.z, c: "#7e8d99", r: 3 }); dots.push({ x: POST.x, z: POST.z, c: "#4f86e0", r: 6 }); if(W.mateAt.on) dots.push({ x: W.mateAt.x, z: W.mateAt.z, c: "#4f86e0", r: 6 });
     map.draw(car, { route: goal && route ? route.p : null, col: D.phase === "chase" ? "#ff5a4a" : "#3b9bff", goal, goalCol: mark ? "#ff8a1f" : "#2f8cff", pulse: mark ? sin(simT * 6) : 0, dots, north: north[li], zoom: 1 + Math.min(.55, Math.abs(car.u) * .02) });
   }
   function drawHud(){ const kmh = Math.abs(car.u) * 3.6, lim = D.limit || 60; $(".tk-spd b").textContent = Math.round(kmh); $(".tk-spd").classList.toggle("over", kmh > lim + 5 && !siren); $(".tk-lim span").textContent = lim; const s = D.street >= 0 ? names(D.street) : ""; if(strEl.textContent !== s) strEl.textContent = s; const a = action(); actBtn.hidden = !a; if(a){ const q = t_(UI[a[0]]); actBtn.textContent = touch ? q.replace(" (E)", "") : q; actBtn.disabled = !a[1]; actBtn.style.opacity = a[1] ? 1 : .8; } drawTop(); }
