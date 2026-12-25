@@ -1420,10 +1420,12 @@ function folk(fr){
 }
 
 /* ---------- state ---------- */
-function freshG(){ const z = {}; TK.forEach(k => { z[k] = 0; }); return {tr:{...z}, pos:{...z}, best:{}, cert:{}, hints:{}, runs:0}; }
+function freshG(){ const z = {}; TK.forEach(k => { z[k] = 0; }); return {tr:{...z}, pos:{...z}, best:{}, cert:{}, hints:{}, runs:0, b1000:0}; }
 function loadG(){ try { const g = JSON.parse(localStorage.getItem(KEY)); if(g && g.tr) return Object.assign(freshG(), g); } catch(e){} return freshG(); }
 function saveG(){ try { localStorage.setItem(KEY, JSON.stringify(G)); } catch(e){} }
 let G = loadG();
+// 3D oʻyinlar natijasi hamma kasbda 0–1000 ball. Avval hokim va chegarachi 0–100, taksi taxminan 0–3000 berardi: eski natijalar bir marta oʻtkaziladi
+if(!G.b1000){ [["hokim", 10], ["chegarachi", 10], ["taksi", 1 / 3]].forEach(([id, k]) => { const b = G.best[id]; if(b) b.sc = Math.min(1000, Math.round(b.sc * k)); }); G.b1000 = 1; saveG(); }
 let S = {scr:"home"};
 let TIMER = null;
 const cur = () => BY[S.pid].tasks[S.ti];
@@ -1615,11 +1617,17 @@ function vCourse(){
  <h2>Test</h2><div class="qz">${c.q.map((q, qi) => `<div class="qq"><p>${qi + 1}. ${q[0]}</p><div class="qo">${q[1].map((o, oi) => { let cl = S.cq[qi] === oi ? "sel" : ""; if(done){ if(oi === q[2]) cl = "right"; else if(S.cq[qi] === oi) cl = "wrong"; } return `<button class="${cl}" data-a="ans" data-v="${qi}.${oi}" ${done ? "disabled" : ""} aria-pressed="${S.cq[qi] === oi}">${o}</button>`; }).join("")}</div></div>`).join("")}</div>${res}</div>`;
 }
 
+/** Koʻnikmalar 3D oʻyinlar natijasidan yigʻiladi: har kasb natijasi (0–1000 ball) oʻsha kasbda koʻnikma qanchalik kerakligiga (p.w, 1–3) qarab qoʻshiladi.
+    Kam oʻynalganda koʻnikma 50% ga yaqinroq turadi: bitta oʻyin hali koʻp narsani aytmaydi. Oʻynalmagan boʻlsa null. */
+function skills(){
+ const a = {}, b = {}; let n = 0; TK.forEach(k => { a[k] = .5; b[k] = 1; });
+ P.forEach(p => { const q = G.best[p.id]; if(!q) return; n++; const s = Math.max(0, Math.min(1, q.sc / 1000)); TK.forEach(k => { a[k] += p.w[k] * s; b[k] += p.w[k]; }); });
+ return n ? Object.fromEntries(TK.map(k => [k, a[k] / b[k]])) : null;
+}
+/** kasblar mosligi: koʻnikmalar kasb talabiga solishtiriladi; oʻynalgan kasbda oʻzining natijasi ham yarmini hal qiladi */
 function matches(){
- const r = {}; TK.forEach(k => { r[k] = G.pos[k] ? Math.min(1, G.tr[k] / G.pos[k]) : null; });
- const known = TK.filter(k => r[k] !== null);
- if(!known.length || !Object.keys(G.best).length) return [];
- return P.map(p => { let a = 0, w = 0; known.forEach(k => { a += p.w[k] * r[k]; w += p.w[k]; }); return {p, v:Math.round(a / w * 100)}; }).sort((a, b) => b.v - a.v);
+ const r = skills(); if(!r) return [];
+ return P.map(p => { let a = 0, w = 0; TK.forEach(k => { a += p.w[k] * r[k]; w += p.w[k]; }); const q = G.best[p.id]; a /= w; if(q) a = (a + Math.min(1, q.sc / 1000)) / 2; return {p, v:Math.round(a * 100)}; }).sort((a, b) => b.v - a.v);
 }
 function radar(r){
  const W = 500, H = 330, cx = 250, cy = 165, R = 112;
@@ -1633,11 +1641,11 @@ function radar(r){
 }
 function vProf(){
  const ms = matches();
- const r = TK.map(k => G.pos[k] ? Math.min(1, G.tr[k] / G.pos[k]) : 0);
- const rows = P.filter(p => G.best[p.id] || G.cert[p.id]);
- const strong = TK.map((k, i) => [k, r[i]]).filter(x => G.pos[x[0]]).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => TR[x[0]].toLowerCase());
+ const sk = skills() || {}, r = TK.map(k => sk[k] || 0);
+ const rows = P.filter(p => G.best[p.id] || G.cert[p.id]), certs = rows.some(p => G.cert[p.id]);
+ const strong = TK.map((k, i) => [k, r[i]]).filter(x => x[1] >= .6).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => TR[x[0]].toLowerCase());
  return `<div class="wrap" style="padding-top:20px"><button class="back" data-a="home">← Barcha kasblar</button><h1 class="ph">Kasbiy profilim</h1><p class="lead" style="margin:0">Profil har bir oʻyindagi qarorlaringizdan yigʻiladi: qaysi koʻnikmalarda kuchli ekaningiz va qaysi kasblar sizga mos kelishi. Qancha koʻp kasb oʻynasangiz, natija shuncha aniq boʻladi.</p>
- ${ms.length ? `<div class="prof"><div class="box">${radar(r)}<p class="small" style="margin:6px 0 0">Har bir oʻq bitta koʻnikma: shu koʻnikma talab qilingan topshiriqlardagi toʻgʻri qarorlar ulushi.${strong.length ? ` Eng kuchli tomonlaringiz: ${strong.join(" va ")}.` : ""}</p></div><div><h2>Sizga mos kasblar</h2><div class="match">${ms.slice(0, 5).map(m => `<button class="mrow" style="--c:${m.p.c}" data-a="pick" data-v="${m.p.id}">${MJ(m.p.id) ? `<span class="ava face" style="--fy:${MJ(m.p.id).fy || .2}">${look(m.p)}</span>` : ava({...m.p.av})}<span><b>${m.p.n}</b><span class="bar"><i style="width:${m.v}%"></i></span></span><b>${m.v}%</b></button>`).join("")}</div><h2 style="margin-top:24px">Natijalarim</h2><div class="scroll"><table class="facts"><thead><tr><th>Kasb</th><th>Baho</th><th>Ball</th><th>Sertifikat</th></tr></thead><tbody>${rows.map(p => { const b = G.best[p.id]; return `<tr><td>${p.n}</td><td>${b ? stars(b.st) : "—"}</td><td>${b ? b.sc : "—"}</td><td>${G.cert[p.id] ? "bor" : "—"}</td></tr>`; }).join("")}</tbody></table></div><div class="acts"><button class="btn" data-a="reset">Natijalarni oʻchirish</button></div></div></div>` : `<div class="empty box"><p>Hali birorta kasb oxirigacha oʻynalmagan. Bitta kasbni 5 oy davomida oʻynang, profilingiz shu yerda paydo boʻladi.</p><button class="btn pri" data-a="home">Kasb tanlash</button></div>`}</div>`;
+ ${ms.length ? `<div class="prof"><div class="box">${radar(r)}<p class="small" style="margin:6px 0 0">Har bir oʻq bitta koʻnikma: shu koʻnikma kerak boʻlgan kasblardagi natijalaringizdan yigʻiladi.${strong.length ? ` Eng kuchli tomonlaringiz: ${strong.join(" va ")}.` : ""}</p></div><div><h2>Sizga mos kasblar</h2><div class="match">${ms.slice(0, 5).map(m => `<button class="mrow" style="--c:${m.p.c}" data-a="pick" data-v="${m.p.id}">${MJ(m.p.id) ? `<span class="ava face" style="--fy:${MJ(m.p.id).fy || .2}">${look(m.p)}</span>` : ava({...m.p.av})}<span><b>${m.p.n}</b><span class="bar"><i style="width:${m.v}%"></i></span></span><b>${m.v}%</b></button>`).join("")}</div><h2 style="margin-top:24px">Natijalarim</h2><div class="scroll"><table class="facts"><thead><tr><th>Kasb</th><th>Baho</th><th>Ball</th>${certs ? "<th>Sertifikat</th>" : ""}</tr></thead><tbody>${rows.map(p => { const b = G.best[p.id]; return `<tr><td>${p.n}</td><td>${b ? stars(b.st) : "—"}</td><td>${b ? b.sc : "—"}</td>${certs ? `<td>${G.cert[p.id] ? "bor" : "—"}</td>` : ""}</tr>`; }).join("")}</tbody></table></div><div class="acts"><button class="btn" data-a="reset">Natijalarni oʻchirish</button></div></div></div>` : `<div class="empty box"><p>Hali birorta kasb oxirigacha oʻynalmagan. Bitta kasbni oxirigacha oʻynang, profilingiz shu yerda paydo boʻladi.</p><button class="btn pri" data-a="home">Kasb tanlash</button></div>`}</div>`;
 }
 
 /* ---------- modal ---------- */
@@ -1866,7 +1874,7 @@ const A = {
  },
  retry:() => { S.cq = [-1,-1,-1]; S.cdone = false; render(); top(); },
  reset:() => { S.modal = {k:"reset"}; modal(); },
- resetYes:() => { G = freshG(); saveG(); S = {scr:"home"}; render(); top(); }
+ resetYes:() => { G = freshG(); G.b1000 = 1; saveG(); S = {scr:"home"}; render(); top(); }
 };
 document.addEventListener("click", e => {
  const b = e.target.closest("[data-a]");

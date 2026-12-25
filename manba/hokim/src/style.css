@@ -312,7 +312,7 @@
 .wk-a{grid-template-columns:1fr 1fr}.wk-a button.rul{background:#fff;color:var(--t2);border-color:var(--t2)}
 .wk-a.one{grid-template-columns:1fr}
 .gsel .hk-ph{display:block;width:96px;height:96px;border-radius:18px;background:radial-gradient(circle at 50% 38%,#b9d3d5 0 21%,transparent 22%),radial-gradient(ellipse at 50% 104%,#b9d3d5 0 44%,transparent 45%),#e3f1f2;animation:hkph 1.4s ease-in-out infinite alternate}@keyframes hkph{to{opacity:.55}}.hk-load{flex:1 0 100%;height:12px;border-radius:7px;background:#dfe7e9;overflow:hidden;margin:0 0 2px}.hk-load u{display:block;height:100%;background:var(--t);border-radius:7px;transition:width .35s}.md.start .mbtn[disabled]{opacity:.82;cursor:progress}
-.md.start .acts{position:sticky;bottom:-20px;margin-bottom:-20px;padding:10px 0 20px;background:linear-gradient(rgba(255,253,246,0),var(--paper) 10px);z-index:2}
+.md.start .acts,.hk-ov .md>.acts:last-child{position:sticky;bottom:-20px;margin-bottom:-20px;padding:10px 0 20px;background:linear-gradient(rgba(255,253,246,0),var(--paper) 10px);z-index:2} /* a long window (rules, reports): its button is always in sight */
 
 /* telefon yotiq ushlanganda (hokim va chegarachi): tepa bitta qator, yozuv va tugmalar ixcham, sahnaning ko'p qismi ochiq qoladi */
 @media (max-height:500px) and (min-width:560px){

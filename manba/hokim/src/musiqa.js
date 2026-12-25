@@ -107,7 +107,7 @@ const CSS = `
 .mz small{display:block;color:#56616e;font-size:12.5px;line-height:1.35}.mz .err{color:#a32b22}.mz .blk{color:#6b4a00;background:#fff0c7;border-radius:10px;padding:7px 9px}
 .mz.on:not(.find){width:${MIN}px}.mz.on:not(.find) .mz-c,.mz.on:not(.find) .mz-h b,.mz.on:not(.find) .mz-s{display:none}
 .mz:not(.on) .mz-pl,.mz:not(.on) .mz-nx,.mz:not(.on) .mz-s,.mz:not(.on) .mz-fd{display:none}
-.mz.find{z-index:7}.mz.dock{box-shadow:0 0 0 2px #0b0e12,0 10px 24px -10px rgba(0,0,0,.8);border-radius:6px;max-height:none;max-width:none}.mz.dock .mz-h,.mz.dock .mz-c{display:none}.mz.dock .mz-pl{height:100%}
+.mz.find{z-index:5}.mz.dock{box-shadow:0 0 0 2px #0b0e12,0 10px 24px -10px rgba(0,0,0,.8);border-radius:6px;max-height:none;max-width:none}.mz.dock .mz-h,.mz.dock .mz-c{display:none}.mz.dock .mz-pl{height:100%}
 @media (max-width:620px){.hk-top:has(.mz-b) .hk-me{display:none}.hk-btns .mz-b{font-size:0!important;min-width:40px;padding-inline:8px}.hk-btns .mz-b::before{content:"♪";font:700 18px/1 Rubik,sans-serif}}
 .yp .mz{--mz-a:#7fb2ff}.tx .mz{--mz-a:#ffcf1f}.mz-b[aria-pressed=true]{background:var(--mz-a,#ffcf1f);color:#15171c;border-color:#fff}
 @media (max-width:900px),(pointer:coarse){.mz{left:8px;top:calc(var(--topH,64px) + 8px);max-height:calc(100% - var(--topH,64px) - 16px)}.mz-c{padding:8px 10px 10px}}

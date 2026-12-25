@@ -1322,7 +1322,7 @@ export async function start(host, opts = {}){
       <div class="acts"><button class="mbtn pri" data-v="again">Qaytadan boshlash</button><button class="mbtn" data-v="exit">Kasblarga qaytish</button></div>`, "end");
     md.style.setProperty("--ec", E.c);
     try { localStorage.removeItem(KEY); } catch(e){}
-    if(opts.onFinish) opts.onFinish({ stars, score: Math.round(t), ending: key });
+    if(opts.onFinish) opts.onFinish({ stars, score: Math.round(t * 10), ending: key });
     const v = await btnWait(md, "[data-v]");
     if(v === "again"){ closeModal(); W.clearCrowds(); S = fresh(); story.ResetState(); await setup(); }
     else exit();

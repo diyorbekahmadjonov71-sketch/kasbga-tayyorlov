@@ -523,7 +523,7 @@ export async function start(host, opts = {}){
       <p class="note">Ball: ${score} · ${"★".repeat(stars)}${"☆".repeat(3 - stars)}</p>
       <div class="acts"><button class="mbtn pri" data-v="again">Qaytadan</button><button class="mbtn" data-v="exit">Chiqish</button></div>`, "rep");
     try { localStorage.removeItem(KEY); } catch(e){}
-    if(opts.onFinish) opts.onFinish({ stars, score, ending: key });
+    if(opts.onFinish) opts.onFinish({ stars, score: score * 10, ending: key });
     const v = await btnWait(md, "[data-v]");
     if(v === "again"){ closeModal(); S = fresh(); story.ResetState(); await setup(); } else exit();
   }
