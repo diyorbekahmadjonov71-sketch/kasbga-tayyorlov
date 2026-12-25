@@ -24,6 +24,8 @@ export async function createWorld({ scene, renderer, q = QUALITY.high, packs, on
   W.patrol = pat; W.fast = false; if (PC.haykal) addStatue(S, { geo: PC.haykal.body, map: PC.haykal.map }, hi);
   // the second crew: stands where the game puts it
   const mate = (W.mate = withPatrol ? createPatrolCar(scene, PC, env, { hi, glow, soft, plate: "01 117 YPX", cabin: false }) : null), mateP = (W.mateAt = { on: false, x: 0, y: 0, z: 0, h: 0, pitch: 0, roll: 0, sus: [0, 0, 0, 0], steer: .35, spin: 0, brk: 1, u: 0, L: 4.92, W: 1.85, v: 0 }); if (mate) mate.group.visible = false;
+  // the crews that join a chase: traffic cars with cop = true, drawn as patrol cars
+  const cops = (W.cops = withPatrol ? ["01 214 YPX", "01 305 YPX"].map((plate) => createPatrolCar(scene, PC, env, { hi, glow, soft, plate, cabin: false })) : []), copP = cops.map(() => ({ x: 0, y: 0, z: 0, h: 0, pitch: 0, roll: 0, sus: [0, 0, 0, 0], steer: 0, spin: 0, brk: 0, u: 0 })); for (const m of cops) m.group.visible = false;
   const ground = (W.ground = createGround(S)), drive = (W.drive = createDrive(S, ground, car));
   W.useCar = (k) => { const nx = k === "fast" && quick ? quick : std; if (!nx || nx === cur) return; const ins = cur.inside; cur.inside_(false); cur.setDoor(0); cur.group.visible = false; cur = nx; cur.group.visible = true; cur.setDoor(0); cur.inside_(ins); W.fast = cur === quick; drive.setSpec(W.fast ? fast.spec : undefined); drive.rpm = drive.spec().idle; };
   const traffic = (W.traffic = createTraffic(M, S.signals, { max: q.name === "high" ? 64 : q.name === "mid" ? 42 : 26, ring: [130, Math.min(340, q.view * .8)], on })); W.cars = null; W.people = null;
@@ -47,9 +49,9 @@ export async function createWorld({ scene, renderer, q = QUALITY.high, packs, on
     W.walkers.update(dt, T, pv); traffic.update(dt, T, pv); fdt = dt; };
   /** draws everything that moves; call once per frame before rendering */
   const drawn = []; W.draw = (cam, dt, t, T) => {
-    S.stream(cam.position.x, cam.position.z, W.budget ?? 4, Math.sin(drive.h) * Math.min(1, Math.abs(drive.u) / 12), Math.cos(drive.h) * Math.min(1, Math.abs(drive.u) / 12)); S.look(cam, T, t); cutTo(cam, W.focus || null); env.follow(cam); drawn.length = 0; for (const c of traffic.cars) drawn.push(c); for (const c of W.extraCars) drawn.push(c); for (const c of W.self) drawn.push(c); for (const c of W.parking.near(cam.position.x, cam.position.z, ...PARK)) drawn.push(c); if (W.cars) W.cars.update(drawn, cam); if (W.people) W.people.update(dt, cam); };
+    S.stream(cam.position.x, cam.position.z, W.budget ?? 4, Math.sin(drive.h) * Math.min(1, Math.abs(drive.u) / 12), Math.cos(drive.h) * Math.min(1, Math.abs(drive.u) / 12)); S.look(cam, T, t); cutTo(cam, W.focus || null); env.follow(cam); drawn.length = 0; for (const c of traffic.cars) if (!c.cop) drawn.push(c); for (const c of W.extraCars) drawn.push(c); for (const c of W.self) drawn.push(c); for (const c of W.parking.near(cam.position.x, cam.position.z, ...PARK)) drawn.push(c); if (W.cars) W.cars.update(drawn, cam); if (W.people) W.people.update(dt, cam); };
   /** patrol cars take their places; before the camera is set */
-  W.pose = (dt, t) => { if (!pat) return; pat.update(drive, dt, t); mate.group.visible = mateP.on; if (mateP.on) { mate.siren = true; mate.update(mateP, dt, t + .3); } };
+  W.pose = (dt, t) => { if (!pat) return; pat.update(drive, dt, t); mate.group.visible = mateP.on; if (mateP.on) { mate.siren = true; mate.update(mateP, dt, t + .3); } let k = 0; for (const c of traffic.cars) if (c.cop && k < cops.length) { const q = copP[k], m = cops[k++]; Object.assign(q, { x: c.x, y: c.y, z: c.z, h: c.h, pitch: c.pitch || 0, roll: c.roll || 0, steer: c.steer || 0, spin: c.spin || 0, brk: c.brake || 0, u: c.v }); m.group.visible = true; m.siren = true; m.update(q, dt, t + .2 * k); } for (; k < cops.length; k++) cops[k].group.visible = false; };
   W.pv = pv; return W;
 }
 /** the camera behind the car: heavy, a little late, wider at speed; never inside a house */
