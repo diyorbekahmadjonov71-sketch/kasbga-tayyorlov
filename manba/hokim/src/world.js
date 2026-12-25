@@ -1536,6 +1536,12 @@ export async function createWorld(canvas, opts = {}){
     return { len, walk: pl(toStop) + pl(fromStop), wait: 6, done: runSeq(steps) };
   }
   const busGone = [];
+  // the ride never hangs: a bus that has stood for long (no red light lasts so) or has lost its stop is put on its lane shortly before the stop
+  function toStop(c){
+    const b = c.goal, N = stopNodes(b), L = c.line, dx = Math.sin(b.bry), dz = Math.cos(b.bry), x = b.bx - dx * .9, z = b.bz - dz * .9; let i = -1; for(let k = 1; k < L.length; k++) if(L[k] === N.ahead && L[k - 1] === N.behind) i = k;
+    c.from = N.behind; c.next = N.ahead; c.route = i >= 0 ? L.slice(i + 1) : []; c.off = c.offT = BUS_LANE; c.overT = 0; c.still = c.wait = c.v = 0; c.claim = undefined; c.halt = null; planSeg(c);
+    for(const o of traffic) if(o !== c && Math.hypot(o.g.position.x - x, o.g.position.z - z) < 1.7) place(o, true); c.g.position.set(x, 0, z); c.g.rotation.y = b.bry; if(WK.busC === c) snapCam();
+  }
   function dropBus(c){ if(!c) return; dyn.remove(c.g); let i = traffic.indexOf(c); if(i >= 0) traffic.splice(i, 1); i = busGone.indexOf(c); if(i >= 0) busGone.splice(i, 1); if(WK.busC === c) WK.bus = WK.busC = null; }
   // main-road nodes that lead to node n (the bus goes on to node "to"), about len long, straight where possible
   function trailTo(n, to, len){
@@ -1674,6 +1680,12 @@ export async function createWorld(canvas, opts = {}){
   const DIM = { bus: [1.0, .3], damas: [.42, .22], truck: [.56, .25], sedan: [.5, .23], me: [.56, .28] };
   // is point (x, z) inside the body of a vehicle at q with heading ry (box L x W grown by m)?
   const inBody = (x, z, q, ry, L, Wd, m) => { const fx = Math.sin(ry), fz = Math.cos(ry), ox = x - q.x, oz = z - q.z; return Math.abs(ox * fx + oz * fz) < L / 2 + m && Math.abs(-ox * fz + oz * fx) < Wd / 2 + m; };
+  // the vehicle that c would newly run into when standing at (x, z) with heading r (boxes on the ground)
+  const boxAt = (x, z, r, L, Wd) => { const fx = Math.sin(r), fz = Math.cos(r); return { x, z, fx, fz, l: L / 2, w: Wd / 2 }; };
+  const boxes = (a, b) => { const dx = b.x - a.x, dz = b.z - a.z; for(const [p, q] of [[a, b], [b, a]]) for(const [ux, uz, e] of [[p.fx, p.fz, p.l], [-p.fz, p.fx, p.w]]){ const f = Math.abs(q.fx * ux + q.fz * uz) * q.l + Math.abs(-q.fz * ux + q.fx * uz) * q.w; if(Math.abs(dx * ux + dz * uz) >= e + f) return false; } return true; };
+  const into = (c, x, z, r) => { const [L, Wd] = c.g.userData.dim || DIM.bus, A = boxAt(x, z, r, L, Wd), p = c.g.position; let now = null; for(const o of traffic){ if(o === c) continue; const q = o.g.position; if(Math.abs(q.x - x) > 1.2 || Math.abs(q.z - z) > 1.2) continue; const [oL, oW] = o.g.userData.dim || DIM.sedan, B = boxAt(q.x, q.z, o.g.rotation.y, oL, oW); if(!boxes(A, B)) continue; if(!now) now = boxAt(p.x, p.z, c.g.rotation.y, L, Wd); if(!boxes(now, B)) return o; } return null; };
+  // does this bus go straight on through junction J?
+  const onward = (c, J) => { const L = [c.from, c.next, c.nn, ...(c.route || [])], i = L.indexOf(J); if(i < 1 || i > L.length - 2) return false; const A = GRAPH[L[i - 1]], B = GRAPH[J], C = GRAPH[L[i + 1]], ax = B.x - A.x, az = B.z - A.z, bx = C.x - B.x, bz = C.z - B.z; return (ax * bx + az * bz) / ((Math.hypot(ax, az) || 1) * (Math.hypot(bx, bz) || 1)) > .95; };
   function trafficStep(dt, t){
     const me = WK.on && WK.car ? WK.car : null;
     for(const c of traffic){
@@ -1689,6 +1701,7 @@ export async function createWorld(canvas, opts = {}){
         if(c.dwell > 0){ c.dwell -= dt; want = 0; }
         else if(c.goal){ // the hokim's bus: only the stop where he gets on or off
           const b = c.goal, ox = b.bx - px, oz = b.bz - pz, al = ox * c.dx + oz * c.dz, lat = Math.abs(ox * rx + oz * rz);
+          if(lat < .9 && al < -.3 && al > -1.6 && Math.sin(b.bry) * c.dx + Math.cos(b.bry) * c.dz > .7){ toStop(c); continue; } // it went by in the other lane
           if(lat < .3 && Math.sin(b.bry) * c.dx + Math.cos(b.bry) * c.dz > .7 && al > -.3){ if(al < .06){ c.dwell = 2.6; c.lastStop = STOPS.indexOf(b); c.goal = null; c.at = b; want = 0; c.v = 0; busAtStop(c, b); } else if(al < 1.6) want = Math.min(want, .25 + al); }
         }
         else if(c.off > BUS_LANE - .05 && !c.ride) for(let si = 0; si < STOPS.length; si++){
@@ -1711,7 +1724,7 @@ export async function createWorld(canvas, opts = {}){
       if(c.claim !== undefined && c.claim !== Jn){ const J = GRAPH[c.claim]; if(Math.hypot(J.x - px, J.z - pz) > MAIN + .7) c.claim = undefined; }
       if(want > 0 && JB && c.claim !== Jn && toJ < MAIN + Math.max(1.35, .8 + brake)){
         for(const o of traffic){ if(o === c) continue; const q = o.g.position; if(o.claim !== Jn && Math.hypot(q.x - JB.x, q.z - JB.z) > MAIN + .5) continue;
-          const par = Math.abs(o.dx * c.dz - o.dz * c.dx) < .4 && o.dx * c.dx + o.dz * c.dz > -.2; if(!par || o.turn || c.turn || o.kind === "bus" || c.kind === "bus"){ want = 0; break; } }
+          const par = Math.abs(o.dx * c.dz - o.dz * c.dx) < .4 && o.dx * c.dx + o.dz * c.dz > -.2; if(c.past && par && !o.turn && o.kind !== "bus" && (o.next === Jn || o.from === Jn) && onward(c, Jn)) continue; /* both straight on, side by side: they do not meet (the queue before a jam would hold the junction for ever) */ if(!par || o.turn || c.turn || o.kind === "bus" || c.kind === "bus"){ want = 0; break; } }
         if(want > 0 && me && Math.hypot(me.position.x - JB.x, me.position.z - JB.z) < MAIN + .5){ const mx = Math.sin(me.rotation.y), mz = Math.cos(me.rotation.y); if(Math.abs(mx * c.dz - mz * c.dx) > .4) want = 0; }
         if(want > 0) c.claim = Jn;
       }
@@ -1731,6 +1744,7 @@ export async function createWorld(canvas, opts = {}){
       // stuck for long (a real knot): the car leaves the road and comes back far away, never through others
       c.wait = want === 0 && c.v < .05 && !red && !(c.hold > 0) && !(c.dwell > 0) ? (c.wait || 0) + dt : 0;
       if(c.ride && c.wait > 6){ c.wait = 0; if(!c.blk && WK.jam) c.past = true; if(c.blk && !c.blk.ride) place(c.blk, true); else for(const o of traffic) if(!o.ride && Math.hypot(o.g.position.x - px, o.g.position.z - pz) < 2.6) place(o, true); continue; }
+      if(c.ride && c.goal){ c.still = c.v < .05 && !(c.dwell > 0) ? (c.still || 0) + dt : 0; if(c.still > 40 || (!c.route.length && c.nn !== undefined && Math.hypot(c.goal.bx - px, c.goal.bz - pz) > 14)){ toStop(c); continue; } }
       if(c.wait > 14){ place(c, true); RESPAWN.n++; continue; }
       c.v += Math.sign(want - c.v) * Math.min(Math.abs(want - c.v), 2.6 * dt);
       const step = c.v * dt;
@@ -1738,6 +1752,9 @@ export async function createWorld(canvas, opts = {}){
       // waypoints past the next node: one on a straight road, two at a corner
       const W = c.dead || !c.turn ? [[B.x + rx * c.off, B.z + rz * c.off]] : corner(GRAPH[c.from], B, c.uturn ? GRAPH[c.from] : GRAPH[c.nn], c.off, c.off);
       const T = W[Math.min(c.wi, W.length - 1)], ex = T[0] - px, ez = T[1] - pz, d = Math.hypot(ex, ez);
+      // a long bus swings its sides out in a turn: it waits rather than go through somebody standing there
+      if(c.kind === "bus" && step > 0 && d > .001){ const k = Math.min(d, step + .03) / d; let dr = Math.atan2(ex, ez) - g.rotation.y; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); const o = into(c, px + ex * k, pz + ez * k, g.rotation.y + dr * Math.min(1, dt * 9 + .05));
+        if(o){ c.v = 0; c.blk = o; c.side = (c.side || 0) + dt; if(c.ride ? c.side > 5 && !o.ride : c.side > 14){ c.side = 0; place(c.ride ? o : c, true); } continue; } c.side = 0; }
       if(d <= step + .02){
         g.position.x = T[0]; g.position.z = T[1];
         if(++c.wi >= W.length){ if(c.dead){ place(c, true); continue; } c.from = c.next; c.next = c.nn; planSeg(c); }

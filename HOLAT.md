@@ -56,6 +56,7 @@ O'yindagi odamlarning teksturasi butun tanaga bitta va kichik, shuning uchun yuz
 - Uy endi boshqa o'yinlardagi haqiqiy mehmonxona (`shxona.js`, `shahar-uy.js`; `home.js` `opts.room`). Fayl o'yin boshlangandan keyin so'raladi, xona parda ortida quriladi (`game.js` `livingRoom`). Eski chizilgan xona (`drawnRoom`) vazir o'yini va fayl kelmagan holat uchun qoldi.
 - Ko'chadagi sahnalar: `LOCS` dagi `ss: [x, z, burchak]` — gapiruvchilar turadigan nuqta va kamera tomoni. Ular nurlar bilan o'lchab topilgan: hech kim yo'lda yoki devor ichida turmaydi, kadrni devor to'smaydi. Avval 22 joydan 14 tasida kimdir to'silgan yoki mashina yo'lida edi. Kamera gapiruvchilar soniga qarab yaqin yoki uzoq turadi (`frameStage`). Yangi joy qo'shsangiz, `ss` ni ham bering.
 - Tirbandlik: «Ortga qaytib, aylanma yo'ldan boraman» javobi o'yinni qotirardi (to'siq yo'lni yopgan, yo'l topilmasdi). Endi orqadagi oxirgi ko'chadan aylanadi (`wayRound`, `canDetour`), baribir yo'l bo'lmasa, 1,5–3 soniyada o'zi ochiladi (`WK.noWay`).
+- Avtobus (tirbandlikda «avtobusga chiqish»): avtobus probka oldidagi chorrahada boshqa mashinalar navbatini kutib, ba'zan umuman kelmasdi va o'yinchi bekatda qolib ketardi. Endi yonma-yon to'g'ri ketayotgan mashina unga xalaqit bermaydi (`onward`), 40 soniyadan ko'p turib qolgan yoki bekatini o'tkazib yuborgan avtobus bekat oldiga qo'yiladi (`toStop`), burilayotganda yonida turgan mashinaning ichidan o'tmaydi (`into`).
 - Video qo'ng'iroq: hokim qo'l ko'tarmaydi, ekranga qarab o'tiradi, qo'ng'iroq qilgan odam butun ko'rinadi. Kabinet va uyda gapiruvchining yuzi suhbat pufagidan pastda turadi (`setTopInset`).
 - Hikoyaning 187 ta tugunining hammasi bosib o'tildi: `scene.html#scene=@none`, keyin `HK.runKnot(nom)`.
 
@@ -189,11 +190,17 @@ Foydalanuvchi so'rovi (2026-yil 22-dekabr): grafika va haydash GTA 6 ga imkon qa
   - Sinash: `yp.html?hafta=2` yoki `HAFTA=2 python3 test/yp/hafta.py`; bot `area` fazasida 600 soniyagacha kutadi.
   - Tug'ruqxonaga kuzatish (`birth`) endi eng yaqin tug'ruqxonaga boradi (`WARDS`: xaritadagi 3-son, 2-son va 6-son tug'ruqxonalar).
   - Shahar bo'ylab yurilganda ba'zi chorrahalarda mashinalar bir-birini kutib qotib qolardi. `shharakat.js`: 90 soniyadan ko'p turgan va o'yinchidan 45 m dan uzoqdagi mashina olib tashlanadi (avval faqat 190 m dan uzoqda yoki orqada). `harakat2.mjs 40`: «turib» 2933 dan 178 ga tushdi, tegish 0. Taksi ham shu harakatni ishlatadi, qayta yig'ilgan.
+- **2026-12-25** (branch `oyin/silliq`, 2-akkaunt):
+  - Chorrahada yo'l berish: qizilda turgan yoki yo'li kesishmaydigan mashinani ham kutish xatosi tuzatildi (`mayGo`; satr o'rtasidagi `//` izoh kodning davomini o'chirib qo'ygan ekan). Endi 240 daqiqada 90 soniyadan ko'p kutgan mashina 8 ta, hammasi svetofor yoki oldidagi navbat sababli (`harakat2.mjs 40`; `turib` — ularning yarim soniyalik sanog'i). Kodda satr o'rtasida faqat `/* ... */` yozing.
+  - Ko'prik ustida ikki yo'l ulangan joyda mashina bir lahzaga yerga tushib qolardi va pastdagi mashinaga «tegardi» (`curvePos` balandlikni bilmasdi): tuzatildi.
+  - `taksi.js`, `ypx.js`: yo'ldan chiqib, uylar orasida oldinga-orqaga yurib qolgan mashina 9 soniyadan keyin yo'lga qaytariladi (`wig`, `toRoad`).
+  - Tartibga solish paytida chorraha markazidagi xodimni to'sadigan daraxt va ustunlar olib qo'yiladi, piyodalar chorrahani o'zi kesib o'tadi (`clearView`, `crossEye`).
+  - Uyda xodim formasiz va furajkasiz (`shalmash.js`, `uyda`, `uydaf`).
 
 **Yig'ish va sinash.** `cd manba/hokim && npm install && node build-ypx.mjs` (faqat o'yin: `--faqat`, siqilmagan: `--ochiq`). `test/pages/yp.html` ni `dist/` ga ko'chirib, o'sha yerda `python3 -m http.server 8777`. Test rejimida `window.YPG`: `sim(soniya)`, `jump(kun, tartib)`, `shotNow()`, `mute`. Sinovlar:
 - `test/yp/hafta.py [good|bad|bribe] [uz|ru|en] [papka] [phone]`: bot butun haftani o'ynaydi (6–8 daqiqa).
 - `test/yp/tugma.py [papka]`: haqiqiy klaviatura va telefon tugmalari. `test/yp/qadam.py`: bitta sahna. `test/yp/uy.py <kun>`: uy.
-- `node test/yp/harakat2.mjs 40`: harakat (brauzersiz); `tegish`, `binoda`, `avtobus_chiqdi`, `piyoda_binoda` 0 bo'lishi kerak. `fizika.mjs`, `navigator.mjs`.
+- `node test/yp/harakat2.mjs 40`: harakat (brauzersiz); `tegish`, `binoda`, `qizilda`, `avtobus_chiqdi`, `piyoda_binoda` 0 bo'lishi kerak (`SEED=777` boshqa tasodif). `fizika.mjs`, `navigator.mjs`.
 - `test/yp/shahar.py papka "v1:x,y,z,h,qiyalik,soat"`: shaharning istalgan joyidan rasm (`npx esbuild src/shtest.js --bundle --format=iife --target=es2020 --outfile=dist/shtest.js` va `test/pages/shahar.html`).
 
 **Tekshirilmagan:** haqiqiy telefon va videokartali kompyuterdagi tezlik (bu muhitda videokarta yo'q). Kadr sekin bo'lsa, o'yin sifatni o'zi pasaytiradi (`tuneQuality`).
