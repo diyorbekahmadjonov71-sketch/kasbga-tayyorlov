@@ -186,3 +186,5 @@ export function flagTex(){
 // seeded random
 export function rng(seed){ let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
 export const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+/** what stays between two openings of the game (yop.js) */
+export const kitKept = () => [matCache, rbCache];

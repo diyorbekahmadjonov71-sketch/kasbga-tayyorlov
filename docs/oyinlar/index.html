@@ -1829,7 +1829,7 @@ const UCH3D = {
  ypx:["ypx.js", "YpxGame", "YPX", "3D shahar va 5 kunlik smena", "24,56,98"],
 };
 /** har bir fayl sahifada bir marta yuklanadi; uzilib qolsa yana ikki marta urinib koʻriladi */
-const FAYL = {}, yukla = f => FAYL[f] || (FAYL[f] = (async () => { for(let k = 0; ; k++) try { return await new Promise((ok, no) => { const s = document.createElement("script"); s.src = f; s.onload = ok; s.onerror = () => { s.remove(); no(new Error(f)); }; document.head.appendChild(s); }); } catch(e){ if(k > 1) throw e; await new Promise(r => setTimeout(r, 900 + k * 2600)); } })().catch(e => { delete FAYL[f]; throw e; }));
+const FAYL = {}, yukla = f => FAYL[f] || (FAYL[f] = (async () => { for(let k = 0; ; k++) try { return await new Promise((ok, no) => { const s = document.createElement("script"); s.src = f; delete window.__THREE__; /* har oʻyinda oʻz three.js nusxasi bor: konsolda bejiz ogohlantirmasin */ s.onload = ok; s.onerror = () => { s.remove(); no(new Error(f)); }; document.head.appendChild(s); }); } catch(e){ if(k > 1) throw e; await new Promise(r => setTimeout(r, 900 + k * 2600)); } })().catch(e => { delete FAYL[f]; throw e; }));
 /** kasb ikki soniya oldinda tursa, uning oʻyini va hamma oʻyinlarga kerak odamlar fayli oldindan yuklanadi (trafik tejalayotgan boʻlsa, yoʻq) */
 let ODD = 0, OLDIN = null;
 function oldindan(id){

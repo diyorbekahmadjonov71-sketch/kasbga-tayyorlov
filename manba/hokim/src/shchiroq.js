@@ -24,3 +24,4 @@ export function createLampLight(lamps, env, parks = () => []) {
     const n = env.night.value; U.uChiroq.value.w = L.off ? 0 : Math.min(1, n * 1.6) * 3.3 * L.k; if (n < .02) return; const a = Math.round(x / 10) * 10, b = Math.round(z / 10) * 10; if (a === cx && b === cz && !L.dirty) return; cx = a; cz = b; L.dirty = false; F.fill(0); for (const l of lamps()) for (let i = 0; i < l.length; i += 5) splat(l[i] + Math.cos(l[i + 2]) * 2.35 * l[i + 3], l[i + 1] - Math.sin(l[i + 2]) * 2.35 * l[i + 3], l[i + 3] < 1 ? .7 : 1); for (const l of parks()) for (let i = 0; i < l.length; i += 5) splat(l[i], l[i + 1], .55); for (const e of L.extra) splat(e[0], e[1], e[2]); for (let i = 0; i < N * N; i++) data[i] = Math.min(255, F[i] * 170); t.needsUpdate = true; U.uChiroq.value.x = cx; U.uChiroq.value.y = cz; };
   return L;
 }
+export const lampKept = () => [U]; // yop.js

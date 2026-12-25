@@ -1,5 +1,6 @@
 // YPX inspektori: 5 kunlik xizmat, Toshkent markazining haqiqiy ko'chalarida. The player is a road patrol inspector: drives a patrol
 // car on the real street map, stops offenders, chases those who flee, deals with crashes, directs a crossing whose lights have failed.
+import { letGo } from "./yop.js"; import { lampKept } from "./shchiroq.js";
 import CSS from "./style.css";
 import UI_CSS from "./tkui.css";
 import * as THREE from "three";
@@ -39,6 +40,7 @@ export async function start(host, opts = {}){
   if(opts.lang) li = Math.max(0, LANGS.indexOf(opts.lang));
   const t_ = a => Array.isArray(a) ? a[li] : a;           // the text in the chosen language
   if(!document.getElementById("hk-css")){ const st = document.createElement("style"); st.id = "hk-css"; st.textContent = CSS; document.head.appendChild(st); }
+  const off_ = new AbortController(); /* the page's listeners end with the game */
   const root = document.createElement("div"); root.className = "hk tk yp"; root.setAttribute("role", "application");
   root.innerHTML = `
   <canvas class="hk-cv" tabindex="0"></canvas>
@@ -93,7 +95,7 @@ export async function start(host, opts = {}){
   const cv = $(".hk-cv"), ov = $(".hk-ov"), topEl = $(".hk-top"), msEl = $(".yp-ms"), phone = $(".tk-phone"), phoneB = $(".tk-ph-b"), phoneS = $(".tk-ph-s"), toasts = $(".tk-toasts"), actBtn = $(".tk-act"), mapCv = $(".tk-map"), navEl = $(".tk-nav"), fadeEl = $(".hk-fade"), talkEl = $(".yp-talk");
   const lowPower = window.innerWidth < 760 || /Android|iPhone|iPad/i.test(navigator.userAgent), touch = matchMedia("(pointer: coarse)").matches || opts.touch;
   const label = (uk, kb) => t_(UI[uk]) + (touch || !kb ? "" : " (" + kb + ")");
-  const music = createMusic(root, { lang: () => li, touch }); // YouTube musiqasi: panel va yuqoridagi tugma (musiqa.js)
+  const music = createMusic(root, { lang: () => li, touch, signal: off_.signal }); // YouTube musiqasi: panel va yuqoridagi tugma (musiqa.js)
   function labels(){
     document.documentElement.lang = LANGS[li]; root.setAttribute("aria-label", t_(UI.title)); $(".yp-ti").textContent = t_(UI.title); $(".yp-r").textContent = t_(UI.radio); $(".tk-spd small").textContent = t_(UI.kmh);
     const b = a => root.querySelector(`.hk-btns [data-a=${a}]`); b("siren").textContent = label("siren", "L"); b("body").textContent = label("body", "K"); b("cam").textContent = label("view", "C"); b("help").textContent = t_(UI.rules); b("exit").textContent = t_(UI.exit);
@@ -535,7 +537,7 @@ export async function start(host, opts = {}){
   let drag = null; cv.addEventListener("pointerdown", e => { snd.wake(); drag = [e.clientX, e.clientY]; try { cv.setPointerCapture(e.pointerId); } catch(q){} });
   cv.addEventListener("pointermove", e => { if(!drag || shot || busy) return; const inn = camMode === 1, kx = inn ? .0042 : .0052; look.x = clamp(look.x - (e.clientX - drag[0]) * kx, inn ? -2.5 : -3.1, inn ? 2.5 : 3.1); look.y = clamp(look.y + (e.clientY - drag[1]) * kx * -.7, inn ? -.6 : -.5, inn ? .45 : .7); look.t = 1.8; drag = [e.clientX, e.clientY]; });
   for(const n of ["pointerup", "pointercancel"]) cv.addEventListener(n, () => { drag = null; });
-  window.addEventListener("keydown", onKey); window.addEventListener("keyup", onKey); window.addEventListener("blur", () => { for(const k in keys) keys[k] = false; });
+  { const on = { signal: off_.signal }; window.addEventListener("keydown", onKey, on); window.addEventListener("keyup", onKey, on); window.addEventListener("blur", () => { for(const k in keys) keys[k] = false; }, on); }
   root.querySelectorAll(".tk-touch button").forEach(b => { const k = b.dataset.k, on = e => { e.preventDefault(); snd.wake(); keys[k] = true; b.classList.add("on"); }, off_ = e => { e.preventDefault(); keys[k] = false; b.classList.remove("on"); }; b.addEventListener("pointerdown", on); for(const n of ["pointerup", "pointercancel", "pointerleave"]) b.addEventListener(n, off_); });
   if(touch) $(".tk-touch").hidden = false;
   root.addEventListener("click", e => { const a = e.target.closest("[data-a]"); if(!a) return; const v = a.dataset.a;
@@ -678,7 +680,7 @@ export async function start(host, opts = {}){
     if(start0.st.gone) return exit(); labels(); drawTop(); drawBar(); const v = await start0.go([pm, pf], () => { S.ayol = start0.st.ayol; $(".hk-me img").src = S.ayol ? pf : pm; });
     closeModal(); if(v === "exit") return exit(); const ay = S.ayol; S = v === "cont" && can ? Object.assign(fresh(), saved) : newWeek(); S.ayol = ay; shot = null; save(); dayIntro(); setTimeout(() => { if(!dead) (big && !q.tex ? bigLater(BASE, ["shahar-rasm-k1", "shahar-rasm-k2"]) : Promise.resolve()).then(() => file("uy")).catch(() => {}); }, 9000);
   }
-  function exit(){ dead = true; running = false; snd.stop(); window.removeEventListener("keydown", onKey); window.removeEventListener("keyup", onKey); ro.disconnect(); try { renderer.dispose(); renderer.forceContextLoss(); } catch(e){} root.remove(); if(opts.onExit) opts.onExit(); }
+  function exit(){ dead = true; running = false; snd.stop(); off_.abort(); ro.disconnect(); try { renderer.dispose(); renderer.forceContextLoss(); } catch(e){} letGo(lampKept()); root.remove(); if(opts.onExit) opts.onExit(); }
   await setup();
   return { exit };
 }

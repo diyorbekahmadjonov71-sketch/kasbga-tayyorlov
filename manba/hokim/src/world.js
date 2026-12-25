@@ -1901,6 +1901,6 @@ export async function createWorld(canvas, opts = {}){
     hideTag: () => { tag.hidden = true; },
     setLabel: txt => { tag.textContent = txt; },
     pause: () => { running = false; }, resume: () => { if(!running){ running = true; clock.getDelta(); frame(); } },
-    dispose: () => { running = false; ro.disconnect(); renderer.dispose(); pr.dispose(); tag.remove(); }
+    dispose: () => { running = false; ro.disconnect(); controls.dispose(); /* it listens to the whole page */ for(const r of [renderer, pr]) try { r.dispose(); r.forceContextLoss(); } catch(e){} tag.remove(); }
   };
 }

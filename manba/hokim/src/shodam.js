@@ -10,8 +10,6 @@ mat3x4 sk(float r){ mat3x4 m=bn(aJ.x,r)*aW.x; if(aW.y>.01) m+=bn(aJ.y,r)*aW.y; i
 const SKIN = `mat3x4 bm=sk(aB.x); if(aB.z>.02) bm=bm*(1.-aB.z)+sk(aB.y)*aB.z; float chh=cos(aA.w), shh=sin(aA.w); mat3 hr=mat3(chh,0.,-shh,0.,1.,0.,shh,0.,chh);`;
 const q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), v0 = new THREE.Vector3(), v1 = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), Y = new THREE.Vector3(0, 1, 0);
 
-/** people without a sharp face picture */
-const NOFACE = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); NOFACE.colorSpace = THREE.SRGBColorSpace; NOFACE.needsUpdate = true;
 // standing gestures: the feet stay planted while the hands speak
 const TALK = new Set(["gap", "jahl", "kotar", "ochiqo", "tinglar", "kassa", "yelka", "qolbel", "tasdiq", "belda", "ochiq", "jonli", "salom", "suhbat", "tel", "bosh", "qolishqa", "chaqir"]);
 const TALKS = ["gap", "ochiq", "kotar", "ochiqo", "suhbat", "belda"];
@@ -37,6 +35,8 @@ function softHead(g, head, k, box, r = .024) {
 }
 
 export function createPeople(scene, D, env, { hi = true, max = 46, shadow = true, R = 170, noBag = false, posed = 40, soft = 0 } = {}) {
+  /** people without a sharp face picture; made for each game: a shared one would keep the renderer of a closed game in memory */
+  const NOFACE = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); NOFACE.colorSpace = THREE.SRGBColorSpace; NOFACE.needsUpdate = true;
   const { men, clips, names, par, nb } = D, J = Object.fromEntries(names.map((n, i) => [n, i]));
   const G = Array.from({ length: nb }, () => new THREE.Matrix4()), L = new THREE.Matrix4(), M = new THREE.Matrix4();
   const chain = (rest, get, hip, inv, out, o) => { for (let j = 0; j < nb; j++) { const r = rest[j]; L.compose(j ? r.t : hip, get(j), one); if (par[j] < 0) G[j].copy(L); else G[j].multiplyMatrices(G[par[j]], L); } if (out) for (let j = 0; j < nb; j++) { M.multiplyMatrices(G[j], inv[j]); const e = M.elements, k = o + j * 12; out[k] = e[0]; out[k + 1] = e[4]; out[k + 2] = e[8]; out[k + 3] = e[12]; out[k + 4] = e[1]; out[k + 5] = e[5]; out[k + 6] = e[9]; out[k + 7] = e[13]; out[k + 8] = e[2]; out[k + 9] = e[6]; out[k + 10] = e[10]; out[k + 11] = e[14]; } };

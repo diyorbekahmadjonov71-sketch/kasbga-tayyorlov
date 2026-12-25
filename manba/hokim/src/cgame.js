@@ -6,6 +6,7 @@ import { createStart } from "./boshoyna.js";
 import { warm, rehearse } from "./isit.js";
 import { Story } from "inkjs";
 import STORY from "../build/cstory.json";
+import { letGo } from "./yop.js";
 import CSS from "./style.css";
 import * as THREE from "three";
 import { createStage } from "./chstage.js";
@@ -35,6 +36,7 @@ function fresh(){
 }
 export async function start(host, opts = {}){
   if(!document.getElementById("hk-css")){ const st = document.createElement("style"); st.id = "hk-css"; st.textContent = CSS; document.head.appendChild(st); }
+  const off_ = new AbortController(), every = (f, ms) => { const id = setInterval(f, ms); off_.signal.addEventListener("abort", () => clearInterval(id)); return id; }; /* the page's listeners and the timers end with the game */
   const root = document.createElement("div"); root.className = "hk cg"; root.setAttribute("role", "application"); root.setAttribute("aria-label", "Chegarachi: 5 yil");
   root.innerHTML = `
   <canvas class="hk-cv" tabindex="0" aria-label="Chegara o'tkazish punktining 3D ko'rinishi"></canvas>
@@ -200,7 +202,7 @@ export async function start(host, opts = {}){
     if(reduce){ el.textContent = text; return; }
     el.classList.add("typing"); let i = 0, skip = false;
     const kd = e => { if((e.key === "Enter" || e.key === " ") && ov.hidden){ e.preventDefault(); skip = true; } };
-    document.addEventListener("keydown", kd);
+    document.addEventListener("keydown", kd, { signal: off_.signal });
     while(i < text.length && !skip && !dead){ i = Math.min(text.length, i + 2); el.textContent = text.slice(0, i); await sleep(16); }
     document.removeEventListener("keydown", kd); el.textContent = text; el.classList.remove("typing");
   }
@@ -213,7 +215,7 @@ export async function start(host, opts = {}){
       const down = e => { pd = { x: e.clientX, y: e.clientY, t: performance.now() }; };
       const up = e => { if(pd && Math.hypot(e.clientX - pd.x, e.clientY - pd.y) < 8 && performance.now() - pd.t < 600) go(); pd = null; };
       nextBtn.onclick = go; bub.onclick = go; cap.onclick = go;
-      cv.addEventListener("pointerdown", down); cv.addEventListener("pointerup", up); document.addEventListener("keydown", kd);
+      cv.addEventListener("pointerdown", down); cv.addEventListener("pointerup", up); document.addEventListener("keydown", kd, { signal: off_.signal });
       if(!opts.fast) setTimeout(() => { if(!done) nextBtn.focus({ preventScroll: true }); }, 30);
       function cleanup(){ nextBtn.hidden = true; nextBtn.onclick = null; bub.onclick = null; cap.onclick = null; cv.removeEventListener("pointerdown", down); cv.removeEventListener("pointerup", up); document.removeEventListener("keydown", kd); }
     });
@@ -228,9 +230,9 @@ export async function start(host, opts = {}){
       const pick = i => { if(done || dead) return; fin(i, false); };
       chEl.querySelectorAll(".op").forEach(b => b.onclick = () => pick(+b.dataset.i));
       const kd = e => { const n = parseInt(e.key, 10); if(ov.hidden && n >= 1 && n <= choices.length) pick(n - 1); };
-      document.addEventListener("keydown", kd);
+      document.addEventListener("keydown", kd, { signal: off_.signal });
       if(!opts.fast) chEl.querySelector(".op").focus({ preventScroll: true });
-      if(t){ const t0 = performance.now(), bar = chEl.querySelector(".tm i"), sec = chEl.querySelector(".tsec"); tId = setInterval(() => { const k = (performance.now() - t0) / 1000 / t; bar.style.transform = `scaleX(${Math.max(0, 1 - k)})`; sec.textContent = Math.max(0, Math.ceil(t * (1 - k))) + " s"; if(k >= 1 && !done) fin(choices.length - 1, true); }, 100); }
+      if(t){ const t0 = performance.now(), bar = chEl.querySelector(".tm i"), sec = chEl.querySelector(".tsec"); tId = every(() => { const k = (performance.now() - t0) / 1000 / t; bar.style.transform = `scaleX(${Math.max(0, 1 - k)})`; sec.textContent = Math.max(0, Math.ceil(t * (1 - k))) + " s"; if(k >= 1 && !done) fin(choices.length - 1, true); }, 100); }
     });
   }
   function syncVars(){
@@ -569,7 +571,7 @@ export async function start(host, opts = {}){
     C.setSite(site()); C.setMe(meSpec()); C.placeMe("kabina"); drawTop(false);
     loop().catch(e => { if(!dead) console.error(e); });
   }
-  function exit(){ dead = true; save(); W.dispose(); root.remove(); if(opts.onExit) opts.onExit(); }
+  function exit(){ if(dead) return; dead = true; off_.abort(); save(); if(Hm.dispose) Hm.dispose(); W.dispose(); letGo(); root.remove(); if(opts.onExit) opts.onExit(); }
   root.addEventListener("click", e => {
     const a = e.target.closest("[data-a]"); if(!a) return;
     if(a.dataset.a === "rules" && ov.hidden) rulesModal();

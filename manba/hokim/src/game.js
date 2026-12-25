@@ -1,6 +1,7 @@
 // Hokim: 5 yil — game engine. Runs the ink story (inkle) on top of the three.js district.
 import { Story } from "inkjs";
 import STORY from "../build/story.json";
+import { letGo } from "./yop.js"; import { kitKept } from "./kit.js"; import { carsKept } from "./cars.js"; import { peopleKept } from "./people.js"; import { malibuKept } from "./hkmalibu.js";
 import CSS from "./style.css";
 import { createWorld } from "./world.js";
 import { createOffice, DOC_KIND } from "./office.js";
@@ -51,6 +52,7 @@ const trust = S => GROUPS.reduce((a, g) => a + S.groups[g.k] * g.w, 0) / GROUPS.
 export async function start(host, opts = {}){
   // ---------- DOM ----------
   if(!document.getElementById("hk-css")){ const st = document.createElement("style"); st.id = "hk-css"; st.textContent = CSS; document.head.appendChild(st); }
+  const off_ = new AbortController(), every = (f, ms) => { const id = setInterval(f, ms); off_.signal.addEventListener("abort", () => clearInterval(id)); return id; }; /* the page's listeners and the timers end with the game */
   const root = document.createElement("div"); root.className = "hk"; root.setAttribute("role", "application"); root.setAttribute("aria-label", "Hokim: 5 yil");
   root.innerHTML = `
   <canvas class="hk-cv" tabindex="0" aria-label="Bog'iston tumanining 3D xaritasi. Sichqoncha yoki barmoq bilan aylantiring va yaqinlashtiring."></canvas>
@@ -337,7 +339,7 @@ export async function start(host, opts = {}){
     el.classList.add("typing"); let i = 0; let skip = false;
     typingDone = () => { skip = true; };
     const kd = e => { if((e.key === "Enter" || e.key === " ") && ov.hidden){ e.preventDefault(); skip = true; } };
-    document.addEventListener("keydown", kd);
+    document.addEventListener("keydown", kd, { signal: off_.signal });
     while(i < text.length && !skip && !dead){ i = Math.min(text.length, i + 2); el.textContent = text.slice(0, i); await sleep(16); }
     document.removeEventListener("keydown", kd);
     el.textContent = text; el.classList.remove("typing"); typingDone = null;
@@ -352,7 +354,7 @@ export async function start(host, opts = {}){
       const up = e => { if(pd && Math.hypot(e.clientX - pd.x, e.clientY - pd.y) < 8 && performance.now() - pd.t < 600) go(); pd = null; };
       nextBtn.onclick = go; bub.onclick = go; cap.onclick = go;
       cv.addEventListener("pointerdown", down); cv.addEventListener("pointerup", up);
-      document.addEventListener("keydown", kd);
+      document.addEventListener("keydown", kd, { signal: off_.signal });
       if(o.until) o.until.then(() => { tm = setTimeout(go, 300); });
       if(!opts.fast && !o.until) setTimeout(() => { if(!done) nextBtn.focus({ preventScroll: true }); }, 30);
       function cleanup(){ nextBtn.hidden = true; nextBtn.onclick = null; bub.onclick = null; cap.onclick = null; cv.removeEventListener("pointerdown", down); cv.removeEventListener("pointerup", up); document.removeEventListener("keydown", kd); clearTimeout(tm); }
@@ -370,11 +372,11 @@ export async function start(host, opts = {}){
       const pick = i => { if(done || dead) return; fin(i, false); };
       chEl.querySelectorAll(".op").forEach(b => b.onclick = () => pick(+b.dataset.i));
       const kd = e => { const n = parseInt(e.key, 10); if(ov.hidden && n >= 1 && n <= choices.length){ pick(n - 1); } };
-      document.addEventListener("keydown", kd);
+      document.addEventListener("keydown", kd, { signal: off_.signal });
       if(!opts.fast) chEl.querySelector(".op").focus({ preventScroll: true });
       if(t){
         const t0 = performance.now(); const bar = chEl.querySelector(".tm i"), sec = chEl.querySelector(".tsec");
-        tId = setInterval(() => {
+        tId = every(() => {
           const k = (performance.now() - t0) / 1000 / t; bar.style.transform = `scaleX(${Math.max(0, 1 - k)})`; sec.textContent = Math.max(0, Math.ceil(t * (1 - k))) + " s";
           if(k >= 1 && !done) fin(choices.length - 1, true);
         }, 100);
@@ -982,12 +984,12 @@ export async function start(host, opts = {}){
     const KM = { ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right", ArrowUp: "gas", KeyW: "gas", ArrowDown: "brake", KeyS: "brake", Space: "brake" };
     const kd = e => { const k = KM[e.code]; if(!k || done) return; if(e.target && /input|textarea/i.test(e.target.tagName)) return; e.preventDefault(); keys.add(k); applyCtl(); };
     const ku = e => { const k = KM[e.code]; if(!k) return; keys.delete(k); applyCtl(); };
-    window.addEventListener("keydown", kd); window.addEventListener("keyup", ku); window.addEventListener("blur", clearCtl);
+    { const on = { signal: off_.signal }; window.addEventListener("keydown", kd, on); window.addEventListener("keyup", ku, on); window.addEventListener("blur", clearCtl, on); }
     driveEl.querySelectorAll("[data-k]").forEach(b => {
       const k = b.dataset.k; const on = e => { e.preventDefault(); keys.add(k); b.classList.add("on"); applyCtl(); }, off = () => { keys.delete(k); b.classList.remove("on"); applyCtl(); };
       b.onpointerdown = on; b.onpointerup = off; b.onpointerleave = off; b.onpointercancel = off; b.oncontextmenu = e => e.preventDefault();
     });
-    const spd = driveEl.querySelector(".dv-s"), dvT = driveEl.querySelector(".dv-t"); const spdT = setInterval(() => { spd.textContent = Math.round(Math.abs(W.walk.speed()) * 24);
+    const spd = driveEl.querySelector(".dv-s"), dvT = driveEl.querySelector(".dv-t"); const spdT = every(() => { spd.textContent = Math.round(Math.abs(W.walk.speed()) * 24);
       const Lh = W.walk.nextLight(); dvT.hidden = !Lh; if(Lh){ dvT.dataset.st = Lh.st; dvT.querySelector("b").textContent = Lh.left; } const sel = walkEl.querySelector("button.sel small"); if(sel && target){ const h = spots.find(x => x.id === target); sel.textContent = `${h.site.name} · ${h.vaqt || 45} daqiqa · ${Math.round(W.walk.dist() * 40)} m`; } }, 250);
     walkEl.hidden = false; driveEl.hidden = true; draw(); updateInset();
     walkEl.onclick = e => { const b = e.target.closest("[data-w]"); if(!b || busy || done || b.disabled) return; const v = b.dataset.w;
@@ -1009,7 +1011,7 @@ export async function start(host, opts = {}){
     hitEl.hidden = false; hitEl.classList.remove("on"); void hitEl.offsetWidth; hitEl.classList.add("on"); setTimeout(() => { hitEl.hidden = true; }, 900);
     try { if(navigator.vibrate) navigator.vibrate(heavy ? [90, 40, 180] : 60); } catch(e){}
     try {
-      actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const t0 = actx.currentTime;
+      if(!actx){ actx = new (window.AudioContext || window.webkitAudioContext)(); off_.signal.addEventListener("abort", () => actx.close()); } const t0 = actx.currentTime;
       const n = actx.sampleRate * (heavy ? .6 : .3), buf = actx.createBuffer(1, n, actx.sampleRate), d = buf.getChannelData(0);
       for(let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, heavy ? 2.2 : 3);
       const src = actx.createBufferSource(); src.buffer = buf; const f = actx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = heavy ? 1400 : 2200;
@@ -1385,7 +1387,7 @@ export async function start(host, opts = {}){
   const drawVoice = () => { const m = voice.mode(); vb.setAttribute("aria-pressed", voice.on && m !== "none"); vb.title = m === "none" ? "Bu brauzerda o'zbekcha ovoz topilmadi. Microsoft Edge'da oching yoki ovoz fayllarini qo'shing." : voice.on ? "Ovoz yoqilgan" : "Ovoz o'chirilgan"; vb.classList.toggle("na", m === "none"); };
   voice.onChange(drawVoice); drawVoice();
   try { const vs = localStorage.getItem("kasb-hokim-voice"); if(vs === "0") voice.on = false; drawVoice(); } catch(e){}
-  function exit(){ if(dead) return; dead = true; save(); voice.stop(); O.dispose(); Hm.dispose(); W.dispose(); root.remove(); if(opts.onExit) opts.onExit(); }
+  function exit(){ if(dead) return; dead = true; off_.abort(); save(); voice.close(); O.dispose(); Hm.dispose(); W.dispose(); letGo(HKODAM.closePeople(), kitKept(), carsKept(), peopleKept(), malibuKept()); root.remove(); if(opts.onExit) opts.onExit(); }
 
   await setup();
   return { exit };

@@ -178,5 +178,7 @@ export function portraitOf(renderer, spec, size = 220) {
   o.remove(); for (const q of on) q.on = true; if (was) was.add(holder); else PR.sc.remove(holder); void size; return url;
 }
 export const peopleReady = () => !!PD;
+/** the game is closed: nobody of its scenes stays behind (they were looked through at every frame of the next game); the models themselves are kept for yop.js */
+export function closePeople() { for (const g of anchors) { const h = g.userData.hk; if (h.o) h.o.remove(); h.o = null; } anchors.clear(); if (holder.parent) holder.parent.remove(holder); holder.clear(); SYS = PR = cur = null; return [PD, MATS]; }
 void cur;
 if (typeof window !== "undefined") window.HkOdam = { anchors, get sys() { return SYS; }, lookOf };

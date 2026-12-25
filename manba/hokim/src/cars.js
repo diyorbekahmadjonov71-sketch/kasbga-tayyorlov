@@ -163,3 +163,4 @@ export function carMix(u, r){
     : [["gentra", .22], ["cobalt", .16], ["malibu", .14], ["tracker", .16], ["taxi", .12], ["matiz", .08], ["nexia", .08], ["damas", .04]];
   let a = 0; for(const [k, p] of T){ a += p; if(r < a) return k; } return T[0][0];
 }
+export const carsKept = () => [oneM, TP, taxiM, signM, made]; // yop.js

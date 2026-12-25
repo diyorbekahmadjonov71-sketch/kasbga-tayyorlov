@@ -115,7 +115,7 @@ const CSS = `
 `;
 
 /** the panel and its button in the top bar of the game root; lang() is the game's language index (0 uz, 1 ru, 2 en) */
-export function createMusic(root, { lang = () => 0, touch = false } = {}) {
+export function createMusic(root, { lang = () => 0, touch = false, signal } = {}) { // signal: aborted when the game is closed, the page's listeners go with it
   const t = (k) => T[k][lang()] || T[k][0];
   let saved = { recent: [], queue: [] }; try { saved = { ...saved, ...(JSON.parse(localStorage.getItem(KEY)) || {}) }; } catch (e) {}
   const okItem = (p) => p && ((p.v && VID.test(p.v)) || (p.list && ID.test(p.list)));
@@ -197,7 +197,7 @@ export function createMusic(root, { lang = () => 0, touch = false } = {}) {
     draw();
   }
   // a page whose rules forbid other sites' players (a Claude artifact): keep the link to YouTube instead of an empty box
-  document.addEventListener("securitypolicyviolation", (e) => { if (!/youtube/i.test(e.blockedURI || "") || blocked) return; blocked = true; if (!root.isConnected) return; if (yt) try { yt.destroy(); } catch (q) {} yt = null; pl.replaceChildren(); box.classList.remove("on"); blk.hidden = false; $(".mz-yr").hidden = !cur; if (!box.hidden) finding(true); });
+  document.addEventListener("securitypolicyviolation", (e) => { if (!/youtube/i.test(e.blockedURI || "") || blocked) return; blocked = true; if (!root.isConnected) return; if (yt) try { yt.destroy(); } catch (q) {} yt = null; pl.replaceChildren(); box.classList.remove("on"); blk.hidden = false; $(".mz-yr").hidden = !cur; if (!box.hidden) finding(true); }, { signal });
   // where the panel stands: on a phone held upright, under the app or radio panel and above the speed and the route hint; it can be dragged by its header
   let moved = false, drag = null;
   const tall = () => matchMedia("(max-width:900px),(pointer:coarse)").matches && !matchMedia("(max-height:500px) and (pointer:coarse),(max-height:500px) and (max-width:1000px)").matches;
@@ -208,7 +208,7 @@ export function createMusic(root, { lang = () => 0, touch = false } = {}) {
     if (top + h > limit) { top = Math.max(top0, limit - h); box.style.zIndex = "2"; } // no room: the app panel stays on top
     box.style.top = top + "px";
   }
-  new ResizeObserver(place).observe(box); window.addEventListener("resize", place); { const ph = root.querySelector(".tk-phone"); if (ph) new ResizeObserver(place).observe(ph); }
+  new ResizeObserver(place).observe(box); window.addEventListener("resize", place, { signal }); { const ph = root.querySelector(".tk-phone"); if (ph) new ResizeObserver(place).observe(ph); }
   const hd = $(".mz-h");
   hd.addEventListener("pointerdown", (e) => { if (e.target.closest("button") || dockR) return; const R = root.getBoundingClientRect(), b = box.getBoundingClientRect(); drag = { x: e.clientX - b.left, y: e.clientY - b.top, R }; box.classList.add("drag"); try { hd.setPointerCapture(e.pointerId); } catch (q) {} e.preventDefault(); });
   hd.addEventListener("pointermove", (e) => { if (!drag) return; const R = drag.R, w = box.offsetWidth, h = box.offsetHeight; moved = true; box.style.right = "auto"; box.style.bottom = "auto"; box.style.zIndex = "";
@@ -251,7 +251,7 @@ export function createMusic(root, { lang = () => 0, touch = false } = {}) {
     if (blocked) { const a = $(".mz-yq"); a.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(s); a.textContent = t("ytq").replace("{0}", s); a.dataset.q = s; $(".mz-yqr").hidden = false; return; }
     inp.blur(); search(s); });
   const onKey = (e) => { if (!root.isConnected) { window.removeEventListener("keydown", onKey); return; } if (e.code !== "KeyM" || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; const ov = root.querySelector(".hk-ov"), talk = root.querySelector(".yp-talk"); if ((ov && !ov.hidden) || (talk && !talk.hidden)) return; open(box.hidden); };
-  window.addEventListener("keydown", onKey);
+  window.addEventListener("keydown", onKey, { signal }); if (signal) signal.addEventListener("abort", () => { if (yt) try { yt.destroy(); } catch (q) {} yt = null; });
   labels();
   return { labels, open, stop, follow, search, get playing() { return !!cur; }, get blocked() { return blocked; }, get docked() { return !!dockR; } };
 }

@@ -352,3 +352,8 @@
   .hk .hk-btns{flex:none;width:auto!important;gap:3px}.hk .hk-btns .hk-b{min-height:34px;padding:3px 6px;font-size:11.5px}
 }
 @media (max-height:500px) and (min-width:560px) and (max-width:700px){.hk .hk-me{display:none}}
+@media (max-width:1279px) and (min-width:761px){ /* planshet va kichik oyna: ko'rsatkichlar bitta qatorda */
+  .hk .hk-ms{flex-wrap:nowrap;gap:4px;min-width:0}.hk .hk-m{min-width:0!important;flex:0 1 auto;padding:4px 6px}.hk .hk-m small{gap:5px;white-space:nowrap}
+  .hk:not(.tk) .hk-m .lg{display:none}.hk:not(.tk) .hk-m .sh{display:inline}
+  .hk:not(.cg) .hk-me>div{display:none}
+}

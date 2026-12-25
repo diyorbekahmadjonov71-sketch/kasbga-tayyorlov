@@ -145,3 +145,4 @@ export function createMalibu(renderer, { plate = "10 A 001 BA", color = "#0a0c0f
   g.userData.wheels = wheels; g.userData.tailM = tailM; g.userData.R = R;
   return g;
 }
+export const malibuKept = () => [ENV]; // yop.js
