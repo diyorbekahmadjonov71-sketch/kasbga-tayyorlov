@@ -454,7 +454,8 @@ export function createOffice(W, opts = {}){
   // ---------- phone ----------
   let ringing = false, onPhone = false;
   function ring(on){ ringing = !!on; if(!on) handset.position.set(0, .085, -.055); }
-  function phonePose(on){ onPhone = !!on; handset.visible = !on; const h = actors.hokim; if(h) h.p.userData.anim = on ? "phone" : "idle"; }
+  /** a video call: he sits and looks at the screen on the wall, the handset stays where it is */
+  function phonePose(on){ onPhone = !!on; const h = actors.hokim; if(h) h.p.userData.anim = "idle"; }
 
   // ---------- camera shots ----------
   let shotCur = { pos: v3(0, 3.1, 6.6), tgt: v3(0, .95, -.3) }, shotFrom = null, shotT = 1, shotDur = 1;
@@ -470,11 +471,10 @@ export function createOffice(W, opts = {}){
     }
     if(kind === "tv"){
       const tv = v3(2.35, 1.82, -3.3);
-      if(portrait){ const need = Math.max(.7 / tn, 1.12 / (tn * aspect)); return { pos: tv.clone().add(v3(-.25, -.05, need)), tgt: tv, fov }; }
-      const hp = headPos("hokim", v3()) || v3(0, 1.25, -2.02);
-      const tgt = hp.clone().lerp(tv, .5); tgt.y = 1.32;
-      const need = Math.max(1.15 / tn, 2.0 / (tn * aspect));
-      return { pos: tgt.clone().addScaledVector(v3(.12, .3, 1).normalize(), need), tgt, fov };
+      if(portrait){ const need = Math.max(.7 / tn, 1.2 / (tn * aspect)); return { pos: tv.clone().add(v3(-.2, -.05, need)), tgt: tv, fov }; }
+      // he sits on the left, the screen hangs on the right, the caller's words fit above the screen: the bars and the bubble take a part of the picture, so the camera steps back for them
+      const z = (vh + Math.abs(bottomInset - topInset)) / Math.max(1, vh), tgt = v3(1.45, 1.5, -2.75), need = Math.min(6.6, Math.max(1.34 * z / tn, 2.45 * z / (tn * aspect)));
+      return { pos: tgt.clone().addScaledVector(v3(-.06, .1, 1).normalize(), need), tgt, fov };
     }
     if(kind === "who" && arg){
       if(arg === "tv") return computeShot("tv");

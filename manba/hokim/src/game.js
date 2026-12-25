@@ -464,6 +464,7 @@ export async function start(host, opts = {}){
     if(kind === "uy"){
       await setMode("home"); setupHomeCast(); Hm.shot("wide", null, .01); curDoc = null;
     } else if(field){
+      if(mode === "field") W.clearStage(); // two scenes outside, one after the other: the people of the first one have left
       await setMode("field", loc0 === "qabul" ? "hokimiyat" : loc0);
       W.stageActor("hokim", meSpec());
       if(lines.some(l => l.tags.who === "nodira")) W.stageActor("nodira", CHARS.nodira.spec);

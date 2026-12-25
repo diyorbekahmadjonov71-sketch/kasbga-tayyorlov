@@ -51,6 +51,15 @@ def tidy(im, d, W, H, seed, man):
     if not man: return d
     low = np.clip((y - .50) / .05, 0, 1); wide = cv2.GaussianBlur(d, (0, 0), 3.2); beard = np.clip((1 - lum(wide) / max(lum(dm), .01)) / .35, 0, 1) * low; r = np.random.default_rng(seed); q = cv2.GaussianBlur(r.normal(size=(H, W)).astype(np.float32), (0, 0), sigmaX=.65, sigmaY=1.5); q /= q.std(); lips = np.clip((im[..., 0] / (im[..., 1] + .01) / (skin[0] / (skin[1] + .01)) - 1.12) / .15, 0, 1) * low; beard *= 1 - cv2.GaussianBlur(lips.astype(np.float32), (0, 0), 1.2)
     d = d * (1 - (low * .8 * beard)[..., None]) + wide * (low * .8 * beard)[..., None]; return d * np.clip(1 + q * .30 * beard, .45, 1.6)[..., None]
+def heights():
+    """how tall every model is in the game's own files (some were made taller or shorter than the light copy the faces are measured on)"""
+    import zlib, struct; H = {}
+    for f in glob.glob(AS + "*/*.bin"):
+        try: raw = zlib.decompress(open(f, "rb").read()); h = json.loads(raw[4:4 + struct.unpack("<I", raw[:4])[0]])
+        except Exception: continue
+        for m in (h.get("men", []) if isinstance(h, dict) else []): H[m["name"]] = m["h"]
+    return H
+TALL = heights()
 DONE = {}
 def one(n):
     if n in DONE: return DONE[n]
@@ -65,5 +74,5 @@ for n in sorted(TEX):
     if only and n not in only: continue
     b = LIKE.get(n, n)
     if b not in TOP or not os.path.exists(OLD + b + ".png") or light(b) is None: print("yo'q", n); continue
-    bx, W, H, out, uv, ok = one(n); f = AS + f"yuz/{n}.webp"; o = (np.clip(srgb(np.clip(out, 0, 1)), 0, 1) * 255 + .5).astype(np.uint8); from PIL import Image; Image.fromarray(o).save(f, quality=int(os.environ.get("SIFAT", "80")), method=6); BOX[n] = [round(float(v), 4) for v in bx]; tot += os.path.getsize(f); print(n, W, H, os.path.getsize(f))
+    bx, W, H, out, uv, ok = one(n); f = AS + f"yuz/{n}.webp"; o = (np.clip(srgb(np.clip(out, 0, 1)), 0, 1) * 255 + .5).astype(np.uint8); from PIL import Image; Image.fromarray(o).save(f, quality=int(os.environ.get("SIFAT", "80")), method=6); k = TALL[b] / float(light(b)[0][:, 1].max()); BOX[n] = [round(float(v) * k, 4) for v in bx]; tot += os.path.getsize(f); print(n, W, H, os.path.getsize(f))
 json.dump(BOX, open(J, "w"), indent=0, sort_keys=True); print("jami", tot)

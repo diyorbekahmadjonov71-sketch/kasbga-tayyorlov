@@ -20,54 +20,54 @@ const CUS = (seed, female, rank, extra = {}) => P({ seed, female, age: "adult", 
 export const CHARS = {
   // family
   malika: { n: "Malika", r: "Turmush o'rtog'ingiz, boshlang'ich sinf o'qituvchisi", spec: P({ seed: 61, female: true, age: "adult", shirt: "#2e7d8a", dress: "modern", hair: "#3b2414", scarf: null }) },
-  akmal: { n: "Akmal", r: "Turmush o'rtog'ingiz, muhandis", spec: P({ seed: 62, female: false, age: "adult", shirt: "#3d5a80", hair: "#1d1612", hat: "none" }) },
+  akmal: { n: "Akmal", r: "Turmush o'rtog'ingiz, muhandis", spec: P({ yosh: 36, seed: 62, female: false, age: "adult", shirt: "#3d5a80", hair: "#1d1612", hat: "none" }) },
   sabina: { n: "Sabina", r: "Qizingiz, 4-sinf", spec: P({ seed: 63, female: true, age: "young", h: .78, shirt: "#e2662f", dress: "atlas", pat: 1, hair: "#4a2e1a", scarf: null }) },
   doniyor: { n: "Doniyor", r: "O'g'lingiz, 6 yosh", spec: P({ seed: 64, female: false, age: "child", shirt: "#3f8f6b", hair: "#2b211b", hat: "none" }) },
   ona: { n: "Onangiz", r: "Samarqandda yashaydi", spec: P({ seed: 65, female: true, age: "old", dress: "atlas", shirt: "#5a2a7a", scarf: "#f2efe6" }) },
-  jahongir: { n: "Kursdoshingiz", r: "Boshqa postda xizmat qiladi", spec: OFF(66, false, 2) },
+  jahongir: { n: "Kursdoshingiz", r: "Boshqa postda xizmat qiladi", spec: OFF(66, false, 2, { yuz: "yigit" }) },
   // Termiz, «Ayritom»
-  rahimov: { n: "Post boshlig'i", r: "Podpolkovnik", spec: OFF(101, false, 4, { moustache: true }) },
-  shuhrat: { n: "Ustoz inspektor", r: "Katta praporshchik, 22 yillik tajriba", spec: OFF(102, false, 3, { age: "old", hair: "#9a9a9a", moustache: true }) },
-  gulnora: { n: "Bojxona inspektori", r: "Davlat bojxona xizmati", spec: CUS(103, true, 2) },
-  sardor: { n: "Kinolog", r: "Xizmat iti Bars bilan", spec: OFF(104, false, 1) },
+  rahimov: { n: "Post boshlig'i", r: "Podpolkovnik", spec: OFF(101, false, 4, { yuz: "biz", moustache: true }) },
+  shuhrat: { n: "Ustoz inspektor", r: "Katta praporshchik, 22 yillik tajriba", spec: OFF(102, false, 3, { yuz: "ota", age: "old", hair: "#9a9a9a", moustache: true }) },
+  gulnora: { n: "Bojxona inspektori", r: "Davlat bojxona xizmati", spec: CUS(103, true, 2, { yuz: "ayol" }) },
+  sardor: { n: "Kinolog", r: "Xizmat iti Bars bilan", spec: OFF(104, false, 1, { yuz: "yigit" }) },
   // Andijon, «Do'stlik»
-  yoldoshev: { n: "Smena boshlig'i", r: "Mayor", spec: OFF(201, false, 4) },
-  nilufar: { n: "Hamkasb inspektor", r: "Leytenant", spec: OFF(202, true, 1) },
+  yoldoshev: { n: "Smena boshlig'i", r: "Mayor", spec: OFF(201, false, 4, { yuz: "man" }) },
+  nilufar: { n: "Hamkasb inspektor", r: "Leytenant", spec: OFF(202, true, 1, { yuz: "qiz" }) },
   rahmon: { n: "Mahalla raisi", r: "Chegaraoldi mahalla", spec: P({ seed: 203, female: false, age: "old", dress: "chopon", hat: "doppi", beard: true }) },
   // Qoraqalpog'iston, «Dovut-ota»
-  abdullayev: { n: "Post boshlig'i", r: "Podpolkovnik", spec: OFF(301, false, 4, { moustache: true }) },
-  ernazar: { n: "Hamkasb inspektor", r: "Katta leytenant", spec: OFF(302, false, 2) },
-  saparbay: { n: "Saparbay aka", r: "Yuk mashinasi haydovchisi", spec: P({ seed: 303, female: false, age: "adult", shirt: "#5a4a3a", hat: "cap", moustache: true }) },
+  abdullayev: { n: "Post boshlig'i", r: "Podpolkovnik", spec: OFF(301, false, 4, { yuz: "ota", moustache: true }) },
+  ernazar: { n: "Hamkasb inspektor", r: "Katta leytenant", spec: OFF(302, false, 2, { yuz: "man" }) },
+  saparbay: { n: "Saparbay aka", r: "Yuk mashinasi haydovchisi", spec: P({ yosh: 44, seed: 303, female: false, age: "adult", shirt: "#5a4a3a", hat: "cap", moustache: true }) },
   // Toshkent viloyati, «G'ishtko'prik»
-  saidov: { n: "Post boshlig'i", r: "Polkovnik", spec: OFF(401, false, 4, { glasses: true }) },
-  kamola: { n: "Axborot tizimlari mas'uli", r: "Kapitan", spec: OFF(402, true, 3) },
+  saidov: { n: "Post boshlig'i", r: "Polkovnik", spec: OFF(401, false, 4, { yuz: "biz", glasses: true }) },
+  kamola: { n: "Axborot tizimlari mas'uli", r: "Kapitan", spec: OFF(402, true, 3, { yuz: "ayol" }) },
   // Toshkent aeroporti
-  karimov: { n: "Smena boshlig'i", r: "Podpolkovnik", spec: OFF(501, false, 4) },
-  zarina: { n: "Yosh inspektor", r: "Leytenant, birinchi yil", spec: OFF(502, true, 1) },
+  karimov: { n: "Smena boshlig'i", r: "Podpolkovnik", spec: OFF(501, false, 4, { yuz: "biz" }) },
+  zarina: { n: "Yosh inspektor", r: "Leytenant, birinchi yil", spec: OFF(502, true, 1, { yuz: "qiz" }) },
   // travellers in the story scenes
   mursal: { n: "Mursal", r: "Afg'onistonlik talaba qiz", spec: P({ seed: 601, female: true, age: "young", dress: "modern", shirt: "#2a3a6a", scarf: "#1a1a2a" }) },
   abdulvahob: { n: "Hoji Abdulvahob", r: "Mozori Sharifdan kelgan tadbirkor", spec: P({ seed: 602, female: false, age: "old", dress: "chopon", beard: true, hat: "none", bag: "case" }) },
-  haydovchi_bmt: { n: "Rustam aka", r: "Gumanitar yuk karvoni haydovchisi", spec: P({ seed: 603, female: false, age: "adult", shirt: "#2e5a8a", hat: "cap" }) },
-  mamarasul: { n: "Mamarasul aka", r: "Yuk mashinasi haydovchisi, Termiz", spec: P({ seed: 604, female: false, age: "adult", shirt: "#6a5a3a", moustache: true, hat: "doppi" }) },
-  qochqin: { n: "Nasir", r: "Afg'onistonlik ota", spec: P({ seed: 605, female: false, age: "adult", dress: "chopon", beard: true, hat: "none" }) },
-  bobo: { n: "Ismoil bobo", r: "Termizlik qariya", spec: P({ seed: 606, female: false, age: "old", dress: "chopon", hat: "doppi", beard: true }) },
+  haydovchi_bmt: { n: "Rustam aka", r: "Gumanitar yuk karvoni haydovchisi", spec: P({ yosh: 41, seed: 603, female: false, age: "adult", shirt: "#2e5a8a", hat: "cap" }) },
+  mamarasul: { n: "Mamarasul aka", r: "Yuk mashinasi haydovchisi, Termiz", spec: P({ yosh: 46, seed: 604, female: false, age: "adult", shirt: "#6a5a3a", moustache: true, hat: "doppi" }) },
+  qochqin: { n: "Nasir", r: "Afg'onistonlik ota", spec: P({ yosh: 34, seed: 605, female: false, age: "adult", dress: "chopon", beard: true, hat: "none" }) },
+  bobo: { n: "Ismoil bobo", r: "Termizlik qariya", spec: P({ yosh: 76, uz: true, seed: 606, female: false, age: "old", dress: "chopon", hat: "doppi", beard: true }) },
   mokki: { n: "Hafiza opa", r: "Chegara savdogari, kuniga to'rt marta o'tadi", spec: P({ seed: 701, female: true, age: "adult", dress: "atlas", shirt: "#8a2a4a", bag: "bag" }) },
   kenje: { n: "Kenje ota", r: "O'shlik qariya, to'yga ketyapti", spec: P({ seed: 702, female: false, age: "old", hat: "cap", beard: true, shirt: "#e8e2d4" }) },
   buvi: { n: "Saodat buvi", r: "Nevarasini O'shga olib ketyapti", spec: P({ seed: 703, female: true, age: "old", dress: "atlas", shirt: "#3a5a7a", scarf: "#f2efe6" }) },
   nevara: { n: "Jamshid", r: "Saodat buvining nevarasi, 9 yosh", spec: P({ seed: 704, female: false, age: "child", shirt: "#c0392b", hat: "none" }) },
   qirgiz_ofitser: { n: "Qirg'iz chegarachisi", r: "Qo'shni davlat chegara xizmati", spec: OFF(705, false, 2, { uniform: "#5a6a3a" }) },
-  kuyov_dost: { n: "Sherzod", r: "To'y karvonidagi yigit", spec: P({ seed: 706, female: false, age: "young", shirt: "#f2efe6", hat: "doppi" }) },
-  migrant_ota: { n: "Olimjon", r: "Rossiyaga ishga ketayotgan migrant", spec: P({ seed: 801, female: false, age: "adult", shirt: "#4a5a6a", hat: "cap", bag: "bag" }) },
+  kuyov_dost: { n: "Sherzod", r: "To'y karvonidagi yigit", spec: P({ yosh: 25, seed: 706, female: false, age: "young", shirt: "#f2efe6", hat: "doppi" }) },
+  migrant_ota: { n: "Olimjon", r: "Rossiyaga ishga ketayotgan migrant", spec: P({ yosh: 42, seed: 801, female: false, age: "adult", shirt: "#4a5a6a", hat: "cap", bag: "bag" }) },
   agent_ayol: { n: "Dilorom", r: "«Ish topib beruvchi» ayol", spec: P({ seed: 802, female: true, age: "adult", dress: "modern", shirt: "#7a2a5a", scarf: null, glasses: true }) },
   qiz_yosh: { n: "Gulasal", r: "19 yoshli qiz, «ishga» ketyapti", spec: P({ seed: 803, female: true, age: "young", dress: "modern", shirt: "#c98aa0", scarf: null, bag: "case" }) },
-  dori_haydovchi: { n: "Farrux", r: "Furgon haydovchisi", spec: P({ seed: 804, female: false, age: "adult", shirt: "#3a4a3a", hat: "cap" }) },
+  dori_haydovchi: { n: "Farrux", r: "Furgon haydovchisi", spec: P({ yosh: 38, seed: 804, female: false, age: "adult", shirt: "#3a4a3a", hat: "cap" }) },
   qozoq_ofitser: { n: "Qozoq chegarachisi", r: "Qo'shni davlat chegara xizmati, kapitan", spec: OFF(805, false, 3, { uniform: "#3a4a5a" }) },
   botir_toga: { n: "Botir tog'a", r: "Qarindoshingiz, tadbirkor", spec: P({ seed: 901, female: false, age: "adult", suit: true, tie: "#5a1d2b", moustache: true }) },
-  bloger: { n: "Sanjar", r: "Bloger, telefon bilan suratga olyapti", spec: P({ seed: 902, female: false, age: "young", dress: "modern", shirt: "#1a1a1a", hat: "cap" }) },
-  pul_yigit: { n: "Rinat", r: "Yo'lovchi, piyoda o'tyapti", spec: P({ seed: 903, female: false, age: "adult", shirt: "#5a3a2a", hat: "none" }) },
-  vip_ogil: { n: "Temur", r: "Yuqori lavozimli amaldorning o'g'li", spec: P({ seed: 1001, female: false, age: "young", suit: true, tie: "#1a1a1a", glasses: true, bag: "case" }) },
-  britan: { n: "«Jon Smit»", r: "Londonga uchayotgan yo'lovchi", spec: P({ seed: 1002, female: false, age: "adult", shirt: "#2a2a3a", beard: true, hat: "none", bag: "case" }) },
-  deport: { n: "Sardorbek", r: "Rossiyadan deportatsiya qilingan yigit", spec: P({ seed: 1003, female: false, age: "young", shirt: "#3a3a3a", hat: "none" }) },
+  bloger: { n: "Sanjar", r: "Bloger, telefon bilan suratga olyapti", spec: P({ yosh: 27, seed: 902, female: false, age: "young", dress: "modern", shirt: "#1a1a1a", hat: "cap" }) },
+  pul_yigit: { n: "Rinat", r: "Yo'lovchi, piyoda o'tyapti", spec: P({ yosh: 30, seed: 903, female: false, age: "adult", shirt: "#5a3a2a", hat: "none" }) },
+  vip_ogil: { n: "Temur", r: "Yuqori lavozimli amaldorning o'g'li", spec: P({ yosh: 24, seed: 1001, female: false, age: "young", suit: true, tie: "#1a1a1a", glasses: true, bag: "case" }) },
+  britan: { n: "«Jon Smit»", r: "Londonga uchayotgan yo'lovchi", spec: P({ yosh: 33, seed: 1002, female: false, age: "adult", shirt: "#2a2a3a", beard: true, hat: "none", bag: "case" }) },
+  deport: { n: "Sardorbek", r: "Rossiyadan deportatsiya qilingan yigit", spec: P({ yosh: 26, seed: 1003, female: false, age: "young", shirt: "#3a3a3a", hat: "none" }) },
   ichki: { n: "Ichki xavfsizlik inspektori", r: "Xizmat tekshiruvi", spec: P({ seed: 1004, female: false, age: "adult", suit: true, tie: "#1d3a6b" }) }
 };
 export const STAFF = new Set(["rahimov", "shuhrat", "gulnora", "sardor", "yoldoshev", "nilufar", "abdullayev", "ernazar", "saidov", "kamola", "karimov", "zarina", "jahongir", "qirgiz_ofitser", "qozoq_ofitser", "ichki"]);
@@ -393,7 +393,7 @@ export function makeTraveler(site, lane, date, r, opts = {}){
   if(female && (cit === "UZ" || cit === "KZ" || cit === "KG" || cit === "TJ" || cit === "RU") && /ov$|ev$|in$/.test(sur)) sur += "a";
   const birth = new Date(date.getFullYear() - ageY, Math.floor(r() * 12), 1 + Math.floor(r() * 27));
   const seed = 5000 + Math.floor(r() * 90000);
-  const spec = { seed, ...(SPECS[cit] || SPECS.def)(r, female, age), bag: r() < .55 ? (r() < .5 ? "case" : "bag") : null };
+  const spec = { seed, yosh: ageY, uz: /^(UZ|KG|KZ|TJ|TM)$/.test(cit), ...(SPECS[cit] || SPECS.def)(r, female, age), bag: r() < .55 ? (r() < .5 ? "case" : "bag") : null };
   const issued = addDays(date, -Math.floor(200 + r() * 2800));
   const exp = issue === "expired" ? addDays(date, -Math.floor(3 + r() * 90)) : addDays(date, Math.floor(90 + r() * 3000));
   const docNo = (uz ? pick(r, ["FA", "FB", "AD", "AC"]) : cit === "AF" ? "P0" : cit) + String(1000000 + Math.floor(r() * 8999999));

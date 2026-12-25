@@ -10,29 +10,30 @@ import { ROADS, BRIDGES, MAHALLAS, HOUSES, KILN, MY_HOUSE, DOM, homeSite, CAR_LA
 
 const PS = .17; // person scale (slightly exaggerated so people read at district zoom)
 
+// ss: [x, z, angle]: where the speakers of a scene stand and the side the camera looks from (measured with rays: nobody stands on the road or in a wall, no wall in front of the camera)
 export const LOCS = {
-  tuman:      { p: [0, 0, 0],      d: 34, h: .78, a: .55, name: "Bog'iston tumani" },
-  hokimiyat:  { p: [0, .4, -3.2],  d: 6.2, h: .42, a: .18, name: "Tuman hokimligi", st: [.3, -2.3] },
-  qabul:      { p: [.35, .28, -2.2], d: 2.7, h: .26, a: .42, name: "Qabul kuni" },
-  maktab:     { p: [-3.5, .4, 3.6], d: 7, h: .5, a: .5, name: "14-maktab" },
-  bogcha:     { p: [9.5, .3, 4.4], d: 6.5, h: .5, a: .4, name: "Bog'cha uchun yer" },
-  park:       { p: [10.5, .3, -5.6], d: 8, h: .55, a: .3, name: "Istiqlol bog'i" },
-  bozor:      { p: [-3.8, .3, -6.2], d: 6.5, h: .5, a: -.3, name: "Markaziy bozor" },
-  poliklinika:{ p: [3.2, .4, 2.6], d: 5.5, h: .45, a: .5, name: "Tuman poliklinikasi" },
-  navbahor:   { p: [-13, .2, 6.3], d: 9, h: .55, a: .2, name: "Navbahor mahallasi", st: [-12.6, 4.2] },
-  shorkol:    { p: [15, .2, 6.4], d: 9, h: .55, a: .45, name: "Sho'rko'l mahallasi", st: [15.6, 6.4] },
-  oqsoy:      { p: [18.5, .2, -6.5], d: 9, h: .5, a: .8, name: "Oqsoy mahallasi va daryo bo'yi", st: [17.6, -6.2] },
+  tuman:      { p: [0, 0, 0],      d: 34, h: .78, a: .55, name: "Bog'iston tumani", ss: [0.86, 2.79, 0.55] },
+  hokimiyat:  { p: [0, .4, -3.2],  d: 6.2, h: .42, a: .18, name: "Tuman hokimligi", st: [.3, -2.3], ss: [-0.9, -1.3, -0.17] },
+  qabul:      { p: [.35, .28, -2.2], d: 2.7, h: .26, a: .42, name: "Qabul kuni", ss: [-0.84, -1.23, -0.1] },
+  maktab:     { p: [-3.5, .4, 3.6], d: 7, h: .5, a: .5, name: "14-maktab", ss: [-2.24, 5.9, -0.02] },
+  bogcha:     { p: [9.5, .3, 4.4], d: 6.5, h: .5, a: .4, name: "Bog'cha uchun yer", ss: [10.87, 5.29, 0.57] },
+  park:       { p: [10.5, .3, -5.6], d: 8, h: .55, a: .3, name: "Istiqlol bog'i", ss: [10.93, -2.73, 0.13] },
+  bozor:      { p: [-3.8, .3, -6.2], d: 6.5, h: .5, a: -.3, name: "Markaziy bozor", ss: [-4.34, -4.02, -0.47] },
+  poliklinika:{ p: [3.2, .4, 2.6], d: 5.5, h: .45, a: .5, name: "Tuman poliklinikasi", ss: [4.67, 4.16, 1.37] },
+  navbahor:   { p: [-13, .2, 6.3], d: 9, h: .55, a: .2, name: "Navbahor mahallasi", st: [-12.6, 4.2], ss: [-12.6, 3.6, 0.03] },
+  shorkol:    { p: [15, .2, 6.4], d: 9, h: .55, a: .45, name: "Sho'rko'l mahallasi", st: [15.6, 6.4], ss: [16, 7.4, 0.45] },
+  oqsoy:      { p: [18.5, .2, -6.5], d: 9, h: .5, a: .8, name: "Oqsoy mahallasi va daryo bo'yi", st: [17.6, -6.2], ss: [17.8, -7, 0.8] },
   dala:       { p: [-6, .1, -19], d: 14, h: .6, a: .2, name: "Fermer dalalari va kanal", st: [-6, -16.4] },
-  zavod:      { p: [-27.5, .3, 30.6], d: 8, h: .5, a: .1, name: "G'isht zavodi", st: [-27.5, 28.2] },
-  sanoat:     { p: [-12, .3, -7], d: 8, h: .5, a: -.2, name: "Sanoat zonasi", st: [-12.6, -4] },
-  uy:         { p: [-10.5, .2, 9.85], d: 3.6, h: .32, a: Math.PI + .3, name: "Uyingiz", st: [-10.5, 8.4] },
-  yol:        { p: [12, .1, 0], d: 9, h: .5, a: .6, name: "Sharqiy yo'l", st: [14.5, 0] },
-  yangi_bozor:{ p: [-16, .3, -2.3], d: 7, h: .45, a: .35, name: "Yangi dehqon bozori", st: [-16.4, -1.2] },
+  zavod:      { p: [-27.5, .3, 30.6], d: 8, h: .5, a: .1, name: "G'isht zavodi", st: [-27.5, 28.2], ss: [-27.5, 27.4, 0.1] },
+  sanoat:     { p: [-12, .3, -7], d: 8, h: .5, a: -.2, name: "Sanoat zonasi", st: [-12.6, -4], ss: [-12.6, -3.4, -0.03] },
+  uy:         { p: [-10.5, .2, 9.85], d: 3.6, h: .32, a: Math.PI + .3, name: "Uyingiz", st: [-10.5, 8.4], ss: [3.3, 13.2, 3.09] },
+  yol:        { p: [12, .1, 0], d: 9, h: .5, a: .6, name: "Sharqiy yo'l", st: [14.5, 0], ss: [12.9, -1.4, 0.43] },
+  yangi_bozor:{ p: [-16, .3, -2.3], d: 7, h: .45, a: .35, name: "Yangi dehqon bozori", st: [-16.4, -1.2], ss: [-16.4, -1.2, 0.18] },
   shifoxona:  { p: [-17, .4, -10.8], d: 7, h: .45, a: -1.25, name: "Tuman ko'p tarmoqli shifoxonasi", st: [-18.7, -10.4] },
-  archa:      { p: [-.8, .7, -2.6], d: 5.6, h: .38, a: .3, name: "Bosh archa, hokimlik maydoni", st: [-.2, -1.85] },
+  archa:      { p: [-.8, .7, -2.6], d: 5.6, h: .38, a: .3, name: "Bosh archa, hokimlik maydoni", st: [-.2, -1.85], ss: [-1.2, -1.45, 0.13] },
   lunapark:   { p: [4.6, .5, -17.6], d: 8.5, h: .45, a: -1.25, name: "Lunapark", st: [1.9, -17.2] },
   oybarchin:  { p: [-3.6, .4, -15.85], d: 6.5, h: .4, a: 1.3, name: "«Oybarchin» muz saroyi", st: [-1.7, -15.4] },
-  minora:     { p: [10.4, 4.2, -10.9], d: 15, h: .22, a: .55, name: "Bog'iston teleminorasi" }
+  minora:     { p: [10.4, 4.2, -10.9], d: 15, h: .22, a: .55, name: "Bog'iston teleminorasi", ss: [12.46, -8.71, 0.9] }
 };
 
 export async function createWorld(canvas, opts = {}){
@@ -785,8 +786,7 @@ export async function createWorld(canvas, opts = {}){
     clearCrowd(id);
     const L = LOCS[locKey] || LOCS.hokimiyat; const g = new THREE.Group(); dyn.add(g);
     const base = new THREE.Vector3(...L.p); base.y = 0;
-    const camDir = new THREE.Vector3(Math.sin(L.a), 0, Math.cos(L.a));
-    const center = L.st ? new THREE.Vector3(L.st[0] - camDir.x * .7, 0, L.st[1] - camDir.z * .7) : base.clone().addScaledVector(camDir, Math.min(2.0, L.d * .26));
+    const { dir: camDir, center } = spot(L); center.addScaledVector(camDir, -.75);
     const rr = rng(id.length * 31 + n);
     const people = [];
     for(let i = 0; i < n; i++){
@@ -794,7 +794,7 @@ export async function createWorld(canvas, opts = {}){
       p.scale.setScalar(PS);
       const a = rr() * Math.PI * 2, r = Math.sqrt(rr()) * spread * .5;
       p.position.set(center.x + Math.cos(a) * r, 0, center.z + Math.sin(a) * r);
-      p.lookAt(base.x, 0, base.z); p.rotation.x = 0; p.rotation.z = 0;
+      p.rotation.set(0, Math.atan2(base.x - p.position.x, base.z - p.position.z), 0);
       p.userData.baseRy = p.rotation.y; p.userData.baseY = 0;
       p.userData.anim = mood === "angry" ? "angry" : mood === "happy" ? "happy" : "idle";
       if(sign && i % 3 === 0) addSign(p, sign, mood === "happy" ? "#1b7f4c" : "#c0392b");
@@ -1046,7 +1046,7 @@ export async function createWorld(canvas, opts = {}){
   const TOD = {
     day: { sky: "#a9d6ea", sun: 2.4, sunC: "#fff4e0", hemi: 1.25, win: 0, exp: 1.05 },
     eve: { sky: "#f0b386", sun: 1.5, sunC: "#ffb37a", hemi: .9, win: .9, exp: 1.0 },
-    night: { sky: "#1a2540", sun: .35, sunC: "#9fb4ff", hemi: .35, win: 1.6, exp: 1.15 }
+    night: { sky: "#1a2540", sun: .72, sunC: "#aebfff", hemi: .72, win: 1.6, exp: 1.15 }
   };
   let tod = "day"; const blackout = {};
   function setTime(k){ tod = TOD[k] ? k : "day"; applyLight(); }
@@ -1092,30 +1092,34 @@ export async function createWorld(canvas, opts = {}){
 
   // ---------- field stage: speakers standing at a location ----------
   const stageG = new THREE.Group(); dyn.add(stageG); const actors = {}; let stageAt = null;
+  const spot = L => { const a = L.ss ? L.ss[2] : L.a, dir = new THREE.Vector3(Math.sin(a), 0, Math.cos(a)); return { dir, center: L.ss ? new THREE.Vector3(L.ss[0], 0, L.ss[1]) : L.st ? new THREE.Vector3(L.st[0], 0, L.st[1]) : new THREE.Vector3(L.p[0], 0, L.p[2]).addScaledVector(dir, Math.min(2.0, L.d * .26) + .8) }; };
   function stage(key, close = true){
     const L = LOCS[key] || LOCS.hokimiyat;
     const base = new THREE.Vector3(...L.p); base.y = 0;
-    const dir = new THREE.Vector3(Math.sin(L.a), 0, Math.cos(L.a));
-    const center = L.st ? new THREE.Vector3(L.st[0], 0, L.st[1]) : base.clone().addScaledVector(dir, Math.min(2.0, L.d * .26) + .8);
+    const { dir, center } = spot(L);
     const side = new THREE.Vector3(dir.z, 0, -dir.x);
     stageAt = { key, center, dir, side }; layout();
     if(close){
-      const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
-      const tgt = center.clone(); tgt.y = .26;
-      const D = aspect < 1 ? 2.6 : 1.75, h = .3;
-      const pos = tgt.clone().addScaledVector(dir, Math.cos(h) * D); pos.y += Math.sin(h) * D;
-      fly = { t0: performance.now(), dur: 1300, fromT: controls.target.clone(), fromP: camera.position.clone(), toT: tgt, toP: pos };
+      stageAt.close = true; stageAt.n = 0; frameStage(1300);
       tag.textContent = L.name; tagPos = new THREE.Vector3(base.x, (L.p[1] || 0) + 1.0, base.z); tag.hidden = false;
     }
   }
+  // everybody who speaks is in the picture; the fewer they are, the nearer the camera comes
+  function frameStage(dur){
+    const { center, dir } = stageAt, n = Math.max(2, stageAt.n || Object.keys(actors).length), asp = canvas.clientWidth / Math.max(1, canvas.clientHeight);
+    const wide = (n - 1) / 2 * (asp < 1 ? .3 : .34) + .23, D = Math.min(asp < 1 ? 4.2 : 1.9, Math.max(asp < 1 ? 2.3 : 1.5, wide / (Math.tan(camera.fov * Math.PI / 360) * asp))), h = .3;
+    if(stageAt.D && Math.abs(stageAt.D - D) < .06) return; stageAt.D = D;
+    const tgt = center.clone(); tgt.y = .26; const pos = tgt.clone().addScaledVector(dir, Math.cos(h) * D); pos.y += Math.sin(h) * D;
+    fly = { t0: performance.now(), dur, fromT: controls.target.clone(), fromP: camera.position.clone(), toT: tgt, toP: pos };
+  }
   function layout(){
-    if(!stageAt) return; const ids = Object.keys(actors); const n = ids.length;
+    if(!stageAt) return; const ids = Object.keys(actors); const n = ids.length, gap = camera.aspect < 1 ? .3 : .34;
     ids.forEach((id, i) => {
-      const p = actors[id]; const off = (i - (n - 1) / 2) * .34;
+      const p = actors[id]; const off = (i - (n - 1) / 2) * gap;
       p.position.copy(stageAt.center).addScaledVector(stageAt.side, off); p.position.y = 0;
-      const look = p.position.clone().addScaledVector(stageAt.dir, 3); p.lookAt(look.x, 0, look.z); p.rotation.x = 0; p.rotation.z = 0;
-      p.rotation.y -= off * 1.1;
+      p.rotation.set(0, Math.atan2(stageAt.dir.x, stageAt.dir.z) - off * 1.1, 0);
     });
+    if(stageAt.close && n && n !== stageAt.n){ stageAt.n = n; frameStage(1000); }
   }
   function stageActor(id, spec, mood = "calm"){
     let p = actors[id];
@@ -1864,7 +1868,7 @@ export async function createWorld(canvas, opts = {}){
     portrait, resize, locs: LOCS,
     setInset: px => { inset = px; },
     // the hokim's home in the town (flat in the block, or the house in Navbahor) for scenes at home
-    setHome: k => { const h = homeSite(k === "hovli" ? "hovli" : "kv"); LOCS.uy.p = k === "hovli" ? [MY_HOUSE.x, .2, MY_HOUSE.z] : [DOM.x, .4, DOM.z]; LOCS.uy.st = [h.x, k === "hovli" ? 8.4 : 12.6]; LOCS.uy.name = k === "hovli" ? "Uyingiz (hovli)" : "Uyingiz (kvartira)"; },
+    setHome: k => { const h = homeSite(k === "hovli" ? "hovli" : "kv"); LOCS.uy.p = k === "hovli" ? [MY_HOUSE.x, .2, MY_HOUSE.z] : [DOM.x, .4, DOM.z]; LOCS.uy.st = [h.x, k === "hovli" ? 8.4 : 12.6]; LOCS.uy.ss = k === "hovli" ? [-11.9, 9, 3.14] : [3.3, 13.2, 3.09]; LOCS.uy.name = k === "hovli" ? "Uyingiz (hovli)" : "Uyingiz (kvartira)"; },
     setView: v => { view = v; controls.enabled = !v; if(v) tag.hidden = true; },
     onFrame: f => hooks.push(f),
     renderTo: (rt, cam) => { const au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false; renderer.setRenderTarget(rt); renderer.render(scene, cam); renderer.setRenderTarget(null); renderer.shadowMap.autoUpdate = au; },

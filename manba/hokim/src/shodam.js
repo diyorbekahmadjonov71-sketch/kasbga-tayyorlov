@@ -17,7 +17,7 @@ const TALK = new Set(["gap", "jahl", "kotar", "ochiqo", "tinglar", "kassa", "yel
 const TALKS = ["gap", "ochiq", "kotar", "ochiqo", "suhbat", "belda"];
 // clips in which the feet are not on the ground
 const AIR = new Set(["otir", "otirm", "otgap", "qarsak", "uyqu", "yiqil"]), ease = (u) => u * u * (3 - 2 * u);
-const WOMAN = /^(qiz\d?|opa\d?|ypxf|chgf|bojf|ayol\d?|bankf|solf|vazf|oqif|qz\d|dokf|ham|hom|tadf|sotuv)$/, CHILD = /^(bola|qizcha)$/, OLD = /^bobo\d?$/, kindOf = (n) => (WOMAN.test(n) ? "f" : CHILD.test(n) ? "c" : OLD.test(n) ? "o" : "m");
+const WOMAN = /^(qizr?\d?|opa\d?|ypxf|uydaf|chgf(_\w+)?|bojf(_\w+)?|ayol\d?|bankf|solf|vazf|oqif|qz\d|dokf|ham|hom|tadf|sotuv)$/, CHILD = /^(bola|qizcha)$/, OLD = /^bobo\d?$/, kindOf = (n) => (WOMAN.test(n) ? "f" : CHILD.test(n) ? "c" : OLD.test(n) ? "o" : "m");
 const GAIT = { m: "yur", f: "yurf", c: "tez", o: "yurk" }, SAME = { f: { tur: "turf" }, o: { tur: "turk" }, c: { tur: "turc" } };
 const UPPER = { LeftShoulder: 1, RightShoulder: 1, LeftArm: 1, RightArm: 1, LeftForeArm: 1, RightForeArm: 1, LeftHand: 1, RightHand: 1, Spine: .6, Spine01: .4, Spine02: .3, neck: .5, Head: .5 };
 
@@ -28,10 +28,11 @@ function flatBag(g) {
   g.setAttribute("position", new THREE.BufferAttribute(p, 3)); g.setAttribute("normal", new THREE.BufferAttribute(q, 3));
 }
 
-/** the folds of a made face are cut deeper than those of a real one: on the head every normal goes k of the way to the mean of its neighbours (r metres), so the light falls softly; the shape stays */
-function softHead(g, head, k, r = .024) {
+/** the folds of a made face are cut deeper than those of a real one: on the head every normal goes k of the way to the mean of its neighbours (r metres), so the light falls softly; the shape stays.
+ *  box: the place of the sharp face picture, which has the shades of the nose and the lips in it already: there the light falls as on a smooth oval, so no dark patch appears under the nose */
+function softHead(g, head, k, box, r = .024) {
   if (g.userData.soft) return; g.userData.soft = true; const P = g.attributes.position, N = g.attributes.normal, J = g.attributes.aJ, W = g.attributes.aW, F = [], n = P.count, w = new Float32Array(n), cell = new Map(), key = (x, y, z) => Math.floor(x / r) + "," + Math.floor(y / r) + "," + Math.floor(z / r), out = new Float32Array(n * 3); for (let i = 0; i < n; i++) { let s = 0; for (let c = 0; c < 3; c++) if (head.includes(J.getComponent(i, c))) s += W.getComponent(i, c); w[i] = Math.min(1, Math.max(0, (s - .35) / .4)); out.set([N.getX(i), N.getY(i), N.getZ(i)], i * 3); if (s > .2) { F.push(i); const q = key(P.getX(i), P.getY(i), P.getZ(i)); if (!cell.has(q)) cell.set(q, []); cell.get(q).push(i); } }
-  for (const i of F) if (w[i] > 0) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), a = N.getX(i), b = N.getY(i), c = N.getZ(i), q = [x, y, z].map((v) => Math.floor(v / r)); let sx = 0, sy = 0, sz = 0; for (let u = -1; u < 2; u++) for (let v = -1; v < 2; v++) for (let t = -1; t < 2; t++) for (const j of cell.get((q[0] + u) + "," + (q[1] + v) + "," + (q[2] + t)) || []) { const d = ((P.getX(j) - x) ** 2 + (P.getY(j) - y) ** 2 + (P.getZ(j) - z) ** 2) / (r * r); if (d >= 1) continue; const e = N.getX(j), f = N.getY(j), h = N.getZ(j); if (e * a + f * b + h * c < -.6) continue; const m = (1 - d) ** 2; sx += e * m; sy += f * m; sz += h * m; } const l = Math.hypot(sx, sy, sz) || 1, m = k * w[i]; let ox = a + (sx / l - a) * m, oy = b + (sy / l - b) * m, oz = c + (sz / l - c) * m; const L = Math.hypot(ox, oy, oz) || 1; out.set([ox / L, oy / L, oz / L], i * 3); }
+  for (const i of F) if (w[i] > 0) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), a = N.getX(i), b = N.getY(i), c = N.getZ(i), q = [x, y, z].map((v) => Math.floor(v / r)); let sx = 0, sy = 0, sz = 0; for (let u = -1; u < 2; u++) for (let v = -1; v < 2; v++) for (let t = -1; t < 2; t++) for (const j of cell.get((q[0] + u) + "," + (q[1] + v) + "," + (q[2] + t)) || []) { const d = ((P.getX(j) - x) ** 2 + (P.getY(j) - y) ** 2 + (P.getZ(j) - z) ** 2) / (r * r); if (d >= 1) continue; const e = N.getX(j), f = N.getY(j), h = N.getZ(j); if (e * a + f * b + h * c < -.6) continue; const m = (1 - d) ** 2; sx += e * m; sy += f * m; sz += h * m; } const l = Math.hypot(sx, sy, sz) || 1, m = k * w[i]; let ox = a + (sx / l - a) * m, oy = b + (sy / l - b) * m, oz = c + (sz / l - c) * m; if (box) { const u = (x - box[0]) / box[2] * 2 - 1, v = (y - box[1]) / box[3] * 2 - 1, d = Math.min(1, Math.max(0, (Math.hypot(u, v) - .6) / .4)), t = c > -.3 ? .66 * (1 - d * d * (3 - 2 * d)) : 0, e = Math.hypot(u * .8, v * .4, 1); ox += (u * .8 / e - ox) * t; oy += (v * .4 / e - oy) * t; oz += (1 / e - oz) * t; } const L = Math.hypot(ox, oy, oz) || 1; out.set([ox / L, oy / L, oz / L], i * 3); }
   g.setAttribute("normal", new THREE.BufferAttribute(out, 3));
 }
 
@@ -58,7 +59,7 @@ export function createPeople(scene, D, env, { hi = true, max = 46, shadow = true
     b.used += n; b.u.value.needsUpdate = true; return r;
   };
   const addType = (n) => {
-    const m = men[n], rest = m.rest, inv = []; if (soft) softHead(m.geo, [J.Head, J.head_end, J.headfront, J.neck], soft); chain(rest, (j) => rest[j].q, rest[0].t, null, null, 0); for (let j = 0; j < nb; j++) inv.push(G[j].clone().invert()); m.inv = inv; m.G0 = G.map((g) => g.clone());
+    const m = men[n], rest = m.rest, inv = []; if (soft) softHead(m.geo, [J.Head, J.head_end, J.headfront, J.neck], soft, m.face && m.face.box); chain(rest, (j) => rest[j].q, rest[0].t, null, null, 0); for (let j = 0; j < nb; j++) inv.push(G[j].clone().invert()); m.inv = inv; m.G0 = G.map((g) => g.clone());
     const b = bodyOf(m), sort = kindOf(n);
     const g = new THREE.InstancedBufferGeometry(); for (const k in m.geo.attributes) g.setAttribute(k, m.geo.attributes[k]); g.setIndex(m.geo.index); const bag = noBag && (n === "qizcha" || n === "bola") ? n : ""; if (bag === "qizcha") flatBag(g); const A = {}; for (const k of ["aA", "aB", "aC"]) { A[k] = new THREE.InstancedBufferAttribute(new Float32Array(max * 4), 4); A[k].setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, A[k]); } g.instanceCount = 0;
     const mt = hi ? new THREE.MeshStandardMaterial({ map: m.map, roughness: .82, envMapIntensity: .5 }) : new THREE.MeshLambertMaterial({ map: m.map }), un = { tB: b.u, tD: { value: tD } }, F = m.face, face = { tF: { value: F ? F.map : NOFACE }, uF: { value: F ? new THREE.Vector4(F.box[0], F.box[1], 1 / F.box[2], 1 / F.box[3]) : new THREE.Vector4() } };

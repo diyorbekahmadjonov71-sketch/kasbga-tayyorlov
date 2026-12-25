@@ -12,7 +12,7 @@ const OUT = V(5.6, 0, 2.6), IN = V(3.8, 0, 2.6), DX = 24; // the dormitory room 
 const FONT = "Rubik, Inter, system-ui, sans-serif";
 
 export async function createHome(renderer, cv, files, data, { lowPower = false } = {}) {
-  const hi = !lowPower, H = await createRoom(renderer, files, { hi }), { scene } = H, had = new Set(scene.children), P = createPeople(scene, data, {}, { hi, max: 3, R: 90, noBag: true }), A = {}; for (const o of scene.children) if (!had.has(o)) o.receiveShadow = false; // no hard shadows of noses and hair on the faces
+  const hi = !lowPower, H = await createRoom(renderer, files, { hi }), { scene } = H, had = new Set(scene.children), P = createPeople(scene, data, {}, { hi, max: 3, R: 90, noBag: true, soft: .85 }), A = {}; for (const o of scene.children) if (!had.has(o)) o.receiveShadow = false; // no hard shadows of noses and hair on the faces
   const camera = H.camera; let style = "kv";
   const M = (o) => (hi ? new THREE.MeshStandardMaterial({ roughness: .8, ...o }) : new THREE.MeshLambertMaterial({ color: o.color ?? "#fff", map: o.map || null, emissive: o.emissive ?? "#000", emissiveMap: o.emissiveMap || null, emissiveIntensity: o.emissiveIntensity ?? 1 }));
   const box = (w, h, d) => new THREE.BoxGeometry(w, h, d), add = (g, m, x, y, z, ry = 0, cast = true) => { const k = new THREE.Mesh(g, m); k.position.set(x, y, z); k.rotation.y = ry; k.castShadow = cast; k.receiveShadow = true; scene.add(k); return k; };

@@ -7,6 +7,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { createWorld, createChase, QUALITY } from "./shdunyo.js";
 import { createNav, createMap, latin } from "./shyol.js";
 import { createHome } from "./shuy.js";
+import { atHome } from "./shalmash.js";
 import { warm, rehearse, createPace, ratioSteps } from "./isit.js";
 import { fayl, fayllar, bigNow, bigLater } from "./yukla.js";
 import { createStart } from "./boshoyna.js";
@@ -637,14 +638,14 @@ export async function start(host, opts = {}){
     const v = await btnWait(md, "[data-v]"); closeModal(); if(v === "exit") return exit(); await homeEvening(d); if(S.day >= days().length) return weekEnd(); dayIntro();
   }
   // ---------- the evening at home ----------
-  let Hm = null, HmP = null; const homeReady = () => HmP || (HmP = file("uy").then(() => createHome(renderer, cv, window.ShUy, people.data, { lowPower })).then(async h => { await h.warm(); Hm = h; }).catch(e => { HmP = null; throw e; }));
+  let Hm = null, HmP = null; const homeReady = () => HmP || (HmP = file("uy").then(() => { const m = people.data.men; m.uyda ||= atHome(m, "ypx", "man"); m.uydaf ||= atHome(m, "ypxf", "qiz"); return createHome(renderer, cv, window.ShUy, people.data, { lowPower }); }).then(async h => { await h.warm(); Hm = h; }).catch(e => { HmP = null; throw e; }));
   async function homeEvening(d){
     const E = HOME[d]; if(!E) return; busy = true; setSiren(false); fadeEl.classList.add("on"); await wait(.35); root.classList.add("hm"); offFoot();
     try { await homeReady(); } catch(e){ console.warn(e); root.classList.remove("hm"); busy = false; fadeEl.classList.remove("on"); return; } Hm.clear(); const expo = renderer.toneMappingExposure; renderer.toneMappingExposure = 1; homeTxt = `${dayName(d)} · ${t_(E.night ? HUI.night : HUI.home)}`; drawTop();
     const F = k => FAMILY[k === "wife" && S.ayol ? "husband" : k]; for(const k of E.who) Hm.setActor(k, k === "wife" && S.ayol ? "husband" : k, F(k).seat);
     const fast = () => (opts.test && window.YPG && window.YPG.mute ? 4 : 1); view = { render(dt, t){ if(dead) return; runTweens(dt * fast()); Hm.setBottomInset(talkEl.hidden ? 0 : Math.min(talkEl.offsetHeight, cv.clientHeight * .5) * .5); Hm.render(dt * fast(), t); } }; Hm.shot("wide", null, .01); await wait(.2); fadeEl.classList.remove("on");
-    // he comes in through the door, still in uniform, and sits down with them
-    await Hm.enter("me", S.ayol ? "ypxf" : "ypx", "hokim"); Hm.lookAll("me"); await wait(.5);
+    // he comes in through the door, the uniform and the cap already off, and sits down with them
+    await Hm.enter("me", S.ayol ? "uydaf" : "uyda", "hokim"); Hm.lookAll("me"); await wait(.5);
     const say = async (k, text, list, more, how) => { Hm.lookAll(k); Hm.shot("who", k, .9); Hm.talk(k, true, how); setTimeout(() => { if(Hm) Hm.talk(k, false); }, 3200); return ask(F(k).n, text, list, more); };
     for(const st of E.steps){
       const list = mix(st.opts), op = list[await say(st.who, S.ayol && st.sayF ? st.sayF : st.say, list.map(o => o.t))], { o = 0, ...rest } = op.d, out = eff(rest); if(o){ S.fam = clamp((S.fam ?? 70) + o, 0, 100); out.unshift([t_(HUI.fam), o]); }

@@ -88,12 +88,12 @@ export async function start(host, opts = {}){
   try { await document.fonts.load("800 40px Rubik"); } catch(e){}
   const lowPower = window.innerWidth < 760 || /Android|iPhone|iPad/i.test(navigator.userAgent);
   const big = !lowPower && bigNow("chegara.js"), FILES = ["odam", "mashina", "mashina2", "rasm", big ? "rasm-k1" : "rasm-s", "uy"];
-  try { await fayllar(BASE, FILES.map(f => "shahar-" + f), v => prog(v * .75)); if(gone()) return NONE; }
+  try { await fayllar(BASE, [...FILES.map(f => "shahar-" + f), "kasb-odam"], v => prog(v * .75)); if(gone()) return NONE; }
   catch(e){ if(gone()) return NONE; ov.innerHTML = `<div class="md"><h2>Faylni yuklab bo'lmadi</h2><p class="sub">${esc(e.message)}. Sahifani yangilang.</p><div class="acts"><button class="mbtn pri" data-v="x">Chiqish</button></div></div>`; ov.querySelector("button").onclick = () => { root.remove(); if(opts.onExit) opts.onExit(); }; return NONE; }
   const R0 = window.ShRasm, U0 = window.ShUy, tex = {};
   await Promise.all(["tuproq", "maysa", "asfalt", "bordyur", "plita", "yolak", "daraxt", "buta"].map(async k => { tex[k] = await loadImage(R0[k]); }).concat([["u_pol", "pol"], ["u_stenka", "stenka"], ["ficus", "ficus"]].map(async ([k, n]) => { tex[k] = await loadImage(U0[n]); })));
   for(const k of ["osmon", "shom"]){ const t = new THREE.Texture(await loadImage(R0[k])); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.needsUpdate = true; tex[k] = t; }
-  prog(.80); const PD = addUniforms(await openPeople(window.ShOdam)); prog(.84); const CP = await openCars(window.ShMashina); prog(.88); await new Promise(r => setTimeout(r, 0)); if(gone()) return NONE;
+  prog(.80); const PD = await openPeople(window.ShOdam); { const B = await openPeople(window.ShKasb); for(const n in B.men) if(!PD.men[n]) PD.men[n] = B.men[n]; addUniforms(PD, true); } prog(.84); const CP = await openCars(window.ShMashina); prog(.88); await new Promise(r => setTimeout(r, 0)); if(gone()) return NONE;
   const setTopH = () => root.style.setProperty("--topH", topEl.offsetHeight + "px");
   new ResizeObserver(setTopH).observe(topEl); setTopH();
   const W = createStage(cv, { lowPower, keep: !!opts.keep });

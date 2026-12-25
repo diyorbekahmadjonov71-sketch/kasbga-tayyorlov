@@ -9,7 +9,7 @@ const LOOK = { wife: ["qiz", 1], husband: ["man", 1], son: ["yigit", .93], girl:
 
 export async function createHome(renderer, cv, files, data, { lowPower = false, look = {} } = {}) {
   const WHO = { ...LOOK, ...look }; // look: { son: ["model", size] } — a profession may show its own family
-  const H = await createRoom(renderer, files, { hi: !lowPower }), { scene, camera } = H, had = new Set(scene.children), P = createPeople(scene, data, {}, { hi: !lowPower, max: 3, R: 90, noBag: true }), A = {}, tmp = V(0, 0, 0); for (const o of scene.children) if (!had.has(o)) o.receiveShadow = false; // no hard shadows of noses and hair on the faces
+  const H = await createRoom(renderer, files, { hi: !lowPower }), { scene, camera } = H, had = new Set(scene.children), P = createPeople(scene, data, {}, { hi: !lowPower, max: 3, R: 90, noBag: true, soft: .85 }), A = {}, tmp = V(0, 0, 0); for (const o of scene.children) if (!had.has(o)) o.receiveShadow = false; // no hard shadows of noses and hair on the faces
   const pose = (a) => (t, p) => { // at the table: a little forward, the forearms by the edge of it; the head turns to whoever speaks, the hands join in while talking
     const on = a.state === "seated", b = on ? ease(Math.min(1, a.sit)) : 0; if (b > .01) { t.spin("Spine02", "x", .05 * b); t.spin("Spine01", "x", .04 * b); for (const [s, e] of [["Left", 1], ["Right", -1]]) { t.aim(s + "Arm", e * .20, -.93, .32, .9 * b); t.aim(s + "ForeArm", -e * .22, .02, 1, .9 * b); } t.talk(a.t, a.g * b * .8, a.no); }
     t.spin("Head", "y", a.yaw * .75); t.spin("neck", "y", a.yaw * .25); if (a.sad > .01) t.spin("Head", "x", .34 * a.sad); if (on && a.g > .05) t.spin("Head", "x", Math.sin(a.t * 5.2) * .035 * a.g); };

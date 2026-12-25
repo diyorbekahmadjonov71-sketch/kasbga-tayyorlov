@@ -125,7 +125,7 @@ function poseOf(u, mh) {
     if (u.umb && u.pose !== "sit") t.reach("Left", V3(.2 * k, 1.16 * k, .2 * k), V3(1, -.5, -.4));
     if (u.sign) { t.reach("Left", V3(.06 * k, 1.36 * k, .2 * k), V3(1, -.3, -.3)); t.reach("Right", V3(-.06 * k, 1.18 * k, .2 * k), V3(-1, -.3, -.3)); }
     else if (a === "happy") { const w = Math.sin(p.t * 9) * .25; t.aim("LeftArm", .45, 1, .1 + w); t.aim("LeftForeArm", .3, 1, .05); if (!u.umb) { t.aim("RightArm", -.45, 1, .1 - w); t.aim("RightForeArm", -.3, 1, .05); } }
-    else if (a === "phone") t.reach("Left", V3(.09 * k, 1.56 * k, .05 * k), V3(1, -.8, -.2));
+    else if (a === "phone") { const q = t.pos("Head"); t.reach("Left", V3(q.x + .085, q.y + .05, q.z + .04), V3(1, -.8, -.2)); } // at the ear, also when he sits
     const hy = u.head.rotation.y; if (hy) { t.spin("neck", "y", hy * .45); t.spin("Head", "y", hy * .55); }
   };
 }
@@ -173,7 +173,7 @@ export function portraitOf(renderer, spec, size = 220) {
   for (const g of anchors) { const o = g.userData.hk.o; if (o && o.on) { on.push(o); o.on = false; } }
   const o = new P.Odam(look.type, { x: 0, y: 0, z: 0, h: .3, k: 1.72 * look.ks / mh, tint: look.tint, clip: "tur", far: true }); o.t = .5; o.rate = 0;
   PR.sc.add(holder); P.update(0, PR.cam); const hd = o.joint("Head", new THREE.Vector3());
-  PR.cam.position.set(.18, hd.y + .06, 1.32); PR.cam.lookAt(0, hd.y + .03, 0); // the whole head, a hat too PR.cam.updateProjectionMatrix();
+  PR.cam.position.set(.18, hd.y + .06, 1.32); PR.cam.lookAt(0, hd.y + .03, 0); PR.cam.updateProjectionMatrix(); // the whole head, a hat too
   P.update(0, PR.cam); renderer.render(PR.sc, PR.cam); const url = renderer.domElement.toDataURL("image/png");
   o.remove(); for (const q of on) q.on = true; if (was) was.add(holder); else PR.sc.remove(holder); void size; return url;
 }

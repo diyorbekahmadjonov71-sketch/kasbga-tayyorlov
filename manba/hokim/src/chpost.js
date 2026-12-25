@@ -52,7 +52,7 @@ export function createCheckpoint(W, { lowPower = false, tex, people: PD, cars: C
   roomEnv = pm.fromScene(new RoomEnvironment(), .04).texture; pm.dispose();
   scene.environment = hi ? skyEnv : null; scene.environmentIntensity = .6;
   const fill = new THREE.DirectionalLight("#fff6ea", .7); fill.position.set(2, 20, 4); scene.add(fill, fill.target); // the ceiling lights of the hall
-  const key = new THREE.SpotLight("#fff4e4", 34, 14, .9, .7, 1.6); key.position.set(.6, 4.05, 2.6); key.target.position.set(0, .9, 1.4); scene.add(key, key.target);
+  const key = new THREE.SpotLight("#fff4e4", 9, 14, .9, .7, 1.6); key.position.set(.6, 2.6, .2); key.target.position.set(0, 1.35, 1.9); scene.add(key, key.target); // the lamp over the booth's window: it lights the face of whoever stands there
   if (hi) { key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -.0004; key.shadow.normalBias = .02; key.shadow.camera.near = .5; key.shadow.camera.far = 9; }
   const roomLights = [[-14, 3.6, -5, 9], [13.5, 3.6, -4, 7]].map(([x, y, z, k]) => { const l = new THREE.PointLight("#fff1dc", k, 9, 1.6); l.position.set(x, y, z); scene.add(l); return l; });
   // ---------- materials ----------
@@ -127,6 +127,12 @@ export function createCheckpoint(W, { lowPower = false, tex, people: PD, cars: C
   const board2 = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), lit(boardTex)); board2.position.set(-6.5, 2.9, 8.86); board2.rotation.y = Math.PI; root.add(board2); st.add(box(2.52, 1.32, .08), M.dark, -6.5, 2.9, 8.93);
   // ---------- booths ----------
   const boothNo = (n) => canvasTex(256, 256, (x, w, h) => { x.fillStyle = "#1d3f2c"; x.fillRect(0, 0, w, h); x.fillStyle = "#fff"; x.font = `900 170px ${FONT}`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(n), w / 2, h / 2 + 8); });
+  // what the inspector's monitor shows: the empty card of the passport programme
+  const pcT = canvasTex(640, 384, (x, w, h) => {
+    x.fillStyle = "#e9eef1"; x.fillRect(0, 0, w, h); x.fillStyle = "#1d3f2c"; x.fillRect(0, 0, w, 58); x.fillStyle = "#e2b33c"; x.fillRect(0, 58, w, 5); x.fillStyle = "#fff"; x.font = "700 27px Rubik, sans-serif"; x.textBaseline = "middle"; x.textAlign = "left"; x.fillText("PASPORT NAZORATI", 22, 31);
+    x.fillStyle = "#fff"; x.fillRect(20, 84, w - 40, 210); x.fillStyle = "#cfd8dc"; x.fillRect(38, 102, 136, 174); x.fillStyle = "#9fb0b8"; x.beginPath(); x.arc(106, 166, 34, 0, 7); x.fill(); x.beginPath(); x.ellipse(106, 262, 56, 48, 0, Math.PI, 0); x.fill();
+    x.font = "500 19px Inter, sans-serif"; ["Familiyasi", "Ismi", "Tug'ilgan sana", "Pasport raqami", "Bazada"].forEach((t, i) => { x.fillStyle = "#5c7078"; x.fillText(t, 198, 116 + i * 36); x.fillStyle = "#dbe3e6"; x.fillRect(372, 104 + i * 36, 214, 22); });
+    x.fillStyle = "#1f8a4c"; x.fillRect(20, 312, 250, 52); x.fillStyle = "#fff"; x.font = "700 22px Rubik, sans-serif"; x.fillText("SKANER TAYYOR", 44, 339); x.fillStyle = "#c9d3d7"; x.fillRect(290, 312, 156, 52); x.fillRect(464, 312, 156, 52); }), pcM = new THREE.MeshBasicMaterial({ map: pcT, color: new THREE.Color(.86, .86, .86) });
   const lights = [], screens = [];
   BOOTH_X.forEach((bx, i) => {
     // the cabin: aluminium posts, panels below, frosted glass above, a clear window at the counter, the roof with its number
@@ -141,7 +147,7 @@ export function createCheckpoint(W, { lowPower = false, tex, people: PD, cars: C
     // the desk inside: monitor, the passport reader, the fingerprint pad, a camera on its arm, the stamp
     st.add(rbox(1.9, .04, .62, .01), M.desk, bx, .78, .55); st.add(box(.04, .76, .56), M.booth, bx - .9, .38, .55); st.add(box(.04, .76, .56), M.booth, bx + .9, .38, .55); st.add(box(1.8, .5, .03), M.booth, bx, .5, .84);
     st.add(rbox(.54, .34, .035, .01), M.dark, bx - .58, 1.13, .64, .38); st.add(box(.05, .2, .05), M.plastic, bx - .62, .9, .68); st.add(box(.2, .015, .14), M.plastic, bx - .62, .8, .68);
-    const sc = new THREE.Mesh(new THREE.PlaneGeometry(.5, .3), M.screen); sc.position.set(bx - .58 - Math.sin(.38) * .019, 1.13, .64 - Math.cos(.38) * .019); sc.rotation.y = .38 + Math.PI; root.add(sc); screens.push(sc);
+    const sc = new THREE.Mesh(new THREE.PlaneGeometry(.5, .3), pcM); sc.position.set(bx - .58 - Math.sin(.38) * .019, 1.13, .64 - Math.cos(.38) * .019); sc.rotation.y = .38 + Math.PI; root.add(sc); screens.push(sc);
     st.add(rbox(.28, .07, .2, .02), M.plastic, bx + .42, .835, .72); st.add(box(.2, .006, .13), M.screen, bx + .42, .872, .72);
     st.add(rbox(.12, .04, .12, .015), M.plastic, bx + .12, .82, .82); st.add(cyl(.012, .012, .3, 8), M.alu2, bx + .75, .95, .8); st.add(rbox(.08, .06, .08, .015), M.plastic, bx + .75, 1.12, .82);
     st.add(cyl(.028, .036, .09, 12), M.desk, bx - .14, .84, .74); st.add(cyl(.046, .046, .02, 14), M.dark, bx - .14, .8, .74);
@@ -314,7 +320,7 @@ export function createCheckpoint(W, { lowPower = false, tex, people: PD, cars: C
   let queueN = 0, clock = "09:00";
 
   // ---------- people ----------
-  const P = createPeople(scene, PD, env, { hi, shadow: hi, max: low ? 16 : 28, R: 70 });
+  const P = createPeople(scene, PD, env, { hi, shadow: hi, max: low ? 16 : 28, R: 70, soft: .85 });
   const tmp = v3(0, 0, 0), tmp2 = v3(0, 0, 0);
   const caseM = In({ color: "#2c3440", roughness: .45 }), bagM = In({ color: "#3d4a3a", roughness: .85 });
   /** a person: the model, where they walk, whom they look at, whether they talk */
@@ -443,7 +449,8 @@ export function createCheckpoint(W, { lowPower = false, tex, people: PD, cars: C
     if (kind === "who" && arg) {
       const a = actors[arg] || (arg === "win" && atWin ? { m: atWin, slot: "win" } : null);
       if (arg === ME && me && ROOM[cur]) return roomShot(me, portrait);
-      if (arg === ME && me) { if (cur === "kabina") return { pos: v3(.3, 1.5, portrait ? 3.4 : 2.85), tgt: v3(0, 1.15, -.22), fov: portrait ? 54 : 40 }; const hp = headPos(me), f = v3(Math.sin(me.o.h), 0, Math.cos(me.o.h)); return { pos: hp.clone().addScaledVector(f, portrait ? 2.6 : 2.1).add(v3(0, .3, 0)).add(v3(f.z, 0, -f.x).multiplyScalar(.5)), tgt: hp.clone().add(v3(0, -.12, 0)), fov: portrait ? 52 : 40 }; }
+      // somebody stands at the window: the camera looks past their shoulder
+      if (arg === ME && me) { if (cur === "kabina") { const busy = atWin || Object.values(actors).some((a) => a.slot === "win" && a.state !== "leaving"); return busy ? { pos: v3(portrait ? .98 : 1.08, 1.62, portrait ? 2.45 : 2.35), tgt: v3(portrait ? .02 : .12, 1.2, -.3), fov: portrait ? 54 : 40 } : { pos: v3(.3, 1.5, portrait ? 3.4 : 2.85), tgt: v3(0, 1.15, -.22), fov: portrait ? 54 : 40 }; } const hp = headPos(me), f = v3(Math.sin(me.o.h), 0, Math.cos(me.o.h)); return { pos: hp.clone().addScaledVector(f, portrait ? 2.6 : 2.1).add(v3(0, .3, 0)).add(v3(f.z, 0, -f.x).multiplyScalar(.5)), tgt: hp.clone().add(v3(0, -.12, 0)), fov: portrait ? 52 : 40 }; }
       if (a) {
         if (cur === "kabina" && (a.slot === "win" || a.slot === "q0" || a.slot === "q1")) return boothShot(portrait, a.m);
         if (cur === "kabina" && a.slot && a.slot !== "b2") { const hp = headPos(a.m), sx = a.slot === "b0" ? -1 : 1; return { pos: v3(sx * (portrait ? .72 : .86), 1.78, portrait ? 1.2 : 1.12), tgt: hp.add(v3(0, .12, 0)), fov: portrait ? 66 : 54 }; } // the camera looks a little above the head, so the head sits below the middle: room for the speech bubble over it
@@ -529,7 +536,7 @@ export function createCheckpoint(W, { lowPower = false, tex, people: PD, cars: C
   function setTOD(k) {
     tod = k === "night" ? "night" : "day"; const n = tod === "night";
     env.set(n ? 22.2 : 11.5); scene.environmentIntensity = n ? .12 : .6; renderer.toneMappingExposure = n ? 1.0 : .86;
-    fill.intensity = n ? 1.05 : .7; key.intensity = n ? 40 : 34; for (const l of roomLights) l.intensity = n ? 12 : 8;
+    fill.intensity = n ? 1.05 : .7; key.intensity = n ? 12 : 9; for (const l of roomLights) l.intensity = n ? 12 : 8;
   }
   function setSite(k) { site = SITES[k] ? k : "termiz"; buildSite(site); setTOD(tod); }
   setSite("termiz");

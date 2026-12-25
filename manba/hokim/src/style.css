@@ -248,7 +248,8 @@
   .hk-b[data-a="notes"]{display:none}
 }
 @media (max-width:1440px) and (min-width:761px){.hk-m{min-width:88px;padding:4px 7px}.hk-m small{font-size:10.5px}.hk-b{padding:5px 8px;font-size:13px}.hk-top{gap:8px}.hk-ms{gap:4px}.hk-me b{font-size:14px}.hk-me div span{font-size:11px}}
-@media (max-width:760px){.hk-me>div>b{display:none}.hk-btns .hk-b{padding:3px 7px;font-size:11.5px}}
+@media (max-width:760px){.hk-me img{flex:none}.hk-me>div>b{display:none}.hk-me{gap:6px}.hk-btns .hk-b{padding:3px 7px;font-size:11.5px}}
+@media (max-width:480px){.hk-me>div{display:none}}
 .wk-c.over{color:#b37609}.wk-c.late{color:#c0392b}
 .wk-l button span small{display:block;font-size:11px;font-weight:500;color:#647a82}
 .wk-l button.must{border-color:#c0392b;background:#fff4f2}.wk-l button em{font-style:normal;font-size:10.5px;font-weight:800;color:#fff;background:#c0392b;border-radius:999px;padding:1px 6px;margin-left:4px}
