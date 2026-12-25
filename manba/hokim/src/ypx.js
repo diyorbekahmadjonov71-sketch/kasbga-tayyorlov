@@ -39,7 +39,7 @@ const CARS = { phone: "cobalt", belt: "vaz", birth: "gentra", docs: "spark", rel
 export async function start(host, opts = {}){
   let li = 0, D = null; try { li = Math.max(0, LANGS.indexOf(localStorage.getItem(LKEY))); } catch(e){}
   if(opts.lang) li = Math.max(0, LANGS.indexOf(opts.lang));
-  const t_ = a => Array.isArray(a) ? a[li] : a;           // the text in the chosen language
+  const coarse = matchMedia("(pointer: coarse)").matches || opts.touch, t_ = a => { const s = Array.isArray(a) ? a[li] : a; return coarse && typeof s === "string" ? s.replace(/ \([A-Z]\)/g, "") : s; }; // the text in the chosen language; without the letters of the keyboard on a phone
   if(!document.getElementById("hk-css")){ const st = document.createElement("style"); st.id = "hk-css"; st.textContent = CSS; document.head.appendChild(st); }
   const off_ = new AbortController(); /* the page's listeners end with the game */
   const root = document.createElement("div"); root.className = "hk tk yp"; root.setAttribute("role", "application");
@@ -420,8 +420,8 @@ export async function start(host, opts = {}){
     let v = left > .02 ? Math.min((c.v || 0) + 7 * dt, Math.max(Math.abs(car.u) * (left > 8 ? 1.35 : 1.1) + 4, left > 8 ? 14 : 0), left / dt) : 0; px = c.x; pz = c.z;
     if(left > 55) v = Math.max(v, (left - 20) / dt); // it fell far behind, out of our sight: it catches up at once, to a free place on the same track
     if(v > .01){ let go = v * dt, k = 0; while(k < trail.length){ const q = trail[k], m = Math.hypot(q.x - px, q.z - pz); if(m > go){ px += (q.x - px) * go / m; pz += (q.z - pz) * go / m; break; } go -= m; px = q.x; pz = q.z; k++; }
-      const h = c.h + wrap(Math.atan2(px - c.x, pz - c.z) - c.h) * Math.min(1, dt * 9), me_ = { x: px + sin(h) * .8, z: pz + cos(h) * .8, h, L: c.L, W: c.W }, b = traffic.cars.find(o => o !== c && Math.abs(o.x - px) < 13 && Math.abs(o.z - pz) < 13 && Math.abs((o.y || 0) - c.y) < 2.5 && traffic.touch(me_, o, 0, 0));
-      if(b || Math.hypot(car.x - px, car.z - pz) < 6){ v = 0; if(b && !b.keep && Math.hypot(b.x - c.x, b.z - c.z) < 14 && (D.stuck = (D.stuck || 0) + dt) > 1.6){ traffic.remove(b); D.stuck = 0; } }
+      const h = c.h + wrap(Math.atan2(px - c.x, pz - c.z) - c.h) * Math.min(1, dt * 9), by = (x, z, a) => { const q = { x, z, h: a, L: c.L, W: c.W }; return traffic.cars.find(o => o !== c && Math.abs(o.x - x) < 13 && Math.abs(o.z - z) < 13 && Math.abs((o.y || 0) - c.y) < 2.5 && traffic.touch(q, o, 0, 0)); }, b = by(px + sin(h) * .8, pz + cos(h) * .8, h) || by(px, pz, h);
+      if(b || Math.hypot(car.x - px, car.z - pz) < 6){ v = 0; if(b && !b.keep && Math.hypot(b.x - c.x, b.z - c.z) < 14 && (D.stuck = (D.stuck || 0) + dt) > (by(c.x, c.z, c.h) ? .1 : 1.6)){ traffic.remove(b); D.stuck = 0; } }
       else { D.stuck = 0; const mv = Math.hypot(px - c.x, pz - c.z); trail.splice(0, Math.min(k, trail.length - 1)); c.h = h; c.x = px; c.z = pz; c.spin += mv / .31; c.y = gy(px, pz, c.y); } }
     c.v = Math.min(v, 40);
     D.ob.x = c.x; D.ob.z = c.z; D.ob.v = c.v; D.ob.vx = sin(c.h); D.ob.vz = cos(c.h); D.left -= dt; const e = phoneB.querySelector(".yp-left"), g = phoneB.querySelector(".tk-left"), d = dist(car, goal);

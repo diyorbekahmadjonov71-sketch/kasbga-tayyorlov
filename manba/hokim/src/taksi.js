@@ -27,7 +27,7 @@ const MEN = ["man", "biz", "yigit", "bobo"], WOMEN = ["qiz", "opa"], dec = (v, n
 export async function start(host, opts = {}){
   let li = 0, D = null; try { li = Math.max(0, LANGS.indexOf(localStorage.getItem(LKEY))); } catch(e){}
   if(opts.lang) li = Math.max(0, LANGS.indexOf(opts.lang));
-  const t_ = a => Array.isArray(a) ? a[li] : a;           // the text in the chosen language
+  const coarse = matchMedia("(pointer: coarse)").matches || opts.touch, t_ = a => { const s = Array.isArray(a) ? a[li] : a; return coarse && typeof s === "string" ? s.replace(/ \([A-Z]\)/g, "") : s; }; // the text in the chosen language; without the letters of the keyboard on a phone
   if(!document.getElementById("hk-css")){ const st = document.createElement("style"); st.id = "hk-css"; st.textContent = CSS; document.head.appendChild(st); }
   const off_ = new AbortController(); /* the page's listeners end with the game */
   const root = document.createElement("div"); root.className = "hk tk yp tx"; root.setAttribute("role", "application");
