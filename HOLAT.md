@@ -40,6 +40,23 @@ Foydalanuvchi so'rovi: «o'yinning har bir qismini sinab ko'r, topilgan hamma la
 - Menyu (`engine.js`): kasb tanlab turilganda o'yin fayllari oldindan so'raladi.
 - Tekshirilgan natija (dasturiy grafikali 2 yadroli kompyuter, eng sekin kadr): YPX 68–143 dan 25–34 ms ga, taksi 301–540 dan 35 ms ga, hokim 333–398 dan 40–46 ms ga, xona o'yinlari 170–290 dan 30–142 ms ga, chegarachi 223 dan 39–54 ms ga tushdi.
 
+## Chiqish, xotira va ovoz (hamma o'yinlar, 2026-12-25)
+
+Avval o'yindan chiqilganda uning bir qismi sahifada qolib ketardi: klaviatura tinglovchilari ishlayverardi, har ochib-yopishda 7–33 MB ish xotirasi va 27–49 MB rasm qo'shilardi. Endi 11 ta o'yinni ketma-ket ikki marta ochib-yopganda xotira o'smaydi (`test/umum/ikki.py`).
+
+- `src/yop.js` dagi `letGo(...)`: chiqishda chaqiriladi va o'yindan o'yinga saqlanadigan narsalarni (modul darajasidagi geometriya, material, rasm keshlari) bo'shatadi. three.js har bir shu narsaga «dispose» tinglovchisini qo'yadi va u yopilgan o'yinni ushlab turadi. **Yangi modul darajasidagi kesh qo'shsangiz**, uni `...Kept()` funksiyasi bilan chiqaring va `letGo` ga bering (hozir: `kitKept`, `carsKept`, `peopleKept`, `malibuKept`, `lampKept`, `closePeople`).
+- Sahifaga qo'yilgan tinglovchi va taymerlar chiqishda to'xtashi kerak. Hokim, chegarachi, YPX, taksi: `off_` (`AbortController`), tinglovchiga `{ signal: off_.signal }`, takroriy ish uchun `every(...)`. Xona o'yinlari: `U.gone` (`shui.js`), asbob oynalaridagi halqa `U.gone.aborted` ni tekshiradi (`shifasbob.js` dagi `run`).
+- Ovoz: brauzerning boshqa oynasiga o'tilganda to'xtab turadi, qaytganda davom etadi (`shovoz.js`, `shtovush.js`, `shifovoz.js`, `visibilitychange`).
+- Boshlash oynasida saqlangan hafta bo'lsa, asosiy tugma (Enter ham) — «Davom ettirish» (`boshoyna.js`, `contFirst`). Avval «Yangi hafta» edi va Enter bosilsa, saqlangan hafta o'chib ketardi.
+- Natija: har o'yin `onFinish({ score, stars })` ga **0–1000** ball beradi. Avval hokim va chegarachi 0–100, taksi 3000 gacha berardi; eski natijalar bir marta o'zi aylantiriladi (`engine.js`, `G.b1000`).
+
+## Ekran o'lchamlari (hamma o'yinlar, 2026-12-25)
+
+- Yotiq telefon (balandligi 500 px dan past): tepadagi ko'rsatkich va tugmalar bitta qatorda (42–49 px, avval hokimda 211 px edi), gap pufagi karta va yuzni to'smaydi, uzun oynalarda «Davom etish» tugmasi doim ko'rinib turadi (`style.css` dagi `max-height:500px` bloklari). Planshet va kichik oynada (761–1279 px) ham bitta qator.
+- Chegarachida hujjat oynasi o'ng tomonda turadi: `C.setRightInset` (`chpost.js`) kamerani suradi, yo'lovchi bo'sh qolgan joyda ko'rinadi.
+- Oynalar tartibi (hokim): «Tuman» paneli `.hk-side` ish kartasining ustida ochiladi, aks holda yopish tugmasi bosilmaydi.
+- Yangi oyna yoki tugma qo'shsangiz, 390×844, 844×390, 667×375 va 1024×768 da ham ko'ring: `python3 test/umum/oyna.py` hamma tugmani bosib, har oynaning rasmini oladi va chetdan chiqqan yozuvni aytadi.
+
 ## Tiniq yuzlar (hamma o'yinlar, 2026-12-25)
 
 O'yindagi odamlarning teksturasi butun tanaga bitta va kichik, shuning uchun yuz yaqindan loyqa va qiyshiq chiqardi. Endi har odamning yuzi alohida kichik rasmda (3–8 KB):
@@ -105,6 +122,7 @@ Foydalanuvchi so'rovi (2026-12-24, 2-akkaunt, branch `oyin/odam-yurish`): «odam
 - Matnlar: `manba/kasb-sinovi/mnj.js` (`window.MNJ`: `fy` — profil sahifasidagi kichik yuz rasmining markazi, `fmt` — o'yin turi, `learn` — 3 band). «O'rganasiz» bandlari topshiriqlardagi `les` matnlari va o'yin tavsiflaridan olingan. Qatori yo'q kasb aylanada eski multfilm portreti bilan chiqadi.
 - Rasmlar: `manba/kasb-sinovi/rasm/<kasb>.webp` (500×1280, shaffof fon), saytda `docs/oyinlar/kasb/`. Ular o'yinlardagi odam modellaridan studiyada chizilgan: `manba/hokim/src/kasbrasm.js` (sahna, yorug'lik, poza), `node build-kasbrasm.mjs`, keyin `dist/` da `python3 -m http.server 8781` va `python3 ichki/kasbrasm.py [kasb ...]`. Qaysi kasbga qaysi model: `ichki/kasbrasm.py` dagi `KASB`. Skript `fy` ni ham chiqaradi, uni `mnj.js` ga yozing.
 - Poza: o'yinlardagi tik turishning o'zi (yuqoridagi «Odamlar» bo'limi), faqat bosh sal buriladi. 2026-12-25 da hamma rasm tiniq yuzlar bilan qayta chizildi (modellar o'sha).
+- Kasbiy profil (`engine.js`: `skills`, `matches`): 3D o'yinlarda alohida ko'nikma topshiriqlari yo'q, shuning uchun ko'nikmalar kasb kartasidagi qiymatlar (`d*.js`) va o'yinchining natijasidan (0–1000) hisoblanadi. 2026-12-25 gacha profil 3D o'yinlardan keyin ham bo'sh turardi. Sertifikat ustuni faqat sertifikat bo'lsa chiqadi.
 - Yangi kasb qo'shilsa: `KASB` ga model, `mnj.js` ga qator, rasmni chizing, `./build.sh`.
 
 ## 3D qanday ishlaydi
@@ -131,6 +149,7 @@ Talablar: real amaldorlarning ismi ishlatilmaydi; jarima, maosh, narx kabi raqam
 ## Tekshirish
 
 - Port: hamma Playwright testlari `PORT` ni qabul qiladi (odatda 8777). Uzoq sinov paytida `dist/` ni qayta yig'sangiz, sinov buziladi: `dist/*.js` va `test/pages/*.html` ni boshqa papkaga nusxalab, o'sha yerdan oching.
+- Hamma o'yin uchun umumiy sinovlar (`test/umum/`): `davom.py` (`OYIN=oq|tv|sq|bk|kf|sd|sf`: 1-kun o'ynaladi, sahifa yangilanadi, «Davom ettirish» bilan 2-kun), `ikki.py` (yig'ilgan saytda hamma o'yin ikki martadan ochilib yopiladi: xato, ochilish vaqti, xotira), `oyna.py` (tepadagi hamma tugma va oyna).
 - Rasmlarni tez olish uchun chizishni o'chirib qo'ysangiz (`drawElements` ni to'sib), sahna muhiti (PMREM) va portretlar qora chiqadi: bu o'yin xatosi emas.
 
 - Kompyuterda GPU bo'lmasa, Chrome'ni dasturiy grafika bilan ishga tushiring: `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`. Sekin (4–5 kadr/s), lekin to'g'ri ishlaydi.
