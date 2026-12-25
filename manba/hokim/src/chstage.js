@@ -1,6 +1,7 @@
 // Chegarachi o'yinining sahnasi: bitta renderer va kadrlar sikli; post va uy shu yerda navbat bilan ko'rsatiladi. Rasmlar
 // (pasport, yuqoridagi panel, video qo'ng'iroq) shu renderer bilan kichik o'lchamda chizilib, darhol asl kadr qaytariladi.
 import * as THREE from "three";
+import { createPace, ratioSteps } from "./isit.js";
 
 export function createStage(canvas, { lowPower = false, keep = false } = {}) {
   const hooks = []; let view = null, running = true, t = 0, portraitFn = null;
@@ -17,7 +18,8 @@ export function createStage(canvas, { lowPower = false, keep = false } = {}) {
     if (before) before(); renderer.render(scene, cam); const url = renderer.domElement.toDataURL("image/jpeg", .9);
     renderer.setPixelRatio(r0); renderer.setSize(s0.x, s0.y, false); if (view) view.render(0, t); return url;
   }
-  function frame() { if (!running) return; requestAnimationFrame(frame); const dt = Math.min(clock.getDelta(), .06); t += dt; for (const f of hooks) f(dt, t); if (view) view.render(dt, t); }
+  const lighter = ratioSteps(renderer, () => resize(), { min: .8 }), pace = createPace(lighter.down, lighter.up);
+  function frame() { if (!running) return; requestAnimationFrame(frame); const raw = clock.getDelta(), dt = Math.min(raw, .06); if (!keep) pace(raw); t += dt; for (const f of hooks) f(dt, t); if (view) view.render(dt, t); }
   resize(); frame();
   return {
     THREE, renderer, resize, snap,

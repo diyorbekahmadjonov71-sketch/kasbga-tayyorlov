@@ -9,6 +9,7 @@ import { addUniforms } from "./chodam.js";
 import { personSpec as baseSpec } from "./people.js";
 import { textTex } from "./kit.js";
 import { CHARS } from "./data.js";
+import { fayllar } from "./yukla.js";
 
 export const personSpec = baseSpec;
 const BASE = (() => { try { const s = document.currentScript && document.currentScript.src; return s ? s.slice(0, s.lastIndexOf("/") + 1) : ""; } catch (e) { return ""; } })();
@@ -18,13 +19,11 @@ let PD = null;
 /** the people files, once: they lie next to hokim.js (the same files the other games use) */
 export async function loadPeople(prog = () => {}) {
   if (PD) return PD;
-  const got = window.ShFayl || (window.ShFayl = {});
-  const file = (f, w) => (window[w] ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = BASE + f + ".js"; s.onload = res; s.onerror = () => { s.remove(); rej(new Error(f + ".js")); }; document.head.appendChild(s); })).then(() => { got[f] = 1; });
-  let k = 0; for (const [f, w] of FILES) { await file(f, w); prog(++k / FILES.length * .7); }
+  await fayllar(BASE, FILES.map(([f]) => f), prog);
   const A0 = await openPeople(window.ShOdam), data = { ...A0, men: { ...A0.men }, clips: { ...A0.clips } };
   for (const [, w] of FILES.slice(1)) { const B = await openPeople(window[w]); Object.assign(data.men, B.men); Object.assign(data.clips, B.clips); }
   addUniforms(data); for (const t of ["chg", "chgf", "boj", "bojf"]) delete data.men[t]; // the border guards are not needed here
-  prog(1); PD = data; return PD;
+  PD = data; return PD;
 }
 
 // ---------------------------------------------------------------- who is who

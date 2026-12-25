@@ -145,7 +145,7 @@ function ringInit(){
    const on = Math.abs(d) < .5; el.classList.toggle("on", on); el.setAttribute("aria-selected", String(on));
   });
   const k = ((Math.round(pos) % N) + N) % N;
-  if(k !== shown){ shown = k; RI = k; try { sessionStorage.setItem("mnj-ring", String(k)); } catch(e){} const p = P[k]; st.style.setProperty("--c", p.c); info.style.setProperty("--c", p.c); info.innerHTML = ringInfo(p); info.classList.remove("sw"); void info.offsetWidth; info.classList.add("sw"); cnt.textContent = `${k + 1} / ${N}`; }
+  if(k !== shown){ shown = k; RI = k; try { sessionStorage.setItem("mnj-ring", String(k)); } catch(e){} const p = P[k]; st.style.setProperty("--c", p.c); info.style.setProperty("--c", p.c); info.innerHTML = ringInfo(p); info.classList.remove("sw"); void info.offsetWidth; info.classList.add("sw"); cnt.textContent = `${k + 1} / ${N}`; oldindan(p.id); }
  }
  function tick(){
   raf = 0; if(drag) return lay();
@@ -177,7 +177,7 @@ function ringInit(){
   else if(e.key === "Enter" || e.key === " "){ e.preventDefault(); A.pick(P[RI].id); }
  });
  let wt = 0; st.addEventListener("wheel", e => { if(Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); pos += e.deltaX / 260; target = pos; kick(); clearTimeout(wt); wt = setTimeout(() => go(Math.round(pos)), 140); }, { passive: false });
- lay();
+ lay(); oldindan(P[RI].id);
 }
 window.addEventListener("resize", () => { if(RING && S.scr === "home") RING.step(0); });
 function card(p){
@@ -474,80 +474,42 @@ function motion(){
 }
 
 /* ---------- actions ---------- */
-function launchChegara(){
- const go = () => { document.documentElement.style.overflow = "hidden"; window.ChegaraGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.chegarachi; if(!b || r.score > b.sc){ G.best.chegarachi = {sc: r.score, st: r.stars}; saveG(); } } }); };
- if(window.ChegaraGame) return go();
- const ld = document.createElement("div"); ld.setAttribute("role", "status");
- ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(48,70,30,.94);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
- ld.textContent = "Chegarachi rejimi yuklanmoqda: 3D chegara posti va 5 yillik xizmat…"; document.body.appendChild(ld);
- const s = document.createElement("script"); s.src = "chegara.js"; s.onload = () => { ld.remove(); go(); };
- s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Chegarachi rejimini yuklab bo'lmadi. Sahifani yangilang."; app.prepend(m); };
- document.head.appendChild(s);
-}
-function launchTaksi(){
- const go = () => { document.documentElement.style.overflow = "hidden"; window.TaksiGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.taksi; if(!b || r.score > b.sc){ G.best.taksi = {sc: r.score, st: r.stars}; saveG(); } } }); };
- if(window.TaksiGame) return go();
- const ld = document.createElement("div"); ld.setAttribute("role", "status");
- ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(24,56,98,.94);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
- ld.textContent = "Taksi rejimi yuklanmoqda: Toshkent shahri va 5 kunlik ish haftasi…"; document.body.appendChild(ld);
- const s = document.createElement("script"); s.src = "taksi.js"; s.onload = () => { ld.remove(); go(); };
- s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Taksi rejimini yuklab bo'lmadi. Sahifani yangilang."; app.prepend(m); };
- document.head.appendChild(s);
-}
-function launchShifokor(){
- const go = () => { document.documentElement.style.overflow = "hidden"; window.ShifokorGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.shifokor; if(!b || r.score > b.sc){ G.best.shifokor = {sc: r.score, st: r.stars}; saveG(); } } }); };
- if(window.ShifokorGame) return go();
- const ld = document.createElement("div"); ld.setAttribute("role", "status");
- ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(18,74,82,.94);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
- ld.textContent = "Shifokor rejimi yuklanmoqda: 3D poliklinika va 5 kunlik ish haftasi…"; document.body.appendChild(ld);
- const s = document.createElement("script"); s.src = "shifokor.js"; s.onload = () => { ld.remove(); go(); };
- s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Shifokor rejimini yuklab bo'lmadi. Sahifani yangilang."; app.prepend(m); };
- document.head.appendChild(s);
-}
-function launchYpx(){
- const go = () => { document.documentElement.style.overflow = "hidden"; window.YpxGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.ypx; if(!b || r.score > b.sc){ G.best.ypx = {sc: r.score, st: r.stars}; saveG(); } } }); };
- if(window.YpxGame) return go();
- const ld = document.createElement("div"); ld.setAttribute("role", "status");
- ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(24,56,98,.94);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
- ld.textContent = "YPX rejimi yuklanmoqda: 3D shahar va 5 kunlik smena…"; document.body.appendChild(ld);
- const s = document.createElement("script"); s.src = "ypx.js"; s.onload = () => { ld.remove(); go(); };
- s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "YPX rejimini yuklab bo'lmadi. Sahifani yangilang."; app.prepend(m); };
- document.head.appendChild(s);
-}
-function launchHokim(){
- const go = () => { document.documentElement.style.overflow = "hidden"; window.HokimGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.hokim; if(!b || r.score > b.sc){ G.best.hokim = {sc: r.score, st: r.stars}; saveG(); } } }); };
- if(window.HokimGame) return go();
- const ld = document.createElement("div"); ld.setAttribute("role", "status");
- ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(10,82,89,.92);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
- ld.textContent = "Hokim rejimi yuklanmoqda: 3D tuman va 5 yillik voqealar…"; document.body.appendChild(ld);
- const s = document.createElement("script"); s.src = "hokim.js"; s.onload = () => { ld.remove(); go(); };
- s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Hokim rejimini yuklab bo'lmadi. Sahifani yangilang."; app.prepend(m); };
- document.head.appendChild(s);
-}
-/** 3D kasb o'yinlari (shhafta.js dvigatelida): fayli kartochka bosilganda yuklanadi. id: [fayl, global nom, kasb nomi, nima yuklanmoqda] */
+/** 3D kasb o'yinlari: id: [fayl, global nom, kasb nomi, nima yuklanmoqda, fon rangi]. Fayl kasb oldinga chiqib turganda oldindan, bo'lmasa «O'ynash» bosilganda yuklanadi */
 const UCH3D = {
- oqituvchi:["oqituvchi.js", "OqituvchiGame", "O'qituvchi", "3D maktab va 5 kunlik ish haftasi"],
- sudya:["sudya.js", "SudyaGame", "Sudya", "3D sud binosi va 5 kunlik ish haftasi"],
- talim:["talim.js", "TalimGame", "Ta'lim vaziri", "3D vazirlik, maktab va bog'cha"],
- soliq:["soliq.js", "SoliqGame", "Soliq inspektori", "3D inspeksiya, do'kon va mebel sexi"],
- bank:["bank.js", "BankGame", "Bank kredit mutaxassisi", "3D bank filiali, do'kon va mebel sexi"],
- tadbirkor:["tadbirkor.js", "TadbirkorGame", "Tadbirkor", "3D kafe: bo'sh xonadan to'la zalgacha"],
+ hokim:["hokim.js", "HokimGame", "Hokim", "3D tuman va 5 yillik voqealar", "10,82,89"],
+ sudya:["sudya.js", "SudyaGame", "Sudya", "3D sud binosi va 5 kunlik ish haftasi", "74,34,34"],
+ talim:["talim.js", "TalimGame", "Ta'lim vaziri", "3D vazirlik, maktab va bog'cha", "18,74,82"],
+ oqituvchi:["oqituvchi.js", "OqituvchiGame", "O'qituvchi", "3D maktab va 5 kunlik ish haftasi", "18,74,82"],
+ shifokor:["shifokor.js", "ShifokorGame", "Shifokor", "3D poliklinika va 5 kunlik ish haftasi", "18,74,82"],
+ chegarachi:["chegara.js", "ChegaraGame", "Chegarachi", "3D chegara posti va 5 yillik xizmat", "48,70,30"],
+ soliq:["soliq.js", "SoliqGame", "Soliq inspektori", "3D inspeksiya, do'kon va mebel sexi", "18,74,82"],
+ bank:["bank.js", "BankGame", "Bank kredit mutaxassisi", "3D bank filiali, do'kon va mebel sexi", "18,74,82"],
+ tadbirkor:["tadbirkor.js", "TadbirkorGame", "Tadbirkor", "3D kafe: bo'sh xonadan to'la zalgacha", "18,74,82"],
+ taksi:["taksi.js", "TaksiGame", "Taksi", "Toshkent shahri va 5 kunlik ish haftasi", "24,56,98"],
+ ypx:["ypx.js", "YpxGame", "YPX", "3D shahar va 5 kunlik smena", "24,56,98"],
 };
+/** har bir fayl sahifada bir marta yuklanadi; uzilib qolsa yana ikki marta urinib ko'riladi */
+const FAYL = {}, yukla = f => FAYL[f] || (FAYL[f] = (async () => { for(let k = 0; ; k++) try { return await new Promise((ok, no) => { const s = document.createElement("script"); s.src = f; s.onload = ok; s.onerror = () => { s.remove(); no(new Error(f)); }; document.head.appendChild(s); }); } catch(e){ if(k > 1) throw e; await new Promise(r => setTimeout(r, 900 + k * 2600)); } })().catch(e => { delete FAYL[f]; throw e; }));
+/** kasb ikki soniya oldinda tursa, uning o'yini va hamma o'yinlarga kerak odamlar fayli oldindan yuklanadi (trafik tejalayotgan bo'lsa, yo'q) */
+let ODD = 0, OLDIN = null;
+function oldindan(id){
+ clearTimeout(ODD); const c = navigator.connection; if(!UCH3D[id] || (c && (c.saveData || /2g/.test(c.effectiveType || "")))) return;
+ ODD = setTimeout(() => { if(OLDIN || S.scr !== "home" || document.hidden) return; OLDIN = yukla(UCH3D[id][0]).then(() => {
+  const Y = window.ShYuk || (window.ShYuk = {}), F = window.ShFayl || (window.ShFayl = {}), n = "shahar-odam"; if(F[n] || Y[n]) return Y[n];
+  return (Y[n] = yukla(n + ".js").then(() => { F[n] = 1; }, e => { delete Y[n]; throw e; })); }).catch(() => {}).finally(() => { OLDIN = null; }); }, 2000);
+}
 function launch3D(id){
- const [file, name, title, what] = UCH3D[id], html = document.documentElement;
+ const [file, name, title, what, bg] = UCH3D[id], html = document.documentElement; clearTimeout(ODD);
  const go = () => { html.style.overflow = "hidden"; window[name].start(document.body, { onExit: () => { html.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best[id]; if(!b || r.score > b.sc){ G.best[id] = {sc: r.score, st: r.stars}; saveG(); } } }); };
- if(window[name]) return go();
- const ld = document.createElement("div"); ld.setAttribute("role", "status");
- ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(18,74,82,.94);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
- ld.textContent = title + " rejimi yuklanmoqda: " + what + "…"; document.body.appendChild(ld);
- const s = document.createElement("script"); s.src = file; s.onload = () => { ld.remove(); go(); };
- s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = title + " rejimini yuklab bo'lmadi. Sahifani yangilang."; app.prepend(m); };
- document.head.appendChild(s);
+ if(window[name]) return go(); if(document.querySelector(".mnj-yuk")) return;
+ const ld = document.createElement("div"); ld.className = "mnj-yuk"; ld.setAttribute("role", "status"); ld.style.background = `rgba(${bg},.94)`;
+ ld.innerHTML = `<div><b>${title} rejimi yuklanmoqda</b><span>${what}</span><i><u></u></i></div>`; document.body.appendChild(ld);
+ yukla(file).then(() => { ld.remove(); go(); }, () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = title + " rejimini yuklab bo'lmadi. Internetni tekshirib, yana bosing."; app.prepend(m); });
 }
 const A = {
  home:() => { S = {scr:"home"}; render(); top(); },
  ring:v => { if(!RING) return; if(v === "-1" || v === "+1") RING.step(+v); else RING.to(+v); },
- pick:v => { if(v === "hokim") return launchHokim(); if(v === "chegarachi") return launchChegara(); if(v === "taksi") return launchTaksi(); if(v === "ypx") return launchYpx(); if(v === "shifokor") return launchShifokor(); if(UCH3D[v]) return launch3D(v); S = {scr:"brief", pid:v}; render(); top(); },
+ pick:v => { if(UCH3D[v]) return launch3D(v); S = {scr:"brief", pid:v}; render(); top(); },
  brief:() => { S = {scr:"brief", pid:S.pid}; render(); top(); },
  start:() => startRun(),
  course:() => { S = {scr:"course", pid:S.pid, cq:[-1,-1,-1], cdone:false}; render(); top(); },

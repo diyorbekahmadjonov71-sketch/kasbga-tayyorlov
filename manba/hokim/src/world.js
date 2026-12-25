@@ -1,9 +1,11 @@
 // The 3D district of Bog'iston: terrain, town, mahallas, fields, river, dynamic sites, crowds, weather.
+import { createPace, ratioSteps } from "./isit.js";
 import { THREE, Batcher, Instancer, loadModels, modelGroup, mat, rbox, box, cyl, sph, cone, textTex, stripeTex, flagTex, rng, ease } from "./kit.js";
 import { personSpec, makePerson, animPerson, addSign, setMood, setUmbrella, drawPeople, portraitOf } from "./hkodam.js";
 import { createMalibu } from "./hkmalibu.js";
 import { makeVehicle, carMix } from "./cars.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { ROADS, BRIDGES, MAHALLAS, HOUSES, KILN, MY_HOUSE, DOM, homeSite, CAR_LANE, BUS_LANE, BUS_EDGE, PLACES, GRAPH, LIGHTS, LIGHT_T, STOPS, BARRIERS, UTURNS, MAIN, onRoad, mahallaAt, route, driveRoute, stopNodes, nodesAlong, nearestNode, lightState, siteFor, parkFor, crossesBarrier, nearestRoad, laneOff } from "./map.js";
 
 const PS = .17; // person scale (slightly exaggerated so people read at district zoom)
@@ -55,6 +57,9 @@ export async function createWorld(canvas, opts = {}){
   scene.add(sun); scene.add(sun.target);
 
   const world = new THREE.Group(); scene.add(world);
+  // small pictures that share a material (words on the road, stop and street signs) are joined into one mesh each
+  const flats = new Map(), addFlat = m => { m.updateMatrix(); const g = m.geometry.clone(); g.applyMatrix4(m.matrix); m.geometry.dispose(); if(!flats.has(m.material)) flats.set(m.material, { l: [], ro: m.renderOrder }); flats.get(m.material).l.push(g); };
+  const joinFlats = () => { for(const [mt, o] of flats){ const k = new THREE.Mesh(mergeGeometries(o.l, false), mt); k.renderOrder = o.ro; world.add(k); o.l.forEach(g => g.dispose()); } flats.clear(); };
   const dyn = new THREE.Group(); scene.add(dyn);
   const R = rng(42);
 
@@ -152,7 +157,7 @@ export async function createWorld(canvas, opts = {}){
         // the word reads along the bus's direction on this side
         for(let d = 1.2; d < L - .6; d += 5.5){
           const x = b.x0 + b.ux * d + nx * BUS_LANE * sd, z = b.z0 + b.uz * d + nz * BUS_LANE * sd;
-          const m = new THREE.Mesh(new THREE.PlaneGeometry(.38, .28), busMat); m.rotation.x = -Math.PI / 2; m.rotation.z = Math.atan2(-b.ux * sd, -b.uz * sd); m.position.set(x, .042, z); m.renderOrder = 2; world.add(m);
+          const m = new THREE.Mesh(new THREE.PlaneGeometry(.38, .28), busMat); m.rotation.x = -Math.PI / 2; m.rotation.z = Math.atan2(-b.ux * sd, -b.uz * sd); m.position.set(x, .042, z); m.renderOrder = 2; addFlat(m);
         }
       }
     }
@@ -167,7 +172,7 @@ export async function createWorld(canvas, opts = {}){
     }
     const ut = textTex(["↶", "QAYRILISH"], { w: 128, h: 128, fg: "#ffffff", bg: "#1f5fa8" });
     const utMat = new THREE.MeshStandardMaterial({ map: ut, roughness: .6, side: THREE.DoubleSide });
-    for(const u of UTURNS){ st.add(cyl(.012, .012, .5, 5), mat("#9aa3ad"), u.x, .25, u.z); const m = new THREE.Mesh(new THREE.PlaneGeometry(.22, .22), utMat); m.position.set(u.x, .55, u.z); m.rotation.y = u.road === "av" || u.road === "n1" || u.road === "s1" ? Math.PI / 2 : 0; world.add(m); }
+    for(const u of UTURNS){ st.add(cyl(.012, .012, .5, 5), mat("#9aa3ad"), u.x, .25, u.z); const m = new THREE.Mesh(new THREE.PlaneGeometry(.22, .22), utMat); m.position.set(u.x, .55, u.z); m.rotation.y = u.road === "av" || u.road === "n1" || u.road === "s1" ? Math.PI / 2 : 0; addFlat(m); }
     // stop lines and zebra crossings at the lights
     const white = mat("#f4f4f0");
     for(const Lt of LIGHTS) for(const [hx, hz] of [[-1, 0], [1, 0], [0, -1], [0, 1]]){
@@ -512,7 +517,7 @@ export async function createWorld(canvas, opts = {}){
       for(const side of [1, -1]){
         const o = hw + .34, px = x + rx * o * side, pz = z + rz * o * side;
         for(const k of [-.2, .2]) st.add(cyl(.016, .016, .5, 6), post, px + rx * k, .25, pz + rz * k);
-        const b = new THREE.Mesh(new THREE.PlaneGeometry(.5, .15), sm); b.position.set(px, .55, pz); b.rotation.y = ry; world.add(b);
+        const b = new THREE.Mesh(new THREE.PlaneGeometry(.5, .15), sm); b.position.set(px, .55, pz); b.rotation.y = ry; addFlat(b);
         st.add(box(.52, .17, .02), brd, px - Math.sin(ry) * .012, .55, pz - Math.cos(ry) * .012, ry);
       }
     };
@@ -932,9 +937,9 @@ export async function createWorld(canvas, opts = {}){
       p = P(0, .2); st.add(box(.7, .025, .1), bench, p[0], .085, p[1], b.ry); for(const u of [-.3, .3]){ const q = P(u, .2); st.add(box(.03, .085, .08), frame, q[0], .042, q[1], b.ry); }
       p = P(.3, .26); st.add(box(.16, .2, .015), board, p[0], .3, p[1], b.ry);
       p = P(.62, .02); st.add(cyl(.012, .012, .62, 5), frame, p[0], .31, p[1]);
-      const sg = new THREE.Mesh(new THREE.PlaneGeometry(.13, .13), signM); sg.position.set(p[0], .58, p[1]); sg.rotation.y = b.ry + Math.PI / 2; world.add(sg);
+      const sg = new THREE.Mesh(new THREE.PlaneGeometry(.13, .13), signM); sg.position.set(p[0], .58, p[1]); sg.rotation.y = b.ry + Math.PI / 2; addFlat(sg);
       p = P(-.58, .06); st.add(cyl(.04, .035, .1, 8), bin, p[0], .05, p[1]);
-      const nm = new THREE.Mesh(new THREE.PlaneGeometry(.6, .075), nameM); p = P(0, -.04); nm.position.set(p[0], .56, p[1]); nm.rotation.y = b.ry; world.add(nm);
+      const nm = new THREE.Mesh(new THREE.PlaneGeometry(.6, .075), nameM); p = P(0, -.04); nm.position.set(p[0], .56, p[1]); nm.rotation.y = b.ry; addFlat(nm);
     }
   }
   st.build(world); // light poles and bus shelters come after the first build
@@ -1134,9 +1139,10 @@ export async function createWorld(canvas, opts = {}){
   const CAR_S = .55, VMAX = 2.3;
   const WK = { on: false, me: null, fol: null, car: null, ring: null, inCar: true, lock: false, ctl: { steer: 0, gas: 0, brake: 0 }, v: 0, camHead: 0, sites: {}, target: null, gpsPts: null, gpsLen: 0, gpsT: 0, cb: {},
     zone: undefined, zoneT: 0, nearT: 0, auto: false, revT: 0, prevGas: false, seq: null, jam: null, bus: null, zoom: 1, inBox: new Set(), avoid: null, bump: 0, stuck: 0 };
+  let myCar = null;
   function makeCar(){
-    // the hokim's black service sedan (hkmalibu.js, in metres): as long as a traffic Malibu (.6); the walk scales the car by CAR_S
-    const g0 = new THREE.Group(), m0 = createMalibu(renderer); m0.scale.setScalar(.6 / 4.92 / CAR_S); g0.add(m0); return g0;
+    // the hokim's black service sedan (hkmalibu.js, in metres): as long as a traffic Malibu (.6); the walk scales the car by CAR_S. It is built once
+    if(!myCar){ const g0 = new THREE.Group(), m0 = createMalibu(renderer); m0.scale.setScalar(.6 / 4.92 / CAR_S); g0.add(m0); myCar = g0; } myCar.visible = true; return myCar;
   }
   function makeCarOld(){
     const g = new THREE.Group(); const b = new Batcher();
@@ -1724,6 +1730,8 @@ export async function createWorld(canvas, opts = {}){
   });
   canvas.addEventListener("wheel", e => { if(!WK.on) return; WK.zoom = Math.max(.6, Math.min(2.4, WK.zoom * (e.deltaY > 0 ? 1.1 : .9))); }, { passive: true });
 
+  joinFlats(); makeCar().visible = false; dyn.add(myCar); // his car waits here, so that its programs are ready before the first drive
+
   // ---------- main loop ----------
   const clock = new THREE.Clock(); let running = true; let t = 0;
   const tmpV = new THREE.Vector3();
@@ -1740,10 +1748,12 @@ export async function createWorld(canvas, opts = {}){
   }
   const ro = new ResizeObserver(resize); ro.observe(canvas);
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // on a slow device the picture gets lighter step by step: fewer pixels first, then a smaller shadow map
+  const lighter = ratioSteps(renderer, () => resize(), { min: .8, more: [() => { const s = sun.shadow, m = s.mapSize.x, set = n => { s.mapSize.set(n, n); if(s.map){ s.map.dispose(); s.map = null; } }; set(1024); return () => set(m); }] }), pace = createPace(lighter.down, lighter.up);
   function frame(){
     if(!running) return;
     requestAnimationFrame(frame);
-    const dt = Math.min(clock.getDelta(), WK.on ? .08 : .05); t += dt;
+    const raw = clock.getDelta(), dt = Math.min(raw, WK.on ? .08 : .05); t += dt; if(!opts.keep) pace(raw);
     if(fly){
       const k = Math.min(1, (performance.now() - fly.t0) / (reduce ? 1 : fly.dur)), e = ease(k);
       controls.target.lerpVectors(fly.fromT, fly.toT, e); camera.position.lerpVectors(fly.fromP, fly.toP, e);

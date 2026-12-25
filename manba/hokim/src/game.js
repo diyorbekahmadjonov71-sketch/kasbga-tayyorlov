@@ -8,6 +8,8 @@ import { createVoice, voiceParams } from "./voice.js";
 import { GROUPS, CHARS, CARDS, PLAN, STAJ, SEASONS, BUDGET_YEAR, ENDINGS, FOLLOW, HOT, MUST } from "./data.js";
 import { createHome } from "./home.js";
 import * as HKODAM from "./hkodam.js";
+import { createStart } from "./boshoyna.js";
+import { warm, rehearse } from "./isit.js";
 import { MORE, MORE_FOLLOW, MORE_MUST, templateSpots, mustTemplates } from "./hot.js";
 import { siteFor, parkFor, homeSite } from "./map.js";
 const ALLHOT = [...HOT, ...MORE, ...templateSpots()], ALLFOL = { ...FOLLOW, ...MORE_FOLLOW }, ALLMUST = [...MUST, ...MORE_MUST], MUSTT = mustTemplates();
@@ -74,25 +76,31 @@ export async function start(host, opts = {}){
   host.appendChild(root);
   const $ = s => root.querySelector(s);
   const cv = $(".hk-cv"), side = $(".hk-side"), ov = $(".hk-ov"), bub = $(".hk-bub"), bubTx = $(".hk-bub .tx"), tailEl = $(".hk-bub .tl"), cap = $(".hk-cap"), capP = $(".hk-cap p"), chEl = $(".hk-ch"), bot = $(".hk-bot"), nextBtn = $(".hk-next"), fadeEl = $(".hk-fade"), caseEl = $(".hk-case"), fxs = $(".hk-fxs"), cardsEl = $(".hk-cards"), topEl = $(".hk-top"), walkEl = $(".hk-walk"), ov2 = $(".hk-ov2"), driveEl = $(".hk-drive"), zoneEl = $(".hk-zone"), smsEl = $(".hk-sms"), hitEl = $(".hk-hit");
-  ov.hidden = false; ov.innerHTML = `<div class="md"><h2>Bog'iston yuklanmoqda…</h2><p class="sub">3D tuman va 5 yillik voqealar tayyorlanmoqda.</p></div>`;
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
+  const can = saved && saved.v === 2 && !saved.ended && saved.ink; 
+  // the start window is open while the files are on their way and the district is being built (a test scene has none)
+  if(opts.scene){ ov.hidden = false; ov.innerHTML = `<div class="md"><h2>Bog'iston yuklanmoqda…</h2></div>`; }
+  const start0 = opts.scene ? null : createStart({ ov, t_: x => x, skin: "hk", load: "Yuklanmoqda…", can: can ? 1 : 0, contFirst: true, cont: can ? `Davom ettirish (${OY[(saved.m || 0) % 12]}, ${2027 + Math.floor((saved.m || 0) / 12)})` : "", leave: () => { root.remove(); if(opts.onExit) opts.onExit(); },
+    UI: { sub: "KARYERA REJIMI · 5 YIL · 60 OY", title: "Hokim: 5 yil", lead: "Siz Bog'iston tumanining yangi hokimisiz. Oddiy arizalardan boshlaysiz, staj ortgan sari masalalar murakkablashadi: ikki zarur yo'l orasida tanlov, inqirozlar, vaqt bosimi va yuqoridan kelgan buyruqlar.", choose: "Hokimni tanlang:", male: "Erkak", female: "Ayol", fresh: "Boshlash", anew: "Yangidan boshlash", exit: "Orqaga" },
+    feat: [["Real ma'lumotlar", "Demografiya, bog'cha, maktab, migratsiya: stat.uz va rasmiy manbalar asosida"], ["Vijdon sinovi", "Buyruqni bajarasizmi yoki xalq manfaatini himoya qilasizmi?"], ["Bosimga chidamlilik", "Taymerli qarorlar, qo'ng'iroqlar, inqirozlar"], ["Bilim daftari", "Har qarordan keyin qonun va raqam bilan izoh"], ["Shaxsiy hayot", "Oila, 4 farzand, oylik, kredit, odatlar va vasvasalar"], ["Tuman iqtisodi", "Soliq, prognoz, qish ko'miri, zaxira va eksport"]] });
+  const gone = () => start0 && start0.st.gone, prog = v => { if(start0) start0.prog(v); };
   try { await document.fonts.load("800 40px Rubik"); } catch(e){}
   const setTopH = () => root.style.setProperty("--topH", topEl.offsetHeight + "px");
   new ResizeObserver(setTopH).observe(topEl); setTopH();
   const lowPower = window.innerWidth < 760;
   // the people of the district are the real models of the other games (hkodam.js): their files are loaded first
-  try { await HKODAM.loadPeople(v => { const sub = ov.querySelector(".sub"); if(sub) sub.textContent = `Odamlar yuklanmoqda: ${Math.round(v * 100)}%`; }); }
-  catch(e){ ov.innerHTML = `<div class="md"><h2>Faylni yuklab bo'lmadi</h2><p class="sub">${esc(e.message)}. Sahifani yangilang.</p><div class="acts"><button class="mbtn pri" data-v="x">Chiqish</button></div></div>`; ov.querySelector("button").onclick = () => { root.remove(); if(opts.onExit) opts.onExit(); }; return; }
-  const W = await createWorld(cv, { labelHost: root, lowPower, keep: !!opts.keep });
+  try { await HKODAM.loadPeople(v => prog(v * .75)); if(gone()) return; }
+  catch(e){ if(gone()) return; ov.innerHTML = `<div class="md"><h2>Faylni yuklab bo'lmadi</h2><p class="sub">${esc(e.message)}. Sahifani yangilang.</p><div class="acts"><button class="mbtn pri" data-v="x">Chiqish</button></div></div>`; ov.querySelector("button").onclick = () => { root.remove(); if(opts.onExit) opts.onExit(); }; return; }
+  await sleep(0); const W = await createWorld(cv, { labelHost: root, lowPower, keep: !!opts.keep }); prog(.85); await sleep(0); if(gone()) return W.dispose();
   if(opts.keep) window.HK_W = W;
-  const O = createOffice(W, { lowPower, people: HKODAM });
-  const Hm = createHome(W, { lowPower, people: HKODAM });
+  const O = createOffice(W, { lowPower, people: HKODAM }); prog(.92); await sleep(0);
+  const Hm = createHome(W, { lowPower, people: HKODAM }); prog(.94); await sleep(0); if(gone()) return W.dispose();
+  if(!opts.scene){ await warm(W.renderer, W.scene, W.camera); rehearse(W.renderer, W.scene, W.camera, o => o.geometry && o.geometry.instanceCount === 0); prog(.96); await sleep(0); await O.warm(); prog(.98); await sleep(0); await Hm.warm(); if(gone()) return W.dispose(); }
   const rnd = () => Math.random();
   const voice = createVoice({ base: opts.voiceBase || "ovoz/" });
 
   // ---------- state ----------
   let S = fresh(); let dead = false;
-  let saved = null;
-  try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
   const story = new Story(STORY);
   let pending = [];
   const ext = (name, fn) => story.BindExternalFunction(name, (...a) => { pending.push([name, a]); return 0; }, false);
@@ -1328,21 +1336,12 @@ export async function start(host, opts = {}){
       return;
     }
     drawTop(false);
-    const can = saved && saved.v === 2 && !saved.ended && saved.ink;
     const pm = W.portrait({ seed: 8, female: false, age: "adult", skin: "#e0ac83", suit: true, tie: "#0d6b74", hair: "#2b211b", hat: "none", moustache: false, beard: false, eye: "#4a2c17" }, "happy");
     const pf = W.portrait({ seed: 7, female: true, age: "adult", skin: "#efc9a8", suit: true, tie: "#0d6b74", hair: "#3b2414", scarf: null, eye: "#4a2c17" }, "happy");
     W.focus("tuman", 2.5);
-    const md = modal(`<div class="yr">KARYERA REJIMI · 5 YIL · 60 OY</div><h2>Hokim: 5 yil</h2>
-      <p class="lead">Siz Bog'iston tumanining yangi hokimisiz. Oddiy arizalardan boshlaysiz, staj ortgan sari masalalar murakkablashadi: ikki zarur yo'l orasida tanlov, inqirozlar, vaqt bosimi va yuqoridan kelgan buyruqlar.</p>
-      <div class="feat"><div><b>Real ma'lumotlar</b>Demografiya, bog'cha, maktab, migratsiya: stat.uz va rasmiy manbalar asosida</div><div><b>Vijdon sinovi</b>Buyruqni bajarasizmi yoki xalq manfaatini himoya qilasizmi?</div><div><b>Bosimga chidamlilik</b>Taymerli qarorlar, qo'ng'iroqlar, inqirozlar</div><div><b>Bilim daftari</b>Har qarordan keyin qonun va raqam bilan izoh</div><div><b>Shaxsiy hayot</b>Oila, 4 farzand, oylik, kredit, odatlar va vasvasalar</div><div><b>Tuman iqtisodi</b>Soliq, prognoz, qish ko'miri, zaxira va eksport</div></div>
-      <p class="sub">Hokimni tanlang:</p>
-      <div class="gsel"><button data-g="m" aria-pressed="true"><img alt="" src="${pm}">Erkak</button><button data-g="f" aria-pressed="false"><img alt="" src="${pf}">Ayol</button></div>
-      <div class="acts">${can ? `<button class="mbtn pri" data-v="resume">Davom ettirish (${OY[(saved.m || 0) % 12]}, ${2027 + Math.floor((saved.m || 0) / 12)})</button><button class="mbtn" data-v="new">Yangidan boshlash</button>` : `<button class="mbtn pri" data-v="new">Boshlash</button>`}<button class="mbtn" data-v="exit">Orqaga</button></div>`, "st");
-    let g = "m";
-    md.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { g = b.dataset.g; md.querySelectorAll("[data-g]").forEach(x => x.setAttribute("aria-pressed", x === b)); });
-    const v = await btnWait(md, "[data-v]"); closeModal();
+    prog(1); if(gone()) return exit(); const v = await start0.go([pm, pf]), g = start0.st.ayol ? "f" : "m"; closeModal();
     if(v === "exit") return exit();
-    if(v === "resume"){
+    if(v === "cont"){
       S = Object.assign(fresh(), saved);
       try { story.state.LoadJson(S.ink); } catch(e){ S = fresh(); }
     } else { S = fresh(); S.ayol = g === "f"; story.ResetState(); }

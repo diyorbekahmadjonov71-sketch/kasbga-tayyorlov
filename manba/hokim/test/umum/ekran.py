@@ -7,7 +7,7 @@ KENG = """()=>{const m=document.querySelector('.ik-ov:not([hidden]) .md');const 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=E("CHROME", "/usr/bin/google-chrome"), args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--no-sandbox"]); g = b.new_context(viewport={"width": W, "height": H}, has_touch=T, is_mobile=T).new_page()
     g.on("pageerror", lambda e: (err.append(str(e)), print("XATO", str(e)[:900]))); g.on("console", lambda m: (err.append(m.text), print(m.type, m.text[:900])) if m.type in ("error", "warning") and "GPU stall" not in m.text and "404" not in m.text else None)
-    g.goto(f"http://localhost:{E('PORT', '8777')}/{N}.html?lang={E('TIL', 'uz')}" + ("&touch" if T else "")); g.wait_for_selector(".md.start", timeout=90000)
+    g.goto(f"http://localhost:{E('PORT', '8777')}/{N}.html?lang={E('TIL', 'uz')}" + ("&touch" if T else "")); g.wait_for_selector(".md.start:not(.yuk)", timeout=120000)
     for f in (os.path.join(HERE, "bot.js"), os.path.join(HERE, "..", N, "bot.js")): g.add_script_tag(path=f)
     def rasm(n, snap=True):
         g.wait_for_timeout(500)

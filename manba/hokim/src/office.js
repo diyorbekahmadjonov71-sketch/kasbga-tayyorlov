@@ -1,6 +1,7 @@
 // Hokim's office: interior with desk, assistant, visitor seats, a TV that shows the district live, and the case document on the desk.
 import { THREE, Batcher, mat, rbox, box, cyl, sph, flagTex, rng, ease } from "./kit.js";
 import * as CARTOON from "./people.js";
+import { warm, rehearse, screenLike, screenMaterial } from "./isit.js";
 
 const FONT = "Rubik, Inter, system-ui, sans-serif";
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -179,10 +180,9 @@ export function createOffice(W, opts = {}){
   const tvG = new THREE.Group(); tvG.position.set(2.35, 1.82, -3.34); scene.add(tvG);
   const tvW = 2.0, tvH = 1.125;
   const bez = new THREE.Mesh(rbox(tvW + .1, tvH + .26, .06, .02), M.black); bez.position.set(0, -.06, 0); tvG.add(bez);
-  const rt = new THREE.WebGLRenderTarget(opts.lowPower ? 512 : 768, opts.lowPower ? 288 : 432);
-  rt.texture.colorSpace = THREE.LinearSRGBColorSpace;
-  const tvMat = new THREE.MeshBasicMaterial({ map: rt.texture });
-  const tvScreen = new THREE.Mesh(new THREE.PlaneGeometry(tvW, tvH), tvMat); tvScreen.position.set(0, .03, .035); tvG.add(tvScreen);
+  // the live picture of the town is drawn with the screen's own programs; charts and calls are painted pictures with a material of their own
+  const rt = screenLike(opts.lowPower ? 512 : 768, opts.lowPower ? 288 : 432), tvLiveM = screenMaterial(rt), tvMat = new THREE.MeshBasicMaterial({ map: null });
+  const tvScreen = new THREE.Mesh(new THREE.PlaneGeometry(tvW, tvH), tvLiveM), tvShow = map => { if(map){ tvMat.map = map; tvMat.needsUpdate = true; } tvScreen.material = map ? tvMat : tvLiveM; }; tvScreen.position.set(0, .03, .035); tvG.add(tvScreen);
   const tvCap = new THREE.Mesh(new THREE.PlaneGeometry(tvW, .14), new THREE.MeshBasicMaterial({ map: tvCapTex, toneMapped: false })); tvCap.position.set(0, -tvH / 2 - .07 + .0, .036); tvG.add(tvCap);
   tvG.userData.anchor = new THREE.Object3D(); tvG.userData.anchor.position.set(0, tvH / 2 + .1, .1); tvG.add(tvG.userData.anchor);
   // bookshelf on the right wall
@@ -353,9 +353,9 @@ export function createOffice(W, opts = {}){
     if(!LIVE){ // no town to film: the TV shows a chart or a news card painted by the game
       tvMode = "chart"; const x = chartTex.userData.x; x.clearRect(0, 0, 1024, 576);
       tvLabel = (opts.tvPaint && opts.tvPaint(x, 1024, 576, loc)) || label || "";
-      chartTex.needsUpdate = true; tvMat.map = chartTex; tvMat.needsUpdate = true; drawTvCap(tvLabel, true); return;
+      chartTex.needsUpdate = true; tvShow(chartTex); drawTvCap(tvLabel, true); return;
     }
-    tvMode = "live"; tvLoc = loc; tvMat.map = rt.texture; tvMat.needsUpdate = true;
+    tvMode = "live"; tvLoc = loc; tvShow(null);
     tvLabel = label || (W.locs[loc] && W.locs[loc].name) || ""; drawTvCap(tvLabel, true); tvAng = 0; tvFrame = 0;
   }
   function tvCall(img, name, role){
@@ -367,7 +367,7 @@ export function createOffice(W, opts = {}){
     x.fillStyle = "#fff"; x.font = `800 40px ${FONT}`; x.textAlign = "center"; x.fillText(name || "", w / 2, 480);
     x.fillStyle = "#9fb3c8"; x.font = `600 26px ${FONT}`; x.fillText(role || "", w / 2, 522);
     x.fillStyle = "#2ecc71"; x.beginPath(); x.arc(60, 50, 10, 0, 7); x.fill(); x.fillStyle = "#cfe"; x.font = `700 24px ${FONT}`; x.textAlign = "left"; x.fillText("Video qo'ng'iroq".replace("'", "ʻ").replace("'", "ʻ"), 80, 58);
-    callTex.needsUpdate = true; tvMat.map = callTex; tvMat.needsUpdate = true; drawTvCap(name || "", false);
+    callTex.needsUpdate = true; tvShow(callTex); drawTvCap(name || "", false);
   }
 
   // ---------- actors ----------
@@ -543,8 +543,8 @@ export function createOffice(W, opts = {}){
     // TV (live town render)
     if(tvMode === "live"){
       tvFrame++;
-      if(tvFrame % (opts.lowPower ? 4 : 2) === 1){
-        const c = W.camFor(tvLoc, .8); tvAng += dt * (opts.lowPower ? 4 : 2) * .04;
+      if(tvFrame % (opts.lowPower ? 6 : 3) === 1){
+        const c = W.camFor(tvLoc, .8); tvAng += dt * (opts.lowPower ? 6 : 3) * .04;
         const off = c.pos.clone().sub(c.t); off.applyAxisAngle(v3(0, 1, 0), Math.sin(tvAng) * .35);
         tvCam.position.copy(c.t).add(off); tvCam.lookAt(c.t);
         W.renderTo(rt, tvCam);
@@ -557,6 +557,8 @@ export function createOffice(W, opts = {}){
   window.addEventListener("pointermove", onPointer);
   setTOD("day"); tvLive("tuman"); if(LIVE) drawTvCap(W.locs.tuman.name, true);
   return {
+    /** the first look at this room must not stop the game: its programs, pictures and shadows are made ready behind the start window */
+    warm: async () => { const put = () => { if(drawPeople) drawPeople(scene, camera, 0, { H: 1.84, floor: 0 }); }; put(); await warm(renderer, scene, camera); put(); rehearse(renderer, scene, camera, o => o.geometry && o.geometry.instanceCount === 0); },
     scene, camera, seats: SEATS,
     render, resize, setTOD, setSeason, setBottomInset, setTopInset,
     setActor, enter, leave, leaveGuests, freeSeat, has: id => !!actors[id] && actors[id].state !== "leaving",

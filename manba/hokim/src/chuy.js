@@ -1,5 +1,6 @@
 // Chegarachining uyi: YPX o'yinidagi mehmonxona (shxona.js) va odamlar (shodam.js). Qoraqalpog'iston yilida inspektor postdagi
 // yotoqxonada yashaydi, oila esa Nukusda: u yerda xona boshqa, oila bilan planshetda video qo'ng'iroq.
+import { warm, rehearse } from "./isit.js";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { createRoom, SEATS as HOME_SEATS } from "./shxona.js";
@@ -66,6 +67,8 @@ export async function createHome(renderer, cv, files, data, { lowPower = false }
   }
   const freeSeat = () => ["ona", "s3", "s2", "turmush"].find((s) => !Object.values(A).some((a) => a.seat === s)) || "ona";
   const S = {
+    /** programs, pictures and shadows of the home are made ready behind the start window */
+    warm: async () => { if (!cur) S.shot("wide", null, .01); await warm(renderer, scene, camera); rehearse(renderer, scene, camera, (o) => o.geometry && o.geometry.instanceCount === 0); },
     camera, scene,
     clear() { for (const k in A) { A[k].p.remove(); delete A[k]; } tablet.visible = false; },
     setStyle(k) { style = k === "yotoq" ? "yotoq" : "kv"; dorm.visible = style === "yotoq"; S.setTablet(tablet.visible); },

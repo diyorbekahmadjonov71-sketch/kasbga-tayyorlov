@@ -10,7 +10,7 @@ KENG = """()=>{const e=[...document.querySelectorAll('.ik-top,.ik-talk,.ik-tool,
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=E("CHROME", "/usr/bin/google-chrome"), args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--no-sandbox"]); g = b.new_context(viewport={"width": W, "height": H}, has_touch=T, is_mobile=T).new_page()
     g.on("pageerror", lambda e: (err.append(str(e)), print("XATO", str(e)[:900]))); g.on("console", lambda m: (err.append(m.text), print(m.type, m.text[:900])) if m.type in ("error", "warning") and "GPU stall" not in m.text and "404" not in m.text else None)
-    g.goto(f"http://localhost:{E('PORT', '8777')}/{N}.html?order&fast&lang={E('TIL', 'uz')}" + ("&touch" if T else "") + (f"&sifat={E('SIFAT')}" if E("SIFAT") else "")); g.wait_for_selector(".md.start", timeout=90000)
+    g.goto(f"http://localhost:{E('PORT', '8777')}/{N}.html?order&fast&lang={E('TIL', 'uz')}" + ("&touch" if T else "") + (f"&sifat={E('SIFAT')}" if E("SIFAT") else "")); g.wait_for_selector(".md.start:not(.yuk)", timeout=120000)
     for f in (os.path.join(HERE, "bot.js"), os.path.join(HERE, "..", N, "bot.js")): g.add_script_tag(path=f)
     g.evaluate(SIM); want = [x for x in E("VAZIYAT", "").split(",") if x]; days = g.evaluate("()=>window[BOT_G].C.DAYS.map(d=>d.ev)"); allp = []
     if E("AYOL"): g.evaluate("()=>{window[BOT_G].S.ayol=true;if(window[BOT_G].me){window[BOT_G].me.remove();window[BOT_G].me=null}}")

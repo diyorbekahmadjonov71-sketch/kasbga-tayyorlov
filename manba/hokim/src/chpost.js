@@ -1,6 +1,7 @@
 // Chegara o'tkazish punkti: pasport zali (beshta kabina, navbat yo'laklari, bojxona), smena boshlig'i xonasi, qo'shimcha
 // tekshiruv xonasi va oynadan ko'rinadigan tashqari: har yilgi post uchun o'z manzarasi. Odamlar va mashinalar YPX shahridagi
 // haqiqiy modellar (shahar-odam.js, shahar-mashina.js), osmon va yer rasmlari shahar-rasm.js dan.
+import { warm, rehearse } from "./isit.js";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -534,6 +535,8 @@ export function createCheckpoint(W, { lowPower = false, tex, people: PD, cars: C
   setSite("termiz");
   if (/[#&]scene=/.test(location.hash)) window.ChegaraDebug = { everyone, actors, queue, get atWin() { return atWin; }, get me() { return me; }, shot: (...a) => shot(...a), setSite: (k) => setSite(k), setTOD: (k) => setTOD(k) }; // the test pages read who stands where
   return {
+    /** programs, pictures and shadows of the post are made ready behind the start window */
+    warm: async () => { await warm(renderer, scene, camera); rehearse(renderer, scene, camera, (o) => o.geometry && o.geometry.instanceCount === 0); },
     scene, camera, render, setBottomInset: (px) => { bottomTarget = px; }, setTopInset: (px) => { topInset = px; },
     setSite, site: () => site, setTOD, setSeason: () => {}, setLane: (l) => { lane = l; paintLane(); }, setClock: (c) => { clock = c; },
     setMe, placeMe, cur: () => cur, setQueue, setQueueCount, queueLen: () => queueN, callNext, dismiss, atWindow: () => !!atWin,

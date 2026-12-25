@@ -1,6 +1,9 @@
 // Chegarachi: 5 yil — a passport-control officer of the Border Troops, posted to a new checkpoint every year.
 // Shifts at the booth (documents, the database, questions, a decision), briefings in the commander's room, home life that
 // moves with every posting, story scenes from real events (ink).
+import { fayllar, bigNow, bigLater } from "./yukla.js";
+import { createStart } from "./boshoyna.js";
+import { warm, rehearse } from "./isit.js";
 import { Story } from "inkjs";
 import STORY from "../build/cstory.json";
 import CSS from "./style.css";
@@ -74,28 +77,32 @@ export async function start(host, opts = {}){
   root.appendChild(extra);
   const $ = s => root.querySelector(s);
   const cv = $(".hk-cv"), ov = $(".hk-ov"), bub = $(".hk-bub"), bubTx = $(".hk-bub .tx"), tailEl = $(".hk-bub .tl"), cap = $(".hk-cap"), capP = $(".hk-cap p"), chEl = $(".hk-ch"), bot = $(".hk-bot"), nextBtn = $(".hk-next"), fadeEl = $(".hk-fade"), caseEl = $(".hk-case"), fxs = $(".hk-fxs"), cardsEl = $(".hk-cards"), topEl = $(".hk-top"), desk = $(".cg-desk");
-  ov.hidden = false; ov.innerHTML = `<div class="md"><h2>Chegara posti yuklanmoqda…</h2><p class="sub">O'tkazish punkti, odamlar va besh yillik xizmat tayyorlanmoqda.</p><div class="cg-load"><u></u></div></div>`;
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
+  const can = saved && saved.v === 1 && !saved.ended && saved.ink;
+  // the start window is open while the files are on their way and the post is being built (a test scene has none)
+  if(opts.scene){ ov.hidden = false; ov.innerHTML = `<div class="md"><h2>Chegara posti yuklanmoqda…</h2></div>`; }
+  const start0 = opts.scene ? null : createStart({ ov, t_: x => x, skin: "hk", load: "Yuklanmoqda…", can: can ? 1 : 0, cont: can ? `Davom ettirish (${OY[saved.m % 12]} ${Y0 + Math.floor(saved.m / 12)})` : "", leave: () => { root.remove(); if(opts.onExit) opts.onExit(); },
+    UI: { sub: "KARYERA REJIMI · 5 YIL · 5 XIL CHEGARA", title: "Chegarachi: 5 yil", lead: "Siz DXX Chegara qo'shinlarining yosh ofitserisiz: o'tkazish punktida pasport nazorati inspektori. Har yili yangi postga: Termiz (Afg'oniston), Andijon (Qirg'iziston), Qoraqalpog'iston (Qozog'iston), G'ishtko'prik va Toshkent aeroporti. Oila ham siz bilan ko'chadi.", choose: "Inspektorni tanlang:", male: "Erkak", female: "Ayol", fresh: "Yangi o'yin", exit: "Chiqish" },
+    feat: [["Kabinada", "Pasport, viza, bola hujjatlari, MRZ qatori, baza va savollar"], ["Real voqealar", "Hayraton ko'prigi, «Do'stlik» navbatlari, soxta pasportlar, odam savdosi"], ["Qoidalar", "MIB cheklovi, aliment polisi, E-notarius roziligi, kirish taqiqi"], ["Navbat", "Har bir savol vaqt: navbat uzaysa, boshliq ham, yo'lovchi ham norozi"], ["Vijdon", "«Choy puli», qarindoshning iltimosi, qo'shni postdagi korrupsiya"], ["Oila", "Har yili yangi shahar, yangi maktab, turmush o'rtog'ingiz ishsiz qolishi"]] });
+  const gone = () => start0 && start0.st.gone, prog = v => { if(start0) start0.prog(v); }, NONE = { exit(){} };
   try { await document.fonts.load("800 40px Rubik"); } catch(e){}
   const lowPower = window.innerWidth < 760 || /Android|iPhone|iPad/i.test(navigator.userAgent);
-  const barU = ov.querySelector(".cg-load u"), prog = v => { if(barU) barU.style.width = Math.round(v * 100) + "%"; };
-  const FILES = ["odam", "mashina", "mashina2", "rasm", lowPower ? "rasm-s" : "rasm-k1", "uy"], got = window.ShFayl || (window.ShFayl = {});
-  const file = f => got[f] ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = BASE + "shahar-" + f + ".js"; sc.onload = res; sc.onerror = () => { sc.remove(); rej(new Error("shahar-" + f + ".js")); }; document.head.appendChild(sc); }).then(() => { got[f] = 1; });
-  try { let k = 0; for(const f of FILES){ await file(f); prog(++k / FILES.length * .6); } }
-  catch(e){ ov.innerHTML = `<div class="md"><h2>Faylni yuklab bo'lmadi</h2><p class="sub">${esc(e.message)}. Sahifani yangilang.</p><div class="acts"><button class="mbtn pri" data-v="x">Chiqish</button></div></div>`; ov.querySelector("button").onclick = () => { root.remove(); if(opts.onExit) opts.onExit(); }; return { exit(){} }; }
+  const big = !lowPower && bigNow("chegara.js"), FILES = ["odam", "mashina", "mashina2", "rasm", big ? "rasm-k1" : "rasm-s", "uy"];
+  try { await fayllar(BASE, FILES.map(f => "shahar-" + f), v => prog(v * .75)); if(gone()) return NONE; }
+  catch(e){ if(gone()) return NONE; ov.innerHTML = `<div class="md"><h2>Faylni yuklab bo'lmadi</h2><p class="sub">${esc(e.message)}. Sahifani yangilang.</p><div class="acts"><button class="mbtn pri" data-v="x">Chiqish</button></div></div>`; ov.querySelector("button").onclick = () => { root.remove(); if(opts.onExit) opts.onExit(); }; return NONE; }
   const R0 = window.ShRasm, U0 = window.ShUy, tex = {};
   await Promise.all(["tuproq", "maysa", "asfalt", "bordyur", "plita", "yolak", "daraxt", "buta"].map(async k => { tex[k] = await loadImage(R0[k]); }).concat([["u_pol", "pol"], ["u_stenka", "stenka"], ["ficus", "ficus"]].map(async ([k, n]) => { tex[k] = await loadImage(U0[n]); })));
   for(const k of ["osmon", "shom"]){ const t = new THREE.Texture(await loadImage(R0[k])); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.needsUpdate = true; tex[k] = t; }
-  prog(.72); const PD = addUniforms(await openPeople(window.ShOdam)); prog(.84); const CP = await openCars(window.ShMashina); prog(.92); await new Promise(r => setTimeout(r, 0));
+  prog(.80); const PD = addUniforms(await openPeople(window.ShOdam)); prog(.84); const CP = await openCars(window.ShMashina); prog(.88); await new Promise(r => setTimeout(r, 0)); if(gone()) return NONE;
   const setTopH = () => root.style.setProperty("--topH", topEl.offsetHeight + "px");
   new ResizeObserver(setTopH).observe(topEl); setTopH();
   const W = createStage(cv, { lowPower, keep: !!opts.keep });
   const rnd = () => Math.random();
   let S = fresh(); let dead = false;
   const C = createCheckpoint(W, { lowPower, tex, people: PD, cars: CP }); W.setPortrait(spec => C.portrait(spec));
-  const Hm = await createHome(W.renderer, cv, U0, PD, { lowPower }); prog(1);
+  prog(.93); await new Promise(r => setTimeout(r, 0)); const Hm = await createHome(W.renderer, cv, U0, PD, { lowPower }); prog(.96); if(!opts.scene){ await C.warm(); prog(.98); await Hm.warm(); } if(gone()){ W.dispose(); return NONE; }
   if(opts.keep) window.CG = { W, C, Hm, get S(){ return S; } };
   // ---------- state ----------
-  let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
   const story = new Story(STORY);
   let pending = [];
   ["m", "baxt", "hamyon", "sogliq", "pora", "ochish", "karta", "sahna", "keyin", "unvon", "oila", "navbat"].forEach(n => story.BindExternalFunction(n, (...a) => { pending.push([n, a]); return 0; }, false));
@@ -550,18 +557,10 @@ export async function start(host, opts = {}){
       (async () => { try { for(const k of String(opts.scene).split(",")){ if(k === "@shift") await shift(S.m === 0); else if(k === "@brief") await briefing(); else if(k === "@end") await monthEnd(); else if(k === "@eve") await evening(); else if(k === "@intro") await monthIntro(); else await runKnot(k); } } catch(e){ if(!dead) console.error(e); } window.SCENE_DONE = 1; })();
       return;
     }
-    const can = saved && saved.v === 1 && !saved.ended && saved.ink;
     const pm = W.portrait({ seed: 8, female: false, age: "adult", skin: "#e0ac83", uniform: "#4b5a2c", hat: "furaj", rank: 1, capBand: "#1f6b3a", hair: "#2b211b" }, "happy");
     const pf = W.portrait({ seed: 7, female: true, age: "adult", skin: "#efc9a8", uniform: "#4b5a2c", hat: "furaj", rank: 1, capBand: "#1f6b3a", hair: "#3b2414", scarf: null }, "happy");
     await setMode("punkt"); C.setMe(meSpec()); C.placeMe("kabina"); C.shot("hall", null, .01);
-    const md = modal(`<div class="yr">KARYERA REJIMI · 5 YIL · 5 XIL CHEGARA</div><h2>Chegarachi: 5 yil</h2>
-      <p class="lead">Siz DXX Chegara qo'shinlarining yosh ofitserisiz: o'tkazish punktida pasport nazorati inspektori. Har yili yangi postga: Termiz (Afg'oniston), Andijon (Qirg'iziston), Qoraqalpog'iston (Qozog'iston), G'ishtko'prik va Toshkent aeroporti. Oila ham siz bilan ko'chadi.</p>
-      <div class="feat"><div><b>Kabinada</b>Pasport, viza, bola hujjatlari, MRZ qatori, baza va savollar</div><div><b>Real voqealar</b>Hayraton ko'prigi, «Do'stlik» navbatlari, soxta pasportlar, odam savdosi</div><div><b>Qoidalar</b>MIB cheklovi, aliment polisi, E-notarius roziligi, kirish taqiqi</div><div><b>Navbat</b>Har bir savol vaqt: navbat uzaysa, boshliq ham, yo'lovchi ham norozi</div><div><b>Vijdon</b>«Choy puli», qarindoshning iltimosi, qo'shni postdagi korrupsiya</div><div><b>Oila</b>Har yili yangi shahar, yangi maktab, turmush o'rtog'ingiz ishsiz qolishi</div></div>
-      <p class="sub">Inspektorni tanlang:</p>
-      <div class="gsel"><button data-g="m" aria-pressed="${!S.ayol}"><img alt="" src="${pm}">Erkak</button><button data-g="f" aria-pressed="${!!S.ayol}"><img alt="" src="${pf}">Ayol</button></div>
-      <div class="acts">${can ? `<button class="mbtn" data-v="cont">Davom ettirish (${OY[saved.m % 12]} ${Y0 + Math.floor(saved.m / 12)})</button>` : ""}<button class="mbtn pri" data-v="new">Yangi o'yin</button><button class="mbtn" data-v="exit">Chiqish</button></div>`, "start");
-    md.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { S.ayol = b.dataset.g === "f"; md.querySelectorAll("[data-g]").forEach(x => x.setAttribute("aria-pressed", x === b)); });
-    const v = await btnWait(md, "[data-v]"); closeModal();
+    prog(1); if(gone()) return exit(); const v = await start0.go([pm, pf], () => { S.ayol = start0.st.ayol; }); closeModal();
     if(v === "exit") return exit();
     if(v === "cont" && can){ S = Object.assign(fresh(), saved); try { story.state.LoadJson(S.ink); } catch(e){} }
     else { const ay = S.ayol; S = fresh(); S.ayol = ay; story.ResetState(); }
