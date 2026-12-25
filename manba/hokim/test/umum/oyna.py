@@ -7,7 +7,7 @@ E = os.environ.get; W, H = (int(x) for x in E("O", "1280x720").split("x")); T = 
 B = {"hk": ["data", "hamyon", "budjet", "notes", "doc", "hist", "exit"], "ch": ["rules", "notes", "hist", "exit"], "yp": ["siren", "body", "cam", "mz", "help", "exit"], "tk": ["belt", "cam", "mz", "help", "exit"]}
 SHOWN = """()=>[...document.querySelectorAll('.md,.hk-side.on,.hk-ov:not([hidden]),.hk-ov2:not([hidden]),.ik-ov:not([hidden]),.mz-box')].filter(e=>e.offsetParent!==null||getComputedStyle(e).position==='fixed'&&!e.hidden).map(e=>e.className+' :: '+e.innerText.replace(/\\s+/g,' ').slice(0,90))"""
 OVER = """()=>{const bad=[];for(const e of document.querySelectorAll('.md *,.hk-ov2 *')){if(e.offsetParent===null)continue;const t=e.textContent.trim().slice(0,40),r=e.getBoundingClientRect();if(!e.children.length&&e.clientWidth>0&&e.scrollWidth>e.clientWidth+3&&getComputedStyle(e).overflowX==='visible')bad.push(t);else if(r.right>innerWidth+2&&r.width>4)bad.push('chetdan: '+t)}return bad.slice(0,6)}"""
-SHUT = r"(?i)yopish|tushunarli|закрыть|понятно|close|got it|qolish|yo.q|oʻyinga|davom et|остаться|stay|нет|no$|bekor|отмена|cancel|×|✕"
+SHUT = r"(?i)yopish|tushunarli|закрыть|понятно|close|got it|qolish|yo.q|oʻyinga|davom et|остаться|stay|нет|no$|bekor|отмена|cancel|далее|дальше|next|×|✕"
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=E("CHROME", "/usr/bin/google-chrome"), args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--no-sandbox"])
     for n in E("OYIN", "hk,ch,yp,tk,oq,tv,sq,bk,kf,sd,sf").split(","):
@@ -23,11 +23,11 @@ with sync_playwright() as p:
             e[0].click(); g.wait_for_timeout(1300); s = [x for x in g.evaluate(SHOWN) if x not in before]; g.screenshot(path=f"{OUT}/{n}_3{a}.png", timeout=120000); ov = g.evaluate(OVER); how = "-"
             if s:
                 q = [x for x in g.query_selector_all(".hk-ov2:not([hidden]) button,.hk-side.on button,.md button,.mz-box button") if x.is_visible()]; t = [(x.inner_text() or "").strip() or x.get_attribute("aria-label") or "" for x in q]; k = [i for i, v in enumerate(t) if re.match(SHUT, v)]
-                if q: how = t[(k or [-1])[0]][:24]; q[(k or [-1])[0]].click()
-                else: how = "o'sha tugma"; e[0].click()
+                if q: how = t[(k or [-1])[0]][:24]; q[(k or [-1])[0]].evaluate("e=>e.click()")
+                else: how = "o'sha tugma"; e[0].evaluate("e=>e.click()")
                 g.wait_for_timeout(900)
             left = [x for x in g.evaluate(SHOWN) if x not in before]; fail += bool(left) + bool(ov); print(n, a, "|", (s or ["oyna yo'q"])[0][:100], "| yopildi:", how, "|", "QOLDI " + left[0][:80] if left else "ok", "| toshgan:", ov or "yo'q", flush=True)
-            if g.query_selector("#exited"): print(n, "CHIQIB KETDI"); fail += 1; break
+            if g.query_selector("#exited"): print(n, "o'yindan chiqdi" if a == "exit" else "KUTILMAGANDA CHIQIB KETDI"); fail += a != "exit"; break
         print(n, "xato", er or "yo'q", flush=True); fail += bool(er); c.close()
     b.close()
 print("PASS" if not fail else "FAIL")

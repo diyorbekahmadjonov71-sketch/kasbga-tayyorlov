@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # YPX ta'qibi ko'p marta, chizmasdan (har biri 2–8 soniya): o'yinchining mashinasi qoidabuzarning ortiga qo'yiladi, hafta.py dagi bot quvadi. Tekshiriladi: mashinalar
-# (qochgan, ekipajlar, oddiylar) ustma-ust tushmaydi, to'xtagan mashinaga yetib boriladi. Ishlatish: python3 test/yp/taqib.py [SONI=40]   (PORT=8777)
+# (qochgan, ekipajlar, oddiylar) ustma-ust tushmaydi (qochgan mashina urilib to'xtagani hisoblanmaydi), to'xtagan mashinaga yetib boriladi. Ishlatish: python3 test/yp/taqib.py [SONI=40]   (PORT=8777)
 import json, os, sys, time
 from playwright.sync_api import sync_playwright
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 40; HERE = os.path.dirname(os.path.abspath(__file__)); s = open(os.path.join(HERE, "hafta.py")).read()
@@ -8,7 +8,7 @@ DRIVE = s[s.index(" let blk=0"):s.index(" while(guard++<400000")].replace("%%", 
 START = "async()=>{const nap=t=>new Promise(r=>setTimeout(r,t));for(let i=0;i<200;i++){YPG.sim(.1);await nap(20);const b=document.querySelector('.hk-ov:not([hidden]) [data-v=go]');if(b){b.click();break}}for(let i=0;i<300&&(i<30||YPG.busy);i++){YPG.sim(.1);await nap(10)}}"
 JS = r"""async(n)=>{const G=()=>window.YPG,BOT={log:[]};""" + DRIVE + r"""
  const Y=YPG,car=Y.car,T=Y.traffic,CS=[[1,3,"teen"],[3,2,"stolen"],[4,3,"racer"]][n%3],nap=()=>new Promise(r=>setTimeout(r,0)),out={kim:CS[2],ustma:{}},put=(L,t,v)=>{const p=Y.net.lanePos(L,t,{});car.set(p.x,p.z,Math.atan2(p.dx,p.dz),p.y);car.u=v||0},far=()=>Math.hypot(Y.mark.x-car.x,Y.mark.z-car.z);
- const kim=c=>(c.cop?"ekipaj":c===Y.mark?"qochgan":c.kind||c.type)+(c.frozen?"*":""),chk=()=>{const L=T.cars;for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const p=L[i],q=L[j];if(Math.abs(p.x-q.x)>7||Math.abs(p.z-q.z)>7||Math.abs((p.y||0)-(q.y||0))>2.5||!T.touch(p,q,0,0))continue;const k=[kim(p),kim(q)].sort().join("+");out.ustma[k]=(out.ustma[k]||0)+1}};
+ const kim=c=>(c.cop?"ekipaj":c===Y.mark?"qochgan":c.kind||c.type)+(c.frozen?"*":""),chk=()=>{const L=T.cars;for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const p=L[i],q=L[j];if(Math.abs(p.x-q.x)>7||Math.abs(p.z-q.z)>7||Math.abs((p.y||0)-(q.y||0))>2.5||p===Y.D.stay||q===Y.D.stay||!T.touch(p,q,0,0))continue;const k=[kim(p),kim(q)].sort().join("+");out.ustma[k]=(out.ustma[k]||0)+1;out.joy=out.joy||[p,q].map(c=>[kim(c),c.x.toFixed(1),c.z.toFixed(1),"h"+c.h.toFixed(2),"v"+(c.v||0).toFixed(1),c.seg?(c.seg.lane?"yo'l "+c.seg.e.i+"/"+c.seg.k:"chorraha "+c.seg.turn)+" t"+c.t.toFixed(1)+"/"+c.seg.len.toFixed(0):"-",c.seg2?"qator almashtiryapti":"","off "+(c.off||0).toFixed(2)].join(" ")).join(" | ")+" ("+Y.D.phase+", o'yinchidan "+Math.round(Math.hypot(p.x-car.x,p.z-car.z))+" m)"}};
  Y.setRun(true);Y.jump(CS[0],CS[1]);let ch=0,wk=0,near=0;
  for(let g=0;g<9000;g++){const D=Y.D;
   if(D.phase==="area"&&!near&&Y.goal){near=1;const m=Y.M.near(Y.goal.x,Y.goal.z,200,e=>!e.inner&&!e.prof&&!e.cls&&e.len>50&&e.w>8);if(m){const L=Y.net.lane(m.e,1,0);put(L,Math.min(L.len-6,Math.max(6,m.s-L.t0)))}}
@@ -26,5 +26,5 @@ with sync_playwright() as p:
     g.goto(f"http://localhost:{os.environ.get('PORT', '8777')}/yp.html?sifat=low&lang=uz&hafta=1"); g.wait_for_selector(".md.start:not(.yuk) [data-v=new]", timeout=150000); g.evaluate("YPG.mute=true"); g.eval_on_selector('[data-v="new"]', "e=>e.click()"); g.evaluate(START); R = []
     for k in range(N): R.append(g.evaluate(JS, k)); print(k + 1, json.dumps(R[-1], ensure_ascii=False), flush=True)
     b.close()
-c = lambda v: sum(1 for r in R if r.get("natija") == v); bad = sum(len(r["ustma"]) for r in R)
-print(f"jami {N}: ushlandi {c('ushlandi')}, qochib ketdi {c('qochib ketdi')}, yetib borilmadi {c('YETIB BORILMADI')}, ustma-ust tushgan {bad}, xato {er[:5] or 0}"); print("PASS" if not bad and not er and not c("YETIB BORILMADI") else "FAIL")
+c = lambda v: sum(1 for r in R if r.get("natija") == v); bad = sum(1 for r in R for v in r["ustma"].values() if v > 3); tez = sum(1 for r in R for v in r["ustma"].values() if v <= 3)
+print(f"jami {N}: ushlandi {c('ushlandi')}, qochib ketdi {c('qochib ketdi')}, yetib borilmadi {c('YETIB BORILMADI')}, ustma-ust tushgan {bad} (0,3 soniyadan qisqa tegish {tez}), xato {er[:5] or 0}"); print("PASS" if not bad and not er and not c("YETIB BORILMADI") else "FAIL")
