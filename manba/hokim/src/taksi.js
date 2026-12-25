@@ -449,7 +449,7 @@ export async function start(host, opts = {}){
   actBtn.onclick = act;
 
   // ---------- driving: what the road, the lights and the cameras say about it ----------
-  let bumpT = 0, hitT = 0, ruleT = 0, here = null, lastApp = null, stuckT = 0;
+  let bumpT = 0, hitT = 0, ruleT = 0, here = null, lastApp = null, stuckT = 0; const wig = { x: 0, z: 0, t: 0 };
   function drivingRules(dt){
     const kmh = Math.abs(car.u) * 3.6, o = D.order && D.order.st === "ride" ? D.order : null;
     if(car.hitWall > 1.2) snd.crash(Math.min(1, car.hitWall / 12)); if(car.hitWall > 5 && simT - bumpT > 1.5){ bumpT = simT; chase.shake = Math.min(1, car.hitWall / 12); warn("kerb", "kerb"); if(o) o.ev.wall++; }
@@ -468,6 +468,8 @@ export async function start(host, opts = {}){
       if(!j.dead && s.c === "r" && s.left > .4) fine("red"); if(kmh > lim + 10) fine(kmh > lim + 40 ? "sp3" : kmh > lim + 20 ? "sp2" : "sp1"); if(!D.belt) fine("belt"); }
     lastApp = a;
     if((keys.gas || keys.brake) && Math.abs(car.u) < .35) stuckT += .1; else stuckT = Math.max(0, stuckT - .3); if(stuckT > 5.5){ stuckT = 0; toRoad(); }
+    // to and fro in a yard between walls, pedals pressed, but he gets nowhere: that is stuck too
+    const off = !here || Math.abs(here.side) > here.e.w / 2 + 1.2; if(!off || Math.hypot(car.x - wig.x, car.z - wig.z) > 4){ wig.x = car.x; wig.z = car.z; wig.t = 0; } else if((keys.gas || keys.brake) && (wig.t += .1) > 9){ wig.t = 0; toRoad(); }
   }
   function toRoad(){ const p = laneNear(car.x, car.z, car.h); if(!p) return; let t = p.t; for(const k of [0, 8, -8, 16, -16, 24]){ const q = clamp(p.t + k, 3, p.L.len - 3); if(traffic.freeAt(p.L, q, 7, 7)){ t = q; break; } } const c = net.lanePos(p.L, t, {}); fade(async () => { car.set(c.x, c.z, Math.atan2(c.dx, c.dz), c.y); chase.first = true; cut = true; }); }
 

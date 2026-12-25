@@ -1,6 +1,6 @@
 # Loyiha holati va o'yinlar bo'yicha topshirish
 
-Holat: 2026-yil 24-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar dizaynini tuzatadi va 2D kasblarni 3D qiladi. Avval `CLAUDE.md` ni o'qing (qoidalar), keyin shu faylni.
+Holat: 2026-yil 25-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar dizaynini tuzatadi va 2D kasblarni 3D qiladi. Avval `CLAUDE.md` ni o'qing (qoidalar), keyin shu faylni.
 
 ## Nima tayyor
 
@@ -10,9 +10,9 @@ Holat: 2026-yil 24-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar di
 
 | Kasb (`id`) | Hozirgi ko'rinishi | Fayllar |
 |---|---|---|
-| Tuman hokimi (`hokim`) | 3D, «Hokim: 5 yil», odamlari boshqa o'yinlardagi haqiqiy modellar, hokimning qora sedani | `game.js`, `world.js`, `office.js`, `home.js`, `hot.js`, `map.js`, `sim.js`, `data.js`, odamlar `hkodam.js`, mashina `hkmalibu.js`, hikoya `story/*.ink`; boshqa o'yinlardan `shahar-odam.js`, `talim-odam.js`, `idora-odam.js`, `kasb-odam.js`, `savdo-odam.js` |
+| Tuman hokimi (`hokim`) | 3D, «Hokim: 5 yil», odamlari boshqa o'yinlardagi haqiqiy modellar, hokimning qora sedani | `game.js`, `world.js`, `office.js`, `home.js`, `hot.js`, `map.js`, `sim.js`, `data.js`, odamlar `hkodam.js`, mashina `hkmalibu.js`, hikoya `story/*.ink`; boshqa o'yinlardan `shahar-odam.js`, `talim-odam.js`, `idora-odam.js`, `kasb-odam.js`, `savdo-odam.js`, `shahar-uy.js` (uydagi mehmonxona) |
 | Sudya (`sudya`) | 3D sud binosi va advokatlik byurosi, «5 kunlik ish haftasi» (1-kun yordamchi, 2-kun advokat, 3–5-kunlar sudya), 22 ta ish, uch tilda | `sudya.js`, `sddata.js`, `sddata2.js`, `sdhome.js`, `sdnarsa.js`, binosi `shsud.js`, rasmlari `shsdrasm.js`, umumiy `kasbish.js` va dvigatel `shhafta.js` (quyida «Sudya o'yini» bo'limida); fayllari `docs/oyinlar/sudya.js`, `sud-xona.js`, `sud-odam.js`; boshqa o'yinlardan: `kasb-odam.js`, `idora-odam.js`, `savdo-odam.js`, `kiyim-odam.js`, `shahar-odam.js`, `shahar-uy.js` |
-| Chegarachi (`chegarachi`) | 3D, «Chegarachi: 5 yil», YPX grafikasi va odamlari bilan | `cgame.js` (o'yin), `chpost.js` (post), `chuy.js` (uy va yotoqxona), `chodam.js` (odamlar, forma), `chstage.js`, `cdata.js`, hikoya `cstory/`; YPX ning `shahar-*.js` fayllaridan foydalanadi |
+| Chegarachi (`chegarachi`) | 3D, «Chegarachi: 5 yil», YPX grafikasi va odamlari bilan | `cgame.js` (o'yin), `chpost.js` (post), `chuy.js` (uy va yotoqxona), `chodam.js` (odamlar, forma), `chstage.js`, `cdata.js`, hikoya `cstory/`; YPX ning `shahar-*.js` fayllaridan va `kasb-odam.js` dan foydalanadi |
 | Taksi haydovchisi (`taksi`) | 3D, haqiqiy Toshkent markazi (YPX shahri), Chevrolet Cobalt, «5 kunlik ish haftasi», uch tilda | `taksi.js`, `taksidata.js`, `shtaksi.js` va shahar `sh*.js`; fayllari `docs/oyinlar/taksi.js` va `shahar-*.js` |
 | YPX xodimi (`ypx`) | 3D, haqiqiy Toshkent markazi, «5 kunlik smena», uch tilda | `ypx.js`, `ypxdata.js`, `ypxhome.js` va shahar: `sh*.js` (quyida «YPX o'yini» bo'limida); fayllari `docs/oyinlar/ypx.js` va `shahar-*.js` |
 | Shifokor (`shifokor`) | 3D poliklinika va mahalla uyi, «5 kunlik ish haftasi», uch tilda | `shifokor.js`, `shifdata.js`, `shifdata2.js`, `shifhome.js` va boshqalar (quyida «Shifokor o'yini» bo'limida); fayllari `docs/oyinlar/shifokor*.js`, `shahar-odam.js`, `shahar-uy.js` |
@@ -30,7 +30,34 @@ Foydalanuvchi qarori (2026-yil 24-dekabr): **Moliya vaziri o'rniga Sudya** (bran
 
 Foydalanuvchi qarori (2026-yil 23-dekabr): chegarachi o'yini YPX dagi grafika va odamlar bilan qayta qilindi. Foydalanuvchi buni to'g'ridan-to'g'ri 1-akkauntdan so'ragani uchun bu ishni 1-akkaunt qildi (`oyin/chegara-real` branch). Ruscha va inglizcha tarjima keyingi alohida ish.
 
+## Tezlik va qotishlar (hamma o'yinlar, 2026-12-25)
+
+Foydalanuvchi so'rovi: «o'yinning har bir qismini sinab ko'r, topilgan hamma lag va xatoni tuzat» (2-akkaunt, branch `oyin/silliq`). O'lchov: har kadrning protsessor vaqti, kech yig'ilgan shaderlar soni, chizish chaqiruvlari. Qotishning asosiy sababi kadr og'irligi emas, birinchi marta ko'rinadigan narsa edi: shader o'sha paytda yig'ilar, rasm o'sha paytda videokartaga chiqardi (birinchi patrul, birinchi kabina, yangi xona, kechqurun: 0,3–3 soniya).
+
+- `src/isit.js`: `warm(renderer, scene, camera, { all, root })` sahnaning hamma shader va rasmlarini boshlash oynasi ortida tayyorlaydi (yashirin narsalar ham), `rehearse` soya va kichik chizishlarni bir marta «mashq» qiladi, `createPace` sekin qurilmada rasm aniqligini bosqichma-bosqich pasaytiradi (tiniqlik qaytib ko'tariladi). **Yangi sahna, xona yoki narsa qo'shsangiz, u ham `warm` dan o'tsin**: chiroqlar soni, soya, `toneMapping` yoki chiqish rangi o'zgarsa, hamma shader qayta yig'iladi, shuning uchun chiroqni o'yin ichida qo'shib-olmang, kuchini 0 qiling.
+- `src/yukla.js`: fayllar ketma-ket emas, birdaniga yuklanadi (`fayllar`), uzilsa qayta urinadi. Sekin internetda (`slowLine`) avval kichik rasmlar (`shahar-rasm-s.js`), kattasi keyin; bir marta yuklangan bo'lsa (`localStorage` `mnj-hd`), keyingi safar darrov kattasi.
+- `src/boshoyna.js`: boshlash oynasi darrov ochiladi, o'yin uning ortida yuklanadi (`.md.start.yuk`, «Yangi o'yin» tugmasida foiz). Testlar `.md.start:not(.yuk)` ni kutadi.
+- Menyu (`engine.js`): kasb tanlab turilganda o'yin fayllari oldindan so'raladi.
+- Tekshirilgan natija (dasturiy grafikali 2 yadroli kompyuter, eng sekin kadr): YPX 68–143 dan 25–34 ms ga, taksi 301–540 dan 35 ms ga, hokim 333–398 dan 40–46 ms ga, xona o'yinlari 170–290 dan 30–142 ms ga, chegarachi 223 dan 39–54 ms ga tushdi.
+
+## Tiniq yuzlar (hamma o'yinlar, 2026-12-25)
+
+O'yindagi odamlarning teksturasi butun tanaga bitta va kichik, shuning uchun yuz yaqindan loyqa va qiyshiq chiqardi. Endi har odamning yuzi alohida kichik rasmda (3–8 KB):
+
+- `assets/yuz/<model>.webp` va `yuz.json` (rasmning modeldagi o'rni, metrda). `ichki/yuz.py ASL ENGIL [nomlar]` yasaydi: modelning asl (og'ir) nusxasidan oldindan chizilgan yuz olinadi, terisi o'yindagi teksturaga moslanadi. Boshqa kiyimli nusxalar (`man2`, `opa3`, `oshpaz`) asosiy modelning yuzidan bo'yab olinadi, soqol qilchalari chiziladi. Asl nusxalar repoda yo'q (og'ir), yangi model qo'shsangiz, uning GLB sidan `ASL` rasmini Blender'da chizing: skript boshidagi izoh.
+- Model o'yin faylida boshqa bo'yga cho'zilgan bo'lsa (hamma `kasb`, `shifokor`, `oqituvchi` modellari 1,70 m), rasm o'rni ham shuncha cho'ziladi (`heights`).
+- `yuz.mjs` (`faces([...])`) rasmlarni odamlar fayliga qo'shadi (`f_<model>`, `f_box`). `shmodel.js` (`faceOf`, `dressed` ning 4-argumenti) o'qiydi, `shodam.js` shaderi rasmni yuzning old tomoniga tushiradi (`tF`, `uF`), chetlarida eski teksturaga silliq o'tadi. `soft: .85` bilan boshga yorug'lik yumshoq tushadi, burun ostida qora dog' chiqmaydi.
+- `src/shalmash.js`: `swapFace(gavda, kim)` — bitta gavda boshqa odamning yuzi bilan (hamma yuz rasmida ko'z va og'iz bir joyda). Chegaradagi zobitlar shu bilan har xil; `atHome` — xodim uyda o'z yuzi bilan, furajkasiz (`uyda`, `uydaf`: YPX va chegarachi).
+- Odamlar fayli o'zgarsa (`*-odam.js`), uni ishlatadigan hamma o'yinni tekshiring. Yaqindan ko'rish: har o'yin sahifasida odamlarni birma-bir chizib ko'ring (old va yon).
+
 ## Hokim o'yini: odamlar va mashina
+
+2026-12-25 da (branch `oyin/silliq`) 2-akkaunt o'zgartirdi:
+- Uy endi boshqa o'yinlardagi haqiqiy mehmonxona (`shxona.js`, `shahar-uy.js`; `home.js` `opts.room`). Fayl o'yin boshlangandan keyin so'raladi, xona parda ortida quriladi (`game.js` `livingRoom`). Eski chizilgan xona (`drawnRoom`) vazir o'yini va fayl kelmagan holat uchun qoldi.
+- Ko'chadagi sahnalar: `LOCS` dagi `ss: [x, z, burchak]` — gapiruvchilar turadigan nuqta va kamera tomoni. Ular nurlar bilan o'lchab topilgan: hech kim yo'lda yoki devor ichida turmaydi, kadrni devor to'smaydi. Avval 22 joydan 14 tasida kimdir to'silgan yoki mashina yo'lida edi. Kamera gapiruvchilar soniga qarab yaqin yoki uzoq turadi (`frameStage`). Yangi joy qo'shsangiz, `ss` ni ham bering.
+- Tirbandlik: «Ortga qaytib, aylanma yo'ldan boraman» javobi o'yinni qotirardi (to'siq yo'lni yopgan, yo'l topilmasdi). Endi orqadagi oxirgi ko'chadan aylanadi (`wayRound`, `canDetour`), baribir yo'l bo'lmasa, 1,5–3 soniyada o'zi ochiladi (`WK.noWay`).
+- Video qo'ng'iroq: hokim qo'l ko'tarmaydi, ekranga qarab o'tiradi, qo'ng'iroq qilgan odam butun ko'rinadi. Kabinet va uyda gapiruvchining yuzi suhbat pufagidan pastda turadi (`setTopInset`).
+- Hikoyaning 187 ta tugunining hammasi bosib o'tildi: `scene.html#scene=@none`, keyin `HK.runKnot(nom)`.
 
 1-akkaunt qildi (foydalanuvchi so'rovi, 2026-12-24, branch `oyin/hokim-odamlar`): «hokimlar multik bo'lib qolmasin», «mashina Malibu, faqat qorasi».
 
@@ -60,10 +87,13 @@ Foydalanuvchi so'rovi (2026-12-24, 2-akkaunt, branch `oyin/odam-yurish`): «odam
 
 ## Chegarachi o'yini: bilish kerak bo'lganlar
 
+2026-12-25 da (branch `oyin/silliq`) 2-akkaunt o'zgartirdi: yo'lovchining yuzi pasportdagi yoshiga mos (`cdata.js` `yosh`, `chodam.js` `lookOf`: 28 gacha `yigit`, 46 gacha `man`, keyin `ota`, `biz`, `bobo`; ayollar `qiz`, `ayol`, `opa`), shuning uchun `kasb-odam.js` ham yuklanadi; yosh qiz ro'molda bo'lishi mumkin (`scarfed`, `qizr1`–`qizr3`); zobitlarning yuzi har xil (`chg_man`, `chgf_ayol`…, hikoyadagilarda `yuz`), o'yinchi (seed 7, 8) o'z yuzida; uyda forma va furajkasiz; kabina chirog'i yo'lovchining yuzini yoritadi; `Siz` gapirganda kamera yo'lovchining yelkasi yonidan qaraydi; monitorda pasport dasturi. Hikoyaning 54 ta tugunining hammasi bosib o'tildi (`cscene.html#scene=@none&m=<oy>`, `CGH.runKnot(nom)`).
+
+
 - Grafika YPX bilan bir xil: osmon (`shosmon.js`), odamlar (`shodam.js`, `shahar-odam.js`), mashinalar (`shmashina.js`), rasmlar (`shahar-rasm*.js`), uy (`shxona.js`, `shahar-uy.js`). `cgame.js` bu fayllarni o'yin boshida `chegara.js` yonidan yuklaydi: `shahar-odam.js`, `shahar-mashina.js`, `shahar-mashina2.js`, `shahar-rasm.js`, `shahar-rasm-k1.js` (telefonda `shahar-rasm-s.js`), `shahar-uy.js`. Artefaktga ham shular yuklanadi.
 - `chodam.js`: chegarachi (yashil, `chg`/`chgf`) va bojxonachi (to'q ko'k, `boj`/`bojf`) formasi YPX xodimi modelidan bo'yab olinadi; qiz, erkak va yigit modellariga yana 5, 5 va 4 xil kiyim rangi qo'shiladi (`qiz1`… `yigit4`). `lookOf(spec)` eski o'yindagi odam tavsifidan model, kiyim va bo'yni tanlaydi. Soxta pasportdagi surat har doim boshqa yuzli modeldan olinadi.
 - `chpost.js`: zal (beshta kabina, ilonsimon navbat, bojxona), smena boshlig'i xonasi (T shaklidagi stol, hamma o'tiradi), qo'shimcha tekshiruv xonasi (tik turib ishlanadigan stol, oltita joy) va besh punktning tashqi manzarasi. Xonalarda yaqin kadr odamlar orasidan to'siqsiz burchakni o'zi tanlaydi (`roomShot`). Pasport va panel rasmlari shu sahnaning uzoqdagi studiyasida chiziladi (`portrait`).
-- `chuy.js`: oila YPX uyida o'tiradi. Dovut-ota yili inspektor postdagi yotoqxonada, oila bilan planshetda video qo'ng'iroq. YPX dagi kabi, ishdan formada keladi.
+- `chuy.js`: oila YPX uyida o'tiradi. Dovut-ota yili inspektor postdagi yotoqxonada, oila bilan planshetda video qo'ng'iroq. Uyda formasiz (`uyda`, `uydaf`), yuzi o'sha.
 - Sinash: `cscene.html#scene=@shift&m=12&fast=1` (smena), `#scene=cg_attest,ct_kinolog&m=11` (xonalar), `#scene=@eve&m=24` (yotoqxona). Sinov sahifasida `window.ChegaraDebug` bor: kim qayerda turgani, `shot(...)`, `setSite(...)`. Odam va kiyim ro'yxati: `test/ch/odamtest.js` (`dist/odamtest.html`). Hikoya sahnalarini bosib o'tib, xatolarni yig'adigan test: `python3 test/ch/sahna.py <knotlar> <oy> <nom>`.
 
 ## MyNextJobs menyusi (kasb egalari aylanasi)
@@ -73,7 +103,7 @@ Foydalanuvchi so'rovi (2026-12-24, 2-akkaunt, branch `oyin/odam-yurish`): «odam
 - Bosh sahifa (`engine.js` dagi `vHome`, `ringInfo`, `ringInit`): 11 kasb egasi to'liq bo'yi bilan aylana bo'lib turadi. Strelkalar, klaviatura (← →, Enter), sichqoncha yoki barmoq bilan surish va yondagi odamni bosish bilan tanlanadi; oldindagisini bosish yoki «O'ynash» o'yinni ochadi. Yonida: o'yin turi, kasb tavsifi, «O'yinda nimalarni o'rganasiz» (3 band), ko'nikmalar, maosh va lavozim zinapoyasi. Tanlangan kasb `sessionStorage` dagi `mnj-ring` da saqlanadi.
 - Matnlar: `manba/kasb-sinovi/mnj.js` (`window.MNJ`: `fy` — profil sahifasidagi kichik yuz rasmining markazi, `fmt` — o'yin turi, `learn` — 3 band). «O'rganasiz» bandlari topshiriqlardagi `les` matnlari va o'yin tavsiflaridan olingan. Qatori yo'q kasb aylanada eski multfilm portreti bilan chiqadi.
 - Rasmlar: `manba/kasb-sinovi/rasm/<kasb>.webp` (500×1280, shaffof fon), saytda `docs/oyinlar/kasb/`. Ular o'yinlardagi odam modellaridan studiyada chizilgan: `manba/hokim/src/kasbrasm.js` (sahna, yorug'lik, poza), `node build-kasbrasm.mjs`, keyin `dist/` da `python3 -m http.server 8781` va `python3 ichki/kasbrasm.py [kasb ...]`. Qaysi kasbga qaysi model: `ichki/kasbrasm.py` dagi `KASB`. Skript `fy` ni ham chiqaradi, uni `mnj.js` ga yozing.
-- Poza: o'yinlardagi tik turishning o'zi (yuqoridagi «Odamlar» bo'limi), faqat bosh sal buriladi. Yuzi buzilgan modellar (biz, vazf, chgf, tadf, man) rasmga olinmaydi. 2026-12-24 da hamma rasm qayta chizildi.
+- Poza: o'yinlardagi tik turishning o'zi (yuqoridagi «Odamlar» bo'limi), faqat bosh sal buriladi. 2026-12-25 da hamma rasm tiniq yuzlar bilan qayta chizildi (modellar o'sha).
 - Yangi kasb qo'shilsa: `KASB` ga model, `mnj.js` ga qator, rasmni chizing, `./build.sh`.
 
 ## 3D qanday ishlaydi
@@ -98,6 +128,9 @@ Foydalanuvchi so'rovi (2026-12-24, 2-akkaunt, branch `oyin/odam-yurish`): «odam
 Talablar: real amaldorlarning ismi ishlatilmaydi; jarima, maosh, narx kabi raqamlar faqat manbasi va sanasi bilan, taxminiy raqam «taxminiy» deb yoziladi (`taksidata.js` dagi kabi). O'yin ichida «Qoidalar» oynasida manbalar ko'rsatiladi.
 
 ## Tekshirish
+
+- Port: hamma Playwright testlari `PORT` ni qabul qiladi (odatda 8777). Uzoq sinov paytida `dist/` ni qayta yig'sangiz, sinov buziladi: `dist/*.js` va `test/pages/*.html` ni boshqa papkaga nusxalab, o'sha yerdan oching.
+- Rasmlarni tez olish uchun chizishni o'chirib qo'ysangiz (`drawElements` ni to'sib), sahna muhiti (PMREM) va portretlar qora chiqadi: bu o'yin xatosi emas.
 
 - Kompyuterda GPU bo'lmasa, Chrome'ni dasturiy grafika bilan ishga tushiring: `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`. Sekin (4–5 kadr/s), lekin to'g'ri ishlaydi.
 - Sinov sahifalari `manba/hokim/test/pages/` da. Ularni `dist/` ga ko'chirib, `dist` ichida `python3 -m http.server 8777` ni ishga tushiring. Taksi uchun `tk.html` (`?fast` animatsiyalarni o'tkazib yuboradi, `?touch` telefon tugmalarini ko'rsatadi, `?lang=ru`). Test rejimida `window.TKG` bor: `sim(soniya, tugmalar)`, `D` (kun), `S` (saqlangan holat), `car`, `taxi`, `park()` (mashinani joriy buyurtma yoki shoxobcha yoniga qo'yadi), `act()`, `accept()`, `jump(kun)`, `shotNow()`, `camAt` (kamerani qo'lda qo'yish).

@@ -177,13 +177,13 @@ export async function start(host, opts = {}){
   function showBubble(anchorId, name, role, cls){ bubWho = anchorId; bubPos = null; bub.className = "hk-bub " + (cls || ""); bub.hidden = false; bub.querySelector(".nm b").textContent = name; bub.querySelector(".nm span").textContent = role || ""; bubTx.textContent = ""; placeBubble(true); }
   function hideBubble(){ bub.hidden = true; bubWho = null; }
   function placeBubble(snap){
-    if(bub.hidden || !bubWho) return;
+    if(bub.hidden || !bubWho){ Hm.setTopInset(topEl.offsetHeight); return; }
     const RM = room(); const p = RM.anchor ? RM.anchor(bubWho, bubV) : null, cam = RM.camera;
     const deskW = !desk.hidden && root.clientWidth > 760 ? desk.offsetWidth + 24 : 0;
     const w = root.clientWidth - deskW, h = root.clientHeight - (!desk.hidden && root.clientWidth <= 760 ? desk.offsetHeight : 0), bw = bub.offsetWidth, bh = bub.offsetHeight;
     let x = w / 2, y = h * .32, tail = false;
     if(p && cam){ p.project(cam); if(p.z < 1 && Math.abs(p.x) < 1.25 && Math.abs(p.y) < 1.25){ x = (p.x * .5 + .5) * root.clientWidth; y = (-p.y * .5 + .5) * root.clientHeight; tail = true; } }
-    const topMin = topEl.offsetHeight + (caseEl.hidden ? 8 : caseEl.offsetHeight + 16), botMax = h - (desk.hidden ? bot.offsetHeight : 0) - 10;
+    const topMin = topEl.offsetHeight + (caseEl.hidden ? 8 : caseEl.offsetHeight + 16), botMax = h - (desk.hidden ? bot.offsetHeight : 0) - 10; Hm.setTopInset(topMin + bh);
     let left = Math.max(8, Math.min(w - bw - 8, x - bw / 2)), top = y - bh - 18; if(top < topMin) top = topMin; if(top + bh > botMax) top = Math.max(topMin, botMax - bh);
     if(bubPos && !snap){ left = bubPos[0] + (left - bubPos[0]) * .25; top = bubPos[1] + (top - bubPos[1]) * .25; }
     bubPos = [left, top]; bub.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)`;

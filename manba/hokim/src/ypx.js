@@ -543,7 +543,7 @@ export async function start(host, opts = {}){
   actBtn.onclick = act;
 
   // ---------- driving: what the road, the lights and the others say about it ----------
-  let bumpT = 0, hitT = 0, ruleT = 0, here = null, lastApp = null, stuckT = 0; const held = [];
+  let bumpT = 0, hitT = 0, ruleT = 0, here = null, lastApp = null, stuckT = 0; const wig = { x: 0, z: 0, t: 0 }; const held = [];
   function drivingRules(dt){
     const kmh = Math.abs(car.u) * 3.6;
     if(car.hitWall > 1.2) snd.crash(Math.min(1, car.hitWall / 12)); if(car.hitWall > 5 && simT - bumpT > 1.5){ bumpT = simT; chase.shake = Math.min(1, car.hitWall / 12); warn("kerb", "kerb", null, { x: -1 }); }
@@ -559,6 +559,8 @@ export async function start(host, opts = {}){
     if(!siren && kmh > (D.limit || 60) + 20){ D.sp = (D.sp || 0) + .1; if(D.sp > 2.5){ D.sp = 0; warn("sp", "ownSp", "ownRedT", { q: -2 }); } } else D.sp = 0;
     // stuck somewhere off the road: put back on the nearest lane
     if((keys.gas || keys.brake) && Math.abs(car.u) < .35) stuckT += .1; else stuckT = Math.max(0, stuckT - .3); if(stuckT > 5.5){ stuckT = 0; toRoad(); }
+    // to and fro in a yard between walls, pedals pressed, but he gets nowhere: that is stuck too
+    const off = !here || Math.abs(here.side) > here.e.w / 2 + 1.2; if(!off || Math.hypot(car.x - wig.x, car.z - wig.z) > 4){ wig.x = car.x; wig.z = car.z; wig.t = 0; } else if((keys.gas || keys.brake) && (wig.t += .1) > 9){ wig.t = 0; toRoad(); }
   }
   function toRoad(){ const n = M.near(car.x, car.z, 160, e => !e.inner && !e.prof && e.len > 30); if(!n) return; M.at(n.e, n.s, o1); const d = n.e.one ? 1 : o1.dx * sin(car.h) + o1.dz * cos(car.h) >= 0 ? 1 : -1, k = d > 0 ? n.e.lf : n.e.lb, L = net.lane(n.e, d, k - 1), t0 = clamp((d > 0 ? n.s : n.e.len - n.s) - L.t0, 4, L.len - 4); let best = t0; for(const q of [0, 8, -8, 16, -16, 24]){ const t = clamp(t0 + q, 3, L.len - 3); if(traffic.freeAt(L, t, 7, 7)){ best = t; break; } } const p = net.lanePos(L, best, {}); fade(async () => { car.set(p.x, p.z, Math.atan2(p.dx, p.dz), p.y); chase.first = true; cut = true; }); }
 
