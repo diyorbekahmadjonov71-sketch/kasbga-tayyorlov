@@ -2,6 +2,7 @@
 import { THREE, Batcher, mat, rbox, box, cyl, sph, flagTex, rng, ease } from "./kit.js";
 import * as CARTOON from "./people.js";
 import { warm, rehearse, screenLike, screenMaterial } from "./isit.js";
+import { faceOf } from "./home.js";
 
 const FONT = "Rubik, Inter, system-ui, sans-serif";
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -149,6 +150,8 @@ export function createOffice(W, opts = {}){
   st.add(box(.2, 3.6, 9.4), M.wall2, -5.2, 1.8, 1.0); st.add(box(.06, 1.0, 9.4), M.woodL, -5.07, .5, 1.0); st.add(box(.1, .06, 9.4), M.wood, -5.05, 1.02, 1.0);
   st.add(box(.2, 3.6, 9.4), M.wall2, 5.2, 1.8, 1.0); st.add(box(.06, 1.0, 9.4), M.woodL, 5.07, .5, 1.0); st.add(box(.1, .06, 9.4), M.wood, 5.05, 1.02, 1.0);
   for(const z of [-3.3]) st.add(box(10.4, .1, .04), M.wood, 0, .05, z);
+  // the fourth wall, behind the viewer: only its inner side is drawn, so it closes the room when the camera looks back at a guest and never hides it in the wide picture
+  for(const [h, y, z, m] of [[3.6, 1.8, 5.7, M.wall2], [1.0, .5, 5.66, M.woodL], [.06, 1.02, 5.64, M.wood], [.14, 3.45, 5.65, M.trim]]){ const w4 = new THREE.Mesh(new THREE.PlaneGeometry(10.4, h), m); w4.rotation.y = Math.PI; w4.position.set(0, y, z); w4.userData.open = true; scene.add(w4); }
   // windows on the left wall
   const views = [];
   for(const [z, off] of [[-1.5, 0], [1.3, .5]]){
@@ -249,7 +252,7 @@ export function createOffice(W, opts = {}){
     b.add(rbox(.32, .02, .24, .01), M.trim, 0, .75, 1.15); b.add(sph(.03, 8, 6), mat("#c0392b"), -.06, .77, 1.12); b.add(sph(.03, 8, 6), mat("#e7b84b"), .02, .77, 1.16); b.add(sph(.03, 8, 6), mat("#6b8e23"), .07, .77, 1.1);
     b.build(scene); }
   st.build(scene);
-  scene.traverse(o => { if(o.isMesh){ o.receiveShadow = true; if(o.castShadow === false) o.castShadow = true; } });
+  scene.traverse(o => { if(o.isMesh){ o.receiveShadow = true; if(o.castShadow === false) o.castShadow = !o.userData.open; } });
   floor.castShadow = false; rug.castShadow = false;
   views.forEach(v => { v.castShadow = false; v.receiveShadow = false; });
 
@@ -439,7 +442,9 @@ export function createOffice(W, opts = {}){
     const a = actors[id]; if(!a) return null;
     a.p.updateMatrixWorld(true); return a.p.userData.top.getWorldPosition(out);
   }
-  function headPos(id, out){ const a = actors[id]; if(!a) return null; a.p.updateMatrixWorld(true); a.p.userData.top.getWorldPosition(out); out.y -= .4; return out; }
+  const HP = v3();
+  function headPos(id, out){ const a = actors[id]; if(!a) return null; const o = a.p.userData.hk && a.p.userData.hk.o; if(o){ faceOf(a, o, HP); return out.copy(a.hp); }
+    a.p.updateMatrixWorld(true); a.p.userData.top.getWorldPosition(out); out.y -= .4; return out; }
   function talk(id, on){ const a = actors[id]; if(a) setTalking(a.p, on); }
   function mood(id, m){ const a = actors[id]; if(a) setMood(a.p, m === "sad" ? "worried" : m || "calm"); }
   function lookAll(id){
@@ -482,19 +487,19 @@ export function createOffice(W, opts = {}){
         if(portrait){
           const toL = lp.clone().sub(sp); toL.y = 0; toL.normalize();
           const D = Math.min(sp.distanceTo(lp) * .72, 1.9);
-          const pos = sp.clone().addScaledVector(toL, D); pos.y = sp.y + .38;
+          const pos = sp.clone().addScaledVector(toL, D); pos.y = sp.y + (drawPeople ? .18 : .38);
           pos.x = Math.max(-4.6, Math.min(4.6, pos.x)); pos.z = Math.max(-3.05, Math.min(6, pos.z));
-          const tgt = sp.clone(); tgt.y -= .3; return { pos, tgt, fov: 50 };
+          const tgt = sp.clone(); tgt.y -= drawPeople ? .10 : .3; return { pos, tgt, fov: 50 };
         }
         const back = .85, sideD = .55;
         const c1 = lp.clone().addScaledVector(d, -back).addScaledVector(s1, sideD), c2 = lp.clone().addScaledVector(d, -back).addScaledVector(s2, sideD);
         let pos = c1.z > c2.z + .05 ? c1 : c2.z > c1.z + .05 ? c2 : (Math.abs(c1.x) > Math.abs(c2.x) ? c1 : c2);
         pos.x = Math.max(-4.6, Math.min(4.6, pos.x)); pos.z = Math.max(-3.05, Math.min(6, pos.z));
-        pos.y = lp.y + (portrait ? .55 : .42);
-        const tgt = sp.clone(); tgt.y -= portrait ? .32 : .22;
+        pos.y = lp.y + (portrait ? .55 : .42) - (drawPeople ? .2 : 0);
+        const tgt = sp.clone(); tgt.y -= drawPeople ? .10 : portrait ? .32 : .22;
         return { pos, tgt, fov };
       }
-      if(sp){ const tgt = sp.clone(); tgt.y -= .25; return { pos: tgt.clone().add(v3(0, .6, 3)), tgt, fov }; }
+      if(sp){ const tgt = sp.clone(); tgt.y -= drawPeople ? .10 : .25; return { pos: tgt.clone().add(v3(0, .6, 3)), tgt, fov }; }
     }
     // wide
     const tgt = v3(0, .9, -.15); const need = Math.max(2.35 / tn, (portrait ? 2.15 : 3.6) / (tn * aspect));
@@ -509,10 +514,10 @@ export function createOffice(W, opts = {}){
     shotCur = { ...shotCur, to: s };
   }
   // ---------- render ----------
-  let first = true;
+  let first = true, topTarget = 0;
   function resize(w, h){ vw = w; vh = h; aspect = w / h; }
   function setBottomInset(px){ bottomTarget = px; }
-  function setTopInset(px){ topInset = px; }
+  function setTopInset(px){ topTarget = px; }
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function render(dt, t){
     const cv = renderer.domElement; const w = cv.clientWidth, h = cv.clientHeight; if(w !== vw || h !== vh) resize(w, h);
@@ -532,7 +537,7 @@ export function createOffice(W, opts = {}){
       if(shotT >= 1) shotFrom = { pos: target.pos, tgt: target.tgt, fov: target.fov };
     }
     if(first){ const s = computeShot("wide"); shotCur = { pos: s.pos, tgt: s.tgt, fov: s.fov }; shotFrom = { ...shotCur }; first = false; }
-    bottomInset += (bottomTarget - bottomInset) * Math.min(1, dt * 7);
+    bottomInset += (bottomTarget - bottomInset) * Math.min(1, dt * 7); topInset += (topTarget - topInset) * Math.min(1, dt * 7);
     camera.fov = shotCur.fov || 40;
     const drift = reduce ? 0 : shotKey === "desk" ? .15 : 1;
     camera.position.set(shotCur.pos.x + (Math.sin(t * .23) * .05 + pointer.x * .12) * drift, shotCur.pos.y + (Math.sin(t * .31) * .03 - pointer.y * .06) * drift, shotCur.pos.z);
@@ -550,7 +555,7 @@ export function createOffice(W, opts = {}){
         W.renderTo(rt, tvCam);
       }
     }
-    if(drawPeople) drawPeople(scene, camera, dt, { H: 1.84, floor: 0 });
+    if(drawPeople) drawPeople(scene, camera, dt, { H: 1.84, floor: 0, shade: false });
     renderer.render(scene, camera);
   }
   function onPointer(e){ const r = renderer.domElement.getBoundingClientRect(); pointer.x = ((e.clientX - r.left) / r.width - .5) * 2; pointer.y = ((e.clientY - r.top) / r.height - .5) * 2; }
@@ -558,7 +563,7 @@ export function createOffice(W, opts = {}){
   setTOD("day"); tvLive("tuman"); if(LIVE) drawTvCap(W.locs.tuman.name, true);
   return {
     /** the first look at this room must not stop the game: its programs, pictures and shadows are made ready behind the start window */
-    warm: async () => { const put = () => { if(drawPeople) drawPeople(scene, camera, 0, { H: 1.84, floor: 0 }); }; put(); await warm(renderer, scene, camera); put(); rehearse(renderer, scene, camera, o => o.geometry && o.geometry.instanceCount === 0); },
+    warm: async () => { const put = () => { if(drawPeople) drawPeople(scene, camera, 0, { H: 1.84, floor: 0, shade: false }); }; put(); await warm(renderer, scene, camera); put(); rehearse(renderer, scene, camera, o => o.geometry && o.geometry.instanceCount === 0); },
     scene, camera, seats: SEATS,
     render, resize, setTOD, setSeason, setBottomInset, setTopInset,
     setActor, enter, leave, leaveGuests, freeSeat, has: id => !!actors[id] && actors[id].state !== "leaving",

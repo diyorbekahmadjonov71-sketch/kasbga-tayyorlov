@@ -432,7 +432,7 @@ export function createCheckpoint(W, { lowPower = false, tex, people: PD, cars: C
   function portrait(spec, opts = {}) {
     const look = spec.not ? lookOf(spec, lookOf(spec.not)) : lookOf(spec), key = JSON.stringify(look) + (opts.bg || ""); if (pCache.has(key)) return pCache.get(key);
     const o = new P.Odam(look.type, { x: studio.x, y: 0, z: studio.z, h: .1, k: look.k, tint: look.tint, clip: "tur", far: true }); o.t = .5; o.rate = 0;
-    const hd = o.joint("Head", v3()); pcam.position.set(hd.x + .04, hd.y + .05, hd.z + 1.75); pcam.lookAt(hd.x, hd.y - .07, hd.z); pcam.updateMatrixWorld(); backdrop.material.color.set(opts.bg || "#dfe5ea");
+    const hd = o.joint("Head", v3()); pcam.position.set(hd.x + .04, hd.y + .08, hd.z + 1.80); pcam.lookAt(hd.x, hd.y + .01, hd.z); /* the peaked cap has to fit too */ pcam.updateMatrixWorld(); backdrop.material.color.set(opts.bg || "#dfe5ea");
     const url = W.snap(scene, pcam, 240, 296, () => P.update(0, pcam)); o.remove(); P.update(0, camera); pCache.set(key, url); return url;
   }
   // ---------- camera ----------

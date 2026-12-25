@@ -3,6 +3,7 @@
 # YouTube'ning o'rniga soxta pleyer va soxta qidiruv javobi ishlatiladi (bu muhitda YouTube'ga ulanib bo'lmaydi).
 # Oldin: node build-taksi.mjs && node build-ypx.mjs, tk.html va yp.html ni dist/ ga ko'chiring, dist/ da python3 -m http.server 8777.
 import sys, os, json, base64
+PORT = __import__("os").environ.get("PORT", "8777")
 sys.path.insert(0, os.path.dirname(__file__)); from oyna import *
 OUT = os.environ.get("OUT", "/tmp/musiqa"); os.makedirs(OUT, exist_ok=True)
 PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==")
@@ -32,7 +33,7 @@ def page(p, game="tk", w=1280, h=720, q="lang=uz&fast", fake=True, search="ok"):
         route.fulfill(status=200, content_type="application/json", body=json.dumps({"items": ITEMS if ok or search == "ok" else []}))
     g.route("https://www.googleapis.com/**", api); g.route("https://i.ytimg.com/**", lambda r: r.fulfill(status=200, content_type="image/png", body=PNG))
     G = "TKG" if game.startswith("tk") else "YPG"
-    g.goto(f"http://localhost:8777/{game}.html?" + q); g.wait_for_selector("[data-v=new]", timeout=300000); g.evaluate(G + ".mute=true")
+    g.goto("http://localhost:" + PORT + f"/{game}.html?" + q); g.wait_for_selector(".md.start:not(.yuk) [data-v=new]", timeout=300000); g.evaluate(G + ".mute=true")
     g.click("[data-v=new]")
     for _ in range(300):
         if g.evaluate("!!document.querySelector('[data-v=go]')"): break

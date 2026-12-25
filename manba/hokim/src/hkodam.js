@@ -9,7 +9,7 @@ import { addUniforms } from "./chodam.js";
 import { personSpec as baseSpec } from "./people.js";
 import { textTex } from "./kit.js";
 import { CHARS } from "./data.js";
-import { fayllar } from "./yukla.js";
+import { fayl, fayllar } from "./yukla.js";
 
 export const personSpec = baseSpec;
 const BASE = (() => { try { const s = document.currentScript && document.currentScript.src; return s ? s.slice(0, s.lastIndexOf("/") + 1) : ""; } catch (e) { return ""; } })();
@@ -25,6 +25,9 @@ export async function loadPeople(prog = () => {}) {
   addUniforms(data); for (const t of ["chg", "chgf", "boj", "bojf"]) delete data.men[t]; // the border guards are not needed here
   PD = data; return PD;
 }
+
+/** the pictures and furniture of the living room (the file of the other games): asked for after the start, so that nobody waits for it */
+export const roomFile = () => fayl(BASE, "shahar-uy").then(() => window.ShUy);
 
 // ---------------------------------------------------------------- who is who
 const hash = (s) => { s = (s ^ 61) ^ (s >>> 16); s = (s + (s << 3)) >>> 0; s ^= s >>> 4; s = Math.imul(s, 0x27d4eb2d) >>> 0; s ^= s >>> 15; return s >>> 0; };
@@ -129,9 +132,10 @@ function poseOf(u, mh) {
 const needPose = (u) => !!(u.pose === "sit" || u.umb || u.sign || u.anim === "happy" || u.anim === "phone" || u.head.rotation.y);
 
 /** draw everybody whose anchor is in this scene; H = how tall a grown person is in the scene's own units (before the anchor's scale) */
-export function drawPeople(scene, camera, dt, { H = 1.72, seat = .5, floor = null } = {}) {
+/** shade: do shadows fall on the people (outdoors yes; in a room the lamps would draw noses and hair on the faces as beards) */
+export function drawPeople(scene, camera, dt, { H = 1.72, seat = .5, floor = null, shade = true } = {}) {
   const P = sys(); if (!P) return;
-  if (holder.parent !== scene) scene.add(holder); cur = scene;
+  if (holder.parent !== scene) scene.add(holder); cur = scene; for (const m of holder.children) if (m.isMesh) m.receiveShadow = shade;
   for (const g of anchors) {
     const u = g.userData, h = u.hk; let r = g, vis = g.visible;
     while (r.parent) { r = r.parent; if (!r.visible && r !== scene) vis = false; }
@@ -164,12 +168,12 @@ let PR = null;
 /** a head-and-shoulders picture of a person (PNG data URL), drawn by the given renderer in a small studio */
 export function portraitOf(renderer, spec, size = 220) {
   const P = sys(); if (!P) return "";
-  if (!PR) { const sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight("#f2f5f8", "#8a7d70", 1.1)); const key = new THREE.DirectionalLight("#fff4e6", 2.1); key.position.set(-1.6, 2.6, 3); sc.add(key); const rim = new THREE.DirectionalLight("#cfe4ff", 1.4); rim.position.set(2.2, 2.4, -2.4); sc.add(rim); PR = { sc, cam: new THREE.PerspectiveCamera(24, 1, .05, 20) }; }
+  if (!PR) { const sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight("#f4f8fb", "#b9ab98", 1.9)); const key = new THREE.DirectionalLight("#fff3e0", 1.3); key.position.set(-1.0, 1.9, 3); sc.add(key); const rim = new THREE.DirectionalLight("#cfe4ff", .8); rim.position.set(2.2, 2.4, -2.4); sc.add(rim); PR = { sc, cam: new THREE.PerspectiveCamera(24, 1, .05, 20) }; }
   const look = lookOf(spec), mh = PD.men[look.type].h, was = holder.parent, on = [];
   for (const g of anchors) { const o = g.userData.hk.o; if (o && o.on) { on.push(o); o.on = false; } }
   const o = new P.Odam(look.type, { x: 0, y: 0, z: 0, h: .3, k: 1.72 * look.ks / mh, tint: look.tint, clip: "tur", far: true }); o.t = .5; o.rate = 0;
   PR.sc.add(holder); P.update(0, PR.cam); const hd = o.joint("Head", new THREE.Vector3());
-  PR.cam.position.set(.18, hd.y + .02, 1.25); PR.cam.lookAt(0, hd.y - .06, 0); PR.cam.updateProjectionMatrix();
+  PR.cam.position.set(.18, hd.y + .06, 1.32); PR.cam.lookAt(0, hd.y + .03, 0); // the whole head, a hat too PR.cam.updateProjectionMatrix();
   P.update(0, PR.cam); renderer.render(PR.sc, PR.cam); const url = renderer.domElement.toDataURL("image/png");
   o.remove(); for (const q of on) q.on = true; if (was) was.add(holder); else PR.sc.remove(holder); void size; return url;
 }

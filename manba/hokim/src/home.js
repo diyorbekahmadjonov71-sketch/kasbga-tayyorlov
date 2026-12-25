@@ -4,6 +4,8 @@ import { THREE, Batcher, mat, rbox, box, cyl, sph, rng, ease } from "./kit.js";
 import * as CARTOON from "./people.js";
 
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+/** where the face of a real model is (a.hp): it follows the head slowly, so that the camera does not nod with whoever is speaking */
+export function faceOf(a, o, tmp){ o.joint("Head", tmp); tmp.y += .07 * (a.scale || 1); if(!a.hp || a.hp.distanceToSquared(tmp) > .04) a.hp = tmp.clone(); else a.hp.lerp(tmp, .05); return a.hp; }
 function canvasTex(w, h, draw){ const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"); if(draw) draw(x, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.userData = { c, x }; return t; }
 
 // seat = hips position on the floor plan + facing angle
@@ -24,8 +26,13 @@ export function createHome(W, opts = {}){
   // the people: the hokim game passes its real models (hkodam.js) as opts.people; the minister's game keeps the cartoon people.js
   const { personSpec, makePerson, animPerson, setMood, setTalking } = opts.people || CARTOON, drawPeople = opts.people ? opts.people.drawPeople : null;
   const { renderer } = W;
-  const scene = new THREE.Scene(); scene.background = new THREE.Color("#141a22");
-  const camera = new THREE.PerspectiveCamera(40, 1, .05, 60);
+  // opts.room: the realistic living room of the other games (shxona.js): the same floor plan, real furniture. Without it the old drawn room is built
+  const room = opts.room || null, scene = room ? room.scene : new THREE.Scene(), camera = room ? room.camera : new THREE.PerspectiveCamera(40, 1, .05, 60);
+  if(!room) scene.background = new THREE.Color("#141a22");
+  const SEATS = room ? { ...HOME_SEATS, hokim: { p: [-1.62, 0, .15], ry: Math.PI / 2 }, turmush: { p: [-1.1, 0, -.66], ry: .1 }, s1: { p: [-.55, 0, -.66], ry: 0 }, s2: { p: [0, 0, -.66], ry: 0 }, s3: { p: [.62, 0, -.66], ry: 0 }, s4: { p: [1.18, 0, -.66], ry: -.06 }, ona: { p: [1.62, 0, .15], ry: -Math.PI / 2 }, mehmon: { p: [.05, 0, 1.12], ry: -2.2 } } : HOME_SEATS;
+  let curStyle = "kv";
+  const old = room ? null : drawnRoom();
+  function drawnRoom(){
   const R = rng(91);
   // lights: evening home
   const hemi = new THREE.HemisphereLight("#ffeedd", "#4a3a30", .55); scene.add(hemi);
@@ -76,7 +83,6 @@ export function createHome(W, opts = {}){
   const win = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.25), new THREE.MeshBasicMaterial({ map: nightTex })); win.position.set(-2.2, 1.85, -3.18); plainG.add(win);
   // home style: the old flat, the renovated flat, or the house with a yard
   const STYLE = { yotoq: ["#cfd6c8", "#c3ccbc", "#7d8378", nightTex], kv: ["#ddd0b8", "#d2c3a8", "#6e4a31", nightTex], kvr: ["#f6f0e6", "#ece4d6", "#9a6a43", nightTex], hovli: ["#f2e7d3", "#e9dbc1", "#7a5236", yardTex], villa: ["#f4ecdc", "#efe5d2", "#efebe4", yardTex] };
-  let curStyle = "kv";
   function setStyle(k){ curStyle = k; const st0 = STYLE[k] || STYLE.kv; M.wall.color.set(st0[0]); M.wall2.color.set(st0[1]); M.floor.color.set(st0[2]); win.material.map = st0[3]; win.material.needsUpdate = true;
     const v = k === "villa", dm = k === "yotoq"; lux.visible = v; plainG.visible = !v; dorm.visible = dm; suz.visible = !dm; rug.visible = !dm; lamp.intensity = v ? 30 : 22; hemi.intensity = v ? .7 : .55; M.chair.color.set(v ? "#3a2418" : "#7a4a2c"); M.cushion.color.set(v ? "#7a1f2b" : "#9b2a2a"); M.sofa.color.set(v ? "#b8925a" : "#3f5f7a"); }
   pb.add(box(1.8, .1, .1), M.cloth, -2.2, 2.52, -3.15); pb.add(box(1.8, .1, .12), M.cloth, -2.2, 1.18, -3.13); pb.add(box(.1, 1.35, .1), M.cloth, -3.07, 1.85, -3.15); pb.add(box(.1, 1.35, .1), M.cloth, -1.33, 1.85, -3.15); pb.add(box(.06, 1.25, .05), M.cloth, -2.2, 1.85, -3.15);
@@ -129,20 +135,7 @@ export function createHome(W, opts = {}){
     for(const x of [3.45, 4.1]){ db.add(rbox(.62, 1.9, .5, .02), locker, x, .95, -2.95); db.add(box(.04, .22, .02), steel, x + .2, 1.05, -2.69); for(let k = 0; k < 3; k++) db.add(box(.36, .02, .01), mat("#3d443a"), x, 1.7 - k * .05, -2.695); }
     db.add(box(1.1, .8, .04), board, -.45, 1.9, -3.16); for(const [x, y] of [[-.72, 2.08], [-.25, 2.05], [-.55, 1.7], [-.15, 1.72]]) db.add(box(.3, .36, .01), paper, x, y, -3.13);
     db.build(dorm); }
-  // the tablet on the table for video calls (the son in the USA joins the family dinner)
-  const tabTex = canvasTex(512, 352); const tab = new THREE.Group(); tab.position.set(-.55, .79, -.28); tab.rotation.y = .12; tab.visible = false; scene.add(tab);
-  { const b = new Batcher(); b.add(rbox(.36, .25, .018, .012), M.black, 0, .15, 0); b.add(box(.05, .12, .03), M.black, 0, .05, -.06); b.add(box(.14, .01, .12), M.black, 0, .005, -.05); b.build(tab);
-    tab.children.forEach(m => { m.rotation.x = -.18; }); const scr = new THREE.Mesh(new THREE.PlaneGeometry(.33, .225), new THREE.MeshBasicMaterial({ map: tabTex, toneMapped: false })); scr.position.set(0, .152, .011); scr.rotation.x = -.18; tab.add(scr); }
-  const tabTop = new THREE.Object3D(); tabTop.position.set(0, .33, 0); tab.add(tabTop);
-  function tvCall(url, name, where){
-    const x = tabTex.userData.x, w = 512, h = 352; const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#2a3b52"); g.addColorStop(1, "#141c28"); x.fillStyle = g; x.fillRect(0, 0, w, h);
-    const done = () => { x.fillStyle = "rgba(0,0,0,.55)"; x.fillRect(0, h - 54, w, 54); x.fillStyle = "#fff"; x.font = "700 26px Rubik, Inter, sans-serif"; x.textBaseline = "middle"; x.fillText(name, 18, h - 27); x.font = "500 20px Rubik, Inter, sans-serif"; x.fillStyle = "#b9d4f0"; x.textAlign = "right"; x.fillText(where || "", w - 18, h - 27); x.textAlign = "left";
-      x.fillStyle = "#e74c3c"; x.beginPath(); x.arc(w - 30, 28, 9, 0, 7); x.fill(); x.fillStyle = "#3a4a5e"; x.fillRect(w - 128, 48, 104, 72); x.strokeStyle = "#fff"; x.lineWidth = 2; x.strokeRect(w - 128, 48, 104, 72); tabTex.needsUpdate = true; };
-    if(url){ const im = new Image(); im.onload = () => { const s0 = Math.min(w / im.width, (h - 54) / im.height) * 1.15; x.drawImage(im, (w - im.width * s0) / 2, (h - 54 - im.height * s0) / 2 + 10, im.width * s0, im.height * s0); done(); }; im.src = url; } else done();
-    tabTex.needsUpdate = true;
-  }
   scene.traverse(o => { if(o.isMesh){ o.receiveShadow = true; o.castShadow = true; } }); floor.castShadow = false; rug.castShadow = false;
-
   // the minister's villa: marble floor, a glass wall to the lit garden and pool, columns, a crystal chandelier, a fireplace and a painting
   function buildVilla(){
     const g = new THREE.Group(), b = new Batcher(), r = rng(57);
@@ -183,10 +176,30 @@ export function createHome(W, opts = {}){
     b.build(g); g.traverse(o => { if(o.isMesh){ o.receiveShadow = true; o.castShadow = o !== mf && o !== glass; } });
     return g;
   }
+  return { setStyle, doorPivot, tvGlow, lux };
+  }
+  // the renovated flat and the house have lighter walls than the old flat
+  const setStyle = k => { if(old) return old.setStyle(k); curStyle = k; room.wall.color.set({ kv: "#efe3cf", kvr: "#ffffff", hovli: "#fff4e2" }[k] || "#ffffff"); };
+  const doorPivot = room ? room.door : old.doorPivot, blackM = mat("#16181c", { r: .4 });
+  // the tablet on the table for video calls (the son in the USA joins the family dinner)
+  const tabTex = canvasTex(512, 352); const tab = new THREE.Group(); tab.position.set(-.55, room ? .768 : .79, room ? -.1 : -.28); tab.rotation.y = .12; tab.visible = false; scene.add(tab);
+  { const b = new Batcher(); b.add(rbox(.36, .25, .018, .012), blackM, 0, .15, 0); b.add(box(.05, .12, .03), blackM, 0, .05, -.06); b.add(box(.14, .01, .12), blackM, 0, .005, -.05); b.build(tab);
+    tab.children.forEach(m => { m.rotation.x = -.18; }); const scr = new THREE.Mesh(new THREE.PlaneGeometry(.33, .225), new THREE.MeshBasicMaterial({ map: tabTex, toneMapped: false })); scr.position.set(0, .152, .011); scr.rotation.x = -.18; tab.add(scr); }
+  const tabTop = new THREE.Object3D(); tabTop.position.set(0, .33, 0); tab.add(tabTop);
+  function tvCall(url, name, where){
+    const x = tabTex.userData.x, w = 512, h = 352; const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#2a3b52"); g.addColorStop(1, "#141c28"); x.fillStyle = g; x.fillRect(0, 0, w, h);
+    const done = () => { x.fillStyle = "rgba(0,0,0,.55)"; x.fillRect(0, h - 54, w, 54); x.fillStyle = "#fff"; x.font = "700 26px Rubik, Inter, sans-serif"; x.textBaseline = "middle"; x.fillText(name, 18, h - 27); x.font = "500 20px Rubik, Inter, sans-serif"; x.fillStyle = "#b9d4f0"; x.textAlign = "right"; x.fillText(where || "", w - 18, h - 27); x.textAlign = "left";
+      x.fillStyle = "#e74c3c"; x.beginPath(); x.arc(w - 30, 28, 9, 0, 7); x.fill(); x.fillStyle = "#3a4a5e"; x.fillRect(w - 128, 48, 104, 72); x.strokeStyle = "#fff"; x.lineWidth = 2; x.strokeRect(w - 128, 48, 104, 72); tabTex.needsUpdate = true; };
+    if(url){ const im = new Image(); im.onload = () => { const s0 = Math.min(w / im.width, (h - 54) / im.height) * 1.15; x.drawImage(im, (w - im.width * s0) / 2, (h - 54 - im.height * s0) / 2 + 10, im.width * s0, im.height * s0); done(); }; im.src = url; } else done();
+    tabTex.needsUpdate = true;
+  }
+
   // ---------- actors ----------
+  // how tall a grown person is here (the drawn furniture is larger than life); no hard shadows of noses and hair on the faces
+  const BIG = { H: room ? 1.72 : 1.84, floor: 0, shade: false };
   const actors = {};
   const tmp = v3(0, 0, 0), tmp2 = v3(0, 0, 0);
-  function seatPos(a){ const S = HOME_SEATS[a.seat]; const s = a.scale || 1; a.p.position.set(S.p[0], Math.max(0, .5 - .5 * s), S.p[2]); a.p.rotation.y = S.ry; a.p.userData.pose = "sit"; a.p.userData.anim = "idle"; a.state = "seated"; }
+  function seatPos(a){ const S = SEATS[a.seat]; const s = a.scale || 1; a.p.position.set(S.p[0], Math.max(0, .5 - .5 * s) - (room && a.seat === "mehmon" ? .07 : 0), S.p[2]); a.p.rotation.y = S.ry; a.p.userData.pose = "sit"; a.p.userData.anim = "idle"; a.state = "seated"; }
   function make(id, spec, scale = 1){ const p = makePerson(personSpec(spec.seed || 1, spec), "calm"); p.scale.setScalar(scale); if(drawPeople && scale < 1) p.userData.ks = 1; /* the real models: the size of a child is this scale alone */ scene.add(p); return { id, p, seat: null, state: "idle", path: null, res: null, scale }; }
   function setActor(id, spec, seat, scale = 1){ if(actors[id]){ scene.remove(actors[id].p); delete actors[id]; } const a = make(id, spec, scale); actors[id] = a; a.seat = seat; seatPos(a); return a; }
   // someone who does not sit down with the hokim (stands by the door)
@@ -195,7 +208,7 @@ export function createHome(W, opts = {}){
   function freeSeat(){ return ["mehmon", "s4", "s3"].find(s => !Object.values(actors).some(a => a.seat === s && a.state !== "leaving")) || "mehmon"; }
   // route from the door to a seat (back-row seats go round the right end of the table)
   function route(seat){
-    const S = HOME_SEATS[seat]; const back = S.p[2] < 0;
+    const S = SEATS[seat]; const back = S.p[2] < 0;
     const stand = back ? v3(S.p[0], 0, -1.2) : v3(S.p[0] + Math.sin(S.ry) * -.55, 0, S.p[2] + Math.cos(S.ry) * -.55 + .5);
     return back ? [DOOR.in.clone(), v3(2.6, 0, 1.6), v3(2.5, 0, -1.25), stand] : [DOOR.in.clone(), v3(2.2, 0, 2.2), stand];
   }
@@ -232,12 +245,14 @@ export function createHome(W, opts = {}){
     doorPivot.rotation.y += ((near ? -1.3 : 0) - doorPivot.rotation.y) * Math.min(1, dt * 5);
   }
   function anchor(id, out){ if(id === "tab"){ tab.updateMatrixWorld(true); return tabTop.getWorldPosition(out); } const a = actors[id]; if(!a) return null; a.p.updateMatrixWorld(true); return a.p.userData.top.getWorldPosition(out); }
-  function headPos(id, out){ const a = actors[id]; if(!a) return null; a.p.updateMatrixWorld(true); a.p.userData.top.getWorldPosition(out); out.y -= .4 * a.scale; return out; }
+  const HP = v3();
+  function headPos(id, out){ const a = actors[id]; if(!a) return null; const o = a.p.userData.hk && a.p.userData.hk.o; if(o){ faceOf(a, o, HP); return out.copy(a.hp); }
+    a.p.updateMatrixWorld(true); a.p.userData.top.getWorldPosition(out); out.y -= .4 * a.scale; return out; }
   const talk = (id, on) => { const a = actors[id]; if(a) setTalking(a.p, on); };
   const mood = (id, m) => { const a = actors[id]; if(a) setMood(a.p, m === "sad" ? "worried" : m || "calm"); };
   function lookAll(id){ const src = id === "tab" ? tabTop : actors[id] ? actors[id].p.userData.top : null; for(const a of Object.values(actors)) a.p.userData.lookAt = a.id === id ? (id === "hokim" ? null : actors.hokim ? actors.hokim.p.userData.top : null) : src; }
   // ---------- camera ----------
-  let aspect = 1, bottomInset = 0, bottomTarget = 0, vw = 1, vh = 1, shotKey = "wide", shotArg = null, cur = null, from = null, sT = 1, sDur = 1, mainGuest = null;
+  let aspect = 1, bottomInset = 0, bottomTarget = 0, topInset = 0, topTarget = 0, vw = 1, vh = 1, shotKey = "wide", shotArg = null, cur = null, from = null, sT = 1, sDur = 1, mainGuest = null;
   function compute(kind, arg){
     const portrait = aspect < 1, fov = portrait ? 54 : 40, tn = Math.tan(fov * Math.PI / 360);
     if(kind === "tab"){ tab.updateMatrixWorld(true); const tp = tabTop.getWorldPosition(v3()); tp.y -= .14; return { pos: v3(tp.x + .55, tp.y + .42, tp.z + (portrait ? 2.1 : 1.65)), tgt: v3(tp.x - .15, tp.y - .05, tp.z), fov: portrait ? 50 : 42 }; }
@@ -250,11 +265,11 @@ export function createHome(W, opts = {}){
         const D = portrait ? 2.5 : 2.15;
         const pos = sp.clone().addScaledVector(dir, D); pos.y = sp.y + (portrait ? .6 : .72);
         pos.x = Math.max(-4.4, Math.min(4.4, pos.x)); pos.z = Math.max(-2.9, Math.min(5, pos.z));
-        const sc = actors[arg].scale || 1; pos.y = sp.y + (portrait ? .6 : .72) * Math.max(.7, sc); const tgt = sp.clone(); tgt.y -= (portrait ? .3 : .22) * sc; return { pos, tgt, fov: portrait ? 50 : 42 };
+        const sc = actors[arg].scale || 1; pos.y = sp.y + (room ? .38 : portrait ? .6 : .72) * Math.max(.7, sc); const tgt = sp.clone(); tgt.y -= (room ? .10 : portrait ? .3 : .22) * sc; return { pos, tgt, fov: portrait ? 50 : 42 };
       }
     }
     const villa = curStyle === "villa";
-    const tgt = villa ? v3(-.25, 1.2, -.25) : v3(0, .85, .1); const need = Math.max(1.9 / tn, (portrait ? 1.9 : 3.0) / (tn * aspect)) * (villa ? 1.12 : 1);
+    const tgt = villa ? v3(-.25, 1.2, -.25) : v3(0, .85, .1); const need = Math.max((room ? 1.78 : 1.9) / tn, (portrait ? 1.9 : room ? 2.8 : 3.0) / (tn * aspect)) * (villa ? 1.12 : 1);
     return { pos: tgt.clone().addScaledVector(villa ? v3(0, .3, .95).normalize() : v3(0, .45, .9).normalize(), need), tgt, fov };
   }
   function shot(kind = "wide", arg = null, dur = 1){
@@ -267,28 +282,31 @@ export function createHome(W, opts = {}){
   function render(dt, t){
     const cv = renderer.domElement, w = cv.clientWidth, h = cv.clientHeight; if(w !== vw || h !== vh){ vw = w; vh = h; aspect = w / h; }
     step(dt, t);
-    tvGlow.intensity = 2 + Math.sin(t * 7) * .6 + Math.sin(t * 2.3) * .4;
-    if(lux.visible && lux.userData.fire){ const f = lux.userData.fire; f.material.opacity = .75 + Math.sin(t * 11) * .1 + Math.sin(t * 4.3) * .08; f.scale.y = 1 + Math.sin(t * 7.7) * .12; }
+    if(old){ old.tvGlow.intensity = 2 + Math.sin(t * 7) * .6 + Math.sin(t * 2.3) * .4; }
+    if(room && room.pouf) room.pouf.visible = Object.values(actors).some(a => a.seat === "mehmon");
+    if(old && old.lux.visible && old.lux.userData.fire){ const f = old.lux.userData.fire; f.material.opacity = .75 + Math.sin(t * 11) * .1 + Math.sin(t * 4.3) * .08; f.scale.y = 1 + Math.sin(t * 7.7) * .12; }
     if(!cur){ shot("wide", null, .01); }
     const target = compute(shotKey, shotArg); sT = Math.min(1, sT + dt / (reduce ? .01 : sDur)); const e = ease(sT);
     cur.pos = from.pos.clone().lerp(target.pos, e); cur.tgt = from.tgt.clone().lerp(target.tgt, e); cur.fov = from.fov + (target.fov - from.fov) * e;
     if(sT >= 1) from = { pos: target.pos, tgt: target.tgt, fov: target.fov };
-    bottomInset += (bottomTarget - bottomInset) * Math.min(1, dt * 7);
+    bottomInset += (bottomTarget - bottomInset) * Math.min(1, dt * 7); topInset += (topTarget - topInset) * Math.min(1, dt * 7); // the picture sits in the free part between the bar (and the speech bubble) and the answers
     camera.fov = cur.fov; camera.position.set(cur.pos.x + Math.sin(t * .23) * .04, cur.pos.y + Math.sin(t * .31) * .025, cur.pos.z); camera.lookAt(cur.tgt);
-    const shift = bottomInset / 2, fullH = h + 2 * Math.abs(shift);
+    const shift = (bottomInset - topInset) / 2, fullH = h + 2 * Math.abs(shift);
     if(Math.abs(shift) > .5) camera.setViewOffset(w, fullH, 0, Math.abs(shift) + shift, w, h); else camera.clearViewOffset();
     camera.aspect = w / fullH; camera.updateProjectionMatrix();
-    if(drawPeople) drawPeople(scene, camera, dt, { H: 1.84, floor: 0 });
-    renderer.render(scene, camera);
+    if(room){ room.front.position.copy(camera.position); room.front.position.y += .5; room.front.target.position.copy(cur.tgt); room.front.target.updateMatrixWorld(); }
+    if(drawPeople) drawPeople(scene, camera, dt, BIG);
+    const ex = renderer.toneMappingExposure; if(room) renderer.toneMappingExposure = 1; // the district's hour of the day does not light the room
+    renderer.render(scene, camera); renderer.toneMappingExposure = ex;
   }
   return {
     /** the first look at this room must not stop the game: its programs, pictures and shadows are made ready behind the start window */
-    warm: async () => { const put = () => { if(drawPeople) drawPeople(scene, camera, 0, { H: 1.84, floor: 0 }); }; put(); await warm(renderer, scene, camera); put(); rehearse(renderer, scene, camera, o => o.geometry && o.geometry.instanceCount === 0); },
+    warm: async () => { const put = () => { if(drawPeople) drawPeople(scene, camera, 0, BIG); }; put(); await warm(renderer, scene, camera); put(); rehearse(renderer, scene, camera, o => o.geometry && o.geometry.instanceCount === 0); },
     setStyle, tvCall, setTablet: on => { tab.visible = !!on; },
-    scene, camera, seats: HOME_SEATS, render, setActor, setStanding, clear, enter, leave, freeSeat, has: id => !!actors[id] && actors[id].state !== "leaving",
+    scene, camera, seats: SEATS, render, setActor, setStanding, clear, enter, leave, freeSeat, has: id => !!actors[id] && actors[id].state !== "leaving",
     anchor, talk, mood, lookAll, shot, shotKey: () => shotKey,
     leaveGuests: () => Promise.all(Object.values(actors).filter(a => a.seat === "mehmon").map(a => leave(a.id))),
-    setBottomInset: px => { bottomTarget = px; }, setTopInset: () => {}, setTOD: () => {}, setSeason: () => {}, setDoc: () => {}, tvLive: () => {}, ring: () => {}, phonePose: on => { const a = actors.hokim; if(a) a.p.userData.anim = on ? "phone" : "idle"; },
+    setBottomInset: px => { bottomTarget = px; }, setTopInset: px => { topTarget = px; }, setTOD: () => {}, setSeason: () => {}, setDoc: () => {}, tvLive: () => {}, ring: () => {}, phonePose: on => { const a = actors.hokim; if(a) a.p.userData.anim = on ? "phone" : "idle"; },
     dispose: () => {}
   };
 }

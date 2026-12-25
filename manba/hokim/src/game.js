@@ -7,6 +7,7 @@ import { createOffice, DOC_KIND } from "./office.js";
 import { createVoice, voiceParams } from "./voice.js";
 import { GROUPS, CHARS, CARDS, PLAN, STAJ, SEASONS, BUDGET_YEAR, ENDINGS, FOLLOW, HOT, MUST } from "./data.js";
 import { createHome } from "./home.js";
+import { createRoom } from "./shxona.js";
 import * as HKODAM from "./hkodam.js";
 import { createStart } from "./boshoyna.js";
 import { warm, rehearse } from "./isit.js";
@@ -85,7 +86,7 @@ export async function start(host, opts = {}){
     feat: [["Real ma'lumotlar", "Demografiya, bog'cha, maktab, migratsiya: stat.uz va rasmiy manbalar asosida"], ["Vijdon sinovi", "Buyruqni bajarasizmi yoki xalq manfaatini himoya qilasizmi?"], ["Bosimga chidamlilik", "Taymerli qarorlar, qo'ng'iroqlar, inqirozlar"], ["Bilim daftari", "Har qarordan keyin qonun va raqam bilan izoh"], ["Shaxsiy hayot", "Oila, 4 farzand, oylik, kredit, odatlar va vasvasalar"], ["Tuman iqtisodi", "Soliq, prognoz, qish ko'miri, zaxira va eksport"]] });
   const gone = () => start0 && start0.st.gone, prog = v => { if(start0) start0.prog(v); };
   try { await document.fonts.load("800 40px Rubik"); } catch(e){}
-  const setTopH = () => root.style.setProperty("--topH", topEl.offsetHeight + "px");
+  let topH = 0; const setTopH = () => { topH = topEl.offsetHeight; root.style.setProperty("--topH", topH + "px"); };
   new ResizeObserver(setTopH).observe(topEl); setTopH();
   const lowPower = window.innerWidth < 760;
   // the people of the district are the real models of the other games (hkodam.js): their files are loaded first
@@ -94,8 +95,14 @@ export async function start(host, opts = {}){
   await sleep(0); const W = await createWorld(cv, { labelHost: root, lowPower, keep: !!opts.keep }); prog(.85); await sleep(0); if(gone()) return W.dispose();
   if(opts.keep) window.HK_W = W;
   const O = createOffice(W, { lowPower, people: HKODAM }); prog(.92); await sleep(0);
-  const Hm = createHome(W, { lowPower, people: HKODAM }); prog(.94); await sleep(0); if(gone()) return W.dispose();
+  let Hm = createHome(W, { lowPower, people: HKODAM }); prog(.94); await sleep(0); if(gone()) return W.dispose();
   if(!opts.scene){ await warm(W.renderer, W.scene, W.camera); rehearse(W.renderer, W.scene, W.camera, o => o.geometry && o.geometry.instanceCount === 0); prog(.96); await sleep(0); await O.warm(); prog(.98); await sleep(0); await Hm.warm(); if(gone()) return W.dispose(); }
+  // the realistic living room (shxona.js, as in the other games): its file comes after the start and it is built while a window is being read;
+  // if the first evening comes sooner, it is built behind the curtain, and without the file the drawn room stays
+  let roomP = null;
+  const livingRoom = () => (roomP ||= HKODAM.roomFile().then(async P => { if(dead) return; const h = createHome(W, { lowPower, people: HKODAM, room: await createRoom(W.renderer, P, { hi: !lowPower, plates: [[-.51, -.30], [1.10, -.28]], pouf: true }) }); await h.warm(); if(mode !== "home") Hm = h; else spare = h; }).catch(e => { console.warn(e); roomP = null; }));
+  let spare = null;
+  async function roomLater(){ await sleep(5000); try { await HKODAM.roomFile(); } catch(e){ return; } for(let k = 0; k < 400 && ov.hidden && !dead; k++) await sleep(150); if(!dead) livingRoom(); }
   const rnd = () => Math.random();
   const voice = createVoice({ base: opts.voiceBase || "ovoz/" });
 
@@ -236,7 +243,7 @@ export async function start(host, opts = {}){
   const DOCK = new Set(["qabul", "masala", "kengash", "kirish", "inqiroz", "majlis", "loyiha", "mavsum"]);
   let mode = "town", caller = null, kindNow = "masala", caseTitle = "", curDoc = null, hist = [];
   const moodP = m => m === "sad" ? "worried" : (m || "calm");
-  async function fade(fn){ fadeEl.classList.add("on"); await sleep(opts.fast ? 0 : 240); fn(); await sleep(opts.fast ? 0 : 60); fadeEl.classList.remove("on"); }
+  async function fade(fn, wait){ fadeEl.classList.add("on"); await sleep(opts.fast ? 0 : 240); if(wait) await wait(); fn(); await sleep(opts.fast ? 0 : 60); fadeEl.classList.remove("on"); }
   async function setMode(m, loc){
     if(m === "field" && mode === "field"){ W.stage(loc); return; }
     if(m === mode) return;
@@ -246,7 +253,7 @@ export async function start(host, opts = {}){
       else if(m === "home"){ W.clearStage(); W.setInset(0); W.setView(Hm); }
       else { W.setView(null); O.setBottomInset(0); Hm.setBottomInset(0); W.clearStage(); if(m === "field") W.stage(loc); }
       mode = m; root.dataset.mode = m;
-    });
+    }, m === "home" ? async () => { if(spare){ Hm = spare; spare = null; } else if(window.ShUy) await livingRoom(); } : null);
   }
   const room = () => mode === "home" ? Hm : O;
   const isRoom = () => mode === "office" || mode === "home";
@@ -300,7 +307,7 @@ export async function start(host, opts = {}){
   }
   function hideBubble(){ bub.hidden = true; bubWho = null; }
   function placeBubble(snap){
-    if(bub.hidden || !bubWho) return;
+    if(bub.hidden || !bubWho){ if(isRoom()) room().setTopInset(topH); return; }
     let p = null, cam = null;
     if(isRoom()){ p = room().anchor(bubWho, bubV); cam = room().camera; }
     else if(mode === "field" || mode === "walk"){ p = mode === "walk" && bubWho === "hokim" ? W.walk.anchor(bubV) : W.anchorOf(bubWho, bubV); cam = W.camera; }
@@ -308,6 +315,7 @@ export async function start(host, opts = {}){
     let x = w / 2, y = h * .32, tail = false;
     if(p && cam){ p.project(cam); if(p.z < 1 && Math.abs(p.x) < 1.25 && Math.abs(p.y) < 1.25){ x = (p.x * .5 + .5) * w; y = (-p.y * .5 + .5) * h; tail = true; } }
     const topMin = topEl.offsetHeight + (caseEl.hidden ? 8 : caseEl.offsetHeight + 16), botMax = h - bot.offsetHeight - 10;
+    if(isRoom()) room().setTopInset(topMin + bh); // the speaker's face stays below the bubble
     let left = Math.max(8, Math.min(w - bw - 8, x - bw / 2));
     let top = y - bh - 18; if(top < topMin){ top = topMin; } if(top + bh > botMax) top = Math.max(topMin, botMax - bh);
     if(bubPos && !snap){ left = bubPos[0] + (left - bubPos[0]) * .25; top = bubPos[1] + (top - bubPos[1]) * .25; }
@@ -944,14 +952,14 @@ export async function start(host, opts = {}){
       for(const [k, v] of Object.entries(e.ko || {})) ev.push(["ko", [k, v]]);
       applyEvents(ev.filter(x => !isLater(x))); defer("Probka: " + J.t, "Yo'lda", J.ops[i][0], ev.filter(isLater), { p: e.pul < 0 ? .85 : .6, okT });
       const far = W.walk.dist() > 7;
-      const ways = ["Avtobusga o'taman: avtobus yo'lagi bo'sh", far ? null : "Piyoda boraman", "Ortga qaytib, aylanma yo'ldan boraman", "Probka tarqalishini kutaman (~35 daqiqa)"].filter(Boolean);
+      const ways = ["Avtobusga o'taman: avtobus yo'lagi bo'sh", far ? null : "Piyoda boraman", W.walk.canDetour() ? "Ortga qaytib, aylanma yo'ldan boraman" : null, "Probka tarqalishini kutaman (~35 daqiqa)"].filter(Boolean);
       const w = ways[await askChoice(h.must ? `«${h.t}» kutib turmaydi. Qanday yetib borasiz?` : `Qanday yetib borasiz?`, ways)];
       if(w.startsWith("Avtobus")){
         const b = W.walk.takeBus(target); flash("Yaqin bekatga borasiz: avtobus o'z yo'lagida probkani chetlab o'tadi");
         await b.done; clock += b.wait + b.len * .9 + b.walk * 2.5; tick(); await atPlace(target, true); return;
       }
       if(w.startsWith("Piyoda")){ const f = W.walk.walkOn(target); await f.done; clock += f.len * 2.5; tick(); await atPlace(target, true); return; }
-      if(w.startsWith("Ortga")){ W.walk.detour(); flash("Navigator boshqa yo'lni ko'rsatdi"); }
+      if(w.startsWith("Ortga")){ const q = W.walk.canDetour(); if(q && q.pose){ await fade(() => { W.walk.detour(); }); clock += 4 + q.back * 1.5; tick(); } else W.walk.detour(); flash("Navigator boshqa yo'lni ko'rsatdi"); }
       else { clock += 35; tick(); W.walk.clearJam(); W.walk.target(target); }
       busy = false; W.walk.lock(false); await after();
     };
@@ -1321,6 +1329,7 @@ export async function start(host, opts = {}){
   // ---------- start screen ----------
   async function setup(){
     if(opts.scene){
+      try { await HKODAM.roomFile(); } catch(e){} // the single scenes of the tests show the realistic room too
       closeModal(); S = fresh(); S.ayol = !!opts.ayol; S.qi = opts.qi || 0; drawTop(false); applyWorld(); setupOfficeCast();
       window.HK = { runKnot, O, W, story, get S(){ return S; } };
       S.m = opts.m || 0; S.qi = Math.floor(S.m / 3); applyWorld(); drawTop(false);
@@ -1339,7 +1348,7 @@ export async function start(host, opts = {}){
     const pm = W.portrait({ seed: 8, female: false, age: "adult", skin: "#e0ac83", suit: true, tie: "#0d6b74", hair: "#2b211b", hat: "none", moustache: false, beard: false, eye: "#4a2c17" }, "happy");
     const pf = W.portrait({ seed: 7, female: true, age: "adult", skin: "#efc9a8", suit: true, tie: "#0d6b74", hair: "#3b2414", scarf: null, eye: "#4a2c17" }, "happy");
     W.focus("tuman", 2.5);
-    prog(1); if(gone()) return exit(); const v = await start0.go([pm, pf]), g = start0.st.ayol ? "f" : "m"; closeModal();
+    prog(1); if(gone()) return exit(); const v = await start0.go([pm, pf]), g = start0.st.ayol ? "f" : "m"; closeModal(); if(v !== "exit") roomLater();
     if(v === "exit") return exit();
     if(v === "cont"){
       S = Object.assign(fresh(), saved);

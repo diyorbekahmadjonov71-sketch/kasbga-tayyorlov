@@ -6,6 +6,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { createRoom, SEATS as HOME_SEATS } from "./shxona.js";
 import { createPeople } from "./shodam.js";
 import { lookOf } from "./chodam.js";
+import { loadImage } from "./shtex.js";
 const V = (x, y, z) => new THREE.Vector3(x, y, z), ease = (u) => u * u * (3 - 2 * u), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const OUT = V(5.6, 0, 2.6), IN = V(3.8, 0, 2.6), DX = 24; // the dormitory room stands 24 m away in the same scene
 const FONT = "Rubik, Inter, system-ui, sans-serif";
@@ -18,7 +19,7 @@ export async function createHome(renderer, cv, files, data, { lowPower = false }
   const tx = (img, rep = 1) => { const t = new THREE.Texture(img); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.anisotropy = 8; t.needsUpdate = true; return t; };
   // ---- the dormitory room at the post: a bed, a table with the tablet, a locker, a window
   const dorm = new THREE.Group(); scene.add(dorm); dorm.visible = false;
-  { const I = {}; await Promise.all(["pol", "deraza"].map(async (n) => { const im = new Image(); im.src = files[n]; await im.decode(); I[n] = im; }));
+  { const I = {}; await Promise.all(["pol", "deraza"].map(async (n) => { I[n] = await loadImage(files[n]); }));
     const fl = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 5.2).rotateX(-Math.PI / 2), M({ map: tx(I.pol, 2), color: "#cbb79c", roughness: .5 })); fl.position.set(DX, 0, 0); fl.receiveShadow = true; dorm.add(fl);
     const paint = M({ color: "#cfd8cf", roughness: .95 }), white = M({ color: "#efefea", roughness: .6 });
     for (const [w, x, z, ry] of [[4.6, 0, -2.6, 0], [5.2, -2.3, 0, Math.PI / 2], [5.2, 2.3, 0, -Math.PI / 2], [4.6, 0, 2.6, Math.PI]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, 2.8), paint); m.position.set(DX + x, 1.4, z); m.rotation.y = ry; m.receiveShadow = true; dorm.add(m); }

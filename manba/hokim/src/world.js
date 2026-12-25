@@ -1182,8 +1182,10 @@ export async function createWorld(canvas, opts = {}){
     const s0 = o.start; WK.car.position.set(s0.x, 0, s0.z); WK.car.rotation.y = s0.ry; WK.camHead = s0.ry;
     WK.inCar = true; WK.me.visible = false; if(WK.fol) WK.fol.visible = false; WK.me.position.copy(WK.car.position);
     for(const h of o.sites || []) addSite(h);
-    const [fx, fz] = fwd(s0.ry); camera.position.set(s0.x - fx * 1.6, 1.0, s0.z - fz * 1.6); controls.target.set(s0.x + fx, .1, s0.z + fz);
+    snapCam();
   }
+  /** the camera straight behind the car, without a flight across the district */
+  function snapCam(){ const c = WK.car, ry = c.rotation.y, [fx, fz] = fwd(ry), x = c.position.x, z = c.position.z; WK.camHead = ry; camera.position.set(x - fx * 1.6, 1.0, z - fz * 1.6); controls.target.set(x + fx, .1, z + fz); }
   function addSite(h){
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: markerTex(h.color || "#e0483e", h.icon || "!"), depthTest: false, transparent: true }));
     sp.scale.setScalar(.36); sp.position.set(h.x, .95, h.z); sp.renderOrder = 10; sp.userData = { id: h.id, x: h.x, z: h.z, base: .95 };
@@ -1249,7 +1251,12 @@ export async function createWorld(canvas, opts = {}){
   }
   function chauffeur(dt, t){
     const car = WK.car; if(!WK.ap || WK.ap.id !== WK.target) makeAutoPath(); const ap = WK.ap;
-    if(!ap){ WK.v = 0; return; } // parked, waiting for the next place: the clock does not run
+    if(!ap){ WK.v = 0; // parked, waiting for the next place: the clock does not run
+      if(!WK.target || WK.sites[WK.target].done){ WK.noWay = 0; return; }
+      // a place was chosen but no road leads there from here: the jam is let go, and in the worst case he is taken to the place, so that the day never stops
+      WK.noWay = (WK.noWay || 0) + dt; if(WK.noWay > 1.5 && (WK.jam || WK.avoid)){ clearJam(); WK.avoid = null; WK.noWay = 0; } else if(WK.noWay > 3){ WK.noWay = 0; const id = WK.target; carTo(id); snapCam(); arrive(WK.sites[id]); }
+      return; }
+    WK.noWay = 0;
     const [x0, z0] = pathAt(ap, ap.s), [x1, z1] = pathAt(ap, ap.s + .3), [xa, za] = pathAt(ap, ap.s + .6), [xb, zb] = pathAt(ap, ap.s + 1.3);
     const hd = Math.atan2(x1 - x0, z1 - z0); let tr = Math.atan2(xb - xa, zb - za) - hd; tr = Math.abs(Math.atan2(Math.sin(tr), Math.cos(tr)));
     const remain = ap.L - ap.s; let want = Math.min(2.0 - Math.min(1.4, tr * 1.5), .3 + remain * .9) * (weather.kind === "snow" ? .72 : weather.kind === "rain" || weather.kind === "fog" ? .85 : 1);
@@ -1465,7 +1472,22 @@ export async function createWorld(canvas, opts = {}){
     return true;
   }
   function clearJam(){ if(WK.jam){ WK.jam.cars.forEach(g => dyn.remove(g)); WK.jam = null; WK.avoid = null; } }
-  function detour(){ if(WK.jam){ WK.avoid = WK.jam.nodes; WK.jam.hit = true; computeGps(); } WK.ap = null; WK.lock = false; }
+  // another way round the jam: from where he stands if the road allows it; if not (the barrier in the middle of the avenue), from the last side street behind him
+  function wayRound(){
+    const s0 = WK.sites[WK.target], car = WK.car; if(!s0 || !WK.jam) return null; const av = WK.jam.nodes, here = { x: car.position.x, z: car.position.z, ry: car.rotation.y };
+    const direct = driveRoute(here, s0.park, av); if(direct) return { len: direct.len, pose: null, back: 0 };
+    const [fx, fz] = fwd(here.ry); let best = null;
+    GRAPH.forEach((n, u) => {
+      if(av.has(u)) return; const ox = n.x - here.x, oz = n.z - here.z, al = ox * fx + oz * fz, lat = Math.abs(-ox * fz + oz * fx); if(al > -.3 || al < -11 || lat > .9) return;
+      for(const v of n.adj){ if(av.has(v)) continue; const m = GRAPH[v], dx = m.x - n.x, dz = m.z - n.z, L = Math.hypot(dx, dz); if(L < .8) continue; const ux = dx / L, uz = dz / L; if(Math.abs(ux * fx + uz * fz) > .5) continue;
+        const off = m.main && n.main ? CAR_LANE : .19, d = Math.min(1.5, L * .6), pose = { x: n.x + ux * d - uz * off, z: n.z + uz * d + ux * off, ry: Math.atan2(ux, uz) }, r = driveRoute(pose, s0.park, av); if(!r) continue;
+        const c = r.len - al * 1.2; if(!best || c < best.c) best = { c, len: r.len, pose, back: -al }; }
+    });
+    return best;
+  }
+  /** false: there is no other way (the answer is then not offered) */
+  const canDetour = () => wayRound();
+  function detour(){ const w = wayRound(); if(WK.jam){ WK.avoid = WK.jam.nodes; WK.jam.hit = true; } if(w && w.pose){ for(const o of traffic) if(Math.hypot(o.g.position.x - w.pose.x, o.g.position.z - w.pose.z) < 1.3) place(o, true); WK.car.position.set(w.pose.x, 0, w.pose.z); WK.car.rotation.y = w.pose.ry; snapCam(); } else if(!w) clearJam(); WK.v = 0; computeGps(); WK.ap = null; WK.lock = false; return w; }
   // ride the bus on its own lane past the jam, all the way to the place; the bus stops next to it
   const LANE_NODES = new Set(GRAPH.map((n, i) => n.main ? -1 : i).filter(i => i >= 0));
   function takeBus(id){
@@ -1851,7 +1873,7 @@ export async function createWorld(canvas, opts = {}){
     actorTalk: (id, on) => { const p = actors[id]; if(p) p.userData.talking = !!on; },
     activeCam: () => camera,
     walk: { start: walkStart, stop: walkStop, on: () => WK.on, done: spotDone, add: addSite, target: setTarget, input: c => { Object.assign(WK.ctl, c); }, lock: v => { WK.lock = !!v; if(v) WK.v = 0; }, auto: v => { WK.auto = !!v; WK.ap = null; WK.v = 0; if(!v && WK.target) computeGps(); },
-      backToCar, carTo, placeJam, clearJam, detour, takeBus, walkOn, nextLight, _crash: (kind, sp) => { if(WK.cb.onCrash) WK.cb.onCrash({ kind, speed: sp }); }, dist: () => WK.gpsLen, speed: () => WK.v, inCar: () => WK.inCar, busy: () => !!WK.seq,
+      backToCar, carTo, placeJam, clearJam, detour, canDetour, takeBus, walkOn, nextLight, _crash: (kind, sp) => { if(WK.cb.onCrash) WK.cb.onCrash({ kind, speed: sp }); }, dist: () => WK.gpsLen, speed: () => WK.v, inCar: () => WK.inCar, busy: () => !!WK.seq,
       face: (x, z) => { if(WK.me) WK.me.rotation.y = Math.atan2(x - WK.me.position.x, z - WK.me.position.z); }, pos: () => WK.me ? [WK.me.position.x, WK.me.position.z] : null,
       anchor: (out) => { const o = WK.inCar ? WK.car : WK.me; if(!o) return null; return (out || new THREE.Vector3()).set(o.position.x, WK.inCar ? .45 : .62, o.position.z); } },
     coins: (from, to) => { const L = LOCS[from] || LOCS.hokimiyat; burst(L.p[0], 1.4, L.p[2], "coins", 18); },

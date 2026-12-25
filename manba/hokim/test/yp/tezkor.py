@@ -3,6 +3,7 @@
 # Tezlanish, 300 km/soat cheklovi va to'qnashuvlar brauzersiz: node test/yp/tezkor-fizika.mjs
 import sys, os, json
 from playwright.sync_api import sync_playwright
+PORT = __import__("os").environ.get("PORT", "8777")
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/shots/tezkor"; os.makedirs(OUT, exist_ok=True)
 ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--no-sandbox"]
 HELP = """()=>{YPG.mute=true;window.nap=(ms=0)=>new Promise(r=>setTimeout(r,ms));window.until=async(f,max=60,inp={})=>{let t=0;while(!f()&&t<max){YPG.sim(.1,inp);t+=.1;await nap()}return +t.toFixed(1)};window.Q=s=>document.querySelector(s)}"""
@@ -16,7 +17,7 @@ with sync_playwright() as p:
     # 1) the counter: one call short of the car
     g = b.new_page(viewport=dict(width=1280, height=720)); er = []
     g.on("pageerror", lambda e: er.append(str(e)[:300])); g.add_init_script("localStorage.setItem('kasb-ypx-tezkor-v1', JSON.stringify({n: 19}))")
-    g.goto("http://localhost:8777/yp.html?lang=uz"); g.wait_for_selector(".gsel", timeout=150000); g.evaluate(HELP); g.evaluate(START)
+    g.goto("http://localhost:" + PORT + "/yp.html?lang=uz"); g.wait_for_selector(".md.start:not(.yuk) [data-v=new]", timeout=150000); g.evaluate(HELP); g.evaluate(START)
     check(not g.evaluate("YPG.W.fast") and abs(g.evaluate("YPG.car.spec().vmax") - 62) < 1e-6, "19 ta chaqiruvda oddiy patrul mashinasi")
     r = g.evaluate("""async()=>{YPG.jump(0,0);await until(()=>YPG.D.call,30);const k=YPG.D.call;
       // the call ends the way any call ends: back on patrol
@@ -33,7 +34,7 @@ with sync_playwright() as p:
     # 2) the fast car itself
     g = b.new_page(viewport=dict(width=1280, height=720)); er = []
     g.on("pageerror", lambda e: er.append(str(e)[:300])); g.on("console", lambda m: er.append(m.text[:300]) if m.type == "error" and "404" not in m.text else None)
-    g.goto("http://localhost:8777/yp.html?lang=uz#tezkor"); g.wait_for_selector(".gsel", timeout=150000); g.evaluate(HELP); note = g.evaluate(START)
+    g.goto("http://localhost:" + PORT + "/yp.html?lang=uz#tezkor"); g.wait_for_selector(".md.start:not(.yuk) [data-v=new]", timeout=150000); g.evaluate(HELP); note = g.evaluate(START)
     check("Tezkor patrul mashinasi" in note, "smena oynasida eslatma")
     check(g.evaluate("YPG.W.fast") and abs(g.evaluate("YPG.car.spec().vmax") * 3.6 - 300) < 1e-6, "tezkor mashina, cheklov 300 km/soat")
     g.evaluate("YPG.shotNow()"); g.screenshot(path=f"{OUT}/1-tashqi.png")
