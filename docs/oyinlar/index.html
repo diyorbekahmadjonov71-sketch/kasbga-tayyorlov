@@ -6,6 +6,8 @@
 <title>MyNextJob</title>
 <meta property="og:title" content="MyNextJob">
 <meta property="og:site_name" content="MyNextJob">
+<!-- visits are counted at mynextjob.goatcounter.com: no cookies, nothing about the player is sent -->
+<script data-goatcounter="https://mynextjob.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta name="claude:search" content="MyNextJob: yoshlar uchun kasb simulyatori oʻyini. Kasb egalari aylana boʻylab turadi, oʻyinchi ularni chapga-oʻngga surib tanlaydi va kasb haqida oʻqiydi. Oʻyinchi hokim, sudya, taʼlim vaziri, oʻqituvchi, shifokor, chegarachi, taksi haydovchisi, YPX xodimi kabi 11 kasbdan birini tanlab, hujjat tekshiradi, qaror qabul qiladi, maoshi natijaga qarab oʻzgaradi. Har topshiriqda animatsion sahna va gazeta yangiliklari bor. Hokim kasbi 5 yillik karyera rejimi: 3D tuman xaritasi, real demografik maʼlumotlar, vaqt bosimi va noqonuniy buyruq bilan vijdon sinovi. Papers, Please va Suzerain uslubidagi taʼlimiy oʻyin.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -1838,9 +1840,11 @@ function oldindan(id){
   const Y = window.ShYuk || (window.ShYuk = {}), F = window.ShFayl || (window.ShFayl = {}), n = "shahar-odam"; if(F[n] || Y[n]) return Y[n];
   return (Y[n] = yukla(n + ".js").then(() => { F[n] = 1; }, e => { delete Y[n]; throw e; })); }).catch(() => {}).finally(() => { OLDIN = null; }); }, 2000);
 }
+// counted at mynextjob.goatcounter.com as events (only the gameʼs name, nothing about the player); without the counter nothing happens
+const gc = (path, title) => { try { const g = window.goatcounter; if(g && g.count) g.count({ path, title, event: true }); } catch(e){} };
 function launch3D(id){
  const [file, name, title, what, bg] = UCH3D[id], html = document.documentElement; clearTimeout(ODD);
- const go = () => { html.style.overflow = "hidden"; window[name].start(document.body, { onExit: () => { html.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best[id]; if(!b || r.score > b.sc){ G.best[id] = {sc: r.score, st: r.stars}; saveG(); } } }); };
+ const go = () => { gc("oyin-ochildi/" + id, title + ": oʻyin ochildi"); html.style.overflow = "hidden"; window[name].start(document.body, { onExit: () => { html.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { gc("oyin-tugadi/" + id, title + ": oxirigacha oʻynaldi"); const b = G.best[id]; if(!b || r.score > b.sc){ G.best[id] = {sc: r.score, st: r.stars}; saveG(); } } }); };
  if(window[name]) return go(); if(document.querySelector(".mnj-yuk")) return;
  const ld = document.createElement("div"); ld.className = "mnj-yuk"; ld.setAttribute("role", "status"); ld.style.background = `rgba(${bg},.94)`;
  ld.innerHTML = `<div><b>${title} rejimi yuklanmoqda</b><span>${what}</span><i><u></u></i></div>`; document.body.appendChild(ld);

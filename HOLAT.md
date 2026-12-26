@@ -127,6 +127,14 @@ Foydalanuvchi so'rovi (2026-12-24, 2-akkaunt, branch `oyin/odam-yurish`): «odam
 - Kasbiy profil (`engine.js`: `skills`, `matches`): 3D o'yinlarda alohida ko'nikma topshiriqlari yo'q, shuning uchun ko'nikmalar kasb kartasidagi qiymatlar (`d*.js`) va o'yinchining natijasidan (0–1000) hisoblanadi. 2026-12-25 gacha profil 3D o'yinlardan keyin ham bo'sh turardi. Sertifikat ustuni faqat sertifikat bo'lsa chiqadi.
 - Yangi kasb qo'shilsa: `KASB` ga model, `mnj.js` ga qator, rasmni chizing, `./build.sh`.
 
+## Tashriflar hisoblagichi (GoatCounter, 2026-12-26)
+
+Foydalanuvchi so'rovi: saytga necha kishi kirib chiqayotganini bilish. Hisob foydalanuvchining o'zida: `https://mynextjob.goatcounter.com` (paroli faqat unda). Cookie ishlatilmaydi, foydalanuvchi haqida ma'lumot yuborilmaydi.
+- Skript ikki sahifada: Bilga (`manba/bilga/src/index.html`) va MyNextJob menyusi (`manba/kasb-sinovi/src.html`). Ular sahifa yuklanganda bitta tashrif sanaydi: `/kasbga-tayyorlov/` (Bilga) va `/kasbga-tayyorlov/oyinlar/` (menyu).
+- O'yinlar menyu ichida ochiladi, shuning uchun ular hodisa (event) sifatida sanaladi (`engine.js` dagi `gc()`): `oyin-ochildi/<kasb>` o'yin ochilganda, `oyin-tugadi/<kasb>` o'yin oxirigacha o'ynalganda (`onFinish`). Faqat kasbning nomi yuboriladi.
+- Bilga serverining CSP'si `gc.zgo.at` va `mynextjob.goatcounter.com` ga ruxsat beradi (`manba/bilga/server/server.mjs`).
+- Sinovlarda (`localhost`) GoatCounter o'zi sanamaydi. Claude artefaktlarida tashqi skript to'silishi mumkin: u yerdagi tashriflarni artefaktning o'z statistikasi ko'rsatadi.
+
 ## 3D qanday ishlaydi
 
 - three.js 0.170. Har bir 3D o'yin esbuild bilan bitta IIFE faylga yig'iladi va `window` ga bitta obyekt chiqaradi: `HokimGame`, `VazirGame`, `ChegaraGame` (`build.mjs`), `TaksiGame` (`build-taksi.mjs`), `YpxGame` (`build-ypx.mjs`), `ShifokorGame` (`build-shifokor.mjs`), `OqituvchiGame` (`build-oqituvchi.mjs`), `TalimGame` (`build-talim.mjs`), `SoliqGame` (`build-soliq.mjs`), `BankGame` (`build-bank.mjs`), `TadbirkorGame` (`build-tadbirkor.mjs`), `SudyaGame` (`build-sudya.mjs`).
