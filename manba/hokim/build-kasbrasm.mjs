@@ -1,4 +1,4 @@
-// MyNextJobs menyusi uchun kasb egalarining rasmini chizadigan sahifa: dist/kasbrasm.js. Odamlar o'yinlarning o'z fayllaridan (dist/*-odam.js) olinadi.
+// MyNextJob menyusi uchun kasb egalarining rasmini chizadigan sahifa: dist/kasbrasm.js. Odamlar o'yinlarning o'z fayllaridan (dist/*-odam.js) olinadi.
 // Chizish: python3 ichki/kasbrasm.py
 import * as esbuild from "esbuild";
 import fs from "fs";

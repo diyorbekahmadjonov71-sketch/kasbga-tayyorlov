@@ -94,7 +94,7 @@ export const TALK = {
 };
 
 export const UI = {
-  title: ["Taksi haydovchisi", "Таксист", "Taxi driver"], sub: ["MyNextJobs · 5 kunlik ish haftasi", "MyNextJobs · 5-дневная рабочая неделя", "MyNextJobs · a 5-day working week"],
+  title: ["Taksi haydovchisi", "Таксист", "Taxi driver"], sub: ["MyNextJob · 5 kunlik ish haftasi", "MyNextJob · 5-дневная рабочая неделя", "MyNextJob · a 5-day working week"],
   lead: ["Siz Toshkentda taksi haydovchisisiz: Chevrolet Cobalt'da ilovadan buyurtma olasiz, yo'lovchi va taomni haqiqiy ko'chalar bo'ylab manzilga yetkazasiz. Yo'l haqi, komissiya, benzin va jarimalar haqiqiy raqamlar bilan.", "Вы таксист в Ташкенте: на Chevrolet Cobalt берёте заказы из приложения и везёте пассажиров и еду по настоящим улицам. Тариф, комиссия, бензин и штрафы — реальные цифры.", "You are a taxi driver in Tashkent: in a Chevrolet Cobalt you take orders from the app and carry passengers and food along the real streets. Fares, commission, fuel and fines are real figures."],
   f1: [["Buyurtmalar", "Заказы", "Orders"], ["Yo'lovchi va taom yetkazish, haqiqiy manzillar", "Пассажиры и доставка еды, настоящие адреса", "Passengers and food deliveries, real addresses"]],
   f2: [["Daromad", "Доход", "Income"], ["Tarif, komissiya, benzin, choychaqa", "Тариф, комиссия, бензин, чаевые", "Fare, commission, fuel, tips"]],

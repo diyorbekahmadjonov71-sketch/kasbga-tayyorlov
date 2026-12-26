@@ -100,7 +100,7 @@ const cur = () => BY[S.pid].tasks[S.ti];
 const dead = () => { const p = BY[S.pid]; return p.ms.some(m => S.m[m.k] <= 0); };
 
 /* ---------- views ---------- */
-/* ---------- home: MyNextJobs, the professions on a ring ---------- */
+/* ---------- home: MyNextJob, the professions on a ring ---------- */
 let RI = 0; try { RI = Math.max(0, Math.min(P.length - 1, +sessionStorage.getItem("mnj-ring") || 0)); } catch(e){}
 const MJ = id => (window.MNJ || {})[id];
 const look = (p, cls) => MJ(p.id) ? `<img class="${cls || ""}" src="kasb/${p.id}.webp" alt="" draggable="false" decoding="async">` : ava({...p.av});
@@ -462,7 +462,7 @@ function render(){
  else if(s === "fin") app.innerHTML = vFin();
  else if(s === "course") app.innerHTML = vCourse();
  else if(s === "prof") app.innerHTML = vProf();
- document.title = S.pid && s !== "home" && s !== "prof" ? `${BY[S.pid].n} · MyNextJobs` : "MyNextJobs";
+ document.title = S.pid && s !== "home" && s !== "prof" ? `${BY[S.pid].n} · MyNextJob` : "MyNextJob";
  ringInit();
  if(s === "task" && cur().tm && S.tl > 0) startTimer();
  modal();
