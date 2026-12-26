@@ -106,24 +106,24 @@ const MJ = id => (window.MNJ || {})[id];
 const look = (p, cls) => MJ(p.id) ? `<img class="${cls || ""}" src="kasb/${p.id}.webp" alt="" draggable="false" decoding="async">` : ava({...p.av});
 function vHome(){
  const ms = matches();
- return `<section class="band mnj"><svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#girih)"/></svg><div class="wrap mnj-in">
+ return `<section class="mnj" id="mnj" style="--c:${P[RI].c}"><div class="wrap mnj-in">
  <div class="mnj-l"><h1 class="mnj-h">Keyingi kasbingiz qaysi?</h1>
  <div class="mnj-top"><p>Kasb egalarini chapga yoki o'ngga suring, oldinga chiqqanini o'ynab ko'ring.</p>${ms.length ? `<button class="tbtn" data-a="ring" data-v="${P.indexOf(ms[0].p)}">Sizga eng mos: ${ms[0].p.n} · ${ms[0].v}%</button>` : ""}</div>
- <div class="mnj-stage" id="ring" tabindex="0" role="listbox" aria-label="Kasblar aylanasi: chap va o'ng strelka bilan tanlang" style="--c:${P[RI].c}">
-  <div class="mnj-floor"></div><div class="mnj-glow"></div>
+ <div class="mnj-sw"><div class="mnj-stage" id="ring" tabindex="0" role="listbox" aria-label="Kasblar aylanasi: chap va o'ng strelka bilan tanlang">
+  <div class="mnj-big" id="ringBig" aria-hidden="true" style="--n:${P[RI].n.length}">${P[RI].n}</div><div class="mnj-floor"></div><div class="mnj-glow"></div>
   ${P.map((p, i) => `<button class="mnj-p" data-i="${i}" role="option" aria-label="${p.n}" tabindex="-1" style="--c:${p.c}">${look(p)}<span class="mnj-nm">${p.n}</span></button>`).join("")}
+ </div><button class="mnj-ar l" data-a="ring" data-v="-1" aria-label="Oldingi kasb">‹</button><button class="mnj-ar r" data-a="ring" data-v="+1" aria-label="Keyingi kasb">›</button></div>
+ <div class="mnj-ros" id="ringRos">${P.map((p, i) => `<button class="mnj-t${i === RI ? " on" : ""}" data-a="ring" data-v="${i}" aria-label="${p.n}"${i === RI ? ` aria-current="true"` : ""} style="--c:${p.c};--fy:${(MJ(p.id) || {}).fy || .2}">${look(p)}</button>`).join("")}</div></div>
+ <article class="mnj-info" id="ringInfo" style="--c:${P[RI].c}">${ringInfo(P[RI])}</article>
  </div>
- <div class="mnj-ctl"><button class="mnj-ar" data-a="ring" data-v="-1" aria-label="Oldingi kasb">‹</button><span class="mnj-n" id="ringN">${RI + 1} / ${P.length}</span><button class="mnj-ar" data-a="ring" data-v="+1" aria-label="Keyingi kasb">›</button></div></div>
- <article class="mnj-info" id="ringInfo">${ringInfo(P[RI])}</article>
- </div></section>
- <div class="wrap"><p class="note">Demo versiya. Barcha holatlar, ismlar, raqamlar va maoshlar shartli; qonun-qoidalar o'yin uchun soddalashtirilgan.</p></div>`;
+ <p class="wrap mnj-note">Demo versiya. Barcha holatlar, ismlar, raqamlar va maoshlar shartli; qonun-qoidalar o'yin uchun soddalashtirilgan.</p></section>`;
 }
 function ringInfo(p){
  const m = MJ(p.id) || {}, b = G.best[p.id];
  const f = m.fmt && !/^3D/.test(m.fmt) && typeof UCH3D !== "undefined" && UCH3D[p.id] ? "3D o'yin · 5 kunlik ish haftasi" : m.fmt;
  const pay = p.salT ? p.salT : `${(p.salL || "Oylik maosh")}: ${fmt(p.sal)} so'm`;
- return `${f ? `<p class="mnj-fmt">${f}</p>` : ""}<h2>${p.n}</h2>
- <div class="mnj-act"><button class="btn pri" data-a="pick" data-v="${p.id}">O'ynash</button>${b ? `<span>${stars(b.st)}</span>` : ""}${G.cert[p.id] ? `<span class="cbadge" style="position:static">Sertifikat</span>` : ""}</div>
+ return `${f || b || G.cert[p.id] ? `<div class="mnj-hd">${f ? `<p class="mnj-fmt">${f}</p>` : ""}${b ? stars(b.st) : ""}${G.cert[p.id] ? `<span class="cbadge" style="position:static">Sertifikat</span>` : ""}</div>` : ""}<h2>${p.n}</h2>
+ <div class="mnj-act"><button class="mnj-go" data-a="pick" data-v="${p.id}"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.6v12.8L15 9z" fill="currentColor"/></svg>O'ynash</button></div>
  <p class="mnj-job">${p.job}</p>
  ${m.learn ? `<h3>O'yinda nimalarni o'rganasiz</h3><ul class="mnj-learn">${m.learn.map(l => `<li>${l}</li>`).join("")}</ul>` : ""}
  <h3>Rivojlanadigan ko'nikmalar</h3><div class="mnj-sk">${TK.map(k => `<span>${TR[k]}<i aria-label="${p.w[k]} / 3">${[1, 2, 3].map(n => `<u class="${n <= p.w[k] ? "on" : ""}"></u>`).join("")}</i></span>`).join("")}</div>
@@ -133,7 +133,7 @@ function ringInfo(p){
 let RING = null;
 function ringInit(){
  const st = document.getElementById("ring"); if(!st){ RING = null; return; }
- const items = [...st.querySelectorAll(".mnj-p")], N = items.length, info = document.getElementById("ringInfo"), cnt = document.getElementById("ringN");
+ const items = [...st.querySelectorAll(".mnj-p")], N = items.length, info = document.getElementById("ringInfo"), sec = document.getElementById("mnj"), big = document.getElementById("ringBig"), ros = document.getElementById("ringRos"), tiles = ros ? [...ros.children] : [];
  const red = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
  let pos = RI, target = RI, raf = 0, drag = null, shown = RI;
  const near = d => d - N * Math.round(d / N);
@@ -147,7 +147,10 @@ function ringInit(){
    const on = Math.abs(d) < .5; el.classList.toggle("on", on); el.setAttribute("aria-selected", String(on));
   });
   const k = ((Math.round(pos) % N) + N) % N;
-  if(k !== shown){ shown = k; RI = k; try { sessionStorage.setItem("mnj-ring", String(k)); } catch(e){} const p = P[k]; st.style.setProperty("--c", p.c); info.style.setProperty("--c", p.c); info.innerHTML = ringInfo(p); info.classList.remove("sw"); void info.offsetWidth; info.classList.add("sw"); cnt.textContent = `${k + 1} / ${N}`; oldindan(p.id); }
+  if(k !== shown){ shown = k; RI = k; try { sessionStorage.setItem("mnj-ring", String(k)); } catch(e){} const p = P[k]; sec.style.setProperty("--c", p.c); info.style.setProperty("--c", p.c); info.innerHTML = ringInfo(p); big.textContent = p.n; big.style.setProperty("--n", p.n.length); [info, big].forEach(e => { e.classList.remove("sw"); void e.offsetWidth; e.classList.add("sw"); });
+   tiles.forEach((t, i) => { t.classList.toggle("on", i === k); if(i === k) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current"); });
+   const t = tiles[k]; if(t && ros.scrollWidth > ros.clientWidth + 2) ros.scrollTo({ left: t.offsetLeft - (ros.clientWidth - t.offsetWidth) / 2, behavior: red ? "auto" : "smooth" });
+   oldindan(p.id); }
  }
  function tick(){
   raf = 0; if(drag) return lay();
@@ -180,6 +183,7 @@ function ringInit(){
  });
  let wt = 0; st.addEventListener("wheel", e => { if(Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); pos += e.deltaX / 260; target = pos; kick(); clearTimeout(wt); wt = setTimeout(() => go(Math.round(pos)), 140); }, { passive: false });
  lay(); oldindan(P[RI].id);
+ const t0 = tiles[RI]; if(t0 && ros.scrollWidth > ros.clientWidth + 2) ros.scrollLeft = t0.offsetLeft - (ros.clientWidth - t0.offsetWidth) / 2;
 }
 window.addEventListener("resize", () => { if(RING && S.scr === "home") RING.step(0); });
 function card(p){
