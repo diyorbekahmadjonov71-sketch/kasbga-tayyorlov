@@ -102,8 +102,8 @@ export async function start(host, opts = {}){
   }
   labels();
   let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
-  const can = saved && saved.v === 2 && !saved.ended && saved.day > 0 && saved.day < DAYS.length; let snd = null;
-  const start0 = createStart({ ov, t_, UI, feat: [UI.f1, UI.f2, UI.f3, UI.f4], load: UI.loadS, skin: "yp", can: can ? saved.day : 0, lang: { get: () => li, set: v => { li = v; try { localStorage.setItem(LKEY, LANGS[li]); } catch(e){} } }, redraw: () => { labels(); if(D) drawTop(); }, wake: () => { if(snd) snd.wake(); }, leave: () => { root.remove(); if(opts.onExit) opts.onExit(); } });
+  const can = saved && saved.v === 2 && !saved.ended && saved.day < DAYS.length && (saved.day > 0 || !!saved.mid), mid0 = !!(can && saved.mid && saved.mid.d === saved.day); let snd = null;
+  const start0 = createStart({ ov, t_, UI, feat: [UI.f1, UI.f2, UI.f3, UI.f4], load: UI.loadS, skin: "yp", can: can && !mid0 ? saved.day : 0, at: mid0 ? saved.day : null, lang: { get: () => li, set: v => { li = v; try { localStorage.setItem(LKEY, LANGS[li]); } catch(e){} } }, redraw: () => { labels(); if(D) drawTop(); }, wake: () => { if(snd) snd.wake(); }, leave: () => { root.remove(); if(opts.onExit) opts.onExit(); } });
   try { await document.fonts.load("800 40px Rubik"); } catch(e){}
   await new Promise(r => setTimeout(r, 30));
   const setTopH = () => root.style.setProperty("--topH", topEl.offsetHeight + "px"); new ResizeObserver(setTopH).observe(topEl); setTopH();
@@ -355,7 +355,7 @@ export async function start(host, opts = {}){
     taxi.free = true; setGoal(null); D.order = null; busy = false; drawTop(); cv.focus();
     if(o.kind === "forgot"){ await wait(1.2); const op = await talk({ who: UI.app }, "forgot"); if(op.flag === "return"){ const p = new P(o.type, { x: o.to.x, z: o.to.z, y: gy(o.to.x, o.to.z), h: o.to.h, clip: "tur" }); walkers.push(p); D.ret = { spot: o.to, p, who: o.who }; setGoal(o.to, "#ffcf1f"); radio(UI.goReturn, UI.online, `<div class="ln"><span>${t_(UI.left)}</span><b class="tk-left">…</b></div>`); D.gap = 1e9; return; } if(op.flag === "kept"){ D.kept = true; toast(t_(UI.honest), t_(UI.keptT), "w"); } }
     if(D.k + 1 >= DAYS[S.day].orders.length){ D.over = true; radio(UI.shiftOver, UI.online, `<div class="mu">${esc(t_(UI.shiftOverT))}</div>`); await wait(2.2); dayEnd(); return; }
-    busy = true; await moreRides(); busy = false; D.gap = 3 + R() * 3; phoneIdle();
+    busy = true; await moreRides(); busy = false; mark(); D.gap = 3 + R() * 3; phoneIdle();
   }
   // the ordinary rides of the shift between two shown orders: counted, not played (taxminiy). Each is priced by the Start fare
   // (on average it comes near the average check), the fuel is methane, the clock moves on and the car waits where it stopped
@@ -548,9 +548,12 @@ export async function start(host, opts = {}){
   function frame(){ if(dead) return; requestAnimationFrame(frame); const n = performance.now(); raw = (n - clockT) / 1000; const dt = Math.min(.05, raw); clockT = n; if(PZ.on) return; frameN++; if(view) view.render(dt, n / 1000); }
 
   // ---------- days ----------
+  // after each finished order the day so far is kept: «Davom ettirish» goes on from the next order (the taxi starts from the garage again)
+  const MID = ["t", "k", "trips", "deliv", "more", "moreG", "gross", "comm", "tips", "fuel", "paid", "fines", "ratings", "m", "before", "kept"];
+  const mark = () => { const k = {}; for(const n of MID) k[n] = D[n]; S.mid = { d: S.day, D: k }; save(); };
   function newDay(){
     dropPeople(); traffic.cars.slice().forEach(c => traffic.remove(c)); W.walkers.clear(); setGoal(null); closeTalk(); bub.hidden = true; shot = null; talkLook = null;
-    D = { day: S.day, t: 0, k: -1, gap: 4, offer: null, order: null, ret: null, over: false, trips: 0, deliv: 0, more: 0, moreG: 0, gross: 0, comm: 0, tips: 0, fuel: 0, paid: 0, fines: [], ratings: [], m: 0, belt: false, smoke: false, kept: false, before: { ...S.m } };
+    D = { day: S.day, t: 0, k: -1, gap: 4, offer: null, order: null, ret: null, over: false, trips: 0, deliv: 0, more: 0, moreG: 0, gross: 0, comm: 0, tips: 0, fuel: 0, paid: 0, fines: [], ratings: [], m: 0, belt: false, smoke: false, kept: false, before: { ...S.m } }; if(S.mid && S.mid.d === S.day) Object.assign(D, S.mid.D);
     car.set(START.x, START.z, START.h); chase.first = true; cut = true; lightH = -1; setLight(); traffic.fill(car.x, car.z, car.h); W.walkers.fill(car.x, car.z, car.h); taxi.free = true; taxi.update(car, .01, simT); drawBelt(); phoneIdle();
   }
   async function dayIntro(){
@@ -562,7 +565,7 @@ export async function start(host, opts = {}){
   }
   async function dayEnd(){
     running = false; dropPeople(); toasts.innerHTML = ""; bub.hidden = true; navEl.hidden = true; setGoal(null); const d = S.day, n = netOf(), dd = DAYS[d], fines = D.fines.reduce((a, f) => a + fineSum(f) / 2, 0), avgR = D.ratings.length ? D.ratings.reduce((a, b) => a + b, 0) / D.ratings.length : 5;
-    const res = { day: d, trips: D.trips, more: D.more, moreG: D.moreG, deliv: D.deliv, gross: D.gross, comm: D.comm, fuel: D.fuel, paid: D.paid, fines: D.fines.length, fineSum: fines, tips: D.tips, net: n, goal: dd.goal, r: Math.round(avgR * 10) / 10, kept: D.kept }; S.days[d] = res; S.day++; save();
+    const res = { day: d, trips: D.trips, more: D.more, moreG: D.moreG, deliv: D.deliv, gross: D.gross, comm: D.comm, fuel: D.fuel, paid: D.paid, fines: D.fines.length, fineSum: fines, tips: D.tips, net: n, goal: dd.goal, r: Math.round(avgR * 10) / 10, kept: D.kept }; S.days[d] = res; S.day++; S.mid = null; save();
     const md = modal(`<div class="yr">${t_(UI.dayEnd)} · ${dayName(d).toUpperCase()}</div><h2>${t_(n >= dd.goal && avgR >= 4.5 ? UI.good : n >= dd.goal * .7 ? UI.mid : UI.poor)}</h2><table>
       <tr><td>${t_(UI.trips)}</td><td>${D.trips}${D.deliv ? ` (${t_(UI.deliv).toLowerCase()}: ${D.deliv})` : ""}</td></tr><tr><td>${t_(UI.gross)}</td><td>${fmt(D.gross)}</td></tr>${D.more ? `<tr><td><small>${t_(UI.moreRow).replace("{0}", D.more)}</small></td><td><small>${fmt(D.moreG)}</small></td></tr>` : ""}<tr><td>${t_(UI.comm)} (~${Math.round(COMMISSION * 100)}%)</td><td class="neg">−${fmt(D.comm)}</td></tr><tr><td>${t_(UI.fuelCost)}</td><td class="neg">−${fmt(D.fuel)}</td></tr>
       ${D.fines.map(f => `<tr><td><small>${t_(FINES[f].n)} ${FINES[f].a ? `(${artOf(f)}) ` : ""}· ${t_(UI.half).toLowerCase()}</small></td><td class="neg"><small>−${fmt(fineSum(f) / 2)}</small></td></tr>`).join("")}${D.tips ? `<tr><td>${t_(UI.tips)}</td><td class="pos">+${fmt(D.tips)}</td></tr>` : ""}
