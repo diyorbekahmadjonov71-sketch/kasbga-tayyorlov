@@ -114,7 +114,7 @@ function wheelParts(hi) {
   return { tyre, barrel, lip, spokes, hub, cap, nuts, disc, caliper, M };
 }
 
-export function createSportCar(scene, C, env, { hi = true, plate = "01 A 021 FB", glow, soft } = {}) {
+export function createSportCar(scene, C, env, { hi = true, plate = "UZ A 021 FB", glow, soft } = {}) {
   const g = new THREE.Group(); g.rotation.order = "YXZ"; scene.add(g); g.visible = false;
   const tex = livery(), paint = hi ? new THREE.MeshPhysicalMaterial({ color: "#ffffff", map: tex, roughness: .55, metalness: .22, clearcoat: .2, clearcoatRoughness: .45, envMapIntensity: .8 }) : new THREE.MeshLambertMaterial({ map: tex });
   const glassM = hi ? new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .05, metalness: .3, clearcoat: .6, envMapIntensity: 1.4 }) : new THREE.MeshLambertMaterial({ vertexColors: true });

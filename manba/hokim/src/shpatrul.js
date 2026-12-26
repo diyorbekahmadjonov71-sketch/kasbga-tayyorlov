@@ -6,14 +6,15 @@ import { createCabin, createHands, HINGE } from "./shkabina.js";
 /** a number plate of Uzbekistan: the region code on the left, the number, the flag and UZ on the right */
 export function plateTexture(plate) {
   const cv = document.createElement("canvas"); cv.width = 512; cv.height = 116; const x = cv.getContext("2d"); x.fillStyle = "#111"; x.fillRect(0, 0, 512, 116); x.fillStyle = "#fbfbf8"; x.fillRect(5, 5, 502, 106); x.fillStyle = "#111"; x.textAlign = "center"; x.textBaseline = "middle";
-    // O'zbekiston raqami: chapda viloyat kodi (01), ajratuvchi chiziq, o'rtada raqam, o'ngda bayroq va UZ
-    const [reg, ...rest] = plate.split(" "); x.font = "700 80px 'Arial Narrow',Arial,sans-serif"; x.fillText(reg, 62, 63, 96); x.fillRect(116, 5, 5, 106);
-    x.font = "700 82px 'Arial Narrow',Arial,sans-serif"; x.fillText(rest.join(" "), 296, 63, 300);
+    // O'zbekiston raqami: chapda viloyat kodi (YPX'da UZ), ajratuvchi chiziq, o'rtada raqam, o'ngda bayroq va UZ
+    const [reg, ...rest] = plate.split(" ");
+    if (rest.length) { x.font = "700 80px 'Arial Narrow',Arial,sans-serif"; x.fillText(reg, 62, 63, 96); x.fillRect(116, 5, 5, 106); x.font = "700 82px 'Arial Narrow',Arial,sans-serif"; x.fillText(rest.join(" "), 296, 63, 300); }
+    else { x.font = "700 84px 'Arial Narrow',Arial,sans-serif"; x.fillText(plate, 222, 63, 400); } // one word (IMRS.uz): across the plate, no region code
     const fx = 452, fy = 22, fw = 44, fh = 30; for (const [c2, y0, h0] of [["#0099b5", 0, 10], ["#fff", 10, 10], ["#1eb53a", 20, 10]]) { x.fillStyle = c2; x.fillRect(fx, fy + y0, fw, h0); } x.fillStyle = "#ce1126"; x.fillRect(fx, fy + 9.3, fw, 1.4); x.fillRect(fx, fy + 19.3, fw, 1.4); x.strokeStyle = "#111"; x.lineWidth = 1.5; x.strokeRect(fx, fy, fw, fh);
     x.fillStyle = "#111"; x.font = "700 30px Arial,sans-serif"; x.fillText("UZ", fx + fw / 2, 80); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
 
-export function createPatrolCar(scene, C, env, { hi = true, plate = "01 A 021 FB", glow, soft, cabin: withCabin = true } = {}) {
+export function createPatrolCar(scene, C, env, { hi = true, plate = "UZ A 021 FB", glow, soft, cabin: withCabin = true } = {}) {
   const c = C.patrul, g = new THREE.Group(); g.rotation.order = "YXZ"; scene.add(g); const u = { uB: { value: new THREE.Vector4() }, uNight: env.night, uLen: { value: new THREE.Vector2(c.L, c.W) } };
   const bodyM = hi ? new THREE.MeshStandardMaterial({ map: c.map, roughness: .5, envMapIntensity: 1.05 }) : new THREE.MeshLambertMaterial({ map: c.map });
   bodyM.onBeforeCompile = (s) => { Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vO;").replace("#include <begin_vertex>", "#include <begin_vertex>\n vO=position;"); s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nuniform vec4 uB; uniform vec2 uLen; uniform float uNight; varying vec3 vO;")

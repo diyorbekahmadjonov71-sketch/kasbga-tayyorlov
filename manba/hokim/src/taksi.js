@@ -181,7 +181,7 @@ export async function start(host, opts = {}){
   car.set(START.x, START.z, START.h); W.setTime(9); W.S.start(); prog(.82); await new Promise(r => setTimeout(r, 0));
   for(let k = 0; k < 400 && W.S.stream(car.x, car.z, 120) > 0; k++){ prog(.85 + Math.min(.06, k * .003)); await new Promise(r => setTimeout(r, 0)); if(start0.st.gone) return bye(); }
   await W.addModels({ cars: window.ShMashina, people: window.ShOdam }); prog(.94); if(start0.st.gone) return bye(); const people = W.people, P = people.Odam;
-  const taxi = createTaxiCar(scene, W.cars.C, W.PC, W.env, { hi: q.hi, glow: W.S.furn.glow, soft: W.S.furn.soft, plate: "01 T 777 AX" }); taxi.setMap(mapCv);
+  const taxi = createTaxiCar(scene, W.cars.C, W.PC, W.env, { hi: q.hi, glow: W.S.furn.glow, soft: W.S.furn.soft, plate: "IMRS.uz" }); taxi.setMap(mapCv);
   snd = createSound(); const chase = createChase(M);
 
   // markers: a light column on a place, an arrow over a person
