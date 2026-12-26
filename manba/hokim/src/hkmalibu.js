@@ -63,8 +63,9 @@ function cap(ring, z, out) {
 /** an Uzbek number plate: region code, the number, flag and UZ */
 function plateTexture(plate) {
   const cv = document.createElement("canvas"); cv.width = 512; cv.height = 116; const x = cv.getContext("2d"); x.fillStyle = "#111"; x.fillRect(0, 0, 512, 116); x.fillStyle = "#fbfbf8"; x.fillRect(5, 5, 502, 106); x.fillStyle = "#111"; x.textAlign = "center"; x.textBaseline = "middle";
-  const [reg, ...rest] = plate.split(" "); x.font = "700 80px 'Arial Narrow',Arial,sans-serif"; x.fillText(reg, 62, 63, 96); x.fillRect(116, 5, 5, 106);
-  x.font = "700 82px 'Arial Narrow',Arial,sans-serif"; x.fillText(rest.join(" "), 296, 63, 300);
+  const [reg, ...rest] = plate.split(" ");
+  if (rest.length) { x.font = "700 80px 'Arial Narrow',Arial,sans-serif"; x.fillText(reg, 62, 63, 96); x.fillRect(116, 5, 5, 106); x.font = "700 82px 'Arial Narrow',Arial,sans-serif"; x.fillText(rest.join(" "), 296, 63, 300); }
+  else { x.font = "700 84px 'Arial Narrow',Arial,sans-serif"; x.fillText(plate, 222, 63, 400); } // one word (IMRS.uz): across the plate
   const fx = 452, fy = 22, fw = 44, fh = 30; for (const [c, y0, h0] of [["#0099b5", 0, 10], ["#fff", 10, 10], ["#1eb53a", 20, 10]]) { x.fillStyle = c; x.fillRect(fx, fy + y0, fw, h0); } x.fillStyle = "#ce1126"; x.fillRect(fx, fy + 9.3, fw, 1.4); x.fillRect(fx, fy + 19.3, fw, 1.4); x.strokeStyle = "#999"; x.lineWidth = 1; x.strokeRect(fx, fy, fw, fh);
   x.fillStyle = "#111"; x.font = "700 30px Arial,sans-serif"; x.fillText("UZ", fx + fw / 2, 80); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
@@ -84,7 +85,7 @@ function wheelParts() {
 
 let ENV = null;
 /** the black sedan, in metres; renderer: for the reflections of the gloss paint (a small studio, made once) */
-export function createMalibu(renderer, { plate = "10 A 001 BA", color = "#0a0c0f" } = {}) {
+export function createMalibu(renderer, { plate = "IMRS.uz", color = "#0a0c0f" } = {}) {
   if (!ENV && renderer) { const pm = new THREE.PMREMGenerator(renderer); ENV = pm.fromScene(new RoomEnvironment(), .04).texture; pm.dispose(); }
   const g = new THREE.Group();
   const paint = new THREE.MeshPhysicalMaterial({ color, roughness: .3, metalness: .35, clearcoat: 1, clearcoatRoughness: .08, envMap: ENV, envMapIntensity: .42 });

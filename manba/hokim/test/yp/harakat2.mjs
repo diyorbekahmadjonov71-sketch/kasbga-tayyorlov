@@ -1,6 +1,6 @@
 // Haqiqiy xaritadagi harakat sinovi (brauzersiz): node harakat2.mjs [daqiqa] [x] [z]. Mashinalar bir-biriga tegmasligi, tiqilib qolmasligi kerak.
 import fs from "fs"; import * as esbuild from "esbuild";
-await esbuild.build({ stdin: { contents: `export {openMap} from "./src/shxarita.js"; export {createTraffic} from "./src/shharakat.js"; export {createSignals} from "./src/shjihoz.js"; export {createWalkers} from "./src/shpiyoda.js";`, resolveDir: process.cwd() }, bundle: true, format: "esm", platform: "node", outfile: "/tmp/h2-" + process.pid + ".mjs", logLevel: "error" });
+await esbuild.build({ stdin: { contents: `export {openMap} from "./src/shxarita.js"; export {createTraffic} from "./src/shharakat.js"; export {createSignals} from "./src/shjihoz.js"; export {createWalkers} from "./src/shpiyoda.js";`, resolveDir: process.cwd() }, bundle: true, loader: { ".webp": "dataurl" }, format: "esm", platform: "node", outfile: "/tmp/h2-" + process.pid + ".mjs", logLevel: "error" });
 const { openMap, createTraffic, createSignals, createWalkers } = await import("/tmp/h2-" + process.pid + ".mjs"); fs.unlinkSync("/tmp/h2-" + process.pid + ".mjs");
 let s = +(process.env.SEED || 12345); const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647), M = openMap(new Uint8Array(fs.readFileSync("assets/shahar/xarita.bin"))), sig = createSignals(M), min = +(process.argv[2] || 10);
 let overlap = 0, wall = 0, stuck = 0, n = 0, moved = 0, sumv = 0, red = 0, run = 0, peak = 0, busOff = 0, hitP = 0, pedN = 0, crossed = 0; const seen = new Set(), t0 = Date.now();

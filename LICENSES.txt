@@ -248,3 +248,7 @@ jsQR 1.4.0 (https://github.com/cozmo/jsQR), docs/lib/jsqr.js: Apache License 2.0
    See the License for the specific language governing permissions and
    limitations under the License.
 
+IMRS logotipi (manba/hokim/assets/shahar/imrs.webp, YPX va taksi shahridagi bannerlar):
+   Makroiqtisodiy va hududiy tadqiqotlar instituti (Institute for Macroeconomic and Regional Studies, IMRS) belgisi.
+   Ochiq litsenziyali emas: institutning o'ziniki. Rasmni foydalanuvchi (institut xodimi) 2026-12-26 da bergan va bannerlarga qo'yishni so'ragan;
+   kesilgan va 4 marta kattalashtirilgan, ranglari o'zgartirilmagan. Boshqa joyda ishlatish uchun institutning ruxsati kerak.

@@ -18,7 +18,7 @@ export const DOORS = { driver: V(1.45, 0, -.12), front: V(-1.45, 0, -.12), rearR
 function plateTex(text) {
   const cv = document.createElement("canvas"); cv.width = 512; cv.height = 116; const x = cv.getContext("2d"), [reg, ...rest] = text.split(" ");
   x.fillStyle = "#111"; x.fillRect(0, 0, 512, 116); x.fillStyle = "#fbfbf8"; x.fillRect(5, 5, 502, 106); x.fillStyle = "#111"; x.fillRect(104, 5, 6, 106);
-  x.textAlign = "center"; x.textBaseline = "middle"; x.font = "700 78px 'Arial Narrow',Arial,sans-serif"; x.fillText(reg, 56, 62); x.font = "700 86px 'Arial Narrow',Arial,sans-serif"; x.fillText(rest.join(" "), 290, 62, 330);
+  x.textAlign = "center"; x.textBaseline = "middle"; if (rest.length) { x.font = "700 78px 'Arial Narrow',Arial,sans-serif"; x.fillText(reg, 56, 62); x.font = "700 86px 'Arial Narrow',Arial,sans-serif"; x.fillText(rest.join(" "), 290, 62, 330); } else { x.fillStyle = "#fbfbf8"; x.fillRect(104, 5, 6, 106); x.fillStyle = "#111"; x.font = "700 84px 'Arial Narrow',Arial,sans-serif"; x.fillText(text, 228, 62, 410); }
   x.fillStyle = "#1a8fd0"; x.fillRect(462, 20, 34, 14); x.fillStyle = "#1da04b"; x.fillRect(462, 48, 34, 14); x.fillStyle = "#111"; x.font = "700 26px Arial"; x.fillText("UZ", 479, 88);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
@@ -56,7 +56,7 @@ function cutDoor(geo) {
  * C: the city's car models (W.cars.C), PC: the patrol pack (for the cabin parts), env: sky and light.
  * The returned object follows the patrol car's: update(d, dt, t) from the physics, inside_(on), gauges(), setMap(), mirror().
  */
-export function createTaxiCar(scene, C, PC, env, { hi = true, glow, soft, plate = "01 T 777 AX", paint = "#f2f3f1" } = {}) {
+export function createTaxiCar(scene, C, PC, env, { hi = true, glow, soft, plate = "IMRS.uz", paint = "#f2f3f1" } = {}) {
   const c = C.cobalt, g = new THREE.Group(); g.rotation.order = "YXZ"; scene.add(g);
   const bodyM = carMaterial(c, env, hi, false); bodyM.userData.aC.value.set(paint);
   // the driver's door is its own piece and turns on a hinge at its front edge, where the cabin's inner door lining turns too
