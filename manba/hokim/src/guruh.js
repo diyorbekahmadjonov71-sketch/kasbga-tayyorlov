@@ -75,7 +75,7 @@ export async function openNet({ local = false, base = document.baseURI, signal }
       async listen(c) { code = c; read(); },
       async meta(m) { const s = m.s && typeof m.s === "object" ? Date.now() : m.s; write("/m", { ...m, s, h: uid, t: Date.now() }); return true; },
       async me(p) { write("/p/" + uid, { ...p, t: Date.now() }); },
-      on(f) { subs.add(f); f(tree); return () => subs.delete(f); },
+      on(f) { subs.add(f); try { f(tree); } catch (e) {} return () => subs.delete(f); },
       now: () => Date.now(),
       close() { subs.clear(); clearInterval(iv); try { bc.close(); } catch (e) {} },
     };
@@ -108,11 +108,12 @@ export async function openNet({ local = false, base = document.baseURI, signal }
   return {
     get uid() { return uid; }, get code() { return code; },
     async peek(c) { await auth(); const r = await fetch(`${DB}/xona/${c}.json?auth=${encodeURIComponent(tok)}`, { signal }); if (!r.ok) throw new Error("net"); return r.json(); },
+    warm() { this.peek("WARM2").catch(() => {}); }, // opens the connection to the database early
     use(c) { code = c; },
     async listen(c) { code = c; tree = {}; await open(); },
     async meta(m) { try { const v = await put("/m", { ...m, h: uid, t: { ".sv": "timestamp" } }); if (v && v.t) skew = v.t - Date.now(); return true; } catch (e) { if (e.message === "deny") return false; throw e; } },
     async me(p) { const v = await put("/p/" + uid, { ...p, t: { ".sv": "timestamp" } }); if (v && v.t) skew = v.t - Date.now(); },
-    on(f) { subs.add(f); f(tree); return () => subs.delete(f); },
+    on(f) { subs.add(f); try { f(tree); } catch (e) {} return () => subs.delete(f); },
     now: () => Date.now() + skew,
     close() { subs.clear(); stop(); },
   };
@@ -139,7 +140,10 @@ export const ranked = (tree) => Object.entries((tree && tree.p) || {}).map(([id,
  * Gives { net, code, day } when the host has started, or null.
  */
 export async function lobby({ modal, closeModal, t_, days, game, local = false, signal, fast = false }) {
-  css(); let net = null, err = "", name = clean(localStorage.getItem(NKEY) || ""), code = "";
+  css(); let net = null, err = "", name = clean(localStorage.getItem(NKEY) || ""), code = "", netP = null;
+  // the link is made while the player types: the first answer from a new database can take seconds
+  const getNet = () => netP || (netP = openNet({ local, signal }).then((n) => { if (n.warm) n.warm(); return n; }, (e) => { netP = null; throw e; }));
+  getNet().catch(() => {});
   for (;;) {
     const md = modal(`<div class="yr">${esc(t_(GR.board)).toUpperCase()}</div><h2>${esc(t_(GR.title))}</h2><p>${esc(t_(GR.lead))}</p>
       <div class="gr-f"><label for="gr-n">${esc(t_(GR.name))}</label><input id="gr-n" maxlength="16" autocomplete="off" spellcheck="false" value="${esc(name)}" aria-describedby="gr-e"><small>${esc(t_(GR.nameHint))}</small></div>
@@ -149,24 +153,27 @@ export async function lobby({ modal, closeModal, t_, days, game, local = false, 
     const nI = md.querySelector("#gr-n"), cI = md.querySelector("#gr-c"), eP = md.querySelector("#gr-e"); if (!fast && !name) nI.focus({ preventScroll: true });
     [nI, cI].forEach((i) => (i.oninput = () => { eP.textContent = ""; }));
     const v = await new Promise((r) => md.querySelectorAll("[data-v]").forEach((b) => (b.onclick = () => r(b.dataset.v))));
-    if (v === "back") { if (net) net.close(); closeModal(); return null; }
+    if (v === "back") { if (net) net.close(); else if (netP) netP.then((n) => n.close(), () => {}); closeModal(); return null; }
     name = clean(nI.value); code = cI.value.toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/[O0]/g, "Q").replace(/[I1]/g, "J").slice(0, 5);
     if (!name) { err = t_(GR.noName); continue; } if (v === "join" && !/^[A-Z2-9]{5}$/.test(code)) { err = t_(GR.noCode); continue; }
     try { localStorage.setItem(NKEY, name); } catch (e) {}
     md.querySelectorAll("button").forEach((b) => (b.disabled = true)); eP.textContent = t_(GR.wait);
     try {
-      if (!net) net = await openNet({ local, signal });
+      if (!net) net = await getNet();
       if (v === "make") { let ok = false; for (let i = 0; i < 6 && !ok; i++) { code = newCode(); const was = await net.peek(code); if (was) continue; net.use(code); ok = await net.meta({ o: game, d: 0, s: 0 }); } if (!ok) throw new Error("net"); }
       else { const was = await net.peek(code); if (!was || !was.m) { err = t_(GR.noRoom); continue; } if (was.m.o !== game) { err = t_(GR.other); continue; } const n = Object.keys(was.p || {}).filter((k) => k !== net.uid).length; if (n >= MAX) { err = t_(GR.full); continue; } }
       await net.listen(code); await net.me({ n: name, g: 0, k: 0, f: false });
-    } catch (e) { err = t_(e.message === "off" ? GR.off : GR.net); if (e.message === "off" && net) { net.close(); net = null; } continue; }
+    } catch (e) { err = t_(e.message === "off" ? GR.off : GR.net); if (net) { net.close(); net = null; } netP = null; continue; }
     // the room: everyone sees who is in; the host picks the day and starts
     const r = await new Promise((res) => {
       const md2 = modal(`<div class="yr">${esc(t_(GR.board)).toUpperCase()}</div><h2>${esc(t_(GR.room))}</h2><div class="gr-code" aria-label="${esc(t_(GR.room))}">${esc(code)}</div><p>${esc(t_(GR.tell))}</p>
         <b>${esc(t_(GR.players))}</b><ul class="gr-pl" aria-live="polite"></ul><div class="gr-host"></div><div class="acts"><button class="mbtn" data-v="leave">${esc(t_(GR.leave))}</button></div>`); // the host's «Start» goes into the same row as «Leave»: on a phone held sideways that row stays at the bottom of the window
-      let day = 0, host = false;
+      let day = 0, host = false, off = null, gone = false;
+      // the first draw runs inside net.on(), before off exists: a player who joins after the host has started goes straight in
+      const go = (v) => { if (gone) return; gone = true; if (off) off(); res(v); };
+      md2.querySelector("[data-v=leave]").onclick = () => go(null);
       const draw = (tree) => {
-        const m = tree.m || {}; host = m.h === net.uid; if (m.s > 0) { off(); return res({ net, code, day: m.d || 0, name }); }
+        if (gone) return; const m = (tree && tree.m) || {}; host = m.h === net.uid; if (m.s > 0) return go({ net, code, day: m.d || 0, name });
         md2.querySelector(".gr-pl").innerHTML = ranked(tree).slice(0, MAX).map((p) => `<li class="${p.id === net.uid ? "me" : ""}">${esc(clean(p.n))}<small>${[p.id === m.h ? t_(GR.host) : "", p.id === net.uid ? t_(GR.you) : ""].filter(Boolean).map(esc).join(" · ")}</small></li>`).join("");
         const H = md2.querySelector(".gr-host"); if (host && !H.dataset.on) { H.dataset.on = 1; day = m.d || 0;
           H.innerHTML = `<b>${esc(t_(GR.day))}</b><div class="gr-days" role="group">${days.map((d, i) => `<button data-d="${i}" aria-pressed="${i === day}">${esc(d)}</button>`).join("")}</div>`;
@@ -175,10 +182,10 @@ export async function lobby({ modal, closeModal, t_, days, game, local = false, 
           md2.querySelector("[data-s]").onclick = async (e) => { e.target.disabled = true; try { await net.meta({ o: game, d: day, s: { ".sv": "timestamp" } }); } catch (q) { e.target.disabled = false; } };
         } else if (!host && !H.dataset.w) { H.dataset.w = 1; H.innerHTML = `<p class="sub">${esc(t_(GR.waitHost))}</p>`; }
       };
-      const off = net.on(draw); md2.querySelector("[data-v=leave]").onclick = () => { off(); res(null); };
+      try { off = net.on(draw); } catch (e) { off = null; } if (gone && off) off();
     });
     if (r) { closeModal(); return r; }
-    net.close(); net = null; err = "";
+    net.close(); net = null; netP = null; err = "";
   }
 }
 

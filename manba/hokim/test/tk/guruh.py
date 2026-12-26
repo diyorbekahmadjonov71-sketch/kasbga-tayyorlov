@@ -1,5 +1,5 @@
 # Guruh bilan o'ynash (guruh.js), Firebase'siz: ?guruh=local da bir brauzerdagi ikki oyna BroadcastChannel orqali bir-birini ko'radi.
-# Ali guruh ochadi, Vali kod bilan qo'shiladi, Ali seshanbani tanlab boshlaydi; pul yig'iladi, reyting ikkala oynada; kun oxirida guruh natijasi; haftalik saqlash tegilmagan.
+# Ali guruh ochadi, Vali kod bilan qo'shiladi, Ali seshanbani tanlab boshlaydi, Sardor boshlangandan keyin qo'shiladi; pul yig'iladi, reyting ikkala oynada; kun oxirida guruh natijasi; haftalik saqlash tegilmagan.
 # Oldin: node build-taksi.mjs, test/pages/tk.html ni dist/ ga ko'chiring, dist/ da python3 -m http.server 8777. Rasmlar OUT (/tmp/tk) da: g1-..., g2-...
 import sys; sys.path.insert(0, __import__("os").path.dirname(__file__)); from oyna import *
 fails = []
@@ -33,9 +33,16 @@ with sync_playwright() as p:
     for g in (A, B):
         g.bring_to_front(); g.click("[data-v=go]"); kut(g, "!TKG.busy", 60)
         d = g.evaluate("({ day: TKG.S.day, wx: TKG.W.wx.kind })"); check(d["day"] == 1 and d["wx"] == "rain", f"seshanba, yomg'ir: {d}")
+    # a third player who comes after the host has started goes straight into the day (before: the room window froze and «Leave» did nothing)
+    C = ctx.new_page(); C.on("pageerror", lambda e: er.append("PAGE " + str(e)[:300])); C.goto(f"http://localhost:{PORT}/tk.html?lang=uz&fast&guruh=local")
+    C.wait_for_selector(".md.start:not(.yuk) [data-v=xona]", timeout=300000); C.evaluate("TKG.mute=true"); C.bring_to_front()
+    C.click("[data-v=xona]"); C.fill("#gr-n", "Sardor"); C.fill("#gr-c", code); C.click("[data-v=join]")
+    ok = kut(C, "!!document.querySelector('.md [data-v=go]')", 40); check(ok, "kech qo'shilgan o'yinchi to'g'ri kunga kiradi")
+    if not ok: print("  oyna:", C.evaluate("document.querySelector('.hk-ov').innerText.slice(0,200)"))
+    C.click("[data-v=go]"); kut(C, "!TKG.busy", 60); C.evaluate("void TKG.end()"); C.wait_for_timeout(800); C.close()  # Sardor finishes with 0 so's
     A.evaluate("TKG.D.gross += 150000; TKG.D.trips += 2"); B.evaluate("TKG.D.gross += 60000; TKG.D.trips += 1")
     for g in (A, B):
-        check(until(g, "(()=>{ const r=[...document.querySelectorAll('.gr-b li b')].map(x=>x.textContent); return r.length===2 && r[0]==='Ali'; })()", 15), "reytingda Ali birinchi")
+        check(until(g, "(()=>{ const r=[...document.querySelectorAll('.gr-b li b')].map(x=>x.textContent); return r.length===3 && r[0]==='Ali'; })()", 15), "reytingda Ali birinchi (uch kishi)")
     vb = B.evaluate("[...document.querySelectorAll('.gr-b li b')].map(x=>x.textContent)"); print("reyting:", vb); check("Vali" in vb, "taxallusdan < > olib tashlangan")
     A.bring_to_front(); A.evaluate("TKG.shotNow(false)"); A.screenshot(path=f"{OUT}/g2-oyinda.png")
     A.bring_to_front(); A.evaluate("void TKG.end()"); A.wait_for_selector("[data-v=grp]", timeout=20000); A.click("[data-v=grp]"); A.wait_for_selector(".gr-r tr", timeout=20000)
