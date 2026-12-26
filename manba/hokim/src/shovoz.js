@@ -1,9 +1,10 @@
 // Ovozlar: dvigatel, shina, shamol, sirena, urilish. Hammasi brauzerning o'zida hosil qilinadi, fayl yuklanmaydi.
 // motor: tezkor mashina dvigatelini quradigan funksiya (shmotor.js dagi createMotor); YPX beradi, taksi bermaydi.
+import { PZ } from "./pauza.js";
 export function createSound({ motor = null } = {}) {
   let A = null, N = null, T = 0; const v = { on: 0 };
-  /** another tab or a locked phone: the engine and the siren are silent there */
-  const hush = () => { if (A) try { if (document.hidden) A.suspend(); else A.resume(); } catch (e) {} };
+  /** another tab, a locked phone or the pause: the engine and the siren are silent there */
+  const hush = () => { if (A) try { if (document.hidden || PZ.on) A.suspend(); else A.resume(); } catch (e) {} }, unsub = PZ.sub(hush);
   const noise = () => { const b = A.createBuffer(1, A.sampleRate * 2, A.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; l = l * .6 + w * .4; d[i] = l; } return b; };
   const start = () => {
     try { A = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; } document.addEventListener("visibilitychange", hush); const out = A.createGain(); out.gain.value = .9; const c = A.createDynamicsCompressor(); out.connect(c).connect(A.destination); const g = (x, to = out) => { const q = A.createGain(); q.gain.value = x; q.connect(to); return q; }, buf = noise(), src = (f, type, q, to) => { const s = A.createBufferSource(); s.buffer = buf; s.loop = true; const b = A.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; s.connect(b).connect(to); s.start(); return b; };
@@ -11,7 +12,7 @@ export function createSound({ motor = null } = {}) {
     N.so = A.createOscillator(); N.so.type = "sawtooth"; N.sl = A.createBiquadFilter(); N.sl.type = "lowpass"; N.sl.frequency.value = 1900; N.so.connect(N.sl).connect(N.sir); N.so.start();
   };
   const S = {
-    wake() { if (!A) start(); else if (A.state === "suspended") A.resume(); },
+    wake() { if (!A) start(); else if (A.state === "suspended" && !PZ.on) A.resume(); },
     beep() { if (!A) return; const o = A.createOscillator(), g = A.createGain(), t = A.currentTime; o.frequency.value = 880; g.gain.setValueAtTime(.05, t); g.gain.exponentialRampToValueAtTime(.0005, t + .22); o.connect(g).connect(N.out); o.start(); o.stop(t + .24); },
     crash(k = .6) { if (!A || A.currentTime < T) return; T = A.currentTime + .22; const s = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain(), t = A.currentTime; s.buffer = N.buf; f.type = "lowpass"; f.frequency.setValueAtTime(1400 + 1800 * k, t); f.frequency.exponentialRampToValueAtTime(160, t + .35); g.gain.setValueAtTime(.5 * k + .06, t); g.gain.exponentialRampToValueAtTime(.001, t + .15 + .4 * k); s.connect(f).connect(g).connect(N.out); s.start(t, Math.random()); s.stop(t + .7); },
     drive(d, dt) {
@@ -19,7 +20,7 @@ export function createSound({ motor = null } = {}) {
       if (d.sport && motor && !N.motor) N.motor = motor(A, N.out); if (N.motor) N.motor.update({ ...d, on: d.sport ? d.on : 0 }, dt);
       set(N.skid.gain, on * Math.min(1, d.skid) * .13, d.skid > .05 ? .04 : .09); v.p = (v.p || 0) + dt; const w = d.wail ? .5 + .5 * Math.sin(v.p * 14) : (v.p % 3.4) / 3.4 < .62 ? (v.p % 3.4) / 2.1 : 1 - ((v.p % 3.4) - 2.1) / 1.3; set(N.so.frequency, 620 + 780 * Math.max(0, Math.min(1, w)), .03); set(N.sir.gain, d.siren ? (d.inside ? .012 : .022) : 0, .05);
     },
-    stop() { document.removeEventListener("visibilitychange", hush); try { if (N && N.motor) N.motor.stop(); if (A) A.close(); } catch (e) {} A = null; N = null; },
+    stop() { unsub(); document.removeEventListener("visibilitychange", hush); try { if (N && N.motor) N.motor.stop(); if (A) A.close(); } catch (e) {} A = null; N = null; },
   };
   return S;
 }

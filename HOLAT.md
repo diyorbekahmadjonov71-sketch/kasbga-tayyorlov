@@ -127,6 +127,16 @@ Foydalanuvchi so'rovi (2026-12-24, 2-akkaunt, branch `oyin/odam-yurish`): «odam
 - Kasbiy profil (`engine.js`: `skills`, `matches`): 3D o'yinlarda alohida ko'nikma topshiriqlari yo'q, shuning uchun ko'nikmalar kasb kartasidagi qiymatlar (`d*.js`) va o'yinchining natijasidan (0–1000) hisoblanadi. 2026-12-25 gacha profil 3D o'yinlardan keyin ham bo'sh turardi. Sertifikat ustuni faqat sertifikat bo'lsa chiqadi.
 - Yangi kasb qo'shilsa: `KASB` ga model, `mnj.js` ga qator, rasmni chizing, `./build.sh`.
 
+## Pauza (hamma o'yinlar, 2026-12-26)
+
+Foydalanuvchi so'rovi: hamma o'yinda o'yinni to'xtatib turish. Umumiy modul `src/pauza.js`: yuqoridagi «Pauza» tugmasi yoki P tugmasi to'xtatadi, P, Esc, Enter yoki «Davom ettirish» davom ettiradi. Har o'yinning o'z nusxasi (`createPause`) o'yin boshlanganda yasaladi va `exit()` da `stop()` bilan olib tashlanadi.
+- To'xtaganda kadr sikli hech narsa qilmaydi (`PZ.on`): taksi va YPX `frame()`, xona o'yinlari `shhafta.js` va `shifokor.js`, hokim `world.js`, chegarachi `chstage.js`. Shuning uchun o'yin vaqti, odamlar, mashinalar va o'yin vaqtidagi kutishlar (`sleep`, `tween`) turadi.
+- Real vaqtdagi kutishlar ham pauzani hisobga oladi: `pwait()` (`shui.js` dagi `wait`, hokim va chegarachidagi `sleep`), vaqt cheklangan qarorlar `PZ.now()` bilan sanaladi.
+- Tovush (`shovoz.js`, `shifovoz.js`, `shtovush.js`) to'xtaydi, hokimning ovozi (`voice.js`, `hold`) gapning o'rtasida kutib turadi. YouTube musiqasi o'zgarmaydi.
+- Pauzada tugma va sichqoncha o'yinga yetmaydi; bosib turilgan tugmalar qo'yib yuborilgan hisoblanadi (taksi, YPX). Matn yozilayotganda (musiqa qidiruvi) P pauza qilmaydi.
+- Tugma: taksi, YPX, hokim va chegarachida `.hk-b.pz` (ikki chiziqli belgi, tor ekranda faqat belgi, `style.css`), xona o'yinlarida `U.buttons` dagi «Pauza».
+- Sinov: `test/umum/pauza.py` (11 o'yin: tugma, P, Esc, «Davom ettirish», pauzada ekran qimirlamaydi, chiqqandan keyin oyna qolmaydi; `O=844x390` telefon).
+
 ## Tashriflar hisoblagichi (GoatCounter, 2026-12-26)
 
 Foydalanuvchi so'rovi: saytga necha kishi kirib chiqayotganini bilish. Hisob foydalanuvchining o'zida: `https://mynextjob.goatcounter.com` (paroli faqat unda). Cookie ishlatilmaydi, foydalanuvchi haqida ma'lumot yuborilmaydi.

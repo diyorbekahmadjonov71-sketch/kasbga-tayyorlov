@@ -1,5 +1,6 @@
 // The 3D district of Bog'iston: terrain, town, mahallas, fields, river, dynamic sites, crowds, weather.
 import { createPace, ratioSteps } from "./isit.js";
+import { PZ } from "./pauza.js";
 import { THREE, Batcher, Instancer, loadModels, modelGroup, mat, rbox, box, cyl, sph, cone, textTex, stripeTex, flagTex, rng, ease } from "./kit.js";
 import { personSpec, makePerson, animPerson, addSign, setMood, setUmbrella, drawPeople, portraitOf } from "./hkodam.js";
 import { createMalibu } from "./hkmalibu.js";
@@ -1796,6 +1797,7 @@ export async function createWorld(canvas, opts = {}){
   function frame(){
     if(!running) return;
     requestAnimationFrame(frame);
+    if(PZ.on){ clock.getDelta(); return; } // paused (pauza.js): nothing moves
     const raw = clock.getDelta(), dt = Math.min(raw, WK.on ? .08 : .05); t += dt; if(!opts.keep) pace(raw);
     if(fly){
       const k = Math.min(1, (performance.now() - fly.t0) / (reduce ? 1 : fly.dur)), e = ease(k);

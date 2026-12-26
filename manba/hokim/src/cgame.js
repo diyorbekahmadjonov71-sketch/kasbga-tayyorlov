@@ -3,6 +3,7 @@
 // moves with every posting, story scenes from real events (ink).
 import { fayllar, bigNow, bigLater } from "./yukla.js";
 import { createStart } from "./boshoyna.js";
+import { createPause, PZ, pwait } from "./pauza.js";
 import { warm, rehearse } from "./isit.js";
 import { Story } from "inkjs";
 import STORY from "../build/cstory.json";
@@ -24,7 +25,7 @@ const BASE = (() => { try { return document.currentScript.src.replace(/[^/]*$/, 
 const clamp = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
 const f1 = n => (Math.round(n * 10) / 10).toLocaleString("ru-RU");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const sleep = ms => new Promise(r => setTimeout(r, ms));
+const sleep = ms => pwait(ms / 1000); // the pause (pauza.js) does not count
 const sgn = v => (v > 0 ? "+" : "−") + f1(Math.abs(v));
 const MET = [["rahbar", "Rahbariyat bahosi", "Rahbar."], ["xavf", "Xavfsizlik", "Xavfsiz."], ["oqim", "Navbat oqimi", "Navbat"], ["halol", "Halollik", "Halol"], ["charchoq", "Charchoq", "Charchoq"]];
 const MNAME = { rahbar: "Rahbariyat bahosi", xavf: "Xavfsizlik", oqim: "Navbat oqimi", halol: "Halollik", charchoq: "Charchoq" };
@@ -37,13 +38,14 @@ function fresh(){
 export async function start(host, opts = {}){
   if(!document.getElementById("hk-css")){ const st = document.createElement("style"); st.id = "hk-css"; st.textContent = CSS; document.head.appendChild(st); }
   const off_ = new AbortController(), every = (f, ms) => { const id = setInterval(f, ms); off_.signal.addEventListener("abort", () => clearInterval(id)); return id; }; /* the page's listeners and the timers end with the game */
+  let pz = null; // the pause (pauza.js), made when the game starts
   const root = document.createElement("div"); root.className = "hk cg"; root.setAttribute("role", "application"); root.setAttribute("aria-label", "Chegarachi: 5 yil");
   root.innerHTML = `
   <canvas class="hk-cv" tabindex="0" aria-label="Chegara o'tkazish punktining 3D ko'rinishi"></canvas>
   <header class="hk-top">
     <div class="hk-me"><img alt=""><div><b>Chegara nazorati inspektori</b><span class="hk-date">Yuklanmoqda…</span></div></div>
     <div class="hk-ms"></div>
-    <div class="hk-btns"><button class="hk-b" data-a="rules">Qoidalar</button><button class="hk-b" data-a="notes">Daftar</button><button class="hk-b" data-a="exit">Chiqish</button></div>
+    <div class="hk-btns"><button class="hk-b" data-a="rules">Qoidalar</button><button class="hk-b" data-a="notes">Daftar</button><button class="hk-b pz" data-a="pause" title="O'yinni to'xtatib turish (P)" aria-label="Pauza">Pauza</button><button class="hk-b" data-a="exit">Chiqish</button></div>
   </header>
   <div class="hk-case" hidden><span class="chip"></span><div class="ct"><b></b><small></small></div><button class="hk-b2" data-a="hist">Tarix</button></div>
   <div class="hk-fxs" aria-live="polite"></div>
@@ -232,7 +234,7 @@ export async function start(host, opts = {}){
       const kd = e => { const n = parseInt(e.key, 10); if(ov.hidden && n >= 1 && n <= choices.length) pick(n - 1); };
       document.addEventListener("keydown", kd, { signal: off_.signal });
       if(!opts.fast) chEl.querySelector(".op").focus({ preventScroll: true });
-      if(t){ const t0 = performance.now(), bar = chEl.querySelector(".tm i"), sec = chEl.querySelector(".tsec"); tId = every(() => { const k = (performance.now() - t0) / 1000 / t; bar.style.transform = `scaleX(${Math.max(0, 1 - k)})`; sec.textContent = Math.max(0, Math.ceil(t * (1 - k))) + " s"; if(k >= 1 && !done) fin(choices.length - 1, true); }, 100); }
+      if(t){ const t0 = PZ.now(), bar = chEl.querySelector(".tm i"), sec = chEl.querySelector(".tsec"); tId = every(() => { const k = (PZ.now() - t0) / 1000 / t; bar.style.transform = `scaleX(${Math.max(0, 1 - k)})`; sec.textContent = Math.max(0, Math.ceil(t * (1 - k))) + " s"; if(k >= 1 && !done) fin(choices.length - 1, true); }, 100); }
     });
   }
   function syncVars(){
@@ -569,14 +571,16 @@ export async function start(host, opts = {}){
     if(v === "cont" && can){ S = Object.assign(fresh(), saved); try { story.state.LoadJson(S.ink); } catch(e){} }
     else { const ay = S.ayol; S = fresh(); S.ayol = ay; story.ResetState(); }
     C.setSite(site()); C.setMe(meSpec()); C.placeMe("kabina"); drawTop(false);
+    pz = createPause(); // P or the «Pauza» button: the post, the queue and the timers stop
     loop().catch(e => { if(!dead) console.error(e); });
   }
-  function exit(){ if(dead) return; dead = true; off_.abort(); save(); if(Hm.dispose) Hm.dispose(); W.dispose(); letGo(); root.remove(); if(opts.onExit) opts.onExit(); }
+  function exit(){ if(dead) return; dead = true; if(pz) pz.stop(); off_.abort(); save(); if(Hm.dispose) Hm.dispose(); W.dispose(); letGo(); root.remove(); if(opts.onExit) opts.onExit(); }
   root.addEventListener("click", e => {
     const a = e.target.closest("[data-a]"); if(!a) return;
     if(a.dataset.a === "rules" && ov.hidden) rulesModal();
     if(a.dataset.a === "notes" && ov.hidden) notesModal();
     if(a.dataset.a === "hist" && ov.hidden) histModal();
+    if(a.dataset.a === "pause" && pz) pz.toggle();
     if(a.dataset.a === "exit") exit();
   });
   await setup();
