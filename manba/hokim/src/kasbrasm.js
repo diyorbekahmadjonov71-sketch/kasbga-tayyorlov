@@ -1,4 +1,4 @@
-// MyNextJobs menyusidagi kasb egalarining rasmi: o'yinlardagi haqiqiy odam modellari studiyada, to'liq gavdasi bilan, shaffof fonda.
+// MyNextJob menyusidagi kasb egalarining rasmi: o'yinlardagi haqiqiy odam modellari studiyada, to'liq gavdasi bilan, shaffof fonda.
 // test/pages/kasbrasm.html ochadi, ichki/kasbrasm.py har kasb uchun chizib manba/kasb-sinovi/rasm/<id>.webp ga yozadi.
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";

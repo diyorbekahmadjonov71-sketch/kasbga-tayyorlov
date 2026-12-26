@@ -1,11 +1,11 @@
-# Bilga va MyNextJobs
+# Bilga va MyNextJob
 
 Repozitoriyda ikki qism bor:
 
 - **Bilga** (sayt bosh sahifasi, `docs/index.html`): talabalar va hamkor firmalar uchun virtual amaliyot platformasi. Shior: «Sinovdan — tanlovga». BILGA: Believe, Identify, Learn, Grow, Achieve. Talaba ism, familiya, email, o'qish joyi, yo'nalish va kursi bilan ro'yxatdan o'tadi; unga yo'nalishi, qiziqishlari, kursi va viloyatiga qarab Bilga bilan shartnoma tuzgan firmalarning dasturlari moslik foizi bilan tavsiya qilinadi. Talaba firmani tanlab, uning dasturini bosqichma-bosqich bajaradi (tanishuv xati, firmaning real keysi, mustaqil loyiha). Hisob va tanlov topshiriqlari darhol tekshiriladi, yozma ishlarni firma mentori mezonlar bo'yicha baholab izoh yozadi. O'rtacha 60% dan yuqori natija tekshirsa bo'ladigan sertifikat beradi, firma eng yaxshilarini suhbatga taklif qiladi. Uch xil kabinet bor: talaba (kabinet, tavsiyalar, ish joyi, o'yinli profil: guvohnoma, daraja va XP, 10 ta nishon, ko'nikmalar radari, faollik xaritasi, mentorlar fikri), firma (kirish kodi bilan ro'yxat, dastur muharriri, nomzodlar, tekshiruv navbati, taklif) va administrator (firma qo'shish va kod berish, dasturlar moderatsiyasi, foydalanuvchilar, hamkorlik so'rovlari). «Sizga mos ishlar» sahifasida (menyuda emas: talaba kabinetidan ochiladi) qiziqqan sohalar bo'yicha tavsiya qilinadigan, tajribasiz yoshlar uchun real vakansiyalar (hh.uz'dan qo'lda olingan, manba havolasi bilan) va hamkor firmalarning Bilga orqali ariza beriladigan vakansiyalari bor; har biri tayyorlov dasturiga bog'lanadi. Administrator tashqi vakansiyani havolasi bilan qo'shadi, davlat xizmati vakansiyalari uchun vacancy.gov.uz portaliga havola berilgan (portal materiallarini nusxalash yozma rozilik bilan). Bosh sahifadagi «necha barobar» ko'rsatkichi faqat haqiqiy arizalardan hisoblanadi: tayyorlov dasturini tugatgan va tugatmagan nomzodlarning har biridan kamida 20 ta ariza bo'lganda chiqadi. Ochiq mashq keyslari va kasb o'yinlari ham shu yerda. GitHub Pages'dagi versiyada hisoblar foydalanuvchining o'z brauzerida saqlanadi. Dasturlar Bilga'ning o'quv firmalarida (real ish jarayonlari asosida yaratilgan, nomi shartli virtual kompaniyalar) o'tadi; menyuda yo'q `#/sinov` sahifasida talaba, mentor va administrator sinov hisoblari bor. Haqiqiy foydalanish uchun Node serverini ishga tushiring (pastda «Bilga serveri»).
-- **MyNextJobs** (`docs/oyinlar/`, avvalgi nomi «Kasb sinovi»): kasb o'yinlari. Bilga sahifalaridan `oyinlar/index.html#p&kasb=<kasb>` havolasi bilan to'g'ridan-to'g'ri kerakli kasb ochiladi va o'yin sarlavhasida «Platformaga qaytish» tugmasi chiqadi.
+- **MyNextJob** (`docs/oyinlar/`, avvalgi nomi «Kasb sinovi»): kasb o'yinlari. Bilga sahifalaridan `oyinlar/index.html#p&kasb=<kasb>` havolasi bilan to'g'ridan-to'g'ri kerakli kasb ochiladi va o'yin sarlavhasida «Platformaga qaytish» tugmasi chiqadi.
 
-## MyNextJobs
+## MyNextJob
 
 Yoshlar uchun kasb simulyatori: o'yinchi 11 ta kasb egasidan birini aylanadan chapga-o'ngga surib tanlaydi (yonida kasb haqida ma'lumot va o'yinda nimalarni o'rganishi chiqadi), real vaziyatlarda qaror qabul qiladi va natijasini darhol ko'radi.
 «Tuman hokimi» kasbi — alohida 5 yillik karyera rejimi («Hokim: 5 yil»): 3D tuman, real demografik ma'lumotlar, vaqt bosimi, inqirozlar va noqonuniy buyruq bilan vijdon sinovi.
@@ -246,7 +246,7 @@ Har bir personajning ovoz balandligi va tezligi biroz farq qiladi, shuning uchun
 ```
 docs/                     tayyor sayt (GitHub Pages shu yerdan ko'rsatadi)
   index.html              Bilga platformasi (brauzer versiyasi): dasturlar, ishlar, biz haqimizda, kabinetlar, profil, sertifikat
-  oyinlar/index.html      MyNextJobs: 11 ta kasb o'yini
+  oyinlar/index.html      MyNextJob: 11 ta kasb o'yini
   oyinlar/hokim.js        «Hokim: 5 yil» rejimi (3D tuman + hikoya), hokim kartasi bosilganda yuklanadi
   oyinlar/sudya.js        «Sudya» rejimi (3D sud binosi, 22 ta ish), «Sudya» kartasi bosilganda yuklanadi; sud-xona.js va sud-odam.js ham kerak
   oyinlar/chegara.js      «Chegarachi: 5 yil» rejimi (3D o'tkazish punkti + hujjat tekshiruvi), «Chegarachi» kartasi bosilganda yuklanadi

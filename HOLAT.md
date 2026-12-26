@@ -6,7 +6,7 @@ Holat: 2026-yil 25-dekabr. Bu fayl ikkinchi Claude akkaunti uchun: u o'yinlar di
 
 **Bilga platformasi** (`docs/index.html`, manbasi `manba/bilga`): yoshlar uchun onlayn amaliyot platformasi. Uch tilda (o'zbek, rus, ingliz). Talaba va ish beruvchi alohida ro'yxatdan o'tadi. Sahifalar: Dashboard, Dasturlar (Explorer, Pro, Advanced bosqichlari), Bilim (sertifikatlar katalogi, o'quv markazlari reklamasi), Hamkorlar uchun, Biz haqimizda, talabaning «Sizga mos ishlar» sahifasi, admin bo'limlari. Bu qism 1-akkauntniki.
 
-**MyNextJobs** (avvalgi nomi «Kasb sinovi»; `docs/oyinlar/`, manbasi `manba/kasb-sinovi` va `manba/hokim`): 11 kasb. Bosh sahifasi quyidagi «MyNextJobs menyusi» bo'limida.
+**MyNextJob** (avvalgi nomi «Kasb sinovi»; `docs/oyinlar/`, manbasi `manba/kasb-sinovi` va `manba/hokim`): 11 kasb. Bosh sahifasi quyidagi «MyNextJob menyusi» bo'limida.
 
 | Kasb (`id`) | Hozirgi ko'rinishi | Fayllar |
 |---|---|---|
@@ -116,7 +116,7 @@ Foydalanuvchi so'rovi (2026-12-24, 2-akkaunt, branch `oyin/odam-yurish`): «odam
 - `chuy.js`: oila YPX uyida o'tiradi. Dovut-ota yili inspektor postdagi yotoqxonada, oila bilan planshetda video qo'ng'iroq. Uyda formasiz (`uyda`, `uydaf`), yuzi o'sha.
 - Sinash: `cscene.html#scene=@shift&m=12&fast=1` (smena), `#scene=cg_attest,ct_kinolog&m=11` (xonalar), `#scene=@eve&m=24` (yotoqxona). Sinov sahifasida `window.ChegaraDebug` bor: kim qayerda turgani, `shot(...)`, `setSite(...)`. Odam va kiyim ro'yxati: `test/ch/odamtest.js` (`dist/odamtest.html`). Hikoya sahnalarini bosib o'tib, xatolarni yig'adigan test: `python3 test/ch/sahna.py <knotlar> <oy> <nom>`.
 
-## MyNextJobs menyusi (kasb egalari aylanasi)
+## MyNextJob menyusi (kasb egalari aylanasi)
 
 1-akkaunt qildi (foydalanuvchi so'rovi, 2026-12-23, branch `oyin/mynextjob`).
 
@@ -420,5 +420,5 @@ Huquq sohasiga qiziqqan o'yinchi uchun (foydalanuvchi so'rovi, 2026-12-24): bitt
 ## Ochiq takliflar (foydalanuvchi hali javob bermagan)
 
 - Taksi: mashina tanlash (hozir faqat Cobalt), orqa eshiklarning ochilishi, yo'lovchilarning old o'rindiqqa ham o'tirishi.
-- Bilga (1-akkaunt), Moliya vaziri o'rniga Sudya: `manba/bilga/src/data.js` dagi `GAMES` da `moliya` yozuvini `sudya` ga almashtirish (`n: "Sudya"`, `big: true`), `SOON` dan `sudya` ni olish, `FIELDS` dagi `huquq` sohasining `games` ro'yxatiga `sudya` ni qo'shish, `iqtisod` sohasidan `moliya` ni olish, `src/app/2-public.js` dagi `RANKS` da `moliya` ni almashtirish. Shungacha Bilga'dagi «Moliya vaziri» kartasi bosilganda MyNextJobs bosh sahifasi ochiladi (xato chiqmaydi).
+- Bilga (1-akkaunt), Moliya vaziri o'rniga Sudya: `manba/bilga/src/data.js` dagi `GAMES` da `moliya` yozuvini `sudya` ga almashtirish (`n: "Sudya"`, `big: true`), `SOON` dan `sudya` ni olish, `FIELDS` dagi `huquq` sohasining `games` ro'yxatiga `sudya` ni qo'shish, `iqtisod` sohasidan `moliya` ni olish, `src/app/2-public.js` dagi `RANKS` da `moliya` ni almashtirish. Shungacha Bilga'dagi «Moliya vaziri» kartasi bosilganda MyNextJob bosh sahifasi ochiladi (xato chiqmaydi).
 - Bilga (1-akkaunt): talaba menyusidan «Keyslar» ni olib tashlash, o'yin qahramonlari qatoriga Tadbirkorni qo'shish, ish beruvchilar sahifasidagi 3-qadamni qoldirish yoki olib tashlash.

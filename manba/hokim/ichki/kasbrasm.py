@@ -1,4 +1,4 @@
-# MyNextJobs menyusidagi kasb egalarining rasmlari: har kasb uchun o'yinlardagi odam modeli studiyada chiziladi va
+# MyNextJob menyusidagi kasb egalarining rasmlari: har kasb uchun o'yinlardagi odam modeli studiyada chiziladi va
 # manba/kasb-sinovi/rasm/<kasb>.webp ga yoziladi (shaffof fon). Avval: node build-kasbrasm.mjs, dist/ ga shahar-odam.js,
 # kasb-odam.js, idora-odam.js, talim-odam.js, oqituvchi-odam.js, shifokor-odam.js, sud-odam.js ni ko'chiring va dist/ da
 # python3 -m http.server 8781 ni oching (savdo-odam.js va kasbrasm.html ni build o'zi qo'yadi;
