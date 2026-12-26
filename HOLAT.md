@@ -127,6 +127,15 @@ Foydalanuvchi so'rovi (2026-12-24, 2-akkaunt, branch `oyin/odam-yurish`): «odam
 - Kasbiy profil (`engine.js`: `skills`, `matches`): 3D o'yinlarda alohida ko'nikma topshiriqlari yo'q, shuning uchun ko'nikmalar kasb kartasidagi qiymatlar (`d*.js`) va o'yinchining natijasidan (0–1000) hisoblanadi. 2026-12-25 gacha profil 3D o'yinlardan keyin ham bo'sh turardi. Sertifikat ustuni faqat sertifikat bo'lsa chiqadi.
 - Yangi kasb qo'shilsa: `KASB` ga model, `mnj.js` ga qator, rasmni chizing, `./build.sh`.
 
+## Kunning o'rtasidan davom ettirish (2026-12-26)
+
+Foydalanuvchi so'rovi: o'yindan chiqib, qaytib kirganda o'sha joydan davom etsin. Avval taksi, YPX, shifokor va 6 ta xona o'yini faqat kun oxirida saqlanardi, «Davom ettirish» esa faqat 2-kundan chiqardi: kunning o'rtasida chiqilsa, o'sha kun boshidan, 1-kunda chiqilsa, butunlay boshidan boshlanardi. Hokim va chegarachi har qadamdan keyin saqlanadi, ularda o'zgarish yo'q.
+- Endi har bir tugagan vaziyat, buyurtma yoki chaqiruvdan keyin `S.mid = { d: kun, k: keyingi vaziyat, D: kunning hisobi }` saqlanadi (`shhafta.js` va `shifokor.js` da vaziyat sikli, `taksi.js` da `mark()` buyurtma va oraliqdagi safarlardan keyin, `ypx.js` da `keepDay()` chaqiruv tugaganda). Kun oxirida `S.mid = null`.
+- Saqlanadigan hisob: xona o'yinlari va shifokorda soat (`t`), `ok`, `part`, `bad`, `log`, kun boshidagi ko'rsatkichlar (`before`); taksida `MID` ro'yxati (buyurtma raqami, safarlar, yo'l haqi, komissiya, yoqilg'i, jarimalar, baholar va boshqalar); YPX'da `t`, `k`, `stops`, `reps`, `chases`, `helped`, `before`. Ko'rsatkichlar (`S.m`) va yoqilg'i `S` da.
+- Davom ettirilganda kun ertalabki qismdan (xonaga kirish, postdan mashinaga o'tirish, taksi garajdan) boshlanadi, keyin keyingi vaziyatdan davom etadi; soat va natijalar o'sha-o'sha. Shifokorda triaj qayta o'ynalmaydi.
+- Boshlash oynasi (`boshoyna.js`): `at` — kunning o'rtasida qolgan kun (1-kun ham), tugmada «Davom ettirish (N-kun)».
+- Sinov: `test/umum/yarim.py` (`OYIN=oq|tv|sq|bk|kf|sd|sf`), `test/tk/yarim.py`, `test/yp/yarim.py`.
+
 ## Davlat raqamlari va IMRS bannerlari (2026-12-26)
 
 Foydalanuvchi so'rovi: xavfsizlik uchun mashinalarda haqiqiy raqamga o'xshash raqam bo'lmasin, shaharda IMRS logotipi ko'rinib tursin.

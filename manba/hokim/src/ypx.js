@@ -107,8 +107,8 @@ export async function start(host, opts = {}){
   }
   labels();
   let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
-  const can = saved && saved.v === 1 && !saved.ended && saved.day > 0 && saved.day < 5; let snd = null;
-  const start0 = createStart({ ov, t_, UI, feat: [UI.f1, UI.f2, UI.f3, UI.f4], load: UI.loadS, skin: "yp", can: can ? saved.day : 0, lang: { get: () => li, set: v => { li = v; try { localStorage.setItem(LKEY, LANGS[li]); } catch(e){} } }, redraw: () => { labels(); if(D) drawTop(); }, wake: () => { if(snd) snd.wake(); }, leave: () => { root.remove(); if(opts.onExit) opts.onExit(); } });
+  const can = saved && saved.v === 1 && !saved.ended && saved.day < 5 && (saved.day > 0 || !!saved.mid), mid0 = !!(can && saved.mid && saved.mid.d === saved.day); let snd = null;
+  const start0 = createStart({ ov, t_, UI, feat: [UI.f1, UI.f2, UI.f3, UI.f4], load: UI.loadS, skin: "yp", can: can && !mid0 ? saved.day : 0, at: mid0 ? saved.day : null, lang: { get: () => li, set: v => { li = v; try { localStorage.setItem(LKEY, LANGS[li]); } catch(e){} } }, redraw: () => { labels(); if(D) drawTop(); }, wake: () => { if(snd) snd.wake(); }, leave: () => { root.remove(); if(opts.onExit) opts.onExit(); } });
   try { await document.fonts.load("800 40px Rubik"); } catch(e){}
   await new Promise(r => setTimeout(r, 30));
   const setTopH = () => root.style.setProperty("--topH", topEl.offsetHeight + "px"); new ResizeObserver(setTopH).observe(topEl); setTopH();
@@ -193,7 +193,7 @@ export async function start(host, opts = {}){
   // ---------- calls ----------
   function newDay(){
     clearScene(); mark = null; traffic.cars.slice().forEach(c => traffic.remove(c)); W.walkers.clear();
-    D = { day: S.day, t: 0, k: -1, gap: 7, call: null, phase: "patrol", stops: 0, reps: [], chases: 0, helped: 0, over: false, before: { ...S.m } };
+    D = { day: S.day, t: 0, k: -1, gap: 7, call: null, phase: "patrol", stops: 0, reps: [], chases: 0, helped: 0, over: false, before: { ...S.m } }; if(S.mid && S.mid.d === S.day) Object.assign(D, S.mid.D);
     S.body = false; setSiren(false); car.set(POST.road.x, POST.road.z, POST.road.h); chase.first = true; setLight(); traffic.fill(car.x, car.z, car.h); W.walkers.fill(car.x, car.z, car.h);
   }
   function clearScene(){
@@ -223,8 +223,10 @@ export async function start(host, opts = {}){
     const where = [0, 1, 2].map(k => UI.callAt[k].replace("{0}", A.n[k]).replace("{1}", st ? ", " + st : ""));
     radio(where.map((w, k) => w + " " + caseRadio(id)[k]), UI.duty, `<div class="ln"><span>${t_(UI.toGo)}</span><b class="tk-left"></b></div>`, true); snd.beep();
   }
+  // after each finished call the day so far is kept: «Davom ettirish» goes on from the next call (the shift starts at the post again)
+  const keepDay = () => { const k = {}; for(const n of ["t", "k", "stops", "reps", "chases", "helped", "before"]) k[n] = D[n]; S.mid = { d: S.day, D: k }; save(); };
   function done(){ // back on patrol
-    clearScene(); D.phase = "patrol"; D.gap = 6; D.t += 38; radio(UI.wait, UI.patrol); running = true; busy = false; shot = null; closeTalk(); cv.focus();
+    clearScene(); D.phase = "patrol"; D.gap = 6; D.t += 38; keepDay(); radio(UI.wait, UI.patrol); running = true; busy = false; shot = null; closeTalk(); cv.focus();
     F.n++; if(!F.own && F.n >= FAST_N){ F.own = true; toast(t_(UI.fastT), t_(UI.fastX), "ok"); } saveF();
   }
   /** people and things of a scene */
@@ -697,7 +699,7 @@ export async function start(host, opts = {}){
   }
   async function dayEnd(){
     running = false; setSiren(false); homeReady().catch(() => {}); const d = S.day, sum = D.reps.reduce((a, f) => a + fineSum(f), 0), now = METERS.map(([k]) => S.m[k]), avg = now.reduce((a, b) => a + b, 0) / 4, diff = METERS.reduce((a, [k]) => a + S.m[k] - D.before[k], 0);
-    const res = { day: d, stops: D.stops, reps: D.reps.length, sum, chases: D.chases, helped: D.helped, avg: Math.round(avg), diff: Math.round(diff) }; S.days[d] = res; const before = D.before; S.day++; save();
+    const res = { day: d, stops: D.stops, reps: D.reps.length, sum, chases: D.chases, helped: D.helped, avg: Math.round(avg), diff: Math.round(diff) }; S.days[d] = res; const before = D.before; S.day++; S.mid = null; save();
     const md = modal(`<div class="yr">${t_(UI.dayEnd)} · ${dayName(d).toUpperCase()}</div><h2>${t_(diff > 8 || (avg >= 82 && diff > -12) ? UI.good : diff > -12 ? UI.mid : UI.poor)}</h2><table>
       <tr><td>${t_(UI.stops)}</td><td>${D.stops}</td></tr><tr><td>${t_(UI.reps)}</td><td>${D.reps.length}</td></tr>${D.reps.map(f => `<tr><td><small>${t_(FINES[f].n)} (${FINES[f].a.replace(/(\d)q$/, "$1")})${FINES[f].court ? " · " + t_(UI.court) : ""}</small></td><td><small>${fmt(fineSum(f))}</small></td></tr>`).join("")}<tr><td>${t_(UI.sum)}</td><td>${fmt(sum)} ${t_(UI.som)}</td></tr><tr><td>${t_(UI.chases)}</td><td>${D.chases}</td></tr><tr><td>${t_(UI.helped)}</td><td>${D.helped}</td></tr>
       ${METERS.map(([k, n]) => { const c = Math.round(S.m[k] - before[k]); return `<tr><td>${t_(n)}</td><td class="${c < 0 ? "neg" : "pos"}">${Math.round(S.m[k])} (${c < 0 ? "−" : "+"}${Math.abs(c)})</td></tr>`; }).join("")}</table>
