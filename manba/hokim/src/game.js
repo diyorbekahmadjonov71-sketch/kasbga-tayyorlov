@@ -11,6 +11,7 @@ import { createHome } from "./home.js";
 import { createRoom } from "./shxona.js";
 import * as HKODAM from "./hkodam.js";
 import { createStart } from "./boshoyna.js";
+import { createPause, PZ, pwait } from "./pauza.js";
 import { warm, rehearse } from "./isit.js";
 import { MORE, MORE_FOLLOW, MORE_MUST, templateSpots, mustTemplates } from "./hot.js";
 import { siteFor, parkFor, homeSite } from "./map.js";
@@ -31,7 +32,7 @@ const fmt = n => Math.round(n).toLocaleString("ru-RU").replace(/,/g, " ");
 const f1 = n => (Math.round(n * 10) / 10).toLocaleString("ru-RU");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const clamp = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
-const sleep = ms => new Promise(r => setTimeout(r, ms));
+const sleep = ms => pwait(ms / 1000); // the pause (pauza.js) does not count
 const sgn = v => (v > 0 ? "+" : "−") + f1(Math.abs(v));
 
 function fresh(){
@@ -53,13 +54,14 @@ export async function start(host, opts = {}){
   // ---------- DOM ----------
   if(!document.getElementById("hk-css")){ const st = document.createElement("style"); st.id = "hk-css"; st.textContent = CSS; document.head.appendChild(st); }
   const off_ = new AbortController(), every = (f, ms) => { const id = setInterval(f, ms); off_.signal.addEventListener("abort", () => clearInterval(id)); return id; }; /* the page's listeners and the timers end with the game */
+  let pz = null; // the pause (pauza.js), made when the game starts
   const root = document.createElement("div"); root.className = "hk"; root.setAttribute("role", "application"); root.setAttribute("aria-label", "Hokim: 5 yil");
   root.innerHTML = `
   <canvas class="hk-cv" tabindex="0" aria-label="Bog'iston tumanining 3D xaritasi. Sichqoncha yoki barmoq bilan aylantiring va yaqinlashtiring."></canvas>
   <header class="hk-top">
     <div class="hk-me"><img alt=""><div><b>Bog'iston tumani hokimi <em class="hk-jazo" hidden></em></b><span class="hk-date">Yuklanmoqda…</span></div></div>
     <div class="hk-ms"></div>
-    <div class="hk-btns"><button class="hk-b" data-a="data" aria-pressed="false">Tuman</button><button class="hk-b" data-a="hamyon">Hamyon</button><button class="hk-b" data-a="budjet">Budjet</button><button class="hk-b" data-a="notes">Daftar</button><button class="hk-b vo" data-a="voice" aria-pressed="true" title="Ovozni yoqish yoki o'chirish">Ovoz</button><button class="hk-b" data-a="exit">Chiqish</button></div>
+    <div class="hk-btns"><button class="hk-b" data-a="data" aria-pressed="false">Tuman</button><button class="hk-b" data-a="hamyon">Hamyon</button><button class="hk-b" data-a="budjet">Budjet</button><button class="hk-b" data-a="notes">Daftar</button><button class="hk-b vo" data-a="voice" aria-pressed="true" title="Ovozni yoqish yoki o'chirish">Ovoz</button><button class="hk-b pz" data-a="pause" title="O'yinni to'xtatib turish (P)" aria-label="Pauza">Pauza</button><button class="hk-b" data-a="exit">Chiqish</button></div>
   </header>
   <aside class="hk-side" aria-label="Tuman ma'lumotlari"></aside>
   <div class="hk-case" hidden><span class="chip"></span><div class="ct"><b></b><small></small></div><button class="hk-b2" data-a="doc" hidden>Hujjat</button><button class="hk-b2" data-a="hist">Tarix</button></div>
@@ -375,9 +377,9 @@ export async function start(host, opts = {}){
       document.addEventListener("keydown", kd, { signal: off_.signal });
       if(!opts.fast) chEl.querySelector(".op").focus({ preventScroll: true });
       if(t){
-        const t0 = performance.now(); const bar = chEl.querySelector(".tm i"), sec = chEl.querySelector(".tsec");
+        const t0 = PZ.now(); const bar = chEl.querySelector(".tm i"), sec = chEl.querySelector(".tsec");
         tId = every(() => {
-          const k = (performance.now() - t0) / 1000 / t; bar.style.transform = `scaleX(${Math.max(0, 1 - k)})`; sec.textContent = Math.max(0, Math.ceil(t * (1 - k))) + " s";
+          const k = (PZ.now() - t0) / 1000 / t; bar.style.transform = `scaleX(${Math.max(0, 1 - k)})`; sec.textContent = Math.max(0, Math.ceil(t * (1 - k))) + " s";
           if(k >= 1 && !done) fin(choices.length - 1, true);
         }, 100);
       }
@@ -1361,6 +1363,7 @@ export async function start(host, opts = {}){
     saved = null;
     drawTop(false); applyWorld();
     setupOfficeCast();
+    pz = createPause({ onChange: p => voice.hold(p) }); // P or the «Pauza» button: the city, the timers and the voice stop
     monthLoop().catch(e => { if(!dead) console.error(e); });
   }
 
@@ -1369,6 +1372,7 @@ export async function start(host, opts = {}){
     const a = e.target.closest("[data-a]"); if(!a) return;
     if(a.dataset.a === "data") toggleSide();
     if(a.dataset.a === "notes") notes();
+    if(a.dataset.a === "pause" && pz) pz.toggle();
     if(a.dataset.a === "exit") exit();
     if(a.dataset.a === "hist") histModal();
     if(a.dataset.a === "hamyon" && ov2.hidden) hamyonPanel();
@@ -1387,7 +1391,7 @@ export async function start(host, opts = {}){
   const drawVoice = () => { const m = voice.mode(); vb.setAttribute("aria-pressed", voice.on && m !== "none"); vb.title = m === "none" ? "Bu brauzerda o'zbekcha ovoz topilmadi. Microsoft Edge'da oching yoki ovoz fayllarini qo'shing." : voice.on ? "Ovoz yoqilgan" : "Ovoz o'chirilgan"; vb.classList.toggle("na", m === "none"); };
   voice.onChange(drawVoice); drawVoice();
   try { const vs = localStorage.getItem("kasb-hokim-voice"); if(vs === "0") voice.on = false; drawVoice(); } catch(e){}
-  function exit(){ if(dead) return; dead = true; off_.abort(); save(); voice.close(); O.dispose(); Hm.dispose(); W.dispose(); letGo(HKODAM.closePeople(), kitKept(), carsKept(), peopleKept(), malibuKept()); root.remove(); if(opts.onExit) opts.onExit(); }
+  function exit(){ if(dead) return; dead = true; if(pz) pz.stop(); off_.abort(); save(); voice.close(); O.dispose(); Hm.dispose(); W.dispose(); letGo(HKODAM.closePeople(), kitKept(), carsKept(), peopleKept(), malibuKept()); root.remove(); if(opts.onExit) opts.onExit(); }
 
   await setup();
   return { exit };

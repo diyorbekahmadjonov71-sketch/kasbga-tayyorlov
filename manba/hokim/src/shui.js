@@ -1,6 +1,7 @@
 // Ichki xonada o'tadigan kasb o'yinlarining umumiy interfeysi: yuqori satr, ko'rsatkichlar, suhbat, oynalar, tugmalar (klaviatura va telefon). Matnlar [uz, ru, en] ko'rinishida.
 import CSS from "./ichki.css";
-export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c])), fmt = (n) => Math.round(n).toLocaleString("ru-RU"), wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
+import { pwait } from "./pauza.js";
+export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c])), fmt = (n) => Math.round(n).toLocaleString("ru-RU"), wait = (s) => pwait(s); // the pause does not count
 const LANGS = ["uz", "ru", "en"], LKEY = "bilga-lang";
 export function createUI(host, { opts = {}, cls = "", extra = "" } = {}) {
   let li = 0; try { li = Math.max(0, LANGS.indexOf(localStorage.getItem(LKEY))); } catch (e) {} if (opts.lang) li = Math.max(0, LANGS.indexOf(opts.lang)); const st = document.createElement("style"); st.textContent = CSS + extra;

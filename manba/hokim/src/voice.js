@@ -67,7 +67,7 @@ export function createVoice(opts = {}){
         const a = new Audio(base + h + ".mp3"); let done = false;
         const fin = ok => { if(done) return; done = true; if(cur && cur.a === a) cur = null; res(ok); };
         a.onended = () => fin(true); a.onerror = () => { fin(false); };
-        cur = { a, stop: () => { try { a.pause(); } catch(e){} fin(false); } };
+        cur = { a, stop: () => { try { a.pause(); } catch(e){} fin(false); }, hold: v => { try { if(v) a.pause(); else a.play().catch(() => {}); } catch(e){} } };
         a.play().catch(() => fin(false));
       });
     }
@@ -79,13 +79,14 @@ export function createVoice(opts = {}){
       let done = false; const fin = ok => { if(done) return; done = true; clearTimeout(guard); if(cur && cur.u === u) cur = null; res(ok); };
       u.onend = () => fin(true); u.onerror = () => fin(false);
       // some browsers never fire onend: guard by length
-      const guard = setTimeout(() => fin(true), 4000 + text.length * 110);
-      cur = { u, stop: () => { try { window.speechSynthesis.cancel(); } catch(e){} fin(false); } };
+      let guard = setTimeout(() => fin(true), 4000 + text.length * 110);
+      cur = { u, stop: () => { try { window.speechSynthesis.cancel(); } catch(e){} fin(false); }, hold: v => { clearTimeout(guard); try { if(v) window.speechSynthesis.pause(); else { window.speechSynthesis.resume(); guard = setTimeout(() => fin(true), 4000 + text.length * 110); } } catch(e){} } };
       try { window.speechSynthesis.speak(u); } catch(e){ fin(false); }
     });
   }
   return {
     say, stop, ready, mode,
+    /** the game is paused (true) or goes on (false): the line being spoken waits */ hold(v){ if(cur && cur.hold) cur.hold(v); },
     /** the game is closed */ close(){ stop(); if(supported) window.speechSynthesis.onvoiceschanged = null; }, get on(){ return on; }, set on(v){ on = !!v; if(!on) stop(); },
     onChange: f => listeners.push(f),
     speaking: () => !!cur

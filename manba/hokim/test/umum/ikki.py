@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # Yig'ilgan saytda (docs/) hamma o'yin ikki martadan ochilib yopiladi, bitta sahifaning o'zida: xato, ochilish vaqti va xotira. Ikkinchi aylanada xotira
 # birinchisidagidan sezilarli oshmasligi kerak (o'yindan chiqilganda undan hech narsa qolmaydi: src/yop.js).
-# Avval: cd docs && python3 -m http.server 8766. PORT=8766, IDS=hokim,sudya,... (bo'sh bo'lsa, hammasi). Rasm: /tmp/ikki.jpg
+# Tashriflar hisoblagichi (gc.zgo.at) sinovda bo'sh skript bilan almashtiriladi. Avval: cd docs && python3 -m http.server 8766. PORT=8766, IDS=hokim,sudya,... (bo'sh bo'lsa, hammasi). Rasm: /tmp/ikki.jpg
 import os, time
 from playwright.sync_api import sync_playwright
 from PIL import Image
 E = os.environ.get; IDS = E("IDS", "hokim,sudya,talim,oqituvchi,shifokor,chegarachi,soliq,bank,tadbirkor,taksi,ypx").split(","); F = []; bad = []; mem = {}
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path=E("CHROME", "/usr/bin/google-chrome"), args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--no-sandbox"]); c = b.new_context(viewport={"width": 900, "height": 560}); g = c.new_page(); er = []
+    b = p.chromium.launch(executable_path=E("CHROME", "/usr/bin/google-chrome"), args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--no-sandbox"]); c = b.new_context(viewport={"width": 900, "height": 560}); c.route("**/gc.zgo.at/**", lambda r: r.fulfill(status=200, content_type="application/javascript", body="")); g = c.new_page(); er = []
     g.on("pageerror", lambda e: er.append("PAGE " + str(e)[:300])); g.on("console", lambda m: er.append(m.text[:200]) if m.type in ("error", "warning") and "404" not in m.text and "GPU stall" not in m.text and "GL Driver" not in m.text else None)
     g.goto(f"http://localhost:{E('PORT', '8766')}/oyinlar/index.html"); g.wait_for_timeout(1500); cdp = c.new_cdp_session(g)
     for r in (1, 2):

@@ -12,6 +12,7 @@ import { createMusic } from "./musiqa.js";
 import { warm, rehearse, createPace, ratioSteps } from "./isit.js";
 import { fayl, fayllar, bigNow, bigLater } from "./yukla.js";
 import { createStart } from "./boshoyna.js";
+import { createPause, PZ, PZL } from "./pauza.js";
 import { BHM, FINES, fineSum, TARIFF, TARIFF2, MORE, COMMISSION, FUEL, TK, METERS, DAYS, NAMES_M, NAMES_F, NAMES_OLD, FOODS, HELLO, RUSH, THANKS, UPSET, TALK, UI, RULES, SOURCES } from "./taksidata.js";
 
 const KEY = "kasb-taksi-v2", LKEY = "bilga-lang", LANGS = ["uz", "ru", "en"];
@@ -36,7 +37,7 @@ export async function start(host, opts = {}){
   <header class="hk-top">
     <div class="hk-me"><img alt=""><div><b class="yp-ti"></b><span class="tk-date"></span></div></div>
     <div class="hk-ms yp-ms"></div>
-    <div class="hk-btns"><button class="hk-b" data-a="belt" aria-pressed="false"></button><button class="hk-b" data-a="cam"></button><button class="hk-b" data-a="help"></button><button class="hk-b" data-a="exit"></button></div>
+    <div class="hk-btns"><button class="hk-b" data-a="belt" aria-pressed="false"></button><button class="hk-b" data-a="cam"></button><button class="hk-b" data-a="help"></button><button class="hk-b pz" data-a="pause"></button><button class="hk-b" data-a="exit"></button></div>
   </header>
   <canvas class="tk-map" width="340" height="340"></canvas><div class="yp-str"></div><div class="yp-osm">© OpenStreetMap contributors</div>
   <div class="tk-nav" hidden><b></b><span></span></div>
@@ -92,9 +93,10 @@ export async function start(host, opts = {}){
   const lowPower = window.innerWidth < 760 || /Android|iPhone|iPad/i.test(navigator.userAgent), touch = matchMedia("(pointer: coarse)").matches || opts.touch;
   const tx_ = (a, kb) => { const s = t_(a); return touch ? s.replace(/ \([A-Z]\)$/, "") : kb ? s + " (" + kb + ")" : s; };
   const music = createMusic(root, { lang: () => li, touch, signal: off_.signal }); // YouTube musiqasi: panel va yuqoridagi tugma (musiqa.js)
+  let pz = null; // the pause (pauza.js), made when the game starts
   function labels(){
     document.documentElement.lang = LANGS[li]; root.setAttribute("aria-label", t_(UI.title)); $(".yp-ti").textContent = t_(UI.title); $(".yp-r").textContent = t_(UI.app); $(".tk-spd small").textContent = t_(UI.kmh);
-    const b = a => root.querySelector(`.hk-btns [data-a=${a}]`); b("belt").textContent = tx_(UI.belt, "B"); b("cam").textContent = tx_(UI.view, "C"); b("help").textContent = t_(UI.rules); b("exit").textContent = t_(UI.exit);
+    const b = a => root.querySelector(`.hk-btns [data-a=${a}]`); b("belt").textContent = tx_(UI.belt, "B"); b("cam").textContent = tx_(UI.view, "C"); b("help").textContent = t_(UI.rules); b("pause").textContent = t_(PZL.btn) + (touch ? "" : " (P)"); b("pause").setAttribute("aria-label", t_(PZL.btn)); b("exit").textContent = t_(UI.exit);
     root.querySelectorAll(".tk-touch button").forEach(q => { const n = t_(UI.touch[q.dataset.k]); q.setAttribute("aria-label", n); if(q.dataset.k === "gas" || q.dataset.k === "brake") q.textContent = n; });
     music.labels();
   }
@@ -461,7 +463,7 @@ export async function start(host, opts = {}){
   root.querySelectorAll(".tk-touch button").forEach(b => { const k = b.dataset.k, on = e => { e.preventDefault(); snd.wake(); keys[k] = true; b.classList.add("on"); }, off_ = e => { e.preventDefault(); keys[k] = false; b.classList.remove("on"); }; b.addEventListener("pointerdown", on); for(const n of ["pointerup", "pointercancel", "pointerleave"]) b.addEventListener(n, off_); });
   if(touch) $(".tk-touch").hidden = false;
   root.addEventListener("click", e => { const a = e.target.closest("[data-a]"); if(!a) return; const v = a.dataset.a;
-    if(v === "belt" && ov.hidden) toggleBelt(); if(v === "cam") nextCam(); if(v === "help") helpModal(); if(v === "exit") exit(); if(v === "yes") accept(); if(v === "no") decline(); if(v === "cancel") cancelOrder(false); if(a.closest(".hk-top")) a.blur(); });
+    if(v === "belt" && ov.hidden) toggleBelt(); if(v === "cam") nextCam(); if(v === "help") helpModal(); if(v === "pause" && pz) pz.toggle(); if(v === "exit") exit(); if(v === "yes") accept(); if(v === "no") decline(); if(v === "cancel") cancelOrder(false); if(a.closest(".hk-top")) a.blur(); });
   actBtn.onclick = act;
 
   // ---------- driving: what the road, the lights and the cameras say about it ----------
@@ -543,7 +545,7 @@ export async function start(host, opts = {}){
   let view = null, clockT = performance.now(), frameN = 0;
   function drawWorld(dt, t){ const f = cam.getWorldDirection(tq); W.draw(cam, dt, t, simT); W.S.light(cam.position.x, cam.position.z, f.x, f.z); taxi.mirror(renderer, scene, dt); renderer.render(scene, cam); music.follow(taxi.screen, cam, cv, taxi.inside); }
   const mainView = { render(dt, t){ if(dead || (opts.test && window.TKG && window.TKG.mute)) return; step(dt, t); pose(dt, t); updateCam(dt); if(D){ if((hudT -= dt) <= 0){ hudT = .12; drawHud(); } navigate(dt); if((mapT -= dt) <= 0){ mapT = busy ? .25 : lowPower ? .12 : .05; /* now and then while he walks to the car or talks too: otherwise an empty black circle stands there */ drawMap(); } if(goal) mk.visible = !busy; if(mk.visible) mk.children[1].scale.setScalar(1 + sin(t * 3) * .06); } tuneQuality(); drawWorld(dt, t); } };
-  function frame(){ if(dead) return; requestAnimationFrame(frame); const n = performance.now(); raw = (n - clockT) / 1000; const dt = Math.min(.05, raw); clockT = n; frameN++; if(view) view.render(dt, n / 1000); }
+  function frame(){ if(dead) return; requestAnimationFrame(frame); const n = performance.now(); raw = (n - clockT) / 1000; const dt = Math.min(.05, raw); clockT = n; if(PZ.on) return; frameN++; if(view) view.render(dt, n / 1000); }
 
   // ---------- days ----------
   function newDay(){
@@ -588,11 +590,12 @@ export async function start(host, opts = {}){
       park(sp){ const t = sp || (D.ret ? D.ret.spot : D.order ? (D.order.st === "pick" ? D.order.from : D.order.to) : nearestStation(car)); car.set(t.cx, t.cz, t.ch, 0); car.u = car.v = car.r = 0; chase.first = true; cut = true; for(let k = 0; k < 40 && W.S.stream(car.x, car.z, 60) > 0; k++); },
       jump(d){ S.day = d; newDay(); running = true; busy = false; shot = null; }, get S(){ return S; }, get D(){ return D; }, offerOf: k => makeOffer(k), get busy(){ return busy; }, get shot(){ return shot; }, get running(){ return running; }, setCam: v => { camMode = v; }, get goal(){ return goal; }, get route(){ return route; }, get talkOpen(){ return !talkEl.hidden; }, get modalOpen(){ return !ov.hidden; },
       car, taxi, W, M, nav, net, traffic, people, keys, act, action, accept, decline, toggleBelt, nextOffer, STATIONS, START, scene, cam, look, renderer, step, updateCam, drawWorld, riders, walkers, setRun: v => { running = v; }, get simT(){ return simT; }, DATA: { TALK, DAYS, UI } };
-    view = mainView; frame(); const fh = setInterval(() => { if(dead) clearInterval(fh); else fuelHook(); }, 400);
+    // the pause: P or the top-bar button; keys held at that moment are let go, the frame loop does nothing while paused
+    pz = createPause({ tr: t_, touch, onChange: p => { if(p) for(const k in keys) keys[k] = false; } }); view = mainView; frame(); const fh = setInterval(() => { if(dead) clearInterval(fh); else fuelHook(); }, 400);
     if(start0.st.gone) return exit(); labels(); drawTop(); drawBelt(); const v = await start0.go([pm, pf], () => { S.ayol = start0.st.ayol; $(".hk-me img").src = S.ayol ? pf : pm; });
     closeModal(); if(v === "exit") return exit(); const ay = S.ayol; S = v === "cont" && can ? Object.assign(fresh(), saved) : fresh(); S.ayol = ay; shot = null; save(); dayIntro(); setTimeout(() => { if(!dead) (big && !q.tex ? bigLater(BASE, ["shahar-rasm-k1", "shahar-rasm-k2"]) : Promise.resolve()); }, 9000);
   }
-  function exit(){ dead = true; running = false; snd.stop(); off_.abort(); ro.disconnect(); try { renderer.dispose(); renderer.forceContextLoss(); } catch(e){} letGo(lampKept()); root.remove(); if(opts.onExit) opts.onExit(); }
+  function exit(){ dead = true; running = false; if(pz) pz.stop(); snd.stop(); off_.abort(); ro.disconnect(); try { renderer.dispose(); renderer.forceContextLoss(); } catch(e){} letGo(lampKept()); root.remove(); if(opts.onExit) opts.onExit(); }
   await setup();
   return { exit };
 }
