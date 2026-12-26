@@ -17,7 +17,7 @@ Yoshlar uchun kasb simulyatori: o'yinchi 11 ta kasb egasidan birini aylanadan ch
 3. Bir necha daqiqadan keyin sayt `https://<github-login>.github.io/<repo-nomi>/` manzilida ochiladi.
 
 GitHub Pages'dagi sayt to'liq statik: Bilga hisoblari foydalanuvchi brauzerida saqlanadi. `docs/` papkasini istalgan hostingga ham yuklash mumkin. Talabalar va firmalar haqiqatan ro'yxatdan o'tishi uchun «Bilga serveri» bo'limiga qarang.
-O'yin hech qanday ma'lumotni serverga yubormaydi, natijalar faqat foydalanuvchi brauzerida saqlanadi.
+O'yin natijalari va Bilga hisoblari faqat foydalanuvchi brauzerida saqlanadi. Saytga necha kishi kirgani, qaysi o'yin ochilgani va oxirigacha o'ynalgani GoatCounter'da sanaladi (`mynextjob.goatcounter.com`, faqat hisob egasi ko'radi): cookie ishlatilmaydi, ism, email, javoblar va ballar yuborilmaydi.
 
 ## Hokim rejimi qanday o'ynaladi
 

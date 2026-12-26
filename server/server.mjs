@@ -98,10 +98,11 @@ await store.flush();
 // ---------- HTTP ----------
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".mp3": "audio/mpeg", ".woff2": "font/woff2", ".ico": "image/x-icon", ".webp": "image/webp" };
 const TEXT = new Set([".html", ".js", ".json", ".css", ".svg"]);
+// GoatCounter (gc.zgo.at script, mynextjob.goatcounter.com) counts visits and game opens, without cookies.
 // YouTube in the taxi and YPX games (musiqa.js): its player and player code, cover pictures, and the song search (YouTube Data API).
 // YouTube and the API key's address check both need the page's origin in the Referer, so it is sent to other sites (only the origin, never the path).
 const HEAD = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "X-Frame-Options": "SAMEORIGIN",
- "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' blob:; connect-src 'self' https://www.googleapis.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; frame-ancestors 'self'" };
+ "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com https://s.ytimg.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://i.ytimg.com https://mynextjob.goatcounter.com; media-src 'self' blob:; connect-src 'self' https://www.googleapis.com https://mynextjob.goatcounter.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; frame-ancestors 'self'" };
 const send = (res, code, body, type) => { res.writeHead(code, { ...HEAD, "Content-Type": type || "application/json; charset=utf-8", "Cache-Control": "no-store" }); res.end(body); };
 // compressed copies of text files, made once per file version: the page is ~420 KB, about 90 KB with brotli
 const packed = new Map();

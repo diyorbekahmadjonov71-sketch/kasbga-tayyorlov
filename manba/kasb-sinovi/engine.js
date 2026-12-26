@@ -506,9 +506,11 @@ function oldindan(id){
   const Y = window.ShYuk || (window.ShYuk = {}), F = window.ShFayl || (window.ShFayl = {}), n = "shahar-odam"; if(F[n] || Y[n]) return Y[n];
   return (Y[n] = yukla(n + ".js").then(() => { F[n] = 1; }, e => { delete Y[n]; throw e; })); }).catch(() => {}).finally(() => { OLDIN = null; }); }, 2000);
 }
+// counted at mynextjob.goatcounter.com as events (only the game's name, nothing about the player); without the counter nothing happens
+const gc = (path, title) => { try { const g = window.goatcounter; if(g && g.count) g.count({ path, title, event: true }); } catch(e){} };
 function launch3D(id){
  const [file, name, title, what, bg] = UCH3D[id], html = document.documentElement; clearTimeout(ODD);
- const go = () => { html.style.overflow = "hidden"; window[name].start(document.body, { onExit: () => { html.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best[id]; if(!b || r.score > b.sc){ G.best[id] = {sc: r.score, st: r.stars}; saveG(); } } }); };
+ const go = () => { gc("oyin-ochildi/" + id, title + ": o'yin ochildi"); html.style.overflow = "hidden"; window[name].start(document.body, { onExit: () => { html.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { gc("oyin-tugadi/" + id, title + ": oxirigacha o'ynaldi"); const b = G.best[id]; if(!b || r.score > b.sc){ G.best[id] = {sc: r.score, st: r.stars}; saveG(); } } }); };
  if(window[name]) return go(); if(document.querySelector(".mnj-yuk")) return;
  const ld = document.createElement("div"); ld.className = "mnj-yuk"; ld.setAttribute("role", "status"); ld.style.background = `rgba(${bg},.94)`;
  ld.innerHTML = `<div><b>${title} rejimi yuklanmoqda</b><span>${what}</span><i><u></u></i></div>`; document.body.appendChild(ld);
