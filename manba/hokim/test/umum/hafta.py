@@ -7,7 +7,7 @@ E = os.environ.get; N = E("OYIN", "oq"); Y, L, K = float(E("YAXSHI", "1")), E("T
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=E("CHROME", "/usr/bin/google-chrome"), args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--no-sandbox"]); g = b.new_context(viewport={"width": W, "height": H}, has_touch=T).new_page()
     g.on("pageerror", lambda e: (err.append(str(e)), print("XATO", str(e)[:900]))); g.on("console", lambda m: (err.append(m.text), print(m.type, m.text[:900])) if m.type in ("error", "warning") and "GPU stall" not in m.text and "404" not in m.text else None)
-    g.goto(f"http://localhost:{E('PORT', '8777')}/{N}.html?fast&lang={L}&kun={K}" + (f"&sifat={E('SIFAT')}" if E("SIFAT") else "")); g.wait_for_selector(".md.start", timeout=90000)
+    g.goto(f"http://localhost:{E('PORT', '8777')}/{N}.html?fast&lang={L}&kun={K}" + (f"&sifat={E('SIFAT')}" if E("SIFAT") else "")); g.wait_for_selector(".md.start:not(.yuk)", timeout=120000)
     for f in (os.path.join(HERE, "bot.js"), os.path.join(HERE, "..", N, "bot.js")): g.add_script_tag(path=f)
     if E("AYOL"): g.eval_on_selector('[data-v="gf"]', "e=>e.click()"); g.wait_for_selector('[data-v="gf"][aria-pressed="true"]')
     g.eval_on_selector('[data-v="new"]', "e=>e.click()"); g.evaluate("y=>{const G=window[BOT_G];G.turbo=6;G.mute=true;BOT.start({yaxshi:y,tez:true,stop:m=>/★|☆/.test(m.textContent)})}", Y); t = time.time(); n = 0; last = t; day = -1

@@ -23,7 +23,7 @@ async function setup() {
   const A0 = await openPeople(window.ShOdam), data = { ...A0, men: { ...A0.men }, clips: { ...A0.clips } };
   for (const w of PACKS) if (window[w]) { const B = await openPeople(window[w]); Object.assign(data.men, B.men); Object.assign(data.clips, B.clips); }
   addUniforms(data);
-  const P = createPeople(scene, data, {}, { hi: true, max: 2, shadow: false, R: 400, noBag: true, posed: 4 });
+  const P = createPeople(scene, data, {}, { hi: true, max: 2, shadow: false, R: 400, noBag: true, posed: 4, soft: .85 });
   const cam = new THREE.PerspectiveCamera(13.9, W / H, .1, 60);
   return { renderer, scene, P, cam, data };
 }

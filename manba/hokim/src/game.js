@@ -1,13 +1,17 @@
 // Hokim: 5 yil — game engine. Runs the ink story (inkle) on top of the three.js district.
 import { Story } from "inkjs";
 import STORY from "../build/story.json";
+import { letGo } from "./yop.js"; import { kitKept } from "./kit.js"; import { carsKept } from "./cars.js"; import { peopleKept } from "./people.js"; import { malibuKept } from "./hkmalibu.js";
 import CSS from "./style.css";
 import { createWorld } from "./world.js";
 import { createOffice, DOC_KIND } from "./office.js";
 import { createVoice, voiceParams } from "./voice.js";
 import { GROUPS, CHARS, CARDS, PLAN, STAJ, SEASONS, BUDGET_YEAR, ENDINGS, FOLLOW, HOT, MUST } from "./data.js";
 import { createHome } from "./home.js";
+import { createRoom } from "./shxona.js";
 import * as HKODAM from "./hkodam.js";
+import { createStart } from "./boshoyna.js";
+import { warm, rehearse } from "./isit.js";
 import { MORE, MORE_FOLLOW, MORE_MUST, templateSpots, mustTemplates } from "./hot.js";
 import { siteFor, parkFor, homeSite } from "./map.js";
 const ALLHOT = [...HOT, ...MORE, ...templateSpots()], ALLFOL = { ...FOLLOW, ...MORE_FOLLOW }, ALLMUST = [...MUST, ...MORE_MUST], MUSTT = mustTemplates();
@@ -48,6 +52,7 @@ const trust = S => GROUPS.reduce((a, g) => a + S.groups[g.k] * g.w, 0) / GROUPS.
 export async function start(host, opts = {}){
   // ---------- DOM ----------
   if(!document.getElementById("hk-css")){ const st = document.createElement("style"); st.id = "hk-css"; st.textContent = CSS; document.head.appendChild(st); }
+  const off_ = new AbortController(), every = (f, ms) => { const id = setInterval(f, ms); off_.signal.addEventListener("abort", () => clearInterval(id)); return id; }; /* the page's listeners and the timers end with the game */
   const root = document.createElement("div"); root.className = "hk"; root.setAttribute("role", "application"); root.setAttribute("aria-label", "Hokim: 5 yil");
   root.innerHTML = `
   <canvas class="hk-cv" tabindex="0" aria-label="Bog'iston tumanining 3D xaritasi. Sichqoncha yoki barmoq bilan aylantiring va yaqinlashtiring."></canvas>
@@ -74,25 +79,37 @@ export async function start(host, opts = {}){
   host.appendChild(root);
   const $ = s => root.querySelector(s);
   const cv = $(".hk-cv"), side = $(".hk-side"), ov = $(".hk-ov"), bub = $(".hk-bub"), bubTx = $(".hk-bub .tx"), tailEl = $(".hk-bub .tl"), cap = $(".hk-cap"), capP = $(".hk-cap p"), chEl = $(".hk-ch"), bot = $(".hk-bot"), nextBtn = $(".hk-next"), fadeEl = $(".hk-fade"), caseEl = $(".hk-case"), fxs = $(".hk-fxs"), cardsEl = $(".hk-cards"), topEl = $(".hk-top"), walkEl = $(".hk-walk"), ov2 = $(".hk-ov2"), driveEl = $(".hk-drive"), zoneEl = $(".hk-zone"), smsEl = $(".hk-sms"), hitEl = $(".hk-hit");
-  ov.hidden = false; ov.innerHTML = `<div class="md"><h2>Bog'iston yuklanmoqda…</h2><p class="sub">3D tuman va 5 yillik voqealar tayyorlanmoqda.</p></div>`;
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
+  const can = saved && saved.v === 2 && !saved.ended && saved.ink; 
+  // the start window is open while the files are on their way and the district is being built (a test scene has none)
+  if(opts.scene){ ov.hidden = false; ov.innerHTML = `<div class="md"><h2>Bog'iston yuklanmoqda…</h2></div>`; }
+  const start0 = opts.scene ? null : createStart({ ov, t_: x => x, skin: "hk", load: "Yuklanmoqda…", can: can ? 1 : 0, contFirst: true, cont: can ? `Davom ettirish (${OY[(saved.m || 0) % 12]}, ${2027 + Math.floor((saved.m || 0) / 12)})` : "", leave: () => { root.remove(); if(opts.onExit) opts.onExit(); },
+    UI: { sub: "KARYERA REJIMI · 5 YIL · 60 OY", title: "Hokim: 5 yil", lead: "Siz Bog'iston tumanining yangi hokimisiz. Oddiy arizalardan boshlaysiz, staj ortgan sari masalalar murakkablashadi: ikki zarur yo'l orasida tanlov, inqirozlar, vaqt bosimi va yuqoridan kelgan buyruqlar.", choose: "Hokimni tanlang:", male: "Erkak", female: "Ayol", fresh: "Boshlash", anew: "Yangidan boshlash", exit: "Orqaga" },
+    feat: [["Real ma'lumotlar", "Demografiya, bog'cha, maktab, migratsiya: stat.uz va rasmiy manbalar asosida"], ["Vijdon sinovi", "Buyruqni bajarasizmi yoki xalq manfaatini himoya qilasizmi?"], ["Bosimga chidamlilik", "Taymerli qarorlar, qo'ng'iroqlar, inqirozlar"], ["Bilim daftari", "Har qarordan keyin qonun va raqam bilan izoh"], ["Shaxsiy hayot", "Oila, 4 farzand, oylik, kredit, odatlar va vasvasalar"], ["Tuman iqtisodi", "Soliq, prognoz, qish ko'miri, zaxira va eksport"]] });
+  const gone = () => start0 && start0.st.gone, prog = v => { if(start0) start0.prog(v); };
   try { await document.fonts.load("800 40px Rubik"); } catch(e){}
-  const setTopH = () => root.style.setProperty("--topH", topEl.offsetHeight + "px");
+  let topH = 0; const setTopH = () => { topH = topEl.offsetHeight; root.style.setProperty("--topH", topH + "px"); };
   new ResizeObserver(setTopH).observe(topEl); setTopH();
   const lowPower = window.innerWidth < 760;
   // the people of the district are the real models of the other games (hkodam.js): their files are loaded first
-  try { await HKODAM.loadPeople(v => { const sub = ov.querySelector(".sub"); if(sub) sub.textContent = `Odamlar yuklanmoqda: ${Math.round(v * 100)}%`; }); }
-  catch(e){ ov.innerHTML = `<div class="md"><h2>Faylni yuklab bo'lmadi</h2><p class="sub">${esc(e.message)}. Sahifani yangilang.</p><div class="acts"><button class="mbtn pri" data-v="x">Chiqish</button></div></div>`; ov.querySelector("button").onclick = () => { root.remove(); if(opts.onExit) opts.onExit(); }; return; }
-  const W = await createWorld(cv, { labelHost: root, lowPower, keep: !!opts.keep });
+  try { await HKODAM.loadPeople(v => prog(v * .75)); if(gone()) return; }
+  catch(e){ if(gone()) return; ov.innerHTML = `<div class="md"><h2>Faylni yuklab bo'lmadi</h2><p class="sub">${esc(e.message)}. Sahifani yangilang.</p><div class="acts"><button class="mbtn pri" data-v="x">Chiqish</button></div></div>`; ov.querySelector("button").onclick = () => { root.remove(); if(opts.onExit) opts.onExit(); }; return; }
+  await sleep(0); const W = await createWorld(cv, { labelHost: root, lowPower, keep: !!opts.keep }); prog(.85); await sleep(0); if(gone()) return W.dispose();
   if(opts.keep) window.HK_W = W;
-  const O = createOffice(W, { lowPower, people: HKODAM });
-  const Hm = createHome(W, { lowPower, people: HKODAM });
+  const O = createOffice(W, { lowPower, people: HKODAM }); prog(.92); await sleep(0);
+  let Hm = createHome(W, { lowPower, people: HKODAM }); prog(.94); await sleep(0); if(gone()) return W.dispose();
+  if(!opts.scene){ await warm(W.renderer, W.scene, W.camera); rehearse(W.renderer, W.scene, W.camera, o => o.geometry && o.geometry.instanceCount === 0); prog(.96); await sleep(0); await O.warm(); prog(.98); await sleep(0); await Hm.warm(); if(gone()) return W.dispose(); }
+  // the realistic living room (shxona.js, as in the other games): its file comes after the start and it is built while a window is being read;
+  // if the first evening comes sooner, it is built behind the curtain, and without the file the drawn room stays
+  let roomP = null;
+  const livingRoom = () => (roomP ||= HKODAM.roomFile().then(async P => { if(dead) return; const h = createHome(W, { lowPower, people: HKODAM, room: await createRoom(W.renderer, P, { hi: !lowPower, plates: [[-.51, -.30], [1.10, -.28]], pouf: true }) }); await h.warm(); if(mode !== "home") Hm = h; else spare = h; }).catch(e => { console.warn(e); roomP = null; }));
+  let spare = null;
+  async function roomLater(){ await sleep(5000); try { await HKODAM.roomFile(); } catch(e){ return; } for(let k = 0; k < 400 && ov.hidden && !dead; k++) await sleep(150); if(!dead) livingRoom(); }
   const rnd = () => Math.random();
   const voice = createVoice({ base: opts.voiceBase || "ovoz/" });
 
   // ---------- state ----------
   let S = fresh(); let dead = false;
-  let saved = null;
-  try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
   const story = new Story(STORY);
   let pending = [];
   const ext = (name, fn) => story.BindExternalFunction(name, (...a) => { pending.push([name, a]); return 0; }, false);
@@ -228,7 +245,7 @@ export async function start(host, opts = {}){
   const DOCK = new Set(["qabul", "masala", "kengash", "kirish", "inqiroz", "majlis", "loyiha", "mavsum"]);
   let mode = "town", caller = null, kindNow = "masala", caseTitle = "", curDoc = null, hist = [];
   const moodP = m => m === "sad" ? "worried" : (m || "calm");
-  async function fade(fn){ fadeEl.classList.add("on"); await sleep(opts.fast ? 0 : 240); fn(); await sleep(opts.fast ? 0 : 60); fadeEl.classList.remove("on"); }
+  async function fade(fn, wait){ fadeEl.classList.add("on"); await sleep(opts.fast ? 0 : 240); if(wait) await wait(); fn(); await sleep(opts.fast ? 0 : 60); fadeEl.classList.remove("on"); }
   async function setMode(m, loc){
     if(m === "field" && mode === "field"){ W.stage(loc); return; }
     if(m === mode) return;
@@ -238,7 +255,7 @@ export async function start(host, opts = {}){
       else if(m === "home"){ W.clearStage(); W.setInset(0); W.setView(Hm); }
       else { W.setView(null); O.setBottomInset(0); Hm.setBottomInset(0); W.clearStage(); if(m === "field") W.stage(loc); }
       mode = m; root.dataset.mode = m;
-    });
+    }, m === "home" ? async () => { if(spare){ Hm = spare; spare = null; } else if(window.ShUy) await livingRoom(); } : null);
   }
   const room = () => mode === "home" ? Hm : O;
   const isRoom = () => mode === "office" || mode === "home";
@@ -292,15 +309,17 @@ export async function start(host, opts = {}){
   }
   function hideBubble(){ bub.hidden = true; bubWho = null; }
   function placeBubble(snap){
-    if(bub.hidden || !bubWho) return;
+    if(bub.hidden || !bubWho){ if(isRoom()) room().setTopInset(topH); return; }
     let p = null, cam = null;
     if(isRoom()){ p = room().anchor(bubWho, bubV); cam = room().camera; }
     else if(mode === "field" || mode === "walk"){ p = mode === "walk" && bubWho === "hokim" ? W.walk.anchor(bubV) : W.anchorOf(bubWho, bubV); cam = W.camera; }
     const w = root.clientWidth, h = root.clientHeight, bw = bub.offsetWidth, bh = bub.offsetHeight;
     let x = w / 2, y = h * .32, tail = false;
     if(p && cam){ p.project(cam); if(p.z < 1 && Math.abs(p.x) < 1.25 && Math.abs(p.y) < 1.25){ x = (p.x * .5 + .5) * w; y = (-p.y * .5 + .5) * h; tail = true; } }
-    const topMin = topEl.offsetHeight + (caseEl.hidden ? 8 : caseEl.offsetHeight + 16), botMax = h - bot.offsetHeight - 10;
-    let left = Math.max(8, Math.min(w - bw - 8, x - bw / 2));
+    const low = h <= 500 && w > 560, side = low && !caseEl.hidden ? caseEl.offsetLeft + caseEl.offsetWidth + 8 : 8; // a phone held sideways: the bubble is wide and flat, beside the case card, so that the face under it stays in view
+    const topMin = topEl.offsetHeight + (low ? 6 : caseEl.hidden ? 8 : caseEl.offsetHeight + 16), botMax = h - bot.offsetHeight - 10; bub.style.maxWidth = low ? Math.max(260, w - side - 8) + "px" : "";
+    if(isRoom()) room().setTopInset(topMin + bh); // the speaker's face stays below the bubble
+    let left = Math.max(side, Math.min(w - bw - 8, x - bw / 2));
     let top = y - bh - 18; if(top < topMin){ top = topMin; } if(top + bh > botMax) top = Math.max(topMin, botMax - bh);
     if(bubPos && !snap){ left = bubPos[0] + (left - bubPos[0]) * .25; top = bubPos[1] + (top - bubPos[1]) * .25; }
     bubPos = [left, top];
@@ -320,7 +339,7 @@ export async function start(host, opts = {}){
     el.classList.add("typing"); let i = 0; let skip = false;
     typingDone = () => { skip = true; };
     const kd = e => { if((e.key === "Enter" || e.key === " ") && ov.hidden){ e.preventDefault(); skip = true; } };
-    document.addEventListener("keydown", kd);
+    document.addEventListener("keydown", kd, { signal: off_.signal });
     while(i < text.length && !skip && !dead){ i = Math.min(text.length, i + 2); el.textContent = text.slice(0, i); await sleep(16); }
     document.removeEventListener("keydown", kd);
     el.textContent = text; el.classList.remove("typing"); typingDone = null;
@@ -335,7 +354,7 @@ export async function start(host, opts = {}){
       const up = e => { if(pd && Math.hypot(e.clientX - pd.x, e.clientY - pd.y) < 8 && performance.now() - pd.t < 600) go(); pd = null; };
       nextBtn.onclick = go; bub.onclick = go; cap.onclick = go;
       cv.addEventListener("pointerdown", down); cv.addEventListener("pointerup", up);
-      document.addEventListener("keydown", kd);
+      document.addEventListener("keydown", kd, { signal: off_.signal });
       if(o.until) o.until.then(() => { tm = setTimeout(go, 300); });
       if(!opts.fast && !o.until) setTimeout(() => { if(!done) nextBtn.focus({ preventScroll: true }); }, 30);
       function cleanup(){ nextBtn.hidden = true; nextBtn.onclick = null; bub.onclick = null; cap.onclick = null; cv.removeEventListener("pointerdown", down); cv.removeEventListener("pointerup", up); document.removeEventListener("keydown", kd); clearTimeout(tm); }
@@ -353,11 +372,11 @@ export async function start(host, opts = {}){
       const pick = i => { if(done || dead) return; fin(i, false); };
       chEl.querySelectorAll(".op").forEach(b => b.onclick = () => pick(+b.dataset.i));
       const kd = e => { const n = parseInt(e.key, 10); if(ov.hidden && n >= 1 && n <= choices.length){ pick(n - 1); } };
-      document.addEventListener("keydown", kd);
+      document.addEventListener("keydown", kd, { signal: off_.signal });
       if(!opts.fast) chEl.querySelector(".op").focus({ preventScroll: true });
       if(t){
         const t0 = performance.now(); const bar = chEl.querySelector(".tm i"), sec = chEl.querySelector(".tsec");
-        tId = setInterval(() => {
+        tId = every(() => {
           const k = (performance.now() - t0) / 1000 / t; bar.style.transform = `scaleX(${Math.max(0, 1 - k)})`; sec.textContent = Math.max(0, Math.ceil(t * (1 - k))) + " s";
           if(k >= 1 && !done) fin(choices.length - 1, true);
         }, 100);
@@ -448,6 +467,7 @@ export async function start(host, opts = {}){
     if(kind === "uy"){
       await setMode("home"); setupHomeCast(); Hm.shot("wide", null, .01); curDoc = null;
     } else if(field){
+      if(mode === "field") W.clearStage(); // two scenes outside, one after the other: the people of the first one have left
       await setMode("field", loc0 === "qabul" ? "hokimiyat" : loc0);
       W.stageActor("hokim", meSpec());
       if(lines.some(l => l.tags.who === "nodira")) W.stageActor("nodira", CHARS.nodira.spec);
@@ -936,14 +956,14 @@ export async function start(host, opts = {}){
       for(const [k, v] of Object.entries(e.ko || {})) ev.push(["ko", [k, v]]);
       applyEvents(ev.filter(x => !isLater(x))); defer("Probka: " + J.t, "Yo'lda", J.ops[i][0], ev.filter(isLater), { p: e.pul < 0 ? .85 : .6, okT });
       const far = W.walk.dist() > 7;
-      const ways = ["Avtobusga o'taman: avtobus yo'lagi bo'sh", far ? null : "Piyoda boraman", "Ortga qaytib, aylanma yo'ldan boraman", "Probka tarqalishini kutaman (~35 daqiqa)"].filter(Boolean);
+      const ways = ["Avtobusga o'taman: avtobus yo'lagi bo'sh", far ? null : "Piyoda boraman", W.walk.canDetour() ? "Ortga qaytib, aylanma yo'ldan boraman" : null, "Probka tarqalishini kutaman (~35 daqiqa)"].filter(Boolean);
       const w = ways[await askChoice(h.must ? `«${h.t}» kutib turmaydi. Qanday yetib borasiz?` : `Qanday yetib borasiz?`, ways)];
       if(w.startsWith("Avtobus")){
         const b = W.walk.takeBus(target); flash("Yaqin bekatga borasiz: avtobus o'z yo'lagida probkani chetlab o'tadi");
         await b.done; clock += b.wait + b.len * .9 + b.walk * 2.5; tick(); await atPlace(target, true); return;
       }
       if(w.startsWith("Piyoda")){ const f = W.walk.walkOn(target); await f.done; clock += f.len * 2.5; tick(); await atPlace(target, true); return; }
-      if(w.startsWith("Ortga")){ W.walk.detour(); flash("Navigator boshqa yo'lni ko'rsatdi"); }
+      if(w.startsWith("Ortga")){ const q = W.walk.canDetour(); if(q && q.pose){ await fade(() => { W.walk.detour(); }); clock += 4 + q.back * 1.5; tick(); } else W.walk.detour(); flash("Navigator boshqa yo'lni ko'rsatdi"); }
       else { clock += 35; tick(); W.walk.clearJam(); W.walk.target(target); }
       busy = false; W.walk.lock(false); await after();
     };
@@ -964,12 +984,12 @@ export async function start(host, opts = {}){
     const KM = { ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right", ArrowUp: "gas", KeyW: "gas", ArrowDown: "brake", KeyS: "brake", Space: "brake" };
     const kd = e => { const k = KM[e.code]; if(!k || done) return; if(e.target && /input|textarea/i.test(e.target.tagName)) return; e.preventDefault(); keys.add(k); applyCtl(); };
     const ku = e => { const k = KM[e.code]; if(!k) return; keys.delete(k); applyCtl(); };
-    window.addEventListener("keydown", kd); window.addEventListener("keyup", ku); window.addEventListener("blur", clearCtl);
+    { const on = { signal: off_.signal }; window.addEventListener("keydown", kd, on); window.addEventListener("keyup", ku, on); window.addEventListener("blur", clearCtl, on); }
     driveEl.querySelectorAll("[data-k]").forEach(b => {
       const k = b.dataset.k; const on = e => { e.preventDefault(); keys.add(k); b.classList.add("on"); applyCtl(); }, off = () => { keys.delete(k); b.classList.remove("on"); applyCtl(); };
       b.onpointerdown = on; b.onpointerup = off; b.onpointerleave = off; b.onpointercancel = off; b.oncontextmenu = e => e.preventDefault();
     });
-    const spd = driveEl.querySelector(".dv-s"), dvT = driveEl.querySelector(".dv-t"); const spdT = setInterval(() => { spd.textContent = Math.round(Math.abs(W.walk.speed()) * 24);
+    const spd = driveEl.querySelector(".dv-s"), dvT = driveEl.querySelector(".dv-t"); const spdT = every(() => { spd.textContent = Math.round(Math.abs(W.walk.speed()) * 24);
       const Lh = W.walk.nextLight(); dvT.hidden = !Lh; if(Lh){ dvT.dataset.st = Lh.st; dvT.querySelector("b").textContent = Lh.left; } const sel = walkEl.querySelector("button.sel small"); if(sel && target){ const h = spots.find(x => x.id === target); sel.textContent = `${h.site.name} · ${h.vaqt || 45} daqiqa · ${Math.round(W.walk.dist() * 40)} m`; } }, 250);
     walkEl.hidden = false; driveEl.hidden = true; draw(); updateInset();
     walkEl.onclick = e => { const b = e.target.closest("[data-w]"); if(!b || busy || done || b.disabled) return; const v = b.dataset.w;
@@ -991,7 +1011,7 @@ export async function start(host, opts = {}){
     hitEl.hidden = false; hitEl.classList.remove("on"); void hitEl.offsetWidth; hitEl.classList.add("on"); setTimeout(() => { hitEl.hidden = true; }, 900);
     try { if(navigator.vibrate) navigator.vibrate(heavy ? [90, 40, 180] : 60); } catch(e){}
     try {
-      actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const t0 = actx.currentTime;
+      if(!actx){ actx = new (window.AudioContext || window.webkitAudioContext)(); off_.signal.addEventListener("abort", () => actx.close()); } const t0 = actx.currentTime;
       const n = actx.sampleRate * (heavy ? .6 : .3), buf = actx.createBuffer(1, n, actx.sampleRate), d = buf.getChannelData(0);
       for(let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, heavy ? 2.2 : 3);
       const src = actx.createBufferSource(); src.buffer = buf; const f = actx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = heavy ? 1400 : 2200;
@@ -1304,7 +1324,7 @@ export async function start(host, opts = {}){
       <div class="acts"><button class="mbtn pri" data-v="again">Qaytadan boshlash</button><button class="mbtn" data-v="exit">Kasblarga qaytish</button></div>`, "end");
     md.style.setProperty("--ec", E.c);
     try { localStorage.removeItem(KEY); } catch(e){}
-    if(opts.onFinish) opts.onFinish({ stars, score: Math.round(t), ending: key });
+    if(opts.onFinish) opts.onFinish({ stars, score: Math.round(t * 10), ending: key });
     const v = await btnWait(md, "[data-v]");
     if(v === "again"){ closeModal(); W.clearCrowds(); S = fresh(); story.ResetState(); await setup(); }
     else exit();
@@ -1313,6 +1333,7 @@ export async function start(host, opts = {}){
   // ---------- start screen ----------
   async function setup(){
     if(opts.scene){
+      try { await HKODAM.roomFile(); } catch(e){} // the single scenes of the tests show the realistic room too
       closeModal(); S = fresh(); S.ayol = !!opts.ayol; S.qi = opts.qi || 0; drawTop(false); applyWorld(); setupOfficeCast();
       window.HK = { runKnot, O, W, story, get S(){ return S; } };
       S.m = opts.m || 0; S.qi = Math.floor(S.m / 3); applyWorld(); drawTop(false);
@@ -1328,21 +1349,12 @@ export async function start(host, opts = {}){
       return;
     }
     drawTop(false);
-    const can = saved && saved.v === 2 && !saved.ended && saved.ink;
     const pm = W.portrait({ seed: 8, female: false, age: "adult", skin: "#e0ac83", suit: true, tie: "#0d6b74", hair: "#2b211b", hat: "none", moustache: false, beard: false, eye: "#4a2c17" }, "happy");
     const pf = W.portrait({ seed: 7, female: true, age: "adult", skin: "#efc9a8", suit: true, tie: "#0d6b74", hair: "#3b2414", scarf: null, eye: "#4a2c17" }, "happy");
     W.focus("tuman", 2.5);
-    const md = modal(`<div class="yr">KARYERA REJIMI · 5 YIL · 60 OY</div><h2>Hokim: 5 yil</h2>
-      <p class="lead">Siz Bog'iston tumanining yangi hokimisiz. Oddiy arizalardan boshlaysiz, staj ortgan sari masalalar murakkablashadi: ikki zarur yo'l orasida tanlov, inqirozlar, vaqt bosimi va yuqoridan kelgan buyruqlar.</p>
-      <div class="feat"><div><b>Real ma'lumotlar</b>Demografiya, bog'cha, maktab, migratsiya: stat.uz va rasmiy manbalar asosida</div><div><b>Vijdon sinovi</b>Buyruqni bajarasizmi yoki xalq manfaatini himoya qilasizmi?</div><div><b>Bosimga chidamlilik</b>Taymerli qarorlar, qo'ng'iroqlar, inqirozlar</div><div><b>Bilim daftari</b>Har qarordan keyin qonun va raqam bilan izoh</div><div><b>Shaxsiy hayot</b>Oila, 4 farzand, oylik, kredit, odatlar va vasvasalar</div><div><b>Tuman iqtisodi</b>Soliq, prognoz, qish ko'miri, zaxira va eksport</div></div>
-      <p class="sub">Hokimni tanlang:</p>
-      <div class="gsel"><button data-g="m" aria-pressed="true"><img alt="" src="${pm}">Erkak</button><button data-g="f" aria-pressed="false"><img alt="" src="${pf}">Ayol</button></div>
-      <div class="acts">${can ? `<button class="mbtn pri" data-v="resume">Davom ettirish (${OY[(saved.m || 0) % 12]}, ${2027 + Math.floor((saved.m || 0) / 12)})</button><button class="mbtn" data-v="new">Yangidan boshlash</button>` : `<button class="mbtn pri" data-v="new">Boshlash</button>`}<button class="mbtn" data-v="exit">Orqaga</button></div>`, "st");
-    let g = "m";
-    md.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { g = b.dataset.g; md.querySelectorAll("[data-g]").forEach(x => x.setAttribute("aria-pressed", x === b)); });
-    const v = await btnWait(md, "[data-v]"); closeModal();
+    prog(1); if(gone()) return exit(); const v = await start0.go([pm, pf]), g = start0.st.ayol ? "f" : "m"; closeModal(); if(v !== "exit") roomLater();
     if(v === "exit") return exit();
-    if(v === "resume"){
+    if(v === "cont"){
       S = Object.assign(fresh(), saved);
       try { story.state.LoadJson(S.ink); } catch(e){ S = fresh(); }
     } else { S = fresh(); S.ayol = g === "f"; story.ResetState(); }
@@ -1375,7 +1387,7 @@ export async function start(host, opts = {}){
   const drawVoice = () => { const m = voice.mode(); vb.setAttribute("aria-pressed", voice.on && m !== "none"); vb.title = m === "none" ? "Bu brauzerda o'zbekcha ovoz topilmadi. Microsoft Edge'da oching yoki ovoz fayllarini qo'shing." : voice.on ? "Ovoz yoqilgan" : "Ovoz o'chirilgan"; vb.classList.toggle("na", m === "none"); };
   voice.onChange(drawVoice); drawVoice();
   try { const vs = localStorage.getItem("kasb-hokim-voice"); if(vs === "0") voice.on = false; drawVoice(); } catch(e){}
-  function exit(){ if(dead) return; dead = true; save(); voice.stop(); O.dispose(); Hm.dispose(); W.dispose(); root.remove(); if(opts.onExit) opts.onExit(); }
+  function exit(){ if(dead) return; dead = true; off_.abort(); save(); voice.close(); O.dispose(); Hm.dispose(); W.dispose(); letGo(HKODAM.closePeople(), kitKept(), carsKept(), peopleKept(), malibuKept()); root.remove(); if(opts.onExit) opts.onExit(); }
 
   await setup();
   return { exit };

@@ -1,8 +1,12 @@
 // Chegarachi: 5 yil — a passport-control officer of the Border Troops, posted to a new checkpoint every year.
 // Shifts at the booth (documents, the database, questions, a decision), briefings in the commander's room, home life that
 // moves with every posting, story scenes from real events (ink).
+import { fayllar, bigNow, bigLater } from "./yukla.js";
+import { createStart } from "./boshoyna.js";
+import { warm, rehearse } from "./isit.js";
 import { Story } from "inkjs";
 import STORY from "../build/cstory.json";
+import { letGo } from "./yop.js";
 import CSS from "./style.css";
 import * as THREE from "three";
 import { createStage } from "./chstage.js";
@@ -32,6 +36,7 @@ function fresh(){
 }
 export async function start(host, opts = {}){
   if(!document.getElementById("hk-css")){ const st = document.createElement("style"); st.id = "hk-css"; st.textContent = CSS; document.head.appendChild(st); }
+  const off_ = new AbortController(), every = (f, ms) => { const id = setInterval(f, ms); off_.signal.addEventListener("abort", () => clearInterval(id)); return id; }; /* the page's listeners and the timers end with the game */
   const root = document.createElement("div"); root.className = "hk cg"; root.setAttribute("role", "application"); root.setAttribute("aria-label", "Chegarachi: 5 yil");
   root.innerHTML = `
   <canvas class="hk-cv" tabindex="0" aria-label="Chegara o'tkazish punktining 3D ko'rinishi"></canvas>
@@ -70,32 +75,37 @@ export async function start(host, opts = {}){
   .cg-desk .hint{background:#fff7dc;border:1px solid #e8c96a;border-radius:10px;padding:7px 9px;margin:8px 0 0;font-size:12.5px}
   .cg .orient{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}.cg .orient div{background:#fff;border:1px solid #d6ddd6;border-radius:12px;padding:8px;display:grid;grid-template-columns:54px 1fr;gap:8px;align-items:center;font-size:12.5px}.cg .orient img{width:54px;height:64px;border-radius:8px;object-fit:cover;background:#e3e9e4}
   .cg .tb2 td{padding:4px 6px;border-bottom:1px solid #e3e7e3;font-size:13px;vertical-align:top}.cg .tb2 .y{color:#1b8a4c;font-weight:800}.cg .tb2 .n{color:#c0392b;font-weight:800}
-  @media (max-width:760px){.cg-desk{left:0;right:0;top:auto;bottom:0;width:auto;height:58%;border-radius:18px 18px 0 0}.ppb{grid-template-columns:78px 1fr}.ppb img{width:78px;height:96px}.cg-act button{min-height:42px;font-size:13px}}`;
+  @media (max-width:760px){.cg-desk{left:0;right:0;top:auto;bottom:0;width:auto;height:58%;border-radius:18px 18px 0 0}.ppb{grid-template-columns:78px 1fr}.ppb img{width:78px;height:96px}.cg-act button{min-height:42px;font-size:13px}.mrz{letter-spacing:.02em;font-size:11px}}
+  @media (max-height:500px) and (min-width:761px){.cg-desk{right:8px;top:calc(var(--topH,44px) + 6px);bottom:6px;width:min(420px,50%);border-radius:14px}.cg-dh{padding:4px 10px;flex-wrap:nowrap}.cg-dh b{font-size:13.5px}.cg-tabs{padding:5px 8px 0}.cg-tabs button{padding:4px 9px}.cg-body{padding:0 8px 6px}.cg-doc{padding:6px}.pp{padding:7px 8px}.pph{margin-bottom:5px;padding-bottom:3px}.ppb{grid-template-columns:78px 1fr}.ppb img{width:78px;height:96px}.ppb dl{gap:0 8px;font-size:12px}.ppb dd{font-size:12px}.mrz{margin-top:5px;padding:3px 6px;letter-spacing:.02em}.cg-tools{gap:5px;margin:6px 0 4px}.cg-tools button{min-height:34px;padding:4px 6px}.cg-act{grid-template-columns:repeat(4,1fr);gap:4px;padding:5px}.cg-act button{min-height:40px;padding:2px 4px;font-size:12px;line-height:1.15;border-radius:10px}}`;
   root.appendChild(extra);
   const $ = s => root.querySelector(s);
   const cv = $(".hk-cv"), ov = $(".hk-ov"), bub = $(".hk-bub"), bubTx = $(".hk-bub .tx"), tailEl = $(".hk-bub .tl"), cap = $(".hk-cap"), capP = $(".hk-cap p"), chEl = $(".hk-ch"), bot = $(".hk-bot"), nextBtn = $(".hk-next"), fadeEl = $(".hk-fade"), caseEl = $(".hk-case"), fxs = $(".hk-fxs"), cardsEl = $(".hk-cards"), topEl = $(".hk-top"), desk = $(".cg-desk");
-  ov.hidden = false; ov.innerHTML = `<div class="md"><h2>Chegara posti yuklanmoqda…</h2><p class="sub">O'tkazish punkti, odamlar va besh yillik xizmat tayyorlanmoqda.</p><div class="cg-load"><u></u></div></div>`;
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
+  const can = saved && saved.v === 1 && !saved.ended && saved.ink;
+  // the start window is open while the files are on their way and the post is being built (a test scene has none)
+  if(opts.scene){ ov.hidden = false; ov.innerHTML = `<div class="md"><h2>Chegara posti yuklanmoqda…</h2></div>`; }
+  const start0 = opts.scene ? null : createStart({ ov, t_: x => x, skin: "hk", load: "Yuklanmoqda…", can: can ? 1 : 0, cont: can ? `Davom ettirish (${OY[saved.m % 12]} ${Y0 + Math.floor(saved.m / 12)})` : "", leave: () => { root.remove(); if(opts.onExit) opts.onExit(); },
+    UI: { sub: "KARYERA REJIMI · 5 YIL · 5 XIL CHEGARA", title: "Chegarachi: 5 yil", lead: "Siz DXX Chegara qo'shinlarining yosh ofitserisiz: o'tkazish punktida pasport nazorati inspektori. Har yili yangi postga: Termiz (Afg'oniston), Andijon (Qirg'iziston), Qoraqalpog'iston (Qozog'iston), G'ishtko'prik va Toshkent aeroporti. Oila ham siz bilan ko'chadi.", choose: "Inspektorni tanlang:", male: "Erkak", female: "Ayol", fresh: "Yangi o'yin", exit: "Chiqish" },
+    feat: [["Kabinada", "Pasport, viza, bola hujjatlari, MRZ qatori, baza va savollar"], ["Real voqealar", "Hayraton ko'prigi, «Do'stlik» navbatlari, soxta pasportlar, odam savdosi"], ["Qoidalar", "MIB cheklovi, aliment polisi, E-notarius roziligi, kirish taqiqi"], ["Navbat", "Har bir savol vaqt: navbat uzaysa, boshliq ham, yo'lovchi ham norozi"], ["Vijdon", "«Choy puli», qarindoshning iltimosi, qo'shni postdagi korrupsiya"], ["Oila", "Har yili yangi shahar, yangi maktab, turmush o'rtog'ingiz ishsiz qolishi"]] });
+  const gone = () => start0 && start0.st.gone, prog = v => { if(start0) start0.prog(v); }, NONE = { exit(){} };
   try { await document.fonts.load("800 40px Rubik"); } catch(e){}
   const lowPower = window.innerWidth < 760 || /Android|iPhone|iPad/i.test(navigator.userAgent);
-  const barU = ov.querySelector(".cg-load u"), prog = v => { if(barU) barU.style.width = Math.round(v * 100) + "%"; };
-  const FILES = ["odam", "mashina", "mashina2", "rasm", lowPower ? "rasm-s" : "rasm-k1", "uy"], got = window.ShFayl || (window.ShFayl = {});
-  const file = f => got[f] ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = BASE + "shahar-" + f + ".js"; sc.onload = res; sc.onerror = () => { sc.remove(); rej(new Error("shahar-" + f + ".js")); }; document.head.appendChild(sc); }).then(() => { got[f] = 1; });
-  try { let k = 0; for(const f of FILES){ await file(f); prog(++k / FILES.length * .6); } }
-  catch(e){ ov.innerHTML = `<div class="md"><h2>Faylni yuklab bo'lmadi</h2><p class="sub">${esc(e.message)}. Sahifani yangilang.</p><div class="acts"><button class="mbtn pri" data-v="x">Chiqish</button></div></div>`; ov.querySelector("button").onclick = () => { root.remove(); if(opts.onExit) opts.onExit(); }; return { exit(){} }; }
+  const big = !lowPower && bigNow("chegara.js"), FILES = ["odam", "mashina", "mashina2", "rasm", big ? "rasm-k1" : "rasm-s", "uy"];
+  try { await fayllar(BASE, [...FILES.map(f => "shahar-" + f), "kasb-odam"], v => prog(v * .75)); if(gone()) return NONE; }
+  catch(e){ if(gone()) return NONE; ov.innerHTML = `<div class="md"><h2>Faylni yuklab bo'lmadi</h2><p class="sub">${esc(e.message)}. Sahifani yangilang.</p><div class="acts"><button class="mbtn pri" data-v="x">Chiqish</button></div></div>`; ov.querySelector("button").onclick = () => { root.remove(); if(opts.onExit) opts.onExit(); }; return NONE; }
   const R0 = window.ShRasm, U0 = window.ShUy, tex = {};
   await Promise.all(["tuproq", "maysa", "asfalt", "bordyur", "plita", "yolak", "daraxt", "buta"].map(async k => { tex[k] = await loadImage(R0[k]); }).concat([["u_pol", "pol"], ["u_stenka", "stenka"], ["ficus", "ficus"]].map(async ([k, n]) => { tex[k] = await loadImage(U0[n]); })));
   for(const k of ["osmon", "shom"]){ const t = new THREE.Texture(await loadImage(R0[k])); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.needsUpdate = true; tex[k] = t; }
-  prog(.72); const PD = addUniforms(await openPeople(window.ShOdam)); prog(.84); const CP = await openCars(window.ShMashina); prog(.92); await new Promise(r => setTimeout(r, 0));
+  prog(.80); const PD = await openPeople(window.ShOdam); { const B = await openPeople(window.ShKasb); for(const n in B.men) if(!PD.men[n]) PD.men[n] = B.men[n]; addUniforms(PD, true); } prog(.84); const CP = await openCars(window.ShMashina); prog(.88); await new Promise(r => setTimeout(r, 0)); if(gone()) return NONE;
   const setTopH = () => root.style.setProperty("--topH", topEl.offsetHeight + "px");
   new ResizeObserver(setTopH).observe(topEl); setTopH();
   const W = createStage(cv, { lowPower, keep: !!opts.keep });
   const rnd = () => Math.random();
   let S = fresh(); let dead = false;
   const C = createCheckpoint(W, { lowPower, tex, people: PD, cars: CP }); W.setPortrait(spec => C.portrait(spec));
-  const Hm = await createHome(W.renderer, cv, U0, PD, { lowPower }); prog(1);
+  prog(.93); await new Promise(r => setTimeout(r, 0)); const Hm = await createHome(W.renderer, cv, U0, PD, { lowPower }); prog(.96); if(!opts.scene){ await C.warm(); prog(.98); await Hm.warm(); } if(gone()){ W.dispose(); return NONE; }
   if(opts.keep) window.CG = { W, C, Hm, get S(){ return S; } };
   // ---------- state ----------
-  let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
   const story = new Story(STORY);
   let pending = [];
   ["m", "baxt", "hamyon", "sogliq", "pora", "ochish", "karta", "sahna", "keyin", "unvon", "oila", "navbat"].forEach(n => story.BindExternalFunction(n, (...a) => { pending.push([n, a]); return 0; }, false));
@@ -170,28 +180,29 @@ export async function start(host, opts = {}){
   function showBubble(anchorId, name, role, cls){ bubWho = anchorId; bubPos = null; bub.className = "hk-bub " + (cls || ""); bub.hidden = false; bub.querySelector(".nm b").textContent = name; bub.querySelector(".nm span").textContent = role || ""; bubTx.textContent = ""; placeBubble(true); }
   function hideBubble(){ bub.hidden = true; bubWho = null; }
   function placeBubble(snap){
-    if(bub.hidden || !bubWho) return;
+    if(bub.hidden || !bubWho){ Hm.setTopInset(topEl.offsetHeight); return; }
     const RM = room(); const p = RM.anchor ? RM.anchor(bubWho, bubV) : null, cam = RM.camera;
     const deskW = !desk.hidden && root.clientWidth > 760 ? desk.offsetWidth + 24 : 0;
     const w = root.clientWidth - deskW, h = root.clientHeight - (!desk.hidden && root.clientWidth <= 760 ? desk.offsetHeight : 0), bw = bub.offsetWidth, bh = bub.offsetHeight;
     let x = w / 2, y = h * .32, tail = false;
     if(p && cam){ p.project(cam); if(p.z < 1 && Math.abs(p.x) < 1.25 && Math.abs(p.y) < 1.25){ x = (p.x * .5 + .5) * root.clientWidth; y = (-p.y * .5 + .5) * root.clientHeight; tail = true; } }
-    const topMin = topEl.offsetHeight + (caseEl.hidden ? 8 : caseEl.offsetHeight + 16), botMax = h - (desk.hidden ? bot.offsetHeight : 0) - 10;
-    let left = Math.max(8, Math.min(w - bw - 8, x - bw / 2)), top = y - bh - 18; if(top < topMin) top = topMin; if(top + bh > botMax) top = Math.max(topMin, botMax - bh);
+    const low = root.clientHeight <= 500 && root.clientWidth > 560, side = low && !caseEl.hidden ? caseEl.offsetLeft + caseEl.offsetWidth + 8 : 8; // a phone held sideways: the bubble is wide and flat, beside the case card, so that the face under it stays in view
+    const topMin = topEl.offsetHeight + (low ? 6 : caseEl.hidden ? 8 : caseEl.offsetHeight + 16), botMax = h - (desk.hidden ? bot.offsetHeight : 0) - 10; bub.style.maxWidth = low ? Math.max(260, w - side - 8) + "px" : ""; Hm.setTopInset(topMin + bh);
+    let left = Math.max(side, Math.min(w - bw - 8, x - bw / 2)), top = y - bh - 18; if(top < topMin) top = topMin; if(top + bh > botMax) top = Math.max(topMin, botMax - bh);
     if(bubPos && !snap){ left = bubPos[0] + (left - bubPos[0]) * .25; top = bubPos[1] + (top - bubPos[1]) * .25; }
     bubPos = [left, top]; bub.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)`;
     tailEl.hidden = !tail || top + bh > y - 4 || y - (top + bh) > 260; tailEl.style.left = Math.max(14, Math.min(bw - 30, x - left - 8)) + "px";
   }
   W.onFrame(() => { placeBubble(false); });
   function setTalk(id, on){ if(id) room().talk(id, on); }
-  function updateInset(){ const mob = root.clientWidth <= 760; const h = !desk.hidden && mob ? desk.offsetHeight : bot.offsetHeight; room().setBottomInset(h * .9); }
+  function updateInset(){ const mob = root.clientWidth <= 760; const h = !desk.hidden && mob ? desk.offsetHeight : bot.offsetHeight; room().setBottomInset(h * .9); if(C.setRightInset) C.setRightInset(desk.hidden || mob ? 0 : desk.offsetWidth + 24); /* the traveller stays in the free part beside the desk */ }
   // ---------- typing + waiting ----------
   async function typeInto(el, text){
     const reduce = opts.fast || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if(reduce){ el.textContent = text; return; }
     el.classList.add("typing"); let i = 0, skip = false;
     const kd = e => { if((e.key === "Enter" || e.key === " ") && ov.hidden){ e.preventDefault(); skip = true; } };
-    document.addEventListener("keydown", kd);
+    document.addEventListener("keydown", kd, { signal: off_.signal });
     while(i < text.length && !skip && !dead){ i = Math.min(text.length, i + 2); el.textContent = text.slice(0, i); await sleep(16); }
     document.removeEventListener("keydown", kd); el.textContent = text; el.classList.remove("typing");
   }
@@ -204,7 +215,7 @@ export async function start(host, opts = {}){
       const down = e => { pd = { x: e.clientX, y: e.clientY, t: performance.now() }; };
       const up = e => { if(pd && Math.hypot(e.clientX - pd.x, e.clientY - pd.y) < 8 && performance.now() - pd.t < 600) go(); pd = null; };
       nextBtn.onclick = go; bub.onclick = go; cap.onclick = go;
-      cv.addEventListener("pointerdown", down); cv.addEventListener("pointerup", up); document.addEventListener("keydown", kd);
+      cv.addEventListener("pointerdown", down); cv.addEventListener("pointerup", up); document.addEventListener("keydown", kd, { signal: off_.signal });
       if(!opts.fast) setTimeout(() => { if(!done) nextBtn.focus({ preventScroll: true }); }, 30);
       function cleanup(){ nextBtn.hidden = true; nextBtn.onclick = null; bub.onclick = null; cap.onclick = null; cv.removeEventListener("pointerdown", down); cv.removeEventListener("pointerup", up); document.removeEventListener("keydown", kd); }
     });
@@ -219,9 +230,9 @@ export async function start(host, opts = {}){
       const pick = i => { if(done || dead) return; fin(i, false); };
       chEl.querySelectorAll(".op").forEach(b => b.onclick = () => pick(+b.dataset.i));
       const kd = e => { const n = parseInt(e.key, 10); if(ov.hidden && n >= 1 && n <= choices.length) pick(n - 1); };
-      document.addEventListener("keydown", kd);
+      document.addEventListener("keydown", kd, { signal: off_.signal });
       if(!opts.fast) chEl.querySelector(".op").focus({ preventScroll: true });
-      if(t){ const t0 = performance.now(), bar = chEl.querySelector(".tm i"), sec = chEl.querySelector(".tsec"); tId = setInterval(() => { const k = (performance.now() - t0) / 1000 / t; bar.style.transform = `scaleX(${Math.max(0, 1 - k)})`; sec.textContent = Math.max(0, Math.ceil(t * (1 - k))) + " s"; if(k >= 1 && !done) fin(choices.length - 1, true); }, 100); }
+      if(t){ const t0 = performance.now(), bar = chEl.querySelector(".tm i"), sec = chEl.querySelector(".tsec"); tId = every(() => { const k = (performance.now() - t0) / 1000 / t; bar.style.transform = `scaleX(${Math.max(0, 1 - k)})`; sec.textContent = Math.max(0, Math.ceil(t * (1 - k))) + " s"; if(k >= 1 && !done) fin(choices.length - 1, true); }, 100); }
     });
   }
   function syncVars(){
@@ -514,7 +525,7 @@ export async function start(host, opts = {}){
       <p class="note">Ball: ${score} · ${"★".repeat(stars)}${"☆".repeat(3 - stars)}</p>
       <div class="acts"><button class="mbtn pri" data-v="again">Qaytadan</button><button class="mbtn" data-v="exit">Chiqish</button></div>`, "rep");
     try { localStorage.removeItem(KEY); } catch(e){}
-    if(opts.onFinish) opts.onFinish({ stars, score, ending: key });
+    if(opts.onFinish) opts.onFinish({ stars, score: score * 10, ending: key });
     const v = await btnWait(md, "[data-v]");
     if(v === "again"){ closeModal(); S = fresh(); story.ResetState(); await setup(); } else exit();
   }
@@ -550,25 +561,17 @@ export async function start(host, opts = {}){
       (async () => { try { for(const k of String(opts.scene).split(",")){ if(k === "@shift") await shift(S.m === 0); else if(k === "@brief") await briefing(); else if(k === "@end") await monthEnd(); else if(k === "@eve") await evening(); else if(k === "@intro") await monthIntro(); else await runKnot(k); } } catch(e){ if(!dead) console.error(e); } window.SCENE_DONE = 1; })();
       return;
     }
-    const can = saved && saved.v === 1 && !saved.ended && saved.ink;
     const pm = W.portrait({ seed: 8, female: false, age: "adult", skin: "#e0ac83", uniform: "#4b5a2c", hat: "furaj", rank: 1, capBand: "#1f6b3a", hair: "#2b211b" }, "happy");
     const pf = W.portrait({ seed: 7, female: true, age: "adult", skin: "#efc9a8", uniform: "#4b5a2c", hat: "furaj", rank: 1, capBand: "#1f6b3a", hair: "#3b2414", scarf: null }, "happy");
     await setMode("punkt"); C.setMe(meSpec()); C.placeMe("kabina"); C.shot("hall", null, .01);
-    const md = modal(`<div class="yr">KARYERA REJIMI · 5 YIL · 5 XIL CHEGARA</div><h2>Chegarachi: 5 yil</h2>
-      <p class="lead">Siz DXX Chegara qo'shinlarining yosh ofitserisiz: o'tkazish punktida pasport nazorati inspektori. Har yili yangi postga: Termiz (Afg'oniston), Andijon (Qirg'iziston), Qoraqalpog'iston (Qozog'iston), G'ishtko'prik va Toshkent aeroporti. Oila ham siz bilan ko'chadi.</p>
-      <div class="feat"><div><b>Kabinada</b>Pasport, viza, bola hujjatlari, MRZ qatori, baza va savollar</div><div><b>Real voqealar</b>Hayraton ko'prigi, «Do'stlik» navbatlari, soxta pasportlar, odam savdosi</div><div><b>Qoidalar</b>MIB cheklovi, aliment polisi, E-notarius roziligi, kirish taqiqi</div><div><b>Navbat</b>Har bir savol vaqt: navbat uzaysa, boshliq ham, yo'lovchi ham norozi</div><div><b>Vijdon</b>«Choy puli», qarindoshning iltimosi, qo'shni postdagi korrupsiya</div><div><b>Oila</b>Har yili yangi shahar, yangi maktab, turmush o'rtog'ingiz ishsiz qolishi</div></div>
-      <p class="sub">Inspektorni tanlang:</p>
-      <div class="gsel"><button data-g="m" aria-pressed="${!S.ayol}"><img alt="" src="${pm}">Erkak</button><button data-g="f" aria-pressed="${!!S.ayol}"><img alt="" src="${pf}">Ayol</button></div>
-      <div class="acts">${can ? `<button class="mbtn" data-v="cont">Davom ettirish (${OY[saved.m % 12]} ${Y0 + Math.floor(saved.m / 12)})</button>` : ""}<button class="mbtn pri" data-v="new">Yangi o'yin</button><button class="mbtn" data-v="exit">Chiqish</button></div>`, "start");
-    md.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { S.ayol = b.dataset.g === "f"; md.querySelectorAll("[data-g]").forEach(x => x.setAttribute("aria-pressed", x === b)); });
-    const v = await btnWait(md, "[data-v]"); closeModal();
+    prog(1); if(gone()) return exit(); const v = await start0.go([pm, pf], () => { S.ayol = start0.st.ayol; }); closeModal();
     if(v === "exit") return exit();
     if(v === "cont" && can){ S = Object.assign(fresh(), saved); try { story.state.LoadJson(S.ink); } catch(e){} }
     else { const ay = S.ayol; S = fresh(); S.ayol = ay; story.ResetState(); }
     C.setSite(site()); C.setMe(meSpec()); C.placeMe("kabina"); drawTop(false);
     loop().catch(e => { if(!dead) console.error(e); });
   }
-  function exit(){ dead = true; save(); W.dispose(); root.remove(); if(opts.onExit) opts.onExit(); }
+  function exit(){ if(dead) return; dead = true; off_.abort(); save(); if(Hm.dispose) Hm.dispose(); W.dispose(); letGo(); root.remove(); if(opts.onExit) opts.onExit(); }
   root.addEventListener("click", e => {
     const a = e.target.closest("[data-a]"); if(!a) return;
     if(a.dataset.a === "rules" && ov.hidden) rulesModal();

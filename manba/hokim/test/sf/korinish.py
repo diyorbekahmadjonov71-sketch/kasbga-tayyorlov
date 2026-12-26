@@ -9,7 +9,7 @@ SAHNA = [("bemor", 0, "infarkt", f"{Q}('.ik-tabs')"), ("bosim", 0, "infarkt", "S
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=E("CHROME", "/usr/bin/google-chrome"), args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--no-sandbox"])
     def ochish(kun):
-        g = b.new_context(viewport={"width": W, "height": H}, has_touch=T, is_mobile=T).new_page(); g.on("pageerror", lambda e: (err.append(str(e)), print("XATO", str(e)[:600]))); g.on("console", lambda m: (err.append(m.text), print(m.type, m.text[:400])) if m.type in ("error", "warning") and "GPU stall" not in m.text and "404" not in m.text else None); g.goto(f"http://localhost:{E('PORT', '8777')}/sf.html?order&kun={kun}&lang={E('TIL', 'uz')}" + ("&touch" if T else "")); g.wait_for_selector(".md.start", timeout=90000); g.add_script_tag(path=os.path.join(HERE, "bot.js")); return g
+        g = b.new_context(viewport={"width": W, "height": H}, has_touch=T, is_mobile=T).new_page(); g.on("pageerror", lambda e: (err.append(str(e)), print("XATO", str(e)[:600]))); g.on("console", lambda m: (err.append(m.text), print(m.type, m.text[:400])) if m.type in ("error", "warning") and "GPU stall" not in m.text and "404" not in m.text else None); g.goto(f"http://localhost:{E('PORT', '8777')}/sf.html?order&kun={kun}&lang={E('TIL', 'uz')}" + ("&touch" if T else "")); g.wait_for_selector(".md.start:not(.yuk)", timeout=120000); g.add_script_tag(path=os.path.join(HERE, "bot.js")); return g
     def rasm(g, n, snap=True):
         g.wait_for_timeout(350)
         c = g.evaluate("()=>{const r=SFG.snap();return `${r.calls} chizish, ${Math.round(r.triangles/1000)} ming uchburchak`}") if snap else ""

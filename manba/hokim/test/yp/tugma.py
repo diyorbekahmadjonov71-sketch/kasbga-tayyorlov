@@ -1,6 +1,7 @@
 # YPX: haqiqiy klaviatura va telefon tugmalari bilan haydash, sirena, bodikamera, kamera. dist/ da server 8777, keyin: python3 test/yp/tugma.py [papka]
 import sys
 from playwright.sync_api import sync_playwright
+PORT = __import__("os").environ.get("PORT", "8777")
 out = sys.argv[1] if len(sys.argv) > 1 else "/tmp"
 ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--no-sandbox"]
 with sync_playwright() as p:
@@ -8,7 +9,7 @@ with sync_playwright() as p:
     for name, o in (("kompyuter", dict(viewport=dict(width=1280, height=720))), ("telefon", dict(viewport=dict(width=390, height=844), has_touch=True, is_mobile=True, device_scale_factor=1)), ("telefon-yotiq", dict(viewport=dict(width=844, height=390), has_touch=True, is_mobile=True, device_scale_factor=1))):
         g = b.new_context(**o).new_page(); er = []; T = name != "kompyuter"
         g.on("pageerror", lambda e: er.append(str(e)[:300])); g.on("console", lambda m: er.append(m.text[:300]) if m.type == "error" and "404" not in m.text else 0)
-        g.goto("http://localhost:8777/yp.html?lang=uz" + ("&touch&sifat=low" if T else "")); g.wait_for_selector("[data-v=new]", timeout=200000); g.evaluate("YPG.mute=true"); (g.tap if T else g.click)("[data-v=new]")
+        g.goto("http://localhost:" + PORT + "/yp.html?lang=uz" + ("&touch&sifat=low" if T else "")); g.wait_for_selector(".md.start:not(.yuk) [data-v=new]", timeout=200000); g.evaluate("YPG.mute=true"); (g.tap if T else g.click)("[data-v=new]")
         for _ in range(200):
             g.evaluate("YPG.sim(.1)"); g.wait_for_timeout(20)
             if g.query_selector("[data-v=go]"): break

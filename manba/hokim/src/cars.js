@@ -1,6 +1,7 @@
 // Vehicles of the district at traffic scale (a sedan is about .5 long; local +z is forward, -x is the right side).
 // Outskirts: Zhiguli, Damas, Labo, Nexia, Matiz; centre: Gentra, Cobalt, Malibu, Tracker, taxis; city buses, electric buses, school buses.
 import { THREE, Batcher, rbox, box, cyl, mat, textTex } from "./kit.js";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 const P = (a, r) => a[Math.floor(r * a.length) % a.length];
 const COLS = {
@@ -12,6 +13,24 @@ const COLS = {
 const glassM = mat("#22303e", { r: .06, m: .5 }), tyre = mat("#0b0b0d", { r: .85 }), rimM = mat("#b8bec6", { r: .3, m: .8 }), chrome = mat("#d7dce1", { r: .15, m: .95 });
 const blackP = mat("#1a1c20", { r: .7 }), plate = mat("#f4f4f2", { r: .5 }), plateB = mat("#1f6fb5"), gold = mat("#d9a832", { r: .3, m: .8 });
 const headM = mat("#fff8d8", { e: "#fff6c8", ei: .9 }), tailM = mat("#c0392b", { e: "#c0392b", ei: .7 }), indM = mat("#f29b2e", { e: "#f29b2e", ei: .4 });
+
+// a whole car is one mesh: the colour, roughness, shine and lamps of its parts are kept in the vertices (a street of thirty cars is thirty drawings, not three hundred)
+let oneM = null;
+const ONE = () => oneM || (oneM = (() => {
+  const m = new THREE.MeshStandardMaterial({ vertexColors: true });
+  m.onBeforeCompile = s => {
+    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec3 aS; varying vec3 vS;").replace("#include <begin_vertex>", "#include <begin_vertex>\n vS=aS;");
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vS;").replace("#include <roughnessmap_fragment>", "float roughnessFactor=vS.x;").replace("#include <metalnessmap_fragment>", "float metalnessFactor=vS.y;").replace("#include <emissivemap_fragment>", "totalEmissiveRadiance+=diffuseColor.rgb*vS.z;");
+  }; return m; })());
+function whole(b, g){
+  const all = [];
+  for(const [m, l] of b.groups) for(const q of l){
+    const n = q.attributes.position.count, c = new Float32Array(n * 3), a = new Float32Array(n * 3), e = m.emissive.getHex() ? m.emissiveIntensity : 0;
+    for(let i = 0; i < n; i++){ c[i * 3] = m.color.r; c[i * 3 + 1] = m.color.g; c[i * 3 + 2] = m.color.b; a[i * 3] = m.roughness; a[i * 3 + 1] = m.metalness; a[i * 3 + 2] = e; }
+    q.setAttribute("color", new THREE.BufferAttribute(c, 3)); q.setAttribute("aS", new THREE.BufferAttribute(a, 3)); q.deleteAttribute("uv"); all.push(q);
+  }
+  const o = new THREE.Mesh(mergeGeometries(all, false), ONE()); o.castShadow = o.receiveShadow = true; g.add(o); b.groups.clear(); for(const q of all) q.dispose(); return o;
+}
 
 // a box whose top is shorter at the front (kf) and back (kb): sloped windscreens
 const TP = {};
@@ -52,7 +71,7 @@ function car(o){
   for(const sx of [-1, 1]) b.add(box(.016, .014, .022), body, sx * (W / 2 + .006), top + .02, cz + cl / 2 - .03);
   plates(b, W, y0 + bh * .3, zf + .004, -zf - .004);
   if(o.rails) for(const sx of [-1, 1]) b.add(box(.008, .008, cl * .9), chrome, sx * W * .36, top + ch + .004, cz);
-  b.build(g);
+  whole(b, g);
   if(o.taxi){ const t = new THREE.Mesh(box(.07, .022, .03), TAXI()); t.position.set(0, top + ch + .012, cz); g.add(t); }
   return g;
 }
@@ -67,7 +86,7 @@ function van(o){ // Damas: one box, sloping nose, glass band, sliding door line
   wheels(b, [-.095, .095], [.13, -.13], .034);
   for(const sx of [-1, 1]){ b.add(box(.04, .02, .006), headM, sx * .07, .075, .213); b.add(box(.03, .04, .006), tailM, sx * .09, .1, -.213); }
   b.add(box(.2, .02, .01), blackP, 0, .036, .214); plates(b, .21, .05, .217, -.217);
-  b.build(g); return g;
+  whole(b, g); return g;
 }
 function labo(o){ // Damas pickup: short cab, open bed, sometimes a load of melons
   const g = new THREE.Group(), b = new Batcher(), body = mat(o.col, { r: .35, m: .4 });
@@ -75,14 +94,14 @@ function labo(o){ // Damas pickup: short cab, open bed, sometimes a load of melo
   b.add(box(.2, .02, .27), body, 0, .055, -.07); for(const sx of [-1, 1]) b.add(box(.01, .05, .27), body, sx * .095, .085, -.07); b.add(box(.2, .05, .01), body, 0, .085, -.2);
   if(o.load) for(let i = 0; i < 9; i++) b.add(new THREE.SphereGeometry(.03, 8, 6), mat(i % 3 ? "#d9c25a" : "#3f7a3a"), -.06 + (i % 3) * .06, .09, -.14 + Math.floor(i / 3) * .06);
   wheels(b, [-.09, .09], [.13, -.12], .033); for(const sx of [-1, 1]) b.add(box(.035, .02, .006), headM, sx * .065, .07, .207);
-  plates(b, .2, .045, .208, -.206); b.build(g); return g;
+  plates(b, .2, .045, .208, -.206); whole(b, g); return g;
 }
 function truck(o){ // Isuzu-style light truck: cab-over and a cargo box
   const g = new THREE.Group(), b = new Batcher(), cab = mat(o.col, { r: .35, m: .4 });
   b.add(rbox(.24, .2, .16, .03), cab, 0, .14, .21); b.add(box(.244, .07, .1), glassM, 0, .19, .25); b.add(box(.22, .03, .01), blackP, 0, .08, .292);
   b.add(box(.25, .23, .4), mat("#eef0f2", { r: .6 }), 0, .17, -.08); b.add(box(.26, .03, .42), blackP, 0, .055, -.08);
   wheels(b, [-.11, .11], [.2, -.18], .042); for(const sx of [-1, 1]){ b.add(box(.04, .022, .006), headM, sx * .08, .1, .292); b.add(box(.03, .03, .006), tailM, sx * .1, .08, -.282); }
-  plates(b, .24, .06, .293, -.283); b.build(g); return g;
+  plates(b, .24, .06, .293, -.283); whole(b, g); return g;
 }
 // city buses: low floor, a long glass band, three doors on the right, a roof unit and an orange route sign
 const signM = {};
@@ -104,7 +123,7 @@ function bus(o){
   wheels(b, [-W / 2 + .02, W / 2 - .02], [L * .3, -L * .32], .045);
   for(const sx of [-1, 1]){ b.add(box(.05, .02, .006), headM, sx * (W / 2 - .04), .1, L / 2 + .004); b.add(box(.04, .045, .006), tailM, sx * (W / 2 - .03), .12, -L / 2 - .004); }
   b.add(box(W * .9, .03, .012), blackP, 0, .05, L / 2 + .004);
-  b.build(g);
+  whole(b, g);
   const sg = new THREE.Mesh(new THREE.PlaneGeometry(W * .82, .045), o.school ? routeSign("MAKTAB", "#1d1f24", "#f2b81f") : routeSign(o.route || "12")); sg.position.set(0, .04 + H * .9, L / 2 + .006); g.add(sg);
   if(o.school) for(const sx of [-1, 1]){ const s = new THREE.Mesh(new THREE.PlaneGeometry(L * .6, .05), routeSign("MAKTAB AVTOBUSI", "#f2b81f", "#1d1f24")); s.position.set(sx * (W / 2 + .006), .04 + H * .32, 0); s.rotation.y = sx * Math.PI / 2; g.add(s); }
   else if(o.ebus) for(const sx of [-1, 1]){ const s = new THREE.Mesh(new THREE.PlaneGeometry(L * .4, .035), routeSign("ELEKTROBUS", "#1f6fb5", "#ffffff")); s.position.set(sx * (W / 2 + .006), .04 + H * .2, -L * .2); s.rotation.y = sx * Math.PI / 2; g.add(s); }
@@ -113,9 +132,11 @@ function bus(o){
 
 // the dimensions traffic uses for keeping its distance
 export const VDIM = { malibu: [.6, .25], gentra: [.5, .23], cobalt: [.5, .23], nexia: [.48, .22], matiz: [.38, .2], zhiguli: [.46, .21], damas: [.42, .21], labo: [.44, .2], tracker: [.5, .24], taxi: [.5, .23], truck: [.6, .25], bus: [1.05, .3], ebus: [1.05, .3], school: [.86, .3] };
+const made = new Map(); // a car of the same model, colour and load is built once
 export function makeVehicle(model, r = Math.random(), col){
   let g;
-  const c = col || P(COLS[model] || COLS.gentra, r);
+  const c = col || P(COLS[model] || COLS.gentra, r), key = [model, c, model === "labo" ? r > .5 : model === "bus" ? P(["12", "34", "67", "91", "15", "8"], r) : model === "ebus" ? P(["E1", "E3", "E7"], r) : ""].join();
+  if(made.has(key)){ g = made.get(key).clone(); g.userData = { model, dim: VDIM[model] || VDIM.gentra }; return g; }
   if(model === "malibu") g = car({ col: c, L: .6, W: .25, bh: .078, cl: .3, ch: .072, cz: -.03, led: true, grille: "chev" });
   else if(model === "gentra") g = car({ col: c, L: .5, W: .23, bh: .08, cl: .27, ch: .078, cz: -.02, grille: "chev" });
   else if(model === "cobalt") g = car({ col: c, L: .5, W: .23, bh: .085, cl: .27, ch: .084, cz: -.01, grille: "chev" });
@@ -132,7 +153,7 @@ export function makeVehicle(model, r = Math.random(), col){
   else if(model === "school") g = bus({ school: true });
   else g = car({ col: c, L: .5, W: .23, bh: .08, cl: .27, ch: .078 });
   g.userData.model = model; g.userData.dim = VDIM[model] || VDIM.gentra;
-  g.traverse(m => { if(m.isMesh) m.castShadow = true; });
+  g.traverse(m => { if(m.isMesh) m.castShadow = true; }); made.set(key, g.clone());
   return g;
 }
 // which cars drive where: old Soviet and Daewoo cars on the outskirts, newer Chevrolets in the centre
@@ -142,3 +163,4 @@ export function carMix(u, r){
     : [["gentra", .22], ["cobalt", .16], ["malibu", .14], ["tracker", .16], ["taxi", .12], ["matiz", .08], ["nexia", .08], ["damas", .04]];
   let a = 0; for(const [k, p] of T){ a += p; if(r < a) return k; } return T[0][0];
 }
+export const carsKept = () => [oneM, TP, taxiM, signM, made]; // yop.js

@@ -217,10 +217,10 @@ Object.assign(CRASH, CRASH2);
 
 export const UI = {
   title: ["YPX inspektori", "Инспектор ДПС (YPX)", "Road patrol inspector (YPX)"],
-  loading: ["Shahar yuklanmoqda…", "Город загружается…", "Loading the city…"],
+  loadS: ["Yuklanmoqda…", "Загрузка…", "Loading…"], loading: ["Shahar yuklanmoqda…", "Город загружается…", "Loading the city…"],
   noFile: ["Shahar fayllari yuklanmadi. Internetni tekshirib, qayta urinib ko'ring.", "Файлы города не загрузились. Проверьте интернет и попробуйте ещё раз.", "The city files did not load. Check your connection and try again."],
   loading2: ["Ko'chalar, svetoforlar va patrul mashinasi tayyorlanmoqda.", "Готовим улицы, светофоры и патрульную машину.", "Preparing the streets, traffic lights and patrol car."],
-  sub: ["MYNEXTJOB · 5 KUNLIK XIZMAT", "MYNEXTJOB · 5 ДНЕЙ СЛУЖБЫ", "MYNEXTJOB · 5 DAYS ON DUTY"],
+  sub: ["MyNextJobs · 5 kunlik xizmat", "MyNextJobs · 5 дней службы", "MyNextJobs · 5 days on duty"],
   lead: ["Siz Toshkentda yo'l-patrul xizmati inspektorisiz. Patrul mashinasida yurasiz, qoidabuzarlarni to'xtatasiz, qochganlarning ortidan quvasiz, YTH va buzuq svetoforda odamlarga yordam berasiz.", "Вы инспектор дорожно-патрульной службы в Ташкенте. Патрулируете город, останавливаете нарушителей, преследуете беглецов, помогаете при ДТП и на перекрёстках.", "You are a road patrol inspector in Tashkent. You patrol the city, stop offenders, chase those who flee, and help at crashes and broken traffic lights."],
   f1: [["Ta'qib", "Погоня", "Chases"], ["Qochgan haydovchini xavfsiz ushlash", "Задержать беглеца без жертв", "Catch a fleeing driver safely"]],
   f2: [["Tekshiruv", "Проверка", "Stops"], ["Har bir haydovchining o'z gapi bor, qaror sizniki", "У каждого водителя своя история, решение за вами", "Every driver has a story, the decision is yours"]],
@@ -240,6 +240,7 @@ export const UI = {
   dist: ["Masofa", "Дистанция", "Distance"], metre: ["m", "м", "m"], toGo: ["Manzilgacha", "До места", "To the place"],
   chase: ["TA'QIB", "ПОГОНЯ", "CHASE"], chaseT: ["Haydovchi to'xtamadi! Orqasidan yaqin masofada boring, piyodalarga ehtiyot bo'ling.", "Водитель не остановился! Держитесь близко, берегите пешеходов.", "The driver did not stop! Stay close and watch out for pedestrians."],
   help: ["Yordam chaqirish (R)", "Вызвать подмогу (R)", "Call for backup (R)"], helpOn: ["Boshqa ekipaj yo'lda", "Другой экипаж в пути", "Another crew is coming"], quit: ["To'xtatish (X)", "Прекратить (X)", "Break off (X)"],
+  round: ["Aylanib kelib, to'xtatilgan mashina ortiga yetib oldingiz.", "Вы развернулись и подъехали к остановленной машине.", "You came round and pulled up behind the stopped car."],
   blocked: ["Ekipaj yo'lni to'sdi! Qochgan mashina to'xtadi.", "Экипаж перекрыл дорогу! Беглец остановился.", "A crew blocked the road! The runaway has stopped."],
   jammed: ["Qochgan mashina tirbandlikda qolib ketdi, ekipaj uni o'rab oldi.", "Беглец застрял в пробке, экипаж окружил его.", "The runaway got stuck in traffic and the crew boxed him in."],
   joined: ["Ikkinchi ekipaj ta'qibga qo'shildi: u ham qochgan mashina ortidan ketyapti.", "К погоне присоединился второй экипаж: он тоже идёт за беглецом.", "A second crew has joined the chase and is following the runaway too."],

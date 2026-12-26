@@ -88,10 +88,12 @@ function folk(fr){
 }
 
 /* ---------- state ---------- */
-function freshG(){ const z = {}; TK.forEach(k => { z[k] = 0; }); return {tr:{...z}, pos:{...z}, best:{}, cert:{}, hints:{}, runs:0}; }
+function freshG(){ const z = {}; TK.forEach(k => { z[k] = 0; }); return {tr:{...z}, pos:{...z}, best:{}, cert:{}, hints:{}, runs:0, b1000:0}; }
 function loadG(){ try { const g = JSON.parse(localStorage.getItem(KEY)); if(g && g.tr) return Object.assign(freshG(), g); } catch(e){} return freshG(); }
 function saveG(){ try { localStorage.setItem(KEY, JSON.stringify(G)); } catch(e){} }
 let G = loadG();
+// 3D o'yinlar natijasi hamma kasbda 0–1000 ball. Avval hokim va chegarachi 0–100, taksi taxminan 0–3000 berardi: eski natijalar bir marta o'tkaziladi
+if(!G.b1000){ [["hokim", 10], ["chegarachi", 10], ["taksi", 1 / 3]].forEach(([id, k]) => { const b = G.best[id]; if(b) b.sc = Math.min(1000, Math.round(b.sc * k)); }); G.b1000 = 1; saveG(); }
 let S = {scr:"home"};
 let TIMER = null;
 const cur = () => BY[S.pid].tasks[S.ti];
@@ -145,7 +147,7 @@ function ringInit(){
    const on = Math.abs(d) < .5; el.classList.toggle("on", on); el.setAttribute("aria-selected", String(on));
   });
   const k = ((Math.round(pos) % N) + N) % N;
-  if(k !== shown){ shown = k; RI = k; try { sessionStorage.setItem("mnj-ring", String(k)); } catch(e){} const p = P[k]; st.style.setProperty("--c", p.c); info.style.setProperty("--c", p.c); info.innerHTML = ringInfo(p); info.classList.remove("sw"); void info.offsetWidth; info.classList.add("sw"); cnt.textContent = `${k + 1} / ${N}`; }
+  if(k !== shown){ shown = k; RI = k; try { sessionStorage.setItem("mnj-ring", String(k)); } catch(e){} const p = P[k]; st.style.setProperty("--c", p.c); info.style.setProperty("--c", p.c); info.innerHTML = ringInfo(p); info.classList.remove("sw"); void info.offsetWidth; info.classList.add("sw"); cnt.textContent = `${k + 1} / ${N}`; oldindan(p.id); }
  }
  function tick(){
   raf = 0; if(drag) return lay();
@@ -177,7 +179,7 @@ function ringInit(){
   else if(e.key === "Enter" || e.key === " "){ e.preventDefault(); A.pick(P[RI].id); }
  });
  let wt = 0; st.addEventListener("wheel", e => { if(Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); pos += e.deltaX / 260; target = pos; kick(); clearTimeout(wt); wt = setTimeout(() => go(Math.round(pos)), 140); }, { passive: false });
- lay();
+ lay(); oldindan(P[RI].id);
 }
 window.addEventListener("resize", () => { if(RING && S.scr === "home") RING.step(0); });
 function card(p){
@@ -283,11 +285,17 @@ function vCourse(){
  <h2>Test</h2><div class="qz">${c.q.map((q, qi) => `<div class="qq"><p>${qi + 1}. ${q[0]}</p><div class="qo">${q[1].map((o, oi) => { let cl = S.cq[qi] === oi ? "sel" : ""; if(done){ if(oi === q[2]) cl = "right"; else if(S.cq[qi] === oi) cl = "wrong"; } return `<button class="${cl}" data-a="ans" data-v="${qi}.${oi}" ${done ? "disabled" : ""} aria-pressed="${S.cq[qi] === oi}">${o}</button>`; }).join("")}</div></div>`).join("")}</div>${res}</div>`;
 }
 
+/** Ko'nikmalar 3D o'yinlar natijasidan yig'iladi: har kasb natijasi (0–1000 ball) o'sha kasbda ko'nikma qanchalik kerakligiga (p.w, 1–3) qarab qo'shiladi.
+    Kam o'ynalganda ko'nikma 50% ga yaqinroq turadi: bitta o'yin hali ko'p narsani aytmaydi. O'ynalmagan bo'lsa null. */
+function skills(){
+ const a = {}, b = {}; let n = 0; TK.forEach(k => { a[k] = .5; b[k] = 1; });
+ P.forEach(p => { const q = G.best[p.id]; if(!q) return; n++; const s = Math.max(0, Math.min(1, q.sc / 1000)); TK.forEach(k => { a[k] += p.w[k] * s; b[k] += p.w[k]; }); });
+ return n ? Object.fromEntries(TK.map(k => [k, a[k] / b[k]])) : null;
+}
+/** kasblar mosligi: ko'nikmalar kasb talabiga solishtiriladi; o'ynalgan kasbda o'zining natijasi ham yarmini hal qiladi */
 function matches(){
- const r = {}; TK.forEach(k => { r[k] = G.pos[k] ? Math.min(1, G.tr[k] / G.pos[k]) : null; });
- const known = TK.filter(k => r[k] !== null);
- if(!known.length || !Object.keys(G.best).length) return [];
- return P.map(p => { let a = 0, w = 0; known.forEach(k => { a += p.w[k] * r[k]; w += p.w[k]; }); return {p, v:Math.round(a / w * 100)}; }).sort((a, b) => b.v - a.v);
+ const r = skills(); if(!r) return [];
+ return P.map(p => { let a = 0, w = 0; TK.forEach(k => { a += p.w[k] * r[k]; w += p.w[k]; }); const q = G.best[p.id]; a /= w; if(q) a = (a + Math.min(1, q.sc / 1000)) / 2; return {p, v:Math.round(a * 100)}; }).sort((a, b) => b.v - a.v);
 }
 function radar(r){
  const W = 500, H = 330, cx = 250, cy = 165, R = 112;
@@ -301,11 +309,11 @@ function radar(r){
 }
 function vProf(){
  const ms = matches();
- const r = TK.map(k => G.pos[k] ? Math.min(1, G.tr[k] / G.pos[k]) : 0);
- const rows = P.filter(p => G.best[p.id] || G.cert[p.id]);
- const strong = TK.map((k, i) => [k, r[i]]).filter(x => G.pos[x[0]]).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => TR[x[0]].toLowerCase());
+ const sk = skills() || {}, r = TK.map(k => sk[k] || 0);
+ const rows = P.filter(p => G.best[p.id] || G.cert[p.id]), certs = rows.some(p => G.cert[p.id]);
+ const strong = TK.map((k, i) => [k, r[i]]).filter(x => x[1] >= .6).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => TR[x[0]].toLowerCase());
  return `<div class="wrap" style="padding-top:20px"><button class="back" data-a="home">← Barcha kasblar</button><h1 class="ph">Kasbiy profilim</h1><p class="lead" style="margin:0">Profil har bir o'yindagi qarorlaringizdan yig'iladi: qaysi ko'nikmalarda kuchli ekaningiz va qaysi kasblar sizga mos kelishi. Qancha ko'p kasb o'ynasangiz, natija shuncha aniq bo'ladi.</p>
- ${ms.length ? `<div class="prof"><div class="box">${radar(r)}<p class="small" style="margin:6px 0 0">Har bir o'q bitta ko'nikma: shu ko'nikma talab qilingan topshiriqlardagi to'g'ri qarorlar ulushi.${strong.length ? ` Eng kuchli tomonlaringiz: ${strong.join(" va ")}.` : ""}</p></div><div><h2>Sizga mos kasblar</h2><div class="match">${ms.slice(0, 5).map(m => `<button class="mrow" style="--c:${m.p.c}" data-a="pick" data-v="${m.p.id}">${MJ(m.p.id) ? `<span class="ava face" style="--fy:${MJ(m.p.id).fy || .2}">${look(m.p)}</span>` : ava({...m.p.av})}<span><b>${m.p.n}</b><span class="bar"><i style="width:${m.v}%"></i></span></span><b>${m.v}%</b></button>`).join("")}</div><h2 style="margin-top:24px">Natijalarim</h2><div class="scroll"><table class="facts"><thead><tr><th>Kasb</th><th>Baho</th><th>Ball</th><th>Sertifikat</th></tr></thead><tbody>${rows.map(p => { const b = G.best[p.id]; return `<tr><td>${p.n}</td><td>${b ? stars(b.st) : "—"}</td><td>${b ? b.sc : "—"}</td><td>${G.cert[p.id] ? "bor" : "—"}</td></tr>`; }).join("")}</tbody></table></div><div class="acts"><button class="btn" data-a="reset">Natijalarni o'chirish</button></div></div></div>` : `<div class="empty box"><p>Hali birorta kasb oxirigacha o'ynalmagan. Bitta kasbni 5 oy davomida o'ynang, profilingiz shu yerda paydo bo'ladi.</p><button class="btn pri" data-a="home">Kasb tanlash</button></div>`}</div>`;
+ ${ms.length ? `<div class="prof"><div class="box">${radar(r)}<p class="small" style="margin:6px 0 0">Har bir o'q bitta ko'nikma: shu ko'nikma kerak bo'lgan kasblardagi natijalaringizdan yig'iladi.${strong.length ? ` Eng kuchli tomonlaringiz: ${strong.join(" va ")}.` : ""}</p></div><div><h2>Sizga mos kasblar</h2><div class="match">${ms.slice(0, 5).map(m => `<button class="mrow" style="--c:${m.p.c}" data-a="pick" data-v="${m.p.id}">${MJ(m.p.id) ? `<span class="ava face" style="--fy:${MJ(m.p.id).fy || .2}">${look(m.p)}</span>` : ava({...m.p.av})}<span><b>${m.p.n}</b><span class="bar"><i style="width:${m.v}%"></i></span></span><b>${m.v}%</b></button>`).join("")}</div><h2 style="margin-top:24px">Natijalarim</h2><div class="scroll"><table class="facts"><thead><tr><th>Kasb</th><th>Baho</th><th>Ball</th>${certs ? "<th>Sertifikat</th>" : ""}</tr></thead><tbody>${rows.map(p => { const b = G.best[p.id]; return `<tr><td>${p.n}</td><td>${b ? stars(b.st) : "—"}</td><td>${b ? b.sc : "—"}</td>${certs ? `<td>${G.cert[p.id] ? "bor" : "—"}</td>` : ""}</tr>`; }).join("")}</tbody></table></div><div class="acts"><button class="btn" data-a="reset">Natijalarni o'chirish</button></div></div></div>` : `<div class="empty box"><p>Hali birorta kasb oxirigacha o'ynalmagan. Bitta kasbni oxirigacha o'ynang, profilingiz shu yerda paydo bo'ladi.</p><button class="btn pri" data-a="home">Kasb tanlash</button></div>`}</div>`;
 }
 
 /* ---------- modal ---------- */
@@ -474,80 +482,42 @@ function motion(){
 }
 
 /* ---------- actions ---------- */
-function launchChegara(){
- const go = () => { document.documentElement.style.overflow = "hidden"; window.ChegaraGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.chegarachi; if(!b || r.score > b.sc){ G.best.chegarachi = {sc: r.score, st: r.stars}; saveG(); } } }); };
- if(window.ChegaraGame) return go();
- const ld = document.createElement("div"); ld.setAttribute("role", "status");
- ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(48,70,30,.94);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
- ld.textContent = "Chegarachi rejimi yuklanmoqda: 3D chegara posti va 5 yillik xizmat…"; document.body.appendChild(ld);
- const s = document.createElement("script"); s.src = "chegara.js"; s.onload = () => { ld.remove(); go(); };
- s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Chegarachi rejimini yuklab bo'lmadi. Sahifani yangilang."; app.prepend(m); };
- document.head.appendChild(s);
-}
-function launchTaksi(){
- const go = () => { document.documentElement.style.overflow = "hidden"; window.TaksiGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.taksi; if(!b || r.score > b.sc){ G.best.taksi = {sc: r.score, st: r.stars}; saveG(); } } }); };
- if(window.TaksiGame) return go();
- const ld = document.createElement("div"); ld.setAttribute("role", "status");
- ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(24,56,98,.94);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
- ld.textContent = "Taksi rejimi yuklanmoqda: Toshkent shahri va 5 kunlik ish haftasi…"; document.body.appendChild(ld);
- const s = document.createElement("script"); s.src = "taksi.js"; s.onload = () => { ld.remove(); go(); };
- s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Taksi rejimini yuklab bo'lmadi. Sahifani yangilang."; app.prepend(m); };
- document.head.appendChild(s);
-}
-function launchShifokor(){
- const go = () => { document.documentElement.style.overflow = "hidden"; window.ShifokorGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.shifokor; if(!b || r.score > b.sc){ G.best.shifokor = {sc: r.score, st: r.stars}; saveG(); } } }); };
- if(window.ShifokorGame) return go();
- const ld = document.createElement("div"); ld.setAttribute("role", "status");
- ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(18,74,82,.94);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
- ld.textContent = "Shifokor rejimi yuklanmoqda: 3D poliklinika va 5 kunlik ish haftasi…"; document.body.appendChild(ld);
- const s = document.createElement("script"); s.src = "shifokor.js"; s.onload = () => { ld.remove(); go(); };
- s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Shifokor rejimini yuklab bo'lmadi. Sahifani yangilang."; app.prepend(m); };
- document.head.appendChild(s);
-}
-function launchYpx(){
- const go = () => { document.documentElement.style.overflow = "hidden"; window.YpxGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.ypx; if(!b || r.score > b.sc){ G.best.ypx = {sc: r.score, st: r.stars}; saveG(); } } }); };
- if(window.YpxGame) return go();
- const ld = document.createElement("div"); ld.setAttribute("role", "status");
- ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(24,56,98,.94);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
- ld.textContent = "YPX rejimi yuklanmoqda: 3D shahar va 5 kunlik smena…"; document.body.appendChild(ld);
- const s = document.createElement("script"); s.src = "ypx.js"; s.onload = () => { ld.remove(); go(); };
- s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "YPX rejimini yuklab bo'lmadi. Sahifani yangilang."; app.prepend(m); };
- document.head.appendChild(s);
-}
-function launchHokim(){
- const go = () => { document.documentElement.style.overflow = "hidden"; window.HokimGame.start(document.body, { onExit: () => { document.documentElement.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best.hokim; if(!b || r.score > b.sc){ G.best.hokim = {sc: r.score, st: r.stars}; saveG(); } } }); };
- if(window.HokimGame) return go();
- const ld = document.createElement("div"); ld.setAttribute("role", "status");
- ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(10,82,89,.92);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
- ld.textContent = "Hokim rejimi yuklanmoqda: 3D tuman va 5 yillik voqealar…"; document.body.appendChild(ld);
- const s = document.createElement("script"); s.src = "hokim.js"; s.onload = () => { ld.remove(); go(); };
- s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = "Hokim rejimini yuklab bo'lmadi. Sahifani yangilang."; app.prepend(m); };
- document.head.appendChild(s);
-}
-/** 3D kasb o'yinlari (shhafta.js dvigatelida): fayli kartochka bosilganda yuklanadi. id: [fayl, global nom, kasb nomi, nima yuklanmoqda] */
+/** 3D kasb o'yinlari: id: [fayl, global nom, kasb nomi, nima yuklanmoqda, fon rangi]. Fayl kasb oldinga chiqib turganda oldindan, bo'lmasa «O'ynash» bosilganda yuklanadi */
 const UCH3D = {
- oqituvchi:["oqituvchi.js", "OqituvchiGame", "O'qituvchi", "3D maktab va 5 kunlik ish haftasi"],
- sudya:["sudya.js", "SudyaGame", "Sudya", "3D sud binosi va 5 kunlik ish haftasi"],
- talim:["talim.js", "TalimGame", "Ta'lim vaziri", "3D vazirlik, maktab va bog'cha"],
- soliq:["soliq.js", "SoliqGame", "Soliq inspektori", "3D inspeksiya, do'kon va mebel sexi"],
- bank:["bank.js", "BankGame", "Bank kredit mutaxassisi", "3D bank filiali, do'kon va mebel sexi"],
- tadbirkor:["tadbirkor.js", "TadbirkorGame", "Tadbirkor", "3D kafe: bo'sh xonadan to'la zalgacha"],
+ hokim:["hokim.js", "HokimGame", "Hokim", "3D tuman va 5 yillik voqealar", "10,82,89"],
+ sudya:["sudya.js", "SudyaGame", "Sudya", "3D sud binosi va 5 kunlik ish haftasi", "74,34,34"],
+ talim:["talim.js", "TalimGame", "Ta'lim vaziri", "3D vazirlik, maktab va bog'cha", "18,74,82"],
+ oqituvchi:["oqituvchi.js", "OqituvchiGame", "O'qituvchi", "3D maktab va 5 kunlik ish haftasi", "18,74,82"],
+ shifokor:["shifokor.js", "ShifokorGame", "Shifokor", "3D poliklinika va 5 kunlik ish haftasi", "18,74,82"],
+ chegarachi:["chegara.js", "ChegaraGame", "Chegarachi", "3D chegara posti va 5 yillik xizmat", "48,70,30"],
+ soliq:["soliq.js", "SoliqGame", "Soliq inspektori", "3D inspeksiya, do'kon va mebel sexi", "18,74,82"],
+ bank:["bank.js", "BankGame", "Bank kredit mutaxassisi", "3D bank filiali, do'kon va mebel sexi", "18,74,82"],
+ tadbirkor:["tadbirkor.js", "TadbirkorGame", "Tadbirkor", "3D kafe: bo'sh xonadan to'la zalgacha", "18,74,82"],
+ taksi:["taksi.js", "TaksiGame", "Taksi", "Toshkent shahri va 5 kunlik ish haftasi", "24,56,98"],
+ ypx:["ypx.js", "YpxGame", "YPX", "3D shahar va 5 kunlik smena", "24,56,98"],
 };
+/** har bir fayl sahifada bir marta yuklanadi; uzilib qolsa yana ikki marta urinib ko'riladi */
+const FAYL = {}, yukla = f => FAYL[f] || (FAYL[f] = (async () => { for(let k = 0; ; k++) try { return await new Promise((ok, no) => { const s = document.createElement("script"); s.src = f; delete window.__THREE__; /* har o'yinda o'z three.js nusxasi bor: konsolda bejiz ogohlantirmasin */ s.onload = ok; s.onerror = () => { s.remove(); no(new Error(f)); }; document.head.appendChild(s); }); } catch(e){ if(k > 1) throw e; await new Promise(r => setTimeout(r, 900 + k * 2600)); } })().catch(e => { delete FAYL[f]; throw e; }));
+/** kasb ikki soniya oldinda tursa, uning o'yini va hamma o'yinlarga kerak odamlar fayli oldindan yuklanadi (trafik tejalayotgan bo'lsa, yo'q) */
+let ODD = 0, OLDIN = null;
+function oldindan(id){
+ clearTimeout(ODD); const c = navigator.connection; if(!UCH3D[id] || (c && (c.saveData || /2g/.test(c.effectiveType || "")))) return;
+ ODD = setTimeout(() => { if(OLDIN || S.scr !== "home" || document.hidden) return; OLDIN = yukla(UCH3D[id][0]).then(() => {
+  const Y = window.ShYuk || (window.ShYuk = {}), F = window.ShFayl || (window.ShFayl = {}), n = "shahar-odam"; if(F[n] || Y[n]) return Y[n];
+  return (Y[n] = yukla(n + ".js").then(() => { F[n] = 1; }, e => { delete Y[n]; throw e; })); }).catch(() => {}).finally(() => { OLDIN = null; }); }, 2000);
+}
 function launch3D(id){
- const [file, name, title, what] = UCH3D[id], html = document.documentElement;
+ const [file, name, title, what, bg] = UCH3D[id], html = document.documentElement; clearTimeout(ODD);
  const go = () => { html.style.overflow = "hidden"; window[name].start(document.body, { onExit: () => { html.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { const b = G.best[id]; if(!b || r.score > b.sc){ G.best[id] = {sc: r.score, st: r.stars}; saveG(); } } }); };
- if(window[name]) return go();
- const ld = document.createElement("div"); ld.setAttribute("role", "status");
- ld.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(18,74,82,.94);color:#fff;font:600 18px Rubik,Inter,sans-serif;text-align:center;padding:20px";
- ld.textContent = title + " rejimi yuklanmoqda: " + what + "…"; document.body.appendChild(ld);
- const s = document.createElement("script"); s.src = file; s.onload = () => { ld.remove(); go(); };
- s.onerror = () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = title + " rejimini yuklab bo'lmadi. Sahifani yangilang."; app.prepend(m); };
- document.head.appendChild(s);
+ if(window[name]) return go(); if(document.querySelector(".mnj-yuk")) return;
+ const ld = document.createElement("div"); ld.className = "mnj-yuk"; ld.setAttribute("role", "status"); ld.style.background = `rgba(${bg},.94)`;
+ ld.innerHTML = `<div><b>${title} rejimi yuklanmoqda</b><span>${what}</span><i><u></u></i></div>`; document.body.appendChild(ld);
+ yukla(file).then(() => { ld.remove(); go(); }, () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = title + " rejimini yuklab bo'lmadi. Internetni tekshirib, yana bosing."; app.prepend(m); });
 }
 const A = {
  home:() => { S = {scr:"home"}; render(); top(); },
  ring:v => { if(!RING) return; if(v === "-1" || v === "+1") RING.step(+v); else RING.to(+v); },
- pick:v => { if(v === "hokim") return launchHokim(); if(v === "chegarachi") return launchChegara(); if(v === "taksi") return launchTaksi(); if(v === "ypx") return launchYpx(); if(v === "shifokor") return launchShifokor(); if(UCH3D[v]) return launch3D(v); S = {scr:"brief", pid:v}; render(); top(); },
+ pick:v => { if(UCH3D[v]) return launch3D(v); S = {scr:"brief", pid:v}; render(); top(); },
  brief:() => { S = {scr:"brief", pid:S.pid}; render(); top(); },
  start:() => startRun(),
  course:() => { S = {scr:"course", pid:S.pid, cq:[-1,-1,-1], cdone:false}; render(); top(); },
@@ -572,7 +542,7 @@ const A = {
  },
  retry:() => { S.cq = [-1,-1,-1]; S.cdone = false; render(); top(); },
  reset:() => { S.modal = {k:"reset"}; modal(); },
- resetYes:() => { G = freshG(); saveG(); S = {scr:"home"}; render(); top(); }
+ resetYes:() => { G = freshG(); G.b1000 = 1; saveG(); S = {scr:"home"}; render(); top(); }
 };
 document.addEventListener("click", e => {
  const b = e.target.closest("[data-a]");

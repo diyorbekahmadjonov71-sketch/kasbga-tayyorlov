@@ -9,6 +9,7 @@ import { addUniforms } from "./chodam.js";
 import { personSpec as baseSpec } from "./people.js";
 import { textTex } from "./kit.js";
 import { CHARS } from "./data.js";
+import { fayl, fayllar } from "./yukla.js";
 
 export const personSpec = baseSpec;
 const BASE = (() => { try { const s = document.currentScript && document.currentScript.src; return s ? s.slice(0, s.lastIndexOf("/") + 1) : ""; } catch (e) { return ""; } })();
@@ -18,14 +19,15 @@ let PD = null;
 /** the people files, once: they lie next to hokim.js (the same files the other games use) */
 export async function loadPeople(prog = () => {}) {
   if (PD) return PD;
-  const got = window.ShFayl || (window.ShFayl = {});
-  const file = (f, w) => (window[w] ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = BASE + f + ".js"; s.onload = res; s.onerror = () => { s.remove(); rej(new Error(f + ".js")); }; document.head.appendChild(s); })).then(() => { got[f] = 1; });
-  let k = 0; for (const [f, w] of FILES) { await file(f, w); prog(++k / FILES.length * .7); }
+  await fayllar(BASE, FILES.map(([f]) => f), prog);
   const A0 = await openPeople(window.ShOdam), data = { ...A0, men: { ...A0.men }, clips: { ...A0.clips } };
   for (const [, w] of FILES.slice(1)) { const B = await openPeople(window[w]); Object.assign(data.men, B.men); Object.assign(data.clips, B.clips); }
   addUniforms(data); for (const t of ["chg", "chgf", "boj", "bojf"]) delete data.men[t]; // the border guards are not needed here
-  prog(1); PD = data; return PD;
+  PD = data; return PD;
 }
+
+/** the pictures and furniture of the living room (the file of the other games): asked for after the start, so that nobody waits for it */
+export const roomFile = () => fayl(BASE, "shahar-uy").then(() => window.ShUy);
 
 // ---------------------------------------------------------------- who is who
 const hash = (s) => { s = (s ^ 61) ^ (s >>> 16); s = (s + (s << 3)) >>> 0; s ^= s >>> 4; s = Math.imul(s, 0x27d4eb2d) >>> 0; s ^= s >>> 15; return s >>> 0; };
@@ -123,16 +125,17 @@ function poseOf(u, mh) {
     if (u.umb && u.pose !== "sit") t.reach("Left", V3(.2 * k, 1.16 * k, .2 * k), V3(1, -.5, -.4));
     if (u.sign) { t.reach("Left", V3(.06 * k, 1.36 * k, .2 * k), V3(1, -.3, -.3)); t.reach("Right", V3(-.06 * k, 1.18 * k, .2 * k), V3(-1, -.3, -.3)); }
     else if (a === "happy") { const w = Math.sin(p.t * 9) * .25; t.aim("LeftArm", .45, 1, .1 + w); t.aim("LeftForeArm", .3, 1, .05); if (!u.umb) { t.aim("RightArm", -.45, 1, .1 - w); t.aim("RightForeArm", -.3, 1, .05); } }
-    else if (a === "phone") t.reach("Left", V3(.09 * k, 1.56 * k, .05 * k), V3(1, -.8, -.2));
+    else if (a === "phone") { const q = t.pos("Head"); t.reach("Left", V3(q.x + .085, q.y + .05, q.z + .04), V3(1, -.8, -.2)); } // at the ear, also when he sits
     const hy = u.head.rotation.y; if (hy) { t.spin("neck", "y", hy * .45); t.spin("Head", "y", hy * .55); }
   };
 }
 const needPose = (u) => !!(u.pose === "sit" || u.umb || u.sign || u.anim === "happy" || u.anim === "phone" || u.head.rotation.y);
 
 /** draw everybody whose anchor is in this scene; H = how tall a grown person is in the scene's own units (before the anchor's scale) */
-export function drawPeople(scene, camera, dt, { H = 1.72, seat = .5, floor = null } = {}) {
+/** shade: do shadows fall on the people (outdoors yes; in a room the lamps would draw noses and hair on the faces as beards) */
+export function drawPeople(scene, camera, dt, { H = 1.72, seat = .5, floor = null, shade = true } = {}) {
   const P = sys(); if (!P) return;
-  if (holder.parent !== scene) scene.add(holder); cur = scene;
+  if (holder.parent !== scene) scene.add(holder); cur = scene; for (const m of holder.children) if (m.isMesh) m.receiveShadow = shade;
   for (const g of anchors) {
     const u = g.userData, h = u.hk; let r = g, vis = g.visible;
     while (r.parent) { r = r.parent; if (!r.visible && r !== scene) vis = false; }
@@ -165,15 +168,17 @@ let PR = null;
 /** a head-and-shoulders picture of a person (PNG data URL), drawn by the given renderer in a small studio */
 export function portraitOf(renderer, spec, size = 220) {
   const P = sys(); if (!P) return "";
-  if (!PR) { const sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight("#f2f5f8", "#8a7d70", 1.1)); const key = new THREE.DirectionalLight("#fff4e6", 2.1); key.position.set(-1.6, 2.6, 3); sc.add(key); const rim = new THREE.DirectionalLight("#cfe4ff", 1.4); rim.position.set(2.2, 2.4, -2.4); sc.add(rim); PR = { sc, cam: new THREE.PerspectiveCamera(24, 1, .05, 20) }; }
+  if (!PR) { const sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight("#f4f8fb", "#b9ab98", 1.9)); const key = new THREE.DirectionalLight("#fff3e0", 1.3); key.position.set(-1.0, 1.9, 3); sc.add(key); const rim = new THREE.DirectionalLight("#cfe4ff", .8); rim.position.set(2.2, 2.4, -2.4); sc.add(rim); PR = { sc, cam: new THREE.PerspectiveCamera(24, 1, .05, 20) }; }
   const look = lookOf(spec), mh = PD.men[look.type].h, was = holder.parent, on = [];
   for (const g of anchors) { const o = g.userData.hk.o; if (o && o.on) { on.push(o); o.on = false; } }
   const o = new P.Odam(look.type, { x: 0, y: 0, z: 0, h: .3, k: 1.72 * look.ks / mh, tint: look.tint, clip: "tur", far: true }); o.t = .5; o.rate = 0;
   PR.sc.add(holder); P.update(0, PR.cam); const hd = o.joint("Head", new THREE.Vector3());
-  PR.cam.position.set(.18, hd.y + .02, 1.25); PR.cam.lookAt(0, hd.y - .06, 0); PR.cam.updateProjectionMatrix();
+  PR.cam.position.set(.18, hd.y + .06, 1.32); PR.cam.lookAt(0, hd.y + .03, 0); PR.cam.updateProjectionMatrix(); // the whole head, a hat too
   P.update(0, PR.cam); renderer.render(PR.sc, PR.cam); const url = renderer.domElement.toDataURL("image/png");
   o.remove(); for (const q of on) q.on = true; if (was) was.add(holder); else PR.sc.remove(holder); void size; return url;
 }
 export const peopleReady = () => !!PD;
+/** the game is closed: nobody of its scenes stays behind (they were looked through at every frame of the next game); the models themselves are kept for yop.js */
+export function closePeople() { for (const g of anchors) { const h = g.userData.hk; if (h.o) h.o.remove(); h.o = null; } anchors.clear(); if (holder.parent) holder.parent.remove(holder); holder.clear(); SYS = PR = cur = null; return [PD, MATS]; }
 void cur;
 if (typeof window !== "undefined") window.HkOdam = { anchors, get sys() { return SYS; }, lookOf };

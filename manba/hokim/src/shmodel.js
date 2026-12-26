@@ -76,13 +76,15 @@ export function strong(m, names, par, o) {
   }
   P.needsUpdate = true; m.geo.computeBoundingSphere();
 }
-/** the same person in other clothes: only the picture differs */
-export const dressed = async (m, name, src) => ({ ...m, name, like: m.name, map: tx(await loadImage(src)) });
+/** the sharp picture of a face (ichki/yuz.py): P.f_<name> and its place on the model at rest [x0, y0, width, height]; null when a file has none */
+const faceOf = async (P, n) => { const src = P && P["f_" + n], box = P && P.f_box && P.f_box[n]; if (!src || !box) return null; const map = tx(await loadImage(src)); map.anisotropy = 8; return { map, box }; };
+/** the same person in other clothes: only the pictures differ (P: the file they are in, for the face) */
+export const dressed = async (m, name, src, P = null) => { const [map, face] = await Promise.all([loadImage(src).then((i) => tx(i)), faceOf(P, name)]); return { ...m, name, like: m.name, map, face }; };
 export async function openPeople(P) {
   const o = opener(P.bin), H = o.h, nb = H.names.length, men = {};
   for (const h of H.men) { const g = o.mesh(h.n[0], h.n[1], h.S), m = h.n[0], ji = new Uint8Array(m * 4), jw = new Uint8Array(m * 4); for (const t of [ji, jw]) for (let c = 0; c < 3; c++) { const a = o.u8(m); for (let i = 0; i < m; i++) t[i * 4 + c] = a[i]; } g.setAttribute("aJ", new THREE.BufferAttribute(ji, 4)); g.setAttribute("aW", new THREE.BufferAttribute(jw, 4, true)); const r = o.f32(nb * 7); men[h.name] = { ...h, geo: g, rest: Array.from({ length: nb }, (_, i) => ({ t: new THREE.Vector3(r[i * 7], r[i * 7 + 1], r[i * 7 + 2]), q: new THREE.Quaternion(r[i * 7 + 3], r[i * 7 + 4], r[i * 7 + 5], r[i * 7 + 6]).normalize() })) }; }
   const clips = readClips(o, H, nb, men); if (P.har) { const h = opener(P.har); Object.assign(clips, readClips(h, h.h, nb, {})); } // har: walking and standing taken from real people (xarita/yurish.py), they replace the old ones
   if (G0.SH_BULK !== 0) for (const n in men) if (BUILD[n]) strong(men[n], H.names, H.par, BUILD[n]); // before the neutral stand is worked out (shmos.js)
-  await Promise.all(Object.values(men).map(async (m) => { m.map = tx(await loadImage(P[m.name])); }));
+  await Promise.all(Object.values(men).map(async (m) => { [m.map, m.face] = await Promise.all([loadImage(P[m.name]).then((i) => tx(i)), faceOf(P, m.name)]); }));
   return { men, clips, names: H.names, par: H.par, nb };
 }

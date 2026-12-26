@@ -3,12 +3,13 @@ import * as THREE from "three";
 import { createRoom, SEATS as HOME_SEATS } from "./shxona.js";
 import { createPeople } from "./shodam.js";
 import { headlight } from "./shchiroq.js";
+import { warm, rehearse } from "./isit.js";
 const V = (x, y, z) => new THREE.Vector3(x, y, z), ease = (u) => u * u * (3 - 2 * u), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const LOOK = { wife: ["qiz", 1], husband: ["man", 1], son: ["yigit", .93], girl: ["qizcha", 1], mother: ["opa", 1] }, OUT = V(5.6, 0, 2.6), IN = V(3.8, 0, 2.6);
 
 export async function createHome(renderer, cv, files, data, { lowPower = false, look = {} } = {}) {
   const WHO = { ...LOOK, ...look }; // look: { son: ["model", size] } — a profession may show its own family
-  const H = await createRoom(renderer, files, { hi: !lowPower }), { scene, camera } = H, had = new Set(scene.children), P = createPeople(scene, data, {}, { hi: !lowPower, max: 3, R: 90, noBag: true }), A = {}, tmp = V(0, 0, 0); for (const o of scene.children) if (!had.has(o)) o.receiveShadow = false; // no hard shadows of noses and hair on the faces
+  const H = await createRoom(renderer, files, { hi: !lowPower }), { scene, camera } = H, had = new Set(scene.children), P = createPeople(scene, data, {}, { hi: !lowPower, max: 3, R: 90, noBag: true, soft: .85 }), A = {}, tmp = V(0, 0, 0); for (const o of scene.children) if (!had.has(o)) o.receiveShadow = false; // no hard shadows of noses and hair on the faces
   const pose = (a) => (t, p) => { // at the table: a little forward, the forearms by the edge of it; the head turns to whoever speaks, the hands join in while talking
     const on = a.state === "seated", b = on ? ease(Math.min(1, a.sit)) : 0; if (b > .01) { t.spin("Spine02", "x", .05 * b); t.spin("Spine01", "x", .04 * b); for (const [s, e] of [["Left", 1], ["Right", -1]]) { t.aim(s + "Arm", e * .20, -.93, .32, .9 * b); t.aim(s + "ForeArm", -e * .22, .02, 1, .9 * b); } t.talk(a.t, a.g * b * .8, a.no); }
     t.spin("Head", "y", a.yaw * .75); t.spin("neck", "y", a.yaw * .25); if (a.sad > .01) t.spin("Head", "x", .34 * a.sad); if (on && a.g > .05) t.spin("Head", "x", Math.sin(a.t * 5.2) * .035 * a.g); };
@@ -16,6 +17,8 @@ export async function createHome(renderer, cv, files, data, { lowPower = false, 
   const make = (id, kind, o) => { const p = new P.Odam(type(kind), { k: WHO[kind] ? WHO[kind][1] : 1, far: true, ...o }), a = { id, p, yaw: 0, want: null, sad: 0, sadT: 0, g: 0, gT: 0, t: Math.random() * 9, no: Math.random(), state: "idle", path: null }; p.pose = pose(a); A[id] = a; return a; };
   const sit = (a) => { const S = HOME_SEATS[a.seat], p = a.p; p.play("otir", .5); a.state = "seated"; a.sit = 0; const c = p.clip, o = p.old, f = p.f, pz = p.pose; p.clip = "otir"; p.old = null; p.f = 1; p.pose = null; const x = p.x, y = p.y, z = p.z, h = p.h; p.x = p.y = p.z = p.h = 0; const j = p.joint("Hips", V(0, 0, 0)); Object.assign(p, { x, y, z, h, clip: c, old: o, f, pose: pz }); const s = Math.sin(S.ry), k = Math.cos(S.ry); a.from = [x, y, z, h]; a.to = [S.p[0] - (j.x * k + j.z * s), .565 - j.y, S.p[2] - (-j.x * s + j.z * k), S.ry]; };
   const S = {
+    /** everything of the evening goes to the card while the day report is still open: the curtain then opens without a stop */
+    async warm() { if (!cur) S.shot("wide", null, .01); await warm(renderer, scene, camera); if (renderer.shadowMap.enabled) rehearse(renderer, scene, camera, (o) => o.geometry && o.geometry.instanceCount === 0); },
     clear() { headlight(0, -99, 0, 0, 0); for (const k in A) { A[k].p.remove(); delete A[k]; } },
     setActor(id, kind, seat) { if (A[id]) A[id].p.remove(); const a = make(id, kind); a.seat = seat; sit(a); a.sit = 1; [a.p.x, a.p.y, a.p.z, a.p.h] = a.to; a.p.old = null; a.p.clip = "otir"; a.p.f = 1; },
     /** o: tint and other settings of the person */ enter(id, kind, seat, o = {}) { const a = make(id, kind, o), q = HOME_SEATS[seat]; a.seat = seat; a.state = "walk"; a.p.x = OUT.x; a.p.z = OUT.z; a.p.h = -Math.PI / 2; a.path = [IN, V(2.2, 0, 2.2), V(q.p[0] - Math.sin(q.ry) * .15, 0, q.p[2] + 1.15), V(q.p[0] + Math.sin(q.ry) * .02, 0, q.p[2] + .5)]; return new Promise((r) => { a.res = r; }); },

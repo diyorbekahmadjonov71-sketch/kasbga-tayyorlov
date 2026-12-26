@@ -86,7 +86,7 @@ export function createVoice(opts = {}){
   }
   return {
     say, stop, ready, mode,
-    get on(){ return on; }, set on(v){ on = !!v; if(!on) stop(); },
+    /** the game is closed */ close(){ stop(); if(supported) window.speechSynthesis.onvoiceschanged = null; }, get on(){ return on; }, set on(v){ on = !!v; if(!on) stop(); },
     onChange: f => listeners.push(f),
     speaking: () => !!cur
   };

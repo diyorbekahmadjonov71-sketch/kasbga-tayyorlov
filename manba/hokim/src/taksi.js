@@ -1,5 +1,6 @@
 // Taksi haydovchisi: 5 kunlik ish haftasi, Toshkent markazining haqiqiy ko'chalarida (OpenStreetMap). The player drives a white Chevrolet Cobalt
 // with a roof sign: takes passengers and food deliveries from an app, pays commission and fuel, and is fined by cameras at crossings.
+import { letGo } from "./yop.js"; import { lampKept } from "./shchiroq.js";
 import CSS from "./style.css";
 import UI_CSS from "./tkui.css";
 import * as THREE from "three";
@@ -8,6 +9,9 @@ import { createNav, createMap, latin } from "./shyol.js";
 import { createSound } from "./shovoz.js";
 import { createTaxiCar, COBALT, SEATS, DOORS } from "./shtaksi.js";
 import { createMusic } from "./musiqa.js";
+import { warm, rehearse, createPace, ratioSteps } from "./isit.js";
+import { fayl, fayllar, bigNow, bigLater } from "./yukla.js";
+import { createStart } from "./boshoyna.js";
 import { BHM, FINES, fineSum, TARIFF, TARIFF2, MORE, COMMISSION, FUEL, TK, METERS, DAYS, NAMES_M, NAMES_F, NAMES_OLD, FOODS, HELLO, RUSH, THANKS, UPSET, TALK, UI, RULES, SOURCES } from "./taksidata.js";
 
 const KEY = "kasb-taksi-v2", LKEY = "bilga-lang", LANGS = ["uz", "ru", "en"];
@@ -21,10 +25,11 @@ const fresh = () => ({ v: 2, day: 0, ayol: false, m: { r: 4.8, h: 90 }, fuel: FU
 const MEN = ["man", "biz", "yigit", "bobo"], WOMEN = ["qiz", "opa"], dec = (v, n = 1) => v.toFixed(n).replace(".", ",");
 
 export async function start(host, opts = {}){
-  let li = 0; try { li = Math.max(0, LANGS.indexOf(localStorage.getItem(LKEY))); } catch(e){}
+  let li = 0, D = null; try { li = Math.max(0, LANGS.indexOf(localStorage.getItem(LKEY))); } catch(e){}
   if(opts.lang) li = Math.max(0, LANGS.indexOf(opts.lang));
-  const t_ = a => Array.isArray(a) ? a[li] : a;           // the text in the chosen language
+  const coarse = matchMedia("(pointer: coarse)").matches || opts.touch, t_ = a => { const s = Array.isArray(a) ? a[li] : a; return coarse && typeof s === "string" ? s.replace(/ \([A-Z]\)/g, "") : s; }; // the text in the chosen language; without the letters of the keyboard on a phone
   if(!document.getElementById("hk-css")){ const st = document.createElement("style"); st.id = "hk-css"; st.textContent = CSS; document.head.appendChild(st); }
+  const off_ = new AbortController(); /* the page's listeners end with the game */
   const root = document.createElement("div"); root.className = "hk tk yp tx"; root.setAttribute("role", "application");
   root.innerHTML = `
   <canvas class="hk-cv" tabindex="0"></canvas>
@@ -86,7 +91,7 @@ export async function start(host, opts = {}){
   const cv = $(".hk-cv"), ov = $(".hk-ov"), topEl = $(".hk-top"), msEl = $(".yp-ms"), phone = $(".tk-phone"), phoneB = $(".tk-ph-b"), phoneS = $(".tk-ph-s"), toasts = $(".tk-toasts"), actBtn = $(".tk-act"), mapCv = $(".tk-map"), navEl = $(".tk-nav"), fadeEl = $(".hk-fade"), talkEl = $(".yp-talk"), bub = $(".tk-bub");
   const lowPower = window.innerWidth < 760 || /Android|iPhone|iPad/i.test(navigator.userAgent), touch = matchMedia("(pointer: coarse)").matches || opts.touch;
   const tx_ = (a, kb) => { const s = t_(a); return touch ? s.replace(/ \([A-Z]\)$/, "") : kb ? s + " (" + kb + ")" : s; };
-  const music = createMusic(root, { lang: () => li, touch }); // YouTube musiqasi: panel va yuqoridagi tugma (musiqa.js)
+  const music = createMusic(root, { lang: () => li, touch, signal: off_.signal }); // YouTube musiqasi: panel va yuqoridagi tugma (musiqa.js)
   function labels(){
     document.documentElement.lang = LANGS[li]; root.setAttribute("aria-label", t_(UI.title)); $(".yp-ti").textContent = t_(UI.title); $(".yp-r").textContent = t_(UI.app); $(".tk-spd small").textContent = t_(UI.kmh);
     const b = a => root.querySelector(`.hk-btns [data-a=${a}]`); b("belt").textContent = tx_(UI.belt, "B"); b("cam").textContent = tx_(UI.view, "C"); b("help").textContent = t_(UI.rules); b("exit").textContent = t_(UI.exit);
@@ -94,24 +99,25 @@ export async function start(host, opts = {}){
     music.labels();
   }
   labels();
-  ov.hidden = false; ov.innerHTML = `<div class="md"><h2>${t_(UI.loading)}</h2><p class="sub">${t_(UI.loading2)}</p><div class="yp-load"><u></u></div></div>`;
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
+  const can = saved && saved.v === 2 && !saved.ended && saved.day > 0 && saved.day < DAYS.length; let snd = null;
+  const start0 = createStart({ ov, t_, UI, feat: [UI.f1, UI.f2, UI.f3, UI.f4], load: UI.loadS, skin: "yp", can: can ? saved.day : 0, lang: { get: () => li, set: v => { li = v; try { localStorage.setItem(LKEY, LANGS[li]); } catch(e){} } }, redraw: () => { labels(); if(D) drawTop(); }, wake: () => { if(snd) snd.wake(); }, leave: () => { root.remove(); if(opts.onExit) opts.onExit(); } });
   try { await document.fonts.load("800 40px Rubik"); } catch(e){}
   await new Promise(r => setTimeout(r, 30));
   const setTopH = () => root.style.setProperty("--topH", topEl.offsetHeight + "px"); new ResizeObserver(setTopH).observe(topEl); setTopH();
 
   // ---------- the city: the same files as the patrol game, then the streets round the start are built ----------
-  const qName = opts.sifat || (lowPower ? ((navigator.deviceMemory || 4) >= 6 && (navigator.hardwareConcurrency || 4) >= 8 ? "mid" : "low") : (navigator.hardwareConcurrency || 4) >= 6 ? "high" : "mid"), q = QUALITY[qName];
-  const barU = ov.querySelector(".yp-load u"), prog = v => { if(barU) barU.style.width = Math.round(v * 100) + "%"; };
-  const FILES = ["xarita", "rasm", ...(q.tex ? ["rasm-k1", "rasm-k2"] : ["rasm-s"]), "patrul", "mashina", "mashina2", "odam"], got = window.ShFayl || (window.ShFayl = {});
-  const file = f => got[f] ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = BASE + "shahar-" + f + ".js"; s.onload = res; s.onerror = () => { s.remove(); rej(new Error("shahar-" + f + ".js")); }; document.head.appendChild(s); }).then(() => { got[f] = 1; });
-  try { let k = 0; for(const f of FILES){ await file(f); prog(++k / FILES.length * .65); } }
-  catch(e){ ov.innerHTML = `<div class="md"><h2>${t_(UI.noFile)}</h2><p class="sub">${esc(e.message)}</p><div class="acts"><button class="mbtn pri">${t_(UI.exit)}</button></div></div>`; ov.querySelector("button").onclick = () => { root.remove(); if(opts.onExit) opts.onExit(); }; return { exit(){} }; }
+  const qName = opts.sifat || (lowPower ? ((navigator.deviceMemory || 4) >= 6 && (navigator.hardwareConcurrency || 4) >= 8 ? "mid" : "low") : (navigator.hardwareConcurrency || 4) >= 6 ? "high" : "mid"), q = { ...QUALITY[qName] }, big = q.tex; q.tex = big && bigNow("taksi.js");
+  const prog = v => start0.prog(v), file = f => fayl(BASE, "shahar-" + f), FILES = ["odam", "xarita", "patrul", "mashina", "mashina2", "rasm", ...(q.tex ? ["rasm-k1", "rasm-k2"] : ["rasm-s"])];
+  try { await fayllar(BASE, FILES.map(f => "shahar-" + f), v => prog(v * .75)); if(start0.st.gone) return { exit(){} }; }
+  catch(e){ if(start0.st.gone) return { exit(){} }; ov.innerHTML = `<div class="md"><h2>${t_(UI.noFile)}</h2><p class="sub">${esc(e.message)}</p><div class="acts"><button class="mbtn pri">${t_(UI.exit)}</button></div></div>`; ov.querySelector("button").onclick = () => { root.remove(); if(opts.onExit) opts.onExit(); }; return { exit(){} }; }
   const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: qName !== "low", powerPreference: "high-performance", preserveDrawingBuffer: !!opts.keep });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, q.ratio)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = q.hi ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .82;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(58, 1, .25, 6500);
+  const bye = () => { try { renderer.dispose(); renderer.forceContextLoss(); } catch(e){} return { exit(){} }; }; // the player left while the city was being built
   const resize = () => { const w = cv.clientWidth, h = cv.clientHeight; if(w && h) renderer.setSize(w, h, false); }; const ro = new ResizeObserver(resize); ro.observe(cv); resize();
-  let simT = 0, D = null, dead = false;
-  const W = await createWorld({ scene, renderer, q, packs: { map: window.ShXarita, tex: window.ShRasm, patrol: window.ShPatrul }, on: { busStop: () => {} }, car: COBALT, patrol: false }); prog(.76);
+  let simT = 0, dead = false;
+  const W = await createWorld({ scene, renderer, q, packs: { map: window.ShXarita, tex: window.ShRasm, patrol: window.ShPatrul }, on: { busStop: () => {} }, car: COBALT, patrol: false }); prog(.82); if(start0.st.gone) return bye();
   const M = W.M, traffic = W.traffic, net = traffic.net, car = W.drive, nav = createNav(M), map = createMap(M, mapCv), names = i => (i < 0 ? "" : latin(M.names[i].replace("Srkver", "Skver").replace(/\u200b/g, "").replace(/\s+/g, " ")).replace(/([oOgG])['’ʻ‘`]/g, "$1ʻ").replace(/['’‘`]/g, "ʼ"));
   const o1 = {}, R = Math.random, dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), sin = Math.sin, cos = Math.cos, pick = a => a[Math.floor(R() * a.length)];
   /** a place by road e, s metres along it, off metres to the right for those who go in direction d */
@@ -171,10 +177,10 @@ export async function start(host, opts = {}){
   /** where the driver comes from in the morning: a little way along the pavement */
   const homeOf = () => { const sp = START.sp; if(!sp) return null; for(const k of [-14, 14, -9, 9]){ const t = by(sp.e, clamp(sp.s + k, 2, sp.e.len - 2), sp.off, sp.d); if(M.inB(t.x, t.z) < 0 && M.wallD(t.x, t.z, 1.2) > .8) return t; } return { x: sp.x, z: sp.z }; };
   car.set(START.x, START.z, START.h); W.setTime(9); W.S.start(); prog(.82); await new Promise(r => setTimeout(r, 0));
-  for(let k = 0; k < 400 && W.S.stream(car.x, car.z, 120) > 0; k++){ prog(.82 + Math.min(.08, k * .004)); await new Promise(r => setTimeout(r, 0)); }
-  await W.addModels({ cars: window.ShMashina, people: window.ShOdam }); prog(.97); const people = W.people, P = people.Odam;
+  for(let k = 0; k < 400 && W.S.stream(car.x, car.z, 120) > 0; k++){ prog(.85 + Math.min(.06, k * .003)); await new Promise(r => setTimeout(r, 0)); if(start0.st.gone) return bye(); }
+  await W.addModels({ cars: window.ShMashina, people: window.ShOdam }); prog(.94); if(start0.st.gone) return bye(); const people = W.people, P = people.Odam;
   const taxi = createTaxiCar(scene, W.cars.C, W.PC, W.env, { hi: q.hi, glow: W.S.furn.glow, soft: W.S.furn.soft, plate: "01 T 777 AX" }); taxi.setMap(mapCv);
-  const snd = createSound(), chase = createChase(M);
+  snd = createSound(); const chase = createChase(M);
 
   // markers: a light column on a place, an arrow over a person
   const mk = new THREE.Group(); mk.visible = false; scene.add(mk);
@@ -186,7 +192,7 @@ export async function start(host, opts = {}){
   const bag = new THREE.Mesh(new THREE.BoxGeometry(.3, .34, .17), mt("#b98b55")); bag.visible = false; scene.add(bag); let bagHand = null; const tv = V3(0, 0, 0);
 
   // ---------- state ----------
-  let S = fresh(), saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
+  let S = fresh();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
   let running = false, camMode = 0, idleT = 0, busy = false, shot = null, warnT = {}, talkLook = null;
   const keys = {}, tweens = [], riders = [], walkers = []; // riders: people sitting in the car; walkers: people of the current order on foot
@@ -451,7 +457,7 @@ export async function start(host, opts = {}){
   let drag = null; cv.addEventListener("pointerdown", e => { snd.wake(); drag = [e.clientX, e.clientY]; try { cv.setPointerCapture(e.pointerId); } catch(q){} });
   cv.addEventListener("pointermove", e => { if(!drag || shot || busy) return; const inn = camMode === 1, kx = inn ? .0042 : .0052; look.x = clamp(look.x - (e.clientX - drag[0]) * kx, inn ? -2.5 : -3.1, inn ? 2.5 : 3.1); look.y = clamp(look.y + (e.clientY - drag[1]) * kx * -.7, inn ? -.6 : -.5, inn ? .45 : .7); look.t = 1.8; drag = [e.clientX, e.clientY]; });
   for(const n of ["pointerup", "pointercancel"]) cv.addEventListener(n, () => { drag = null; });
-  window.addEventListener("keydown", onKey); window.addEventListener("keyup", onKey); window.addEventListener("blur", () => { for(const k in keys) keys[k] = false; });
+  { const on = { signal: off_.signal }; window.addEventListener("keydown", onKey, on); window.addEventListener("keyup", onKey, on); window.addEventListener("blur", () => { for(const k in keys) keys[k] = false; }, on); }
   root.querySelectorAll(".tk-touch button").forEach(b => { const k = b.dataset.k, on = e => { e.preventDefault(); snd.wake(); keys[k] = true; b.classList.add("on"); }, off_ = e => { e.preventDefault(); keys[k] = false; b.classList.remove("on"); }; b.addEventListener("pointerdown", on); for(const n of ["pointerup", "pointercancel", "pointerleave"]) b.addEventListener(n, off_); });
   if(touch) $(".tk-touch").hidden = false;
   root.addEventListener("click", e => { const a = e.target.closest("[data-a]"); if(!a) return; const v = a.dataset.a;
@@ -459,7 +465,7 @@ export async function start(host, opts = {}){
   actBtn.onclick = act;
 
   // ---------- driving: what the road, the lights and the cameras say about it ----------
-  let bumpT = 0, hitT = 0, ruleT = 0, here = null, lastApp = null, stuckT = 0;
+  let bumpT = 0, hitT = 0, ruleT = 0, here = null, lastApp = null, stuckT = 0; const wig = { x: 0, z: 0, t: 0 };
   function drivingRules(dt){
     const kmh = Math.abs(car.u) * 3.6, o = D.order && D.order.st === "ride" ? D.order : null;
     if(car.hitWall > 1.2) snd.crash(Math.min(1, car.hitWall / 12)); if(car.hitWall > 5 && simT - bumpT > 1.5){ bumpT = simT; chase.shake = Math.min(1, car.hitWall / 12); warn("kerb", "kerb"); if(o) o.ev.wall++; }
@@ -478,6 +484,8 @@ export async function start(host, opts = {}){
       if(!j.dead && s.c === "r" && s.left > .4) fine("red"); if(kmh > lim + 10) fine(kmh > lim + 40 ? "sp3" : kmh > lim + 20 ? "sp2" : "sp1"); if(!D.belt) fine("belt"); }
     lastApp = a;
     if((keys.gas || keys.brake) && Math.abs(car.u) < .35) stuckT += .1; else stuckT = Math.max(0, stuckT - .3); if(stuckT > 5.5){ stuckT = 0; toRoad(); }
+    // to and fro in a yard between walls, pedals pressed, but he gets nowhere: that is stuck too
+    const off = !here || Math.abs(here.side) > here.e.w / 2 + 1.2; if(!off || Math.hypot(car.x - wig.x, car.z - wig.z) > 4){ wig.x = car.x; wig.z = car.z; wig.t = 0; } else if((keys.gas || keys.brake) && (wig.t += .1) > 9){ wig.t = 0; toRoad(); }
   }
   function toRoad(){ const p = laneNear(car.x, car.z, car.h); if(!p) return; let t = p.t; for(const k of [0, 8, -8, 16, -16, 24]){ const q = clamp(p.t + k, 3, p.L.len - 3); if(traffic.freeAt(p.L, q, 7, 7)){ t = q; break; } } const c = net.lanePos(p.L, t, {}); fade(async () => { car.set(c.x, c.z, Math.atan2(c.dx, c.dz), c.y); chase.first = true; cut = true; }); }
 
@@ -517,8 +525,12 @@ export async function start(host, opts = {}){
   }
 
   // ---------- quality: less detail when frames are slow ----------
-  let slow = 0, ql = 0;
-  function tuneQuality(dt){ if(opts.test || ql > 3 || !running) return; slow = dt > .042 ? slow + dt : Math.max(0, slow - dt * 2); if(slow < 4) return; slow = 0; ql++; if(ql === 1) renderer.setPixelRatio(Math.min(1, window.devicePixelRatio || 1)); if(ql === 2){ q.view = Math.min(q.view, 420); q.trees = Math.min(q.trees, 260); q.near3d = Math.min(q.near3d, 34); } if(ql === 3){ renderer.setPixelRatio(.75); traffic.max = Math.min(traffic.max, 26); W.walkers.max = Math.min(W.walkers.max, 14); } if(ql === 4){ W.S.env.sun.castShadow = false; q.view = Math.min(q.view, 300); } resize(); }
+  // on a slow device the picture gets lighter step by step; no step changes the number of lights or shadows, otherwise every program would have to be built anew
+  const lighter = ratioSteps(renderer, () => resize(), { min: .75, more: [
+    () => { const v = { view: q.view, trees: q.trees, near3d: q.near3d }; q.view = Math.min(q.view, 420); q.trees = Math.min(q.trees, 260); q.near3d = Math.min(q.near3d, 34); return () => Object.assign(q, v); },
+    () => { const a = traffic.max, b = W.walkers.max; traffic.max = Math.min(a, 26); W.walkers.max = Math.min(b, 14); return () => { traffic.max = a; W.walkers.max = b; }; },
+    () => { const s = W.S.env.sun.shadow, m = s.mapSize.x, v = q.view, set = n => { s.mapSize.set(n, n); if(s.map){ s.map.dispose(); s.map = null; } }; set(1024); q.view = Math.min(v, 300); return () => { set(m); q.view = v; }; } ] }), pace = createPace(lighter.down, lighter.up); let raw = 0;
+  function tuneQuality(){ if(!opts.test && running) pace(raw); }
 
   // ---------- main loop ----------
   function step(dt, t){
@@ -530,8 +542,8 @@ export async function start(host, opts = {}){
   function pose(dt, t){ taxi.update(car, dt, t); for(const p of riders) placeSeated(p); if(bagHand && bag.visible){ bagHand.joint("RightHand", tv); bag.position.set(tv.x, tv.y - .2, tv.z); bag.rotation.y = bagHand.h; } }
   let view = null, clockT = performance.now(), frameN = 0;
   function drawWorld(dt, t){ const f = cam.getWorldDirection(tq); W.draw(cam, dt, t, simT); W.S.light(cam.position.x, cam.position.z, f.x, f.z); taxi.mirror(renderer, scene, dt); renderer.render(scene, cam); music.follow(taxi.screen, cam, cv, taxi.inside); }
-  const mainView = { render(dt, t){ if(dead || (opts.test && window.TKG && window.TKG.mute)) return; step(dt, t); pose(dt, t); updateCam(dt); if(D){ if((hudT -= dt) <= 0){ hudT = .12; drawHud(); } navigate(dt); if((mapT -= dt) <= 0 && !busy){ mapT = lowPower ? .12 : .05; drawMap(); } if(goal) mk.visible = !busy; if(mk.visible) mk.children[1].scale.setScalar(1 + sin(t * 3) * .06); } tuneQuality(dt); drawWorld(dt, t); } };
-  function frame(){ if(dead) return; requestAnimationFrame(frame); const n = performance.now(), dt = Math.min(.05, (n - clockT) / 1000); clockT = n; frameN++; if(view) view.render(dt, n / 1000); }
+  const mainView = { render(dt, t){ if(dead || (opts.test && window.TKG && window.TKG.mute)) return; step(dt, t); pose(dt, t); updateCam(dt); if(D){ if((hudT -= dt) <= 0){ hudT = .12; drawHud(); } navigate(dt); if((mapT -= dt) <= 0){ mapT = busy ? .25 : lowPower ? .12 : .05; /* now and then while he walks to the car or talks too: otherwise an empty black circle stands there */ drawMap(); } if(goal) mk.visible = !busy; if(mk.visible) mk.children[1].scale.setScalar(1 + sin(t * 3) * .06); } tuneQuality(); drawWorld(dt, t); } };
+  function frame(){ if(dead) return; requestAnimationFrame(frame); const n = performance.now(); raw = (n - clockT) / 1000; const dt = Math.min(.05, raw); clockT = n; frameN++; if(view) view.render(dt, n / 1000); }
 
   // ---------- days ----------
   function newDay(){
@@ -558,8 +570,8 @@ export async function start(host, opts = {}){
     const v = await btnWait(md, "[data-v]"); closeModal(); if(v === "exit") return exit(); if(S.day >= DAYS.length) return weekEnd(); dayIntro();
   }
   async function weekEnd(){
-    const netSum = S.days.reduce((a, d) => a + d.net, 0), goalSum = DAYS.reduce((a, d) => a + d.goal, 0), stars = netSum >= goalSum && S.m.r >= 4.75 && S.m.h >= 80 ? 3 : netSum >= goalSum * .7 && S.m.r >= 4.4 && S.m.h >= 55 ? 2 : 1; S.ended = true; save();
-    if(opts.onFinish) opts.onFinish({ score: Math.max(0, Math.round(netSum / 100 + S.m.r * 100 + S.m.h * 5)), stars });
+    const netSum = S.days.reduce((a, d) => a + d.net, 0), goalSum = S.days.reduce((a, d) => a + (d.goal || DAYS[d.day].goal), 0) || 1, stars = netSum >= goalSum && S.m.r >= 4.75 && S.m.h >= 80 ? 3 : netSum >= goalSum * .7 && S.m.r >= 4.4 && S.m.h >= 55 ? 2 : 1; S.ended = true; save();
+    if(opts.onFinish) opts.onFinish({ score: Math.round(Math.max(0, Math.min(1, netSum / goalSum)) * 500 + Math.max(0, Math.min(1, (S.m.r - 3) / 1.9)) * 250 + S.m.h * 2.5), stars });
     const md = modal(`<div class="yr">${t_(UI.week).toUpperCase()}</div><h2>${"★".repeat(stars)}${"☆".repeat(3 - stars)} ${t_(UI.weekT)}</h2><table>${S.days.map(d => `<tr><td>${dayName(d.day)}</td><td class="${d.net < d.goal ? "neg" : "pos"}">${fmt(d.net)} / ${fmt(d.goal)}</td></tr>`).join("")}<tr class="t"><td>${t_(UI.net)}</td><td>${fmt(netSum)} ${t_(UI.som)}</td></tr><tr><td>${t_(UI.trips)}</td><td>${S.days.reduce((a, d) => a + d.trips, 0)}</td></tr><tr><td>${t_(UI.fines)}</td><td>${S.days.reduce((a, d) => a + d.fines, 0)}</td></tr><tr><td><b>${t_(METERS[0][1])}</b></td><td>★ ${S.m.r.toFixed(2)}</td></tr><tr><td><b>${t_(METERS[1][1])}</b></td><td>${Math.round(S.m.h)}</td></tr></table><p>${t_(UI.endText)}</p><div class="acts"><button class="mbtn pri" data-v="new">${t_(UI.fresh)}</button><button class="mbtn" data-v="exit">${t_(UI.exit)}</button></div>`, "resm");
     const v = await btnWait(md, "[data-v]"); closeModal(); if(v === "exit") return exit(); const ay = S.ayol; S = fresh(); S.ayol = ay; save(); dayIntro();
   }
@@ -567,9 +579,9 @@ export async function start(host, opts = {}){
   const fuelHook = () => { if(D && D.fuelFirst && (S.fuel / FUEL.tank >= .2 || S.cng >= 3) && !busy){ D.fuelFirst = null; setGoal(null); D.gap = 3; } };
 
   // small pictures of the driver for the top bar and the choice at the start
-  function portrait(type){ const w = 256, y = 420, p = new P(type, { x: car.x, y, z: car.z, h: .28, far: true, clip: "tur", t: .3, sh: false }), c = new THREE.PerspectiveCamera(18.5, 1, .1, 900); p.pose = t => { t.aim("neck", 0, 1, .16, 1); t.aim("Head", 0, 1, .08, 1); }; const hy = p.joint("Head").y; W.setTime(11); c.position.set(car.x + .30, hy + .04, car.z + 1.24); c.lookAt(car.x + .012, hy + .10, car.z); c.updateMatrixWorld(); W.S.env.follow(c); people.update(0, c); W.S.light(car.x, car.z); const s = renderer.getSize(new THREE.Vector2()), r = renderer.getPixelRatio(), sh = renderer.shadowMap.enabled; renderer.shadowMap.enabled = false; renderer.setPixelRatio(1); renderer.setSize(w, w, false); renderer.render(scene, c); const u = cv.toDataURL("image/jpeg", .85); p.remove(); renderer.shadowMap.enabled = sh; renderer.setPixelRatio(r); renderer.setSize(s.x, s.y, false); lightH = -1; return u; }
+  function portrait(type){ const w = 256, y = 420, p = new P(type, { x: car.x, y, z: car.z, h: .28, far: true, clip: "tur", t: .3, sh: false }), c = new THREE.PerspectiveCamera(18.5, 1, .1, 900); p.pose = t => { t.aim("neck", 0, 1, .16, 1); t.aim("Head", 0, 1, .08, 1); }; const hy = p.joint("Head").y; W.setTime(11); c.position.set(car.x + .30, hy + .04, car.z + 1.24); c.lookAt(car.x + .012, hy + .10, car.z); c.updateMatrixWorld(); W.S.env.follow(c); people.update(0, c); W.S.light(car.x, car.z); const s = renderer.getSize(new THREE.Vector2()), r = renderer.getPixelRatio(), au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false; renderer.setPixelRatio(1); renderer.setSize(w, w, false); renderer.render(scene, c); const u = cv.toDataURL("image/jpeg", .85); p.remove(); renderer.shadowMap.autoUpdate = au; renderer.setPixelRatio(r); renderer.setSize(s.x, s.y, false); lightH = -1; return u; }
   async function setup(){
-    const pm = portrait("yigit"), pf = portrait("qiz"); newDay(); running = true; busy = true; D.gap = 1e9; taxi.update(car, .01, 0); { shotAt([[5.2, 1.6, 5.0], [-4.8, 1.5, 5.0], [0, 2.4, 7]], [0, .9, 0], 44); cut = true; } prog(1);
+    W.setTime(11); await warm(renderer, scene, cam, { all: true }); prog(.98); const pm = portrait("yigit"), pf = portrait("qiz"); newDay(); running = true; busy = true; D.gap = 1e9; taxi.update(car, .01, 0); { shotAt([[5.2, 1.6, 5.0], [-4.8, 1.5, 5.0], [0, 2.4, 7]], [0, .9, 0], 44); cut = true; } W.draw(cam, .016, 0, 0); rehearse(renderer, scene, cam); prog(1);
     if(opts.test) window.TKG = { sim(sec, inp = {}, fps = 30){ Object.assign(keys, inp); for(let k = 0; k < Math.round(sec * fps); k++){ step(1 / fps, simT + 1 / fps); pose(1 / fps, simT); fuelHook(); if(people && k % 3 === 0) people.update(3 / fps, cam); } for(const k of Object.keys(inp)) keys[k] = false; if(D && running) navigate(sec); },
       shotNow(all = true){ pose(.016, simT); for(let k = 0; k < 90; k++) updateCam(.05); if(D){ drawHud(); navT = 0; navigate(.01); map.draw(car, { all: true }); drawMap(); } if(all) W.S.fill(cam.position.x, cam.position.z); taxi.gauges({ rpm: car.rpm, kmh: Math.abs(car.u) * 3.6, gear: car.gear, limit: D.limit, t: simT }); gT = -1; updateCam(.01); pose(.016, simT); drawWorld(.016, simT); drawWorld(.016, simT); return renderer.info.render; },
       /** puts the car where the current order (or a station) wants it, stopped */
@@ -577,19 +589,10 @@ export async function start(host, opts = {}){
       jump(d){ S.day = d; newDay(); running = true; busy = false; shot = null; }, get S(){ return S; }, get D(){ return D; }, offerOf: k => makeOffer(k), get busy(){ return busy; }, get shot(){ return shot; }, get running(){ return running; }, setCam: v => { camMode = v; }, get goal(){ return goal; }, get route(){ return route; }, get talkOpen(){ return !talkEl.hidden; }, get modalOpen(){ return !ov.hidden; },
       car, taxi, W, M, nav, net, traffic, people, keys, act, action, accept, decline, toggleBelt, nextOffer, STATIONS, START, scene, cam, look, renderer, step, updateCam, drawWorld, riders, walkers, setRun: v => { running = v; }, get simT(){ return simT; }, DATA: { TALK, DAYS, UI } };
     view = mainView; frame(); const fh = setInterval(() => { if(dead) clearInterval(fh); else fuelHook(); }, 400);
-    const can = saved && saved.v === 2 && !saved.ended && saved.day > 0 && saved.day < DAYS.length; let v;
-    for(;;){ // redrawn when the language changes
-      labels(); drawTop(); drawBelt(); $(".hk-me img").src = S.ayol ? pf : pm;
-      const md = modal(`<div class="yr">${t_(UI.sub)}</div><h2>${t_(UI.title)}</h2><div class="yp-lang" role="group" aria-label="Til / Язык / Language">${["O'zbekcha", "Русский", "English"].map((n, i) => `<button data-v="l${i}" aria-pressed="${i === li}">${n}</button>`).join("")}</div>
-        <p class="lead">${t_(UI.lead)}</p><div class="feat">${[UI.f1, UI.f2, UI.f3, UI.f4].map(([a, b]) => `<div><b>${t_(a)}</b>${t_(b)}</div>`).join("")}</div><p class="sub">${t_(UI.choose)}</p>
-        <div class="gsel"><button data-g="m" aria-pressed="${!S.ayol}"><img alt="" src="${pm}">${t_(UI.male)}</button><button data-g="f" aria-pressed="${!!S.ayol}"><img alt="" src="${pf}">${t_(UI.female)}</button></div>
-        <div class="acts">${can ? `<button class="mbtn" data-v="cont">${t_(UI.cont)} (${li === 2 ? "Day " + (saved.day + 1) : saved.day + 1 + t_(UI.day)})</button>` : ""}<button class="mbtn pri" data-v="new">${t_(UI.fresh)}</button><button class="mbtn" data-v="exit">${t_(UI.exit)}</button></div>`, "start");
-      md.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { S.ayol = b.dataset.g === "f"; md.querySelectorAll("[data-g]").forEach(x => x.setAttribute("aria-pressed", x === b)); $(".hk-me img").src = S.ayol ? pf : pm; });
-      v = await btnWait(md, "[data-v]"); snd.wake(); if(v[0] === "l"){ li = +v[1]; try { localStorage.setItem(LKEY, LANGS[li]); } catch(e){} continue; } break;
-    }
-    closeModal(); if(v === "exit") return exit(); const ay = S.ayol; S = v === "cont" && can ? Object.assign(fresh(), saved) : fresh(); S.ayol = ay; shot = null; save(); dayIntro();
+    if(start0.st.gone) return exit(); labels(); drawTop(); drawBelt(); const v = await start0.go([pm, pf], () => { S.ayol = start0.st.ayol; $(".hk-me img").src = S.ayol ? pf : pm; });
+    closeModal(); if(v === "exit") return exit(); const ay = S.ayol; S = v === "cont" && can ? Object.assign(fresh(), saved) : fresh(); S.ayol = ay; shot = null; save(); dayIntro(); setTimeout(() => { if(!dead) (big && !q.tex ? bigLater(BASE, ["shahar-rasm-k1", "shahar-rasm-k2"]) : Promise.resolve()); }, 9000);
   }
-  function exit(){ dead = true; running = false; snd.stop(); window.removeEventListener("keydown", onKey); window.removeEventListener("keyup", onKey); ro.disconnect(); try { renderer.dispose(); renderer.forceContextLoss(); } catch(e){} root.remove(); if(opts.onExit) opts.onExit(); }
+  function exit(){ dead = true; running = false; snd.stop(); off_.abort(); ro.disconnect(); try { renderer.dispose(); renderer.forceContextLoss(); } catch(e){} letGo(lampKept()); root.remove(); if(opts.onExit) opts.onExit(); }
   await setup();
   return { exit };
 }

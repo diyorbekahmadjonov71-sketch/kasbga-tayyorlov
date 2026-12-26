@@ -2,9 +2,9 @@
 import * as THREE from "three";
 import { drawnFacades } from "./shjoy.js";
 
-export async function loadImage(src) {
-  if (!src) throw new Error("rasm yo'q");
-  const im = new Image(); im.decoding = "async"; im.src = src; try { await im.decode(); } catch { await new Promise((ok, no) => { if (im.complete && im.naturalWidth) ok(); else { im.onload = ok; im.onerror = no; } }); } return im;
+export function loadImage(src) {
+  // a page in the background never finishes img.decode(): then the plain "loaded" is enough, so that the game goes on loading while the player reads something else
+  return new Promise((ok, no) => { if (!src) return no(new Error("rasm yo'q")); const im = new Image(); im.decoding = "async"; im.onerror = () => no(new Error("rasm ochilmadi")); im.onload = () => { let d = false; const f = () => { if (!d) { d = true; ok(im); } }; if (document.hidden) return f(); im.decode().then(f, f); setTimeout(f, 2500); }; im.src = src; });
 }
 function layers(imgs, size, mask) {
   const n = imgs.length, data = new Uint8Array(size * size * 4 * n), cv = document.createElement("canvas"); cv.width = cv.height = size; const c = cv.getContext("2d", { willReadFrequently: true }), row = size * 4;

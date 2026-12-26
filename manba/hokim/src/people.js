@@ -401,3 +401,4 @@ export function animPerson(p, t, dt){
   const bl = ((t + ph) % 4.2) < .12;
   u.face.children.forEach(c => { if(c.userData.eye) c.scale.y = bl ? .1 : 1; });
 }
+export const peopleKept = () => [TEX, GEO]; // yop.js

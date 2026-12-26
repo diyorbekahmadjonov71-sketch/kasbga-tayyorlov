@@ -1,6 +1,7 @@
 // Chegara postidagi odamlar: YPX o'yinidagi haqiqiy odam modellari (shahar-odam.js). Chegarachi va bojxonachi formasi
 // YPX formasidan bo'yab olinadi: nur qaytaruvchi chiziqlar olib tashlanadi, mato rangi o'zgaradi, yuz va qo'llar o'zgarmaydi.
 import * as THREE from "three";
+import { swapFace, atHome } from "./shalmash.js";
 
 /** where a part of the body is on the texture: triangles whose corners all pass ok(height, vertex) */
 function placeMask(geo, w, h, ok) {
@@ -87,10 +88,28 @@ function vary(PD) {
 }
 /** the same body in a plain uniform of another colour, without stripes and badges: from = "ypx" or "ypxf", col = [r, g, b], 0..1 */
 export const uniform = (PD, from, col) => ({ ...PD.men[from], map: repaint(PD.men[from].map.image, col, PD.men[from].geo, PD.names, from === "ypxf" ? [.965, 1.075, .084] : [.90, 1.0, .108]) }); // where the belt and the peak of the cap are on each body
-/** adds the border guard (chg, chgf) and the customs officer (boj, bojf) to the people pack, made from the YPX officers */
-export function addUniforms(PD) {
+/** a headscarf for the young woman: her long hair, the ears and the neck become cloth, an oval of the face stays open */
+const SCARF = ["#2b3350", "#d6ccba", "#6b3c4a"], step = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+function scarfed(PD) {
+  const m = PD.men.qiz, B = m && m.face && m.face.box; if (!B) return; const g = m.geo, P = g.attributes.position, N = g.attributes.normal, J = g.attributes.aJ, W4 = g.attributes.aW, img = m.map.image, w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, top = m.h;
+  const oval = (u, v) => Math.hypot(u / .60, (v + .02) / (v > 0 ? .56 : .66)); // 1 = the edge of the cloth round the face
+  const head = (q) => { let k = 0; for (let c = 0; c < 3; c++) if (/Head|head|neck/.test(PD.names[J.array[q * 4 + c]])) k += W4.array[q * 4 + c]; return k > 110; }, inside = (q) => N.getZ(q) > .15 && oval((P.getX(q) - B[0]) / B[2] * 2 - 1, (P.getY(q) - B[1]) / B[3] * 2 - 1) < .9;
+  const area = placeMask(g, w, h, (y) => y > top - .55), high = placeMask(g, w, h, (y) => y > top - .33), src = (() => { const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const x = cv.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0, w, h); return x.getImageData(0, 0, w, h).data; })(), bare = (i) => { const r = src[i * 4], b = src[i * 4 + 2]; return r > 140 && r - b > 50; }, all = placeMask(g, w, h, (y, q) => y > top - .34 && head(q) && !inside(q)), face = placeMask(g, w, h, (y, q) => y > top - .4 && inside(q));
+  /** wgt(i): [how much of the pixel is cloth, whether skin is covered too (or only the hair)] */
+  const paint = (im, W, H, col, wgt) => { const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const x = cv.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0, W, H); const d = x.getImageData(0, 0, W, H), a = d.data; for (let i = 0; i < W * H; i++) { const [k0, skin, edge] = wgt(i); if (!k0) continue; const L = lum(a[i * 4], a[i * 4 + 1], a[i * 4 + 2]) / 255, k = k0 * (skin ? 1 : 1 - step(.17, .33, L)); if (k <= 0) continue; const v = (L < .3 ? .72 + L * 1.1 : .92 + (L - .6) * .35) * (1 - .45 * (edge || 0)); for (let q = 0; q < 3; q++) a[i * 4 + q] += (Math.min(255, col[q] * 255 * v) - a[i * 4 + q]) * k; } x.putImageData(d, 0, 0); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.flipY = true; t.anisotropy = 4; return t; };
+  const fi = m.face.map.image, fw = fi.naturalWidth || fi.width, fh = fi.naturalHeight || fi.height, none = [0, 0, 0];
+  SCARF.forEach((c, i) => { const col = hex(c), from = PD.men["qiz" + [1, 3, 2][i]] || m; PD.men["qizr" + (i + 1)] = { ...m, map: paint(from.map.image, w, h, col, (k) => (all[k] || high[k] && !face[k] && bare(k) ? [1, 1, 0] : area[k] && !face[k] ? [1, 0, 0] : none)), face: { map: paint(fi, fw, fh, col, (k) => { const r = oval((k % fw + .5) / fw * 2 - 1, 1 - ((k / fw | 0) + .5) / fh * 2); return r < .97 ? none : [step(.97, 1.03, r), 1, 1 - step(1.0, 1.12, r)]; }), box: B } }; });
+}
+let MORE = {};
+const OFFICERS = { m: ["man", "ota", "yigit", "biz"], f: ["qiz", "ayol"] };
+/** adds the border guard (chg, chgf) and the customs officer (boj, bojf) to the people pack, made from the YPX officers; scarves: also the young woman in a headscarf */
+export function addUniforms(PD, scarves = false) {
   const make = (from, col) => uniform(PD, from, col);
-  vary(PD); PD.men.chg = make("ypx", [.17, .2, .12]); PD.men.chgf = make("ypxf", [.17, .2, .12]); PD.men.boj = make("ypx", [.085, .11, .21]); PD.men.bojf = make("ypxf", [.085, .11, .21]);
+  vary(PD); PD.men.chg = make("ypx", [.17, .2, .12]); PD.men.chgf = make("ypxf", [.17, .2, .12]); PD.men.boj = make("ypx", [.085, .11, .21]); PD.men.bojf = make("ypxf", [.085, .11, .21]); if (scarves) { scarfed(PD);
+    // the officers of a post are different people: one body, several faces; at home the player takes the uniform and the cap off
+    for (const b of ["chg", "boj"]) { for (const w of OFFICERS.m) if (PD.men[w]) PD.men[b + "_" + w] = swapFace(PD.men[b], PD.men[w]); for (const w of OFFICERS.f) if (PD.men[w]) PD.men[b + "f_" + w] = swapFace(PD.men[b + "f"], PD.men[w], [.21, .26]); }
+    PD.men.uyda = atHome(PD.men, "ypx", "man"); PD.men.uydaf = atHome(PD.men, "ypxf", "qiz"); }
+  MORE = { ota: !!PD.men.ota, ayol: !!PD.men.ayol, qizr: !!PD.men.qizr1, faces: !!PD.men.chg_man };
   return PD;
 }
 
@@ -101,22 +120,29 @@ const CUSTOMS = "#24344d";
 /** which model, cloth colour and size a person of the old game's description gets */
 export function lookOf(spec = {}, other = null) {
   const s = hash((spec.seed || 1) >>> 0), f = !!spec.female, age = spec.h && spec.h < .9 ? "child" : spec.age || "adult"; // the old game drew small girls as "young" with a height
-  if (spec.uniform) return { type: (spec.uniform === CUSTOMS ? "boj" : "chg") + (f ? "f" : ""), tint: [1, 1, 1], k: 1, gait: f ? "yurf" : "yur" }; // the neighbours' border guards wear green too
+  // seeds 7 and 8 are the player: the officer's own face
+  const own = spec.seed === 7 || spec.seed === 8, l = OFFICERS[f ? "f" : "m"]; if (spec.uniform && spec.hat === "none" && MORE.faces) return { type: f ? "uydaf" : "uyda", tint: [1, 1, 1], k: 1, gait: f ? "yurf" : "yur" };
+  if (spec.uniform) return { type: (spec.uniform === CUSTOMS ? "boj" : "chg") + (f ? "f" : "") + (MORE.faces && !own ? "_" + (spec.yuz || l[s % l.length]) : ""), tint: [1, 1, 1], k: 1, gait: f ? "yurf" : "yur" }; // the neighbours' border guards wear green too
   let pool;
+  const y = spec.yosh || 0, scarf = f && spec.scarf && MORE.qizr;
   if (age === "child") pool = [f ? "qizcha" : "bola"];
+  else if (scarf && (y ? y < 40 : age === "young")) pool = ["qizr"];
+  else if (y && f) pool = y < 37 ? ["qiz"] : spec.scarf || spec.dress === "atlas" || spec.uz && y > 60 || !MORE.ayol ? ["opa"] : ["ayol"]; // the traveller's age is in the passport: the face must fit it
+  else if (y) pool = y < 28 ? ["yigit"] : y < 46 ? ["man"] : y < 62 ? (MORE.ota ? ["ota", "biz"] : ["biz"]) : spec.uz ? ["bobo", "biz"] : ["biz"];
   else if (f) pool = spec.scarf || age === "old" || spec.dress === "atlas" && age !== "young" ? ["opa"] : ["qiz"]; // the opa model is a grown woman in a headscarf
   else if (spec.suit) pool = ["biz"];
   else if (age === "old" || spec.dress === "chopon" && age !== "young") pool = age === "old" ? ["bobo", "biz"] : ["man"];
   else if (age === "young") pool = ["yigit", "man"];
-  else pool = ["man", "yigit", "man", "biz"];
+  else pool = MORE.ota ? ["man", "ota", "man", "biz"] : ["man", "biz", "man"];
   let type = pool[s % pool.length];
   // a passport photo of somebody else: never the same face as the one who brings it
-  const base = (t) => t.replace(/\d+$/, "");
-  if (other && type === base(other.type)) { const alt = (f ? ["qiz", "opa"] : ["man", "yigit", "biz", "bobo"]).filter((t) => t !== type); type = alt[s % alt.length]; }
+  const base = (t) => t.replace(/r?\d+$/, "").replace(/^qizr$/, "qiz");
+  if (other && base(type) === base(other.type)) { const alt = (f ? ["qiz", MORE.ayol ? "ayol" : "opa"] : ["man", "yigit", MORE.ota ? "ota" : "biz"]).filter((t) => t !== base(type)); type = alt[s % alt.length]; }
   // the everyday clothes: the model's own or one of its variants; a given shirt colour takes the nearest one
   if (VARIANTS[type]) { let v = (s >>> 12) % (VARIANTS[type] + 1); if (spec.shirt) { const c = hex(spec.shirt), d = (q) => (q[0] - c[0]) ** 2 + (q[1] - c[1]) ** 2 + (q[2] - c[2]) ** 2, all = [OWN[type], ...VARY[type].map((q) => q[0][0])].map(hex); v = all.reduce((b, q, i) => (d(q) < d(all[b]) ? i : b), 0); } if (v) type = type + v; }
+  if (type === "qizr") { const c = hex(spec.scarf), d = (q) => (q[0] - c[0]) ** 2 + (q[1] - c[1]) ** 2 + (q[2] - c[2]) ** 2, all = SCARF.map(hex); type += 1 + all.reduce((b, q, i) => (d(q) < d(all[b]) ? i : b), 0); }
   let tint = [1, 1, 1];
   if (spec.shirt && /^(opa|bola|qizcha)$/.test(type)) { tint = hex(spec.shirt); const m = Math.max(...tint, .05); tint = tint.map((v) => .35 + .65 * v / m); }
   const k = age === "child" ? (spec.h ? .6 + spec.h * .5 : .92 + ((s >>> 4) % 10) / 100) : .97 + ((s >>> 4) % 7) / 100;
-  return { type, tint, k, gait: /^(qiz\d*|opa)$/.test(type) ? "yurf" : /^(bola|qizcha)$/.test(type) ? "tez" : "yur" };
+  return { type, tint, k, gait: /^(qizr?\d*|opa|ayol)$/.test(type) ? "yurf" : /^(bola|qizcha)$/.test(type) ? "tez" : "yur" };
 }

@@ -1,23 +1,25 @@
 // Chegarachining uyi: YPX o'yinidagi mehmonxona (shxona.js) va odamlar (shodam.js). Qoraqalpog'iston yilida inspektor postdagi
 // yotoqxonada yashaydi, oila esa Nukusda: u yerda xona boshqa, oila bilan planshetda video qo'ng'iroq.
+import { warm, rehearse } from "./isit.js";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { createRoom, SEATS as HOME_SEATS } from "./shxona.js";
 import { createPeople } from "./shodam.js";
 import { lookOf } from "./chodam.js";
+import { loadImage } from "./shtex.js";
 const V = (x, y, z) => new THREE.Vector3(x, y, z), ease = (u) => u * u * (3 - 2 * u), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const OUT = V(5.6, 0, 2.6), IN = V(3.8, 0, 2.6), DX = 24; // the dormitory room stands 24 m away in the same scene
 const FONT = "Rubik, Inter, system-ui, sans-serif";
 
 export async function createHome(renderer, cv, files, data, { lowPower = false } = {}) {
-  const hi = !lowPower, H = await createRoom(renderer, files, { hi }), { scene } = H, had = new Set(scene.children), P = createPeople(scene, data, {}, { hi, max: 3, R: 90, noBag: true }), A = {}; for (const o of scene.children) if (!had.has(o)) o.receiveShadow = false; // no hard shadows of noses and hair on the faces
+  const hi = !lowPower, H = await createRoom(renderer, files, { hi }), { scene } = H, had = new Set(scene.children), P = createPeople(scene, data, {}, { hi, max: 3, R: 90, noBag: true, soft: .85 }), A = {}; for (const o of scene.children) if (!had.has(o)) o.receiveShadow = false; // no hard shadows of noses and hair on the faces
   const camera = H.camera; let style = "kv";
   const M = (o) => (hi ? new THREE.MeshStandardMaterial({ roughness: .8, ...o }) : new THREE.MeshLambertMaterial({ color: o.color ?? "#fff", map: o.map || null, emissive: o.emissive ?? "#000", emissiveMap: o.emissiveMap || null, emissiveIntensity: o.emissiveIntensity ?? 1 }));
   const box = (w, h, d) => new THREE.BoxGeometry(w, h, d), add = (g, m, x, y, z, ry = 0, cast = true) => { const k = new THREE.Mesh(g, m); k.position.set(x, y, z); k.rotation.y = ry; k.castShadow = cast; k.receiveShadow = true; scene.add(k); return k; };
   const tx = (img, rep = 1) => { const t = new THREE.Texture(img); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.anisotropy = 8; t.needsUpdate = true; return t; };
   // ---- the dormitory room at the post: a bed, a table with the tablet, a locker, a window
   const dorm = new THREE.Group(); scene.add(dorm); dorm.visible = false;
-  { const I = {}; await Promise.all(["pol", "deraza"].map(async (n) => { const im = new Image(); im.src = files[n]; await im.decode(); I[n] = im; }));
+  { const I = {}; await Promise.all(["pol", "deraza"].map(async (n) => { I[n] = await loadImage(files[n]); }));
     const fl = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 5.2).rotateX(-Math.PI / 2), M({ map: tx(I.pol, 2), color: "#cbb79c", roughness: .5 })); fl.position.set(DX, 0, 0); fl.receiveShadow = true; dorm.add(fl);
     const paint = M({ color: "#cfd8cf", roughness: .95 }), white = M({ color: "#efefea", roughness: .6 });
     for (const [w, x, z, ry] of [[4.6, 0, -2.6, 0], [5.2, -2.3, 0, Math.PI / 2], [5.2, 2.3, 0, -Math.PI / 2], [4.6, 0, 2.6, Math.PI]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, 2.8), paint); m.position.set(DX + x, 1.4, z); m.rotation.y = ry; m.receiveShadow = true; dorm.add(m); }
@@ -49,7 +51,7 @@ export async function createHome(renderer, cv, files, data, { lowPower = false }
   const seatOf = (a) => (a.seat === "dorm" ? DSEAT : HOME_SEATS[a.seat]);
   const sit = (a) => { const S = seatOf(a), p = a.p; p.play("otir", .5); a.state = "seated"; a.sit = 0; const c = p.clip, o = p.old, f = p.f, pz = p.pose; p.clip = "otir"; p.old = null; p.f = 1; p.pose = null; const x = p.x, y = p.y, z = p.z, h = p.h; p.x = p.y = p.z = p.h = 0; const j = p.joint("Hips", V(0, 0, 0)); Object.assign(p, { x, y, z, h, clip: c, old: o, f, pose: pz }); const s = Math.sin(S.ry), k = Math.cos(S.ry); a.from = [x, y, z, h]; a.to = [S.p[0] - (j.x * k + j.z * s), .565 - j.y, S.p[2] - (-j.x * s + j.z * k), S.ry]; };
   const head = (id) => A[id].p.joint("Head", V(0, 0, 0));
-  let aspect = 1.7, inset = 0, insetT = 0, key = ["wide", null], cur = null, from = null, sT = 1, sD = 1;
+  let aspect = 1.7, inset = 0, insetT = 0, topI = 0, topT = 0, key = ["wide", null], cur = null, from = null, sT = 1, sD = 1;
   function compute(k, who) {
     const tall = aspect < 1, dorm0 = style === "yotoq";
     if (k === "tab") { const t = tabSpot[dorm0 ? "yotoq" : "kv"].p, p = dorm0 ? V(DX + 1.3, 1.16, -1.38) : V(-1.48, 1.16, -.52); if (tall) p.lerp(t, -.35); return { p, l: t.clone().add(V(0, .02, 0)), fov: tall ? 52 : 40 }; }
@@ -66,6 +68,8 @@ export async function createHome(renderer, cv, files, data, { lowPower = false }
   }
   const freeSeat = () => ["ona", "s3", "s2", "turmush"].find((s) => !Object.values(A).some((a) => a.seat === s)) || "ona";
   const S = {
+    /** programs, pictures and shadows of the home are made ready behind the start window */
+    warm: async () => { if (!cur) S.shot("wide", null, .01); await warm(renderer, scene, camera); rehearse(renderer, scene, camera, (o) => o.geometry && o.geometry.instanceCount === 0); },
     camera, scene,
     clear() { for (const k in A) { A[k].p.remove(); delete A[k]; } tablet.visible = false; },
     setStyle(k) { style = k === "yotoq" ? "yotoq" : "kv"; dorm.visible = style === "yotoq"; S.setTablet(tablet.visible); },
@@ -77,10 +81,10 @@ export async function createHome(renderer, cv, files, data, { lowPower = false }
     has: (id) => !!A[id], talk(id, on) { const a = A[id]; if (a) a.gT = on ? 1 : 0; }, mood(id, m) { const a = A[id]; if (a) a.sadT = m === "worried" || m === "sad" ? 1 : 0; },
     lookAll(id) { for (const k in A) A[k].want = k === id ? (id === "hokim" ? null : "hokim") : id; },
     anchor(id, out) { if (id === "tab") return tablet.visible ? out.copy(tablet.position).add(V(0, .12, 0)) : null; if (!A[id]) return null; return out.copy(head(id)).add(V(0, .26, 0)); },
-    setBottomInset(v) { insetT = v; }, shotKey: () => key[0],
+    setBottomInset(v) { insetT = v; }, /** the bar and the speech bubble above: the faces stay below them */ setTopInset(v) { topT = v; }, shotKey: () => key[0],
     shot(k = "wide", who = null, sec = 1) { const s = compute(k, who); if (!cur) cur = s; from = { p: cur.p.clone(), l: cur.l.clone(), fov: cur.fov }; key = [k, who]; sT = 0; sD = sec; },
     render(dt, t) { step(dt, t); if (!cur) S.shot("wide", null, .01); const w = cv.clientWidth, h = cv.clientHeight; aspect = w / h || 1; const g = compute(...key); sT = Math.min(1, sT + dt / Math.max(.01, sD)); const e = ease(sT); cur = { p: from.p.clone().lerp(g.p, e), l: from.l.clone().lerp(g.l, e), fov: from.fov + (g.fov - from.fov) * e }; inset += (insetT - inset) * Math.min(1, dt * 7);
-      camera.fov = cur.fov; camera.position.set(cur.p.x + Math.sin(t * .23) * .03, cur.p.y + Math.sin(t * .31) * .02, cur.p.z); camera.lookAt(cur.l); const q = inset / 2, F = h + 2 * q; camera.aspect = w / F; if (q > .5) camera.setViewOffset(w, F, 0, q * 2, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); camera.updateMatrixWorld(); H.front.position.copy(camera.position); H.front.position.y += .5; H.front.target.position.copy(cur.l); H.front.target.updateMatrixWorld(); P.update(dt, camera); renderer.render(scene, camera); }
+      camera.fov = cur.fov; camera.position.set(cur.p.x + Math.sin(t * .23) * .03, cur.p.y + Math.sin(t * .31) * .02, cur.p.z); camera.lookAt(cur.l); topI += (topT - topI) * Math.min(1, dt * 7); const q = (inset - topI) / 2, F = h + 2 * Math.abs(q); camera.aspect = w / F; if (Math.abs(q) > .5) camera.setViewOffset(w, F, 0, Math.abs(q) + q, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); camera.updateMatrixWorld(); H.front.position.copy(camera.position); H.front.position.y += .5; H.front.target.position.copy(cur.l); H.front.target.updateMatrixWorld(); P.update(dt, camera); renderer.render(scene, camera); }
   };
   // a guest who comes in leaves again at the end of the scene; the family stays
   const enter0 = S.enter; S.enter = (id, spec, seat, k) => { const p = enter0(id, spec, seat, k); if (A[id]) A[id].guest = true; return p; };

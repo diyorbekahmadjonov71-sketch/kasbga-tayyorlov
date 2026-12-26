@@ -31,7 +31,7 @@ export function createPatrolCar(scene, C, env, { hi = true, plate = "01 A 021 FB
 
   // ---- the cabin, drawn only when one looks from inside
   const cabin = withCabin ? createCabin(C, { hi }) : { cab: new THREE.Group(), pivot: new THREE.Group(), update() {}, gauges() {}, setMap() {}, mirrors() {} }, cab = cabin.cab; cab.visible = false; g.add(cab); if (cabin.rc) g.add(cabin.rc); const hands = withCabin ? createHands(C, cabin, { hi }) : { g: new THREE.Group(), update() {} };
-  const hide = [body, doorG, cab, sh, flash, ...spr, ...heads, ...wheels.map((w) => w.p)];
+  const hide = [body, doorG, cab, sh, /* the flashing light stays: one light less would mean other programs for the whole street */ ...spr, ...heads, ...wheels.map((w) => w.p)];
   const S = { group: g, body, cab, cabin, hands, wheels, siren: false, C: c, eye: cabin.eye, screen: cabin.screen, get inside() { return !!S.eyes; }, setMap: cabin.setMap, gauges: cabin.gauges,
     /** 0 shut … 1 wide open; from outside the seats and the wheel show through the gap */
     open: 0, setDoor(u) { S.open = u; doorG.rotation.y = cabin.pivot.rotation.y = -1.12 * u; if (!S.eyes) { cab.visible = u > .01; hands.g.visible = false; } },

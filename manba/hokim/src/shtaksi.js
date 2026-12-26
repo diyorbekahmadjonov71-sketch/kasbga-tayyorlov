@@ -74,7 +74,7 @@ export function createTaxiCar(scene, C, PC, env, { hi = true, glow, soft, plate 
   // ---- the cabin, drawn only when one looks from inside
   const cabin = createCabin(PC, { hi }), cab = cabin.cab; cab.scale.copy(K); cab.visible = false; g.add(cab); if (cabin.rc) g.add(cabin.rc); const hands = createHands(PC, cabin, { hi }); hands.g.visible = false;
   // the side mirrors' glass goes onto the back of the Cobalt's own mirror housings (x .83–1.06, y 1.10–1.23, z .55)
-  cab.traverse((m) => { if (m.isMesh && m.material.map && m.material.map.isRenderTargetTexture && Math.abs(m.position.x) > .9 && !m.userData.done) { m.userData.done = 1; m.position.set(Math.sign(m.position.x) * .945 / K.x, 1.165 / K.y, .532 / K.z); m.scale.set(1.5, 1.05, 1);
+  cab.traverse((m) => { if (m.isMesh && m.userData.mirror && Math.abs(m.position.x) > .9 && !m.userData.done) { m.userData.done = 1; m.position.set(Math.sign(m.position.x) * .945 / K.x, 1.165 / K.y, .532 / K.z); m.scale.set(1.5, 1.05, 1);
     // a dark rim behind the glass hides the housing's own rough back
     const sh = new THREE.Shape(), w = .26 / (K.x * 1.5) / 2, h = .15 / (K.y * 1.05) / 2, r = .03; sh.moveTo(-w + r, -h); sh.lineTo(w - r, -h); sh.quadraticCurveTo(w, -h, w, -h + r); sh.lineTo(w, h - r); sh.quadraticCurveTo(w, h, w - r, h); sh.lineTo(-w + r, h); sh.quadraticCurveTo(-w, h, -w, h - r); sh.lineTo(-w, -h + r); sh.quadraticCurveTo(-w, -h, -w + r, -h);
     const rim = new THREE.Mesh(new THREE.ShapeGeometry(sh, 4), new THREE.MeshLambertMaterial({ color: "#191b1d", side: THREE.DoubleSide })); rim.position.z = -.007; m.add(rim); } });

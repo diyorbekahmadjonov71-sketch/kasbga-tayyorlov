@@ -1,36 +1,39 @@
 // The 3D district of Bog'iston: terrain, town, mahallas, fields, river, dynamic sites, crowds, weather.
+import { createPace, ratioSteps } from "./isit.js";
 import { THREE, Batcher, Instancer, loadModels, modelGroup, mat, rbox, box, cyl, sph, cone, textTex, stripeTex, flagTex, rng, ease } from "./kit.js";
 import { personSpec, makePerson, animPerson, addSign, setMood, setUmbrella, drawPeople, portraitOf } from "./hkodam.js";
 import { createMalibu } from "./hkmalibu.js";
 import { makeVehicle, carMix } from "./cars.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { ROADS, BRIDGES, MAHALLAS, HOUSES, KILN, MY_HOUSE, DOM, homeSite, CAR_LANE, BUS_LANE, BUS_EDGE, PLACES, GRAPH, LIGHTS, LIGHT_T, STOPS, BARRIERS, UTURNS, MAIN, onRoad, mahallaAt, route, driveRoute, stopNodes, nodesAlong, nearestNode, lightState, siteFor, parkFor, crossesBarrier, nearestRoad, laneOff } from "./map.js";
 
 const PS = .17; // person scale (slightly exaggerated so people read at district zoom)
 
+// ss: [x, z, angle]: where the speakers of a scene stand and the side the camera looks from (measured with rays: nobody stands on the road or in a wall, no wall in front of the camera)
 export const LOCS = {
-  tuman:      { p: [0, 0, 0],      d: 34, h: .78, a: .55, name: "Bog'iston tumani" },
-  hokimiyat:  { p: [0, .4, -3.2],  d: 6.2, h: .42, a: .18, name: "Tuman hokimligi", st: [.3, -2.3] },
-  qabul:      { p: [.35, .28, -2.2], d: 2.7, h: .26, a: .42, name: "Qabul kuni" },
-  maktab:     { p: [-3.5, .4, 3.6], d: 7, h: .5, a: .5, name: "14-maktab" },
-  bogcha:     { p: [9.5, .3, 4.4], d: 6.5, h: .5, a: .4, name: "Bog'cha uchun yer" },
-  park:       { p: [10.5, .3, -5.6], d: 8, h: .55, a: .3, name: "Istiqlol bog'i" },
-  bozor:      { p: [-3.8, .3, -6.2], d: 6.5, h: .5, a: -.3, name: "Markaziy bozor" },
-  poliklinika:{ p: [3.2, .4, 2.6], d: 5.5, h: .45, a: .5, name: "Tuman poliklinikasi" },
-  navbahor:   { p: [-13, .2, 6.3], d: 9, h: .55, a: .2, name: "Navbahor mahallasi", st: [-12.6, 4.2] },
-  shorkol:    { p: [15, .2, 6.4], d: 9, h: .55, a: .45, name: "Sho'rko'l mahallasi", st: [15.6, 6.4] },
-  oqsoy:      { p: [18.5, .2, -6.5], d: 9, h: .5, a: .8, name: "Oqsoy mahallasi va daryo bo'yi", st: [17.6, -6.2] },
+  tuman:      { p: [0, 0, 0],      d: 34, h: .78, a: .55, name: "Bog'iston tumani", ss: [0.86, 2.79, 0.55] },
+  hokimiyat:  { p: [0, .4, -3.2],  d: 6.2, h: .42, a: .18, name: "Tuman hokimligi", st: [.3, -2.3], ss: [-0.9, -1.3, -0.17] },
+  qabul:      { p: [.35, .28, -2.2], d: 2.7, h: .26, a: .42, name: "Qabul kuni", ss: [-0.84, -1.23, -0.1] },
+  maktab:     { p: [-3.5, .4, 3.6], d: 7, h: .5, a: .5, name: "14-maktab", ss: [-2.24, 5.9, -0.02] },
+  bogcha:     { p: [9.5, .3, 4.4], d: 6.5, h: .5, a: .4, name: "Bog'cha uchun yer", ss: [10.87, 5.29, 0.57] },
+  park:       { p: [10.5, .3, -5.6], d: 8, h: .55, a: .3, name: "Istiqlol bog'i", ss: [10.93, -2.73, 0.13] },
+  bozor:      { p: [-3.8, .3, -6.2], d: 6.5, h: .5, a: -.3, name: "Markaziy bozor", ss: [-4.34, -4.02, -0.47] },
+  poliklinika:{ p: [3.2, .4, 2.6], d: 5.5, h: .45, a: .5, name: "Tuman poliklinikasi", ss: [4.67, 4.16, 1.37] },
+  navbahor:   { p: [-13, .2, 6.3], d: 9, h: .55, a: .2, name: "Navbahor mahallasi", st: [-12.6, 4.2], ss: [-12.6, 3.6, 0.03] },
+  shorkol:    { p: [15, .2, 6.4], d: 9, h: .55, a: .45, name: "Sho'rko'l mahallasi", st: [15.6, 6.4], ss: [16, 7.4, 0.45] },
+  oqsoy:      { p: [18.5, .2, -6.5], d: 9, h: .5, a: .8, name: "Oqsoy mahallasi va daryo bo'yi", st: [17.6, -6.2], ss: [17.8, -7, 0.8] },
   dala:       { p: [-6, .1, -19], d: 14, h: .6, a: .2, name: "Fermer dalalari va kanal", st: [-6, -16.4] },
-  zavod:      { p: [-27.5, .3, 30.6], d: 8, h: .5, a: .1, name: "G'isht zavodi", st: [-27.5, 28.2] },
-  sanoat:     { p: [-12, .3, -7], d: 8, h: .5, a: -.2, name: "Sanoat zonasi", st: [-12.6, -4] },
-  uy:         { p: [-10.5, .2, 9.85], d: 3.6, h: .32, a: Math.PI + .3, name: "Uyingiz", st: [-10.5, 8.4] },
-  yol:        { p: [12, .1, 0], d: 9, h: .5, a: .6, name: "Sharqiy yo'l", st: [14.5, 0] },
-  yangi_bozor:{ p: [-16, .3, -2.3], d: 7, h: .45, a: .35, name: "Yangi dehqon bozori", st: [-16.4, -1.2] },
+  zavod:      { p: [-27.5, .3, 30.6], d: 8, h: .5, a: .1, name: "G'isht zavodi", st: [-27.5, 28.2], ss: [-27.5, 27.4, 0.1] },
+  sanoat:     { p: [-12, .3, -7], d: 8, h: .5, a: -.2, name: "Sanoat zonasi", st: [-12.6, -4], ss: [-12.6, -3.4, -0.03] },
+  uy:         { p: [-10.5, .2, 9.85], d: 3.6, h: .32, a: Math.PI + .3, name: "Uyingiz", st: [-10.5, 8.4], ss: [3.3, 13.2, 3.09] },
+  yol:        { p: [12, .1, 0], d: 9, h: .5, a: .6, name: "Sharqiy yo'l", st: [14.5, 0], ss: [12.9, -1.4, 0.43] },
+  yangi_bozor:{ p: [-16, .3, -2.3], d: 7, h: .45, a: .35, name: "Yangi dehqon bozori", st: [-16.4, -1.2], ss: [-16.4, -1.2, 0.18] },
   shifoxona:  { p: [-17, .4, -10.8], d: 7, h: .45, a: -1.25, name: "Tuman ko'p tarmoqli shifoxonasi", st: [-18.7, -10.4] },
-  archa:      { p: [-.8, .7, -2.6], d: 5.6, h: .38, a: .3, name: "Bosh archa, hokimlik maydoni", st: [-.2, -1.85] },
+  archa:      { p: [-.8, .7, -2.6], d: 5.6, h: .38, a: .3, name: "Bosh archa, hokimlik maydoni", st: [-.2, -1.85], ss: [-1.2, -1.45, 0.13] },
   lunapark:   { p: [4.6, .5, -17.6], d: 8.5, h: .45, a: -1.25, name: "Lunapark", st: [1.9, -17.2] },
   oybarchin:  { p: [-3.6, .4, -15.85], d: 6.5, h: .4, a: 1.3, name: "«Oybarchin» muz saroyi", st: [-1.7, -15.4] },
-  minora:     { p: [10.4, 4.2, -10.9], d: 15, h: .22, a: .55, name: "Bog'iston teleminorasi" }
+  minora:     { p: [10.4, 4.2, -10.9], d: 15, h: .22, a: .55, name: "Bog'iston teleminorasi", ss: [12.46, -8.71, 0.9] }
 };
 
 export async function createWorld(canvas, opts = {}){
@@ -55,6 +58,9 @@ export async function createWorld(canvas, opts = {}){
   scene.add(sun); scene.add(sun.target);
 
   const world = new THREE.Group(); scene.add(world);
+  // small pictures that share a material (words on the road, stop and street signs) are joined into one mesh each
+  const flats = new Map(), addFlat = m => { m.updateMatrix(); const g = m.geometry.clone(); g.applyMatrix4(m.matrix); m.geometry.dispose(); if(!flats.has(m.material)) flats.set(m.material, { l: [], ro: m.renderOrder }); flats.get(m.material).l.push(g); };
+  const joinFlats = () => { for(const [mt, o] of flats){ const k = new THREE.Mesh(mergeGeometries(o.l, false), mt); k.renderOrder = o.ro; world.add(k); o.l.forEach(g => g.dispose()); } flats.clear(); };
   const dyn = new THREE.Group(); scene.add(dyn);
   const R = rng(42);
 
@@ -152,7 +158,7 @@ export async function createWorld(canvas, opts = {}){
         // the word reads along the bus's direction on this side
         for(let d = 1.2; d < L - .6; d += 5.5){
           const x = b.x0 + b.ux * d + nx * BUS_LANE * sd, z = b.z0 + b.uz * d + nz * BUS_LANE * sd;
-          const m = new THREE.Mesh(new THREE.PlaneGeometry(.38, .28), busMat); m.rotation.x = -Math.PI / 2; m.rotation.z = Math.atan2(-b.ux * sd, -b.uz * sd); m.position.set(x, .042, z); m.renderOrder = 2; world.add(m);
+          const m = new THREE.Mesh(new THREE.PlaneGeometry(.38, .28), busMat); m.rotation.x = -Math.PI / 2; m.rotation.z = Math.atan2(-b.ux * sd, -b.uz * sd); m.position.set(x, .042, z); m.renderOrder = 2; addFlat(m);
         }
       }
     }
@@ -167,7 +173,7 @@ export async function createWorld(canvas, opts = {}){
     }
     const ut = textTex(["↶", "QAYRILISH"], { w: 128, h: 128, fg: "#ffffff", bg: "#1f5fa8" });
     const utMat = new THREE.MeshStandardMaterial({ map: ut, roughness: .6, side: THREE.DoubleSide });
-    for(const u of UTURNS){ st.add(cyl(.012, .012, .5, 5), mat("#9aa3ad"), u.x, .25, u.z); const m = new THREE.Mesh(new THREE.PlaneGeometry(.22, .22), utMat); m.position.set(u.x, .55, u.z); m.rotation.y = u.road === "av" || u.road === "n1" || u.road === "s1" ? Math.PI / 2 : 0; world.add(m); }
+    for(const u of UTURNS){ st.add(cyl(.012, .012, .5, 5), mat("#9aa3ad"), u.x, .25, u.z); const m = new THREE.Mesh(new THREE.PlaneGeometry(.22, .22), utMat); m.position.set(u.x, .55, u.z); m.rotation.y = u.road === "av" || u.road === "n1" || u.road === "s1" ? Math.PI / 2 : 0; addFlat(m); }
     // stop lines and zebra crossings at the lights
     const white = mat("#f4f4f0");
     for(const Lt of LIGHTS) for(const [hx, hz] of [[-1, 0], [1, 0], [0, -1], [0, 1]]){
@@ -512,7 +518,7 @@ export async function createWorld(canvas, opts = {}){
       for(const side of [1, -1]){
         const o = hw + .34, px = x + rx * o * side, pz = z + rz * o * side;
         for(const k of [-.2, .2]) st.add(cyl(.016, .016, .5, 6), post, px + rx * k, .25, pz + rz * k);
-        const b = new THREE.Mesh(new THREE.PlaneGeometry(.5, .15), sm); b.position.set(px, .55, pz); b.rotation.y = ry; world.add(b);
+        const b = new THREE.Mesh(new THREE.PlaneGeometry(.5, .15), sm); b.position.set(px, .55, pz); b.rotation.y = ry; addFlat(b);
         st.add(box(.52, .17, .02), brd, px - Math.sin(ry) * .012, .55, pz - Math.cos(ry) * .012, ry);
       }
     };
@@ -780,8 +786,7 @@ export async function createWorld(canvas, opts = {}){
     clearCrowd(id);
     const L = LOCS[locKey] || LOCS.hokimiyat; const g = new THREE.Group(); dyn.add(g);
     const base = new THREE.Vector3(...L.p); base.y = 0;
-    const camDir = new THREE.Vector3(Math.sin(L.a), 0, Math.cos(L.a));
-    const center = L.st ? new THREE.Vector3(L.st[0] - camDir.x * .7, 0, L.st[1] - camDir.z * .7) : base.clone().addScaledVector(camDir, Math.min(2.0, L.d * .26));
+    const { dir: camDir, center } = spot(L); center.addScaledVector(camDir, -.75);
     const rr = rng(id.length * 31 + n);
     const people = [];
     for(let i = 0; i < n; i++){
@@ -789,7 +794,7 @@ export async function createWorld(canvas, opts = {}){
       p.scale.setScalar(PS);
       const a = rr() * Math.PI * 2, r = Math.sqrt(rr()) * spread * .5;
       p.position.set(center.x + Math.cos(a) * r, 0, center.z + Math.sin(a) * r);
-      p.lookAt(base.x, 0, base.z); p.rotation.x = 0; p.rotation.z = 0;
+      p.rotation.set(0, Math.atan2(base.x - p.position.x, base.z - p.position.z), 0);
       p.userData.baseRy = p.rotation.y; p.userData.baseY = 0;
       p.userData.anim = mood === "angry" ? "angry" : mood === "happy" ? "happy" : "idle";
       if(sign && i % 3 === 0) addSign(p, sign, mood === "happy" ? "#1b7f4c" : "#c0392b");
@@ -932,9 +937,9 @@ export async function createWorld(canvas, opts = {}){
       p = P(0, .2); st.add(box(.7, .025, .1), bench, p[0], .085, p[1], b.ry); for(const u of [-.3, .3]){ const q = P(u, .2); st.add(box(.03, .085, .08), frame, q[0], .042, q[1], b.ry); }
       p = P(.3, .26); st.add(box(.16, .2, .015), board, p[0], .3, p[1], b.ry);
       p = P(.62, .02); st.add(cyl(.012, .012, .62, 5), frame, p[0], .31, p[1]);
-      const sg = new THREE.Mesh(new THREE.PlaneGeometry(.13, .13), signM); sg.position.set(p[0], .58, p[1]); sg.rotation.y = b.ry + Math.PI / 2; world.add(sg);
+      const sg = new THREE.Mesh(new THREE.PlaneGeometry(.13, .13), signM); sg.position.set(p[0], .58, p[1]); sg.rotation.y = b.ry + Math.PI / 2; addFlat(sg);
       p = P(-.58, .06); st.add(cyl(.04, .035, .1, 8), bin, p[0], .05, p[1]);
-      const nm = new THREE.Mesh(new THREE.PlaneGeometry(.6, .075), nameM); p = P(0, -.04); nm.position.set(p[0], .56, p[1]); nm.rotation.y = b.ry; world.add(nm);
+      const nm = new THREE.Mesh(new THREE.PlaneGeometry(.6, .075), nameM); p = P(0, -.04); nm.position.set(p[0], .56, p[1]); nm.rotation.y = b.ry; addFlat(nm);
     }
   }
   st.build(world); // light poles and bus shelters come after the first build
@@ -1041,7 +1046,7 @@ export async function createWorld(canvas, opts = {}){
   const TOD = {
     day: { sky: "#a9d6ea", sun: 2.4, sunC: "#fff4e0", hemi: 1.25, win: 0, exp: 1.05 },
     eve: { sky: "#f0b386", sun: 1.5, sunC: "#ffb37a", hemi: .9, win: .9, exp: 1.0 },
-    night: { sky: "#1a2540", sun: .35, sunC: "#9fb4ff", hemi: .35, win: 1.6, exp: 1.15 }
+    night: { sky: "#1a2540", sun: .72, sunC: "#aebfff", hemi: .72, win: 1.6, exp: 1.15 }
   };
   let tod = "day"; const blackout = {};
   function setTime(k){ tod = TOD[k] ? k : "day"; applyLight(); }
@@ -1087,30 +1092,34 @@ export async function createWorld(canvas, opts = {}){
 
   // ---------- field stage: speakers standing at a location ----------
   const stageG = new THREE.Group(); dyn.add(stageG); const actors = {}; let stageAt = null;
+  const spot = L => { const a = L.ss ? L.ss[2] : L.a, dir = new THREE.Vector3(Math.sin(a), 0, Math.cos(a)); return { dir, center: L.ss ? new THREE.Vector3(L.ss[0], 0, L.ss[1]) : L.st ? new THREE.Vector3(L.st[0], 0, L.st[1]) : new THREE.Vector3(L.p[0], 0, L.p[2]).addScaledVector(dir, Math.min(2.0, L.d * .26) + .8) }; };
   function stage(key, close = true){
     const L = LOCS[key] || LOCS.hokimiyat;
     const base = new THREE.Vector3(...L.p); base.y = 0;
-    const dir = new THREE.Vector3(Math.sin(L.a), 0, Math.cos(L.a));
-    const center = L.st ? new THREE.Vector3(L.st[0], 0, L.st[1]) : base.clone().addScaledVector(dir, Math.min(2.0, L.d * .26) + .8);
+    const { dir, center } = spot(L);
     const side = new THREE.Vector3(dir.z, 0, -dir.x);
     stageAt = { key, center, dir, side }; layout();
     if(close){
-      const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
-      const tgt = center.clone(); tgt.y = .26;
-      const D = aspect < 1 ? 2.6 : 1.75, h = .3;
-      const pos = tgt.clone().addScaledVector(dir, Math.cos(h) * D); pos.y += Math.sin(h) * D;
-      fly = { t0: performance.now(), dur: 1300, fromT: controls.target.clone(), fromP: camera.position.clone(), toT: tgt, toP: pos };
+      stageAt.close = true; stageAt.n = 0; frameStage(1300);
       tag.textContent = L.name; tagPos = new THREE.Vector3(base.x, (L.p[1] || 0) + 1.0, base.z); tag.hidden = false;
     }
   }
+  // everybody who speaks is in the picture; the fewer they are, the nearer the camera comes
+  function frameStage(dur){
+    const { center, dir } = stageAt, n = Math.max(2, stageAt.n || Object.keys(actors).length), asp = canvas.clientWidth / Math.max(1, canvas.clientHeight);
+    const wide = (n - 1) / 2 * (asp < 1 ? .3 : .34) + .23, D = Math.min(asp < 1 ? 4.2 : 1.9, Math.max(asp < 1 ? 2.3 : 1.5, wide / (Math.tan(camera.fov * Math.PI / 360) * asp))), h = .3;
+    if(stageAt.D && Math.abs(stageAt.D - D) < .06) return; stageAt.D = D;
+    const tgt = center.clone(); tgt.y = .26; const pos = tgt.clone().addScaledVector(dir, Math.cos(h) * D); pos.y += Math.sin(h) * D;
+    fly = { t0: performance.now(), dur, fromT: controls.target.clone(), fromP: camera.position.clone(), toT: tgt, toP: pos };
+  }
   function layout(){
-    if(!stageAt) return; const ids = Object.keys(actors); const n = ids.length;
+    if(!stageAt) return; const ids = Object.keys(actors); const n = ids.length, gap = camera.aspect < 1 ? .3 : .34;
     ids.forEach((id, i) => {
-      const p = actors[id]; const off = (i - (n - 1) / 2) * .34;
+      const p = actors[id]; const off = (i - (n - 1) / 2) * gap;
       p.position.copy(stageAt.center).addScaledVector(stageAt.side, off); p.position.y = 0;
-      const look = p.position.clone().addScaledVector(stageAt.dir, 3); p.lookAt(look.x, 0, look.z); p.rotation.x = 0; p.rotation.z = 0;
-      p.rotation.y -= off * 1.1;
+      p.rotation.set(0, Math.atan2(stageAt.dir.x, stageAt.dir.z) - off * 1.1, 0);
     });
+    if(stageAt.close && n && n !== stageAt.n){ stageAt.n = n; frameStage(1000); }
   }
   function stageActor(id, spec, mood = "calm"){
     let p = actors[id];
@@ -1134,9 +1143,10 @@ export async function createWorld(canvas, opts = {}){
   const CAR_S = .55, VMAX = 2.3;
   const WK = { on: false, me: null, fol: null, car: null, ring: null, inCar: true, lock: false, ctl: { steer: 0, gas: 0, brake: 0 }, v: 0, camHead: 0, sites: {}, target: null, gpsPts: null, gpsLen: 0, gpsT: 0, cb: {},
     zone: undefined, zoneT: 0, nearT: 0, auto: false, revT: 0, prevGas: false, seq: null, jam: null, bus: null, zoom: 1, inBox: new Set(), avoid: null, bump: 0, stuck: 0 };
+  let myCar = null;
   function makeCar(){
-    // the hokim's black service sedan (hkmalibu.js, in metres): as long as a traffic Malibu (.6); the walk scales the car by CAR_S
-    const g0 = new THREE.Group(), m0 = createMalibu(renderer); m0.scale.setScalar(.6 / 4.92 / CAR_S); g0.add(m0); return g0;
+    // the hokim's black service sedan (hkmalibu.js, in metres): as long as a traffic Malibu (.6); the walk scales the car by CAR_S. It is built once
+    if(!myCar){ const g0 = new THREE.Group(), m0 = createMalibu(renderer); m0.scale.setScalar(.6 / 4.92 / CAR_S); g0.add(m0); myCar = g0; } myCar.visible = true; return myCar;
   }
   function makeCarOld(){
     const g = new THREE.Group(); const b = new Batcher();
@@ -1176,8 +1186,10 @@ export async function createWorld(canvas, opts = {}){
     const s0 = o.start; WK.car.position.set(s0.x, 0, s0.z); WK.car.rotation.y = s0.ry; WK.camHead = s0.ry;
     WK.inCar = true; WK.me.visible = false; if(WK.fol) WK.fol.visible = false; WK.me.position.copy(WK.car.position);
     for(const h of o.sites || []) addSite(h);
-    const [fx, fz] = fwd(s0.ry); camera.position.set(s0.x - fx * 1.6, 1.0, s0.z - fz * 1.6); controls.target.set(s0.x + fx, .1, s0.z + fz);
+    snapCam();
   }
+  /** the camera straight behind the car, without a flight across the district */
+  function snapCam(){ const c = WK.car, ry = c.rotation.y, [fx, fz] = fwd(ry), x = c.position.x, z = c.position.z; WK.camHead = ry; camera.position.set(x - fx * 1.6, 1.0, z - fz * 1.6); controls.target.set(x + fx, .1, z + fz); }
   function addSite(h){
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: markerTex(h.color || "#e0483e", h.icon || "!"), depthTest: false, transparent: true }));
     sp.scale.setScalar(.36); sp.position.set(h.x, .95, h.z); sp.renderOrder = 10; sp.userData = { id: h.id, x: h.x, z: h.z, base: .95 };
@@ -1243,7 +1255,12 @@ export async function createWorld(canvas, opts = {}){
   }
   function chauffeur(dt, t){
     const car = WK.car; if(!WK.ap || WK.ap.id !== WK.target) makeAutoPath(); const ap = WK.ap;
-    if(!ap){ WK.v = 0; return; } // parked, waiting for the next place: the clock does not run
+    if(!ap){ WK.v = 0; // parked, waiting for the next place: the clock does not run
+      if(!WK.target || WK.sites[WK.target].done){ WK.noWay = 0; return; }
+      // a place was chosen but no road leads there from here: the jam is let go, and in the worst case he is taken to the place, so that the day never stops
+      WK.noWay = (WK.noWay || 0) + dt; if(WK.noWay > 1.5 && (WK.jam || WK.avoid)){ clearJam(); WK.avoid = null; WK.noWay = 0; } else if(WK.noWay > 3){ WK.noWay = 0; const id = WK.target; carTo(id); snapCam(); arrive(WK.sites[id]); }
+      return; }
+    WK.noWay = 0;
     const [x0, z0] = pathAt(ap, ap.s), [x1, z1] = pathAt(ap, ap.s + .3), [xa, za] = pathAt(ap, ap.s + .6), [xb, zb] = pathAt(ap, ap.s + 1.3);
     const hd = Math.atan2(x1 - x0, z1 - z0); let tr = Math.atan2(xb - xa, zb - za) - hd; tr = Math.abs(Math.atan2(Math.sin(tr), Math.cos(tr)));
     const remain = ap.L - ap.s; let want = Math.min(2.0 - Math.min(1.4, tr * 1.5), .3 + remain * .9) * (weather.kind === "snow" ? .72 : weather.kind === "rain" || weather.kind === "fog" ? .85 : 1);
@@ -1459,7 +1476,22 @@ export async function createWorld(canvas, opts = {}){
     return true;
   }
   function clearJam(){ if(WK.jam){ WK.jam.cars.forEach(g => dyn.remove(g)); WK.jam = null; WK.avoid = null; } }
-  function detour(){ if(WK.jam){ WK.avoid = WK.jam.nodes; WK.jam.hit = true; computeGps(); } WK.ap = null; WK.lock = false; }
+  // another way round the jam: from where he stands if the road allows it; if not (the barrier in the middle of the avenue), from the last side street behind him
+  function wayRound(){
+    const s0 = WK.sites[WK.target], car = WK.car; if(!s0 || !WK.jam) return null; const av = WK.jam.nodes, here = { x: car.position.x, z: car.position.z, ry: car.rotation.y };
+    const direct = driveRoute(here, s0.park, av); if(direct) return { len: direct.len, pose: null, back: 0 };
+    const [fx, fz] = fwd(here.ry); let best = null;
+    GRAPH.forEach((n, u) => {
+      if(av.has(u)) return; const ox = n.x - here.x, oz = n.z - here.z, al = ox * fx + oz * fz, lat = Math.abs(-ox * fz + oz * fx); if(al > -.3 || al < -11 || lat > .9) return;
+      for(const v of n.adj){ if(av.has(v)) continue; const m = GRAPH[v], dx = m.x - n.x, dz = m.z - n.z, L = Math.hypot(dx, dz); if(L < .8) continue; const ux = dx / L, uz = dz / L; if(Math.abs(ux * fx + uz * fz) > .5) continue;
+        const off = m.main && n.main ? CAR_LANE : .19, d = Math.min(1.5, L * .6), pose = { x: n.x + ux * d - uz * off, z: n.z + uz * d + ux * off, ry: Math.atan2(ux, uz) }, r = driveRoute(pose, s0.park, av); if(!r) continue;
+        const c = r.len - al * 1.2; if(!best || c < best.c) best = { c, len: r.len, pose, back: -al }; }
+    });
+    return best;
+  }
+  /** false: there is no other way (the answer is then not offered) */
+  const canDetour = () => wayRound();
+  function detour(){ const w = wayRound(); if(WK.jam){ WK.avoid = WK.jam.nodes; WK.jam.hit = true; } if(w && w.pose){ for(const o of traffic) if(Math.hypot(o.g.position.x - w.pose.x, o.g.position.z - w.pose.z) < 1.3) place(o, true); WK.car.position.set(w.pose.x, 0, w.pose.z); WK.car.rotation.y = w.pose.ry; snapCam(); } else if(!w) clearJam(); WK.v = 0; computeGps(); WK.ap = null; WK.lock = false; return w; }
   // ride the bus on its own lane past the jam, all the way to the place; the bus stops next to it
   const LANE_NODES = new Set(GRAPH.map((n, i) => n.main ? -1 : i).filter(i => i >= 0));
   function takeBus(id){
@@ -1504,6 +1536,12 @@ export async function createWorld(canvas, opts = {}){
     return { len, walk: pl(toStop) + pl(fromStop), wait: 6, done: runSeq(steps) };
   }
   const busGone = [];
+  // the ride never hangs: a bus that has stood for long (no red light lasts so) or has lost its stop is put on its lane shortly before the stop
+  function toStop(c){
+    const b = c.goal, N = stopNodes(b), L = c.line, dx = Math.sin(b.bry), dz = Math.cos(b.bry), x = b.bx - dx * .9, z = b.bz - dz * .9; let i = -1; for(let k = 1; k < L.length; k++) if(L[k] === N.ahead && L[k - 1] === N.behind) i = k;
+    c.from = N.behind; c.next = N.ahead; c.route = i >= 0 ? L.slice(i + 1) : []; c.off = c.offT = BUS_LANE; c.overT = 0; c.still = c.wait = c.v = 0; c.claim = undefined; c.halt = null; planSeg(c);
+    for(const o of traffic) if(o !== c && Math.hypot(o.g.position.x - x, o.g.position.z - z) < 1.7) place(o, true); c.g.position.set(x, 0, z); c.g.rotation.y = b.bry; if(WK.busC === c) snapCam();
+  }
   function dropBus(c){ if(!c) return; dyn.remove(c.g); let i = traffic.indexOf(c); if(i >= 0) traffic.splice(i, 1); i = busGone.indexOf(c); if(i >= 0) busGone.splice(i, 1); if(WK.busC === c) WK.bus = WK.busC = null; }
   // main-road nodes that lead to node n (the bus goes on to node "to"), about len long, straight where possible
   function trailTo(n, to, len){
@@ -1642,6 +1680,12 @@ export async function createWorld(canvas, opts = {}){
   const DIM = { bus: [1.0, .3], damas: [.42, .22], truck: [.56, .25], sedan: [.5, .23], me: [.56, .28] };
   // is point (x, z) inside the body of a vehicle at q with heading ry (box L x W grown by m)?
   const inBody = (x, z, q, ry, L, Wd, m) => { const fx = Math.sin(ry), fz = Math.cos(ry), ox = x - q.x, oz = z - q.z; return Math.abs(ox * fx + oz * fz) < L / 2 + m && Math.abs(-ox * fz + oz * fx) < Wd / 2 + m; };
+  // the vehicle that c would newly run into when standing at (x, z) with heading r (boxes on the ground)
+  const boxAt = (x, z, r, L, Wd) => { const fx = Math.sin(r), fz = Math.cos(r); return { x, z, fx, fz, l: L / 2, w: Wd / 2 }; };
+  const boxes = (a, b) => { const dx = b.x - a.x, dz = b.z - a.z; for(const [p, q] of [[a, b], [b, a]]) for(const [ux, uz, e] of [[p.fx, p.fz, p.l], [-p.fz, p.fx, p.w]]){ const f = Math.abs(q.fx * ux + q.fz * uz) * q.l + Math.abs(-q.fz * ux + q.fx * uz) * q.w; if(Math.abs(dx * ux + dz * uz) >= e + f) return false; } return true; };
+  const into = (c, x, z, r) => { const [L, Wd] = c.g.userData.dim || DIM.bus, A = boxAt(x, z, r, L, Wd), p = c.g.position; let now = null; for(const o of traffic){ if(o === c) continue; const q = o.g.position; if(Math.abs(q.x - x) > 1.2 || Math.abs(q.z - z) > 1.2) continue; const [oL, oW] = o.g.userData.dim || DIM.sedan, B = boxAt(q.x, q.z, o.g.rotation.y, oL, oW); if(!boxes(A, B)) continue; if(!now) now = boxAt(p.x, p.z, c.g.rotation.y, L, Wd); if(!boxes(now, B)) return o; } return null; };
+  // does this bus go straight on through junction J?
+  const onward = (c, J) => { const L = [c.from, c.next, c.nn, ...(c.route || [])], i = L.indexOf(J); if(i < 1 || i > L.length - 2) return false; const A = GRAPH[L[i - 1]], B = GRAPH[J], C = GRAPH[L[i + 1]], ax = B.x - A.x, az = B.z - A.z, bx = C.x - B.x, bz = C.z - B.z; return (ax * bx + az * bz) / ((Math.hypot(ax, az) || 1) * (Math.hypot(bx, bz) || 1)) > .95; };
   function trafficStep(dt, t){
     const me = WK.on && WK.car ? WK.car : null;
     for(const c of traffic){
@@ -1657,6 +1701,7 @@ export async function createWorld(canvas, opts = {}){
         if(c.dwell > 0){ c.dwell -= dt; want = 0; }
         else if(c.goal){ // the hokim's bus: only the stop where he gets on or off
           const b = c.goal, ox = b.bx - px, oz = b.bz - pz, al = ox * c.dx + oz * c.dz, lat = Math.abs(ox * rx + oz * rz);
+          if(lat < .9 && al < -.3 && al > -1.6 && Math.sin(b.bry) * c.dx + Math.cos(b.bry) * c.dz > .7){ toStop(c); continue; } // it went by in the other lane
           if(lat < .3 && Math.sin(b.bry) * c.dx + Math.cos(b.bry) * c.dz > .7 && al > -.3){ if(al < .06){ c.dwell = 2.6; c.lastStop = STOPS.indexOf(b); c.goal = null; c.at = b; want = 0; c.v = 0; busAtStop(c, b); } else if(al < 1.6) want = Math.min(want, .25 + al); }
         }
         else if(c.off > BUS_LANE - .05 && !c.ride) for(let si = 0; si < STOPS.length; si++){
@@ -1679,7 +1724,7 @@ export async function createWorld(canvas, opts = {}){
       if(c.claim !== undefined && c.claim !== Jn){ const J = GRAPH[c.claim]; if(Math.hypot(J.x - px, J.z - pz) > MAIN + .7) c.claim = undefined; }
       if(want > 0 && JB && c.claim !== Jn && toJ < MAIN + Math.max(1.35, .8 + brake)){
         for(const o of traffic){ if(o === c) continue; const q = o.g.position; if(o.claim !== Jn && Math.hypot(q.x - JB.x, q.z - JB.z) > MAIN + .5) continue;
-          const par = Math.abs(o.dx * c.dz - o.dz * c.dx) < .4 && o.dx * c.dx + o.dz * c.dz > -.2; if(!par || o.turn || c.turn || o.kind === "bus" || c.kind === "bus"){ want = 0; break; } }
+          const par = Math.abs(o.dx * c.dz - o.dz * c.dx) < .4 && o.dx * c.dx + o.dz * c.dz > -.2; if(c.past && par && !o.turn && o.kind !== "bus" && (o.next === Jn || o.from === Jn) && onward(c, Jn)) continue; /* both straight on, side by side: they do not meet (the queue before a jam would hold the junction for ever) */ if(!par || o.turn || c.turn || o.kind === "bus" || c.kind === "bus"){ want = 0; break; } }
         if(want > 0 && me && Math.hypot(me.position.x - JB.x, me.position.z - JB.z) < MAIN + .5){ const mx = Math.sin(me.rotation.y), mz = Math.cos(me.rotation.y); if(Math.abs(mx * c.dz - mz * c.dx) > .4) want = 0; }
         if(want > 0) c.claim = Jn;
       }
@@ -1699,6 +1744,7 @@ export async function createWorld(canvas, opts = {}){
       // stuck for long (a real knot): the car leaves the road and comes back far away, never through others
       c.wait = want === 0 && c.v < .05 && !red && !(c.hold > 0) && !(c.dwell > 0) ? (c.wait || 0) + dt : 0;
       if(c.ride && c.wait > 6){ c.wait = 0; if(!c.blk && WK.jam) c.past = true; if(c.blk && !c.blk.ride) place(c.blk, true); else for(const o of traffic) if(!o.ride && Math.hypot(o.g.position.x - px, o.g.position.z - pz) < 2.6) place(o, true); continue; }
+      if(c.ride && c.goal){ c.still = c.v < .05 && !(c.dwell > 0) ? (c.still || 0) + dt : 0; if(c.still > 40 || (!c.route.length && c.nn !== undefined && Math.hypot(c.goal.bx - px, c.goal.bz - pz) > 14)){ toStop(c); continue; } }
       if(c.wait > 14){ place(c, true); RESPAWN.n++; continue; }
       c.v += Math.sign(want - c.v) * Math.min(Math.abs(want - c.v), 2.6 * dt);
       const step = c.v * dt;
@@ -1706,6 +1752,9 @@ export async function createWorld(canvas, opts = {}){
       // waypoints past the next node: one on a straight road, two at a corner
       const W = c.dead || !c.turn ? [[B.x + rx * c.off, B.z + rz * c.off]] : corner(GRAPH[c.from], B, c.uturn ? GRAPH[c.from] : GRAPH[c.nn], c.off, c.off);
       const T = W[Math.min(c.wi, W.length - 1)], ex = T[0] - px, ez = T[1] - pz, d = Math.hypot(ex, ez);
+      // a long bus swings its sides out in a turn: it waits rather than go through somebody standing there
+      if(c.kind === "bus" && step > 0 && d > .001){ const k = Math.min(d, step + .03) / d; let dr = Math.atan2(ex, ez) - g.rotation.y; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); const o = into(c, px + ex * k, pz + ez * k, g.rotation.y + dr * Math.min(1, dt * 9 + .05));
+        if(o){ c.v = 0; c.blk = o; c.side = (c.side || 0) + dt; if(c.ride ? c.side > 5 && !o.ride : c.side > 14){ c.side = 0; place(c.ride ? o : c, true); } continue; } c.side = 0; }
       if(d <= step + .02){
         g.position.x = T[0]; g.position.z = T[1];
         if(++c.wi >= W.length){ if(c.dead){ place(c, true); continue; } c.from = c.next; c.next = c.nn; planSeg(c); }
@@ -1724,6 +1773,8 @@ export async function createWorld(canvas, opts = {}){
   });
   canvas.addEventListener("wheel", e => { if(!WK.on) return; WK.zoom = Math.max(.6, Math.min(2.4, WK.zoom * (e.deltaY > 0 ? 1.1 : .9))); }, { passive: true });
 
+  joinFlats(); makeCar().visible = false; dyn.add(myCar); // his car waits here, so that its programs are ready before the first drive
+
   // ---------- main loop ----------
   const clock = new THREE.Clock(); let running = true; let t = 0;
   const tmpV = new THREE.Vector3();
@@ -1740,10 +1791,12 @@ export async function createWorld(canvas, opts = {}){
   }
   const ro = new ResizeObserver(resize); ro.observe(canvas);
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // on a slow device the picture gets lighter step by step: fewer pixels first, then a smaller shadow map
+  const lighter = ratioSteps(renderer, () => resize(), { min: .8, more: [() => { const s = sun.shadow, m = s.mapSize.x, set = n => { s.mapSize.set(n, n); if(s.map){ s.map.dispose(); s.map = null; } }; set(1024); return () => set(m); }] }), pace = createPace(lighter.down, lighter.up);
   function frame(){
     if(!running) return;
     requestAnimationFrame(frame);
-    const dt = Math.min(clock.getDelta(), WK.on ? .08 : .05); t += dt;
+    const raw = clock.getDelta(), dt = Math.min(raw, WK.on ? .08 : .05); t += dt; if(!opts.keep) pace(raw);
     if(fly){
       const k = Math.min(1, (performance.now() - fly.t0) / (reduce ? 1 : fly.dur)), e = ease(k);
       controls.target.lerpVectors(fly.fromT, fly.toT, e); camera.position.lerpVectors(fly.fromP, fly.toP, e);
@@ -1832,7 +1885,7 @@ export async function createWorld(canvas, opts = {}){
     portrait, resize, locs: LOCS,
     setInset: px => { inset = px; },
     // the hokim's home in the town (flat in the block, or the house in Navbahor) for scenes at home
-    setHome: k => { const h = homeSite(k === "hovli" ? "hovli" : "kv"); LOCS.uy.p = k === "hovli" ? [MY_HOUSE.x, .2, MY_HOUSE.z] : [DOM.x, .4, DOM.z]; LOCS.uy.st = [h.x, k === "hovli" ? 8.4 : 12.6]; LOCS.uy.name = k === "hovli" ? "Uyingiz (hovli)" : "Uyingiz (kvartira)"; },
+    setHome: k => { const h = homeSite(k === "hovli" ? "hovli" : "kv"); LOCS.uy.p = k === "hovli" ? [MY_HOUSE.x, .2, MY_HOUSE.z] : [DOM.x, .4, DOM.z]; LOCS.uy.st = [h.x, k === "hovli" ? 8.4 : 12.6]; LOCS.uy.ss = k === "hovli" ? [-11.9, 9, 3.14] : [3.3, 13.2, 3.09]; LOCS.uy.name = k === "hovli" ? "Uyingiz (hovli)" : "Uyingiz (kvartira)"; },
     setView: v => { view = v; controls.enabled = !v; if(v) tag.hidden = true; },
     onFrame: f => hooks.push(f),
     renderTo: (rt, cam) => { const au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false; renderer.setRenderTarget(rt); renderer.render(scene, cam); renderer.setRenderTarget(null); renderer.shadowMap.autoUpdate = au; },
@@ -1841,13 +1894,13 @@ export async function createWorld(canvas, opts = {}){
     actorTalk: (id, on) => { const p = actors[id]; if(p) p.userData.talking = !!on; },
     activeCam: () => camera,
     walk: { start: walkStart, stop: walkStop, on: () => WK.on, done: spotDone, add: addSite, target: setTarget, input: c => { Object.assign(WK.ctl, c); }, lock: v => { WK.lock = !!v; if(v) WK.v = 0; }, auto: v => { WK.auto = !!v; WK.ap = null; WK.v = 0; if(!v && WK.target) computeGps(); },
-      backToCar, carTo, placeJam, clearJam, detour, takeBus, walkOn, nextLight, _crash: (kind, sp) => { if(WK.cb.onCrash) WK.cb.onCrash({ kind, speed: sp }); }, dist: () => WK.gpsLen, speed: () => WK.v, inCar: () => WK.inCar, busy: () => !!WK.seq,
+      backToCar, carTo, placeJam, clearJam, detour, canDetour, takeBus, walkOn, nextLight, _crash: (kind, sp) => { if(WK.cb.onCrash) WK.cb.onCrash({ kind, speed: sp }); }, dist: () => WK.gpsLen, speed: () => WK.v, inCar: () => WK.inCar, busy: () => !!WK.seq,
       face: (x, z) => { if(WK.me) WK.me.rotation.y = Math.atan2(x - WK.me.position.x, z - WK.me.position.z); }, pos: () => WK.me ? [WK.me.position.x, WK.me.position.z] : null,
       anchor: (out) => { const o = WK.inCar ? WK.car : WK.me; if(!o) return null; return (out || new THREE.Vector3()).set(o.position.x, WK.inCar ? .45 : .62, o.position.z); } },
     coins: (from, to) => { const L = LOCS[from] || LOCS.hokimiyat; burst(L.p[0], 1.4, L.p[2], "coins", 18); },
     hideTag: () => { tag.hidden = true; },
     setLabel: txt => { tag.textContent = txt; },
     pause: () => { running = false; }, resume: () => { if(!running){ running = true; clock.getDelta(); frame(); } },
-    dispose: () => { running = false; ro.disconnect(); renderer.dispose(); pr.dispose(); tag.remove(); }
+    dispose: () => { running = false; ro.disconnect(); controls.dispose(); /* it listens to the whole page */ for(const r of [renderer, pr]) try { r.dispose(); r.forceContextLoss(); } catch(e){} tag.remove(); }
   };
 }
