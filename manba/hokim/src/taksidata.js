@@ -45,13 +45,13 @@ export const METERS = [
 export const DAYS = [
   { n: ["Dushanba", "Понедельник", "Monday"], h: 8, light: "day", goal: 260000, fuel: .14, peak: true, kmh: 16, more: 6, orders: ["std", "rush", "food", "far"],
     note: ["Ertalabki tig'iz payt: ishga va o'qishga shoshayotganlar ko'p. Bak deyarli bo'sh, avval yoqilg'i quying.", "Утренний час пик: многие спешат на работу и учёбу. Бак почти пуст, сначала заправьтесь.", "Morning rush hour: many people are hurrying to work and classes. The tank is almost empty, fill up first."] },
-  { n: ["Seshanba", "Вторник", "Tuesday"], h: 12.5, light: "day", goal: 220000, more: 5, orders: ["food", "bags", "far", "forgot"],
+  { n: ["Seshanba", "Вторник", "Tuesday"], h: 12.5, light: "day", wx: "rain", goal: 220000, more: 5, orders: ["food", "bags", "far", "forgot"],
     note: ["Tushlik payti: taom yetkazish buyurtmalari ko'payadi.", "Обеденное время: заказов на доставку еды больше.", "Lunchtime: more food delivery orders."] },
   { n: ["Chorshanba", "Среда", "Wednesday"], h: 17.5, light: "eve", goal: 270000, peak: true, kmh: 16, more: 6, orders: ["far", "bribe", "rush", "food"],
     note: ["Kechki tig'iz payt: ishdan qaytayotganlar, yo'llar band.", "Вечерний час пик: люди едут с работы, дороги загружены.", "Evening rush hour: people heading home, the roads are busy."] },
   { n: ["Payshanba", "Четверг", "Thursday"], h: 21, light: "night", goal: 220000, more: 5, orders: ["far", "smoke", "food", "std"],
     note: ["Tungi smena: chiroqlar yonadi, ko'chalar bo'shroq, lekin piyodalar ko'rinmay qolishi mumkin.", "Ночная смена: горят фонари, улицы свободнее, но пешеходов видно хуже.", "Night shift: the street lights are on and the roads are quieter, but pedestrians are harder to see."] },
-  { n: ["Juma", "Пятница", "Friday"], h: 8, light: "day", goal: 280000, peak: true, kmh: 16, more: 6, orders: ["rush", "far", "bags", "forgot"],
+  { n: ["Juma", "Пятница", "Friday"], h: 8, light: "day", wx: "snow", goal: 280000, peak: true, kmh: 16, more: 6, orders: ["rush", "far", "bags", "forgot"],
     note: ["Haftaning oxirgi kuni: reja to'liq bajarilsin.", "Последний день недели: выполните план полностью.", "The last day of the week: meet the whole plan."] }
 ];
 
@@ -94,6 +94,8 @@ export const TALK = {
 };
 
 export const UI = {
+  wx_rain: ["Bugun yomg'ir yog'yapti: yo'l sirpanchiq, tormoz yo'li uzayadi. Tezlikni pasaytiring va oldingi mashinadan uzoqroq yuring.", "Сегодня идёт дождь: дорога скользкая, тормозной путь длиннее. Снизьте скорость и держите дистанцию больше.", "It is raining today: the road is slippery and braking distances are longer. Slow down and leave more room to the car ahead."],
+  wx_snow: ["Bugun qor yog'yapti: yo'lda qor va shalabbo, mashina oson sirpanadi. Sekin haydang, keskin tormoz bermang, burilishlarda ehtiyot bo'ling.", "Сегодня идёт снег: на дороге снег и слякоть, машину легко занести. Езжайте медленно, не тормозите резко, осторожнее на поворотах.", "It is snowing today: there is snow and slush on the road and the car skids easily. Drive slowly, avoid hard braking and take turns carefully."],
   title: ["Taksi haydovchisi", "Таксист", "Taxi driver"], sub: ["MyNextJob · 5 kunlik ish haftasi", "MyNextJob · 5-дневная рабочая неделя", "MyNextJob · a 5-day working week"],
   lead: ["Siz Toshkentda taksi haydovchisisiz: Chevrolet Cobalt'da ilovadan buyurtma olasiz, yo'lovchi va taomni haqiqiy ko'chalar bo'ylab manzilga yetkazasiz. Yo'l haqi, komissiya, benzin va jarimalar haqiqiy raqamlar bilan.", "Вы таксист в Ташкенте: на Chevrolet Cobalt берёте заказы из приложения и везёте пассажиров и еду по настоящим улицам. Тариф, комиссия, бензин и штрафы — реальные цифры.", "You are a taxi driver in Tashkent: in a Chevrolet Cobalt you take orders from the app and carry passengers and food along the real streets. Fares, commission, fuel and fines are real figures."],
   f1: [["Buyurtmalar", "Заказы", "Orders"], ["Yo'lovchi va taom yetkazish, haqiqiy manzillar", "Пассажиры и доставка еды, настоящие адреса", "Passengers and food deliveries, real addresses"]],
