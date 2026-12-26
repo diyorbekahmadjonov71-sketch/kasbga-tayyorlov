@@ -12,6 +12,7 @@ import { createMusic } from "./musiqa.js";
 import { warm, rehearse, createPace, ratioSteps } from "./isit.js";
 import { fayl, fayllar, bigNow, bigLater } from "./yukla.js";
 import { createStart } from "./boshoyna.js";
+import { GR, lobby, createBoard, results } from "./guruh.js";
 import { createPause, PZ, PZL } from "./pauza.js";
 import { BHM, FINES, fineSum, TARIFF, TARIFF2, MORE, COMMISSION, FUEL, TK, METERS, DAYS, NAMES_M, NAMES_F, NAMES_OLD, FOODS, HELLO, RUSH, THANKS, UPSET, TALK, UI, RULES, SOURCES } from "./taksidata.js";
 
@@ -94,6 +95,7 @@ export async function start(host, opts = {}){
   const tx_ = (a, kb) => { const s = t_(a); return touch ? s.replace(/ \([A-Z]\)$/, "") : kb ? s + " (" + kb + ")" : s; };
   const music = createMusic(root, { lang: () => li, touch, signal: off_.signal }); // YouTube musiqasi: panel va yuqoridagi tugma (musiqa.js)
   let pz = null; // the pause (pauza.js), made when the game starts
+  let grp = null; /* playing as a group (guruh.js): { net, code, day, name, board, iv }; the week is not saved then */
   function labels(){
     document.documentElement.lang = LANGS[li]; root.setAttribute("aria-label", t_(UI.title)); $(".yp-ti").textContent = t_(UI.title); $(".yp-r").textContent = t_(UI.app); $(".tk-spd small").textContent = t_(UI.kmh);
     const b = a => root.querySelector(`.hk-btns [data-a=${a}]`); b("belt").textContent = tx_(UI.belt, "B"); b("cam").textContent = tx_(UI.view, "C"); b("help").textContent = t_(UI.rules); b("pause").textContent = t_(PZL.btn) + (touch ? "" : " (P)"); b("pause").setAttribute("aria-label", t_(PZL.btn)); b("exit").textContent = t_(UI.exit);
@@ -103,7 +105,7 @@ export async function start(host, opts = {}){
   labels();
   let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
   const can = saved && saved.v === 2 && !saved.ended && saved.day < DAYS.length && (saved.day > 0 || !!saved.mid), mid0 = !!(can && saved.mid && saved.mid.d === saved.day); let snd = null;
-  const start0 = createStart({ ov, t_, UI, feat: [UI.f1, UI.f2, UI.f3, UI.f4], load: UI.loadS, skin: "yp", can: can && !mid0 ? saved.day : 0, at: mid0 ? saved.day : null, lang: { get: () => li, set: v => { li = v; try { localStorage.setItem(LKEY, LANGS[li]); } catch(e){} } }, redraw: () => { labels(); if(D) drawTop(); }, wake: () => { if(snd) snd.wake(); }, leave: () => { root.remove(); if(opts.onExit) opts.onExit(); } });
+  const start0 = createStart({ ov, t_, UI, feat: [UI.f1, UI.f2, UI.f3, UI.f4], load: UI.loadS, skin: "yp", can: can && !mid0 ? saved.day : 0, at: mid0 ? saved.day : null, lang: { get: () => li, set: v => { li = v; try { localStorage.setItem(LKEY, LANGS[li]); } catch(e){} } }, redraw: () => { labels(); if(D) drawTop(); }, wake: () => { if(snd) snd.wake(); }, leave: () => { root.remove(); if(opts.onExit) opts.onExit(); }, extra: [{ v: "xona", t: GR.btn }] });
   try { await document.fonts.load("800 40px Rubik"); } catch(e){}
   await new Promise(r => setTimeout(r, 30));
   const setTopH = () => root.style.setProperty("--topH", topEl.offsetHeight + "px"); new ResizeObserver(setTopH).observe(topEl); setTopH();
@@ -195,7 +197,7 @@ export async function start(host, opts = {}){
 
   // ---------- state ----------
   let S = fresh();
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+  const save = () => { if(grp) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
   let running = false, camMode = 0, idleT = 0, busy = false, shot = null, warnT = {}, talkLook = null;
   const keys = {}, tweens = [], riders = [], walkers = []; // riders: people sitting in the car; walkers: people of the current order on foot
   const tween = (sec, fn) => new Promise(res => tweens.push({ t: 0, sec: opts.fast ? .01 : sec, fn, res })), wait = sec => tween(sec, () => {});
@@ -227,6 +229,11 @@ export async function start(host, opts = {}){
 
   // ---------- money ----------
   const netOf = () => D ? D.gross - D.comm + D.tips - D.fuel - D.fines.reduce((a, f) => a + fineSum(f) / 2, 0) : 0;
+  /** a group game has started (guruh.js): the board in the corner, and every 2 seconds the money of today goes to the others when it changes (at least every 30 s) */
+  function startGroup(g){
+    grp = { ...g, lg: null, lk: null, lt: 0 }; grp.board = createBoard(root, t_, g.net);
+    grp.iv = setInterval(() => { if(dead || !D || !running) return; const gg = Math.round(netOf()), k = D.trips, n = Date.now(); if(gg === grp.lg && k === grp.lk && n - grp.lt < 30000) return; grp.lg = gg; grp.lk = k; grp.lt = n; grp.net.me({ n: grp.name, g: gg, k, f: false }).catch(() => {}); }, 2000);
+  }
   const fineCool = {};
   const artOf = (id, pre = "") => FINES[id].a ? `${pre}${FINES[id].a}-${t_(UI.art)}` : "";
   function fine(id){ if(fineCool[id] && simT - fineCool[id] < 40) return; fineCool[id] = simT; D.fines.push(id); if(D.order && D.order.st === "ride"){ D.order.ev.cam++; if(id === "red" || id === "lane") D.order.ev.red++; } snd.beep(); toast(`${t_(UI.camera)}: ${t_(FINES[id].n)}`, `${t_(UI.fineT)} ${fmt(fineSum(id))} ${t_(UI.som)} (${FINES[id].k} ${t_(UI.bhm)}${artOf(id, ", ")}) · ${t_(UI.half)}`, "w"); drawTop(); }
@@ -565,14 +572,14 @@ export async function start(host, opts = {}){
   }
   async function dayEnd(){
     running = false; dropPeople(); toasts.innerHTML = ""; bub.hidden = true; navEl.hidden = true; setGoal(null); const d = S.day, n = netOf(), dd = DAYS[d], fines = D.fines.reduce((a, f) => a + fineSum(f) / 2, 0), avgR = D.ratings.length ? D.ratings.reduce((a, b) => a + b, 0) / D.ratings.length : 5;
-    const res = { day: d, trips: D.trips, more: D.more, moreG: D.moreG, deliv: D.deliv, gross: D.gross, comm: D.comm, fuel: D.fuel, paid: D.paid, fines: D.fines.length, fineSum: fines, tips: D.tips, net: n, goal: dd.goal, r: Math.round(avgR * 10) / 10, kept: D.kept }; S.days[d] = res; S.day++; S.mid = null; save();
+    const res = { day: d, trips: D.trips, more: D.more, moreG: D.moreG, deliv: D.deliv, gross: D.gross, comm: D.comm, fuel: D.fuel, paid: D.paid, fines: D.fines.length, fineSum: fines, tips: D.tips, net: n, goal: dd.goal, r: Math.round(avgR * 10) / 10, kept: D.kept }; S.days[d] = res; S.day++; S.mid = null; save(); if(grp){ clearInterval(grp.iv); grp.net.me({ n: grp.name, g: Math.round(n), k: D.trips, f: true }).catch(() => {}); }
     const md = modal(`<div class="yr">${t_(UI.dayEnd)} · ${dayName(d).toUpperCase()}</div><h2>${t_(n >= dd.goal && avgR >= 4.5 ? UI.good : n >= dd.goal * .7 ? UI.mid : UI.poor)}</h2><table>
       <tr><td>${t_(UI.trips)}</td><td>${D.trips}${D.deliv ? ` (${t_(UI.deliv).toLowerCase()}: ${D.deliv})` : ""}</td></tr><tr><td>${t_(UI.gross)}</td><td>${fmt(D.gross)}</td></tr>${D.more ? `<tr><td><small>${t_(UI.moreRow).replace("{0}", D.more)}</small></td><td><small>${fmt(D.moreG)}</small></td></tr>` : ""}<tr><td>${t_(UI.comm)} (~${Math.round(COMMISSION * 100)}%)</td><td class="neg">−${fmt(D.comm)}</td></tr><tr><td>${t_(UI.fuelCost)}</td><td class="neg">−${fmt(D.fuel)}</td></tr>
       ${D.fines.map(f => `<tr><td><small>${t_(FINES[f].n)} ${FINES[f].a ? `(${artOf(f)}) ` : ""}· ${t_(UI.half).toLowerCase()}</small></td><td class="neg"><small>−${fmt(fineSum(f) / 2)}</small></td></tr>`).join("")}${D.tips ? `<tr><td>${t_(UI.tips)}</td><td class="pos">+${fmt(D.tips)}</td></tr>` : ""}
       <tr class="t"><td>${t_(UI.net)}</td><td class="${n < 0 ? "neg" : "pos"}">${fmt(n)} ${t_(UI.som)}</td></tr><tr><td>${t_(UI.goal)}</td><td>${fmt(dd.goal)} · ${t_(n >= dd.goal ? UI.goalOk : UI.goalNo)}</td></tr><tr><td>${t_(UI.ratingD)}</td><td>★ ${avgR.toFixed(1)}</td></tr>
       ${METERS.map(([k, nm]) => { const c = Math.round((S.m[k] - D.before[k]) * (k === "r" ? 100 : 1)) / (k === "r" ? 100 : 1); return `<tr><td>${t_(nm)}</td><td class="${c < 0 ? "neg" : "pos"}">${k === "r" ? S.m.r.toFixed(2) : Math.round(S.m[k])} (${c < 0 ? "−" : "+"}${Math.abs(c)})</td></tr>`; }).join("")}</table>${D.kept ? `<p class="sub">${t_(UI.keptT)}</p>` : ""}
-      <div class="acts"><button class="mbtn pri" data-v="go">${t_(UI.next)}</button><button class="mbtn" data-v="exit">${t_(UI.exit)}</button></div>`, "resm");
-    const v = await btnWait(md, "[data-v]"); closeModal(); if(v === "exit") return exit(); if(S.day >= DAYS.length) return weekEnd(); dayIntro();
+      <div class="acts">${grp ? `<button class="mbtn pri" data-v="grp">${t_(GR.res)}</button>` : `<button class="mbtn pri" data-v="go">${t_(UI.next)}</button><button class="mbtn" data-v="exit">${t_(UI.exit)}</button>`}</div>`, "resm");
+    const v = await btnWait(md, "[data-v]"); closeModal(); if(grp){ await results({ modal, t_, net: grp.net }); closeModal(); return exit(); } if(v === "exit") return exit(); if(S.day >= DAYS.length) return weekEnd(); dayIntro();
   }
   async function weekEnd(){
     const netSum = S.days.reduce((a, d) => a + d.net, 0), goalSum = S.days.reduce((a, d) => a + (d.goal || DAYS[d.day].goal), 0) || 1, stars = netSum >= goalSum && S.m.r >= 4.75 && S.m.h >= 80 ? 3 : netSum >= goalSum * .7 && S.m.r >= 4.4 && S.m.h >= 55 ? 2 : 1; S.ended = true; save();
@@ -587,7 +594,7 @@ export async function start(host, opts = {}){
   function portrait(type){ const w = 256, y = 420, p = new P(type, { x: car.x, y, z: car.z, h: .28, far: true, clip: "tur", t: .3, sh: false }), c = new THREE.PerspectiveCamera(18.5, 1, .1, 900); p.pose = t => { t.aim("neck", 0, 1, .16, 1); t.aim("Head", 0, 1, .08, 1); }; const hy = p.joint("Head").y; W.setTime(11); c.position.set(car.x + .30, hy + .04, car.z + 1.24); c.lookAt(car.x + .012, hy + .10, car.z); c.updateMatrixWorld(); W.S.env.follow(c); people.update(0, c); W.S.light(car.x, car.z); const s = renderer.getSize(new THREE.Vector2()), r = renderer.getPixelRatio(), au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false; renderer.setPixelRatio(1); renderer.setSize(w, w, false); renderer.render(scene, c); const u = cv.toDataURL("image/jpeg", .85); p.remove(); renderer.shadowMap.autoUpdate = au; renderer.setPixelRatio(r); renderer.setSize(s.x, s.y, false); lightH = -1; return u; }
   async function setup(){
     W.setTime(11); await warm(renderer, scene, cam, { all: true }); prog(.98); const pm = portrait("yigit"), pf = portrait("qiz"); newDay(); running = true; busy = true; D.gap = 1e9; taxi.update(car, .01, 0); { shotAt([[5.2, 1.6, 5.0], [-4.8, 1.5, 5.0], [0, 2.4, 7]], [0, .9, 0], 44); cut = true; } W.draw(cam, .016, 0, 0); rehearse(renderer, scene, cam); prog(1);
-    if(opts.test) window.TKG = { wx: k => W.wx.set(k), get W(){ return W; }, sim(sec, inp = {}, fps = 30){ Object.assign(keys, inp); for(let k = 0; k < Math.round(sec * fps); k++){ step(1 / fps, simT + 1 / fps); pose(1 / fps, simT); fuelHook(); if(people && k % 3 === 0) people.update(3 / fps, cam); } for(const k of Object.keys(inp)) keys[k] = false; if(D && running) navigate(sec); },
+    if(opts.test) window.TKG = { wx: k => W.wx.set(k), get W(){ return W; }, end: () => dayEnd(), get grp(){ return grp; }, sim(sec, inp = {}, fps = 30){ Object.assign(keys, inp); for(let k = 0; k < Math.round(sec * fps); k++){ step(1 / fps, simT + 1 / fps); pose(1 / fps, simT); fuelHook(); if(people && k % 3 === 0) people.update(3 / fps, cam); } for(const k of Object.keys(inp)) keys[k] = false; if(D && running) navigate(sec); },
       shotNow(all = true){ pose(.016, simT); for(let k = 0; k < 90; k++) updateCam(.05); if(D){ drawHud(); navT = 0; navigate(.01); map.draw(car, { all: true }); drawMap(); } if(all) W.S.fill(cam.position.x, cam.position.z); taxi.gauges({ rpm: car.rpm, kmh: Math.abs(car.u) * 3.6, gear: car.gear, limit: D.limit, t: simT }); gT = -1; updateCam(.01); pose(.016, simT); drawWorld(.016, simT); drawWorld(.016, simT); return renderer.info.render; },
       /** puts the car where the current order (or a station) wants it, stopped */
       park(sp){ const t = sp || (D.ret ? D.ret.spot : D.order ? (D.order.st === "pick" ? D.order.from : D.order.to) : nearestStation(car)); car.set(t.cx, t.cz, t.ch, 0); car.u = car.v = car.r = 0; chase.first = true; cut = true; for(let k = 0; k < 40 && W.S.stream(car.x, car.z, 60) > 0; k++); },
@@ -596,9 +603,10 @@ export async function start(host, opts = {}){
     // the pause: P or the top-bar button; keys held at that moment are let go, the frame loop does nothing while paused
     pz = createPause({ tr: t_, touch, onChange: p => { if(p) for(const k in keys) keys[k] = false; } }); view = mainView; frame(); const fh = setInterval(() => { if(dead) clearInterval(fh); else fuelHook(); }, 400);
     if(start0.st.gone) return exit(); labels(); drawTop(); drawBelt(); const v = await start0.go([pm, pf], () => { S.ayol = start0.st.ayol; $(".hk-me img").src = S.ayol ? pf : pm; });
-    closeModal(); if(v === "exit") return exit(); const ay = S.ayol; S = v === "cont" && can ? Object.assign(fresh(), saved) : fresh(); S.ayol = ay; shot = null; save(); dayIntro(); setTimeout(() => { if(!dead) (big && !q.tex ? bigLater(BASE, ["shahar-rasm-k1", "shahar-rasm-k2"]) : Promise.resolve()); }, 9000);
+    let v2 = v; while(v2 === "xona"){ const g = await lobby({ modal, closeModal, t_, days: DAYS.map(d => t_(d.n)), game: "taksi", local: /[?&]guruh=local/.test(location.search), signal: off_.signal, fast: !!opts.fast }); if(dead) return; if(g){ startGroup(g); break; } start0.back(); v2 = await start0.go([]); }
+    closeModal(); if(v2 === "exit") return exit(); const ay = S.ayol; S = v2 === "cont" && can ? Object.assign(fresh(), saved) : fresh(); S.ayol = ay; if(grp) S.day = grp.day; shot = null; save(); dayIntro(); setTimeout(() => { if(!dead) (big && !q.tex ? bigLater(BASE, ["shahar-rasm-k1", "shahar-rasm-k2"]) : Promise.resolve()); }, 9000);
   }
-  function exit(){ dead = true; running = false; if(pz) pz.stop(); snd.stop(); off_.abort(); ro.disconnect(); try { renderer.dispose(); renderer.forceContextLoss(); } catch(e){} letGo(lampKept()); root.remove(); if(opts.onExit) opts.onExit(); }
+  function exit(){ dead = true; running = false; if(grp){ clearInterval(grp.iv); grp.board.remove(); grp.net.close(); } if(pz) pz.stop(); snd.stop(); off_.abort(); ro.disconnect(); try { renderer.dispose(); renderer.forceContextLoss(); } catch(e){} letGo(lampKept()); root.remove(); if(opts.onExit) opts.onExit(); }
   await setup();
   return { exit };
 }

@@ -157,6 +157,19 @@ Foydalanuvchi so'rovi: xavfsizlik uchun mashinalarda haqiqiy raqamga o'xshash ra
 - `shchiroq.js` hamma materiallarning `onBeforeCompile` ini o'raydi: materialning eski `onBeforeCompile` ini o'qib, ustiga yozib bo'lmaydi (shader ikki marta o'zgaradi). Qo'shimcha kerak bo'lsa, `snowy(material, fn)` kabi yangi funksiyani o'zingiz bering.
 - Sinov: `test/tk/obhavo.py` (rasmlar: ochiq, yomg'ir, qor, tashqari va kabina, tun; kunlik reja; `TKG.wx("rain")`), YPX'da `YPG.wx(...)`.
 
+## Guruh bilan o'ynash (taksi, 2026-12-26)
+
+1-akkaunt qildi (foydalanuvchi so'rovi, branch `oyin/guruh`): 2–5 kishi bitta kod bilan kiradi, har kim o'z taksisini haydaydi, ekranda jonli reyting.
+
+- Modul: `src/guruh.js` (`lobby`, `createBoard`, `results`, `openNet`, matnlar `GR` uch tilda). Taksida: boshlash oynasidagi «Guruh bilan o'ynash» tugmasi (`createStart` ning `extra` parametri, qiymati `xona`: `l` yoki `g` bilan boshlanmasin, ular til va qahramon tugmalari), `taksi.js` dagi `startGroup`, `grp`.
+- Oqim: taxallus va kod → «Yangi guruh ochish» (5 belgili kod, `ABC` da O, 0, I, 1 yo'q) yoki «Qo'shilish» → xona: o'yinchilar ro'yxati, boshlovchi kunni tanlab «Boshlash» ni bosadi → hamma o'sha kunning kartochkasini ko'radi. O'yinda chap yuqorida (telefonda o'ngda) reyting: sof daromad (`netOf`) va buyurtmalar soni, har 2 soniyada o'zgarsa yuboriladi (kamida har 30 soniyada). 90 soniya xabar kelmasa, o'yinchi «uzildi». Kun oxirida «Guruh natijasi», hamma tugatguncha yangilanib turadi, keyin o'yindan chiqiladi. Guruh o'yinida haftalik saqlash (`kasb-taksi-v2`) yozilmaydi.
+- Adolat: hammaga bir xil kun (buyurtma turlari, ob-havo, yoqilg'i), lekin manzil va masofalar tasodifiy, shuning uchun omad ham ozgina ta'sir qiladi.
+- Server: Firebase Realtime Database, kutubxonasiz (REST va EventSource), anonim kirish (Authentication → Anonymous). Sozlama `manba/hokim/firebase.json` (`apiKey`, `databaseURL`; maxfiy emas, sayt kodida baribir ochiq), `build.sh` uni `docs/oyinlar/` ga ko'chiradi. Bo'sh bo'lsa, o'yin «Guruh o'yini hali sozlanmagan» deydi. Ma'lumot: `xona/<KOD>/m` (boshlovchi `h`, o'yin `o`, kun `d`, boshlangan vaqt `s`) va `xona/<KOD>/p/<uid>` (taxallus `n`, pul `g`, buyurtmalar `k`, tugatdi `f`, vaqt `t`). Qoidalar (Firebase konsolidagi Rules) foydalanuvchiga 2026-12-26 da berilgan: har kim faqat o'z yozuvini yozadi, kod `[A-Z2-9]{5}`, taxallus 1–16 belgi, raqamlar chegarali.
+- Brauzer ruxsati: Bilga serverining CSP'sida Firebase manzillari bor (`manba/bilga/server/server.mjs`). GitHub Pages'da CSP yo'q. Claude artefaktida tashqi saytga ulanib bo'lmaydi: u yerda guruh o'yini «ulanib bo'lmadi» deydi, oddiy o'yin ishlayveradi.
+- Shaxsiy ma'lumot: faqat taxallus (oynada «ism-familiya, telefon yozmang» deyilgan), `< > " ' `` belgilari olib tashlanadi, hamma joyda `textContent` yoki `esc`.
+- Sinov: `test/tk/guruh.py` (`?guruh=local`: bir brauzerdagi ikki oyna BroadcastChannel orqali, Firebase kerak emas; Ali ochadi, Vali qo'shiladi, seshanba, reyting, natija, haftalik saqlash tegilmagan). Muted sinovda o'yin faqat `TKG.sim` bilan yuradi, orqa oynani `bring_to_front` qiling, `TKG.end()` ni `void` bilan chaqiring (u oynani kutadi).
+- Keyin boshqa kasblarga: o'sha `lobby`/`createBoard`/`results`, o'yinga mos ball (`g`) va `game` nomi.
+
 ## Pauza (hamma o'yinlar, 2026-12-26)
 
 Foydalanuvchi so'rovi: hamma o'yinda o'yinni to'xtatib turish. Umumiy modul `src/pauza.js`: yuqoridagi «Pauza» tugmasi yoki P tugmasi to'xtatadi, P, Esc, Enter yoki «Davom ettirish» davom ettiradi. Har o'yinning o'z nusxasi (`createPause`) o'yin boshlanganda yasaladi va `exit()` da `stop()` bilan olib tashlanadi.
