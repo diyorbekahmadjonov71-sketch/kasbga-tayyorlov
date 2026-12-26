@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { Earcut } from "three/src/extras/Earcut.js";
 import { YK } from "./shxarita.js";
 import { NOISE } from "./shyer.js";
+import { WX } from "./shobhavo.js";
 
 const rnd = (n) => { let t = (n + 0x6d2b79f5) | 0; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 // size of one window bay and one floor in the picture (metres), tints
@@ -79,12 +80,12 @@ function roof(g, M, i, rings, top, rh, low, kind, seed, tint, far) {
 /** material for all buildings. far: the skyline version that hides where near tiles are loaded */
 export function wallMaterial(tex, env, hi, far = null) {
   const m = hi ? new THREE.MeshStandardMaterial({ roughness: .9, metalness: 0, envMapIntensity: .45 }) : new THREE.MeshLambertMaterial();
-  const u = { tF: { value: tex.fasad }, tNz: { value: tex.nz }, tSky: { value: env.sky }, uNight: env.night, uSkyK: env.skyK, ...(far || {}) };
+  const u = { tF: { value: tex.fasad }, tNz: { value: tex.nz }, tSky: { value: env.sky }, uNight: env.night, uSkyK: env.skyK, uSnow: WX.snow, ...(far || {}) };
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 aB; attribute vec4 aC; flat varying vec4 vB; flat varying vec4 vC; varying vec2 vU; varying vec3 vW;" + (far ? "\nuniform sampler2D tOn; uniform vec4 uGrid; attribute vec2 aO;" : "")).replace("#include <begin_vertex>", "#include <begin_vertex>\n vB=aB; vC=aC/255.; vU=uv; vW=position;" + (far ? " if(texture2D(tOn,(aO-uGrid.xy)*uGrid.zw).r>.5) transformed=vec3(0.,-900.,0.);" : ""));
     s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\n" + NOISE + `
-uniform mediump sampler2DArray tF; uniform sampler2D tNz; uniform sampler2D tSky; uniform float uNight; uniform float uSkyK; flat varying vec4 vB; flat varying vec4 vC; varying vec2 vU; varying vec3 vW; float gGlass; vec3 gLit;
+uniform mediump sampler2DArray tF; uniform sampler2D tNz; uniform sampler2D tSky; uniform float uNight; uniform float uSkyK; uniform float uSnow; flat varying vec4 vB; flat varying vec4 vC; varying vec2 vU; varying vec3 vW; float gGlass; vec3 gLit;
 vec3 wallc(){ gGlass=0.; gLit=vec3(0.); float L=vB.x, sd=vB.y; vec2 dx=dFdx(vU), dy=dFdy(vU); vec4 n1=texture2D(tNz,vec2(vW.x+vW.z,vW.y*1.7)*.021); vec3 c;
   if(L<7.5||(L>9.5&&L<12.5)){ vec2 id=floor(vU), f=vU-id; float h=hash12(id+sd*1.7), h2=hash12(id.yx+sd*3.1); vec4 t;
     if(L>9.5&&L<10.5){ vec2 o=vec2(floor(h*4.),floor(h2*2.)); t=textureGrad(tF,vec3((o+f)*vec2(.25,.5),L),dx*vec2(.25,.5),dy*vec2(.25,.5)); }
@@ -95,7 +96,7 @@ vec3 wallc(){ gGlass=0.; gLit=vec3(0.); float L=vB.x, sd=vB.y; vec2 dx=dFdx(vU),
   else if(L<20.5) c=vec3(.76,.735,.69)*(.86+n1.r*.24);
   else if(L<21.5){ vec4 q=texture2D(tNz,vW.xz*.03); c=vec3(1.)*(.62+q.g*.3); float ln=smoothstep(.0,.06,abs(fract(vW.x*.33)-.5)); c*=.9+.1*ln; }
   else { float w=abs(fract(vU.x*3.2)-.5)*2.; float fw=fwidth(vU.x*3.2); c=vec3(1.)*mix(.80+.28*w,.94,clamp(fw*1.4,0.,1.))*(.78+n1.g*.34); }
-  c*=vC.rgb; if(L<20.5){ float y=vW.y; c*=mix(.62,1.,smoothstep(-.1,1.1,y)); c*=.9+.16*n1.b; c=mix(c,c*vec3(.83,.79,.73),smoothstep(.56,.9,texture2D(tNz,vec2((vW.x+vW.z)*.09,vW.y*.006)).r)*.5); } return c; }
+  c*=vC.rgb; if(L>20.5&&L<21.5) c=mix(c,vec3(.88,.9,.93)*(.92+n1.r*.1),uSnow*.85); if(L<20.5){ float y=vW.y; c*=mix(.62,1.,smoothstep(-.1,1.1,y)); c*=.9+.16*n1.b; c=mix(c,c*vec3(.83,.79,.73),smoothstep(.56,.9,texture2D(tNz,vec2((vW.x+vW.z)*.09,vW.y*.006)).r)*.5); } return c; }
 `).replace("#include <map_fragment>", "diffuseColor.rgb=wallc();").replace("#include <roughnessmap_fragment>", "float roughnessFactor=mix(.92,.25,gGlass);").replace("#include <opaque_fragment>", `
  { vec3 vv=normalize(vW-cameraPosition); vec3 nn=normalize((vec4(normal,0.)*viewMatrix).xyz); vec3 rr=reflect(vv,nn); float fr=.10+.75*pow(1.-max(0.,dot(-vv,nn)),3.); rr.xz+=(texture2D(tNz,vW.xz*.11+vW.y*.13).rg-.5)*.03; vec2 suv=vec2(atan(rr.x,rr.z)*.15915+.5,clamp(rr.y*.98,.02,.98)); vec3 sk=texture2D(tSky,suv).rgb*uSkyK; if(rr.y<0.) sk*=.35; outgoingLight=mix(outgoingLight,outgoingLight*.55+sk*.85,gGlass*fr); outgoingLight+=gLit; }
 #include <opaque_fragment>`);

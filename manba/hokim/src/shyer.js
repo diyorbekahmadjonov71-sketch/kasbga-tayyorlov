@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import { Earcut } from "three/src/extras/Earcut.js";
 import { YK } from "./shxarita.js";
+import { WX } from "./shobhavo.js";
 
 // ---- a growing vertex list: position, normal, kind (4 bytes), place on the road (2 numbers)
 export class Mesh3 {
@@ -30,12 +31,12 @@ const VTX = `
 attribute vec4 aK; attribute vec2 aT; flat varying vec4 vK; varying vec2 vT; varying vec3 vW;
 `;
 const FRG = NOISE + `
-uniform mediump sampler2DArray tYer; uniform sampler2D tMask; uniform sampler2D tNz; uniform vec4 uTile; uniform float uHi;
+uniform mediump sampler2DArray tYer; uniform sampler2D tMask; uniform sampler2D tNz; uniform vec4 uTile; uniform float uHi; uniform float uWet; uniform float uSnow;
 flat varying vec4 vK; varying vec2 vT; varying vec3 vW; float gRough; float gPaint;
 float ln(float d,float hw,float fw){ return clamp((hw-abs(d))/fw+.5,0.,1.)*min(1.,2.*hw/fw+.15); }
 vec3 asf(vec2 p){ vec3 a=texture(tYer,vec3(p*.31,0.)).rgb; vec3 b=texture(tYer,vec3(p.yx*.083+.37,0.)).rgb; return a*.6+b*.4; }
 float box2(vec2 p,vec2 c,vec2 h,vec2 fw){ vec2 d=clamp((h-abs(p-c))/fw+.5,0.,1.); return d.x*d.y; }
-vec3 ground(){
+vec3 ground0(){
   float k=vK.x; vec2 w=vW.xz; vec4 nz=texture2D(tNz,w*.0043); vec4 nf=texture2D(tNz,w*.047); gRough=.93; gPaint=0.;
   if(k<.5){ // blocks, pavements, grass, yards
     vec2 mu=(w-uTile.xy+uTile.w)/(uTile.z+2.*uTile.w); vec3 m; if(uHi>.5){ vec2 px=.75/vec2(textureSize(tMask,0)); m=(texture2D(tMask,mu+px*vec2(1.,.4)).rgb+texture2D(tMask,mu+px*vec2(-1.,-.4)).rgb+texture2D(tMask,mu+px*vec2(-.4,1.)).rgb+texture2D(tMask,mu+px*vec2(.4,-1.)).rgb)*.25; } else m=texture2D(tMask,mu).rgb; float r=(nf.r-.5)*.16;
@@ -76,10 +77,22 @@ vec3 ground(){
     if(b>1.5){ float sg=mod(floor(b/2.),2.)>.5?-1.:1.; vec2 r=vec2(u*sg,s); p=max(p,box2(r,vec2(0.,.8),vec2(.075,.8),fw)); p=max(p,box2(r,vec2(.22,1.62),vec2(.26,.075),fw)); p=max(p,clamp((.34-(r.x-.42)*.62-abs(r.y-1.62))/fw.y+.5,0.,1.)*step(.42,r.x)*step(r.x,.97)); } gPaint=p; }
   float wear=smoothstep(.12,.5,nf.a*.75+nf.r*.35); gPaint*=.55+.42*wear; c=mix(c,vec3(.84,.84,.80),gPaint); gRough=mix(gRough,.62,gPaint); return c;
 }
+// weather (shobhavo.js): rain darkens the ground and makes it shine, with puddles on the roads; snow lies on grass and pavements, on the roads it is grey slush with the wheel tracks bare
+vec3 ground(){
+  vec3 c=ground0(); if(uWet+uSnow<.002) return c;
+  float k=vK.x; vec2 w=vW.xz; vec4 nz=texture2D(tNz,w*.0043); vec4 nf=texture2D(tNz,w*.047); float road=step(1.5,k)*step(k,6.5);
+  float pud=smoothstep(.52,.68,nz.b*.72+nf.g*.34)*mix(.5,1.,road), wet=uWet*(1.-uSnow*.6);
+  c*=1.-wet*mix(.30,.40,road)-wet*pud*.16; gRough=mix(gRough,mix(.40,.07,pud),wet*(1.-gPaint*.4));
+  if(uSnow>.002){ float cov=k<.5?.95:k<1.5?.6:road>.5?.42+.3*nf.r:.75;
+    if(k>2.5&&k<3.5){ float lf=mod(vK.y,8.), lb=floor(vK.y/8.), W=vK.w/8., lw=W/max(1.,lf+lb), f=(fract(vT.x/lw)-.5)*lw, t=abs(abs(f)-.78); cov*=1.-.8*exp(-t*t*26.); }
+    float m=smoothstep(.2,.8,uSnow*cov*1.15+(nz.g-.5)*.45+(nf.r-.5)*.2); vec3 sc=vec3(.86,.89,.93)*(.9+nf.r*.12); if(road>.5) sc=mix(vec3(.50,.51,.53),sc,smoothstep(.3,.8,nf.b+nz.r*.3));
+    c=mix(c,sc,m); gRough=mix(gRough,.8,m); }
+  return c;
+}
 `;
 export function groundMaterial(tex, hi) {
   const m = hi ? new THREE.MeshStandardMaterial({ roughness: .93, metalness: 0, envMapIntensity: .35 }) : new THREE.MeshLambertMaterial();
-  const u = { tYer: { value: tex.yer }, tMask: { value: null }, tNz: { value: tex.nz }, uTile: { value: new THREE.Vector4(0, 0, 200, 3) }, uHi: { value: hi ? 1 : 0 } };
+  const u = { tYer: { value: tex.yer }, tMask: { value: null }, tNz: { value: tex.nz }, uTile: { value: new THREE.Vector4(0, 0, 200, 3) }, uHi: { value: hi ? 1 : 0 }, uWet: WX.wet, uSnow: WX.snow };
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\n" + VTX).replace("#include <project_vertex>", "#include <project_vertex>\n vK=aK; vT=aT; vW=(modelMatrix*vec4(transformed,1.)).xyz; gl_Position.z-=(aK.x>3.5&&aK.x<6.5?4.5e-6:aK.x>2.5&&aK.x<3.5?2.2e-6:aK.x>.5&&aK.x<1.5?1.2e-6:0.)*gl_Position.w;");

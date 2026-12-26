@@ -1,4 +1,4 @@
-// Ovozlar: dvigatel, shina, shamol, sirena, urilish. Hammasi brauzerning o'zida hosil qilinadi, fayl yuklanmaydi.
+// Ovozlar: dvigatel, shina, shamol, sirena, urilish, yomg'ir. Hammasi brauzerning o'zida hosil qilinadi, fayl yuklanmaydi.
 // motor: tezkor mashina dvigatelini quradigan funksiya (shmotor.js dagi createMotor); YPX beradi, taksi bermaydi.
 import { PZ } from "./pauza.js";
 export function createSound({ motor = null } = {}) {
@@ -8,7 +8,7 @@ export function createSound({ motor = null } = {}) {
   const noise = () => { const b = A.createBuffer(1, A.sampleRate * 2, A.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; l = l * .6 + w * .4; d[i] = l; } return b; };
   const start = () => {
     try { A = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; } document.addEventListener("visibilitychange", hush); const out = A.createGain(); out.gain.value = .9; const c = A.createDynamicsCompressor(); out.connect(c).connect(A.destination); const g = (x, to = out) => { const q = A.createGain(); q.gain.value = x; q.connect(to); return q; }, buf = noise(), src = (f, type, q, to) => { const s = A.createBufferSource(); s.buffer = buf; s.loop = true; const b = A.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; s.connect(b).connect(to); s.start(); return b; };
-    N = { out, buf, eng: g(0), wind: g(0), skid: g(0), sir: g(0) }; N.low = A.createBiquadFilter(); N.low.type = "lowpass"; N.low.frequency.value = 420; N.low.connect(N.eng); N.osc = [["sawtooth", 1, .5], ["triangle", .5, .8], ["square", 1.5, .10], ["sawtooth", 2.01, .16]].map(([t, k, a]) => { const o = A.createOscillator(), q = g(a, N.low); o.type = t; o.connect(q); o.start(); return [o, k]; }); N.hiss = src(900, "bandpass", .5, g(.35, N.low)); N.wf = src(420, "lowpass", .4, N.wind); N.sf = src(1150, "bandpass", 3.2, N.skid); N.sf2 = src(1900, "bandpass", 5, N.skid);
+    N = { out, buf, eng: g(0), wind: g(0), skid: g(0), sir: g(0) }; N.low = A.createBiquadFilter(); N.low.type = "lowpass"; N.low.frequency.value = 420; N.low.connect(N.eng); N.osc = [["sawtooth", 1, .5], ["triangle", .5, .8], ["square", 1.5, .10], ["sawtooth", 2.01, .16]].map(([t, k, a]) => { const o = A.createOscillator(), q = g(a, N.low); o.type = t; o.connect(q); o.start(); return [o, k]; }); N.hiss = src(900, "bandpass", .5, g(.35, N.low)); N.wf = src(420, "lowpass", .4, N.wind); N.sf = src(1150, "bandpass", 3.2, N.skid); N.sf2 = src(1900, "bandpass", 5, N.skid); N.rain = g(0); N.rf = src(2400, "bandpass", .45, N.rain); // rain: a hiss outside, a duller drumming on the roof inside
     N.so = A.createOscillator(); N.so.type = "sawtooth"; N.sl = A.createBiquadFilter(); N.sl.type = "lowpass"; N.sl.frequency.value = 1900; N.so.connect(N.sl).connect(N.sir); N.so.start();
   };
   const S = {
@@ -18,7 +18,7 @@ export function createSound({ motor = null } = {}) {
     drive(d, dt) {
       if (!A) return; const t = A.currentTime, on = d.on ? 1 : 0, f = Math.max(22, d.rpm / 60 * 2), set = (p, x, k = .06) => p.setTargetAtTime(x, t, k); for (const [o, k] of N.osc) set(o.frequency, f * k, .04); set(N.low.frequency, 230 + d.rpm * .16 + d.thr * 620, .06); set(N.eng.gain, (d.sport ? 0 : on) * (.030 + d.thr * .055 + Math.min(.03, d.rpm / 6000 * .03)) * (d.inside ? .8 : 1), .08); set(N.wind.gain, on * Math.min(.16, (d.v / 45) ** 2 * .22 + d.v * .0009) * (d.inside ? .6 : 1), .15); set(N.wf.frequency, 260 + d.v * 24, .2);
       if (d.sport && motor && !N.motor) N.motor = motor(A, N.out); if (N.motor) N.motor.update({ ...d, on: d.sport ? d.on : 0 }, dt);
-      set(N.skid.gain, on * Math.min(1, d.skid) * .13, d.skid > .05 ? .04 : .09); v.p = (v.p || 0) + dt; const w = d.wail ? .5 + .5 * Math.sin(v.p * 14) : (v.p % 3.4) / 3.4 < .62 ? (v.p % 3.4) / 2.1 : 1 - ((v.p % 3.4) - 2.1) / 1.3; set(N.so.frequency, 620 + 780 * Math.max(0, Math.min(1, w)), .03); set(N.sir.gain, d.siren ? (d.inside ? .012 : .022) : 0, .05);
+      set(N.skid.gain, on * Math.min(1, d.skid) * .13, d.skid > .05 ? .04 : .09); set(N.rain.gain, (d.rain || 0) * (d.inside ? .2 : .1), .5); set(N.rf.frequency, d.inside ? 760 : 2400, .3); v.p = (v.p || 0) + dt; const w = d.wail ? .5 + .5 * Math.sin(v.p * 14) : (v.p % 3.4) / 3.4 < .62 ? (v.p % 3.4) / 2.1 : 1 - ((v.p % 3.4) - 2.1) / 1.3; set(N.so.frequency, 620 + 780 * Math.max(0, Math.min(1, w)), .03); set(N.sir.gain, d.siren ? (d.inside ? .012 : .022) : 0, .05);
     },
     stop() { unsub(); document.removeEventListener("visibilitychange", hush); try { if (N && N.motor) N.motor.stop(); if (A) A.close(); } catch (e) {} A = null; N = null; },
   };

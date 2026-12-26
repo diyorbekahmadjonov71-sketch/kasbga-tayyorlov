@@ -13,6 +13,7 @@ import { createPatrolCar } from "./shpatrul.js";
 import { createParking } from "./shpark.js";
 import { addStatue } from "./shjoy.js";
 import { cutTo } from "./shdaraxt.js";
+import { createWeather } from "./shobhavo.js";
 export { QUALITY, KIND };
 
 export async function createWorld({ scene, renderer, q = QUALITY.high, packs, on = {}, car = {}, patrol: withPatrol = true, fast = null }) {
@@ -49,9 +50,10 @@ export async function createWorld({ scene, renderer, q = QUALITY.high, packs, on
     W.walkers.update(dt, T, pv); traffic.update(dt, T, pv); fdt = dt; };
   /** draws everything that moves; call once per frame before rendering */
   const drawn = []; W.draw = (cam, dt, t, T) => {
-    S.stream(cam.position.x, cam.position.z, W.budget ?? 4, Math.sin(drive.h) * Math.min(1, Math.abs(drive.u) / 12), Math.cos(drive.h) * Math.min(1, Math.abs(drive.u) / 12)); S.look(cam, T, t); cutTo(cam, W.focus || null); env.follow(cam); drawn.length = 0; for (const c of traffic.cars) if (!c.cop) drawn.push(c); for (const c of W.extraCars) drawn.push(c); for (const c of W.self) drawn.push(c); for (const c of W.parking.near(cam.position.x, cam.position.z, ...PARK)) drawn.push(c); if (W.cars) W.cars.update(drawn, cam); if (W.people) W.people.update(dt, cam); };
+    S.stream(cam.position.x, cam.position.z, W.budget ?? 4, Math.sin(drive.h) * Math.min(1, Math.abs(drive.u) / 12), Math.cos(drive.h) * Math.min(1, Math.abs(drive.u) / 12)); S.look(cam, T, t); cutTo(cam, W.focus || null); env.follow(cam); drawn.length = 0; for (const c of traffic.cars) if (!c.cop) drawn.push(c); for (const c of W.extraCars) drawn.push(c); for (const c of W.self) drawn.push(c); for (const c of W.parking.near(cam.position.x, cam.position.z, ...PARK)) drawn.push(c); if (W.cars) W.cars.update(drawn, cam); if (W.people) W.people.update(dt, cam); W.wx.update(cam, dt, t, renderer); };
   /** patrol cars take their places; before the camera is set */
   W.pose = (dt, t) => { if (!pat) return; pat.update(drive, dt, t); mate.group.visible = mateP.on; if (mateP.on) { mate.siren = true; mate.update(mateP, dt, t + .3); } let k = 0; for (const c of traffic.cars) if (c.cop && k < cops.length) { const q = copP[k], m = cops[k++]; Object.assign(q, { x: c.x, y: c.y, z: c.z, h: c.h, pitch: c.pitch || 0, roll: c.roll || 0, steer: c.steer || 0, spin: c.spin || 0, brk: c.brake || 0, u: c.v }); m.group.visible = true; m.siren = true; m.update(q, dt, t + .2 * k); } for (; k < cops.length; k++) cops[k].group.visible = false; };
+  W.wx = createWeather(W, scene, q); // rain and snow: W.wx.set("rain" | "snow" | "")
   W.pv = pv; return W;
 }
 /** the camera behind the car: heavy, a little late, wider at speed; never inside a house */

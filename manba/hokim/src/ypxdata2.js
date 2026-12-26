@@ -345,21 +345,21 @@ export const CASES2 = {
 export const WEEK2 = [
   { n: ["Dushanba", "Понедельник", "Monday"], h: 9, light: "day", calls: ["crash_c", "courier", "farmer", "lawyer"],
     note: ["Ikkinchi hafta. Chaqiruvlar butun shahar bo'ylab keladi: navigatorga qarab boring.", "Вторая неделя. Вызовы приходят со всего города: следуйте навигатору.", "Week two. Calls come from all over the city: follow the navigator."] },
-  { n: ["Seshanba", "Вторник", "Tuesday"], h: 14, light: "day", calls: ["student", "convoy", "doctor", "crash_d"],
+  { n: ["Seshanba", "Вторник", "Tuesday"], h: 14, light: "day", wx: "snow", calls: ["student", "convoy", "doctor", "crash_d"],
     note: ["Kunduzgi smena. Shoshilayotganlar ko'p, har kimning o'z sababi bor.", "Дневная смена. Многие спешат, и у каждого своя причина.", "Day shift. Lots of people in a hurry, each with their own reason."] },
   { n: ["Chorshanba", "Среда", "Wednesday"], h: 18, light: "eve", calls: ["tourist", "video", "exmate"],
     note: ["Kechki tig'iz payt. Bugun «o'zimizniki» deydiganlar ham uchrashi mumkin.", "Вечерний час пик. Сегодня могут встретиться и «свои».", "Evening rush hour. Today you may meet people who say they're “one of us”."] },
   { n: ["Payshanba", "Четверг", "Thursday"], h: 22, light: "night", calls: ["sleepy", "revoked", "robber"],
     note: ["Tungi smena. Charchoq, qochish, huquqsiz haydash kechasi ko'p uchraydi.", "Ночная смена. Усталость, бегство, езда без прав ночью встречаются чаще.", "Night shift. Tiredness, flight and driving without a licence are common at night."] },
-  { n: ["Juma", "Пятница", "Friday"], h: 16, light: "day", calls: ["gas", "star", "diplomat", "breakdown"],
+  { n: ["Juma", "Пятница", "Friday"], h: 16, light: "day", wx: "rain", calls: ["gas", "star", "diplomat", "breakdown"],
     note: ["Haftaning oxirgi kuni. Har to'xtatish jarima bilan tugamaydi: ba'zan yordam kerak.", "Последний день недели. Не каждая остановка кончается штрафом: иногда нужна помощь.", "The last day of the week. Not every stop ends in a fine: sometimes people need help."] }
 ];
 export const WEEK3 = [
-  { n: ["Dushanba", "Понедельник", "Monday"], h: 7, light: "day", calls: ["schoolbus", "marshrut", "ring", "cargo"],
+  { n: ["Dushanba", "Понедельник", "Monday"], h: 7, light: "day", wx: "snow", calls: ["schoolbus", "marshrut", "ring", "cargo"],
     note: ["Uchinchi hafta. Erta tong: yo'lda maktab mashinalari va yo'nalishli taksilar.", "Третья неделя. Раннее утро: на дорогах школьный транспорт и маршрутки.", "Week three. Early morning: school transport and minibuses are on the road."] },
   { n: ["Seshanba", "Вторник", "Tuesday"], h: 12, light: "day", calls: ["bobo", "clone", "learner", "crash_e"],
     note: ["Kunduzgi smena. Qidiruv xabarlariga e'tibor bering: kimdir yordam kutyapti.", "Дневная смена. Внимательно слушайте ориентировки: кто-то ждёт помощи.", "Day shift. Listen to the alerts carefully: someone is waiting for help."] },
-  { n: ["Chorshanba", "Среда", "Wednesday"], h: 19, light: "eve", calls: ["rage", "gift", "runner"],
+  { n: ["Chorshanba", "Среда", "Wednesday"], h: 19, light: "eve", wx: "rain", calls: ["rage", "gift", "runner"],
     note: ["Kechki tig'iz payt. Asablar tarang: avval o'zingiz xotirjam bo'ling.", "Вечерний час пик. Нервы на пределе: сначала успокойтесь сами.", "Evening rush hour. Tempers are short: stay calm yourself first."] },
   { n: ["Payshanba", "Четверг", "Thursday"], h: 23, light: "night", calls: ["refuse", "swap", "nighttaxi"],
     note: ["Tungi smena. Dalil — bodikamera yozuvi va tekshiruv natijasi.", "Ночная смена. Доказательства — запись бодикамеры и результаты проверки.", "Night shift. Your evidence is the body camera recording and the test results."] },

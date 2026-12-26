@@ -145,6 +145,18 @@ Foydalanuvchi so'rovi: xavfsizlik uchun mashinalarda haqiqiy raqamga o'xshash ra
 - YPX va taksi shahrida katta yo'llar bo'yida IMRS bannerlari (`shjihoz.js`: `board` ustun va ramka, `boardf` ikki tomonidagi logotip, o'zi yorug', kechasi ham ko'rinadi). Har 320 m katta yo'lga bittagacha, bitta 420 m kvadratda bittadan ko'p emas, ko'pi bilan 100 ta; yo'lga 30° burilgan, atrofidagi 13 m da daraxt ekilmaydi. Logotip `assets/shahar/imrs.webp` (foydalanuvchi bergan rasmdan kesib, 4 marta kattalashtirilgan), `build-ypx.mjs` va `build-taksi.mjs` uni `.webp` dataurl qilib qo'shadi.
 - Ko'rish: `test/yp/shahar.py` (`npx esbuild src/shtest.js ... --loader:.webp=dataurl`), bannerlar ro'yxati `S.boards` da (x, z, h).
 
+## Yomg'ir va qor (taksi va YPX, 2026-12-26)
+
+1-akkaunt qildi (foydalanuvchi so'rovi, branch `oyin/obhavo`).
+
+- Modul: `src/shobhavo.js`. `createWeather` ni `shdunyo.js` dagi `createWorld` chaqiradi: `W.wx.set("rain" | "snow" | "")`. Kun boshida `newDay` uni kunlik rejadagi `wx` dan oladi (`taksidata.js` dagi `DAYS`, `ypxdata.js` va `ypxdata2.js` dagi haftalar), kun kartochkasida ogohlantirish chiqadi (`UI.wx_rain`, `UI.wx_snow`, uch tilda).
+- Reja: taksida seshanba yomg'ir, juma qor. YPX'da 1-hafta: seshanba yomg'ir, juma qor; 2-hafta: seshanba qor, juma yomg'ir; 3-hafta: dushanba qor, chorshanba yomg'ir.
+- Ko'rinish: tomchilar (chiziqlar) va qor parchalari (nuqtalar) kamera atrofidagi qutida, harakatni videokarta hisoblaydi, ularning soni sifatga qarab (`high`, `mid`, `low`). Osmon bulutli, quyosh xira, tuman qalinroq (`shosmon.js`, `WX.ov`, `WX.fog`). Yomg'irda yer qorayadi va yaltiraydi, yo'lda ko'lmaklar (`shyer.js` dagi `ground()`). Qorda maysa, yo'lak va tomlar oq (`shbino.js`), yo'lda kulrang qor-shalabbo, g'ildirak izlari ochiq, daraxtlar biroz oqaradi (`shdaraxt.js`, `snowy`). Kabinada old oynada tomchilar yoki qor parchalari va ikkita tozalagich (`shkabina.js`, `windscreenRain`), yomg'ir ovozi (`shovoz.js`, ichkarida bo'g'iqroq).
+- Haydash: yo'l tutishi (`drive.mu`) yomg'irda 0,72, qorda 0,45 (quruq yo'l 1). Shahar mashinalari yomg'irda 0,9, qorda 0,74 tezlikda yuradi (`traffic.wx`). Bular o'yin uchun tanlangan koeffitsientlar, statistika emas.
+- Qotmaslik: hamma shader qiymatlari (`WX`) materiallar yaratilganda ulanadi, ob-havo almashganda shader qayta tuzilmaydi. Tomchi va parcha qatlamlari doim sahnada (ochiq havoda chiziladigan soni 0), shuning uchun `warm`/`rehearse` ularni oldindan tayyorlaydi. Vaqti o'zining (`WX.time`), pauzada to'xtaydi. Modulning qiymatlari `createWeather` da nolga qaytadi.
+- `shchiroq.js` hamma materiallarning `onBeforeCompile` ini o'raydi: materialning eski `onBeforeCompile` ini o'qib, ustiga yozib bo'lmaydi (shader ikki marta o'zgaradi). Qo'shimcha kerak bo'lsa, `snowy(material, fn)` kabi yangi funksiyani o'zingiz bering.
+- Sinov: `test/tk/obhavo.py` (rasmlar: ochiq, yomg'ir, qor, tashqari va kabina, tun; kunlik reja; `TKG.wx("rain")`), YPX'da `YPG.wx(...)`.
+
 ## Pauza (hamma o'yinlar, 2026-12-26)
 
 Foydalanuvchi so'rovi: hamma o'yinda o'yinni to'xtatib turish. Umumiy modul `src/pauza.js`: yuqoridagi «Pauza» tugmasi yoki P tugmasi to'xtatadi, P, Esc, Enter yoki «Davom ettirish» davom ettiradi. Har o'yinning o'z nusxasi (`createPause`) o'yin boshlanganda yasaladi va `exit()` da `stop()` bilan olib tashlanadi.

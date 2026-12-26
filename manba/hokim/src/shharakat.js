@@ -61,7 +61,7 @@ export function createNet(M) {
 }
 
 export function createTraffic(M, sig, { max = 60, net = createNet(M), rnd = Math.random, ring = [130, 330], on = {} } = {}) {
-  const cars = [], obst = [], E = M.E, o1 = {}, o2 = {}, B = 3.2; let uid = 0; const R0 = M.R0, now = { t: 0 };
+  const cars = [], obst = [], E = M.E, o1 = {}, o2 = {}, B = 3.2; let uid = 0, wx = 1; /* wx: rain and snow slow the city's cars down (shobhavo.js) */ const R0 = M.R0, now = { t: 0 };
   // weights for choosing a road to appear on: the wide ones carry more
   const roads = E.filter((e) => !e.inner && e.len - e.ca - e.cb > 24), near = (x, z, r) => { const l = []; for (const e of roads) { const m = (e.p.length >> 2) * 2, d = hyp(e.p[m] - x, e.p[m + 1] - z); if (d < r + e.len / 2 && !M.shut(e)) l.push(e); } return l; };
   const insert = (S, c) => { const l = S.cars; let i = l.length; while (i > 0 && l[i - 1].t > c.t) i--; l.splice(i, 0, c); }, leave = (S, c) => { const i = S.cars.indexOf(c); if (i >= 0) S.cars.splice(i, 1); };
@@ -148,7 +148,7 @@ export function createTraffic(M, sig, { max = 60, net = createNet(M), rnd = Math
     if ((T2 -= dt) <= 0) { T2 = 2.1; if (cars.filter((c) => c.kind === "bus").length < Math.max(2, max / 14)) spawnBus(px, pz, hx, hz); }
     for (const c of cars) {
       if (c.manual || !c.seg) continue; if (c.frozen) { c.v = 0; c.brake = 1; continue; }
-      let S = c.seg; const vm = c.fast || S.v * c.pace; let lim = vm, d, v, lead; if (S.lane && !c.way && !c.gone) plan(c); if (S.lane && c.way && (!c.cv || c.cv.A !== S)) c.cv = net.curve(S, net.into(S, c.way));
+      let S = c.seg; const vm = c.fast || S.v * c.pace * wx; let lim = vm, d, v, lead; if (S.lane && !c.way && !c.gone) plan(c); if (S.lane && c.way && (!c.cv || c.cv.A !== S)) c.cv = net.curve(S, net.into(S, c.way));
       [d, v, lead] = look(c, px, pz); const flee = fl(c), wild = c.kind === "flee", pri = wild || (c.cop && flee); if (wild && lead && lead.cop && d > 3 + Math.max(0, c.v - v) * 1.1) { d = 1e3; v = 0; lead = null; } // the runaway does not wait for the police (he brakes only so as not to drive into them) and runs over crossings without looking at people; inside a junction the others let it and the chasing crews pass first
       if (S.lane) {
         // bends of the road itself
@@ -186,5 +186,5 @@ export function createTraffic(M, sig, { max = 60, net = createNet(M), rnd = Math
   // the one behind waits for the one ahead; side by side the older one goes first
   const hits = (c, st) => { const fx = Math.sin(c.h), fz = Math.cos(c.h); for (const q of cars) { if (q === c || Math.abs(q.x - c.x) > 16 || Math.abs(q.z - c.z) > 16 || Math.abs((q.y || 0) - (c.y || 0)) > 2.5) continue; const R = (c.L + q.L) / 2 + .6; if ((q.x - c.x) ** 2 + (q.z - c.z) ** 2 > R * R) continue; const a = touch(c, q, fx * (st + .14), fz * (st + .14)); if (!a) continue; const r = (a[0] * fx + a[1] * fz) / (hyp(a[0], a[1]) || 1); if (touch(c, q, 0, 0)) { if (r > -.25 && c.id > q.id && !q.frozen) return true; continue; } if (r > .3 || (r > -.3 && (c.id > q.id || q.v < .12))) return true; } return false; };
   const fill = (px, pz, h, n = max) => { let k = 0; for (let i = 0; i < n * 12 && k < n; i++) if (spawn(px, pz, Math.sin(h), Math.cos(h), 28, ring[1], true)) k++; return k; };
-  return { cars, obst, net, add, remove, put, update, fill, clearOf, spawn, touch, freeAt, near, detach, pose: (c) => pose(c, true), plan, set walkers(w) { walkers = w; }, get max() { return max; }, set max(v) { max = v; } };
+  return { cars, obst, net, add, remove, put, update, fill, clearOf, spawn, touch, freeAt, near, detach, pose: (c) => pose(c, true), plan, set walkers(w) { walkers = w; }, get wx() { return wx; }, set wx(v) { wx = v; }, get max() { return max; }, set max(v) { max = v; } };
 }

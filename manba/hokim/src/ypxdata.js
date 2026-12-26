@@ -41,13 +41,13 @@ export const METERS = [
 export const DAYS = [
   { n: ["Dushanba", "Понедельник", "Monday"], h: 8, light: "day", calls: ["school", "phone", "belt", "birth"],
     note: ["Ertalabki tig'iz payt. Maktab oldida bolalar ko'p, haydovchilar shoshadi.", "Утренний час пик. У школы много детей, водители спешат.", "Morning rush hour. Many children near the school, and drivers are in a hurry."] },
-  { n: ["Seshanba", "Вторник", "Tuesday"], h: 13, light: "day", calls: ["docs", "accident", "relative", "teen"],
+  { n: ["Seshanba", "Вторник", "Tuesday"], h: 13, light: "day", wx: "rain", calls: ["docs", "accident", "relative", "teen"],
     note: ["Kunduzgi smena. Bugun qidiruv ham, YTH ham bo'lishi mumkin: ratsiyani diqqat bilan tinglang.", "Дневная смена. Возможны и розыск, и ДТП: слушайте рацию внимательно.", "Day shift. There may be a wanted car or a crash: listen to the radio carefully."] },
   { n: ["Chorshanba", "Среда", "Wednesday"], h: 17, light: "eve", calls: ["blogger", "lights", "bribe"],
     note: ["Kechki tig'iz payt. Svetoforlar yuklamaga chidamasligi mumkin.", "Вечерний час пик. Светофоры могут не выдержать нагрузки.", "Evening rush hour. Traffic lights may fail."] },
   { n: ["Payshanba", "Четверг", "Thursday"], h: 21, light: "night", calls: ["drunk", "clean", "stolen"],
     note: ["Tungi smena: ko'cha bo'shroq, lekin mast haydovchilar shu paytda chiqadi.", "Ночная смена: улицы свободнее, но пьяные водители выезжают именно сейчас.", "Night shift: the streets are emptier, but this is when drunk drivers go out."] },
-  { n: ["Juma", "Пятница", "Friday"], h: 17, light: "eve", calls: ["tint", "accident2", "father", "racer"],
+  { n: ["Juma", "Пятница", "Friday"], h: 17, light: "eve", wx: "snow", calls: ["tint", "accident2", "father", "racer"],
     note: ["Haftaning oxirgi kuni. Kechagi ishlar davom etadi: kimdir hujjatni «yopib berishni» so'rashi mumkin.", "Последний день недели. Вчерашние дела продолжаются: кто-то может попросить «закрыть» материалы.", "The last day of the week. Yesterday's cases go on: someone may ask you to make the papers disappear."] }
 ];
 
@@ -216,6 +216,8 @@ export const CRASH = {
 Object.assign(CRASH, CRASH2);
 
 export const UI = {
+  wx_rain: ["Bugun yomg'ir yog'yapti: yo'l sirpanchiq, tormoz yo'li uzayadi. Tezlikni pasaytiring va oldingi mashinadan uzoqroq yuring.", "Сегодня идёт дождь: дорога скользкая, тормозной путь длиннее. Снизьте скорость и держите дистанцию больше.", "It is raining today: the road is slippery and braking distances are longer. Slow down and leave more room to the car ahead."],
+  wx_snow: ["Bugun qor yog'yapti: yo'lda qor va shalabbo, mashina oson sirpanadi. Sekin haydang, keskin tormoz bermang, burilishlarda ehtiyot bo'ling.", "Сегодня идёт снег: на дороге снег и слякоть, машину легко занести. Езжайте медленно, не тормозите резко, осторожнее на поворотах.", "It is snowing today: there is snow and slush on the road and the car skids easily. Drive slowly, avoid hard braking and take turns carefully."],
   title: ["YPX inspektori", "Инспектор ДПС (YPX)", "Road patrol inspector (YPX)"],
   loadS: ["Yuklanmoqda…", "Загрузка…", "Loading…"], loading: ["Shahar yuklanmoqda…", "Город загружается…", "Loading the city…"],
   noFile: ["Shahar fayllari yuklanmadi. Internetni tekshirib, qayta urinib ko'ring.", "Файлы города не загрузились. Проверьте интернет и попробуйте ещё раз.", "The city files did not load. Check your connection and try again."],
