@@ -25,7 +25,7 @@ with sync_playwright() as p:
             bos("[data-v=new]"); kut("!!document.querySelector('[data-v=go]')"); bos("[data-v=go]"); kut(f"!{G}.busy", 90)
             if oyin == "tk":
                 J("(()=>{ for(let i=0;i<14&&!(TKG.D.offer&&TKG.D.offer.toPick>700&&TKG.D.offer.toPick<2500);i++) TKG.D.offer=TKG.offerOf('std'); TKG.accept(); TKG.sim(1.5); })()")
-            else: J("(()=>{ YPG.D.gap=0; for(let i=0;i<60&&!YPG.goal;i++) YPG.sim(.5); YPG.sim(1.5); })()") if J("'goal' in YPG") else J("YPG.sim(6)")
+            else: N["smena ko'cha chetida boshlanadi"] = J("(()=>{ const n=YPG.M.near(YPG.car.x,YPG.car.z,30); return !n.e.inner && n.s>20 && n.s<n.e.len-20 && Math.abs(n.side)<n.e.w/2; })()"); J("(()=>{ YPG.D.gap=0; for(let i=0;i<60&&!YPG.goal;i++) YPG.sim(.5); YPG.sim(1.5); })()") if J("'goal' in YPG") else J("YPG.sim(6)")
             J(f"{G}.shotNow()"); g.screenshot(path=f"{OUT}/{oyin}_{w}_kichik.png")
             # kichik xaritaning o'ziga bosish
             bos(".tk-map"); N["kichik xaritaga bosilsa ochiladi"] = ochiq(); J(f"{G}.bigMap.finish()"); a = at(); g.screenshot(path=f"{OUT}/{oyin}_{w}_katta.png")
@@ -43,7 +43,8 @@ with sync_playwright() as p:
                 g.mouse.move(X, Y); g.mouse.down(); [g.mouse.move(X + i * ux, Y + i * uy) for i in range(1, 9)]; g.mouse.up(); g.wait_for_timeout(150); a1 = at()
                 g.mouse.wheel(0, -200); g.wait_for_timeout(150); a2 = at(); kerak = min(2.4, a1["k"] * 1.6487) / a1["k"]
             N["surish barmoqqa teng"] = abs((a0["cx"] - a1["cx"]) * a0["k"] - 8 * ux) < 3 and abs((a0["cz"] - a1["cz"]) * a0["k"] - 8 * uy) < 3; N["kattalashtirish"] = abs(a2["k"] / a1["k"] / kerak - 1) < .06
-            bos("[data-z=out]"); g.wait_for_timeout(450); N["− tugmasi"] = at()["k"] < a2["k"]; bos("[data-z=me]"); g.wait_for_timeout(450); q = at(); m = J(f"[{G}.car.x, {G}.car.z]"); N["mening joyim"] = abs(q["cx"] - m[0]) < 90 / q["k"] and abs(q["cz"] - m[1]) < 90 / q["k"]
+            bos("[data-z=out]"); g.wait_for_timeout(450); N["− tugmasi"] = at()["k"] < a2["k"]; bos("[data-z=me]"); g.wait_for_timeout(450); q = at(); m = J(f"[{G}.car.x, {G}.car.z]"); R = J(f"{G}.M.R0"); joy = lambda c, m, lo, hi, y: abs(c - m) < 90 / q["k"] or (m > c and c + y / q["k"] > hi) or (m < c and c - y / q["k"] < lo)  # mashina shahar chetida bo'lsa, xarita chetida to'xtaydi
+            N["mening joyim"] = joy(q["cx"], m[0], R[0], R[2], w / 2) and joy(q["cz"], m[1], R[1], R[3], h / 2)
             bos("[data-z=all]"); g.wait_for_timeout(450)
             for _ in range(12): bos("[data-z=out]"); g.wait_for_timeout(60)
             g.wait_for_timeout(350); N["butun shahar sig'adi"] = at()["k"] <= at()["kMin"] * 1.02; J(f"{G}.bigMap.finish()"); g.screenshot(path=f"{OUT}/{oyin}_{w}_shahar.png")

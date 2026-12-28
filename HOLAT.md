@@ -209,7 +209,9 @@ Keyingi safar yangilash yo'li (o'yin yangi `.osm.pbf` dan qayta yig'iladi):
 2. `python3 xarita/markaz.py osm-raw.json center.json` — piyoda o'tish joylari (zebra va svetoforli), maktab, bog'cha, shifoxona. Binolarning eski «uslubi» endi kerak emas (`buildings` bo'sh).
 3. `python3 xarita/eski.py assets/shahar/xarita.bin eski.json` — hozirgi xaritadagi binolarning turi va do'koni, o'zgarmagan binolar avvalgidek qolishi uchun.
 4. `XARITA_ESKI=eski.json python3 xarita/xarita.py tashkent.json center.json <papka>` va natijadagi `xarita.bin` ni `assets/shahar/` ga ko'chirish; keyin `node build-taksi.mjs`, `node build-ypx.mjs` (faqat `shahar-xarita.js` o'zgaradi).
-5. Sinov: `node test/yp/harakat2.mjs 40` (tegish va turib qolish 0 bo'lishi kerak), `test/tk/hafta.py`, `test/yp/hafta.py`, `test/yp/taqib.py 40`.
+5. Sinov: `node test/yp/harakat2.mjs 40` (tegish va turib qolish 0 bo'lishi kerak), `test/tk/hafta.py`, `test/yp/hafta.py`, `test/yp/taqib.py 40`; kamera belgilari va to'xtash chizig'i uchun `test/umum/belgi.py`, `node test/umum/chiziq.mjs`, `test/umum/xarita.py`.
+
+Kodda ko'cha raqami (`M.E[853]` kabi) yozilmaydi: xarita yangilansa, raqamlar o'zgaradi. Joy koordinata bilan topiladi (`M.near(x, z, ...)`). 27.12.2026 xaritasida YPX posti shu sababli Mustaqillik shoh ko'chasidan chorraha o'rtasiga o'tib qolgan edi, endi u ham koordinata bilan topiladi.
 
 `xarita2.py` ga bitta qoida qo'shildi: chorrahaga 24 m dan yaqin piyoda o'tish joyi chorrahaning o'z o'tish joyi hisoblanadi. Busiz yangi ma'lumotda Amir Temur xiyoboni yonida (1500, 1312) ikki o'tish joyi orasida 18 m qolib, mashinalar o'rtada qamalib qolardi (`harakat2.mjs` da «turib» 131, endi 0). O'yindagi «Qoidalar» oynasida xarita sanasi yozilgan (`taksidata.js`, `ypxdata.js`).
 
