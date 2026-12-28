@@ -2,7 +2,7 @@
 import sys; sys.path.insert(0, __import__("os").path.dirname(__file__)); from oyna import *
 with sync_playwright() as p:
     b, g, er = ochish(p); ok = []
-    yoqilgi(g, "first-child"); f = g.evaluate("[TKG.S.fuel, TKG.S.cng, TKG.D.paid]"); print("benzin, metan, to'langan:", f); ok.append((f[0] > 15 or f[1] > 10) and f[2] > 0)
+    yoqilgi(g, "first-child", majbur=True); f = g.evaluate("[TKG.S.fuel, TKG.S.cng, TKG.D.paid]"); print("benzin, metan, to'langan:", f); ok.append((f[0] > 15 or f[1] > 10) and f[2] > 0)
     g.evaluate("TKG.park({cx:TKG.START.x, cz:TKG.START.z, ch:TKG.START.h})"); g.evaluate("TKG.sim(.2)")
     r = g.evaluate("(()=>{const a=[TKG.car.x,TKG.car.z], f=TKG.S.fuel+TKG.S.cng; TKG.sim(3,{gas:true}); return [Math.hypot(TKG.car.x-a[0],TKG.car.z-a[1]), f-TKG.S.fuel-TKG.S.cng, TKG.D.fuel]})()"); print("3 s gaz: metr, yoqilg'i, so'm", r); ok.append(r[0] > 15 and r[1] > 0 and r[2] > 0)
     info = g.evaluate("""(()=>{ const M=TKG.M, net=TKG.net, car=TKG.car; let best=null;
