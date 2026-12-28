@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { headlight } from "./shchiroq.js";
+import { blinkLamps } from "./shradar.js";
 import { createCabin, createHands, HINGE } from "./shkabina.js";
 import { plateTexture } from "./shpatrul.js";
 
@@ -194,15 +195,16 @@ export function createSportCar(scene, C, env, { hi = true, plate = "UZ A 021 FB"
   const flash = new THREE.PointLight("#3c6cff", 0, 26, 1.6); flash.position.set(0, .9, 2.8); if (hi) g.add(flash);
   const spr = [[-1, .21, .505, 2.6], [1, .21, .505, 2.6], [-1, .21, ry + .03, rz - .12], [1, .21, ry + .03, rz - .12], [-1, .21, wy + .03, wz + .1], [1, .21, wy + .03, wz + .1]].map(([s, x, y, z]) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: s < 0 ? "#2f66ff" : "#ff2a1c", transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })); m.position.set(s * x, y, z); m.scale.set(.85, .6, 1); m.userData.s = s; g.add(m); return m; });
   const heads = [-1, 1].map((s) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: "#eaf4ff", transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })); m.position.set(s * .56, .68, 2.50); m.scale.set(.8, .8, 1); g.add(m); return m; });
+  const bl = blinkLamps(g, [body], { f: [.74, .66], r: [.80, .885], L: SPORT.L, hi, glow });
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(SPORT.W * 1.0, SPORT.L * 1.08).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ alphaMap: soft, color: "#000", transparent: true, opacity: .62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); sh.position.y = .03; sh.renderOrder = 1; g.add(sh);
 
-  const hide = [body, glass, doorG, cab, sh, ...spr, ...heads, bar, ...wheels.map((w) => w.p)];
+  const hide = [body, glass, doorG, cab, sh, ...spr, ...heads, ...bl.list, bar, ...wheels.map((w) => w.p)];
   const S = { group: g, body, cab, cabin, hands, wheels, siren: false, C: { L: SPORT.L, W: SPORT.W, R }, eye: cabin.eye, screen: cabin.screen, get inside() { return !!S.eyes; }, setMap: cabin.setMap, gauges: (d) => cabin.gauges({ ...d, top: SPORT.top, rmax: 8000, step: 40 }),
     open: 0, setDoor(u) { S.open = u; doorG.rotation.y = cabin.pivot.rotation.y = -1.12 * u; if (!S.eyes) { cab.visible = u > .01; hands.g.visible = false; } },
     inside_(on) { S.eyes = on; hands.g.visible = on; cab.visible = on || S.open > .01; sh.visible = !on; for (const q of [...spr, ...heads]) q.visible = !on; },
     update(d, dt, t) {
       g.position.set(d.x, d.y, d.z); g.rotation.set(d.pitch, d.h, d.roll); for (let i = 0; i < 4; i++) { const w = wheels[i]; w.p.position.y = R + d.sus[i]; w.p.rotation.set(0, (w.f ? d.steer : 0) + (w.sd < 0 ? Math.PI : 0), 0); w.m.rotation.x = d.spin * w.sd % 6.2832; }
-      cabin.update(d, dt); const nt = env.night.value; tailM.emissiveIntensity = .35 + nt * .9 + (d.brk > .05 && d.u > -.3 ? 2.6 : 0); for (const h of heads) h.material.opacity = nt * .9;
+      cabin.update(d, dt); const nt = env.night.value; tailM.emissiveIntensity = .35 + nt * .9 + (d.brk > .05 && d.u > -.3 ? 2.6 : 0); for (const h of heads) h.material.opacity = nt * .9; bl.set(d, nt);
       { const f = SPORT.L / 2 - .15; headlight(d.x + Math.sin(d.h) * f, d.y, d.z + Math.cos(d.h) * f, d.h, nt * 14 * (S.dim ?? 1)); }
       if (S.siren) { const q = t % .9, b = (q < .08 || (q > .16 && q < .24)) ? 1 : 0, r = (q > .45 && q < .53) || (q > .61 && q < .69) ? 1 : 0; for (const [s, m] of leds) m.emissiveIntensity = (s < 0 ? b : r) * 7; for (const q of spr) q.material.opacity = (q.userData.s < 0 ? b : r) * (.55 + nt * .45); flash.color.set(r ? "#ff2a1c" : "#2f66ff"); flash.intensity = (b || r) * (14 + nt * 42); }
       else { for (const [, m] of leds) m.emissiveIntensity = 0; for (const q of spr) q.material.opacity = 0; flash.intensity = 0; }
