@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { carMaterial } from "./shmodel.js";
 import { headlight } from "./shchiroq.js";
+import { blinkLamps } from "./shradar.js";
 import { createCabin, createHands, EYE, HINGE } from "./shkabina.js";
 
 /** what the physics needs to know about the car (Cobalt 1.5, 106 o.k.) */
@@ -71,6 +72,7 @@ export function createTaxiCar(scene, C, PC, env, { hi = true, glow, soft, plate 
   const sign = roofSign(hi); sign.g.position.set(0, top - .012, zs); g.add(sign.g);
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(c.W * .86, c.L * 1.1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ alphaMap: soft, color: "#000", transparent: true, opacity: .6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); sh.position.y = .03; sh.renderOrder = 1; g.add(sh);
   const heads = [-1, 1].map((s) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: "#fff1d6", transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })); m.position.set(s * .62, .70, c.L / 2 - .08); m.scale.set(.85, .85, 1); g.add(m); return m; });
+  const bl = blinkLamps(g, [body], { f: [.74, .76], r: [.72, .88], L: c.L, hi, glow });
   // ---- the cabin, drawn only when one looks from inside
   const cabin = createCabin(PC, { hi }), cab = cabin.cab; cab.scale.copy(K); cab.visible = false; g.add(cab); if (cabin.rc) g.add(cabin.rc); const hands = createHands(PC, cabin, { hi }); hands.g.visible = false;
   // the side mirrors' glass goes onto the back of the Cobalt's own mirror housings (x .83–1.06, y 1.10–1.23, z .55)
@@ -78,7 +80,7 @@ export function createTaxiCar(scene, C, PC, env, { hi = true, glow, soft, plate 
     // a dark rim behind the glass hides the housing's own rough back
     const sh = new THREE.Shape(), w = .26 / (K.x * 1.5) / 2, h = .15 / (K.y * 1.05) / 2, r = .03; sh.moveTo(-w + r, -h); sh.lineTo(w - r, -h); sh.quadraticCurveTo(w, -h, w, -h + r); sh.lineTo(w, h - r); sh.quadraticCurveTo(w, h, w - r, h); sh.lineTo(-w + r, h); sh.quadraticCurveTo(-w, h, -w, h - r); sh.lineTo(-w, -h + r); sh.quadraticCurveTo(-w, -h, -w + r, -h);
     const rim = new THREE.Mesh(new THREE.ShapeGeometry(sh, 4), new THREE.MeshLambertMaterial({ color: "#191b1d", side: THREE.DoubleSide })); rim.position.z = -.007; m.add(rim); } });
-    const hide = [body, doorG, cab, sh, sign.g, ...heads, ...wheels.map((w) => w.p)];
+    const hide = [body, doorG, cab, sh, sign.g, ...heads, ...bl.list, ...wheels.map((w) => w.p)];
   let free = true;
   const S = { group: g, body, cab, cabin, hands, wheels, C: c, eye: SEATS.driver, dim: 1, screen: cabin.screen, get inside() { return !!S.eyes; }, setMap: cabin.setMap, gauges: cabin.gauges,
     /** the roof sign is lit while the taxi is free */
@@ -90,7 +92,7 @@ export function createTaxiCar(scene, C, PC, env, { hi = true, glow, soft, plate 
     world(x, y, z) { return V(x, y, z).applyMatrix4(g.matrixWorld); },
     update(d, dt, t) { // d: the physics
       g.position.set(d.x, d.y, d.z); g.rotation.set(d.pitch, d.h, d.roll); for (let i = 0; i < 4; i++) { const w = wheels[i]; w.p.position.y = c.R + d.sus[i]; w.p.rotation.set(0, (w.f ? d.steer : 0) + (w.sd < 0 ? Math.PI : 0), 0); w.m.rotation.x = d.spin * w.sd % 6.2832; } cabin.update(d, dt);
-      const nt = env.night.value, brk = d.brk > .05 && d.u > -.3 ? 1 : 0, lit = nt > .25 ? 1 : 0; bodyM.userData.aL.value.set(brk, lit, lit, 0); for (const h of heads) h.material.opacity = nt * .9; sign.set(free, nt);
+      const nt = env.night.value, brk = d.brk > .05 && d.u > -.3 ? 1 : 0, lit = nt > .25 ? 1 : 0; bodyM.userData.aL.value.set(brk, lit, lit, 0); for (const h of heads) h.material.opacity = nt * .9; bl.set(d, nt); sign.set(free, nt);
       const f = c.L / 2 - .15; headlight(d.x + Math.sin(d.h) * f, d.y, d.z + Math.cos(d.h) * f, d.h, nt * 14 * (S.dim ?? 1)); if (S.eyes) hands.update(); g.updateMatrixWorld(true); },
     mirror(r, sc, dt) { if (S.eyes) cabin.mirrors(r, sc, dt, hide); } };
   return S;

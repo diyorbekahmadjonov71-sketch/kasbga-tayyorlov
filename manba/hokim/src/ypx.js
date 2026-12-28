@@ -14,6 +14,7 @@ import { fayl, fayllar, bigNow, bigLater } from "./yukla.js";
 import { createStart } from "./boshoyna.js";
 import { createPause, PZ, PZL } from "./pauza.js";
 import { createSound } from "./shovoz.js";
+import { createBlink, createRadar } from "./shradar.js";
 import { createMotor } from "./shmotor.js";
 import { createSportCar, SPORT } from "./shsport.js";
 import { HOME, HUI, FAMILY } from "./ypxhome.js";
@@ -53,7 +54,7 @@ export async function start(host, opts = {}){
   </header>
   <canvas class="tk-map" width="340" height="340"></canvas><div class="yp-str"></div><div class="yp-osm">© OpenStreetMap contributors</div>
   <div class="tk-nav" hidden><b></b><span></span></div>
-  <div class="tk-dash"><div class="tk-spd"><b>0</b><small></small></div><div class="tk-lim"><span>60</span></div><div class="tk-belt yp-bar"></div></div>
+  <div class="tk-dash"><div class="tk-spd"><b>0</b><small></small></div><div class="tk-lim"><span>60</span></div><div class="tk-rad" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h3l1.6-2.4h8.8L18 8h3v11H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg><b></b></div><div class="tk-belt yp-bar"></div></div>
   <section class="tk-phone" aria-live="polite"><div class="tk-ph-h"><b class="yp-r"></b><span class="tk-ph-s"></span></div><div class="tk-ph-b"></div></section>
   <div class="hk-fxs tk-toasts" aria-live="assertive"></div>
   <button class="tk-act" hidden></button>
@@ -99,11 +100,12 @@ export async function start(host, opts = {}){
   const label = (uk, kb) => t_(UI[uk]) + (touch || !kb ? "" : " (" + kb + ")");
   const music = createMusic(root, { lang: () => li, touch, signal: off_.signal }); // YouTube musiqasi: panel va yuqoridagi tugma (musiqa.js)
   let pz = null; // the pause (pauza.js), made when the game starts
+  const blink = createBlink({ dash: $(".tk-dash"), spd: $(".tk-spd"), snd: { tick: k => snd && snd.tick(k) }, label: k => t_(UI.blink[k - 1]) }); let radar = null; // povorotnik va antiradar (shradar.js)
   function labels(){
     document.documentElement.lang = LANGS[li]; root.setAttribute("aria-label", t_(UI.title)); $(".yp-ti").textContent = t_(UI.title); $(".yp-r").textContent = t_(UI.radio); $(".tk-spd small").textContent = t_(UI.kmh);
     const b = a => root.querySelector(`.hk-btns [data-a=${a}]`); b("siren").textContent = label("siren", "L"); b("body").textContent = label("body", "K"); b("cam").textContent = label("view", "C"); b("help").textContent = t_(UI.rules); b("pause").textContent = t_(PZL.btn) + (touch ? "" : " (P)"); b("pause").setAttribute("aria-label", t_(PZL.btn)); b("exit").textContent = t_(UI.exit);
     root.querySelectorAll(".tk-touch button").forEach(q => { const n = t_(UI.touch[q.dataset.k]); q.setAttribute("aria-label", n); if(q.dataset.k === "gas" || q.dataset.k === "brake") q.textContent = n; });
-    music.labels();
+    music.labels(); blink.labels();
   }
   labels();
   let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
@@ -143,7 +145,7 @@ export async function start(host, opts = {}){
   car.set(POST.road.x, POST.road.z, POST.road.h); W.setTime(9); W.S.start(); prog(.85); await new Promise(r => setTimeout(r, 0));
   for(let k = 0; k < 400 && W.S.stream(car.x, car.z, 120) > 0; k++){ prog(.85 + Math.min(.06, k * .003)); await new Promise(r => setTimeout(r, 0)); if(start0.st.gone) return bye(); }
   await W.addModels({ cars: window.ShMashina, people: window.ShOdam }); prog(.94); if(start0.st.gone) return bye(); const people = W.people, P = people.Odam; pat.setMap(mapCv);
-  snd = createSound({ motor: createMotor }); const chase = createChase(M);
+  snd = createSound({ motor: createMotor }); const chase = createChase(M); radar = createRadar({ M, el: $(".tk-rad"), snd, label: () => t_(UI.radar), far: d => `${Math.round(d / 10) * 10} ${t_(UI.metre)}` });
 
   // a soft light on faces during a conversation in the dark
   const face = new THREE.PointLight("#fff1dc", 0, 9, 1.5); if(q.hi) scene.add(face);
@@ -194,7 +196,7 @@ export async function start(host, opts = {}){
   function newDay(){
     clearScene(); mark = null; traffic.cars.slice().forEach(c => traffic.remove(c)); W.walkers.clear();
     D = { day: S.day, t: 0, k: -1, gap: 7, call: null, phase: "patrol", stops: 0, reps: [], chases: 0, helped: 0, over: false, before: { ...S.m } }; if(S.mid && S.mid.d === S.day) Object.assign(D, S.mid.D);
-    S.body = false; setSiren(false); W.wx.set(days()[S.day].wx || ""); car.set(POST.road.x, POST.road.z, POST.road.h); chase.first = true; setLight(); traffic.fill(car.x, car.z, car.h); W.walkers.fill(car.x, car.z, car.h);
+    S.body = false; setSiren(false); blink.off(); radar.reset(); W.wx.set(days()[S.day].wx || ""); car.set(POST.road.x, POST.road.z, POST.road.h); chase.first = true; setLight(); traffic.fill(car.x, car.z, car.h); W.walkers.fill(car.x, car.z, car.h);
   }
   function clearScene(){
     for(const f of extras.splice(0)) f(); W.extraCars.length = 0; W.mateAt.on = false; traffic.obst.length = 3; // the first three are the player's own car
@@ -360,7 +362,7 @@ export async function start(host, opts = {}){
   const foot = { on: false, h: 0 }; let cut = false; // cut: a film cut, so the camera does not fly through his head or the car
   const seatIn = p => { p.clip = "otirm"; p.old = null; p.f = 1; p.x = p.y = p.z = p.h = 0; const j = p.joint("Head"), e = pat.eye.clone().applyMatrix4(pat.group.matrixWorld), dy = -j.y - .11, dz = -j.z - .10; p.h = car.h; p.x = e.x + sin(p.h) * dz - cos(p.h) * j.x; p.z = e.z + cos(p.h) * dz + sin(p.h) * j.x; p.y = e.y + dy; };
   const doorPt = () => { const [x, , z] = car.world(1.62, 0, -.12); return { x, z }; }, side = (a, b, c) => { const [x, y, z] = car.world(a, b, c); return V3(x, y, z); };
-  async function getOut(){ busy = true; car.u = car.v = car.r = 0; W.pose(.01, simT); me = new P(S.ayol ? "ypxf" : "ypx", { far: true }); seatIn(me); me.ob = obst(me.x, me.z, .1);
+  async function getOut(){ busy = true; car.u = car.v = car.r = 0; blink.off(); W.pose(.01, simT); me = new P(S.ayol ? "ypxf" : "ypx", { far: true }); seatIn(me); me.ob = obst(me.x, me.z, .1);
     // first the door opens in full view, then he steps out and straightens up
     setShot(side(4.0, 1.6, 2.5), side(.8, .95, -.1), 46); await wait(.35); await tween(.6, u => pat.setDoor(ease(u))); const a = [me.x, me.y, me.z, me.h], b = doorPt(), y1 = gy(b.x, b.z, car.y), h1 = car.h + Math.PI * .5; me.play("tur", .85); await tween(1.05, u => { const e = ease(u); me.x = lerp(a[0], b.x, e); me.z = lerp(a[2], b.z, e); me.y = lerp(a[1], y1, Math.min(1, e * 1.25)); me.h = a[3] + (h1 - a[3]) * ease(Math.min(1, u * 1.5)); });
     tween(.5, u => pat.setDoor(1 - ease(u))); await wait(.3); foot.on = true; foot.h = me.h; shot = null; cut = true; return me; }
@@ -595,7 +597,7 @@ export async function start(host, opts = {}){
     if(e.code === "KeyC" && down && !e.repeat && D && D.view && ov.hidden){ D.view(); return; }
     if(kmap[e.code]){ if(!down || talkEl.hidden){ keys[kmap[e.code]] = down; if(ov.hidden && talkEl.hidden) e.preventDefault(); } }
     if(!down || e.repeat || !ov.hidden || !talkEl.hidden) return;
-    if(e.code === "KeyE") act(); if(e.code === "KeyL") setSiren(!siren); if(e.code === "KeyK") setBody(!S.body); if(e.code === "KeyC") nextCam(); if(e.code === "KeyR") backup(); if(e.code === "KeyX") quitChase(); if(e.code === "Escape") helpModal();
+    if(e.code === "KeyE") act(); if(e.code === "KeyL") setSiren(!siren); if(e.code === "KeyK") setBody(!S.body); if(e.code === "KeyC") nextCam(); if(e.code === "KeyR") backup(); if(e.code === "KeyX") quitChase(); if(e.code === "Comma" || e.code === "BracketLeft") blink.set(1); if(e.code === "Period" || e.code === "BracketRight") blink.set(2); if(e.code === "Escape") helpModal();
   };
   function nextCam(){ if(D && D.view) return D.view(); if(busy || shot) return; camMode = (camMode + 1) % 2; look.x = look.y = 0; chase.first = true; cut = true; }
   // drag to look round (inside the car and outside)
@@ -639,7 +641,7 @@ export async function start(host, opts = {}){
   }
   let hudT = 0, mapT = 0; const north = ["Sh", "С", "N"], strEl = $(".yp-str");
   function drawMap(){
-    const dots = []; for(const c of traffic.cars) if(c !== mark && dist(c, car) < 210) dots.push(c.cop ? { x: c.x, z: c.z, c: "#4f86e0", r: 5 } : { x: c.x, z: c.z, c: "#7e8d99", r: 3 }); dots.push({ x: POST.x, z: POST.z, c: "#4f86e0", r: 6 }); if(W.mateAt.on) dots.push({ x: W.mateAt.x, z: W.mateAt.z, c: "#4f86e0", r: 6 });
+    const dots = []; for(const c of traffic.cars) if(c !== mark && dist(c, car) < 210) dots.push(c.cop ? { x: c.x, z: c.z, c: "#4f86e0", r: 5 } : { x: c.x, z: c.z, c: "#7e8d99", r: 3 }); radar.dots(car, dots); dots.push({ x: POST.x, z: POST.z, c: "#4f86e0", r: 6 }); if(W.mateAt.on) dots.push({ x: W.mateAt.x, z: W.mateAt.z, c: "#4f86e0", r: 6 });
     map.draw(car, { route: goal && route ? route.p : null, col: D.phase === "chase" ? "#ff5a4a" : "#3b9bff", goal, goalCol: mark ? "#ff8a1f" : "#2f8cff", pulse: mark ? sin(simT * 6) : 0, dots, north: north[li], zoom: 1 + Math.min(.55, Math.abs(car.u) * .02) });
   }
   function drawHud(){ const kmh = Math.abs(car.u) * 3.6, lim = D.limit || 60; $(".tk-spd b").textContent = Math.round(kmh); $(".tk-spd").classList.toggle("over", kmh > lim + 5 && !siren); $(".tk-lim span").textContent = lim; const s = D.street >= 0 ? names(D.street) : ""; if(strEl.textContent !== s) strEl.textContent = s; const a = action(); actBtn.hidden = !a; if(a){ const q = t_(UI[a[0]]); actBtn.textContent = touch ? q.replace(" (E)", "") : q; actBtn.disabled = !a[1]; actBtn.style.opacity = a[1] ? 1 : .8; } drawTop(); }
@@ -659,7 +661,7 @@ export async function start(host, opts = {}){
     else if(idleT > 5 && D && D.phase === "patrol" && !look.t && running){ orbit += dt * .16; const a = car.h + 2.2 + sin(orbit) * .5; p = V3(car.x + sin(a) * 6.6, car.y + 1.7, car.z + cos(a) * 6.6); if(wallAt(p.x, p.z)) p.set(car.x - sin(car.h) * 7, car.y + 2.4, car.z - cos(car.h) * 7); l = V3(car.x, car.y + .85, car.z); k = 1.5; fov = 46; chase.first = true; }
     else { orbit = 0; const f = chase.first; chase.update(car, dt, look.x, look.y); p = chase.p; l = chase.l; fov = chase.fov; k = f && !cut ? 3 : 0; }
     if(k && !cut && camPos.distanceTo(p) < 70){ camPos.lerp(p, 1 - Math.exp(-dt * k)); camLook.lerp(l, 1 - Math.exp(-dt * k * 1.4)); } else { camPos.copy(p); camLook.copy(l); } const jump = cut; cut = false;
-    if(inside && (gT -= dt) <= 0){ gT = .05; pat.gauges({ rpm: car.rpm, kmh: Math.abs(car.u) * 3.6, gear: car.gear, rev: car.u < -.3, limit: D && D.limit || 60, siren, t: simT, unit: t_(UI.kmh) }); }
+    if(inside && (gT -= dt) <= 0){ gT = .05; pat.gauges({ rpm: car.rpm, kmh: Math.abs(car.u) * 3.6, gear: car.gear, tl: car.tl, tlOn: car.tlOn, rev: car.u < -.3, limit: D && D.limit || 60, siren, t: simT, unit: t_(UI.kmh) }); }
     cam.position.copy(camPos); if(up) cam.up.copy(up); else cam.up.set(0, 1, 0); cam.lookAt(camLook); if(opts.test && window.YPG && window.YPG.camAt){ const [a, b, f] = window.YPG.camAt; cam.position.set(...a); cam.lookAt(...b); if(f) fov = f; }
     const w = cv.clientWidth, h = cv.clientHeight, near = inside ? .05 : .25; if(w && h){ const as = w / h; fov = fov * (as < 1 ? (shot ? 1.46 : 1.28) : 1); fovNow = jump || Math.abs(cam.aspect - as) > .001 ? fov : fovNow + (fov - fovNow) * Math.min(1, dt * 5); cam.aspect = as; cam.fov = fovNow; cam.near = near; }
     const ph = shot && !talkEl.hidden ? Math.min(talkEl.offsetHeight, h * .62) * .46 * (shot.lift ?? 1) : 0; lift = jump ? ph : lift + (ph - lift) * Math.min(1, dt * 6); if(lift > 1 && w && h) cam.setViewOffset(w, h, 0, lift, w, h); else if(cam.view && cam.view.enabled) cam.clearViewOffset(); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
@@ -678,7 +680,7 @@ export async function start(host, opts = {}){
   function step(dt, t){
     runTweens(dt); if(!D) return; setLight();
     if(running){ simT += dt; const inp = busy ? null : { gas: keys.gas ? 1 : 0, brake: keys.brake ? 1 : 0, steer: (keys.left ? 1 : 0) - (keys.right ? 1 : 0), hand: keys.hand ? 1 : 0 };
-      if(me && me.ob){ me.ob.x = me.x; me.ob.z = me.z; me.ob.r = foot.on || shot ? .5 : .1; } W.step(dt, simT, inp); if(!busy){ drivingRules(dt); flow(dt); D.t += dt / 9; } if(D.tick) D.tick(dt); if(D.sign && me) signal(me, D.sign, dt); }
+      if(me && me.ob){ me.ob.x = me.x; me.ob.z = me.z; me.ob.r = foot.on || shot ? .5 : .1; } W.step(dt, simT, inp); blink.tick(dt, car); radar.update(dt, car, Math.abs(car.u) * 3.6, D.limit || 60, lastApp, busy || siren || !ov.hidden || !!foot.on); if(!busy){ drivingRules(dt); flow(dt); D.t += dt / 9; } if(D.tick) D.tick(dt); if(D.sign && me) signal(me, D.sign, dt); }
     snd.drive({ rpm: car.rpm, thr: car.thr, v: Math.abs(car.u), skid: running && !busy ? car.skid : 0, on: running && !dead && ov.hidden, inside: pat.inside, rain: running && !dead && ov.hidden ? W.wx.rain : 0, sport: W.fast, shifted: car.shifted, red: SPORT.red, siren: siren && running && !busy && ov.hidden, wail: D.phase === "chase" }, dt);
   }
   let view = null, clockT = performance.now(), frameN = 0;
@@ -738,8 +740,8 @@ export async function start(host, opts = {}){
   function portrait(type){ const w = 256, y = 420, p = new P(type, { x: car.x, y, z: car.z, h: .28, far: true, clip: "tur", t: .3, sh: false }), c = new THREE.PerspectiveCamera(18.5, 1, .1, 900), a = cam.aspect; p.pose = t => { t.aim("neck", 0, 1, .16, 1); t.aim("Head", 0, 1, type === "ypxf" ? .05 : .10, 1); }; const hy = p.joint("Head").y; W.setTime(11); c.position.set(car.x + .30, hy + .04, car.z + 1.24); c.lookAt(car.x + .012, hy + .10, car.z); c.updateMatrixWorld(); W.S.env.follow(c); people.update(0, c); W.S.light(car.x, car.z); const s = renderer.getSize(new THREE.Vector2()), r = renderer.getPixelRatio(), au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false; renderer.setPixelRatio(1); renderer.setSize(w, w, false); renderer.render(scene, c); const u = cv.toDataURL("image/jpeg", .85); p.remove(); renderer.shadowMap.autoUpdate = au; renderer.setPixelRatio(r); renderer.setSize(s.x, s.y, false); lightH = -1; void a; return u; }
   async function setup(){
     W.setTime(11); await warm(renderer, scene, cam, { all: true }); prog(.98); const pm = portrait("ypx"), pf = portrait("ypxf"); newDay(); running = true; busy = true; D.gap = 1e9; W.pose(.01, 0); { const a = side(4.6, 1.5, 5.2); setShot(a, side(0, .9, 0), 44); cut = true; } W.draw(cam, .016, 0, 0); rehearse(renderer, scene, cam); radio(UI.wait, UI.patrol); prog(1);
-    if(opts.test) window.YPG = { wx: k => W.wx.set(k), sim(sec, inp = {}, fps = 30){ Object.assign(keys, inp); for(let k = 0; k < Math.round(sec * fps); k++){ step(1 / fps, simT + 1 / fps); if(people && k % 3 === 0) people.update(3 / fps, cam); } for(const k of Object.keys(inp)) keys[k] = false; if(D && running) navigate(sec); },
-      shotNow(all = true){ W.pose(.016, simT); for(let k = 0; k < 90; k++) updateCam(.05); if(D){ drawHud(); navT = 0; navigate(.01); map.draw(car, { all: true }); drawMap(); } if(all) W.S.fill(cam.position.x, cam.position.z); pat.gauges({ rpm: car.rpm, kmh: Math.abs(car.u) * 3.6, gear: car.gear, limit: D.limit, siren, t: simT }); gT = -1; updateCam(.01); W.pose(.016, simT); drawWorld(.016, simT); drawWorld(.016, simT); return renderer.info.render; },
+    if(opts.test) window.YPG = { wx: k => W.wx.set(k), blink, get radar(){ return radar; }, sim(sec, inp = {}, fps = 30){ Object.assign(keys, inp); for(let k = 0; k < Math.round(sec * fps); k++){ step(1 / fps, simT + 1 / fps); if(people && k % 3 === 0) people.update(3 / fps, cam); } for(const k of Object.keys(inp)) keys[k] = false; if(D && running) navigate(sec); },
+      shotNow(all = true){ W.pose(.016, simT); for(let k = 0; k < 90; k++) updateCam(.05); if(D){ drawHud(); navT = 0; navigate(.01); map.draw(car, { all: true }); drawMap(); } if(all) W.S.fill(cam.position.x, cam.position.z); pat.gauges({ rpm: car.rpm, kmh: Math.abs(car.u) * 3.6, gear: car.gear, tl: car.tl, tlOn: car.tlOn, limit: D.limit, siren, t: simT }); gT = -1; updateCam(.01); W.pose(.016, simT); drawWorld(.016, simT); drawWorld(.016, simT); return renderer.info.render; },
       jump(d, k){ S.day = d; newDay(); D.k = k - 1; D.gap = 0; S.body = true; busy = false; shot = null; offFoot(); running = true; }, get S(){ return S; }, get F(){ return F; }, finish: done, get D(){ return D; }, get mark(){ return mark; }, get busy(){ return busy; }, get me(){ return me; }, get shot(){ return shot; }, get siren(){ return siren; }, DATA: { CASES, FATHER, HOME, CRASH, UI }, get running(){ return running; }, homeEvening, setCam: v => { camMode = v; }, get goal(){ return goal; }, get route(){ return route; }, car, W, M, nav, net, traffic, people, keys, act, action, setSiren, setBody, nextCall, scene, cam, look, renderer, POST, get SCHOOL(){ return SCHOOL; }, CROSS, crossEye, postsNear, clearView, WARDS, chase, step, updateCam, drawWorld, setRun: v => { running = v; }, get simT(){ return simT; } };
     // the pause: P or the top-bar button; keys held at that moment are let go, the frame loop does nothing while paused
     pz = createPause({ tr: t_, touch, onChange: p => { if(p) for(const k in keys) keys[k] = false; } }); view = mainView; frame();

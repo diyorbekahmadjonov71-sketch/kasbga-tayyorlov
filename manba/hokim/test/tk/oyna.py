@@ -27,7 +27,8 @@ def rasm(g, nom, kamera=None):
     if kamera is not None: g.evaluate(f"TKG.setCam({kamera})")
     g.evaluate("TKG.shotNow()"); g.screenshot(path=f"{OUT}/{nom}.png")
 
-def yoqilgi(g, tugma="last-child"):
-    """kun boshida bak bo'sh bo'lsa: shoxobchaga borib quyadi"""
-    if not g.evaluate("!!TKG.D.fuelFirst"): return False
-    g.evaluate("TKG.park(TKG.D.fuelFirst)"); g.evaluate("TKG.sim(.3)"); g.evaluate("TKG.act()"); g.wait_for_selector(".fuelo button"); g.click(f".fuelo button:{tugma}"); kut(g, "!TKG.busy", 30); return True
+def yoqilgi(g, tugma="last-child", majbur=False):
+    """yoqilg'i kam bo'lsa (yoki majbur=True): yoqilg'i katakchasini bosadi, eng yaqin shoxobchaga borib quyadi"""
+    if not majbur and g.evaluate("TKG.S.fuel / 46 >= .2 || TKG.S.cng >= 3"): return False
+    if not g.evaluate("!!TKG.D.fuelNav"): g.evaluate("TKG.gasNav()")
+    g.evaluate("TKG.park(TKG.D.fuelNav)"); g.evaluate("TKG.sim(.3)"); g.evaluate("TKG.act()"); g.wait_for_selector(".fuelo button"); g.click(f".fuelo button:{tugma}"); kut(g, "!TKG.busy", 30); return True
