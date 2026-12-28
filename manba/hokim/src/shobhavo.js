@@ -1,4 +1,4 @@
-// Ob-havo (taksi va YPX): yomg'ir va qor.
+// Ob-havo (taksi va YPX): yomg'ir va qor; Toshkent ob-havosi tanlansa bulut va tuman ham.
 // Tomchi va qor parchalari kamera atrofidagi qutida turadi va videokartaning o'zida harakatlanadi (har kadrda protsessor hech narsa hisoblamaydi).
 // WX dagi umumiy qiymatlarni yer (shyer.js), osmon (shosmon.js), daraxtlar (shdaraxt.js) va kabina oynasi (shkabina.js) o'qiydi:
 // ular materiallar yaratilganda ulanadi, shuning uchun ob-havo almashganda shader qayta tuzilmaydi (o'yin qotmaydi).
@@ -20,6 +20,8 @@ const KIND = {
   "": { rain: 0, snow: 0, wet: 0, ov: 0, fog: 0, mu: 1, slow: 1, wipe: 1.6 },
   rain: { rain: 1, snow: 0, wet: 1, ov: .9, fog: 1.6, mu: .72, slow: .9, wipe: 1.25 },
   snow: { rain: 0, snow: 1, wet: .35, ov: .82, fog: 2.4, mu: .45, slow: .74, wipe: 1.9 },
+  cloud: { rain: 0, snow: 0, wet: 0, ov: .62, fog: 1.25, mu: 1, slow: 1, wipe: 1.6 }, // Toshkent ob-havosi (shvaqt.js): bulutli
+  fog: { rain: 0, snow: 0, wet: .15, ov: .75, fog: 3.2, mu: .95, slow: .88, wipe: 1.6 }, // tuman
 };
 
 const RAIN_V = `attribute vec4 a; attribute float e; uniform vec3 uCam; uniform vec3 uBox; uniform float uT; uniform vec2 uWind; varying float vA;

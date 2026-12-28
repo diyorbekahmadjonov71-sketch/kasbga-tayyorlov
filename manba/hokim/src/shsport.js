@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { headlight } from "./shchiroq.js";
-import { blinkLamps } from "./shradar.js";
+import { blinkLamps, lampK, beamK } from "./shradar.js";
 import { createCabin, createHands, HINGE } from "./shkabina.js";
 import { plateTexture } from "./shpatrul.js";
 
@@ -204,8 +204,8 @@ export function createSportCar(scene, C, env, { hi = true, plate = "UZ A 021 FB"
     inside_(on) { S.eyes = on; hands.g.visible = on; cab.visible = on || S.open > .01; sh.visible = !on; for (const q of [...spr, ...heads]) q.visible = !on; },
     update(d, dt, t) {
       g.position.set(d.x, d.y, d.z); g.rotation.set(d.pitch, d.h, d.roll); for (let i = 0; i < 4; i++) { const w = wheels[i]; w.p.position.y = R + d.sus[i]; w.p.rotation.set(0, (w.f ? d.steer : 0) + (w.sd < 0 ? Math.PI : 0), 0); w.m.rotation.x = d.spin * w.sd % 6.2832; }
-      cabin.update(d, dt); const nt = env.night.value; tailM.emissiveIntensity = .35 + nt * .9 + (d.brk > .05 && d.u > -.3 ? 2.6 : 0); for (const h of heads) h.material.opacity = nt * .9; bl.set(d, nt);
-      { const f = SPORT.L / 2 - .15; headlight(d.x + Math.sin(d.h) * f, d.y, d.z + Math.cos(d.h) * f, d.h, nt * 14 * (S.dim ?? 1)); }
+      cabin.update(d, dt); const nt = env.night.value, lk = lampK(d, nt); tailM.emissiveIntensity = .35 + lk * .9 + (d.brk > .05 && d.u > -.3 ? 2.6 : 0); for (const h of heads) h.material.opacity = lk * .9; bl.set(d, nt);
+      { const f = SPORT.L / 2 - .15; headlight(d.x + Math.sin(d.h) * f, d.y, d.z + Math.cos(d.h) * f, d.h, beamK(d, nt) * 14 * (S.dim ?? 1)); }
       if (S.siren) { const q = t % .9, b = (q < .08 || (q > .16 && q < .24)) ? 1 : 0, r = (q > .45 && q < .53) || (q > .61 && q < .69) ? 1 : 0; for (const [s, m] of leds) m.emissiveIntensity = (s < 0 ? b : r) * 7; for (const q of spr) q.material.opacity = (q.userData.s < 0 ? b : r) * (.55 + nt * .45); flash.color.set(r ? "#ff2a1c" : "#2f66ff"); flash.intensity = (b || r) * (14 + nt * 42); }
       else { for (const [, m] of leds) m.emissiveIntensity = 0; for (const q of spr) q.material.opacity = 0; flash.intensity = 0; }
       if (S.eyes) hands.update(); g.updateMatrixWorld(true); },
