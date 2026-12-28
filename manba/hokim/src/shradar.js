@@ -60,8 +60,8 @@ export function createRadar({ M, el, snd, label, far = (d) => `${Math.round(d / 
       for (const q of cams) { const dx = q.x - car.x, dz = q.z - car.z; if (Math.abs(dx) > 650 || Math.abs(dz) > 650) continue; const f = dx * s + dz * c, sd = Math.abs(dx * c - dz * s); if (f < q.r + 4 || sd > 14 + f * .18) continue; const d = f - q.r; if (d < bd) { bd = d; best = q.c; } }
       R.cam = best; R.d = bd; if (!best) R.last = null;
     },
-    /** cameras near him for the small map */
-    dots(car, out, r = 240) { for (const q of cams) if (Math.abs(q.x - car.x) < r && Math.abs(q.z - car.z) < r) out.push({ x: q.x, z: q.z, c: q.c === R.cam ? "#ff3b30" : "#c2453c", r: q.c === R.cam ? 5 : 3.5 }); },
+    /** cameras near him for the small map: the same plate as the sign on the road, red for the one he is coming to */
+    dots(car, out, r = 420) { for (const q of cams) if (q.c !== R.cam && Math.abs(q.x - car.x) < r && Math.abs(q.z - car.z) < r) out.push({ x: q.x, z: q.z, cam: true }); if (R.cam) out.push({ x: R.cam.cx, z: R.cam.cz, cam: true, hot: true }); },
     reset() { R.cam = R.last = null; R.shown = ""; el.hidden = true; } };
   return R;
 }

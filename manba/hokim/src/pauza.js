@@ -45,9 +45,9 @@ export function createPause({ tr = (a) => a[0], touch = false, onChange = null }
   el.className = "pz-ov"; el.hidden = true; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
   el.innerHTML = `<style>${CSS}</style><div class="pz-c"><h2></h2><p></p><button type="button"></button>${touch ? "" : "<small></small>"}</div>`;
   document.body.appendChild(el);
-  const btn = el.querySelector("button");
+  const btn = el.querySelector("button"); let held = null; // held: the key handler of a window of the game that stopped it (hold)
   const show = (v) => {
-    if (!!v === on) return; set(v); el.hidden = !on;
+    if (held || !!v === on) return; set(v); el.hidden = !on;
     if (on) {
       el.querySelector("h2").textContent = tr(PZL.title); el.querySelector("p").textContent = tr(PZL.sub); btn.textContent = tr(PZL.go);
       const k = el.querySelector("small"); if (k) k.textContent = tr(PZL.keys);
@@ -58,6 +58,7 @@ export function createPause({ tr = (a) => a[0], touch = false, onChange = null }
   btn.onclick = () => show(false);
   const keyP = (e) => e.code === "KeyP" || e.key === "p" || e.key === "P";
   const kd = (e) => {
+    if (held) { if (held(e) !== false) e.preventDefault(); e.stopImmediatePropagation(); return; } // the window that holds the game gets the keys
     if (on) { // nothing reaches the game while paused
       if (keyP(e) || e.key === "Escape" || e.key === "Enter" || e.key === " ") show(false);
       e.preventDefault(); e.stopImmediatePropagation(); return;
@@ -69,9 +70,11 @@ export function createPause({ tr = (a) => a[0], touch = false, onChange = null }
   window.addEventListener("keydown", kd, true);
   return {
     toggle() { show(!on); }, pause() { show(true); }, resume() { show(false); },
+    /** stops the game without the card: one of its own windows (the large map) lies over it and gets the keys, keys(e); hold(null) goes on. False if the game is paused already */
+    hold(keys) { if (keys ? on : !held) return false; held = keys || null; set(!!held); if (onChange) try { onChange(on); } catch (e) {} return true; },
     get on() { return on; },
     /** the top-bar button's text */
     label() { return tr(PZL.btn) + (touch ? "" : " (P)"); },
-    stop() { window.removeEventListener("keydown", kd, true); el.remove(); set(false); subs.clear(); }
+    stop() { window.removeEventListener("keydown", kd, true); el.remove(); held = null; set(false); subs.clear(); }
   };
 }
