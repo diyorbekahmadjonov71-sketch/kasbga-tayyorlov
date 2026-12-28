@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { createWorld, createChase, QUALITY } from "./shdunyo.js";
 import { createNav, createMap, latin, metroName } from "./shyol.js";
 import { createSound } from "./shovoz.js";
-import { createBlink, createRadar } from "./shradar.js";
+import { createBlink, createRadar, createLines, limitOf } from "./shradar.js";
 import { createTaxiCar, COBALT, SEATS, DOORS } from "./shtaksi.js";
 import { createMusic } from "./musiqa.js";
 import { warm, rehearse, createPace, ratioSteps } from "./isit.js";
@@ -270,7 +270,7 @@ export async function start(host, opts = {}){
   }
   /** touching the phone while moving: dangerous, and a camera at the next crossing may see it */
   function usedPhone(){ if(Math.abs(car.u) * 3.6 < 5) return; if(camNear(45)) fine("phone"); else warn("phone", "phoneW", "phoneT"); }
-  const camNear = r => { const n = M.near(car.x, car.z, r); if(!n) return false; for(const k of [n.e.a, n.e.b]){ const nd = M.N[k]; if(nd && nd.c >= 0 && M.C[nd.c].lit && Math.hypot(nd.x - car.x, nd.z - car.z) < r) return true; } return false; };
+  const camNear = r => { const n = M.near(car.x, car.z, r, null, car.y); if(!n) return false; for(const k of [n.e.a, n.e.b]){ const nd = M.N[k]; if(nd && nd.c >= 0 && M.C[nd.c].lit && Math.hypot(nd.x - car.x, nd.z - car.z) < r) return true; } return false; };
 
   // ---------- orders ----------
   const personOf = kind => kind === "bags" ? pick(["opa", "bobo"]) : R() < .5 ? pick(WOMEN) : pick(MEN);
@@ -281,7 +281,7 @@ export async function start(host, opts = {}){
     else if(kind === "far"){ from = streetSpot(car, 220, 850); to = from && (R() < .5 ? placeSpot(from, 4300, 7000) : null) || (from && streetSpot(from, 4300, 7000, "uy", null, 400)) || (from && streetSpot(from, 3000, 7000, "uy", null, 400)); }
     else { from = streetSpot(car, 220, 850); to = from && (R() < .55 ? placeSpot(from, 1200, 3400) : null) || (from && streetSpot(from, 1200, 3200, "uy", null, 240)); }
     if(!from || !to) return null;
-    const g = nav.plan(from.cx, from.cz, from.ch, to.cx, to.cz, to.d), len = g ? g.len : dist(from, to) * 1.35, gp = nav.plan(car.x, car.z, car.h, from.cx, from.cz, from.d), toPick = gp ? gp.len : dist(car, from) * 1.35;
+    const g = nav.plan(from.cx, from.cz, from.ch, to.cx, to.cz, to.d), len = g ? g.len : dist(from, to) * 1.35, gp = nav.plan(car.x, car.z, car.h, from.cx, from.cz, from.d, car.y), toPick = gp ? gp.len : dist(car, from) * 1.35;
     // a long ride usually comes in the Comfort fare; at rush hour the trip takes longer and the fare grows with the minutes
     const km = len / 1000, mins = km / (DAYS[S.day].kmh || FUEL.kmh) * 60 + 1.5, surge = DAYS[S.day].peak && (kind === "far" || R() < .55) ? pick(kind === "far" ? [1.2, 1.3, 1.4, 1.5] : [1.2, 1.3, 1.4]) : 1, tf = kind === "far" ? TARIFF2 : TARIFF, price = r100((tf.min + km * tf.km + mins * tf.minute) * surge);
     const who = food ? null : type === "opa" || type === "bobo" ? (kind === "bags" ? pick(NAMES_OLD[type]) : pick(NAMES_OLD[type])) : pick(fem ? NAMES_F : NAMES_M);
@@ -489,7 +489,7 @@ export async function start(host, opts = {}){
   actBtn.onclick = act;
 
   // ---------- driving: what the road, the lights and the cameras say about it ----------
-  let bumpT = 0, hitT = 0, ruleT = 0, here = null, lastApp = null, stuckT = 0; const wig = { x: 0, z: 0, t: 0 };
+  let bumpT = 0, hitT = 0, ruleT = 0, here = null, lastApp = null, stuckT = 0; const wig = { x: 0, z: 0, t: 0 }, lines = createLines(M);
   function drivingRules(dt){
     const kmh = Math.abs(car.u) * 3.6, o = aboard();
     if(car.hitWall > 1.2) snd.crash(Math.min(1, car.hitWall / 12)); if(car.hitWall > 5 && simT - bumpT > 1.5){ bumpT = simT; chase.shake = Math.min(1, car.hitWall / 12); warn("kerb", "kerb"); if(o) o.ev.wall++; }
@@ -498,15 +498,14 @@ export async function start(host, opts = {}){
     // someone is on the zebra in front of the car and the car does not stop
     if(kmh > 12) for(const p of W.walkers.list){ if(p.st !== "c") continue; const dx = p.x - car.x, dz = p.z - car.z; if(dx * dx + dz * dz > 81) continue; const f = dx * sin(car.h) + dz * cos(car.h), sd = -dx * cos(car.h) + dz * sin(car.h); if(f > -.5 && f < 5 && Math.abs(sd) < 3.4){ if(camNear(60)) fine("ped"); else warn("pedZ", "ped", "pedT"); if(o) o.ev.ped++; break; } }
     if(kmh > 10 && !D.belt){ D.noBelt = (D.noBelt || 0) + dt; if(D.noBelt > 6) warn("belt", "beltW", touch ? "beltTT" : "beltT"); } else D.noBelt = 0;
-    if((ruleT -= dt) > 0) return; ruleT = .1; here = M.near(car.x, car.z, 28);
-    if(here && !here.e.inner){ const e = here.e; D.limit = e.cls ? 30 : e.lf >= 3 && e.w > 9.5 ? 70 : 60; D.street = e.name; }
+    if((ruleT -= dt) > 0) return; ruleT = .1; here = M.near(car.x, car.z, 28, null, car.y);
+    if(here && !here.e.inner){ const e = here.e; D.limit = limitOf(e); D.street = e.name; }
     // the left half of a two-way street, away from the crossings where one turns
     if(here && !here.e.inner && !here.e.one && here.e.cls < 2 && here.e.w >= 7 && here.s > 16 && here.s < here.e.len - 16 && car.u > 3){ M.at(here.e, here.s, o1); const d = o1.dx * sin(car.h) + o1.dz * cos(car.h) >= 0 ? 1 : -1; if(here.side * d < -1.1){ if((D.laneT = (D.laneT || 0) + .1) > 1.2){ D.laneT = 0; if(camNear(70)) fine("lane"); else warn("lane", "laneW", "laneT"); } } else D.laneT = 0; } else D.laneT = 0;
     // a crossing with lights passed: he was before the stop line a moment ago and is behind it now; the camera there looks at everything
-    let a = null; if(here && !here.e.inner){ M.at(here.e, here.s, o1); const d = here.e.one ? 1 : o1.dx * sin(car.h) + o1.dz * cos(car.h) >= 0 ? 1 : -1, n = M.N[d > 0 ? here.e.b : here.e.a], j = n.c >= 0 ? M.C[n.c] : null; if(j && j.lit){ const w = j.app.find(q => q.e === here.e && q.dir === d); if(w) a = { w, left: (w.s - here.s) * d }; } }
-    if(lastApp && lastApp.left > .5 && lastApp.left < 14 && car.u > 2 && (!a || a.w !== lastApp.w || a.left <= .5)){ const j = lastApp.w.c, s = W.S.signals.state(j, lastApp.w.g, simT), lim = D.limit || 60;
+    const ln = lines.step(car, here, simT); lastApp = ln.app;
+    if(ln.pass){ const j = ln.pass.c, s = W.S.signals.state(j, ln.pass.g, simT), lim = Math.max(limitOf(ln.pass.e), here && !here.e.inner ? limitOf(here.e) : 0);
       if(!j.dead && s.c === "r" && s.left > .4) fine("red"); if(kmh > lim + 10) fine(kmh > lim + 40 ? "sp3" : kmh > lim + 20 ? "sp2" : "sp1"); if(!D.belt) fine("belt"); }
-    lastApp = a;
     if((keys.gas || keys.brake) && Math.abs(car.u) < .35) stuckT += .1; else stuckT = Math.max(0, stuckT - .3); if(stuckT > 5.5){ stuckT = 0; toRoad(); }
     // to and fro in a yard between walls, pedals pressed, but he gets nowhere: that is stuck too
     const off = !here || Math.abs(here.side) > here.e.w / 2 + 1.2; if(!off || Math.hypot(car.x - wig.x, car.z - wig.z) > 4){ wig.x = car.x; wig.z = car.z; wig.t = 0; } else if((keys.gas || keys.brake) && (wig.t += .1) > 9){ wig.t = 0; toRoad(); }
@@ -515,7 +514,7 @@ export async function start(host, opts = {}){
 
   // ---------- navigation and what is on the screen ----------
   function navigate(dt){
-    navT -= dt; if(goal && navT <= 0){ navT = 1.1; const g = nav.plan(car.x, car.z, car.h, goal.x, goal.z, goal.d || 0) || nav.plan(car.x, car.z, car.h, goal.x, goal.z, 0); route = g || { p: [car.x, car.z, goal.x, goal.z], len: dist(car, goal), turns: [] }; route.at = { x: car.x, z: car.z }; }
+    navT -= dt; if(goal && navT <= 0){ navT = 1.1; const g = nav.plan(car.x, car.z, car.h, goal.x, goal.z, goal.d || 0, car.y) || nav.plan(car.x, car.z, car.h, goal.x, goal.z, 0, car.y); route = g || { p: [car.x, car.z, goal.x, goal.z], len: dist(car, goal), turns: [] }; route.at = { x: car.x, z: car.z }; }
     if(!goal || !route){ navEl.hidden = true; return; } const gone = Math.hypot(car.x - route.at.x, car.z - route.at.z), n = route.turns.find(q => q.d > gone + 2 && (q.k !== "n" || q.d > 60)), left = Math.max(0, Math.round((n ? n.d : route.len) - gone)); navEl.hidden = false;
     navEl.querySelector("b").textContent = !n ? "◎" : { s: "↑", n: "↑", r: "↱", l: "↰", u: "↶" }[n.k]; navEl.querySelector("span").textContent = !n ? `${left} ${t_(UI.nav.a)} ${t_(UI.nav.e)}` : `${left} ${t_(UI.nav.a)} ${n.k === "u" ? t_(UI.nav.u) : t_(UI.nav[n.k === "n" ? "s" : n.k])}${n.name >= 0 ? ": " + names(n.name) : ""}`;
   }

@@ -1,0 +1,19 @@
+// Kamera chizig'i va daraja sinovi (taksi va YPX, src/shradar.js createLines, src/shxarita.js M.near, src/shyol.js plan): butun shaharning har bir qatori bo'ylab haydaladi.
+// Svetoforli chorrahaning to'xtash chizig'i o'z ko'chasida bir marta sanaladi; tunnel ustidagi, ko'prik ostidagi yoki yonidagi ko'chaning chizig'i sanalmaydi
+// (aks holda tunnelda «qizil chiroq» jarimasi yozilardi). Navigator ham mashina turgan darajadagi yo'ldan boshlaydi. Ishga tushirish: node test/umum/chiziq.mjs
+import fs from "fs"; import path from "path"; import { fileURLToPath } from "url"; import * as esbuild from "esbuild";
+const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), OUT = "/tmp/chiziq_sinov.mjs";
+await esbuild.build({ stdin: { contents: `export { openMap } from "./src/shxarita.js"; export { createNav } from "./src/shyol.js"; export { createSignals } from "./src/shjihoz.js"; export { createNet } from "./src/shharakat.js"; export { createLines } from "./src/shradar.js";`, resolveDir: R }, bundle: true, format: "esm", platform: "node", outfile: OUT, logLevel: "error", loader: { ".css": "text", ".webp": "dataurl" } });
+const m = await import(OUT), M = m.openMap(new Uint8Array(fs.readFileSync(R + "/assets/shahar/xarita.bin"))); m.createSignals(M); const net = m.createNet(M), nav = m.createNav(M), lines = m.createLines(M); let T = 0, xato = 0;
+const lit = (e, d) => { const n = M.N[d > 0 ? e.b : e.a], j = n.c >= 0 ? M.C[n.c] : null; return j && j.lit ? j.app.find((q) => q.e === e && q.dir === d) : null; };
+const drive = (pts) => { const ev = []; T += 100; const car = { x: 0, z: 0, h: 0, y: 0, u: 12 }; for (const p of pts) { T += .1; [car.x, car.z, car.h, car.y] = p; const r = lines.step(car, M.near(car.x, car.z, 28, null, car.y), T); if (r.pass) ev.push(r.pass); } return ev; };
+let bir = 0, jim = 0, ikki = 0, qoshni = 0, yolgon = 0, daraja = 0, n = 0;
+for (const e of M.E) { if (e.inner) continue; for (const d of e.one ? [1] : [1, -1]) for (let k = 0; k < (d > 0 ? e.lf : e.lb); k++) {
+  const L = net.lane(e, d, k); if (!L) continue; n++; const pts = [], p = {}; for (let t = 0; t < L.len; t += 1.2) { net.lanePos(L, t, p); pts.push([p.x, p.z, Math.atan2(p.dx, p.dz), p.y || 0]); const q = M.near(p.x, p.z, 28, null, p.y || 0); if (q && Math.abs(M.height(q.e, q.s) - (p.y || 0)) > 2.6) daraja++; }
+  const own = lit(e, d); net.lanePos(L, L.len - .01, p); if (own) for (let q = 1.2; q < 16; q += 1.2) pts.push([p.x + p.dx * q, p.z + p.dz * q, Math.atan2(p.dx, p.dz), p.y || 0]);
+  const ev = drive(pts), mine = ev.filter((v) => v === own).length, near = ev.filter((v) => v !== own && own && v.c === own.c && v.g === own.g).length; qoshni += near; yolgon += ev.length - mine - near; // two ways that join at the line have one light
+  if (own && L.len > 6) { if (mine + near === 1) bir++; else if (mine + near) ikki++; else jim++; } } }
+// the navigator: in a tunnel or on a bridge it starts on that road, on the ground beside or above it on the street there
+let nv = 0, nx = 0; const G = M.places.find((q) => q.kind === "m"); for (const e of M.E) if (e.prof) for (let s = Math.max(1, e.prof.lo + 4); s < e.prof.hi - 4 && s < e.len - 1; s += 9) { const p = M.at(e, s), h = Math.atan2(p.dx, p.dz), y = M.height(e, s); if (Math.abs(y) < 4) continue; nv++; const q = M.near(p.x, p.z, 60, null, y), g = M.near(p.x, p.z, 60, null, 0); if (!q || q.e !== e && !q.e.prof || (g && Math.abs(M.height(g.e, g.s)) > 2.6)) nx++; if (nv % 4 === 0) { const a = nav.plan(p.x, p.z, h, G.x, G.z, 0, y); if (!a || Math.hypot(a.p[0] - p.x, a.p[1] - p.z) > 1) nx++; } }
+xato = ikki + yolgon + daraja + nx + (jim > 4 ? jim : 0);
+console.log(`qatorlar ${n}: chizig'i bir marta sanaldi ${bir}, sanalmadi ${jim}, ikki marta ${ikki}, boshqa ko'chaniki ${yolgon}, boshqa daraja ${daraja}; navigator ${nv} nuqta, xato ${nx}`); console.log(xato ? "FAIL" : "PASS"); process.exit(xato ? 1 : 0);

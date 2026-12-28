@@ -62,10 +62,10 @@ export function openMap(b64) {
   // grid of road pieces for "which road is here"
   const G = 25, gx = Math.ceil((M.R1[2] - M.R1[0]) / G) + 1, gz = Math.ceil((M.R1[3] - M.R1[1]) / G) + 1, cell = new Map(), gk = (x, z) => Math.floor((x - M.R1[0]) / G) + Math.floor((z - M.R1[1]) / G) * gx;
   for (const e of E) for (let k = 1; k < e.c.length; k++) { const p = e.p, i = k * 2, h = e.w / 2 + 6, x0 = Math.min(p[i], p[i - 2]) - h, x1 = Math.max(p[i], p[i - 2]) + h, z0 = Math.min(p[i + 1], p[i - 1]) - h, z1 = Math.max(p[i + 1], p[i - 1]) + h; for (let z = Math.floor((z0 - M.R1[1]) / G); z <= Math.floor((z1 - M.R1[1]) / G); z++) for (let x = Math.floor((x0 - M.R1[0]) / G); x <= Math.floor((x1 - M.R1[0]) / G); x++) { const q = x + z * gx; if (!cell.has(q)) cell.set(q, []); cell.get(q).push(e.i, k); } }
-  /** nearest road: returns {e, s, d, side} where side is metres to the right of the middle; ok can refuse roads */
-  M.near = (x, z, max = 40, ok = null) => {
+  /** nearest road: returns {e, s, d, side} where side is metres to the right of the middle; ok can refuse roads. y: the height of the one who asks: in a tunnel or on a bridge the street above or below is not his road */
+  M.near = (x, z, max = 40, ok = null, y = null) => {
     let best = null, bd = max; const r = Math.ceil(max / G), cx = Math.floor((x - M.R1[0]) / G), cz = Math.floor((z - M.R1[1]) / G);
-    for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const l = cell.get(cx + i + (cz + j) * gx); if (!l) continue; for (let q = 0; q < l.length; q += 2) { const e = E[l[q]], k = l[q + 1], p = e.p, n = k * 2; if (ok && !ok(e)) continue; const ax = p[n - 2], az = p[n - 1], vx = p[n] - ax, vz = p[n + 1] - az, L = vx * vx + vz * vz || 1; let t = ((x - ax) * vx + (z - az) * vz) / L; t = t < 0 ? 0 : t > 1 ? 1 : t; const d = Math.hypot(ax + vx * t - x, az + vz * t - z); if (d < bd) { bd = d; const l2 = Math.sqrt(L); best = { e, s: e.c[k - 1] + t * l2, d, side: ((x - ax) * -vz + (z - az) * vx) / l2 }; } } }
+    for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const l = cell.get(cx + i + (cz + j) * gx); if (!l) continue; for (let q = 0; q < l.length; q += 2) { const e = E[l[q]], k = l[q + 1], p = e.p, n = k * 2; if (ok && !ok(e)) continue; const ax = p[n - 2], az = p[n - 1], vx = p[n] - ax, vz = p[n + 1] - az, L = vx * vx + vz * vz || 1; let t = ((x - ax) * vx + (z - az) * vz) / L; t = t < 0 ? 0 : t > 1 ? 1 : t; const d = Math.hypot(ax + vx * t - x, az + vz * t - z); if (d < bd) { const l2 = Math.sqrt(L); if (y !== null && (e.prof ? Math.abs(M.height(e, e.c[k - 1] + t * l2) - y) : Math.abs(y)) > 2.6) continue; bd = d; best = { e, s: e.c[k - 1] + t * l2, d, side: ((x - ax) * -vz + (z - az) * vx) / l2 }; } } }
     return best;
   };
 

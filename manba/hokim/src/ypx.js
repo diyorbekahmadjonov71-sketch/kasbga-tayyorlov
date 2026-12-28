@@ -15,7 +15,7 @@ import { createStart } from "./boshoyna.js";
 import { createPause, PZ, PZL, later } from "./pauza.js";
 import { createBigMap, MAP_BUTTON, KXL, tapScreen } from "./shkatta.js";
 import { createSound } from "./shovoz.js";
-import { createBlink, createRadar } from "./shradar.js";
+import { createBlink, createRadar, createLines, limitOf } from "./shradar.js";
 import { createMotor } from "./shmotor.js";
 import { createSportCar, SPORT } from "./shsport.js";
 import { HOME, HUI, FAMILY } from "./ypxhome.js";
@@ -243,7 +243,7 @@ export async function start(host, opts = {}){
     const o = at || car, l = traffic.near(o.x, o.z, r1 + 60), c = [], fx = sin(car.h), fz = cos(car.h);
     for(let i = 0; i < tries; i++){ const e = l[Math.floor(R() * l.length)]; if(!e || e.cls || e.prof || e.w < 6.8) continue; const d = e.one || R() < .5 ? 1 : -1, n = d > 0 ? e.lf : e.lb; if(!n) continue; const L = net.lane(e, d, Math.floor(R() * n)); if(L.len < 46) continue; const t = 14 + R() * (L.len - 40), p = net.lanePos(L, t, {}), dd = Math.hypot(p.x - o.x, p.z - o.z); if(dd < r0 || dd > r1 || p.x < M.R0[0] + 60 || p.z < M.R0[1] + 60 || p.x > M.R0[2] - 60 || p.z > M.R0[3] - 60) continue;
       const s = ok ? ok(L, t, p) : 0; if(s === false) continue; const a = (p.x - car.x) * fx + (p.z - car.z) * fz; c.push([(a > 0 ? 40 : 0) - Math.abs(dd - (r0 + r1) / 2.4) * .3 + (p.dx * fx + p.dz * fz) * 25 + (s || 0), L, t, p]); }
-    c.sort((a, b) => b[0] - a[0]); let best = null; for(const k of c.slice(0, 7)){ const g = nav.plan(car.x, car.z, car.h, k[3].x, k[3].z, k[1].d), v = (g ? g.len : 1e4) - k[0] * 3; if(!best || v < best[0]) best = [v, k[1], k[2], k[3]]; } return best && { L: best[1], t: best[2], p: best[3] };
+    c.sort((a, b) => b[0] - a[0]); let best = null; for(const k of c.slice(0, 7)){ const g = nav.plan(car.x, car.z, car.h, k[3].x, k[3].z, k[1].d, car.y), v = (g ? g.len : 1e4) - k[0] * 3; if(!best || v < best[0]) best = [v, k[1], k[2], k[3]]; } return best && { L: best[1], t: best[2], p: best[3] };
   }
 
   // ---------- a car to stop ----------
@@ -256,7 +256,7 @@ export async function start(host, opts = {}){
   }
   function flowStop(dt){
     const c = mark, cs = c.cs, d = dist(c, car), left = phoneB.querySelector(".tk-left"); if(left) left.textContent = Math.round(d) + " " + t_(UI.metre);
-    if(!goal) navT = 0; goal = { x: c.x, z: c.z, d: c.seg && c.seg.lane ? c.seg.d : 0 }; mk.visible = false; arrow.visible = true; arrow.position.set(c.x, c.y + 2.75 + sin(simT * 4) * .18, c.z); arrow.rotation.y += dt * 2;
+    if(!goal) navT = 0; goal = { x: c.x, z: c.z, y: c.y || 0, d: c.seg && c.seg.lane ? c.seg.d : 0 }; mk.visible = false; arrow.visible = true; arrow.position.set(c.x, c.y + 2.75 + sin(simT * 4) * .18, c.z); arrow.rotation.y += dt * 2;
     if(cs.viol === "weave" && !c.seg2 && !c.pull) c.offT = sin(simT * 1.5) * .55;
     if(c.gone || !c.seg){ // it reached the edge of the map: it comes back into play nearer
       const pl = lanePlace(70, 210, (L, t, p) => (traffic.clearOf(p.x, p.z, 8) ? 0 : false)); if(pl){ c.gone = false; putMark(c, pl); } }
@@ -414,7 +414,7 @@ export async function start(host, opts = {}){
   // the maternity hospitals of the map; the escort goes to the nearest one (the call can come from anywhere in the city)
   const WARDS = M.places.filter(p => p.kind === "h" && /tug.?u?ruqxona|родильн|роддом/i.test(p.name)), WARD0 = M.places.find(p => p.kind === "h"); let trail = [];
   async function escort(c){
-    await getIn(); const WARD = WARDS.length ? WARDS.reduce((a, b) => (dist(car, a) < dist(car, b) ? a : b)) : WARD0, e = M.E[WARD.e], d = e.one ? 1 : WARD.side, n = d > 0 ? e.lf : e.lb, L = net.lane(e, d, n - 1), sp = by(e, WARD.s, L.u * d, d), g = nav.plan(car.x, car.z, car.h, sp.x, sp.z, d); D.left = (g ? g.len : dist(car, sp) * 1.4) / 11.5 + 28;
+    await getIn(); const WARD = WARDS.length ? WARDS.reduce((a, b) => (dist(car, a) < dist(car, b) ? a : b)) : WARD0, e = M.E[WARD.e], d = e.one ? 1 : WARD.side, n = d > 0 ? e.lf : e.lb, L = net.lane(e, d, n - 1), sp = by(e, WARD.s, L.u * d, d), g = nav.plan(car.x, car.z, car.h, sp.x, sp.z, d, car.y); D.left = (g ? g.len : dist(car, sp) * 1.4) / 11.5 + 28;
     traffic.detach(c); c.manual = true; c.frozen = false; c.parked = false; c.blink = 2; trail = [{ x: c.x, z: c.z }, { x: car.x, z: car.z }]; D.phase = "escort"; D.ob = obst(c.x, c.z, 1.7); if(!siren) setSiren(true); setGoal({ x: sp.x, z: sp.z, d });
     // the car behind first lets the patrol car go ahead
     if((car.x - c.x) * sin(c.h) + (car.z - c.z) * cos(c.h) < 4) await fade(async () => { const p = off(c, 0, 8.5); car.set(p.x, p.z, c.h, c.y); chase.first = true; });
@@ -475,7 +475,7 @@ export async function start(host, opts = {}){
   function beginLights(){
     const c = CROSS.map(j => [Math.abs(Math.hypot(j.cx - car.x, j.cz - car.z) - 380) + (j.app.length > 3 ? 0 : 160) + (j.r > 24 ? 90 : 0) + (j.app.every(a => !a.e.cls) ? 0 : 120), j]).sort((a, b) => a[0] - b[0])[0][1]; D.nd = c; c.dead = true; D.phase = "go"; D.scene = doLights;
     // stop at the kerb just before the crossing, on the side the player comes from
-    const s = c.app.map(a => { const L = net.lane(a.e, a.dir, a.lanes - 1), t = Math.max(6, L.stop - 13), p = net.lanePos(L, t, {}), g = nav.plan(car.x, car.z, car.h, p.x, p.z, a.dir); return { x: p.x, z: p.z, h: Math.atan2(p.dx, p.dz), d: a.dir, a, L, t, len: g ? g.len : 1e5 }; }).filter(p => p.L.len > 24).sort((a, b) => a.len - b.len); D.stopAt = s[0]; setGoal(D.stopAt);
+    const s = c.app.map(a => { const L = net.lane(a.e, a.dir, a.lanes - 1), t = Math.max(6, L.stop - 13), p = net.lanePos(L, t, {}), g = nav.plan(car.x, car.z, car.h, p.x, p.z, a.dir, car.y); return { x: p.x, z: p.z, h: Math.atan2(p.dx, p.dz), d: a.dir, a, L, t, len: g ? g.len : 1e5 }; }).filter(p => p.L.len > 24).sort((a, b) => a.len - b.len); D.stopAt = s[0]; setGoal(D.stopAt);
     radio(UI.lights, UI.duty, `<div class="ln"><span>${t_(UI.toGo)}</span><b class="tk-left"></b></div>`, true); snd.beep();
   }
   // the inspector's arms: up = everybody stops; straight out = traffic at his shoulders goes, one forearm beckons now and then
@@ -524,7 +524,7 @@ export async function start(host, opts = {}){
   function beginSchool(){
     SCHOOL = schoolFor(car.x, car.z) || SCHOOL; const { z, e } = SCHOOL, i = M.W.length * 2 + z.i * 2, a = M.ends[i], b = M.ends[i + 1], from = Math.hypot(a.x - car.x, a.z - car.z) > Math.hypot(b.x - car.x, b.z - car.z) ? [a, b] : [b, a], dx = (from[1].x - from[0].x), dz = (from[1].z - from[0].z), l = Math.hypot(dx, dz), u = { x: dx / l, z: dz / l }; D.sc = { z, e, a: from[0], b: from[1], u, l, kids: [] }; D.zeb = z;
     for(let k = 0; k < 6; k++){ const s = (k % 2 ? .5 : -.5), f = -.5 - Math.floor(k / 2) * .95, x = from[0].x + u.x * f - u.z * s, y = from[0].z + u.z * f + u.x * s, p = person(k === 5 ? "qiz" : k % 2 ? "qizcha" : "bola", x, y, Math.atan2(u.x, u.z), "tur", { tint: [[1, 1, 1], [.75, .85, 1], [1, .85, .8], [.85, 1, .85], [1, 1, .8], [1, 1, 1]][k], k: .94 + R() * .12 }); p.f0 = f; p.s0 = s; D.sc.kids.push(p); }
-    const cand = (e.one ? [1] : [1, -1]).map(d => { const n = d > 0 ? e.lf : e.lb, L = net.lane(e, d, n - 1), t = (d > 0 ? z.s : e.len - z.s) - L.t0 - 14, p = net.lanePos(L, Math.max(5, t), {}), g = nav.plan(car.x, car.z, car.h, p.x, p.z, d); return { x: p.x, z: p.z, h: Math.atan2(p.dx, p.dz), d, len: g ? g.len : 1e5 }; }).sort((p, k) => p.len - k.len)[0];
+    const cand = (e.one ? [1] : [1, -1]).map(d => { const n = d > 0 ? e.lf : e.lb, L = net.lane(e, d, n - 1), t = (d > 0 ? z.s : e.len - z.s) - L.t0 - 14, p = net.lanePos(L, Math.max(5, t), {}), g = nav.plan(car.x, car.z, car.h, p.x, p.z, d, car.y); return { x: p.x, z: p.z, h: Math.atan2(p.dx, p.dz), d, len: g ? g.len : 1e5 }; }).sort((p, k) => p.len - k.len)[0];
     D.phase = "go"; D.scene = doSchool; D.stopAt = cand; setGoal(cand); radio(UI.school, UI.duty, `<div class="ln"><span>${t_(UI.toGo)}</span><b class="tk-left"></b></div>`); snd.beep();
   }
   async function doSchool(){
@@ -614,19 +614,19 @@ export async function start(host, opts = {}){
   actBtn.onclick = act;
 
   // ---------- driving: what the road, the lights and the others say about it ----------
-  let bumpT = 0, hitT = 0, ruleT = 0, here = null, lastApp = null, stuckT = 0; const wig = { x: 0, z: 0, t: 0 }; const held = [];
+  let bumpT = 0, hitT = 0, ruleT = 0, here = null, lastApp = null, stuckT = 0; const wig = { x: 0, z: 0, t: 0 }, lines = createLines(M); const held = [];
   function drivingRules(dt){
     const kmh = Math.abs(car.u) * 3.6;
     if(car.hitWall > 1.2) snd.crash(Math.min(1, car.hitWall / 12)); if(car.hitWall > 5 && simT - bumpT > 1.5){ bumpT = simT; chase.shake = Math.min(1, car.hitWall / 12); warn("kerb", "kerb", null, { x: -1 }); }
     if(car.hitWho && car.hit > 1){ const o = car.hitWho; snd.crash(Math.min(1, car.hit / 10)); chase.shake = Math.max(chase.shake, Math.min(1, car.hit / 12)); if(o === mark && D.phase === "chase"){ o.v *= .5; D.prog = Math.min(1, D.prog + .06); } else { o.v = 0; if(o.seg && !o.keep && !o.frozen){ o.frozen = true; held.push([o, simT + 2.5]); } if(car.hit > 3 && simT - hitT > 2){ hitT = simT; warn("hit", "hit", "hitT", { x: -5, i: -2 }); } } }
     for(let i = held.length - 1; i >= 0; i--) if(simT > held[i][1]){ held[i][0].frozen = false; held.splice(i, 1); }
     for(const p of W.walkers.list) if(p.near){ p.near = false; if(kmh > 14) warn("ped", "ped", "pedT", { x: -8, i: -4 }); }
-    if((ruleT -= dt) > 0) return; ruleT = .1; here = M.near(car.x, car.z, 28);
-    if(here && !here.e.inner){ const e = here.e; D.limit = schoolNear ? 30 : e.cls ? 30 : e.lf >= 3 && e.w > 9.5 ? 70 : 60; D.street = e.name; }
+    if((ruleT -= dt) > 0) return; ruleT = .1; here = M.near(car.x, car.z, 28, null, car.y);
+    if(here && !here.e.inner){ const e = here.e; D.limit = schoolNear ? 30 : limitOf(e); D.street = e.name; }
     schoolNear = Math.hypot(car.x - SCHOOL.z.x, car.z - SCHOOL.z.z) < 95;
     // a red light passed: he was before the stop line a moment ago and is behind it now
-    let a = null; if(here && !here.e.inner){ M.at(here.e, here.s, o1); const d = here.e.one ? 1 : o1.dx * sin(car.h) + o1.dz * cos(car.h) >= 0 ? 1 : -1, n = M.N[d > 0 ? here.e.b : here.e.a], j = n.c >= 0 ? M.C[n.c] : null; if(j && j.lit){ const w = j.app.find(q => q.e === here.e && q.dir === d); if(w) a = { w, left: (w.s - here.s) * d }; } }
-    if(lastApp && lastApp.left > .5 && lastApp.left < 14 && car.u > 2 && (!a || a.w !== lastApp.w || a.left <= .5)){ const j = lastApp.w.c, s = W.S.signals.state(j, lastApp.w.g, simT); if(!siren && !j.dead && s.c === "r" && s.left > .4) warn("red", "ownRed", "ownRedT", { q: -4, x: -2 }); } lastApp = a;
+    const ln = lines.step(car, here, simT); lastApp = ln.app;
+    if(ln.pass){ const j = ln.pass.c, s = W.S.signals.state(j, ln.pass.g, simT); if(!siren && !j.dead && s.c === "r" && s.left > .4) warn("red", "ownRed", "ownRedT", { q: -4, x: -2 }); }
     if(!siren && kmh > (D.limit || 60) + 20){ D.sp = (D.sp || 0) + .1; if(D.sp > 2.5){ D.sp = 0; warn("sp", "ownSp", "ownRedT", { q: -2 }); } } else D.sp = 0;
     // stuck somewhere off the road: put back on the nearest lane
     if((keys.gas || keys.brake) && Math.abs(car.u) < .35) stuckT += .1; else stuckT = Math.max(0, stuckT - .3); if(stuckT > 5.5){ stuckT = 0; toRoad(); }
@@ -637,7 +637,7 @@ export async function start(host, opts = {}){
 
   // ---------- navigation and what is on the screen ----------
   function navigate(dt){
-    navT -= dt; if(goal && navT <= 0){ navT = mark ? .8 : 1.1; const g = nav.plan(car.x, car.z, car.h, goal.x, goal.z, goal.d || 0) || nav.plan(car.x, car.z, car.h, goal.x, goal.z, 0); route = g || { p: [car.x, car.z, goal.x, goal.z], len: dist(car, goal), turns: [] }; route.at = { x: car.x, z: car.z }; }
+    navT -= dt; if(goal && navT <= 0){ navT = mark ? .8 : 1.1; const g = nav.plan(car.x, car.z, car.h, goal.x, goal.z, goal.d || 0, car.y, goal.y ?? null) || nav.plan(car.x, car.z, car.h, goal.x, goal.z, 0, car.y, goal.y ?? null); route = g || { p: [car.x, car.z, goal.x, goal.z], len: dist(car, goal), turns: [] }; route.at = { x: car.x, z: car.z }; }
     if(!goal || !route){ navEl.hidden = true; return; } const gone = Math.hypot(car.x - route.at.x, car.z - route.at.z), n = route.turns.find(q => q.d > gone + 2 && (q.k !== "n" || q.d > 60)), left = Math.max(0, Math.round((n ? n.d : route.len) - gone)); navEl.hidden = false;
     navEl.querySelector("b").textContent = !n ? "◎" : { s: "↑", n: "↑", r: "↱", l: "↰", u: "↶" }[n.k]; navEl.querySelector("span").textContent = !n ? `${left} ${t_(UI.nav.a)} ${t_(UI.nav.e)}` : `${left} ${t_(UI.nav.a)} ${n.k === "u" ? t_(UI.nav.u) : t_(UI.nav[n.k === "n" ? "s" : n.k])}${n.name >= 0 ? ": " + names(n.name) : ""}`;
   }
