@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Toshkent markazi xaritasi: OpenStreetMap ma'lumotidan o'yin xaritasini yig'adi.
-# Ishlatish: python3 xarita.py <tashkent.json> <center.json> <chiqish papkasi>
+# Ishlatish: [XARITA_ESKI=eski.json] python3 xarita.py <tashkent.json> <center.json> <chiqish papkasi>   (to'liq yo'l: HOLAT.md, «Toshkent xaritasini yangilash»)
 # Kirish: OSM (Geofabrik, ODbL) dan olingan JSON. Chiqish: xarita.bin (siqilgan), xarita.json (tekshirish uchun).
 # Birlik: metr, x sharqqa, z janubga; koordinatalar 0,1 m gacha yaxlitlanadi.
 import sys, json, math, collections, struct, zlib

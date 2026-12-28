@@ -149,7 +149,7 @@ def addmid(x, z, lit, lim=9):
     for end in (0, 1):
         if e["z"][end] or (e["a"], e["b"])[end] in cof:
             q = s if end == 0 else e["len"]-s
-            if q < e["cut"][end]+STOP+9:
+            if q < e["cut"][end]+STOP+24:              # a crossing this close to the corner is the corner's own (two crossings a few metres apart trap the cars between them)
                 if e["len"]-sum(e["cut"]) >= STOP*2+4: e["z"][end] = 1
                 return
     if any(m[0] == i and abs(m[1]-s) < 30 for m in mid): return
@@ -225,6 +225,15 @@ for b in B:
     else: st = "neo" if centre and r < .55 else "reno" if h < 6.5 else "brick" if r < .5 else "public"
     b["l"] = LAY[st]; b["shop"] = int(dm < 26 and h > 7 and st in ("panel", "brick", "neo", "new") and r*7 % 1 < .8) if st not in ("old", "reno") else int(dm < 13 and r < .7)
     b["da"] = da; b["dm"] = dm
+import os
+if os.environ.get("XARITA_ESKI"):                 # a building that has not changed keeps the look it had in the last map (eski.py)
+    old = json.load(open(os.environ["XARITA_ESKI"])); otree = STRtree([Point(q[0], q[1]) for q in old]); kept = 0
+    for b in B:
+        j = otree.query_nearest(b["c"], max_distance=1.5)
+        if len(j):
+            q = old[int(j[0])]
+            if abs(q[2]-b["a"].area) < .15*max(q[2], b["a"].area): b["l"], b["shop"] = q[3], q[4]; kept += 1
+    log("buildings as before", kept, "of", len(B))
 log("buildings", len(B), "lost", lost, collections.Counter(b["l"] for b in B), "shops", sum(b["shop"] for b in B))
 
 # ---------------------------------------------------------------- 6. where people can walk
