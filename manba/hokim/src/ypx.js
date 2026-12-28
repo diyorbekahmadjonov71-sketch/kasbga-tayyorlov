@@ -6,15 +6,16 @@ import UI_CSS from "./tkui.css";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { createWorld, createChase, QUALITY } from "./shdunyo.js";
-import { createNav, createMap, latin } from "./shyol.js";
+import { createNav, createMap, latin, metroName } from "./shyol.js";
 import { createHome } from "./shuy.js";
 import { atHome } from "./shalmash.js";
 import { warm, rehearse, createPace, ratioSteps } from "./isit.js";
 import { fayl, fayllar, bigNow, bigLater } from "./yukla.js";
 import { createStart } from "./boshoyna.js";
-import { createPause, PZ, PZL } from "./pauza.js";
+import { createPause, PZ, PZL, later } from "./pauza.js";
+import { createBigMap, MAP_BUTTON, KXL, tapScreen } from "./shkatta.js";
 import { createSound } from "./shovoz.js";
-import { createBlink, createRadar } from "./shradar.js";
+import { createBlink, createRadar, createLines, limitOf } from "./shradar.js";
 import { createMotor } from "./shmotor.js";
 import { createSportCar, SPORT } from "./shsport.js";
 import { HOME, HUI, FAMILY } from "./ypxhome.js";
@@ -52,7 +53,7 @@ export async function start(host, opts = {}){
     <div class="hk-ms yp-ms"></div>
     <div class="hk-btns"><button class="hk-b" data-a="siren" aria-pressed="false"></button><button class="hk-b" data-a="body" aria-pressed="false"></button><button class="hk-b" data-a="cam"></button><button class="hk-b" data-a="help"></button><button class="hk-b pz" data-a="pause"></button><button class="hk-b" data-a="exit"></button></div>
   </header>
-  <canvas class="tk-map" width="340" height="340"></canvas><div class="yp-str"></div><div class="yp-osm">© OpenStreetMap contributors</div>
+  <canvas class="tk-map" width="340" height="340"></canvas>${MAP_BUTTON}<div class="yp-str"></div><div class="yp-osm">© OpenStreetMap contributors</div>
   <div class="tk-nav" hidden><b></b><span></span></div>
   <div class="tk-dash"><div class="tk-spd"><b>0</b><small></small></div><div class="tk-lim"><span>60</span></div><div class="tk-rad" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h3l1.6-2.4h8.8L18 8h3v11H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg><b></b></div><div class="tk-belt yp-bar"></div></div>
   <section class="tk-phone" aria-live="polite"><div class="tk-ph-h"><b class="yp-r"></b><span class="tk-ph-s"></span></div><div class="tk-ph-b"></div></section>
@@ -99,13 +100,13 @@ export async function start(host, opts = {}){
   const lowPower = window.innerWidth < 760 || /Android|iPhone|iPad/i.test(navigator.userAgent), touch = matchMedia("(pointer: coarse)").matches || opts.touch;
   const label = (uk, kb) => t_(UI[uk]) + (touch || !kb ? "" : " (" + kb + ")");
   const music = createMusic(root, { lang: () => li, touch, signal: off_.signal }); // YouTube musiqasi: panel va yuqoridagi tugma (musiqa.js)
-  let pz = null; // the pause (pauza.js), made when the game starts
+  let pz = null, bigMap = null; // the pause (pauza.js), made when the game starts; the large map (shkatta.js)
   const blink = createBlink({ dash: $(".tk-dash"), spd: $(".tk-spd"), snd: { tick: k => snd && snd.tick(k) }, label: k => t_(UI.blink[k - 1]) }); let radar = null; // povorotnik va antiradar (shradar.js)
   function labels(){
     document.documentElement.lang = LANGS[li]; root.setAttribute("aria-label", t_(UI.title)); $(".yp-ti").textContent = t_(UI.title); $(".yp-r").textContent = t_(UI.radio); $(".tk-spd small").textContent = t_(UI.kmh);
     const b = a => root.querySelector(`.hk-btns [data-a=${a}]`); b("siren").textContent = label("siren", "L"); b("body").textContent = label("body", "K"); b("cam").textContent = label("view", "C"); b("help").textContent = t_(UI.rules); b("pause").textContent = t_(PZL.btn) + (touch ? "" : " (P)"); b("pause").setAttribute("aria-label", t_(PZL.btn)); b("exit").textContent = t_(UI.exit);
     root.querySelectorAll(".tk-touch button").forEach(q => { const n = t_(UI.touch[q.dataset.k]); q.setAttribute("aria-label", n); if(q.dataset.k === "gas" || q.dataset.k === "brake") q.textContent = n; });
-    music.labels(); blink.labels();
+    music.labels(); blink.labels(); if(bigMap) bigMap.labels();
   }
   labels();
   let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
@@ -135,8 +136,8 @@ export async function start(host, opts = {}){
   const off = (p, u, f) => ({ x: p.x + f * sin(p.h) - u * cos(p.h), z: p.z + f * cos(p.h) + u * sin(p.h) });
   const gy = (x, z, ref = 0) => W.ground(x, z, ref).y;
 
-  // the post: a small cabin at the back of the pavement by the square (the cabin itself is invented)
-  const POST = (() => { const e = M.E[853], a = by(e, 192, e.w / 2 + 5.4), r = by(e, 186, e.w / 2 - e.lw / 2), g = new THREE.Group(); g.position.set(a.x, .15, a.z); g.rotation.y = a.h + Math.PI / 2; scene.add(g); W.S.block(a.x, a.z, 6.5); W.S.block(r.x, r.z, 9); W.S.noFence(r.x, r.z, 13);
+  // the post: a small cabin at the back of the pavement by the square (the cabin itself is invented). Found by its place on Mustaqillik avenue: the numbers of the streets change when the map is renewed
+  const POST = (() => { const n0 = M.near(1687, 1364.3, 60, (v) => !v.inner && !v.cls && !v.prof), e = n0.e, a = by(e, n0.s, e.w / 2 + 5.4), r = by(e, n0.s - 6, e.w / 2 - e.lw / 2), g = new THREE.Group(); g.position.set(a.x, .15, a.z); g.rotation.y = a.h + Math.PI / 2; scene.add(g); W.S.block(a.x, a.z, 6.5); W.S.block(r.x, r.z, 9); W.S.noFence(r.x, r.z, 13);
     const mt = (c, o = {}) => (q.hi ? new THREE.MeshStandardMaterial({ color: c, roughness: .6, envMapIntensity: .8, ...o }) : new THREE.MeshLambertMaterial({ color: c })), add = (w, h, d, x, y, z, m) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; g.add(b); return b; }, white = mt("#eef0ee"), navy = mt(NAVY), glass = mt("#2c4350", { roughness: .08, metalness: .4 }), grey = mt("#8d9496");
     add(5.4, 2.55, 2.1, 0, 1.36, 0, white); add(5.7, .16, 2.5, 0, 2.7, .1, navy); add(5.46, .42, 2.16, 0, .36, 0, navy); add(5.9, .1, 2.6, 0, .05, 0, grey); add(2.7, 1.05, .06, -.95, 1.66, 1.05, glass); add(.9, 2.02, .06, 1.75, 1.12, 1.05, navy); add(.62, .7, .07, 1.75, 1.6, 1.06, glass); add(.05, .9, 1.2, 2.72, 1.7, 0, glass); add(.05, .9, 1.2, -2.72, 1.7, 0, glass); add(.12, .5, .1, 2.2, 2.45, 1.1, grey);
     const cs = document.createElement("canvas"); cs.width = 512; cs.height = 88; const x = cs.getContext("2d"); x.fillStyle = NAVY; x.fillRect(0, 0, 512, 88); x.fillStyle = "#fff"; x.font = "800 62px Rubik,Arial"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("YPX", 256, 48); const st = new THREE.CanvasTexture(cs); st.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Mesh(new THREE.PlaneGeometry(3.3, .56), new THREE.MeshLambertMaterial({ map: st, emissive: "#fff", emissiveMap: st, emissiveIntensity: .25 })); s.position.set(0, 3.06, .95); g.add(s);
@@ -176,7 +177,7 @@ export async function start(host, opts = {}){
   const setLight = () => { const h = hourOf(); if(Math.abs(h - lightH) > .02){ lightH = h; W.setTime(h); } };
 
   // ---------- messages ----------
-  function toast(title, text, cls = ""){ const d = document.createElement("div"); d.className = "tk-fine " + cls; d.innerHTML = `<b>${esc(title)}</b>${esc(text || "")}`; toasts.prepend(d); setTimeout(() => d.remove(), 4300); while(toasts.children.length > 3) toasts.lastChild.remove(); }
+  function toast(title, text, cls = ""){ const d = document.createElement("div"); d.className = "tk-fine " + cls; d.innerHTML = `<b>${esc(title)}</b>${esc(text || "")}`; toasts.prepend(d); later(() => d.remove(), 4300); while(toasts.children.length > 3) toasts.lastChild.remove(); }
   function warn(id, ti, tx, d){ if(warnT[id] && simT - warnT[id] < 9) return; warnT[id] = simT; toast(t_(UI[ti]), tx ? t_(UI[tx]) : "", "w"); if(d) eff(d); }
   let radioSt = { h: "", s: "" };
   function radio(text, status = "", html = "", hot = false){ phone.classList.toggle("hot", hot); phoneB.innerHTML = `<div class="st">${esc(t_(text))}</div>${html}`; phoneS.textContent = t_(status) || ""; }
@@ -242,7 +243,7 @@ export async function start(host, opts = {}){
     const o = at || car, l = traffic.near(o.x, o.z, r1 + 60), c = [], fx = sin(car.h), fz = cos(car.h);
     for(let i = 0; i < tries; i++){ const e = l[Math.floor(R() * l.length)]; if(!e || e.cls || e.prof || e.w < 6.8) continue; const d = e.one || R() < .5 ? 1 : -1, n = d > 0 ? e.lf : e.lb; if(!n) continue; const L = net.lane(e, d, Math.floor(R() * n)); if(L.len < 46) continue; const t = 14 + R() * (L.len - 40), p = net.lanePos(L, t, {}), dd = Math.hypot(p.x - o.x, p.z - o.z); if(dd < r0 || dd > r1 || p.x < M.R0[0] + 60 || p.z < M.R0[1] + 60 || p.x > M.R0[2] - 60 || p.z > M.R0[3] - 60) continue;
       const s = ok ? ok(L, t, p) : 0; if(s === false) continue; const a = (p.x - car.x) * fx + (p.z - car.z) * fz; c.push([(a > 0 ? 40 : 0) - Math.abs(dd - (r0 + r1) / 2.4) * .3 + (p.dx * fx + p.dz * fz) * 25 + (s || 0), L, t, p]); }
-    c.sort((a, b) => b[0] - a[0]); let best = null; for(const k of c.slice(0, 7)){ const g = nav.plan(car.x, car.z, car.h, k[3].x, k[3].z, k[1].d), v = (g ? g.len : 1e4) - k[0] * 3; if(!best || v < best[0]) best = [v, k[1], k[2], k[3]]; } return best && { L: best[1], t: best[2], p: best[3] };
+    c.sort((a, b) => b[0] - a[0]); let best = null; for(const k of c.slice(0, 7)){ const g = nav.plan(car.x, car.z, car.h, k[3].x, k[3].z, k[1].d, car.y), v = (g ? g.len : 1e4) - k[0] * 3; if(!best || v < best[0]) best = [v, k[1], k[2], k[3]]; } return best && { L: best[1], t: best[2], p: best[3] };
   }
 
   // ---------- a car to stop ----------
@@ -255,7 +256,7 @@ export async function start(host, opts = {}){
   }
   function flowStop(dt){
     const c = mark, cs = c.cs, d = dist(c, car), left = phoneB.querySelector(".tk-left"); if(left) left.textContent = Math.round(d) + " " + t_(UI.metre);
-    if(!goal) navT = 0; goal = { x: c.x, z: c.z, d: c.seg && c.seg.lane ? c.seg.d : 0 }; mk.visible = false; arrow.visible = true; arrow.position.set(c.x, c.y + 2.75 + sin(simT * 4) * .18, c.z); arrow.rotation.y += dt * 2;
+    if(!goal) navT = 0; goal = { x: c.x, z: c.z, y: c.y || 0, d: c.seg && c.seg.lane ? c.seg.d : 0 }; mk.visible = false; arrow.visible = true; arrow.position.set(c.x, c.y + 2.75 + sin(simT * 4) * .18, c.z); arrow.rotation.y += dt * 2;
     if(cs.viol === "weave" && !c.seg2 && !c.pull) c.offT = sin(simT * 1.5) * .55;
     if(c.gone || !c.seg){ // it reached the edge of the map: it comes back into play nearer
       const pl = lanePlace(70, 210, (L, t, p) => (traffic.clearOf(p.x, p.z, 8) ? 0 : false)); if(pl){ c.gone = false; putMark(c, pl); } }
@@ -413,7 +414,7 @@ export async function start(host, opts = {}){
   // the maternity hospitals of the map; the escort goes to the nearest one (the call can come from anywhere in the city)
   const WARDS = M.places.filter(p => p.kind === "h" && /tug.?u?ruqxona|родильн|роддом/i.test(p.name)), WARD0 = M.places.find(p => p.kind === "h"); let trail = [];
   async function escort(c){
-    await getIn(); const WARD = WARDS.length ? WARDS.reduce((a, b) => (dist(car, a) < dist(car, b) ? a : b)) : WARD0, e = M.E[WARD.e], d = e.one ? 1 : WARD.side, n = d > 0 ? e.lf : e.lb, L = net.lane(e, d, n - 1), sp = by(e, WARD.s, L.u * d, d), g = nav.plan(car.x, car.z, car.h, sp.x, sp.z, d); D.left = (g ? g.len : dist(car, sp) * 1.4) / 11.5 + 28;
+    await getIn(); const WARD = WARDS.length ? WARDS.reduce((a, b) => (dist(car, a) < dist(car, b) ? a : b)) : WARD0, e = M.E[WARD.e], d = e.one ? 1 : WARD.side, n = d > 0 ? e.lf : e.lb, L = net.lane(e, d, n - 1), sp = by(e, WARD.s, L.u * d, d), g = nav.plan(car.x, car.z, car.h, sp.x, sp.z, d, car.y); D.left = (g ? g.len : dist(car, sp) * 1.4) / 11.5 + 28;
     traffic.detach(c); c.manual = true; c.frozen = false; c.parked = false; c.blink = 2; trail = [{ x: c.x, z: c.z }, { x: car.x, z: car.z }]; D.phase = "escort"; D.ob = obst(c.x, c.z, 1.7); if(!siren) setSiren(true); setGoal({ x: sp.x, z: sp.z, d });
     // the car behind first lets the patrol car go ahead
     if((car.x - c.x) * sin(c.h) + (car.z - c.z) * cos(c.h) < 4) await fade(async () => { const p = off(c, 0, 8.5); car.set(p.x, p.z, c.h, c.y); chase.first = true; });
@@ -474,7 +475,7 @@ export async function start(host, opts = {}){
   function beginLights(){
     const c = CROSS.map(j => [Math.abs(Math.hypot(j.cx - car.x, j.cz - car.z) - 380) + (j.app.length > 3 ? 0 : 160) + (j.r > 24 ? 90 : 0) + (j.app.every(a => !a.e.cls) ? 0 : 120), j]).sort((a, b) => a[0] - b[0])[0][1]; D.nd = c; c.dead = true; D.phase = "go"; D.scene = doLights;
     // stop at the kerb just before the crossing, on the side the player comes from
-    const s = c.app.map(a => { const L = net.lane(a.e, a.dir, a.lanes - 1), t = Math.max(6, L.stop - 13), p = net.lanePos(L, t, {}), g = nav.plan(car.x, car.z, car.h, p.x, p.z, a.dir); return { x: p.x, z: p.z, h: Math.atan2(p.dx, p.dz), d: a.dir, a, L, t, len: g ? g.len : 1e5 }; }).filter(p => p.L.len > 24).sort((a, b) => a.len - b.len); D.stopAt = s[0]; setGoal(D.stopAt);
+    const s = c.app.map(a => { const L = net.lane(a.e, a.dir, a.lanes - 1), t = Math.max(6, L.stop - 13), p = net.lanePos(L, t, {}), g = nav.plan(car.x, car.z, car.h, p.x, p.z, a.dir, car.y); return { x: p.x, z: p.z, h: Math.atan2(p.dx, p.dz), d: a.dir, a, L, t, len: g ? g.len : 1e5 }; }).filter(p => p.L.len > 24).sort((a, b) => a.len - b.len); D.stopAt = s[0]; setGoal(D.stopAt);
     radio(UI.lights, UI.duty, `<div class="ln"><span>${t_(UI.toGo)}</span><b class="tk-left"></b></div>`, true); snd.beep();
   }
   // the inspector's arms: up = everybody stops; straight out = traffic at his shoulders goes, one forearm beckons now and then
@@ -523,7 +524,7 @@ export async function start(host, opts = {}){
   function beginSchool(){
     SCHOOL = schoolFor(car.x, car.z) || SCHOOL; const { z, e } = SCHOOL, i = M.W.length * 2 + z.i * 2, a = M.ends[i], b = M.ends[i + 1], from = Math.hypot(a.x - car.x, a.z - car.z) > Math.hypot(b.x - car.x, b.z - car.z) ? [a, b] : [b, a], dx = (from[1].x - from[0].x), dz = (from[1].z - from[0].z), l = Math.hypot(dx, dz), u = { x: dx / l, z: dz / l }; D.sc = { z, e, a: from[0], b: from[1], u, l, kids: [] }; D.zeb = z;
     for(let k = 0; k < 6; k++){ const s = (k % 2 ? .5 : -.5), f = -.5 - Math.floor(k / 2) * .95, x = from[0].x + u.x * f - u.z * s, y = from[0].z + u.z * f + u.x * s, p = person(k === 5 ? "qiz" : k % 2 ? "qizcha" : "bola", x, y, Math.atan2(u.x, u.z), "tur", { tint: [[1, 1, 1], [.75, .85, 1], [1, .85, .8], [.85, 1, .85], [1, 1, .8], [1, 1, 1]][k], k: .94 + R() * .12 }); p.f0 = f; p.s0 = s; D.sc.kids.push(p); }
-    const cand = (e.one ? [1] : [1, -1]).map(d => { const n = d > 0 ? e.lf : e.lb, L = net.lane(e, d, n - 1), t = (d > 0 ? z.s : e.len - z.s) - L.t0 - 14, p = net.lanePos(L, Math.max(5, t), {}), g = nav.plan(car.x, car.z, car.h, p.x, p.z, d); return { x: p.x, z: p.z, h: Math.atan2(p.dx, p.dz), d, len: g ? g.len : 1e5 }; }).sort((p, k) => p.len - k.len)[0];
+    const cand = (e.one ? [1] : [1, -1]).map(d => { const n = d > 0 ? e.lf : e.lb, L = net.lane(e, d, n - 1), t = (d > 0 ? z.s : e.len - z.s) - L.t0 - 14, p = net.lanePos(L, Math.max(5, t), {}), g = nav.plan(car.x, car.z, car.h, p.x, p.z, d, car.y); return { x: p.x, z: p.z, h: Math.atan2(p.dx, p.dz), d, len: g ? g.len : 1e5 }; }).sort((p, k) => p.len - k.len)[0];
     D.phase = "go"; D.scene = doSchool; D.stopAt = cand; setGoal(cand); radio(UI.school, UI.duty, `<div class="ln"><span>${t_(UI.toGo)}</span><b class="tk-left"></b></div>`); snd.beep();
   }
   async function doSchool(){
@@ -540,7 +541,7 @@ export async function start(host, opts = {}){
   }
 
   // ---------- the father at the post ----------
-  function beginFather(){ const p = person("man", POST.front.x, POST.front.z, POST.h + Math.PI / 2); D.fa = p; D.phase = "go"; D.scene = doFather; const e = M.E[853]; D.stopAt = { ...POST.road }; setGoal(D.stopAt); radio(FATHER.radio, UI.duty, `<div class="ln"><span>${t_(UI.toGo)}</span><b class="tk-left"></b></div>`); snd.beep(); }
+  function beginFather(){ const p = person("man", POST.front.x, POST.front.z, POST.h + Math.PI / 2); D.fa = p; D.phase = "go"; D.scene = doFather; D.stopAt = { ...POST.road }; setGoal(D.stopAt); radio(FATHER.radio, UI.duty, `<div class="ln"><span>${t_(UI.toGo)}</span><b class="tk-left"></b></div>`); snd.beep(); }
   async function doFather(){
     D.phase = "scene"; setGoal(null); const p = D.fa, w = await getOut(), F = { x: p.x, z: p.z, h: POST.h }, t = off(F, 0, 1.25); await walkTo(w, t.x, t.z, 2.5); await turnTo(w, p.x, p.z); turnTo(p, w.x, w.z); const m = off(F, 0, .62), V = (u, f, y) => { const k = off(F, u, f); return [k.x, y, k.z]; };
     setShot(clearView(m, [V(-3.1, 2.4, 1.7), V(-3.3, .2, 1.7), V(-3.0, -1.6, 1.7)]), V3(m.x, 1.45, m.z), 40); cut = true; foot.on = false; if(W.env.night.value > .2){ face.position.set(shot.p.x, 2.2, shot.p.z); face.intensity = 9; }
@@ -597,13 +598,14 @@ export async function start(host, opts = {}){
     if(e.code === "KeyC" && down && !e.repeat && D && D.view && ov.hidden){ D.view(); return; }
     if(kmap[e.code]){ if(!down || talkEl.hidden){ keys[kmap[e.code]] = down; if(ov.hidden && talkEl.hidden) e.preventDefault(); } }
     if(!down || e.repeat || !ov.hidden || !talkEl.hidden) return;
-    if(e.code === "KeyE") act(); if(e.code === "KeyL") setSiren(!siren); if(e.code === "KeyK") setBody(!S.body); if(e.code === "KeyC") nextCam(); if(e.code === "KeyR") backup(); if(e.code === "KeyX") quitChase(); if(e.code === "Comma" || e.code === "BracketLeft") blink.set(1); if(e.code === "Period" || e.code === "BracketRight") blink.set(2); if(e.code === "Escape") helpModal();
+    if(e.code === "KeyE") act(); if(e.code === "KeyL") setSiren(!siren); if(e.code === "KeyK") setBody(!S.body); if(e.code === "KeyC") nextCam(); if(e.code === "KeyR") backup(); if(e.code === "KeyX") quitChase(); if(e.code === "Comma" || e.code === "BracketLeft") blink.set(1); if(e.code === "Period" || e.code === "BracketRight") blink.set(2); if(e.code === "KeyN" && bigMap) bigMap.open(); if(e.code === "Escape") helpModal();
   };
   function nextCam(){ if(D && D.view) return D.view(); if(busy || shot) return; camMode = (camMode + 1) % 2; look.x = look.y = 0; chase.first = true; cut = true; }
   // drag to look round (inside the car and outside)
   let drag = null; cv.addEventListener("pointerdown", e => { snd.wake(); drag = [e.clientX, e.clientY]; try { cv.setPointerCapture(e.pointerId); } catch(q){} });
   cv.addEventListener("pointermove", e => { if(!drag || shot || busy) return; const inn = camMode === 1, kx = inn ? .0042 : .0052; look.x = clamp(look.x - (e.clientX - drag[0]) * kx, inn ? -2.5 : -3.1, inn ? 2.5 : 3.1); look.y = clamp(look.y + (e.clientY - drag[1]) * kx * -.7, inn ? -.6 : -.5, inn ? .45 : .7); look.t = 1.8; drag = [e.clientX, e.clientY]; });
   for(const n of ["pointerup", "pointercancel"]) cv.addEventListener(n, () => { drag = null; });
+  tapScreen(cv, cam, () => bigMap && pat.inside && !busy && !shot && !me ? pat.screen : null, () => bigMap.open());
   { const on = { signal: off_.signal }; window.addEventListener("keydown", onKey, on); window.addEventListener("keyup", onKey, on); window.addEventListener("blur", () => { for(const k in keys) keys[k] = false; }, on); }
   root.querySelectorAll(".tk-touch button").forEach(b => { const k = b.dataset.k, on = e => { e.preventDefault(); snd.wake(); keys[k] = true; b.classList.add("on"); }, off_ = e => { e.preventDefault(); keys[k] = false; b.classList.remove("on"); }; b.addEventListener("pointerdown", on); for(const n of ["pointerup", "pointercancel", "pointerleave"]) b.addEventListener(n, off_); });
   if(touch) $(".tk-touch").hidden = false;
@@ -612,19 +614,19 @@ export async function start(host, opts = {}){
   actBtn.onclick = act;
 
   // ---------- driving: what the road, the lights and the others say about it ----------
-  let bumpT = 0, hitT = 0, ruleT = 0, here = null, lastApp = null, stuckT = 0; const wig = { x: 0, z: 0, t: 0 }; const held = [];
+  let bumpT = 0, hitT = 0, ruleT = 0, here = null, lastApp = null, stuckT = 0; const wig = { x: 0, z: 0, t: 0 }, lines = createLines(M); const held = [];
   function drivingRules(dt){
     const kmh = Math.abs(car.u) * 3.6;
     if(car.hitWall > 1.2) snd.crash(Math.min(1, car.hitWall / 12)); if(car.hitWall > 5 && simT - bumpT > 1.5){ bumpT = simT; chase.shake = Math.min(1, car.hitWall / 12); warn("kerb", "kerb", null, { x: -1 }); }
     if(car.hitWho && car.hit > 1){ const o = car.hitWho; snd.crash(Math.min(1, car.hit / 10)); chase.shake = Math.max(chase.shake, Math.min(1, car.hit / 12)); if(o === mark && D.phase === "chase"){ o.v *= .5; D.prog = Math.min(1, D.prog + .06); } else { o.v = 0; if(o.seg && !o.keep && !o.frozen){ o.frozen = true; held.push([o, simT + 2.5]); } if(car.hit > 3 && simT - hitT > 2){ hitT = simT; warn("hit", "hit", "hitT", { x: -5, i: -2 }); } } }
     for(let i = held.length - 1; i >= 0; i--) if(simT > held[i][1]){ held[i][0].frozen = false; held.splice(i, 1); }
     for(const p of W.walkers.list) if(p.near){ p.near = false; if(kmh > 14) warn("ped", "ped", "pedT", { x: -8, i: -4 }); }
-    if((ruleT -= dt) > 0) return; ruleT = .1; here = M.near(car.x, car.z, 28);
-    if(here && !here.e.inner){ const e = here.e; D.limit = schoolNear ? 30 : e.cls ? 30 : e.lf >= 3 && e.w > 9.5 ? 70 : 60; D.street = e.name; }
+    if((ruleT -= dt) > 0) return; ruleT = .1; here = M.near(car.x, car.z, 28, null, car.y);
+    if(here && !here.e.inner){ const e = here.e; D.limit = schoolNear ? 30 : limitOf(e); D.street = e.name; }
     schoolNear = Math.hypot(car.x - SCHOOL.z.x, car.z - SCHOOL.z.z) < 95;
     // a red light passed: he was before the stop line a moment ago and is behind it now
-    let a = null; if(here && !here.e.inner){ M.at(here.e, here.s, o1); const d = here.e.one ? 1 : o1.dx * sin(car.h) + o1.dz * cos(car.h) >= 0 ? 1 : -1, n = M.N[d > 0 ? here.e.b : here.e.a], j = n.c >= 0 ? M.C[n.c] : null; if(j && j.lit){ const w = j.app.find(q => q.e === here.e && q.dir === d); if(w) a = { w, left: (w.s - here.s) * d }; } }
-    if(lastApp && lastApp.left > .5 && lastApp.left < 14 && car.u > 2 && (!a || a.w !== lastApp.w || a.left <= .5)){ const j = lastApp.w.c, s = W.S.signals.state(j, lastApp.w.g, simT); if(!siren && !j.dead && s.c === "r" && s.left > .4) warn("red", "ownRed", "ownRedT", { q: -4, x: -2 }); } lastApp = a;
+    const ln = lines.step(car, here, simT); lastApp = ln.app;
+    if(ln.pass){ const j = ln.pass.c, s = W.S.signals.state(j, ln.pass.g, simT); if(!siren && !j.dead && s.c === "r" && s.left > .4) warn("red", "ownRed", "ownRedT", { q: -4, x: -2 }); }
     if(!siren && kmh > (D.limit || 60) + 20){ D.sp = (D.sp || 0) + .1; if(D.sp > 2.5){ D.sp = 0; warn("sp", "ownSp", "ownRedT", { q: -2 }); } } else D.sp = 0;
     // stuck somewhere off the road: put back on the nearest lane
     if((keys.gas || keys.brake) && Math.abs(car.u) < .35) stuckT += .1; else stuckT = Math.max(0, stuckT - .3); if(stuckT > 5.5){ stuckT = 0; toRoad(); }
@@ -635,7 +637,7 @@ export async function start(host, opts = {}){
 
   // ---------- navigation and what is on the screen ----------
   function navigate(dt){
-    navT -= dt; if(goal && navT <= 0){ navT = mark ? .8 : 1.1; const g = nav.plan(car.x, car.z, car.h, goal.x, goal.z, goal.d || 0) || nav.plan(car.x, car.z, car.h, goal.x, goal.z, 0); route = g || { p: [car.x, car.z, goal.x, goal.z], len: dist(car, goal), turns: [] }; route.at = { x: car.x, z: car.z }; }
+    navT -= dt; if(goal && navT <= 0){ navT = mark ? .8 : 1.1; const g = nav.plan(car.x, car.z, car.h, goal.x, goal.z, goal.d || 0, car.y, goal.y ?? null) || nav.plan(car.x, car.z, car.h, goal.x, goal.z, 0, car.y, goal.y ?? null); route = g || { p: [car.x, car.z, goal.x, goal.z], len: dist(car, goal), turns: [] }; route.at = { x: car.x, z: car.z }; }
     if(!goal || !route){ navEl.hidden = true; return; } const gone = Math.hypot(car.x - route.at.x, car.z - route.at.z), n = route.turns.find(q => q.d > gone + 2 && (q.k !== "n" || q.d > 60)), left = Math.max(0, Math.round((n ? n.d : route.len) - gone)); navEl.hidden = false;
     navEl.querySelector("b").textContent = !n ? "◎" : { s: "↑", n: "↑", r: "↱", l: "↰", u: "↶" }[n.k]; navEl.querySelector("span").textContent = !n ? `${left} ${t_(UI.nav.a)} ${t_(UI.nav.e)}` : `${left} ${t_(UI.nav.a)} ${n.k === "u" ? t_(UI.nav.u) : t_(UI.nav[n.k === "n" ? "s" : n.k])}${n.name >= 0 ? ": " + names(n.name) : ""}`;
   }
@@ -643,6 +645,12 @@ export async function start(host, opts = {}){
   function drawMap(){
     const dots = []; for(const c of traffic.cars) if(c !== mark && dist(c, car) < 210) dots.push(c.cop ? { x: c.x, z: c.z, c: "#4f86e0", r: 5 } : { x: c.x, z: c.z, c: "#7e8d99", r: 3 }); radar.dots(car, dots); dots.push({ x: POST.x, z: POST.z, c: "#4f86e0", r: 6 }); if(W.mateAt.on) dots.push({ x: W.mateAt.x, z: W.mateAt.z, c: "#4f86e0", r: 6 });
     map.draw(car, { route: goal && route ? route.p : null, col: D.phase === "chase" ? "#ff5a4a" : "#3b9bff", goal, goalCol: mark ? "#ff8a1f" : "#2f8cff", pulse: mark ? sin(simT * 6) : 0, dots, north: north[li], zoom: 1 + Math.min(.55, Math.abs(car.u) * .02) });
+  }
+  /** what the large map shows (shkatta.js): the call and the way to it, cameras, the post and the partner's car */
+  function mapView(){
+    const st = phoneB.querySelector(".st"), way = goal && route ? route : null, n = goal ? M.near(goal.x, goal.z, 70, e => !e.inner && e.name >= 0) : null, at = n ? names(n.e.name) : "", len = way ? Math.max(0, way.len - (way.at ? Math.hypot(car.x - way.at.x, car.z - way.at.z) : 0)) : 0, col = D.phase === "chase" ? "#ff5a4a" : "#3b9bff";
+    return { x: car.x, z: car.z, h: car.h, title: st && st.textContent || t_(KXL.title), sub: way ? `${at ? at + ": " : ""}${len < 1000 ? Math.round(len / 10) * 10 + " " + t_(UI.metre) : (len / 1000).toFixed(1).replace(".", li === 2 ? "." : ",") + " " + t_(KXL.km)}` : D.street >= 0 ? names(D.street) : "", route: way, col, goal: goal ? { x: goal.x, z: goal.z, name: at } : null, goalCol: mark ? "#ff8a1f" : "#2f8cff",
+      cams: M.C.filter(c => c.lit).map(c => ({ x: c.cx, z: c.cz })), marks: [{ x: POST.x, z: POST.z, c: "#4f86e0" }, ...(W.mateAt.on ? [{ x: W.mateAt.x, z: W.mateAt.z, c: "#4f86e0" }] : [])], legend: [{ c: "#4f86e0", name: t_(UI.post) }] };
   }
   function drawHud(){ const kmh = Math.abs(car.u) * 3.6, lim = D.limit || 60; $(".tk-spd b").textContent = Math.round(kmh); $(".tk-spd").classList.toggle("over", kmh > lim + 5 && !siren); $(".tk-lim span").textContent = lim; const s = D.street >= 0 ? names(D.street) : ""; if(strEl.textContent !== s) strEl.textContent = s; const a = action(); actBtn.hidden = !a; if(a){ const q = t_(UI[a[0]]); actBtn.textContent = touch ? q.replace(" (E)", "") : q; actBtn.disabled = !a[1]; actBtn.style.opacity = a[1] ? 1 : .8; } drawTop(); }
 
@@ -717,7 +725,7 @@ export async function start(host, opts = {}){
     const fast = () => (opts.test && window.YPG && window.YPG.mute ? 4 : 1); view = { render(dt, t){ if(dead) return; runTweens(dt * fast()); Hm.setBottomInset(talkEl.hidden ? 0 : Math.min(talkEl.offsetHeight, cv.clientHeight * .5) * .5); Hm.render(dt * fast(), t); } }; Hm.shot("wide", null, .01); await wait(.2); fadeEl.classList.remove("on");
     // he comes in through the door, the uniform and the cap already off, and sits down with them
     await Hm.enter("me", S.ayol ? "uydaf" : "uyda", "hokim"); Hm.lookAll("me"); await wait(.5);
-    const say = async (k, text, list, more, how) => { Hm.lookAll(k); Hm.shot("who", k, .9); Hm.talk(k, true, how); setTimeout(() => { if(Hm) Hm.talk(k, false); }, 3200); return ask(F(k).n, text, list, more); };
+    const say = async (k, text, list, more, how) => { Hm.lookAll(k); Hm.shot("who", k, .9); Hm.talk(k, true, how); later(() => { if(Hm) Hm.talk(k, false); }, 3200); return ask(F(k).n, text, list, more); };
     for(const st of E.steps){
       const list = mix(st.opts), op = list[await say(st.who, S.ayol && st.sayF ? st.sayF : st.say, list.map(o => o.t))], { o = 0, ...rest } = op.d, out = eff(rest); if(o){ S.fam = clamp((S.fam ?? 70) + o, 0, 100); out.unshift([t_(HUI.fam), o]); }
       await say(op.who, op.r, [UI.next], chips(out), o < -1 ? "sad" : "");
@@ -740,11 +748,12 @@ export async function start(host, opts = {}){
   function portrait(type){ const w = 256, y = 420, p = new P(type, { x: car.x, y, z: car.z, h: .28, far: true, clip: "tur", t: .3, sh: false }), c = new THREE.PerspectiveCamera(18.5, 1, .1, 900), a = cam.aspect; p.pose = t => { t.aim("neck", 0, 1, .16, 1); t.aim("Head", 0, 1, type === "ypxf" ? .05 : .10, 1); }; const hy = p.joint("Head").y; W.setTime(11); c.position.set(car.x + .30, hy + .04, car.z + 1.24); c.lookAt(car.x + .012, hy + .10, car.z); c.updateMatrixWorld(); W.S.env.follow(c); people.update(0, c); W.S.light(car.x, car.z); const s = renderer.getSize(new THREE.Vector2()), r = renderer.getPixelRatio(), au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false; renderer.setPixelRatio(1); renderer.setSize(w, w, false); renderer.render(scene, c); const u = cv.toDataURL("image/jpeg", .85); p.remove(); renderer.shadowMap.autoUpdate = au; renderer.setPixelRatio(r); renderer.setSize(s.x, s.y, false); lightH = -1; void a; return u; }
   async function setup(){
     W.setTime(11); await warm(renderer, scene, cam, { all: true }); prog(.98); const pm = portrait("ypx"), pf = portrait("ypxf"); newDay(); running = true; busy = true; D.gap = 1e9; W.pose(.01, 0); { const a = side(4.6, 1.5, 5.2); setShot(a, side(0, .9, 0), 44); cut = true; } W.draw(cam, .016, 0, 0); rehearse(renderer, scene, cam); pat.ready(renderer, scene); radio(UI.wait, UI.patrol); prog(1);
-    if(opts.test) window.YPG = { wx: k => W.wx.set(k), blink, get radar(){ return radar; }, sim(sec, inp = {}, fps = 30){ Object.assign(keys, inp); for(let k = 0; k < Math.round(sec * fps); k++){ step(1 / fps, simT + 1 / fps); if(people && k % 3 === 0) people.update(3 / fps, cam); } for(const k of Object.keys(inp)) keys[k] = false; if(D && running) navigate(sec); },
+    if(opts.test) window.YPG = { wx: k => W.wx.set(k), blink, get bigMap(){ return bigMap; }, get radar(){ return radar; }, sim(sec, inp = {}, fps = 30){ Object.assign(keys, inp); for(let k = 0; k < Math.round(sec * fps); k++){ step(1 / fps, simT + 1 / fps); if(people && k % 3 === 0) people.update(3 / fps, cam); } for(const k of Object.keys(inp)) keys[k] = false; if(D && running) navigate(sec); },
       shotNow(all = true){ W.pose(.016, simT); for(let k = 0; k < 90; k++) updateCam(.05); if(D){ drawHud(); navT = 0; navigate(.01); map.draw(car, { all: true }); drawMap(); } if(all) W.S.fill(cam.position.x, cam.position.z); pat.gauges({ rpm: car.rpm, kmh: Math.abs(car.u) * 3.6, gear: car.gear, tl: car.tl, tlOn: car.tlOn, limit: D.limit, siren, t: simT }); gT = -1; updateCam(.01); W.pose(.016, simT); drawWorld(.016, simT); drawWorld(.016, simT); return renderer.info.render; },
       jump(d, k){ S.day = d; newDay(); D.k = k - 1; D.gap = 0; S.body = true; busy = false; shot = null; offFoot(); running = true; }, get S(){ return S; }, get F(){ return F; }, finish: done, get D(){ return D; }, get mark(){ return mark; }, get busy(){ return busy; }, get me(){ return me; }, get shot(){ return shot; }, get siren(){ return siren; }, DATA: { CASES, FATHER, HOME, CRASH, UI }, get running(){ return running; }, homeEvening, setCam: v => { camMode = v; }, get goal(){ return goal; }, get route(){ return route; }, car, W, M, nav, net, traffic, people, keys, act, action, setSiren, setBody, nextCall, scene, cam, look, renderer, POST, get SCHOOL(){ return SCHOOL; }, CROSS, crossEye, postsNear, clearView, WARDS, chase, step, updateCam, drawWorld, setRun: v => { running = v; }, get simT(){ return simT; } };
     // the pause: P or the top-bar button; keys held at that moment are let go, the frame loop does nothing while paused
-    pz = createPause({ tr: t_, touch, onChange: p => { if(p) for(const k in keys) keys[k] = false; } }); view = mainView; frame();
+    pz = createPause({ tr: t_, touch, onChange: p => { if(p) for(const k in keys) keys[k] = false; } });
+    bigMap = createBigMap({ root, M, map, small: mapCv, names, place: metroName, tr: t_, touch, signal: off_.signal, can: () => !!D && running && !dead && ov.hidden && talkEl.hidden && !["sc", "ft", "hm"].some(k => root.classList.contains(k)), hold: k => pz.hold(k), back: () => cv.focus(), view: mapView }); view = mainView; frame();
     if(start0.st.gone) return exit(); labels(); drawTop(); drawBar(); const v = await start0.go([pm, pf], () => { S.ayol = start0.st.ayol; $(".hk-me img").src = S.ayol ? pf : pm; });
     closeModal(); if(v === "exit") return exit(); const ay = S.ayol; S = v === "cont" && can ? Object.assign(fresh(), saved) : newWeek(); S.ayol = ay; shot = null; save(); dayIntro(); setTimeout(() => { if(!dead) (big && !q.tex ? bigLater(BASE, ["shahar-rasm-k1", "shahar-rasm-k2"]) : Promise.resolve()).then(() => file("uy")).catch(() => {}); }, 9000);
   }

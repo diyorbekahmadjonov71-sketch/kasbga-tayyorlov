@@ -40,6 +40,29 @@ export function createBlink({ dash, spd, snd, label }) {
   return B;
 }
 
+/** the speed limit of a street in the game: lanes of the quarters 30, streets with three lanes a side 70, the others 60 */
+export const limitOf = (e) => (e.cls ? 30 : e.lf >= 3 && e.w > 9.5 ? 70 : 60);
+
+/** stop lines at crossings with lights: the one the car drives up to (app: { w, left }) and the moment it goes over it (pass: w).
+ * Only the street he is really on counts: not the one above a tunnel or under a bridge, nor a parallel or a crossing one; who turned off before the line has not passed it */
+export function createLines(M) {
+  const o = {}; let w = null, left = 0, at = 0, lastC = null, lastT = -9;
+  const place = (q, car) => { M.at(q.e, q.s, o); const x = o.x - car.x, z = o.z - car.z; return [x * q.dx + z * q.dz, Math.abs(z * q.dx - x * q.dz)]; }; // metres left to the line, metres aside from the middle of the street
+  return {
+    step(car, here, t) {
+      let app = null, pass = null;
+      if (here && !here.e.inner && Math.abs(here.side) < here.e.w / 2 + .8) {
+        M.at(here.e, here.s, o); const al = o.dx * Math.sin(car.h) + o.dz * Math.cos(car.h), d = here.e.one ? 1 : al >= 0 ? 1 : -1, n = M.N[d > 0 ? here.e.b : here.e.a], j = n.c >= 0 ? M.C[n.c] : null;
+        if (al * d > .5 && j && j.lit) { const q = j.app.find((v) => v.e === here.e && v.dir === d); if (q) app = { w: q, left: (q.s - here.s) * d }; }
+      }
+      if (w) { let [l, s] = place(w, car); if (app && app.w === w) { l = app.left; s = 0; } /* on that very street: along it, it may bend at the line */ if (left > .5 && l <= .5) { if (left < 14 && s < w.e.w / 2 + 1.5 && car.u > 2) pass = w; w = null; } else if (t - at > 6) w = null; else left = l; }
+      if (app && app.left > .5) { if (app.w !== w) { w = app.w; left = app.left; } at = t; }
+      if (pass) { if (pass.c === lastC && t - lastT < 5) pass = null; else { lastC = pass.c; lastT = t; } } // two ways that join at the lights have two lines: once is enough
+      return { app, pass };
+    }
+  };
+}
+
 /** the anti-radar: the nearest camera ahead (every crossing with lights has one), how far it is, a beep that quickens as it nears */
 export function createRadar({ M, el, snd, label, far = (d) => `${Math.round(d / 10) * 10} m` }) {
   const cams = M.C.filter((c) => c.lit).map((c) => ({ x: c.cx, z: c.cz, r: c.r || 12, c }));
@@ -57,11 +80,11 @@ export function createRadar({ M, el, snd, label, far = (d) => `${Math.round(d / 
     find(car, app) {
       if (app && app.w && app.w.c && app.w.c.lit && app.left > 0) { R.cam = app.w.c; R.d = app.left; return; }
       const s = Math.sin(car.h), c = Math.cos(car.h); let best = null, bd = 650;
-      for (const q of cams) { const dx = q.x - car.x, dz = q.z - car.z; if (Math.abs(dx) > 650 || Math.abs(dz) > 650) continue; const f = dx * s + dz * c, sd = Math.abs(dx * c - dz * s); if (f < q.r + 4 || sd > 14 + f * .18) continue; const d = f - q.r; if (d < bd) { bd = d; best = q.c; } }
+      if (Math.abs(car.y || 0) < 2.6) for (const q of cams) { /* in a tunnel or on a bridge the cameras of the street above or below are not his */ const dx = q.x - car.x, dz = q.z - car.z; if (Math.abs(dx) > 650 || Math.abs(dz) > 650) continue; const f = dx * s + dz * c, sd = Math.abs(dx * c - dz * s); if (f < q.r + 4 || sd > 14 + f * .18) continue; const d = f - q.r; if (d < bd) { bd = d; best = q.c; } }
       R.cam = best; R.d = bd; if (!best) R.last = null;
     },
-    /** cameras near him for the small map */
-    dots(car, out, r = 240) { for (const q of cams) if (Math.abs(q.x - car.x) < r && Math.abs(q.z - car.z) < r) out.push({ x: q.x, z: q.z, c: q.c === R.cam ? "#ff3b30" : "#c2453c", r: q.c === R.cam ? 5 : 3.5 }); },
+    /** cameras near him for the small map: the same plate as the sign on the road, red for the one he is coming to */
+    dots(car, out, r = 420) { for (const q of cams) if (q.c !== R.cam && Math.abs(q.x - car.x) < r && Math.abs(q.z - car.z) < r) out.push({ x: q.x, z: q.z, cam: true }); if (R.cam) out.push({ x: R.cam.cx, z: R.cam.cz, cam: true, hot: true }); },
     reset() { R.cam = R.last = null; R.shown = ""; el.hidden = true; } };
   return R;
 }

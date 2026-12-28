@@ -11,7 +11,7 @@ import { createHome } from "./home.js";
 import { createRoom } from "./shxona.js";
 import * as HKODAM from "./hkodam.js";
 import { createStart } from "./boshoyna.js";
-import { createPause, PZ, pwait } from "./pauza.js";
+import { createPause, PZ, pwait, later as inTime } from "./pauza.js";
 import { warm, rehearse } from "./isit.js";
 import { MORE, MORE_FOLLOW, MORE_MUST, templateSpots, mustTemplates } from "./hot.js";
 import { siteFor, parkFor, homeSite } from "./map.js";
@@ -137,7 +137,7 @@ export async function start(host, opts = {}){
         el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
         const em = document.createElement("em"); const d = v - last[k];
         em.className = (k === "bosim" ? d < 0 : d > 0) ? "up" : "dn"; em.textContent = (d > 0 ? "+" : "−") + (k === "budget" ? f1(Math.abs(d)) : Math.round(Math.abs(d)));
-        el.appendChild(em); setTimeout(() => em.remove(), 1700);
+        el.appendChild(em); inTime(() => em.remove(), 1700);
       }
       last[k] = v;
     }
@@ -212,7 +212,7 @@ export async function start(host, opts = {}){
       else if(n === "sahna"){ cue(a[0]); }
       else if(life(n, a, chips)){ }
     }
-    if(chips.length){ const row = document.createElement("div"); row.className = "fxr"; row.innerHTML = chips.map(([n, good, t]) => `<span class="${good >= 0 ? "up" : "dn"}">${esc(n)} <b>${esc(t)}</b></span>`).join(""); if(fxBox) fxBox.innerHTML = row.innerHTML; else { fxs.appendChild(row); setTimeout(() => row.remove(), 4200); while(fxs.children.length > 3) fxs.firstChild.remove(); } }
+    if(chips.length){ const row = document.createElement("div"); row.className = "fxr"; row.innerHTML = chips.map(([n, good, t]) => `<span class="${good >= 0 ? "up" : "dn"}">${esc(n)} <b>${esc(t)}</b></span>`).join(""); if(fxBox) fxBox.innerHTML = row.innerHTML; else { fxs.appendChild(row); inTime(() => row.remove(), 4200); while(fxs.children.length > 3) fxs.firstChild.remove(); } }
     drawTop(); if(side.classList.contains("on")) drawSide();
   }
   function cue(c){
@@ -535,7 +535,7 @@ export async function start(host, opts = {}){
     for(const x of evs){ if(x[0] === "pul" && x[1][0] < 0) B.spent = true; if(x[0] === "keyin") B.keyin = true; if(isLater(x)) B.ev.push(x); else now.push(x); }
     return now;
   }
-  function flash(msg){ const d = document.createElement("div"); d.className = "flashmsg"; d.textContent = msg; root.appendChild(d); setTimeout(() => d.remove(), 2500); }
+  function flash(msg){ const d = document.createElement("div"); d.className = "flashmsg"; d.textContent = msg; root.appendChild(d); inTime(() => d.remove(), 2500); }
   async function docModal(){
     if(!curDoc) return; const d = curDoc; const [kn, kc] = DOC_KIND[d.kind] || DOC_KIND.masala;
     const md = modal(`<div class="docm" style="--kc:${kc}"><small class="dhd">O'zbekiston Respublikasi · Bog'iston tumani hokimligi</small><div class="dk"><span>${esc(kn)}</span><small>${esc(d.date)}</small></div><h2>${esc(d.title)}</h2><ul>${d.lines.map(l => `<li>${esc(l)}</li>`).join("")}</ul><p class="sub">${esc(d.foot)}</p></div><div class="acts"><button class="mbtn pri" data-v="1">Yopish</button></div>`, "doc");
@@ -725,7 +725,7 @@ export async function start(host, opts = {}){
   function monthBanner(){
     const d = document.createElement("div"); d.className = "hk-month";
     const sea = seasonOfMonth(S.m % 12); const wx = wxFor(S.m); d.innerHTML = `<small>${["Qish", "Bahor", "Yoz", "Kuz"][["winter", "spring", "summer", "autumn"].indexOf(sea)]}${wx ? " · " + WX_TXT[wx] : ""}</small><b>${OY[S.m % 12]}, ${2027 + Math.floor(S.m / 12)}</b>`;
-    root.appendChild(d); setTimeout(() => d.remove(), 2600); return sleep(opts.fast ? 0 : 1200);
+    root.appendChild(d); inTime(() => d.remove(), 2600); return sleep(opts.fast ? 0 : 1200);
   }
   // ---------- afternoon: walking through the district ----------
   function pickSpots(){
@@ -760,12 +760,12 @@ export async function start(host, opts = {}){
     if(!ev.length) return;
     S.pending = S.pending || [];
     S.pending.push({ t, who, opt, ev, p: o.p ?? .7, due: S.m + (o.lag || 0), okT: o.okT || null, noT: o.noT || null });
-    const row = document.createElement("div"); row.className = "fxr"; row.innerHTML = `<span class="pend">Topshiriq berildi <b>natijasi keyinroq</b></span>`; fxs.appendChild(row); setTimeout(() => row.remove(), 3400);
+    const row = document.createElement("div"); row.className = "fxr"; row.innerHTML = `<span class="pend">Topshiriq berildi <b>natijasi keyinroq</b></span>`; fxs.appendChild(row); inTime(() => row.remove(), 3400);
   }
   function nazorat(t, opt, who, loc, siteKey, ev, p, grp){
     S.due = S.due || [];
     S.due.push({ id: "nz_" + siteKey + "_" + S.m, m: S.m + 1, ok: rnd() < Math.min(.95, p + (S.ijro || 0)), gen: { t, opt, who, loc, siteKey, ev, p, grp: grp || "oila", tries: 0 } });
-    const row = document.createElement("div"); row.className = "fxr"; row.innerHTML = `<span class="pend">Nazoratga olindi <b>bir oydan keyin o'zingiz tekshirasiz</b></span>`; fxs.appendChild(row); setTimeout(() => row.remove(), 3400);
+    const row = document.createElement("div"); row.className = "fxr"; row.innerHTML = `<span class="pend">Nazoratga olindi <b>bir oydan keyin o'zingiz tekshirasiz</b></span>`; fxs.appendChild(row); inTime(() => row.remove(), 3400);
   }
   function applyHot(e, h, opt, whoN){
     caseTitle = h.t; const ev = [];
@@ -977,8 +977,8 @@ export async function start(host, opts = {}){
         if(clock >= LIMIT && !homeMode) goHome(true);
       },
       onArrive: id => { if(id === "uy"){ W.walk.lock(true); atHome(); } else atPlace(id, false); }, onPick: id => pick(id), onRed: red, onJam: jam, onCrash: c => crash(c),
-      onNear: () => { const hh = driveEl.querySelector(".dv-h"); hh.textContent = "Manzil yaqin: to'xtang"; clearTimeout(hh._t); hh._t = setTimeout(() => { hh.textContent = ""; }, 1500); },
-      onZone: m => { if(!m) return; zoneEl.textContent = m.n + " mahallasi"; zoneEl.hidden = false; clearTimeout(zoneEl._t); zoneEl._t = setTimeout(() => { zoneEl.hidden = true; }, 3200); } });
+      onNear: () => { const hh = driveEl.querySelector(".dv-h"); hh.textContent = "Manzil yaqin: to'xtang"; if(hh._t) hh._t(); hh._t = inTime(() => { hh.textContent = ""; }, 1500); },
+      onZone: m => { if(!m) return; zoneEl.textContent = m.n + " mahallasi"; zoneEl.hidden = false; if(zoneEl._t) zoneEl._t(); zoneEl._t = inTime(() => { zoneEl.hidden = true; }, 3200); } });
     // controls: keyboard and on-screen pedals
     const ctl = { steer: 0, gas: 0, brake: 0 }, keys = new Set();
     const applyCtl = () => { ctl.steer = (keys.has("right") ? 1 : 0) - (keys.has("left") ? 1 : 0); ctl.gas = keys.has("gas") ? 1 : 0; ctl.brake = keys.has("brake") ? 1 : 0; W.walk.input(ctl); };
@@ -1010,7 +1010,7 @@ export async function start(host, opts = {}){
   // a crash you can hear and feel
   let actx = null;
   function boom(heavy){
-    hitEl.hidden = false; hitEl.classList.remove("on"); void hitEl.offsetWidth; hitEl.classList.add("on"); setTimeout(() => { hitEl.hidden = true; }, 900);
+    hitEl.hidden = false; hitEl.classList.remove("on"); void hitEl.offsetWidth; hitEl.classList.add("on"); inTime(() => { hitEl.hidden = true; }, 900);
     try { if(navigator.vibrate) navigator.vibrate(heavy ? [90, 40, 180] : 60); } catch(e){}
     try {
       if(!actx){ actx = new (window.AudioContext || window.webkitAudioContext)(); off_.signal.addEventListener("abort", () => actx.close()); } const t0 = actx.currentTime;
@@ -1021,7 +1021,7 @@ export async function start(host, opts = {}){
       const o = actx.createOscillator(), og = actx.createGain(); o.frequency.setValueAtTime(110, t0); o.frequency.exponentialRampToValueAtTime(40, t0 + .25); og.gain.setValueAtTime(heavy ? .8 : .4, t0); og.gain.exponentialRampToValueAtTime(.001, t0 + .3); o.connect(og); og.connect(actx.destination); o.start(t0); o.stop(t0 + .32);
     } catch(e){}
   }
-  function sms(html){ smsEl.innerHTML = html; smsEl.hidden = false; clearTimeout(smsEl._t); smsEl._t = setTimeout(() => { smsEl.hidden = true; }, 6000); }
+  function sms(html){ smsEl.innerHTML = html; smsEl.hidden = false; if(smsEl._t) smsEl._t(); smsEl._t = inTime(() => { smsEl.hidden = true; }, 6000); }
   // ---------- evening: home ----------
   const HOME_FIXED = { 0: "h_tanishuv", 2: "h_sevara_repetitor", 3: "h_jamgarma", 5: "h_dam_olish", 6: "h_sevara_natija", 7: "h_mohinur_maktab", 14: "h_navroz", 15: "h_ona_kasal", 17: "h_dam_olish", 29: "h_dam_olish", 30: "h_bekzod_ish", 41: "h_toy_reja", 42: "h_dam_olish", 45: "h_toy", 53: "h_dam_olish" };
   const KB = [1, 8, 13, 20, 25], KS = [8, 13, 20, 25, 32, 37, 44, 49, 56];

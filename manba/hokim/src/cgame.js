@@ -3,7 +3,7 @@
 // moves with every posting, story scenes from real events (ink).
 import { fayllar, bigNow, bigLater } from "./yukla.js";
 import { createStart } from "./boshoyna.js";
-import { createPause, PZ, pwait } from "./pauza.js";
+import { createPause, PZ, pwait, later as inTime } from "./pauza.js";
 import { warm, rehearse } from "./isit.js";
 import { Story } from "inkjs";
 import STORY from "../build/cstory.json";
@@ -127,7 +127,7 @@ export async function start(host, opts = {}){
       const el = root.querySelector(`[data-m="${k}"]`); const v = S.meters[k];
       el.querySelector("b").textContent = Math.round(v); el.querySelector("u").style.width = clamp(v) + "%";
       const bad = k === "charchoq" ? v >= 70 : v < 35; el.classList.toggle("bad", bad); el.classList.toggle("ok", !bad && (k === "charchoq" ? v < 30 : v >= 65));
-      if(anim && last[k] !== undefined && Math.abs(last[k] - v) >= .5){ el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); const em = document.createElement("em"); const d = v - last[k]; em.className = (k === "charchoq" ? -d : d) > 0 ? "up" : "dn"; em.textContent = (d > 0 ? "+" : "") + Math.round(d); el.appendChild(em); setTimeout(() => em.remove(), 1600); }
+      if(anim && last[k] !== undefined && Math.abs(last[k] - v) >= .5){ el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); const em = document.createElement("em"); const d = v - last[k]; em.className = (k === "charchoq" ? -d : d) > 0 ? "up" : "dn"; em.textContent = (d > 0 ? "+" : "") + Math.round(d); el.appendChild(em); inTime(() => em.remove(), 1600); }
       last[k] = v;
     }
     const S0 = SITES[site()];
@@ -152,7 +152,7 @@ export async function start(host, opts = {}){
         case "navbat": C.setQueueCount(C.queueLen() + a[0]); break;
       }
     }
-    if(chips.length){ const row = document.createElement("div"); row.className = "fxr"; row.innerHTML = chips.map(([n, good, t]) => `<span class="${good >= 0 ? "up" : "dn"}">${esc(n)} <b>${esc(t)}</b></span>`).join(""); if(fxBox) fxBox.innerHTML = row.innerHTML; else { fxs.appendChild(row); setTimeout(() => row.remove(), 3200); } }
+    if(chips.length){ const row = document.createElement("div"); row.className = "fxr"; row.innerHTML = chips.map(([n, good, t]) => `<span class="${good >= 0 ? "up" : "dn"}">${esc(n)} <b>${esc(t)}</b></span>`).join(""); if(fxBox) fxBox.innerHTML = row.innerHTML; else { fxs.appendChild(row); inTime(() => row.remove(), 3200); } }
     drawTop();
   }
   function cue(c){ const p = String(c).split(":"); if(p[0] === "tod") C.setTOD(p[1]); if(p[0] === "lane") C.setLane(p[1]); if(p[0] === "shot") C.shot(p[1], null, 1); }
@@ -315,7 +315,7 @@ export async function start(host, opts = {}){
       const y = V("yakun"); if(y && !S.ended) S.ended = y;
     }
   }
-  function flash(msg){ const d = document.createElement("div"); d.className = "flashmsg"; d.textContent = msg; root.appendChild(d); setTimeout(() => d.remove(), 2600); }
+  function flash(msg){ const d = document.createElement("div"); d.className = "flashmsg"; d.textContent = msg; root.appendChild(d); inTime(() => d.remove(), 2600); }
   // ---------- modals ----------
   function modal(html, cls = ""){ ov.hidden = false; ov.innerHTML = `<div class="md ${cls}">${html}</div>`; return ov.firstElementChild; }
   function closeModal(){ ov.hidden = true; ov.innerHTML = ""; }
@@ -390,7 +390,7 @@ export async function start(host, opts = {}){
         if(c === "yuz"){ C.shot("booth", null, .6); flash("Yuzini pasportdagi rasm bilan solishtiring"); return; }
         if(c === "db"){ used.db = true; clockRef.t += 1; outs.push(["q", "Baza so'rovi yuborildi…"]); paint(); await sleep(opts.fast ? 0 : 700); outs.pop(); dbResult(t).forEach(o => outs.push(o)); paint(true); return; }
         if(t.talk[c]){ used.q[c] = true; clockRef.t += .6; const qn = { maqsad: "Safaringiz maqsadi?", qayerda: "Qayerda bo'lasiz?", qachon: "Qachon qaytasiz?" }[c]; outs.push(["q", `Siz: ${qn}  —  ${t.talk[c]}`]); paint(true);
-          showBubble("win", fullName(t), COUNTRIES[t.cit].n + " fuqarosi", t.issue === "traffick" || t.issue === "wanted" ? "m-worried" : "m-calm"); C.talk("win", true); await typeInto(bubTx, t.talk[c]); setTimeout(() => { C.talk("win", false); }, 1200); setTimeout(() => hideBubble(), opts.fast ? 0 : 3200); }
+          showBubble("win", fullName(t), COUNTRIES[t.cit].n + " fuqarosi", t.issue === "traffick" || t.issue === "wanted" ? "m-worried" : "m-calm"); C.talk("win", true); await typeInto(bubTx, t.talk[c]); inTime(() => { C.talk("win", false); }, 1200); inTime(() => hideBubble(), opts.fast ? 0 : 3200); }
       };
     });
     desk.onclick = null; hideBubble();
