@@ -14,7 +14,7 @@ import { warm, rehearse, createPace, ratioSteps } from "./isit.js";
 import { fayl, fayllar, bigNow, bigLater } from "./yukla.js";
 import { createStart } from "./boshoyna.js";
 import { GR, lobby, createBoard, results } from "./guruh.js";
-import { createPause, PZ, PZL } from "./pauza.js";
+import { createPause, PZ, PZL, later } from "./pauza.js";
 import { createBigMap, MAP_BUTTON, KXL, tapScreen } from "./shkatta.js";
 import { BHM, FINES, fineSum, TARIFF, TARIFF2, MORE, COMMISSION, FUEL, TK, METERS, DAYS, NAMES_M, NAMES_F, NAMES_OLD, FOODS, HELLO, RUSH, THANKS, UPSET, TALK, UI, RULES, SOURCES } from "./taksidata.js";
 
@@ -46,9 +46,9 @@ export async function start(host, opts = {}){
   <div class="tk-nav" hidden><b></b><span></span></div>
   <div class="tk-dash"><div class="tk-spd"><b>0</b><small></small></div><div class="tk-lim"><span>60</span></div><div class="tk-rad" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h3l1.6-2.4h8.8L18 8h3v11H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg><b></b></div><button class="tk-gas" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M3 21h13M6.5 7h6v4h-6zM15 10h2.2a1.6 1.6 0 0 1 1.6 1.6v5.2a1.4 1.4 0 0 0 2.8 0V8.4L19 5.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg><span><small></small><b></b></span></button><div class="tk-belt yp-bar"></div></div>
   <section class="tk-phone" aria-live="polite"><div class="tk-ph-h"><b class="yp-r"></b><span class="tk-ph-s"></span></div><div class="tk-ph-b"></div></section>
-  <div class="tk-bub" hidden><b></b><span></span></div>
   <div class="hk-fxs tk-toasts" aria-live="assertive"></div>
   <button class="tk-act" hidden></button>
+  <div class="tk-bub" hidden><b></b><span></span></div>
   <div class="tk-touch" hidden><div class="l"><button data-k="left">◀</button><button data-k="right">▶</button></div><div class="r"><button data-k="brake"></button><button data-k="gas"></button></div></div>
   <section class="yp-talk" hidden></section>
   <div class="hk-fade"></div>
@@ -88,7 +88,11 @@ export async function start(host, opts = {}){
   .tx .hk-b[data-a=belt][aria-pressed=true]{background:#2f9a5c;color:#fff;border-color:#fff}.tx .tk-phone{border-color:#20232a}.tx .tk-ph-h{background:#ffcf1f;color:#15171c}.tx .tk-ph-h b{color:#15171c}.tx .tk-ph-s{color:#15171c;opacity:.75}
   .tx .tk-ph-b button{border-color:#20232a;color:#20232a}.tx .tk-ph-b button.ok{background:#20232a;color:#ffcf1f}.tx .tk-ph-b .ty i{background:#20232a;color:#ffcf1f}.tx .tk-ph-b .ty i.f{background:#c2410c;color:#fff}
   .tx .tk-ph-b .tm{height:7px;border-radius:4px;background:#e4e7ea;overflow:hidden;margin:6px 0}.tx .tk-ph-b .tm u{display:block;height:100%;background:#ffcf1f}.tx .yp-load u{background:#ffcf1f}
-  .tx .tk-bub{bottom:96px}.tx.cb .tk-bub{bottom:120px}.tx .yp-lang button[aria-pressed=true]{background:#20232a;border-color:#20232a}.tx .tk-ph-b .sg{background:#ffe7a3;color:#6b4a00;border-radius:7px;padding:1px 6px;margin-left:6px;font-size:12px}
+  .tx .tk-bub{bottom:96px;width:max-content}.tx.cb .tk-bub{bottom:120px}
+  /* telefon va planshet: yo'lovchining gapi navigator, spidometr, xarita va sariq tugmadan yuqorida; yotiq telefonda ilova kartasi bilan xarita orasida */
+  @media (max-width:900px),(pointer:coarse){.tx .tk-bub,.tx.cb .tk-bub{bottom:282px;max-width:min(520px,calc(100vw - 24px));font-size:13.5px;line-height:1.4}.tx .tk-act{width:max-content;max-width:calc(100vw - 24px)}.tx .tk-act:not([hidden])~.tk-bub{bottom:342px}}
+  @media (max-height:500px) and (pointer:coarse),(max-height:500px) and (max-width:1000px){.tx .tk-bub,.tx.cb .tk-bub{left:252px;right:150px;transform:none;margin:0 auto;max-width:calc(100% - 402px);bottom:86px;font-size:12.5px}.tx .tk-act:not([hidden])~.tk-bub{bottom:138px}}
+  .tx .yp-lang button[aria-pressed=true]{background:#20232a;border-color:#20232a}.tx .tk-ph-b .sg{background:#ffe7a3;color:#6b4a00;border-radius:7px;padding:1px 6px;margin-left:6px;font-size:12px}
   .tx .md .fuelo{display:grid;gap:8px;margin:10px 0}.tx .md .fuelo button{display:flex;justify-content:space-between;gap:12px;min-height:50px;padding:8px 14px;border-radius:13px;border:2px solid #d3dbe4;background:#fff;font:700 15px Rubik,sans-serif;color:#15171c}.tx .md .fuelo button:hover{border-color:#20232a}.tx .md .fuelo button small{font:600 13px Inter,sans-serif;color:#4a5560}@media (max-width:620px){.tx .tk-toasts{top:auto;bottom:calc(216px + env(safe-area-inset-bottom))}.tx .yp-ms{grid-template-columns:repeat(5,minmax(0,1fr))}}`;
   root.appendChild(extra);
   const $ = s => root.querySelector(s);
@@ -210,7 +214,7 @@ export async function start(host, opts = {}){
   const setLight = () => { const h = hourOf(); if(Math.abs(h - lightH) > .02){ lightH = h; W.setTime(h); } };
 
   // ---------- messages ----------
-  function toast(title, text, cls = ""){ const d = document.createElement("div"); d.className = "tk-fine " + cls; d.innerHTML = `<b>${esc(title)}</b>${esc(text || "")}`; toasts.prepend(d); setTimeout(() => d.remove(), 4600); while(toasts.children.length > 3) toasts.lastChild.remove(); }
+  function toast(title, text, cls = ""){ const d = document.createElement("div"); d.className = "tk-fine " + cls; d.innerHTML = `<b>${esc(title)}</b>${esc(text || "")}`; toasts.prepend(d); later(() => d.remove(), 4600); while(toasts.children.length > 3) toasts.lastChild.remove(); }
   function warn(id, ti, tx){ if(warnT[id] && simT - warnT[id] < 9) return; warnT[id] = simT; toast(t_(UI[ti]), tx ? t_(UI[tx]) : "", "w"); }
   let bubT = 0; function say(who, text, sec = 4.2){ bub.hidden = false; bub.querySelector("b").textContent = t_(who); bub.querySelector("span").textContent = t_(text); bubT = sec; }
   function eff(d){ const out = []; if(d.r){ S.m.r = clamp(S.m.r + d.r * .25, 1, 5); out.push([t_(METERS[0][1]), d.r]); } if(d.h){ S.m.h = clamp(S.m.h + d.h, 0, 100); out.push([t_(METERS[1][1]), d.h]); } drawTop(); return out; }
@@ -414,7 +418,7 @@ export async function start(host, opts = {}){
     if(D.offer){ D.offer.t -= dt; const u = phoneB.querySelector(".tm u"); if(u) u.style.width = Math.max(0, D.offer.t / D.offer.t0 * 100) + "%"; if(D.offer.t <= 0){ D.offer = null; D.gap = 4; phoneIdle(); } return; }
     const o = D.order;
     if(!o && !D.ret){ if(!D.over && (D.gap -= dt) <= 0) nextOffer(); return; }
-    const left = phoneB.querySelector(".tk-left"), tg = D.ret ? D.ret.spot : o.st === "pick" ? o.from : o.to; if(left) left.textContent = route && !D.fuelNav ? kmT(Math.max(0, route.len - Math.hypot(car.x - route.at.x, car.z - route.at.z))) : Math.round(dist(car, tg)) + " " + t_(UI.metre);
+    const left = phoneB.querySelector(".tk-left"), tg = D.ret ? D.ret.spot : o.st === "pick" ? o.from : o.to; if(left && (navT > 0 || !goal)) left.textContent = route && !D.fuelNav ? kmT(Math.max(0, route.len - Math.hypot(car.x - route.at.x, car.z - route.at.z))) : Math.round(dist(car, tg)) + " " + t_(UI.metre);
     if(!o) return;
     if(o.st === "pick"){ const w = simT - o.t0; if(w > o.eta * 1.3 + 40 && !o.warned){ o.warned = true; toast(t_(UI.late), t_(UI.lateT), "w"); } if(w > o.eta * 1.9 + 100) return cancelOrder(true); if(o.ped && !o.ped.ob && dist(car, o.from) < 70) turnTowards(o.ped, dt); }
     if(o.st === "ride"){

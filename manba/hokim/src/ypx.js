@@ -12,7 +12,7 @@ import { atHome } from "./shalmash.js";
 import { warm, rehearse, createPace, ratioSteps } from "./isit.js";
 import { fayl, fayllar, bigNow, bigLater } from "./yukla.js";
 import { createStart } from "./boshoyna.js";
-import { createPause, PZ, PZL } from "./pauza.js";
+import { createPause, PZ, PZL, later } from "./pauza.js";
 import { createBigMap, MAP_BUTTON, KXL, tapScreen } from "./shkatta.js";
 import { createSound } from "./shovoz.js";
 import { createBlink, createRadar } from "./shradar.js";
@@ -177,7 +177,7 @@ export async function start(host, opts = {}){
   const setLight = () => { const h = hourOf(); if(Math.abs(h - lightH) > .02){ lightH = h; W.setTime(h); } };
 
   // ---------- messages ----------
-  function toast(title, text, cls = ""){ const d = document.createElement("div"); d.className = "tk-fine " + cls; d.innerHTML = `<b>${esc(title)}</b>${esc(text || "")}`; toasts.prepend(d); setTimeout(() => d.remove(), 4300); while(toasts.children.length > 3) toasts.lastChild.remove(); }
+  function toast(title, text, cls = ""){ const d = document.createElement("div"); d.className = "tk-fine " + cls; d.innerHTML = `<b>${esc(title)}</b>${esc(text || "")}`; toasts.prepend(d); later(() => d.remove(), 4300); while(toasts.children.length > 3) toasts.lastChild.remove(); }
   function warn(id, ti, tx, d){ if(warnT[id] && simT - warnT[id] < 9) return; warnT[id] = simT; toast(t_(UI[ti]), tx ? t_(UI[tx]) : "", "w"); if(d) eff(d); }
   let radioSt = { h: "", s: "" };
   function radio(text, status = "", html = "", hot = false){ phone.classList.toggle("hot", hot); phoneB.innerHTML = `<div class="st">${esc(t_(text))}</div>${html}`; phoneS.textContent = t_(status) || ""; }
@@ -725,7 +725,7 @@ export async function start(host, opts = {}){
     const fast = () => (opts.test && window.YPG && window.YPG.mute ? 4 : 1); view = { render(dt, t){ if(dead) return; runTweens(dt * fast()); Hm.setBottomInset(talkEl.hidden ? 0 : Math.min(talkEl.offsetHeight, cv.clientHeight * .5) * .5); Hm.render(dt * fast(), t); } }; Hm.shot("wide", null, .01); await wait(.2); fadeEl.classList.remove("on");
     // he comes in through the door, the uniform and the cap already off, and sits down with them
     await Hm.enter("me", S.ayol ? "uydaf" : "uyda", "hokim"); Hm.lookAll("me"); await wait(.5);
-    const say = async (k, text, list, more, how) => { Hm.lookAll(k); Hm.shot("who", k, .9); Hm.talk(k, true, how); setTimeout(() => { if(Hm) Hm.talk(k, false); }, 3200); return ask(F(k).n, text, list, more); };
+    const say = async (k, text, list, more, how) => { Hm.lookAll(k); Hm.shot("who", k, .9); Hm.talk(k, true, how); later(() => { if(Hm) Hm.talk(k, false); }, 3200); return ask(F(k).n, text, list, more); };
     for(const st of E.steps){
       const list = mix(st.opts), op = list[await say(st.who, S.ayol && st.sayF ? st.sayF : st.say, list.map(o => o.t))], { o = 0, ...rest } = op.d, out = eff(rest); if(o){ S.fam = clamp((S.fam ?? 70) + o, 0, 100); out.unshift([t_(HUI.fam), o]); }
       await say(op.who, op.r, [UI.next], chips(out), o < -1 ? "sad" : "");

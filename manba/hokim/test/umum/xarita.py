@@ -1,4 +1,5 @@
 # Katta xarita sinovi (taksi va YPX): kichik xarita, tugma, N, kabinadagi ekran bilan ochilishi; ochiq turganda o'yin to'xtashi; surish, kattalashtirish, yopilish.
+# Jarima yozuvi xarita ochiq turganda yo'qolib qolmasligi ham tekshiriladi (taksi).
 # Oldin: tk.html va yp.html ni dist/ ga ko'chiring, dist/ da python3 -m http.server 8777. Ishga tushirish: OYIN=tk,yp O=1280x720,390x844,844x390 python3 test/umum/xarita.py
 import os, sys, time
 from playwright.sync_api import sync_playwright
@@ -48,6 +49,9 @@ with sync_playwright() as p:
             g.wait_for_timeout(350); N["butun shahar sig'adi"] = at()["k"] <= at()["kMin"] * 1.02; J(f"{G}.bigMap.finish()"); g.screenshot(path=f"{OUT}/{oyin}_{w}_shahar.png")
             bos(".kx-x"); N["yopiladi, xotira bo'shaydi"] = not ochiq() and at()["px"] == 0
             t0 = J(f"{G}.simT"); J(f"{G}.sim(.5)"); N["o'yin davom etadi"] = J(f"{G}.simT") > t0
+            if oyin == "tk":  # jarima yozuvi xarita ochiq turgan vaqtda sarflanmaydi: yopilgandan keyin ham o'qisa bo'ladi, keyin o'zi ketadi
+                K = "(()=>{ const e=document.querySelector('.tk-toasts > div'); return e ? +getComputedStyle(e).opacity : -1; })()"
+                J("(document.querySelector('.tk-toasts').innerHTML='', TKG.fine('red'))"); g.wait_for_timeout(700); J("TKG.bigMap.open()"); g.wait_for_timeout(5500); J("TKG.bigMap.close()"); g.wait_for_timeout(100); N["yozuv xarita ostida yo'qolmaydi"] = J(K) > .9; g.wait_for_timeout(4600); N["yozuv keyin ketadi"] = J(K) == -1
             # kabinadan: tugma va mashinaning o'z ekrani
             J(f"{G}.setCam ? {G}.setCam(1) : 0"); J(f"{G}.sim(.2)"); J(f"{G}.shotNow()"); g.screenshot(path=f"{OUT}/{oyin}_{w}_kabina.png"); bos(".tk-mx"); N["kabinadagi tugma"] = ochiq(); J(f"{G}.bigMap.close()")
             e = J(f"""(()=>{{ const G={G}, m=(G.taxi||G.W.patrol).screen, cv=document.querySelector('.hk-cv'), r=cv.getBoundingClientRect(); m.geometry.computeBoundingBox(); const v=m.geometry.boundingBox.min.clone().add(m.geometry.boundingBox.max).multiplyScalar(.5).applyMatrix4(m.matrixWorld).project(G.cam); return [r.left+(v.x+1)/2*r.width, r.top+(1-v.y)/2*r.height]; }})()""")

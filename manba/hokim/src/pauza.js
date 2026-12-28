@@ -11,9 +11,11 @@ export const PZL = {
   keys: ["P yoki Esc", "P или Esc", "P or Esc"]
 };
 
-let on = false, since = 0, lost = 0;
+let on = false, since = 0, lost = 0, still = [];
 const subs = new Set();
-const set = (v) => { v = !!v; if (v === on) return; const n = performance.now(); if (v) since = n; else lost += n - since; on = v; for (const f of [...subs]) try { f(on); } catch (e) {} };
+/* the page's own animations (message cards that fade away, curtains) stop with the game and then go on from where they were */
+const freeze = (v) => { let l = still; if (v) try { l = still = document.getAnimations().filter((a) => a.playState === "running"); } catch (e) {} for (const a of l) try { if (v) a.pause(); else if (a.playState === "paused") a.play(); } catch (e) {} if (!v) still = []; };
+const set = (v) => { v = !!v; if (v === on) return; const n = performance.now(); if (v) since = n; else lost += n - since; on = v; freeze(v); for (const f of [...subs]) try { f(on); } catch (e) {} };
 
 export const PZ = {
   get on() { return on; },
@@ -25,6 +27,9 @@ export const PZ = {
 
 /** waits s seconds of game time (the pause does not count) */
 export const pwait = (s) => new Promise((r) => { const end = PZ.now() + s * 1000; const go = () => { const left = end - PZ.now(); if (left <= 0) return r(); setTimeout(go, on ? 120 : left); }; go(); });
+
+/** setTimeout in game time, for the messages a player reads: they stay while the game is paused or the large map is open. Gives back a function that cancels it */
+export const later = (f, ms) => { let t = 0; const end = PZ.now() + ms, go = () => { const left = end - PZ.now(); if (left <= 0) f(); else t = setTimeout(go, on ? 120 : left); }; t = setTimeout(go, ms); return () => clearTimeout(t); };
 
 const CSS = `.pz-ov{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,14,22,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);font-family:inherit}
 .pz-ov[hidden]{display:none}
