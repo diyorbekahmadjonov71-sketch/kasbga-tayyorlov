@@ -207,6 +207,6 @@ export function createSportCar(scene, C, env, { hi = true, plate = "UZ A 021 FB"
       if (S.siren) { const q = t % .9, b = (q < .08 || (q > .16 && q < .24)) ? 1 : 0, r = (q > .45 && q < .53) || (q > .61 && q < .69) ? 1 : 0; for (const [s, m] of leds) m.emissiveIntensity = (s < 0 ? b : r) * 7; for (const q of spr) q.material.opacity = (q.userData.s < 0 ? b : r) * (.55 + nt * .45); flash.color.set(r ? "#ff2a1c" : "#2f66ff"); flash.intensity = (b || r) * (14 + nt * 42); }
       else { for (const [, m] of leds) m.emissiveIntensity = 0; for (const q of spr) q.material.opacity = 0; flash.intensity = 0; }
       if (S.eyes) hands.update(); g.updateMatrixWorld(true); },
-    mirror(r, sc, dt) { if (S.eyes) cabin.mirrors(r, sc, dt, hide); } };
+    mirror(r, sc, dt) { if (S.eyes) cabin.mirrors(r, sc, dt, hide); }, ready(r, sc) { if (cabin.ready) cabin.ready(r, sc, hide); } };
   return S;
 }

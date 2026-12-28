@@ -1,5 +1,5 @@
 // The 3D district of Bog'iston: terrain, town, mahallas, fields, river, dynamic sites, crowds, weather.
-import { createPace, ratioSteps } from "./isit.js";
+import { createPace, ratioSteps, rehearse, nobody } from "./isit.js";
 import { PZ } from "./pauza.js";
 import { THREE, Batcher, Instancer, loadModels, modelGroup, mat, rbox, box, cyl, sph, cone, textTex, stripeTex, flagTex, rng, ease } from "./kit.js";
 import { personSpec, makePerson, animPerson, addSign, setMood, setUmbrella, drawPeople, portraitOf } from "./hkodam.js";
@@ -1875,6 +1875,10 @@ export async function createWorld(canvas, opts = {}){
     drawPeople(scene, camera, dt, { H: 1.55 });
     renderer.render(scene, camera);
   }
+  // things that come and go (markers of a visit, rain, snow): one of each stays hidden in the town, so their programs are ready behind the start window and are never thrown away
+  { const g = new THREE.Group(), p = new THREE.BufferGeometry(); p.setAttribute("position", new THREE.BufferAttribute(new Float32Array(6), 3)); g.visible = false;
+    g.add(new THREE.Sprite(new THREE.SpriteMaterial({ map: markerTex("#e0483e", "!"), depthTest: false, transparent: true })), new THREE.Mesh(new THREE.RingGeometry(.2, .26, 3), new THREE.MeshBasicMaterial({ color: "#e0483e", transparent: true, opacity: .75 })),
+      new THREE.Points(p, new THREE.PointsMaterial({ color: "#ffffff", size: .22, map: dotTex, alphaTest: .05, transparent: true, opacity: .95, depthWrite: false })), new THREE.LineSegments(p, new THREE.LineBasicMaterial({ color: "#d2deea", transparent: true, opacity: .6, depthWrite: false }))); scene.add(g); }
   resize(); setSeason("spring"); setTime("day"); frame();
 
   return {
@@ -1891,6 +1895,8 @@ export async function createWorld(canvas, opts = {}){
     setView: v => { view = v; controls.enabled = !v; if(v) tag.hidden = true; },
     onFrame: f => hooks.push(f),
     renderTo: (rt, cam) => { const au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false; renderer.setRenderTarget(rt); renderer.render(scene, cam); renderer.setRenderTarget(null); renderer.shadowMap.autoUpdate = au; },
+    /** the same picture once behind the start window, so that the first one does not stop the game */
+    rehearseTo: (rt, cam) => { drawPeople(scene, cam, 0, { H: 1.55 }); rehearse(renderer, scene, cam, nobody, rt); },
     camFor: (key, dMul = 1) => { const L0 = LOCS[key] || LOCS.tuman; return camFor({ ...L0, d: L0.d * dMul }); },
     stage, stageActor, clearStage, anchorOf, hasActor: id => !!actors[id], npc, npcRemove,
     actorTalk: (id, on) => { const p = actors[id]; if(p) p.userData.talking = !!on; },

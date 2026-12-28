@@ -95,7 +95,7 @@ async function atTable(G, c) {
 }
 /** in the bank: this time the owner is the client */
 async function atBank(G, c) {
-  await G.room("bank"); const s = GUEST[1], from = [s.x + .06, 1.24, s.z - .04]; let a; await G.U.fade(() => { tidy(G, "bank"); unseen(G, s.x, s.z); a = G.person(who(G, c.who)); a.sit(CHAIR, true); a.watch(point(from)); const b = G.person("sol"); b.sit(MATE[0], true); b.extra = typing(.80); b.p.every = 3; G.th.lay("qogoz", 5.30, .762, 8.02, -P2 + .1); G.eye.shot([1.9, 1.72, 8.9], [6.2, 1.05, 7.3], 58, 0); }, { title: UI.idora }); await G.sleep(1.1); seeHead(G, a, from, 44, 2.4); return { a, from, out: async () => { a.speak(false); } };
+  await G.room("bank", true); const s = GUEST[1], from = [s.x + .06, 1.24, s.z - .04]; let a; await G.U.fade(() => { tidy(G, "bank"); unseen(G, s.x, s.z); a = G.person(who(G, c.who)); a.sit(CHAIR, true); a.watch(point(from)); const b = G.person("sol"); b.sit(MATE[0], true); b.extra = typing(.80); b.p.every = 3; G.th.lay("qogoz", 5.30, .762, 8.02, -P2 + .1); G.eye.shot([1.9, 1.72, 8.9], [6.2, 1.05, 7.3], 58, 0); }, { title: UI.idora }); await G.sleep(1.1); seeHead(G, a, from, 44, 2.4); return { a, from, out: async () => { a.speak(false); } };
 }
 /** before the plan on the wall or before the television */
 async function meet(G, c) {

@@ -92,6 +92,6 @@ export function createTaxiCar(scene, C, PC, env, { hi = true, glow, soft, plate 
       g.position.set(d.x, d.y, d.z); g.rotation.set(d.pitch, d.h, d.roll); for (let i = 0; i < 4; i++) { const w = wheels[i]; w.p.position.y = c.R + d.sus[i]; w.p.rotation.set(0, (w.f ? d.steer : 0) + (w.sd < 0 ? Math.PI : 0), 0); w.m.rotation.x = d.spin * w.sd % 6.2832; } cabin.update(d, dt);
       const nt = env.night.value, brk = d.brk > .05 && d.u > -.3 ? 1 : 0, lit = nt > .25 ? 1 : 0; bodyM.userData.aL.value.set(brk, lit, lit, 0); for (const h of heads) h.material.opacity = nt * .9; sign.set(free, nt);
       const f = c.L / 2 - .15; headlight(d.x + Math.sin(d.h) * f, d.y, d.z + Math.cos(d.h) * f, d.h, nt * 14 * (S.dim ?? 1)); if (S.eyes) hands.update(); g.updateMatrixWorld(true); },
-    mirror(r, sc, dt) { if (S.eyes) cabin.mirrors(r, sc, dt, hide); } };
+    mirror(r, sc, dt) { if (S.eyes) cabin.mirrors(r, sc, dt, hide); }, ready(r, sc) { if (cabin.ready) cabin.ready(r, sc, hide); } };
   return S;
 }

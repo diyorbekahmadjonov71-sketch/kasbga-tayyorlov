@@ -1,6 +1,6 @@
 // Patrul mashinasining ichi: panel, rul, eshiklar, o'rindiqlar, shift, ustunlar, oynalar, asboblar va ekran, orqani ko'rsatadigan oynalar, haydovchining qo'llari.
 import * as THREE from "three";
-import { screenLike, screenMaterial } from "./isit.js";
+import { rehearse, screenLike, screenMaterial } from "./isit.js";
 import { windscreenRain } from "./shobhavo.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -62,6 +62,8 @@ export function createCabin(C, { hi = true, scale = 1 } = {}) {
     update(d, dt) { const w = d.steer * 10.5; steer += (w - steer) * Math.min(1, dt * 14); rul.rotation.z = -steer; },
     /** drawn 12 times a second and the two screens in turn: each new picture has to travel to the card */
     gauges(d) { const n = performance.now(); if (n - gAt < 42) return; gAt = n; if (++tick % 2) return gauges(d); if (mapCv) { const x = ms.x, W = ms.cv.width, H = ms.cv.height, k = mapCv.width, h = k * H / W; x.drawImage(mapCv, 0, (mapCv.height - h) * .42, k, h, 0, 0, W, H); ms.t.needsUpdate = true; } else if (!shown[0]) { shown[0] = 1; const x = ms.x; x.fillStyle = "#0a1620"; x.fillRect(0, 0, 640, 400); ms.t.needsUpdate = true; } },
+    /** the mirrors' picture is drawn once behind the start window: the first look from inside then does not stop the game */
+    ready(r, sc, hide) { const o = hide.map((m) => m.visible); hide.forEach((m) => (m.visible = false)); rehearse(r, sc, rc, (m) => m === cab || hide.includes(m), rt); hide.forEach((m, i) => (m.visible = o[i])); },
     mirrors(r, sc, dt, hide) { if (!cab.visible || (mT -= dt) > 0) return; mT = hi ? .05 : .25; const q = r.getRenderTarget(), a = r.shadowMap.autoUpdate, o = hide.map((m) => m.visible); hide.forEach((m) => (m.visible = false)); r.shadowMap.autoUpdate = false; r.setRenderTarget(rt); r.render(sc, rc); r.setRenderTarget(q); r.shadowMap.autoUpdate = a; hide.forEach((m, i) => (m.visible = o[i])); } };
   rc.position.set(0, 1.12, -2.35); rc.rotation.set(-.035, 0, 0); S.rc = rc; return S;
 }

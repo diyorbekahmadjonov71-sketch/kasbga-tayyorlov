@@ -27,15 +27,30 @@ export async function warm(renderer, scene, camera, { root = scene, sec = 25, ms
   renderer.compile(scene, camera); await picturesReady(renderer, root, ms, all); await programsReady(renderer, sec);
 }
 
-/** one tiny drawing of everything, also of what is hidden or behind the camera: shadows, buffers and the card's own states are ready after it. Do it under a loading screen */
-export function rehearse(renderer, scene, camera, skip = null) {
-  const back = [], open = (o, hid) => {
-    if (skip && skip(o)) return; if (o.isLight) { if (hid && o.visible) { o.visible = false; back.push(() => { o.visible = true; }); } } // the number of lights must stay what the player will have
-    else { if (!o.visible) { o.visible = hid = true; back.push(() => { o.visible = false; }); } if (o.frustumCulled) { o.frustumCulled = false; back.push(() => { o.frustumCulled = true; }); } }
+/** a kind of people of whom there is nobody right now: their pictures stay in the computer's memory until the first of them comes */
+export const nobody = (o) => !!o.geometry && o.geometry.instanceCount === 0;
+
+/** one tiny drawing of everything, also of what is hidden or behind the camera: shadows, buffers and the card's own states are ready after it. Do it under a loading screen.
+ * Of kinds of people left out by skip (nobody) one is drawn for every program all the same.
+ * rt: into this picture instead of the screen (mirrors, televisions): the card builds what it draws with anew for every kind of picture, so the first look into a mirror would stop the game otherwise */
+export function rehearse(renderer, scene, camera, skip = null, rt = null) {
+  const back = [], later = [], used = new Set(), progs = (o) => (o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []).map((m) => renderer.properties.get(m).currentProgram).filter(Boolean);
+  const show = (o) => {
+    if (!o.visible) { o.visible = true; back.push(() => { o.visible = false; }); } if (o.frustumCulled) { o.frustumCulled = false; back.push(() => { o.frustumCulled = true; }); }
+    const g = o.geometry; for (const p of progs(o)) used.add(p); // a kind of thing of which there is none right now: one is drawn, or the first of them would stop the game later
+    if (o.isInstancedMesh) { if (!o.count && o.instanceMatrix.count) { o.count = 1; back.push(() => { o.count = 0; }); } } else if (g && g.isInstancedBufferGeometry && g.instanceCount === 0) { g.instanceCount = 1; back.push(() => { g.instanceCount = 0; }); }
+  }, open = (o, hid) => {
+    if (skip && skip(o)) { if (nobody(o)) later.push(o); return; }
+    if (o.isLight) { if (hid && o.visible) { o.visible = false; back.push(() => { o.visible = true; }); } } else { hid = hid || !o.visible; show(o); } // the number of lights must stay what the player will have
     for (const c of o.children) open(c, hid);
   };
-  for (const c of scene.children) open(c, false); const on = renderer.getScissorTest(); renderer.setScissorTest(true); renderer.setScissor(0, 0, 4, 4);
-  renderer.render(scene, camera); renderer.render(scene, camera); // twice: the shadow pass takes the number of lights from the picture before
+  for (const c of scene.children) open(c, false); for (const o of later) if (progs(o).some((p) => !used.has(p))) show(o);
+  if (rt) { // the shadows are already there
+    const q = renderer.getRenderTarget(), a = renderer.shadowMap.autoUpdate, t = rt.scissorTest, z = rt.scissor.clone(); renderer.shadowMap.autoUpdate = false; rt.scissorTest = true; rt.scissor.set(0, 0, 4, 4); renderer.setRenderTarget(rt); renderer.render(scene, camera);
+    rt.scissorTest = t; rt.scissor.copy(z); renderer.setRenderTarget(q); renderer.shadowMap.autoUpdate = a; for (const f of back) f(); return;
+  }
+  const on = renderer.getScissorTest(); renderer.setScissorTest(true); renderer.setScissor(0, 0, 4, 4);
+  renderer.render(scene, camera); if (renderer.shadowMap.enabled) renderer.render(scene, camera); // twice: the shadow pass takes the number of lights from the picture before
   renderer.setScissorTest(on); const s = renderer.getSize(new THREE.Vector2()); renderer.setScissor(0, 0, s.x, s.y); for (const f of back) f();
 }
 

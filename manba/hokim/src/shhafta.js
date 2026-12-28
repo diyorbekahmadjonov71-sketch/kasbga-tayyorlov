@@ -12,7 +12,7 @@ import { openPeople, dressed } from "./shmodel.js";
 import { createHome } from "./shuy.js";
 import { fayl, fayllar } from "./yukla.js";
 import { createStart } from "./boshoyna.js";
-import { warm, picturesReady, programsReady, createPace, ratioSteps } from "./isit.js";
+import { warm, rehearse, nobody, picturesReady, programsReady, createPace, ratioSteps } from "./isit.js";
 
 const BASE = (() => { try { const s = document.currentScript && document.currentScript.src; return s ? s.slice(0, s.lastIndexOf("/") + 1) : ""; } catch (e) { return ""; } })();
 /** the same words for every profession: [uz, ru, en] */
@@ -47,14 +47,17 @@ export async function createWeek(host, opts, C) {
 
   // ---------------------------------------------------------------- rooms with their ready light
   const rooms = {}; let cur = null;
-  async function room(name) {
-    if (rooms[name]) return rooms[name]; const c = C.rooms[name]; await file(c.file[0]); for (const l of (C.people.later || {})[name] || []) await crew(...l); const X = window[c.file[1]], pics = await c.pics(X, tex, { hi, rooms }), K = createKit(c.mats); c.build(K);
+  /** one tiny drawing of a new place, the others left out: its first look then does not stop the game (isit.js) */
+  const tryRoom = (R) => { rehearse(renderer, scene, camera, (o) => nobody(o) || Object.values(rooms).some((r) => r !== R && r.group === o)); if (PZ.on && view) view.render(.001, simT); };
+  /** dark: the curtain closes before the new place is built, because the scene changes there right after it */
+  async function room(name, dark = false) {
+    if (rooms[name]) return rooms[name]; const c = C.rooms[name]; await file(c.file[0]); for (const l of (C.people.later || {})[name] || []) await crew(...l); const X = window[c.file[1]], pics = await c.pics(X, tex, { hi, rooms }); if (dark) await U.dark(); const K = createKit(c.mats); c.build(K);
     const lm = new THREE.Texture(await img(X.yorug)); lm.generateMipmaps = false; lm.minFilter = lm.magFilter = THREE.LinearFilter; lm.needsUpdate = true; const s = atob(X.uchlar), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); const z = unzlibSync(b), n = z.length / 3, v = new Uint8Array(n * 3); for (let k = 0; k < 3; k++) { let a = 0; for (let i = 0; i < n; i++) { a = (a + z[k * n + i]) & 255; v[i * 3 + k] = a; } }
     const R = buildKit(K, { pics, light: { tex: lm, v }, zones: c.zones, gloss: hi }); R.K = K; R.pics = pics; R.c = c; R.name = name; for (const z in R.Z) for (const o of R.Z[z]) { const m = K.mats[o.name.split(":")[1]]; o.userData.out = !!(m && m.glow && m.e); } // the street behind the windows is seen from every room
     if (K.A.length) { const g = new THREE.BufferGeometry(), p = [], ix = []; K.A.forEach(({ o, u, v: w }, i) => { for (const [a, d] of [[0, 0], [1, 0], [1, 1], [0, 1]]) p.push(o.x + u.x * a + w.x * d, o.y + u.y * a + w.y * d, o.z + u.z * a + w.z * d); ix.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3); }); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.setIndex(ix); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: "#e6f3f6", transparent: true, opacity: .13, depthWrite: false, side: THREE.DoubleSide })); m.renderOrder = 2; R.group.add(m); }
     // the hands of the wall clocks show the time of the working day
     R.hands = K.clocks.map(({ m, r }) => { const g = new THREE.Group(), mat = new THREE.MeshBasicMaterial({ color: "#1b2024" }), hand = (l, w, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, l, .003).translate(0, l * .5 - r * .09, 0), mat); o.position.z = z; g.add(o); return o; }; m.decompose(g.position, g.quaternion, g.scale); const h = hand(r * .56, r * .075, .045), n = hand(r * .82, r * .05, .049); g.add(new THREE.Mesh(new THREE.CylinderGeometry(r * .06, r * .06, .012, 12).rotateX(Math.PI / 2).translate(0, 0, .048), mat)); R.group.add(g); return [h, n]; });
-    if (c.sky) R.group.add(c.sky(pics, THREE)); R.grid = createGrid(c.free, [...K.solids, ...(c.solids || [])], { r: c.r || .21, level: c.level }); scene.add(R.group); const was = Object.values(rooms).map((r) => [r, r.group.visible]); for (const [r] of was) r.group.visible = false; if (hi) shootCubes(renderer, scene, R, q === "high" ? 256 : 128); for (const [r, on] of was) r.group.visible = on; R.group.visible = false; rooms[name] = R; if (C.onRoom) C.onRoom(R, G); renderer.compile(scene, camera); await picturesReady(renderer, R.group); await programsReady(renderer); return R;
+    if (c.sky) R.group.add(c.sky(pics, THREE)); R.grid = createGrid(c.free, [...K.solids, ...(c.solids || [])], { r: c.r || .21, level: c.level }); scene.add(R.group); const was = Object.values(rooms).map((r) => [r, r.group.visible]); for (const [r] of was) r.group.visible = false; if (hi) shootCubes(renderer, scene, R, q === "high" ? 256 : 128); for (const [r, on] of was) r.group.visible = on; R.group.visible = false; rooms[name] = R; if (C.onRoom) C.onRoom(R, G); renderer.compile(scene, camera); await picturesReady(renderer, R.group); await programsReady(renderer); if (cur && !dead) tryRoom(R); return R;
   }
   /** the people are in this room now */
   const enter = (name) => { for (const n in rooms) rooms[n].group.visible = n === name; cur = rooms[name]; if (C.onEnter) C.onEnter(name, G); };
@@ -163,7 +166,7 @@ export async function createWeek(host, opts, C) {
   const G = { THREE, V, clamp, wrap, U, UI, C, t_, h_, esc, snd, opts, hi, q, phone, scene, camera, renderer, cast, people, eye, grid, rooms, data, person, room, crew, enter, tex, file, sleep, tickers, eff, hhmm, spend, till, control, walkTo, shot, place, narrow, speak, tell, mix, hero, mein, by, ask, decide, result, lesson, talk, steps, save, meters, evening, day, help, three, exit, draw, portrait,
     get S() { return S; }, set S(v) { S = v; }, get D() { return D; }, get me() { return me; }, set me(v) { me = v; }, get mode() { return mode; }, get spots() { return spots; }, set spots(v) { spots = v; }, get simT() { return simT; }, get cur() { return cur; }, /** is the evening at home on? homeShot draws it once (for tests) */ get home() { return view !== main; }, homeShot() { for (let i = 0; i < 40; i++) Hm.render(.05, 0, i === 39); }, get dead() { return dead; }, set turbo(v) { turbo = v; }, set mute(v) { mute = v; }, get moving() { return moving; },
     run: (id) => C.KIND[CASES[id].k](G, id, CASES[id]), goDay: (d) => { S.day = d; }, startDay: () => { D = { d: S.day, t: 0, ok: 0, bad: 0, part: 0, log: [], before: { ...S.m }, tick: null }; }, snap() { draw(.05); for (let i = 0; i < 60; i++) eye.step(.05, cv.clientWidth, cv.clientHeight, false); draw(.016); return renderer.info.render; } };
-  await room(first); if (W0.st.gone) return bye(); prog(.94); enter(first); if (C.init) await C.init(G); await warm(renderer, scene, camera, { root: cur.group }); faces = C.heroes.map((t) => portrait(t)); prog(1); if (W0.st.gone) return bye(); if (opts.test) window[C.hook] = G;
+  await room(first); if (W0.st.gone) return bye(); prog(.94); enter(first); if (C.init) await C.init(G); await warm(renderer, scene, camera, { root: cur.group }); tryRoom(cur); faces = C.heroes.map((t) => portrait(t)); prog(1); if (W0.st.gone) return bye(); if (opts.test) window[C.hook] = G;
 
   G.begin = async () => {
     requestAnimationFrame(frame); C.cover(G); again0 = () => { bars(); U.me(faces[S.ayol ? 1 : 0], UI.title, three(dayLine())); U.meters(METERS); meters(); }; let ay0 = S.ayol;

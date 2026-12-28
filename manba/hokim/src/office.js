@@ -563,7 +563,7 @@ export function createOffice(W, opts = {}){
   setTOD("day"); tvLive("tuman"); if(LIVE) drawTvCap(W.locs.tuman.name, true);
   return {
     /** the first look at this room must not stop the game: its programs, pictures and shadows are made ready behind the start window */
-    warm: async () => { const put = () => { if(drawPeople) drawPeople(scene, camera, 0, { H: 1.84, floor: 0, shade: false }); }; put(); await warm(renderer, scene, camera); put(); rehearse(renderer, scene, camera, o => o.geometry && o.geometry.instanceCount === 0); },
+    warm: async () => { const put = () => { if(drawPeople) drawPeople(scene, camera, 0, { H: 1.84, floor: 0, shade: false }); }; put(); await warm(renderer, scene, camera); put(); rehearse(renderer, scene, camera, o => o.geometry && o.geometry.instanceCount === 0); if(LIVE) W.rehearseTo(rt, tvCam); },
     scene, camera, seats: SEATS,
     render, resize, setTOD, setSeason, setBottomInset, setTopInset,
     setActor, enter, leave, leaveGuests, freeSeat, has: id => !!actors[id] && actors[id].state !== "leaving",
