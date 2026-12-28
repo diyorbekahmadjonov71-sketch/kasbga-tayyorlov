@@ -22,7 +22,8 @@ export function createProps(scene, { hi = true, rings: RN = 6 } = {}) {
     sav: ["#2f6fa8", (x) => { x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "800 62px Rubik,sans-serif"; x.fillText("?", 0, 4); }],
   }, pics = {}, signs = new Map(); const pic = (k) => (pics[k] ||= tex(128, 128, (x) => { const [c, f] = SIGN[k]; x.translate(64, 64); x.fillStyle = "rgba(255,255,255,.96)"; x.beginPath(); x.arc(0, 0, 60, 0, 7); x.fill(); x.fillStyle = c; x.beginPath(); x.arc(0, 0, 53, 0, 7); x.fill(); f(x); }));
   /** kind: qol, gap, tel, uxla, diq, sav or null (away) */
-  const sign = (a, kind) => { let s = signs.get(a); if (!kind) { if (s) { scene.remove(s); s.material.dispose(); signs.delete(a); } return; } if (!s) { s = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthTest: false, depthWrite: false, sizeAttenuation: false })); s.renderOrder = 9; scene.add(s); signs.set(a, s); } s.material.map = pic(kind); s.material.needsUpdate = true; };
+  const spare = [], fresh = () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: pic("qol"), transparent: true, depthTest: false, depthWrite: false, sizeAttenuation: false })); s.renderOrder = 9; s.visible = false; scene.add(s); return s; }; spare.push(fresh()); // a sign that has gone is kept for the next one: thrown away, its program would have to be built again at every lesson
+  const sign = (a, kind) => { let s = signs.get(a); if (!kind) { if (s) { s.visible = false; spare.push(s); signs.delete(a); } return; } if (!s) { s = spare.pop() || fresh(); signs.set(a, s); } s.material.map = pic(kind); };
   // ---- things held in a hand: o moves with the hand of a
   let cam = null; const held = new Map(), a = V(0, 0, 0), b = V(0, 0, 0), c = V(0, 0, 0), q = new THREE.Quaternion(), UP = V(0, 1, 0);
   /** side: Left, Right or both; off: [ahead, up, to the left] from the hand; turn: f(object, actor) for its angle */

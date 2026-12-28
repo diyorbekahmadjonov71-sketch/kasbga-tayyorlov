@@ -96,7 +96,7 @@ async function teachers(G, c) {
 }
 /** the school yard: a pupil tells what nobody dares to say; the old toilet stands far behind her */
 async function yard(G, c) {
-  let a; const from = [-2.1, 1.60, 4.1]; await G.room("hovli"); await G.U.fade(() => { tidy(G, "hovli"); G.th.o.hojat.visible = true; G.th.o.hojat.position.set(6.9, 0, 14.4); G.th.o.hojat.rotation.set(0, P + .42, 0); unseen(G, -2.1, 4.1, .6); a = G.person(c.who, { x: -.95, z: 5.55, h: P + .62, k: .97 }); a.watch(point(from)); G.eye.shot([-3.0, 1.75, 3.2], [5.2, .95, 13.2], 46, 0); }); await G.sleep(1.5); const h = a.head(G.V(0, 0, 0)); G.eye.eyes(from, [h.x + .42, h.y - .10, h.z + .25], 48, 2.4); return { a, from, out: async () => { a.speak(false); } };
+  let a; const from = [-2.1, 1.60, 4.1]; await G.room("hovli", true); await G.U.fade(() => { tidy(G, "hovli"); G.th.o.hojat.visible = true; G.th.o.hojat.position.set(6.9, 0, 14.4); G.th.o.hojat.rotation.set(0, P + .42, 0); unseen(G, -2.1, 4.1, .6); a = G.person(c.who, { x: -.95, z: 5.55, h: P + .62, k: .97 }); a.watch(point(from)); G.eye.shot([-3.0, 1.75, 3.2], [5.2, .95, 13.2], 46, 0); }); await G.sleep(1.5); const h = a.head(G.V(0, 0, 0)); G.eye.eyes(from, [h.x + .42, h.y - .10, h.z + .25], 48, 2.4); return { a, from, out: async () => { a.speak(false); } };
 }
 /** the hall of the kindergarten: a mother and her son in a wheelchair */
 async function inHall(G, c) {
