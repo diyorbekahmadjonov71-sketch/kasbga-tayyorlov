@@ -182,6 +182,20 @@ Foydalanuvchi so'rovi: xavfsizlik uchun mashinalarda haqiqiy raqamga o'xshash ra
 - Taksi kun boshida endi shoxobchaga majburan yubormaydi (oldin bak 20% dan kam bo'lsa, buyurtmalar yoqilg'i quyilguncha kelmasdi va 1-kunda birinchi «buyurtma» shoxobcha bo'lib chiqardi). Dushanba bak 14% (taxminan 75 km), birinchi buyurtma darrov keladi; kunning yozuvi «Bakda yoqilg'i kam: qancha yo'lga yetishi yoqilg'i tugmasida».
 - Sinov: `test/tk/radar.py` (birinchi buyurtma, katakcha va yo'l, quyish, povorotnik va o'zi o'chishi, antiradar masofasi va qizil holati, yotiq telefonda tugmalar ustma-ust tushmaydi, tik telefon; YPX'da povorotnik va antiradar). `test/tk/oyna.py` dagi `yoqilgi()` endi katakchani bosib quyadi (`majbur=True` bilan har doim).
 
+## Toshkent xaritasini yangilash (taksi va YPX, 2026-12-28)
+
+1-akkaunt qildi (foydalanuvchi so'rovi, branch `oyin/xarita-261227`). Xarita endi OpenStreetMap'ning 27.12.2026 nusxasidan (`uzbekistan-261227_osm.pbf`, Geofabrik, ODbL; foydalanuvchi yuklab bergan). Eski xaritaga qaraganda 8 ta yangi ko'cha bo'lagi (jami taxminan 1,3 km), olib tashlangan yo'l yo'q; 20 698 binodan 20 565 tasi o'zgarmagan va avvalgi ko'rinishida qoldi. Maktab, bog'cha va shifoxonalar endi OSM'ning o'zidan: 71, 49 va 46 ta (oldingi `center.json` da 6, 6 va 17 edi), piyoda o'tish joylari ham OSM'dan.
+
+Keyingi safar yangilash yo'li (o'yin yangi `.osm.pbf` dan qayta yig'iladi):
+
+1. `node tools/extract-osm.mjs <uzbekistan-....osm.pbf> osm-raw.json` va `node tools/build-map.mjs osm-raw.json tashkent.json` — ikkalasi `toshkent-gta` reposida (OSM'dan kerakli narsalarni ajratadi va metrga o'tkazadi; markaz 41.3245, 69.262).
+2. `python3 xarita/markaz.py osm-raw.json center.json` — piyoda o'tish joylari (zebra va svetoforli), maktab, bog'cha, shifoxona. Binolarning eski «uslubi» endi kerak emas (`buildings` bo'sh).
+3. `python3 xarita/eski.py assets/shahar/xarita.bin eski.json` — hozirgi xaritadagi binolarning turi va do'koni, o'zgarmagan binolar avvalgidek qolishi uchun.
+4. `XARITA_ESKI=eski.json python3 xarita/xarita.py tashkent.json center.json <papka>` va natijadagi `xarita.bin` ni `assets/shahar/` ga ko'chirish; keyin `node build-taksi.mjs`, `node build-ypx.mjs` (faqat `shahar-xarita.js` o'zgaradi).
+5. Sinov: `node test/yp/harakat2.mjs 40` (tegish va turib qolish 0 bo'lishi kerak), `test/tk/hafta.py`, `test/yp/hafta.py`, `test/yp/taqib.py 40`.
+
+`xarita2.py` ga bitta qoida qo'shildi: chorrahaga 24 m dan yaqin piyoda o'tish joyi chorrahaning o'z o'tish joyi hisoblanadi. Busiz yangi ma'lumotda Amir Temur xiyoboni yonida (1500, 1312) ikki o'tish joyi orasida 18 m qolib, mashinalar o'rtada qamalib qolardi (`harakat2.mjs` da «turib» 131, endi 0). O'yindagi «Qoidalar» oynasida xarita sanasi yozilgan (`taksidata.js`, `ypxdata.js`).
+
 ## Pauza (hamma o'yinlar, 2026-12-26)
 
 Foydalanuvchi so'rovi: hamma o'yinda o'yinni to'xtatib turish. Umumiy modul `src/pauza.js`: yuqoridagi «Pauza» tugmasi yoki P tugmasi to'xtatadi, P, Esc, Enter yoki «Davom ettirish» davom ettiradi. Har o'yinning o'z nusxasi (`createPause`) o'yin boshlanganda yasaladi va `exit()` da `stop()` bilan olib tashlanadi.
