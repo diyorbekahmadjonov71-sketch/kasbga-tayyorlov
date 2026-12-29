@@ -1,6 +1,5 @@
 // Teksturalarni ochish: rasm fayllari (webp, base64) bitta yoki ikkita .js faylda keladi, bu yerda GPU uchun qatlamlarga yig'iladi.
 import * as THREE from "three";
-import { drawnFacades } from "./shjoy.js";
 
 export function loadImage(src) {
   // a page in the background never finishes img.decode(): then the plain "loaded" is enough, so that the game goes on loading while the player reads something else
@@ -27,6 +26,6 @@ const plain = (im, srgb = true) => { const t = new THREE.Texture(im); if (srgb) 
 export async function loadTextures(P, hi, aniso = 4) {
   const I = {}; await Promise.all(Object.entries(P).map(async ([k, v]) => { I[k] = await loadImage(v); }));
   const f = []; for (let i = 0; I["fasad" + i]; i++) f.push(I["fasad" + i]);
-  const X = { fasad: layers([...f, ...drawnFacades(hi ? 1024 : 512)], hi ? 1024 : 512, I.oyna), yer: layers([I.asfalt, I.yolak, I.maysa, I.tuproq, I.bordyur, I.plita], 512), nz: noiseTexture(), barg: plain(I.barg), daraxt: plain(I.daraxt), buta: plain(I.buta), osmon: plain(I.osmon), shom: plain(I.shom) };
+  const X = { fasad: layers(f, hi ? 1024 : 512, I.oyna), yer: layers([I.asfalt, I.yolak, I.maysa, I.tuproq, I.bordyur, I.plita], 512), nz: noiseTexture(), barg: plain(I.barg), daraxt: plain(I.daraxt), buta: plain(I.buta), osmon: plain(I.osmon), shom: plain(I.shom) };
   X.fasad.anisotropy = X.yer.anisotropy = aniso; X.nz.anisotropy = 2; for (const k of ["osmon", "shom"]) { X[k].wrapS = THREE.RepeatWrapping; X[k].generateMipmaps = false; X[k].minFilter = THREE.LinearFilter; } X.daraxt.anisotropy = X.barg.anisotropy = 2; return X;
 }

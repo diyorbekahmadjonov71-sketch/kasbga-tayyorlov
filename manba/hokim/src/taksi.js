@@ -127,7 +127,7 @@ export async function start(host, opts = {}){
 
   // ---------- the city: the same files as the patrol game, then the streets round the start are built ----------
   const qName = opts.sifat || (lowPower ? ((navigator.deviceMemory || 4) >= 6 && (navigator.hardwareConcurrency || 4) >= 8 ? "mid" : "low") : (navigator.hardwareConcurrency || 4) >= 6 ? "high" : "mid"), q = { ...QUALITY[qName] }, big = q.tex; q.tex = big && bigNow("taksi.js");
-  const prog = v => start0.prog(v), file = f => fayl(BASE, "shahar-" + f), FILES = ["odam", "xarita", "patrul", "mashina", "mashina2", "rasm", ...(q.tex ? ["rasm-k1", "rasm-k2"] : ["rasm-s"])];
+  const prog = v => start0.prog(v), file = f => fayl(BASE, "shahar-" + f), FILES = ["odam", "xarita", "patrul", "mashina", "mashina2", "rasm", "obida", ...(q.tex ? ["rasm-k1", "rasm-k2"] : ["rasm-s"])];
   try { await fayllar(BASE, FILES.map(f => "shahar-" + f), v => prog(v * .75)); if(start0.st.gone) return { exit(){} }; }
   catch(e){ if(start0.st.gone) return { exit(){} }; ov.innerHTML = `<div class="md"><h2>${t_(UI.noFile)}</h2><p class="sub">${esc(e.message)}</p><div class="acts"><button class="mbtn pri">${t_(UI.exit)}</button></div></div>`; ov.querySelector("button").onclick = () => { root.remove(); if(opts.onExit) opts.onExit(); }; return { exit(){} }; }
   const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: qName !== "low", powerPreference: "high-performance", preserveDrawingBuffer: !!opts.keep });

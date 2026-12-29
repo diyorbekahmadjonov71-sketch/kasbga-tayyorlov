@@ -12,7 +12,7 @@ execSync("node scripts_glb.cjs", { stdio: "inherit" });
 // convert apostrophes in our own source (data.js, game.js strings) into a temp copy
 fs.rmSync("build/src", { recursive: true, force: true }); fs.mkdirSync("build/src", { recursive: true });
 const OK = "ʻ", TUT = "ʼ";
-for(const f of fs.readdirSync("src")){
+for(const f of fs.readdirSync("src", { withFileTypes: true }).filter(q => q.isFile()).map(q => q.name)){
   let s = fs.readFileSync("src/" + f, "utf8");
   if(["data.js", "game.js", "office.js", "hot.js", "vdata.js", "vgame.js", "ministry.js", "trip.js", "chpost.js", "chuy.js", "cdata.js", "cgame.js"].includes(f)){
     s = s.replace(/([oOgG])'(?=[A-Za-z])/g, "$1" + OK).replace(/([A-Za-z])'(?=[A-Za-z])/g, "$1" + TUT).replace(/([gG])'(?=[\s,.;:!?»"\)\]])/g, "$1" + OK);

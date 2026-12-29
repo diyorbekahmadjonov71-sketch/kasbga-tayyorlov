@@ -3,6 +3,8 @@ import fs from "fs";
 import { faces } from "./yuz.mjs";
 const A = "assets/shahar/", b64 = (f) => fs.readFileSync(A + f).toString("base64"), img = (f) => "data:image/webp;base64," + b64(f), out = [];
 fs.mkdirSync("dist", { recursive: true });
+// the famous places: code, not data; THREE comes from the game. --obida: only this file
+{ const { build } = await import("esbuild"); await build({ entryPoints: ["src/obida/index.js"], bundle: true, minify: !process.argv.includes("--ochiq"), outfile: "dist/shahar-obida.js", format: "iife", loader: { ".webp": "dataurl" }, logLevel: "warning", legalComments: "none", target: "es2020" }); out.push("shahar-obida"); if (process.argv.includes("--obida")) { console.log("shahar-obida", (fs.statSync("dist/shahar-obida.js").size / 1024).toFixed(0), "KB"); process.exit(0); } }
 const put = (file, name, o) => { fs.writeFileSync(`dist/${file}.js`, `window.${name}=Object.assign(window.${name}||{},${JSON.stringify(o)});`); out.push(file); }, pics = (pre, l, s = "") => Object.fromEntries(l.map((n) => [n, img(pre + n + s + ".webp")]));
 fs.writeFileSync("dist/shahar-xarita.js", `/* © OpenStreetMap contributors, ODbL */window.ShXarita="${b64("xarita.bin")}";`); out.push("shahar-xarita");
 const F = Array.from({ length: 11 }, (_, i) => "fasad" + i), SKY = ["daraxt", "osmon", "shom"];

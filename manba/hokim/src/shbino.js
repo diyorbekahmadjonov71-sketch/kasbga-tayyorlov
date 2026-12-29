@@ -16,8 +16,6 @@ const ST = [
   { b: 3.4, f: 3.1, c: ["#ffffff", "#f7ead8", "#ece6df", "#f0f0ee", "#e8d6c4"] },
   { b: 3.6, f: 3.5, c: ["#ffffff", "#f6f6f2", "#eef2f5"] },
   { b: 3.4, f: 3.3, c: ["#ffffff"] }, , , ,
-  { b: 3.1, f: 3.5, c: ["#fff6e6"] }, // 11 the hotel's concrete screen, 12 white columns (both drawn in shjoy.js)
-  { b: 3.4, f: 5.2, c: ["#ffffff"] },
 ];
 // pieces of the two pictures of old-quarter walls: x from, to (of 942), row, width in metres; g = gate
 const OLD = [[[0, 235, 0, 2.2], [3, 178, 1, 1.6, 1], [240, 492, 0, 2.5], [492, 792, 0, 2.9, 1], [796, 940, 0, 1.4], [180, 476, 1, 2.9, 1], [480, 702, 1, 2.1], [704, 940, 1, 2.2]], [[2, 206, 0, 2], [208, 548, 0, 3.2, 1], [552, 838, 0, 2.7], [2, 200, 1, 1.9], [204, 500, 1, 2.8, 1], [504, 840, 1, 3.1, 1]]];
@@ -69,7 +67,7 @@ function roof(g, M, i, rings, top, rh, low, kind, seed, tint, far) {
   }
   if (pitched && m > 4 && !far && M.B.h[i] < 8) { flat(top + .02, col, 22); return; }
   if (rt === 3 && rh > 2) { // dome
-    let cx = 0, cz = 0, rr = 0; for (let k = 0; k < m; k++) { cx += R[k * 2] / m; cz += R[k * 2 + 1] / m; } for (let k = 0; k < m; k++) rr += Math.hypot(R[k * 2] - cx, R[k * 2 + 1] - cz) / m; const N = 20, K = 7, b = g.k, tq = new THREE.Color("#3f9fb0"); for (let a = 0; a <= K; a++) for (let q = 0; q <= N; q++) { const t = a / K * Math.PI / 2, w = q / N * Math.PI * 2; g.v(cx + Math.cos(w) * Math.cos(t) * rr, top + Math.sin(t) * rh, cz + Math.sin(w) * Math.cos(t) * rr, Math.cos(w) * Math.cos(t), Math.sin(t), Math.sin(w) * Math.cos(t), w * 3, t * 3, [22, seed, 1, 0], tq, 0); } for (let a = 0; a < K; a++) for (let q = 0; q < N; q++) { const o = b + a * (N + 1) + q; g.i.push(o, o + N + 1, o + 1, o + 1, o + N + 1, o + N + 2); } flat(top, col, 21); return;
+    let cx = 0, cz = 0, rr = 0; for (let k = 0; k < m; k++) { cx += R[k * 2] / m; cz += R[k * 2 + 1] / m; } for (let k = 0; k < m; k++) rr += Math.hypot(R[k * 2] - cx, R[k * 2 + 1] - cz) / m; const N = 20, K = 7, b = g.k, tq = new THREE.Color("#2f8a90"); for (let a = 0; a <= K; a++) for (let q = 0; q <= N; q++) { const t = a / K * Math.PI / 2, w = q / N * Math.PI * 2; g.v(cx + Math.cos(w) * Math.cos(t) * rr, top + Math.sin(t) * rh, cz + Math.sin(w) * Math.cos(t) * rr, Math.cos(w) * Math.cos(t), Math.sin(t), Math.sin(w) * Math.cos(t), w * 3, t * 3, [22, seed, 1, 0], tq, 0); } for (let a = 0; a < K; a++) for (let q = 0; q < N; q++) { const o = b + a * (N + 1) + q; g.i.push(o, o + N + 1, o + 1, o + 1, o + N + 1, o + N + 2); } flat(top, col, 21); return;
   }
   flat(top - (far ? 0 : .02), new THREE.Color("#8f8c86").lerp(new THREE.Color("#6d6b68"), rnd(i + 3)), 21);
   if (!far && !low) { // parapet
