@@ -218,8 +218,8 @@ Kasblar ro'yxatida «Chegarachi» kartasi bosilganda 3D rejim ochiladi. Siz DXX 
 
 O'yin har bir satrni o'sha odamning ovozi bilan o'qishi mumkin. Uch yo'l bor, o'yin ularni shu tartibda tekshiradi:
 
-1. **Tayyor ovoz fayllari** `docs/oyinlar/ovoz/` papkasida bo'lsa, ular ijro etiladi. Bu hamma brauzer va telefonda ishlaydi.
-2. **Brauzer ovozi.** Microsoft Edge'da o'zbekcha Madina (ayol) va Sardor (erkak) ovozlari bor, o'yin ularni o'zi topadi. Chrome va Safari'da odatda o'zbekcha ovoz yo'q.
+1. **Tayyor ovoz fayllari** `docs/oyinlar/ovoz/` papkasida bo'lsa, ular ijro etiladi (faqat o'zbekcha o'yinda). Bu hamma brauzer va telefonda ishlaydi.
+2. **Brauzer ovozi.** Microsoft Edge'da o'zbekcha Madina (ayol) va Sardor (erkak) ovozlari bor, o'yin ularni o'zi topadi. Chrome va Safari'da odatda o'zbekcha ovoz yo'q. O'yin ruscha yoki inglizcha bo'lsa, brauzerning shu tildagi ovozi o'qiydi.
 3. Ovoz topilmasa, faqat matn ko'rinadi. Yuqoridagi «Ovoz» tugmasi ovozni yoqadi yoki o'chiradi.
 
 ### Ovoz fayllarini yaratish (Microsoft Azure, bepul tarif)
@@ -269,12 +269,13 @@ manba/bilga/              platforma manbasi
 manba/kasb-sinovi/        asosiy sahifa manbasi (src.html, d1–d3.js kasblar, engine.js, sahnalar, build.py)
 manba/hokim/              hokim rejimi manbasi
   story/*.ink             barcha voqealar va qarorlar, ink tilida (inkle)
+  story/til/*.txt         shu voqealarning ruscha va inglizcha tarjimasi (uch qatordan)
   vstory/*.ink            vazir rejimi (saytda yo'q) voqealari: budjet tsikli, yillar bo'yicha masalalar, departamentlar, oila, inqirozlar, viloyatlarga safar (80_vsafar.ink)
   src/trip.js             safar sahnasi: xarita ustida parvoz, aeroport, muammo joyi (src/uzmap.json — Natural Earth chegaralari)
   src/airport.js          aeroport va samolyot modeli, qo'nish va uchish traektoriyalari
   cstory/*.ink            chegarachi rejimi voqealari: 5 ta punkt, oila va xatolar oqibati
   cstory/til/*.txt        shu voqealarning ruscha va inglizcha tarjimasi (uch qatordan)
-  til.cjs, src/til.js     uch tilli hikoya va oynalar uchun umumiy vositalar; src/ctil.js — chegarachi oynalarining so'zlari
+  til.cjs, src/til.js     uch tilli hikoya va oynalar uchun umumiy vositalar; src/ctil.js — chegarachi, src/htil.js — hokim oynalarining so'zlari
   src/chpost.js           chegarachi rejimi: 3D zal, kabinalar, navbat, boshliq va tekshiruv xonalari, 5 ta punkt manzarasi
   src/chuy.js             chegarachi rejimi: uy (YPX uyi) va Dovut-ota yotoqxonasi, video qo'ng'iroq
   src/chodam.js           chegarachi rejimi: odamlar, forma va kiyim ranglari (YPX odam modellaridan)
@@ -418,7 +419,7 @@ Gapiruvchining matni. #who:nodira
 ```
 
    Effektlar: `g("guruh", son)` aholi guruhlari, `m("viloyat"|"halol"|"bosim", son)`, `pul(mlrd)`, `ko("ko'rsatkich", son)`, `karta("id")`, `keyin("knot", chorak)`, `sahna("crowd:joy:angry:10:PLAKAT")`.
-2. `manba/hokim/src/data.js` dagi `PLAN` ro'yxatida kerakli chorakka knot nomini qo'shing; kerak bo'lsa `CARDS` ga rasmiy manbali «Bilasizmi?» kartasini qo'shing. Yangi personajni `CHARS` ga qo'shing (ko'rinishi: jinsi, yoshi, kiyimi). Fuqaro qabuli bo'lsa, `src/game.js` dagi `VWHO` ga «knot nomi: personaj» juftini yozing: u kabinetga kirib o'tiradi.
+2. `manba/hokim/src/data.js` dagi `PLAN` ro'yxatida kerakli chorakka knot nomini qo'shing; kerak bo'lsa `CARDS` ga rasmiy manbali «Bilasizmi?» kartasini qo'shing. Yangi personajni `CHARS` ga qo'shing (ko'rinishi: jinsi, yoshi, kiyimi). Fuqaro qabuli bo'lsa, `src/game.js` dagi `VWHO` ga «knot nomi: personaj» juftini yozing: u kabinetga kirib o'tiradi. Yangi matnlarning ruscha va inglizchasini `story/til/<shu nom>.txt` ga (uch qator: o'zbekcha, ruscha, inglizcha), karta, sarlavha va lavozim so'zlarini `src/htil.js` ga (`uz|ru|en`) yozing: hikoya matnining tarjimasi yo'q bo'lsa, yig'ish to'xtaydi va ro'yxatini chiqaradi.
    `#kind` sahnani belgilaydi: `qabul`, `masala`, `kengash`, `qongiroq` kabinetda, `inqiroz`, `oila`, `yakun` tumanning o'zida bo'ladi.
 3. `./build.sh` ni ishga tushiring va o'zgarishlarni GitHub'ga yuklang.
 

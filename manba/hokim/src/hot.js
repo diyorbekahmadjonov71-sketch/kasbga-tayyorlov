@@ -1,7 +1,7 @@
 // More places the hokim inspects in the district. Every place is visited once; templates add the same kind of problem in other mahallas.
 // e: pul (mlrd, minus = spend), g (groups), m (meters), ko (indicators), intizom, flag, due (follow-up next month), jarima (fine on the offender)
 const P = o => o;
-const W = (n, r, o) => ({ n, r, spec: P(o) });
+const W = (n, r, o) => ({ n, r, spec: P({ female: false, ...o }) }); // jinsi yozilmagan bo'lsa, erkak (aks holda tasodifan tanlanib, «Sobir aka» ayol bo'lib chiqardi)
 // places near roads
 const A = {
   markaz: [-1.6, .7], markaz2: [3.4, .7], markaz3: [6.6, .7], markazG: [-6.2, .7], gArb: [-9.4, .7],

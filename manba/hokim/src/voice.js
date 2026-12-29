@@ -7,9 +7,10 @@ export function hashLine(who, text){
   return h.toString(16).padStart(8, "0");
 }
 // what TTS should read: spell out units and join thousands so numbers are read as one number
+const ruEnd = n => { const k = +n % 100, d = k % 10; return n.includes(",") ? "а" : k > 10 && k < 20 ? "ов" : d === 1 ? "" : d > 1 && d < 5 ? "а" : "ов"; };
 export function speakable(text, lang = "uz"){
   const s = String(text).replace(/[«»"“”]/g, "").replace(/(\d)\s(?=\d{3}\b)/g, "$1");
-  if(lang === "ru") return s.replace(/млрд/g, "миллиардов").replace(/(\d)\s*млн/g, "$1 миллионов").replace(/кВт·ч/g, "киловатт-часов").replace(/ГЧП/g, "государственно-частное партнёрство").replace(/\s+—\s+/g, ", ");
+  if(lang === "ru") return s.replace(/(\d+(?:,\d+)?)\s*(млрд|млн)/g, (m, n, u) => n + " " + (u === "млрд" ? "миллиард" : "миллион") + ruEnd(n)).replace(/млрд/g, "миллиардов").replace(/млн/g, "миллионов").replace(/кВт·ч/g, "киловатт-часов").replace(/ГЧП/g, "государственно-частное партнёрство").replace(/\s+—\s+/g, ", ");
   if(lang === "en") return s.replace(/(\d)\s?bn\b/g, "$1 billion").replace(/(\d)M\b/g, "$1 million").replace(/\s+—\s+/g, ", ");
   return s
     .replace(/(\d)\s?%/g, "$1 foiz")

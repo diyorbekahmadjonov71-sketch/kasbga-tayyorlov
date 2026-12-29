@@ -402,7 +402,7 @@ export async function start(host, opts = {}){
     vs["kart_narx"] = Math.round(E.price.kartoshka); vs["piyoz_narx"] = Math.round(E.price.piyoz); vs["ombor_k"] = Math.round(E.ombor.kartoshka); vs["ombor_p"] = Math.round(E.ombor.piyoz);
     const [vn, vm] = vadaNow(); vs["vada_natija"] = vn; vs["vada_matn"] = vm;
     vs["ish_ogir"] = Math.round(S.overwork || 0); vs["kech_keldi"] = !!S.firstLate; vs["majburiy"] = Math.round(mandYear(Math.floor(S.m / 12)) * 10) / 10;
-    vs["toy_tur"] = S.flags.toy || ""; const ar = S.arrive || 1110; vs["kech_vaqt"] = `${Math.floor(ar / 60)}:${String(Math.floor(ar % 60)).padStart(2, "0")}`; vs["kech_soni"] = S.lateStreak || 0; vs["jazo"] = S.curJazo || 0; vs["jazo_sabab"] = S.jazoWhy.slice(-3).map(x => tt(x)).join("; ");
+    vs["toy_tur"] = S.flags.toy || ""; const ar = S.arrive || 1110; vs["kech_vaqt"] = `${Math.floor(ar / 60) % 24}:${String(Math.floor(ar % 60)).padStart(2, "0")}`; vs["kech_soni"] = S.lateStreak || 0; vs["jazo"] = S.curJazo || 0; vs["jazo_sabab"] = S.jazoWhy.slice(-3).map(x => tt(x)).join("; ");
   }
   // one line: narration in the caption, a character in a bubble above their head (and their own voice)
   async function sayLine(L){
@@ -811,7 +811,7 @@ export async function start(host, opts = {}){
     if(e.open === "budjet") await budjetPanel();
     W.npcRemove(wid); S.walkSeen = S.walkSeen || {}; S.walkSeen[h.id] = S.m;
   }
-  const hm = m => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(Math.floor(m % 60)).padStart(2, "0")}`;
+  const hm = m => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(Math.floor(m % 60)).padStart(2, "0")}`;
   async function askChoice(text, options){
     cap.hidden = false; capP.textContent = text; updateInset();
     const { i } = await waitChoice(options.map(t => ({ text: t })), 0);
@@ -1130,7 +1130,7 @@ export async function start(host, opts = {}){
     S.pending = S.pending.filter(p => p.due > S.m);
     const rows = due.map((p, i) => { const ok = rnd() < p.p; return { p, ok, ev: ok ? p.ev : p.ev.filter(x => x[0] === "g").map(x => ["g", [x[1][0], -Math.ceil(x[1][1] / 2)]]), why: FAILS[(S.m + i) % FAILS.length] }; });
     const md = modal(`<h2>${T("Topshiriqlar natijasi")}</h2><p class="sub">${T("Bu oy bergan topshiriqlaringiz qanday bajarildi. Ba'zilari bajarilmaydi: ijro nazoratini kuchaytiring.")}</p>
-      <div class="res">${rows.map((r, i) => `<div class="rs ${r.ok ? "ok" : "no"}"><div class="rh"><b>${esc(tt(r.p.t))}</b><em>${T(r.ok ? "Bajarildi" : "Bajarilmadi")}</em></div><small>${esc(tt(r.p.who || ""))}${r.p.opt ? ` · «${esc(tt(r.p.opt, S.ayol))}»` : ""}</small><p>${esc(r.ok ? tt(r.p.okT || "Topshiriq bajarildi, aholi natijani ko'rdi.") : T(r.why))}</p><div class="fx" data-i="${i}"></div></div>`).join("")}</div>
+      <div class="res">${rows.map((r, i) => `<div class="rs ${r.ok ? "ok" : "no"}"><div class="rh"><b>${esc(tt(r.p.t))}</b><em>${T(r.ok ? "Bajarildi" : "Bajarilmadi")}</em></div><small>${esc(tt(r.p.who || ""))}${r.p.opt ? ` · ${TL.li === 2 ? "“" : "«"}${esc(tt(r.p.opt, S.ayol))}${TL.li === 2 ? "”" : "»"}` : ""}</small><p>${esc(r.ok ? tt(r.p.okT || "Topshiriq bajarildi, aholi natijani ko'rdi.") : T(r.why))}</p><div class="fx" data-i="${i}"></div></div>`).join("")}</div>
       ${ok1("Davom etish")}`, "resm");
     rows.forEach((r, i) => applyEvents(r.ev, md.querySelector(`.fx[data-i="${i}"]`)));
     await btnWait(md, "[data-v]"); closeModal();

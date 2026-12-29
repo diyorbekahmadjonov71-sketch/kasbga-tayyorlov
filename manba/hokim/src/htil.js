@@ -363,37 +363,37 @@ Probka tarqalishini kutaman (~35 daqiqa)|Подожду, пока рассосё
 Qanday yetib borasiz?|Как доберётесь?|How will you get there?
 Yaqin bekatga borasiz: avtobus o'z yo'lagida probkani chetlab o'tadi|Идёте к ближайшей остановке: автобус объедет пробку по своей полосе|You walk to the nearest stop: the bus passes the jam in its own lane
 Navigator boshqa yo'lni ko'rsatdi|Навигатор показал другую дорогу|The navigator found another way
-Kunduzi yo'l ta'miri, aylanma yo'l belgisi yo'q|Дорогу чинят днём, знаков объезда нет|Daytime roadworks and no diversion signs
+Kunduzi yo'l ta'miri, aylanma yo'l belgisi yo'q|дорогу чинят днём, знаков объезда нет|daytime roadworks and no diversion signs
 Hokim, oldinda yo'l ta'miri. Pudratchi kunduzi, eng gavjum paytda asfaltni buzgan, aylanma yo'lni ham ko'rsatmagan.|Хоким, впереди ремонт дороги. Подрядчик вскрыл асфальт днём, в самый час пик, и объезд не обозначил.|Governor, there are roadworks ahead. The contractor dug up the asphalt in the busiest hours and didn't mark a diversion.
 Ta'mirni tungi soatlarga ko'chirish: pudratchiga yozma topshiriq|Перенести ремонт на ночь: письменное поручение подрядчику|Move the work to the night: a written order to the contractor
 Pudratchi endi 22:00 dan keyin ishlaydi, kunduzi probka yo'q.|Подрядчик теперь работает после 22:00, днём пробок нет.|The contractor now works after 10 p.m. and there are no jams by day.
 YHXX bilan aylanma yo'l va belgilar qo'yish|Сделать с ДПС объезд и поставить знаки|Set up a diversion and signs with the traffic police
 Aylanma yo'l belgilari qo'yildi, haydovchilar oldindan biladi.|Знаки объезда стоят, водители знают заранее.|The diversion signs are up and drivers know in advance.
 Aralashmayman, ta'mir tugashi kerak|Не вмешиваюсь, ремонт надо закончить|Leave it: the work has to be finished
-Chorrahada svetofor ishlamayapti|На перекрёстке не работает светофор|The traffic lights are out at the crossroads
+Chorrahada svetofor ishlamayapti|на перекрёстке не работает светофор|the traffic lights are out at the crossroads
 Svetofor ertalabdan o'chgan. Hamma bir-biriga yo'l bermay, chorraha tiqilib qolgan.|Светофор погас с утра. Никто никому не уступает, перекрёсток встал.|The lights have been out since morning. Nobody gives way and the crossroads is jammed.
 Bugunoq ta'mirlash va inspektor qo'yish (0,01 mlrd)|Починить сегодня и поставить инспектора (0,01 млрд)|Repair them today and post an officer (0.01 bn)
 Svetofor kechqurungacha ishga tushdi.|К вечеру светофор заработал.|The lights were working by evening.
 Aqlli svetofor tizimi loyihasi (0,08 mlrd)|Проект умных светофоров (0,08 млрд)|A smart traffic light project (0.08 bn)
 Asosiy chorrahalarga aqlli svetofor o'rnatildi, kutish vaqti kamaydi.|На главных перекрёстках стоят умные светофоры, ждать приходится меньше.|Smart lights are in at the main crossroads and waiting times are down.
-Bozor oldida ikki qator to'xtab olgan mashinalar|У базара машины стоят в два ряда|Cars parked two deep outside the bazaar
+Bozor oldida ikki qator to'xtab olgan mashinalar|у базара машины стоят в два ряда|cars parked two deep outside the bazaar
 Bozor oldida mashinalar ikki qator to'xtab olgan, yo'lning yarmi yopiq. Har kuni shu ahvol.|У базара машины встали в два ряда, полдороги закрыто. И так каждый день.|Cars are parked two deep outside the bazaar and half the road is blocked. It's like this every day.
 Bozor yonida to'xtash joyi va evakuator xizmati|Парковка у базара и эвакуатор|A car park by the bazaar and a tow truck
 Bozor yonida 60 o'rinli to'xtash joyi ochildi, yo'l bo'shadi.|У базара открыли парковку на 60 мест, дорога свободна.|A 60-space car park has opened by the bazaar and the road is clear.
 YHXX reydi o'tkazsin|Пусть ДПС проведёт рейд|Have the traffic police run a raid
 Reyd o'tdi, bir hafta tartib bo'ldi.|Рейд прошёл, неделю был порядок.|The raid took place, and there was order for a week.
-To'y korteji yo'lni to'sib qo'ygan|Свадебный кортеж перегородил дорогу|A wedding motorcade is blocking the road
+To'y korteji yo'lni to'sib qo'ygan|свадебный кортеж перегородил дорогу|a wedding motorcade is blocking the road
 To'y korteji yo'l o'rtasida to'xtab, yarim soatdan beri suratga tushyapti. Orqada o'nlab mashina.|Свадебный кортеж встал посреди дороги и уже полчаса фотографируется. Сзади десятки машин.|A wedding motorcade has stopped in the middle of the road and has been taking photos for half an hour. Dozens of cars are waiting behind it.
 Mahalla raislari orqali kortej qoidalarini tushuntirish|Объяснить правила кортежей через председателей махаллей|Explain the motorcade rules through the mahalla chairmen
 Mahallalarda kortej tartibi bo'yicha suhbatlar o'tdi, bunday holat kamaydi.|В махаллях провели беседы о кортежах, таких случаев стало меньше.|There were talks in the mahallas and it happens less often now.
 YHXX jarima qo'llasin|Пусть ДПС оштрафует|Have the traffic police fine them
 Kortej ishtirokchilariga jarima yozildi.|Участникам кортежа выписали штрафы.|The people in the motorcade were fined.
-Yo'l-transport hodisasi: ikki mashina to'qnashgan|ДТП: столкнулись две машины|An accident: two cars have collided
+Yo'l-transport hodisasi: ikki mashina to'qnashgan|ДТП, столкнулись две машины|an accident, two cars have collided
 Oldinda ikki mashina to'qnashgan, YHXX hali kelmagan. Yo'l butunlay yopilgan.|Впереди столкнулись две машины, ДПС ещё не приехала. Дорога полностью закрыта.|Two cars have collided ahead and the traffic police aren't here yet. The road is completely blocked.
 Tez yordam va YHXXni chaqiraman, xavfli joyni qayta loyihalash (0,05 mlrd)|Вызвать скорую и ДПС, перепроектировать опасное место (0,05 млрд)|Call an ambulance and the police, and redesign the dangerous spot (0.05 bn)
 Xavfli burilish qayta chizildi, to'siq va belgilar qo'yildi.|Опасный поворот переделали, поставили ограждение и знаки.|The dangerous bend was redrawn, with a barrier and signs.
 YHXX o'zi hal qiladi|ДПС разберётся сама|The traffic police can handle it
-Maktab oldida ota-onalar mashinalari|Машины родителей у школы|Parents' cars outside the school
+Maktab oldida ota-onalar mashinalari|машины родителей у школы|parents' cars outside the school
 Maktab tarqaldi: ota-onalar mashinalari yo'lni to'sib qo'ygan, bolalar mashinalar orasidan yuguradi.|Уроки кончились: машины родителей перегородили дорогу, дети бегают между ними.|School is out: parents' cars are blocking the road and children are running between them.
 Maktab oldida qisqa to'xtash joyi va navbatchi (0,02 mlrd)|Место короткой остановки у школы и дежурный (0,02 млрд)|A drop-off bay by the school and someone on duty (0.02 bn)
 Maktab oldida to'xtash joyi chizildi, navbatchi o'qituvchi turadi.|У школы разметили место остановки, дежурит учитель.|A drop-off bay has been marked by the school, with a teacher on duty.
