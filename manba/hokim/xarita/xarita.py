@@ -3,7 +3,7 @@
 # Ishlatish: [XARITA_ESKI=eski.json] python3 xarita.py <tashkent.json> <center.json> <chiqish papkasi>   (to'liq yo'l: HOLAT.md, «Toshkent xaritasini yangilash»)
 # Kirish: OSM (Geofabrik, ODbL) dan olingan JSON. Chiqish: xarita.bin (siqilgan), xarita.json (tekshirish uchun).
 # Birlik: metr, x sharqqa, z janubga; koordinatalar 0,1 m gacha yaxlitlanadi.
-import sys, json, math, collections, struct, zlib
+import sys, os, json, math, collections, struct, zlib
 import numpy as np
 from shapely.geometry import LineString, Polygon, MultiPolygon, Point, box
 from shapely.ops import unary_union, substring
@@ -16,6 +16,12 @@ TILE = 200.0
 R0 = (-2700.0, -2800.0, 2560.0, 2640.0)          # the playable rectangle
 M = 170.0                                        # scenery outside it
 R1 = (R0[0]-M, R0[1]-M, R0[2]+M, R0[3]+M)
+Q0, Q1 = [R0], [R1]                              # the same as lists: a part of the city need not be one rectangle
+if os.environ.get("HUDUD"):                      # HUDUD=chilonzor.json: another part of the city, "keng" in that file is {"qism": [[x0, z0, x1, z1], ...], "tashqi": [...]} (qoshish.py joins it to the map)
+    q = json.load(open(os.environ["HUDUD"], encoding="utf8"))["keng"]; Q0, Q1 = [tuple(map(float, a)) for a in q["qism"]], [tuple(map(float, a)) for a in q["tashqi"]]
+    R0, R1 = [(min(a[0] for a in l), min(a[1] for a in l), max(a[2] for a in l), max(a[3] for a in l)) for l in (Q0, Q1)]
+in0 = lambda x, z, m=0: any(q[0]+m < x < q[2]-m and q[1]+m < z < q[3]-m for q in Q0)
+in1 = lambda x, z, m=0: any(q[0]+m < x < q[2]-m and q[1]+m < z < q[3]-m for q in Q1)
 d = json.load(open(SRC, encoding="utf8")); cen = json.load(open(CEN, encoding="utf8"))
 P = lambda a: np.array(a, float).reshape(-1, 2)/10
 polys = lambda g: [] if g.is_empty else [g] if g.geom_type == "Polygon" else [p for q in getattr(g, "geoms", []) for p in polys(q)]
@@ -28,7 +34,7 @@ E = []
 for e in g["edges"]:
     p = P(e[11])
     if not main[e[0]]: continue
-    if not ((p[:, 0] > R1[0]) & (p[:, 0] < R1[2]) & (p[:, 1] > R1[1]) & (p[:, 1] < R1[3])).any(): continue
+    if not any(((p[:, 0] > q[0]) & (p[:, 0] < q[2]) & (p[:, 1] > q[1]) & (p[:, 1] < q[3])).any() for q in Q1): continue
     E.append(dict(a=e[0], b=e[1], o=e[2], lf=e[3], lb=e[4], w=e[5]/10, v=round(e[6]*3.6), c=e[7], n=e[8], mj=e[9], p=p))
 inc = collections.defaultdict(list)
 def reinc():
@@ -91,7 +97,7 @@ for i, j, x, y in X:
 prof = {}                                         # edge -> (lo, hi, ramp length, height)
 for k, l in sorted(sep.items()):
     e = E[k]; lo = min(s-w for s, w, *_ in l)-5; hi = max(s+w for s, w, *_ in l)+5; up = any(q[2] for q in l)
-    rl, rr = lo+room(k, 0, {k}), e["len"]-hi+room(k, 1, {k}); inside = R0[0]+40 < l[0][4] < R0[2]-40 and R0[1]+40 < l[0][5] < R0[3]-40
+    rl, rr = lo+room(k, 0, {k}), e["len"]-hi+room(k, 1, {k}); inside = in0(l[0][4], l[0][5], 40)
     if rl < 70 or rr < 70 or not inside:
         flat += [(k, q[0], q[3], q[6], q[4], q[5]) for q in l]; continue
     L = min(98, rl-6, rr-6); H = 5.7 if up else -5.5; prof[k] = (lo, hi, L, H); log(" ", "ko'prik" if up else "yer osti", names[e["n"]] if e["n"] >= 0 else "-", "x %.0f z %.0f" % l[0][4:6], "lo %.0f hi %.0f ramp %.0f" % (lo, hi, L))
@@ -132,7 +138,7 @@ log("edges", len(E), "separated", len(prof), "level crossings added", len(extra)
 
 # ---------------------------------------------------------------- 3. road surface on the ground, kerb line, ground pieces
 HK = .3                                           # below this height a ramp still counts as ground level
-B1 = box(*R1); rib = []; low = []; high = []
+B1 = unary_union([box(*q) for q in Q1]); rib = []; low = []; high = []
 for i, e in enumerate(E):
     if e["c"] > 1: continue
     if i in prof:

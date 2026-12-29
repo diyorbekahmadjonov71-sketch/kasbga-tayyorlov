@@ -191,7 +191,7 @@ for b in d["buildings"]:
     if not a.is_valid: a = make_valid(a); a = max(polys(a), key=lambda q: q.area) if polys(a) else None
     if a is None or a.area < 9: continue
     c = a.centroid
-    if not (R1[0]+4 < c.x < R1[2]-4 and R1[1]+4 < c.y < R1[3]-4): continue
+    if not in1(c.x, c.y, 4): continue
     for i in Utr.query(a, predicate="intersects"): a = a.difference(ub_[i])
     if wpb.intersects(a): a = a.difference(wat)
     ps = polys(a)
@@ -276,7 +276,7 @@ flush()
 for r in d["roads"]:                              # pedestrian streets
     if r["t"] == 3:
         l = LineString(P(r["p"]))
-        if l.length > 25 and box(*R0).contains(l): walks.append(dict(e=-1, side=0, g=-2, p=[l.interpolate(s).coords[0] for s in np.arange(0, l.length+.1, 4)], s=[0]))
+        if l.length > 25 and unary_union([box(*q) for q in Q0]).contains(l): walks.append(dict(e=-1, side=0, g=-2, p=[l.interpolate(s).coords[0] for s in np.arange(0, l.length+.1, 4)], s=[0]))
 ends = []                                         # x, z, block, what, index, which end
 for i, w in enumerate(walks):
     g_ = w["g"]
@@ -367,13 +367,13 @@ def route(src, dst):
             if tn > 2.2: continue
             heapq.heappush(q, (c+E[v[0]]["len"]*(1 if sof[v] else 1.5)+(90 if tn > .6 else 0), v, u))
     return None
-rim = [i for i, e in enumerate(E) if busok(i) and any(not (R0[0] < N[n][0] < R0[2] and R0[1] < N[n][1] < R0[3]) for n in (e["a"], e["b"]))]
+rim = [i for i, e in enumerate(E) if busok(i) and any(not in0(*N[n]) for n in (e["a"], e["b"]))]
 rim = [i for i in rim if any(E[i]["n"] == E[j]["n"] for j in rim if j != i) or E[i]["w"] >= 9]
 lines = []; used = collections.Counter(); ctr = (1100, 900)
 for i in sorted(rim, key=lambda i: -E[i]["w"]):
     for dr in dirs(i):
         a = N[E[i]["b"] if dr > 0 else E[i]["a"]]
-        if not (R0[0] < a[0] < R0[2] and R0[1] < a[1] < R0[3]): continue
+        if not in0(*a): continue
         far = {j for j in rim if j != i and d2(pose(E[j], E[j]["len"]/2)[:2], a) > 3300}
         r = route((i, dr), far)
         if not r: continue
@@ -383,7 +383,7 @@ log("bus stops", len(stops), "lines", len(lines), [(len(r), round(sum(E[q[0]]["l
 places = []
 def addplace(kind, name, x, z, lim=170):
     r = near_edge(x, z, lim, lambda e: e["w"] >= 5 and e["len"] > 40)
-    if r and R0[0] < x < R0[2] and R0[1] < z < R0[3]:
+    if r and in0(x, z):
         e = E[r[0]]; px, pz, ux, uz = pose(e, r[1]); places.append((kind, name, x, z, r[0], r[1], 1 if (x-px)*-uz+(z-pz)*ux > 0 else -1))
 for q in cen["pois"]:
     if q["kind"] in ("school", "hospital", "kindergarten"): addplace(q["kind"][0], "", q["position"][0]+C0[0], q["position"][1]+C0[1])

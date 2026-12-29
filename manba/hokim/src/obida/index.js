@@ -7,6 +7,7 @@ import { vestminster, VEST, VEST_YER } from "./vestminster.js";
 import { hampton, HAMPTON, kfc, KFC, BURCHAK } from "./istiqbol.js";
 import { imrs, IMRS, IMRS_YER } from "./imrs.js";
 import { paxtakor, PAXTA } from "./paxtakor.js";
+import { bunyodkor, BUNYO } from "./bunyodkor.js";
 import { mehmonxona, HOTEL, HOVLI, xiyobon, XIY, xiyLampa, YOLAK, FAVR, muzey, MUZEY } from "./maydon.js";
 import { navoiy, NAVOIY } from "./navoiy.js";
 import { teleminora, TELE } from "./teleminora.js";
@@ -26,6 +27,7 @@ const JOYLAR = [
   { key: "kfc", x: KFC.x, z: KFC.z, near: 260, far: 900, hide: KFC.hide, build: kfc },
   { key: "imrs", x: IMRS.x, z: IMRS.z, near: 260, far: 900, hide: IMRS.hide, looks: IMRS.looks, build: imrs, areas: IMRS_YER.lawn.map((p) => [2, p]) },
   { key: "paxtakor", x: PAXTA.x, z: PAXTA.z, near: 420, far: 2600, hide: PAXTA.hide, build: paxtakor, cuts: [PAXTA.cut], areas: [[7, PAXTA.yer]] },
+  { key: "bunyodkor", x: BUNYO.x, z: BUNYO.z, near: 460, far: 3000, hide: BUNYO.hide, build: bunyodkor, keep: BUNYO.keep, walls: BUNYO.walls, areas: [[5, BUNYO.yer]], young: BUNYO.atrof.map((p) => ({ p, step: 9, share: .5, h: [2.8, 6], mix: [.16, .26, .4] })) },
   { key: "hotel", x: HOTEL.x, z: HOTEL.z, near: 460, far: 3000, hide: HOTEL.hide, build: mehmonxona, keep: [HOVLI.keep], walls: HOVLI.bed, trees: HOVLI.tree.map((t, i) => [...t, i * 1.3]) },
   { key: "xiyobon", x: XIY.x, z: XIY.z, near: 300, far: 700, build: xiyobon, prep: xiyLampa, walls: [doira(XIY.x, XIY.z, 16.4, 28), ...XIY.fav], keep: [XIY.atrof], young: { p: XIY.atrof, step: 9.5, share: .62, h: [3, 6.8], mix: [.2, .38, .44], no: [[XIY.x, XIY.z, 33], ...FAVR.map((p) => [(p[0] + p[40]) / 2, (p[1] + p[41]) / 2, 10])], cut: YOLAK } },
   { key: "muzey", tun: 1, x: MUZEY.x, z: MUZEY.z, near: 380, far: 1800, hide: MUZEY.hide, build: muzey, walls: [doira(MUZEY.x, MUZEY.z, 40.2), MUZEY.zina, MUZEY.fav], keep: [doira(MUZEY.x, MUZEY.z, 46), MUZEY.may, [1487, 1214, 1512, 1228, 1505, 1268, 1500, 1283, 1482, 1279, 1498, 1262]], areas: [[7, MUZEY.may]] },
@@ -46,7 +48,7 @@ const JOYLAR = [
   { key: "sirk", x: SIRK.x, z: SIRK.z, near: 360, far: 1500, hide: SIRK.hide, build: sirk, walls: [doira(SIRK.x, SIRK.z, 36.6)] },
 ];
 /** before the city is built: whose outlines are drawn here, where nothing else may stand */
-function prepare(M, hide) { for (const j of JOYLAR) { if (j.when && !j.when(M)) continue; if (j.prep) j.prep(M); hide(...(j.hide || []).flatMap((c) => M.build(...c))); for (const c of j.open || []) for (const i of M.build(...c)) M.B.off[i] = 1; for (const p of j.walls || []) M.extra("walls", p); for (const [k, p] of j.areas || []) M.extra("areas", p, k); for (const p of j.keep || []) M.extra("keep", p); for (const p of j.cuts || []) M.extra("cuts", p); for (const [c, o] of j.looks || []) for (const i of M.build(...c)) for (const k in o) M.B[k][i] = o[k]; M.X.trees.push(...(j.trees || [])); if (j.young) young(M, j.young); } }
+function prepare(M, hide) { for (const j of JOYLAR) { if (j.when && !j.when(M)) continue; if (j.prep) j.prep(M); hide(...(j.hide || []).flatMap((c) => M.build(...c))); for (const c of j.open || []) for (const i of M.build(...c)) M.B.off[i] = 1; for (const p of j.walls || []) M.extra("walls", p); for (const [k, p] of j.areas || []) M.extra("areas", p, k); for (const p of j.keep || []) M.extra("keep", p); for (const p of j.cuts || []) M.extra("cuts", p); for (const [c, o] of j.looks || []) for (const i of M.build(...c)) for (const k in o) M.B[k][i] = o[k]; M.X.trees.push(...(j.trees || [])); for (const y of [j.young || []].flat()) young(M, y); } }
 /** what is seen from the whole city (the television tower): no fog of its own, only paler with the distance */
 function skyMesh(T, g2) { const g = g2.geo(T), c = g.getAttribute("aC"), v = new Float32Array(c.count * 3); for (let i = 0; i < c.count; i++) for (let k = 0; k < 3; k++) v[i * 3 + k] = Math.pow(c.array[i * 4 + k] / 255, 2.2); g.setAttribute("color", new T.BufferAttribute(v, 3)); for (const k of ["uv", "aM", "aC"]) g.deleteAttribute(k); const m = new T.Mesh(g, new T.MeshLambertMaterial({ vertexColors: true, fog: false })); m.renderOrder = -1; return m; }
 /** young trees on the lawns inside the outline p: about one on every step x step metres with the given share, h: heights from, to */

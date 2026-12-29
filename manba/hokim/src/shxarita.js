@@ -48,6 +48,8 @@ export function openMap(b64) {
     }
   }
   B.s[nb] = P.length / 2; B.p = new Float32Array(P);
+  // a steady number for the look of a building (colour, windows, roof), made of the place of its first corner: numbers of buildings change with every update of the map
+  B.key = new Uint32Array(nb); for (let i = 0; i < nb; i++) { const k = B.s[i] * 2; B.key[i] = (Math.imul(Math.round(P[k] * 10), 73856093) ^ Math.imul(Math.round(P[k + 1] * 10), 19349663)) >>> 12; }
 
   // ---- the road graph
   const tug = rd("tugun"), nn = tug(), N = (M.N = []); { let x = 0, z = 0; for (let i = 0; i < nn; i++) { x += tug(); z += tug(); N.push({ i, x: x / 10, z: z / 10, c: tug(), e: [] }); } }
@@ -82,6 +84,13 @@ export function openMap(b64) {
   M.onRoad = (x, z, m = 0) => {
     const l = cell.get(Math.floor((x - M.R1[0]) / G) + Math.floor((z - M.R1[1]) / G) * gx); if (!l) return null;
     for (let q = 0; q < l.length; q += 2) { const e = E[l[q]], k = l[q + 1], p = e.p, n = k * 2, ax = p[n - 2], az = p[n - 1], vx = p[n] - ax, vz = p[n + 1] - az, L = vx * vx + vz * vz || 1; let t = ((x - ax) * vx + (z - az) * vz) / L; t = t < 0 ? 0 : t > 1 ? 1 : t; if (Math.hypot(ax + vx * t - x, az + vz * t - z) < e.w / 2 + m && (!e.prof || M.height(e, e.c[k - 1] + t * Math.sqrt(L)) < 4)) return e; }
+    return null;
+  };
+
+  /** does a bridge (or its ramp) pass over x, z or within m metres of it? Nothing tall may stand there */
+  M.deck = (x, z, m = 0) => {
+    const l = cell.get(Math.floor((x - M.R1[0]) / G) + Math.floor((z - M.R1[1]) / G) * gx); if (!l) return null;
+    for (let q = 0; q < l.length; q += 2) { const e = E[l[q]]; if (!e.prof || e.prof.H < 0) continue; const k = l[q + 1], p = e.p, n = k * 2, ax = p[n - 2], az = p[n - 1], vx = p[n] - ax, vz = p[n + 1] - az, L = vx * vx + vz * vz || 1; let t = ((x - ax) * vx + (z - az) * vz) / L; t = t < 0 ? 0 : t > 1 ? 1 : t; if (Math.hypot(ax + vx * t - x, az + vz * t - z) < e.w / 2 + m && M.height(e, e.c[k - 1] + t * Math.sqrt(L)) > .3) return e; }
     return null;
   };
 

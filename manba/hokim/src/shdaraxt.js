@@ -27,7 +27,7 @@ export function plant(M, t, G, lanes, areas, busy) {
     const s0 = e.ca + (e.za ? 12 : 7), s1 = e.len - e.cb - (e.zb ? 12 : 7), kind = h2(e.name + 5, 3) < .62 ? 0 : 1, gap = 7.6 + 2.2 * h2(e.name, 9);
     for (const sd of [-1, 1]) for (let s = s0 + h2(e.i, sd + 5) * 4, k = 0; s < s1; s += gap, k++) {
       if (h2(e.i * 31 + k, sd + 11) < .1) continue; M.at(e, s, o); const u = (e.w / 2 + 1.15) * sd, x = o.x - o.dz * u, z = o.z + o.dx * u; if (x < ox || x >= ox + T || z < oz || z >= oz + T || x < R1[0] + 3 || z < R1[1] + 3 || x > R1[2] - 3 || z > R1[3] - 3) continue;
-      if (e.prof && Math.abs(M.height(e, s)) > .01) continue; if (M.onRoad(x, z, .75) || lane(x, z, .9) || busy(x, z) || M.wallD(x, z, 3.2) < 3.2) continue; const r = h2(k, e.i + sd); out.push(x, z, (9 + 5 * r) * (e.cls ? .82 : 1), h2(e.i, k + sd * 7) < .06 ? 2 : kind, r * 6.28);
+      if (e.prof && Math.abs(M.height(e, s)) > .01) continue; if (M.onRoad(x, z, .75) || M.deck(x, z, 3.4) || lane(x, z, .9) || busy(x, z) || M.wallD(x, z, 3.2) < 3.2) continue; const r = h2(k, e.i + sd); out.push(x, z, (9 + 5 * r) * (e.cls ? .82 : 1), h2(e.i, k + sd * 7) < .06 ? 2 : kind, r * 6.28);
     }
   }
   // parks, yards, islands in the road
@@ -37,8 +37,8 @@ export function plant(M, t, G, lanes, areas, busy) {
     const lx = x - ox, lz = z - oz; let k = -1; for (const g of G.g) if (pip(g.p[0], lx, lz) && !g.p.some((r, q) => q && pip(r, lx, lz))) { k = g.kind; break; } if (k < 0) continue;
     let ar = -1; for (const q of areas) if (pip(q.p[0], lx, lz)) { ar = q.kind; if (ar > 1) break; } if (ar === 2 || ar === 5 || ar === 6 || ar === 7) continue;
     const p = ar === 1 ? .62 : ar === 0 ? .36 : ar === 3 ? .4 : ar === 4 ? .1 : k === 4 ? .85 : k === 2 ? .21 : .17; if (a > p) continue;
-    if (k === 4) { if (M.onRoad(x, z, .7) || busy(x, z) || lane(x, z, .3)) continue; if (h2(gi, gj + 3) < .3 && !M.onRoad(x, z, 1.5)) out.push(x, z, 6 + 3 * a, h2(gj, gi) < .5 ? 3 : 0, a * 6.28); else bush.push(x, z, .8 + .5 * a, a * 6.28); continue; }
-    if (M.onRoad(x, z, 6.2) || lane(x, z, 1.3) || busy(x, z)) continue; const w = M.wallD(x, z, 3.4); if (w < (k === 2 ? 1.1 : 3)) continue;
+    if (k === 4) { if (M.onRoad(x, z, .7) || M.deck(x, z, 3) || busy(x, z) || lane(x, z, .3)) continue; if (h2(gi, gj + 3) < .3 && !M.onRoad(x, z, 1.5)) out.push(x, z, 6 + 3 * a, h2(gj, gi) < .5 ? 3 : 0, a * 6.28); else bush.push(x, z, .8 + .5 * a, a * 6.28); continue; }
+    if (M.onRoad(x, z, 6.2) || M.deck(x, z, 4.5) || lane(x, z, 1.3) || busy(x, z)) continue; const w = M.wallD(x, z, 3.4); if (w < (k === 2 ? 1.1 : 3)) continue;
     const r = h2(gi + 5, gj + 11), kind = ar === 0 || ar === 1 ? (r < .45 ? 0 : r < .72 ? 1 : r < .84 ? 2 : 3) : k === 2 ? (r < .7 ? 1 : 0) : r < .5 ? 0 : r < .84 ? 1 : r < .92 ? 2 : 3, sz = k === 2 ? 5.5 + 3.5 * h2(gi, gj + 77) : kind === 2 ? 15 + 7 * h2(gi, 5) : kind === 3 ? 7 + 6 * h2(gj, 5) : 8.5 + 6 * h2(gi, gj + 77); out.push(x, z, sz, kind, r * 6.28);
   }
   for (const q of M.X.trees) if (q[0] >= ox && q[0] < ox + T && q[1] >= oz && q[1] < oz + T) out.push(...q);
