@@ -12,7 +12,10 @@ export function openMap(b64) {
   const S = {}; let o = 4 + n; for (const [k, l] of hd.bolim) { S[k] = o; o += l; }
   const rd = (k) => { let p = S[k]; const f = () => { let r = 0, m = 1, b; do { b = raw[p++]; r += (b & 127) * m; m *= 128; } while (b & 128); return r % 2 ? -(r + 1) / 2 : r / 2; }; f.pos = () => p; f.seek = (q) => (p = q); return f; };
   const T = hd.plitka, NX = hd.nx, NZ = hd.nz, NT = NX * NZ;
-  const M = { T, NX, NZ, NT, tx0: hd.tx0, tz0: hd.tz0, R0: hd.chegara, R1: hd.tashqi, names: hd.nomlar, credit: hd.manba };
+  const M = { T, NX, NZ, NT, tx0: hd.tx0, tz0: hd.tz0, R0: hd.chegara, R1: hd.tashqi, rects: hd.qism || [hd.chegara], names: hd.nomlar, credit: hd.manba };
+  const inAny = (x, z, m) => M.rects.some((r) => x > r[0] - m && x < r[2] + m && z > r[1] - m && z < r[3] + m);
+  /** is x, z in the part of the city where one can drive, at least m metres from its edge (m < 0: or up to so far outside it) */
+  M.inMap = (x, z, m = 0) => (m <= 0 ? inAny(x, z, -m) : inAny(x - m, z, 0) && inAny(x + m, z, 0) && inAny(x, z - m, 0) && inAny(x, z + m, 0));
   M.tileAt = (x, z) => { const i = Math.floor(x / T) - M.tx0, j = Math.floor(z / T) - M.tz0; return i < 0 || j < 0 || i >= NX || j >= NZ ? -1 : j * NX + i; };
   M.tileX = (t) => (t % NX + M.tx0) * T; M.tileZ = (t) => (Math.floor(t / NX) + M.tz0) * T;
 
@@ -64,7 +67,7 @@ export function openMap(b64) {
   // the first 30 cm of a ramp stay flat: there the ordinary ground still lies around it
   M.height = (e, s) => { const q = e.prof; if (!q) return 0; const a = Math.abs(q.H), h = a * (s < q.lo ? smooth((s - q.lo + q.L) / q.L) : s > q.hi ? smooth((q.hi + q.L - s) / q.L) : 1); return h <= .3 ? 0 : Math.sign(q.H) * (h - .3) / (a - .3) * a; };
   /** lanes of the old quarters that touch a house on the map: nobody drives there (found when first asked) */
-  M.shut = (e) => { if (e.shut === undefined) { e.shut = false; if (e.cls === 2) { const o = {}; for (let s = .5; s < e.len && !e.shut; s += 1) { at(e, s, o); for (const u of [-1.6, 0, 1.6]) if (M.inB(o.x - o.dz * u, o.z + o.dx * u) >= 0) { e.shut = true; break; } } } } return e.shut; };
+  M.shut = (e) => { if (e.shut === undefined) { e.shut = false; if (e.cls === 2) { const o = {}; for (let s = .5; s < e.len && !e.shut; s += 1) { at(e, s, o); for (const u of [-2.3, -1.2, 0, 1.2, 2.3]) if (M.inB(o.x - o.dz * u, o.z + o.dx * u) >= 0) { e.shut = true; break; } } } } return e.shut; };
   // grid of road pieces for "which road is here"
   const G = 25, gx = Math.ceil((M.R1[2] - M.R1[0]) / G) + 1, gz = Math.ceil((M.R1[3] - M.R1[1]) / G) + 1, cell = new Map(), gk = (x, z) => Math.floor((x - M.R1[0]) / G) + Math.floor((z - M.R1[1]) / G) * gx;
   for (const e of E) for (let k = 1; k < e.c.length; k++) { const p = e.p, i = k * 2, h = e.w / 2 + 6, x0 = Math.min(p[i], p[i - 2]) - h, x1 = Math.max(p[i], p[i - 2]) + h, z0 = Math.min(p[i + 1], p[i - 1]) - h, z1 = Math.max(p[i + 1], p[i - 1]) + h; for (let z = Math.floor((z0 - M.R1[1]) / G); z <= Math.floor((z1 - M.R1[1]) / G); z++) for (let x = Math.floor((x0 - M.R1[0]) / G); x <= Math.floor((x1 - M.R1[0]) / G); x++) { const q = x + z * gx; if (!cell.has(q)) cell.set(q, []); cell.get(q).push(e.i, k); } }

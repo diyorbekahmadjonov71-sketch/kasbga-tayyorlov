@@ -291,8 +291,8 @@ export async function start(host, opts = {}){
     if(i >= 0 && i + 1 < P.length){ const w = l.find(v => lkey(v.e, v.d) === P[i + 1]); if(w) return w; }
     let best = null, bd = 1e9; for(const v of l){ const p = v.e.p, n = p.length, x = v.d > 0 ? p[n - 2] : p[0], z = v.d > 0 ? p[n - 1] : p[1], dd = Math.hypot(x - c.x, z - c.z); if(dd < bd){ bd = dd; best = v; } } return best; }; }
   function fleeWant(q, l){ // the runaway keeps to big roads that go on, mostly straight, and turns back into town near the edge of the map
-    const [x0, z0, x1, z1] = M.R0, m = 260, g = l.map(w => { const e = w.e, n = w.d > 0 ? N(e.b) : N(e.a);
-      let v = (w.turn === "s" ? 3 : w.turn === "u" ? .03 : 1.2) * (e.cls ? .3 : 1) * ((w.d > 0 ? e.lf : e.lb) >= 2 ? 1.6 : .2); /* two lanes or more: room to overtake */ if(!net.nexts(e, w.d).length) v = 0; if(n.x < x0 + m || n.z < z0 + m || n.x > x1 - m || n.z > z1 - m) v *= .04; return v; });
+    const g = l.map(w => { const e = w.e, n = w.d > 0 ? N(e.b) : N(e.a);
+      let v = (w.turn === "s" ? 3 : w.turn === "u" ? .03 : 1.2) * (e.cls ? .3 : 1) * ((w.d > 0 ? e.lf : e.lb) >= 2 ? 1.6 : .2); /* two lanes or more: room to overtake */ if(!net.nexts(e, w.d).length) v = 0; if(!M.inMap(n.x, n.z, 260)) v *= .04; return v; });
     let t = g.reduce((a, b) => a + b, 0); if(t <= 0) return null; let r = R() * t; for(let i = 0; i < l.length; i++) if((r -= g[i]) <= 0) return l[i]; return l[0];
   }
   function copCar(){ const q = traffic.add("gentra", { kind: "chase", cop: true, keep: true, col: "#f4f6f8", pace: 1, L: 4.92, W: 1.86, wb: 2.77 }); extras.push(() => traffic.remove(q)); return q; } // the size of the patrol car it is drawn as
@@ -473,7 +473,7 @@ export async function start(host, opts = {}){
 
   // ---------- directing a crossing ----------
   // junctions with lights where two roads really cross
-  const CROSS = M.C.filter(c => c.lit && c.two && c.app.length >= 3 && c.r > 6 && c.r < 34 && c.app.every(a => a.e.len > 30) && c.app.filter(a => a.g === 0).length && c.app.filter(a => a.g === 1).length && c.cx > M.R0[0] + 150 && c.cx < M.R0[2] - 150 && c.cz > M.R0[1] + 150 && c.cz < M.R0[3] - 150);
+  const CROSS = M.C.filter(c => c.lit && c.two && c.app.length >= 3 && c.r > 6 && c.r < 34 && c.app.every(a => a.e.len > 30) && c.app.filter(a => a.g === 0).length && c.app.filter(a => a.g === 1).length && M.inMap(c.cx, c.cz, 150));
   function beginLights(){
     const c = CROSS.map(j => [Math.abs(Math.hypot(j.cx - car.x, j.cz - car.z) - 380) + (j.app.length > 3 ? 0 : 160) + (j.r > 24 ? 90 : 0) + (j.app.every(a => !a.e.cls) ? 0 : 120), j]).sort((a, b) => a[0] - b[0])[0][1]; D.nd = c; c.dead = true; D.phase = "go"; D.scene = doLights;
     // stop at the kerb just before the crossing, on the side the player comes from

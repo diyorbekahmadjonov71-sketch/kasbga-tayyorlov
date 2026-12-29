@@ -9,15 +9,17 @@ const h2 = (a, b) => { let t = Math.imul(a | 0, 374761393) + Math.imul(b | 0, 66
 
 // ---------------------------------------------------------------- lights at junctions
 const YEL = 3, RED = 2, BLINK = 3;
+const LINK = 13; // metres: shorter roads between two junctions hold one car
 export function createSignals(M) {
   const o = {}, app = [];                         // every way into a junction with lights
   for (const c of M.C) {
     if (!c.lit) continue; c.app = []; let ref = null, best = -1;
-    for (const [i, end] of c.x) { const e = M.E[i]; if (!end && e.one) continue; const s = end ? e.len - e.cb : e.ca; M.at(e, s, o); const k = end ? 1 : -1, a = { c, e, end, dir: k, dx: o.dx * k, dz: o.dz * k, s: end ? e.len - e.cb - (e.zb ? 7.2 : 1.2) : e.ca + (e.za ? 7.2 : 1.2), lanes: end ? e.lf : e.lb, g: 0 }; c.app.push(a); app.push(a); const w = e.w + (e.cls ? 0 : 6); if (w > best) { best = w; ref = a; } }
-    let two = false; for (const a of c.app) { const d = Math.abs(a.dx * ref.dx + a.dz * ref.dz); a.g = d > .707 ? 0 : 1; if (a.g) two = true; } c.two = two; const g0 = 26 + Math.floor(h2(c.i, 3) * 12), g1 = two ? 18 + Math.floor(h2(c.i, 7) * 10) : 14; c.green = [g0, g1]; c.cycle = g0 + g1 + 2 * (YEL + RED); c.off = Math.floor(h2(c.i, 11) * c.cycle);
+    const links = c.x.filter(([i, end]) => { const e = M.E[i]; return (end || !e.one) && e.len - e.ca - e.cb >= LINK; }); /* a link between two parts of one big junction has no lights of its own: whoever is on it clears the junction */
+    for (const [i, end] of links.length ? links : c.x) { const e = M.E[i]; if (!end && e.one) continue; const s = end ? e.len - e.cb : e.ca; M.at(e, s, o); const k = end ? 1 : -1, a = { c, e, end, dir: k, dx: o.dx * k, dz: o.dz * k, s: end ? e.len - e.cb - (e.zb ? 7.2 : 1.2) : e.ca + (e.za ? 7.2 : 1.2), lanes: end ? e.lf : e.lb, g: 0 }; c.app.push(a); app.push(a); const w = e.w + (e.cls ? 0 : 6); if (w > best) { best = w; ref = a; } }
+    let two = false; for (const a of c.app) { const d = Math.abs(a.dx * ref.dx + a.dz * ref.dz); a.g = d > .707 ? 0 : 1; if (a.g) two = true; } c.two = two; const g0 = 26 + Math.floor(h2(c.i, 3) * 12), g1 = two ? 18 + Math.floor(h2(c.i, 7) * 10) : 14; c.green = [g0, g1]; c.red = RED + Math.min(4, Math.max(0, Math.round((c.r - 18) / 8))); /* a big junction needs longer to clear */ c.cycle = g0 + g1 + 2 * (YEL + c.red); c.off = Math.floor(h2(c.i, 11) * c.cycle);
   }
   /** colour for group g of junction c at time t: {c: "g"|"b"|"y"|"r", left: seconds} */
-  const state = (c, g, t) => { if (c.dead) return { c: "x", left: 0 }; let u = (t + c.off) % c.cycle; const a = c.green[0], b = a + YEL + RED, d = b + c.green[1]; if (g === 0) return u < a - BLINK ? { c: "g", left: a - u } : u < a ? { c: "b", left: a - u } : u < a + YEL ? { c: "y", left: a + YEL - u } : { c: "r", left: c.cycle - u }; return u < b ? { c: "r", left: b - u } : u < d - BLINK ? { c: "g", left: d - u } : u < d ? { c: "b", left: d - u } : u < d + YEL ? { c: "y", left: d + YEL - u } : { c: "r", left: c.cycle - u + b }; };
+  const state = (c, g, t) => { if (c.dead) return { c: "x", left: 0 }; let u = (t + c.off) % c.cycle; const a = c.green[0], b = a + YEL + c.red, d = b + c.green[1]; if (g === 0) return u < a - BLINK ? { c: "g", left: a - u } : u < a ? { c: "b", left: a - u } : u < a + YEL ? { c: "y", left: a + YEL - u } : { c: "r", left: c.cycle - u }; return u < b ? { c: "r", left: b - u } : u < d - BLINK ? { c: "g", left: d - u } : u < d ? { c: "b", left: d - u } : u < d + YEL ? { c: "y", left: d + YEL - u } : { c: "r", left: c.cycle - u + b }; };
   /** crossing between junctions: cars go 34 s, people 12 s */
   const mid = (m, t) => { const u = (t + m.e * 7) % 52; return u < 31 ? { c: "g", left: 34 - u } : u < 34 ? { c: "b", left: 34 - u } : u < 37 ? { c: "y", left: 37 - u } : { c: "r", left: 52 - u }; };
   return { app, state, mid, walk: (z, t) => { // may people cross at zebra z?

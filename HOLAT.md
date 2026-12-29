@@ -248,6 +248,21 @@ Kodda ko'cha yoki bino raqami (`M.E[853]`, `B.h[17908]` kabi) yozilmaydi: xarita
 
 `xarita2.py` ga bitta qoida qo'shildi: chorrahaga 24 m dan yaqin piyoda o'tish joyi chorrahaning o'z o'tish joyi hisoblanadi. Busiz yangi ma'lumotda Amir Temur xiyoboni yonida (1500, 1312) ikki o'tish joyi orasida 18 m qolib, mashinalar o'rtada qamalib qolardi (`harakat2.mjs` da «turib» 131, endi 0). O'yindagi «Qoidalar» oynasida xarita sanasi yozilgan (`taksidata.js`, `ypxdata.js`).
 
+## Butun shahar bo'ylab harakat (taksi va YPX, 2026-12-29)
+
+`harakat2.mjs 40` oltita joyni tekshiradi va hammasi 0 edi, lekin `JOY=60` (butun shahar bo'ylab tasodifiy 60 joy) yashirin xatolarni ko'rsatdi: uyning burchagidan o'tgan mashina va odamlar, bir-birini kutib qotib qolgan mashinalar, qatorlar soni o'zgargan joyda bir metr ichida yoniga sakrash (va shu yerda hammaning 11 km/soatgacha sekinlashishi). Tuzatildi (`shharakat.js`, `shpiyoda.js`, `shjihoz.js`, `shxarita.js`):
+
+- Mashina uy burchagini kesib o'tmaydi: `net.wall(egri, yukMi)` mashina orqa g'ildiragi bilan qanday o'tishini oldindan hisoblaydi, bunday burilish tanlanmaydi; yo'l tugasa mashina oldinroq to'xtaydi.
+- Odam devordan 0,32 m uzoqda yuradi (`shy`), uydan o'tadigan yo'lak va uyda tugaydigan o'tish joyi ishlatilmaydi.
+- Qatorlar soni o'zgargan joy (uch qatordan to'rt qatorga va hokazo): burma o'rniga mashina turgan joyidan to'g'ri ketadi va yangi qatoriga asta-sekin o'tadi (`curve()` dagi `jog`, `pre`); eng yaqin qator tanlanadi (`into`).
+- Ikki parallel ko'chaning qatorlari ustma-ust tushgan joyda ichki qatorlar bo'sh turadi (`e.k0`, endi 1 dan ko'p bo'lishi mumkin).
+- Kichik aylanma va qisqa bo'laklar (13 m dan qisqa): undagi mashina birinchi o'tadi, joy bo'lmasa hech kim kirmaydi, unga svetofor qo'yilmaydi. Navbat: kim to'xtash chizig'ida birinchi bo'lib turgan bo'lsa (`head`).
+- Ikki mashina bir-birini to'sib qolsa, keyingisi bir oz orqaga yuradi (`c.bk`), joy bo'lmasa oldingisi sekin o'tib ketadi (`c.past`).
+- Yoniga siljish faqat bo'sh joyga (`aside`); yo'llar ajraladigan yerda turgan mashina yoniga kirilmaydi.
+- Katta chorrahada svetoforning umumiy qizili uzunroq (`c.red`).
+
+Natija (4 xil `JOYSEED`, 240 joy, 24 soatlik harakat): uyda 0 (avval 60 joyda 7 mashina va 302 odam), qizilda 0, tegish jami 30 soniya, qotib qolish yo'q (uzoq kutish faqat svetofor navbatida). `M.inMap(x, z, m)`: nuqta o'ynaladigan hududdami; hudud bir nechta to'rtburchakdan iborat bo'lishi mumkin (`M.rects`). Harakatga tegilsa, `JOY=60 node test/yp/harakat2.mjs 6` ham ishga tushiriladi (`silkinish` ham kichik bo'lishi kerak).
+
 ## Pauza (hamma o'yinlar, 2026-12-26)
 
 Foydalanuvchi so'rovi: hamma o'yinda o'yinni to'xtatib turish. Umumiy modul `src/pauza.js`: yuqoridagi «Pauza» tugmasi yoki P tugmasi to'xtatadi, P, Esc, Enter yoki «Davom ettirish» davom ettiradi. Har o'yinning o'z nusxasi (`createPause`) o'yin boshlanganda yasaladi va `exit()` da `stop()` bilan olib tashlanadi.
@@ -368,6 +383,7 @@ Foydalanuvchi so'rovi (2026-yil 22-dekabr): grafika va haydash GTA 6 ga imkon qa
 **Yig'ish va sinash.** `cd manba/hokim && npm install && node build-ypx.mjs` (faqat o'yin: `--faqat`, siqilmagan: `--ochiq`). `test/pages/yp.html` ni `dist/` ga ko'chirib, o'sha yerda `python3 -m http.server 8777`. Test rejimida `window.YPG`: `sim(soniya)`, `jump(kun, tartib)`, `shotNow()`, `mute`. Sinovlar:
 - `test/yp/hafta.py [good|bad|bribe] [uz|ru|en] [papka] [phone]`: bot butun haftani o'ynaydi (6–8 daqiqa).
 - `test/yp/tugma.py [papka]`: haqiqiy klaviatura va telefon tugmalari. `test/yp/qadam.py`: bitta sahna. `test/yp/uy.py <kun>`: uy.
+- `JOY=60 node test/yp/harakat2.mjs 6`: butun shahar bo'ylab 60 ta tasodifiy joy (`JOYSEED=77` boshqa joylar).
 - `node test/yp/harakat2.mjs 40`: harakat (brauzersiz); `tegish`, `binoda`, `qizilda`, `avtobus_chiqdi`, `piyoda_binoda` 0 bo'lishi kerak (`SEED=777` boshqa tasodif). `fizika.mjs`, `navigator.mjs`.
 - `test/yp/shahar.py papka "v1:x,y,z,h,qiyalik,soat"`: shaharning istalgan joyidan rasm (`npx esbuild src/shtest.js --bundle --format=iife --target=es2020 --outfile=dist/shtest.js` va `test/pages/shahar.html`).
 
