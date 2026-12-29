@@ -39,7 +39,7 @@ export const LOCS = {
 
 export async function createWorld(canvas, opts = {}){
   const models = await loadModels();
-  const hooks = []; let view = null;
+  const hooks = [], tr = opts.T || (s => s); let view = null; // tr: the name of a place in the chosen language (the signs on the buildings stay Uzbek)
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: !!opts.keep });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.lowPower ? 1.25 : 1.75));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -1039,7 +1039,7 @@ export async function createWorld(canvas, opts = {}){
     const L0 = LOCS[key] || LOCS.tuman; const L = { ...L0, d: L0.d * dMul }; const { t, pos } = camFor(L);
     fly = { t0: performance.now(), dur: dur * 1000, fromT: controls.target.clone(), fromP: camera.position.clone(), toT: t, toP: pos };
     tagPos = key === "tuman" ? null : new THREE.Vector3(L.p[0], L.p[1] + 1.4, L.p[2]);
-    tag.textContent = labelText || L.name; tag.hidden = !tagPos;
+    tag.textContent = labelText || tr(L.name); tag.hidden = !tagPos;
   }
   { const { t, pos } = camFor(LOCS.tuman); controls.target.copy(t); camera.position.copy(pos); }
 
@@ -1102,7 +1102,7 @@ export async function createWorld(canvas, opts = {}){
     stageAt = { key, center, dir, side }; layout();
     if(close){
       stageAt.close = true; stageAt.n = 0; frameStage(1300);
-      tag.textContent = L.name; tagPos = new THREE.Vector3(base.x, (L.p[1] || 0) + 1.0, base.z); tag.hidden = false;
+      tag.textContent = tr(L.name); tagPos = new THREE.Vector3(base.x, (L.p[1] || 0) + 1.0, base.z); tag.hidden = false;
     }
   }
   // everybody who speaks is in the picture; the fewer they are, the nearer the camera comes

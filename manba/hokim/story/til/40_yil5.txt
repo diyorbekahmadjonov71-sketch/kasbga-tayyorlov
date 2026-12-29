@@ -1,0 +1,363 @@
+# v_qaytgan_qiz
+Koreyadan qaytib
+Вернулась из Кореи
+Back from Korea
+
+Nilufar, 29 yosh. Janubiy Koreyada 4 yil ishlab qaytgan.
+Нилуфар, 29 лет. Вернулась из Южной Кореи после 4 лет работы.
+Nilufar, 29. She is back after 4 years of work in South Korea.
+
+Koreyada oziq-ovqat zavodida ishladim, pul yig'dim. Tumanda quritilgan meva sexi ochmoqchiman, 15 ayolga ish. Yer va gaz ulanishi muammo.
+В Корее работала на пищевом заводе, накопила денег. Хочу открыть в районе цех сухофруктов, работа для 15 женщин. Проблема с землёй и подключением газа.
+In Korea I worked at a food factory and saved up. I want to open a dried fruit workshop here, with jobs for 15 women. The problem is land and a gas connection.
+
+Sanoat zonasidan auksion orqali kichik maydon va ulanish uchun «bir darcha» tartibi
+Небольшой участок в промзоне через аукцион и «единое окно» для подключения
+A small plot in the industrial zone by auction, and a one-stop service for the connections
+
+Sex olti oyda ishga tushdi. Nilufar mahsulotni Koreyaga eksport qilish uchun hamkor topdi.
+Цех заработал через полгода. Нилуфар нашла партнёра для экспорта в Корею.
+The workshop opened within six months. Nilufar found a partner to export to Korea.
+
+Yerni to'g'ridan-to'g'ri ajratib beraman, ish o'rni muhim
+Выделю землю напрямую, рабочие места важнее
+Allocate the land directly: jobs matter
+
+Prokuratura bunday ajratishni bekor qildi. Nilufar vaqt yo'qotdi.
+Прокуратура отменила такое выделение. Нилуфар потеряла время.
+The prosecutor cancelled the allocation. Nilufar lost time.
+
+Kutib turing, sanoat zonasi to'lgan
+Подождите, промзона заполнена
+Please wait, the industrial zone is full
+
+Nilufar qo'shni tumanga ketdi.
+Нилуфар уехала в соседний район.
+Nilufar went to the neighbouring district.
+
+# v_keksa_internet
+Hamma narsa telefonda
+Всё в телефоне
+Everything is on the phone
+
+Abdurahmon ota, 76 yosh.
+Абдурахмон-ата, 76 лет.
+Abdurahmon ota, 76.
+
+Hamma narsa endi telefonda: navbat, to'lov, ariza. Men tugmachani ham ko'rmayman. Nevaralar shaharda.
+Теперь всё в телефоне: очередь, оплата, заявления. А я и кнопок-то не вижу. Внуки в городе.
+Now everything is on the phone: queues, payments, applications. I can't even see the buttons. My grandchildren are in the city.
+
+Har bir mahallada yoshlar yetakchisi orqali haftalik «raqamli yordam soati» va oflayn ariza punkti
+Еженедельный «час цифровой помощи» с лидером молодёжи в каждой махалле и пункт для бумажных заявлений
+A weekly “digital help hour” with the youth leader in every mahalla, plus a desk for paper applications
+
+Yoshlar ko'ngilli bo'lib chiqdi. Keksalar raqamli xizmatdan foydalanishni o'rgandi.
+Молодёжь вызвалась помогать. Пожилые научились пользоваться цифровыми услугами.
+Young people volunteered. The elderly learned to use digital services.
+
+Davlat xizmatlari markaziga boring
+Идите в центр государственных услуг
+Go to the public service centre
+
+Markaz 12 km narida.
+До центра 12 км.
+The centre is 12 km away.
+
+Nevaralaringiz o'rgatsin
+Пусть внуки научат
+Let your grandchildren teach you
+
+Nevaralar shaharda-ku, bolam.
+Так внуки же в городе, {ayol:дочка|сынок}.
+But my grandchildren are in the city, my {ayol:daughter|son}.
+
+# m_migrantlar
+Qaytganlar
+Вернувшиеся
+The returnees
+
+Yanvar. Migratsiya oqimi o'zgarmoqda: Rossiyaga ketayotganlar kamaydi, 1 100 nafar tumanlik qaytib keldi.
+Январь. Поток миграции меняется: в Россию едут реже, домой вернулись 1 100 жителей района.
+January. Migration is changing: fewer people go to Russia, and 1,100 people from the district have come home.
+
+Respublika bo'yicha pul o'tkazmalari hali ham katta, lekin geografiyasi Yevropa va Sharqiy Osiyo tomon siljimoqda.
+По республике денежных переводов всё ещё много, но их география смещается в Европу и Восточную Азию.
+Across the country remittances are still large, but they are shifting towards Europe and East Asia.
+
+Qaytganlarning ko'pi 20–35 yoshli erkaklar. Choralar ko'rilmasa, tumanda ishsizlik yana o'sadi.
+Большинство вернувшихся — мужчины 20–35 лет. Если не принять мер, безработица в районе снова вырастет.
+Most of the returnees are men aged 20 to 35. Unless we act, unemployment in the district will rise again.
+
+Tashkiliy migratsiya markazi: til kurslari, malaka sertifikati, rasmiy ish beruvchilar bilan shartnoma (3 mlrd)
+Центр организованной миграции: языковые курсы, сертификаты, договоры с официальными работодателями (3 млрд)
+An organised migration centre: language courses, certificates, contracts with official employers (3 bn)
+
+Birinchi yilda 340 kishi Koreya va Yevropaga rasmiy ish bilan ketdi, o'rtacha maosh avvalgidan ikki barobar.
+За первый год 340 человек уехали на официальную работу в Корею и Европу, средняя зарплата вдвое выше прежней.
+In the first year 340 people went to official jobs in Korea and Europe, with average pay twice what it was before.
+
+Sanoat zonasini kengaytirish: auksion orqali investorlarga yer, infratuzilma (6 mlrd)
+Расширение промзоны: земля инвесторам через аукцион, инфраструктура (6 млрд)
+Expand the industrial zone: land for investors by auction, infrastructure (6 bn)
+
+Ikki yilda 700 ish o'rni. Odamlar uyda, oilasi yonida ishlaydi.
+За два года 700 рабочих мест. Люди работают дома, рядом с семьёй.
+700 jobs in two years. People work at home, close to their families.
+
+Ikkovini ham kichik hajmda (4,5 mlrd)
+И то и другое, но в меньшем объёме (4,5 млрд)
+Both, on a smaller scale (4.5 bn)
+
+Muvozanatli yo'l: tez natija kamroq, lekin xavf ham taqsimlangan.
+Сбалансированный путь: быстрый результат меньше, зато и риск распределён.
+A balanced way: quick results are smaller, but the risk is shared.
+
+# v_fermer_tomchi
+Tomchilatib sug'orish
+Капельное орошение
+Drip irrigation
+
+Qodir aka, endi kooperativ raisi.
+Кодир-ака, теперь председатель кооператива.
+Qodir aka, now the head of the cooperative.
+
+Suv yildan-yilga kamaymoqda. Tomchilatib sug'orishga o'tmoqchimiz, davlat subsidiyasi bor, lekin hujjat yig'ishning o'zi uch oy.
+Воды с каждым годом меньше. Хотим перейти на капельный полив, есть государственная субсидия, но одни документы собирать три месяца.
+There's less water every year. We want to switch to drip irrigation. There is a state subsidy, but the paperwork alone takes three months.
+
+Qishloq xo'jaligi bo'limida kooperativlar uchun alohida maslahatchi va hujjatlarni bir joyda qabul qilish
+Отдельный консультант для кооперативов в отделе сельского хозяйства и приём документов в одном месте
+A dedicated adviser for cooperatives in the agriculture department, and one place to hand in papers
+
+Hujjat muddati 3 oydan 3 haftaga tushdi. 400 gektar tomchilatishga o'tdi.
+Срок оформления сократился с 3 месяцев до 3 недель. На капельный полив перешли 400 гектаров.
+The paperwork went from 3 months to 3 weeks. 400 hectares switched to drip irrigation.
+
+Subsidiyani tezlashtirish uchun tanish orqali gaplashaman
+Поговорю со знакомым, чтобы ускорить субсидию
+Talk to someone I know to speed up the subsidy
+
+Bitta kooperativ uchun tezlashdi, qolganlari navbatda qoldi.
+Для одного кооператива ускорилось, остальные так и стоят в очереди.
+It was faster for one cooperative. The others are still waiting.
+
+Bu vazirlik dasturi, bizning ishimiz emas
+Это программа министерства, не наше дело
+It's the ministry's programme, not our business
+
+Qodir aka: «Hokimlik ko'prik bo'lishi kerak edi».
+Кодир-ака: «Хокимият должен был стать мостом».
+Qodir aka: “The district office was supposed to be the bridge.”
+
+# m_qurgoqchilik
+Qurg'oqchilik
+Засуха
+Drought
+
+Iyun. Kanalga suv kvotasi 30% qisqartirildi.
+Июнь. Квоту воды в канале урезали на 30%.
+June. The canal's water quota has been cut by 30%.
+
+Fermerlar: «Hosil ketadi». Shahar: «Bog'lar va tomorqalar quriyapti». Ichimlik suvi tarmog'i ham yuklamada.
+Фермеры: «Урожай пропадёт». Город: «Сохнут сады и огороды». Сеть питьевой воды тоже перегружена.
+The farmers: “We'll lose the harvest.” The town: “Our gardens are drying up.” The drinking water network is under strain too.
+
+Suvni qanday taqsimlaymiz?
+Как распределить воду?
+How will you share out the water?
+
+Ma'lumotga asoslangan grafik: ichimlik suvi birinchi, keyin fermerlar ekin turiga qarab, park va maysalar faqat tunda
+График на основе данных: сначала питьевая вода, потом фермеры по видам культур, парки и газоны только ночью
+A schedule based on data: drinking water first, then farmers by crop, parks and lawns only at night
+
+Grafik ochiq e'lon qilindi. Hamma norozi, lekin hamma suv oldi. Hosil 12% kamaydi, 30% emas.
+График опубликовали. Недовольны все, но воду получили все. Урожай упал на 12%, а не на 30%.
+The schedule was published. Everyone is unhappy, but everyone got water. The harvest fell by 12%, not 30%.
+
+Avval fermerlar: iqtisodiyot ularga bog'liq
+Сначала фермеры: от них зависит экономика
+Farmers first: the economy depends on them
+
+Yuqori ko'chalarda ichimlik suvi bosimi tushdi.
+На верхних улицах упало давление питьевой воды.
+Drinking water pressure dropped in the upper streets.
+
+Avval shahar: aholi ko'p yashaydi
+Сначала город: там живёт много людей
+The town first: more people live there
+
+Fermerlarning 30 foizi hosilni yo'qotdi, mavsumiy ishchilar ishsiz qoldi.
+30 процентов фермеров потеряли урожай, сезонные рабочие остались без работы.
+30 per cent of the farmers lost their harvest and seasonal workers lost their jobs.
+
+# v_nogiron_bola
+Inklyuziv sinf
+Инклюзивный класс
+An inclusive class
+
+Shahnoza, 36 yosh, 8 yoshli o'g'li autizm spektrida.
+Шахноза, 36 лет, её 8-летний сын в спектре аутизма.
+Shahnoza, 36. Her 8-year-old son is on the autism spectrum.
+
+O'g'limni maktab qabul qilmayapti, «maxsus maktabga boring» deyishadi. U 40 km narida. O'g'lim o'qishi mumkin, faqat yordamchi kerak.
+Школа не берёт моего сына, говорят: «Идите в специальную школу». А она в 40 км. Сын может учиться, ему просто нужен помощник.
+The school won't take my son. They tell me to go to the special school, and it's 40 km away. He can learn, he just needs an assistant.
+
+14-maktabda inklyuziv sinf va tyutor shtati, o'qituvchilarni o'qitish
+Инклюзивный класс и ставка тьютора в школе № 14, обучение учителей
+An inclusive class with a tutor at School 14, and training for the teachers
+
+Yil oxirida sinfda 6 bola o'qidi. Boshqa ota-onalar ham kela boshladi.
+К концу года в классе учились 6 детей. Стали приходить и другие родители.
+By the end of the year there were 6 children in the class. Other parents began to come too.
+
+Uyda ta'lim tashkil qilamiz
+Организуем обучение на дому
+Arrange home schooling
+
+Bola o'qiydi, lekin tengdoshlari bilan muloqot yo'q.
+Ребёнок учится, но не общается со сверстниками.
+The child is learning, but has no contact with others his age.
+
+Maxsus maktabga transport beramiz
+Дадим транспорт до специальной школы
+Provide transport to the special school
+
+Har kuni 80 km yo'l.
+80 км дороги каждый день.
+80 km on the road every day.
+
+# m_investor
+Katta investor
+Крупный инвестор
+The big investor
+
+Xorijiy kompaniya tumanda sement zavodi qurmoqchi: 1 500 ish o'rni.
+Иностранная компания хочет построить в районе цементный завод: 1 500 рабочих мест.
+A foreign company wants to build a cement plant in the district: 1,500 jobs.
+
+Shartlari: Oqsoy daryosi yonidagi 40 gektar yer, auksionsiz, soliq imtiyozlari, «ekologik ekspertizani keyin qilamiz».
+Условия: 40 гектаров у реки Аксай, без аукциона, налоговые льготы, «экологическую экспертизу сделаем потом».
+Their terms: 40 hectares by the Oqsoy river, no auction, tax breaks, and “we'll do the environmental review later”.
+
+Yirik investitsiya loyihalari uchun qonunda alohida yo'l bor: Vazirlar Mahkamasi qarori bilan, eng yaxshi taklifni tanlash orqali. Ekologik ekspertizasiz esa qurilish boshlanmaydi.
+Для крупных инвестпроектов в законе есть отдельный путь: решение Кабинета Министров и выбор лучшего предложения. А без экологической экспертизы стройку не начинают.
+The law has a separate route for big investments: a Cabinet of Ministers' decision and a choice of the best offer. And no construction starts without an environmental review.
+
+Qonuniy yo'l: Vazirlar Mahkamasiga taklif, ekologik ekspertiza, daryodan xavfsiz masofada boshqa maydon
+Законный путь: предложение в Кабинет Министров, экологическая экспертиза, другой участок на безопасном расстоянии от реки
+The legal route: a proposal to the Cabinet of Ministers, an environmental review, another site at a safe distance from the river
+
+Muzokaralar olti oy davom etdi. Zavod daryodan 3 km nariga, filtrlar bilan quriladi.
+Переговоры шли полгода. Завод построят в 3 км от реки, с фильтрами.
+The talks took six months. The plant will be built 3 km from the river, with filters.
+
+Hammasiga roziman, 1 500 ish o'rni hammasidan muhim
+Соглашусь на всё: 1 500 рабочих мест важнее всего
+Agree to everything: 1,500 jobs matter more than anything
+
+Qurilish tez boshlandi. Oqsoyliklar daryo bo'yidagi changdan xavotirda.
+Стройка началась быстро. Жители Аксая боятся пыли у реки.
+Construction began quickly. People in Oqsoy worry about dust by the river.
+
+Rad etaman: Oqsoy daryosi va aholi uchun xavf
+Откажу: это риск для реки Аксай и людей
+Refuse: it's a risk to the Oqsoy river and the people
+
+Investor qo'shni viloyatga ketdi.
+Инвестор ушёл в соседнюю область.
+The investor went to the neighbouring region.
+
+# n_sement
+Prokuratura sement zavodi qurilishini to'xtatdi
+Прокуратура остановила строительство цементного завода
+Prosecutor halts construction of the cement plant
+
+Ekologik ekspertizasiz boshlangan qurilish to'xtatildi. Investor hukumatga shikoyat qildi, tuman obro'si zarar ko'rdi.
+Стройку, начатую без экологической экспертизы, остановили. Инвестор пожаловался правительству, репутация района пострадала.
+Work that began without an environmental review has been stopped. The investor complained to the government and the district's reputation suffered.
+
+# m_yakun
+Besh yil
+Пять лет
+Five years
+
+2031-yil, dekabr. Besh yillik faoliyatingiz yakunlanmoqda.
+Декабрь 2031 года. Завершаются пять лет вашей работы.
+December 2031. Your five years are coming to an end.
+
+Sud: lavozimni suiiste'mol qilish. Tergovga hamkorlik va o'z ixtiyori bilan ko'rsatma berish inobatga olinib, ozodlikni cheklash bilan bog'liq bo'lmagan jazo tayinlandi. Davlat xizmatida ishlash huquqidan mahrum qilindingiz.
+Суд: злоупотребление должностью. С учётом сотрудничества со следствием и добровольных показаний назначено наказание, не связанное с лишением свободы. Вы лишены права работать на государственной службе.
+The court: abuse of office. Because you cooperated with the investigation and came forward yourself, you received a non-custodial sentence. You are barred from public service.
+
+Sud: boshqani ayblashga urinish va hujjatlar bilan isbotlangan sxema. Og'ir jazo. Nodira esa guvoh sifatida oqlandi.
+Суд: попытка обвинить другого и схема, доказанная документами. Суровое наказание. Нодиру как свидетеля оправдали.
+The court: an attempt to blame someone else and a scheme proved by documents. A heavy sentence. Nodira, a witness, was cleared.
+
+Sud: «Buyruqni bajardim» degan dalil qabul qilinmadi. Jinoiyligi ayon buyruqni bajargan shaxs umumiy asosda javob beradi.
+Суд: довод «я выполнял приказ» не принят. Тот, кто исполнил заведомо преступный приказ, отвечает на общих основаниях.
+The court: “I was following orders” was not accepted. A person who carries out an order they know to be criminal is liable like anyone else.
+
+Konvert haqidagi ish yopilmadi. Besh yilning yaxshi ishlari bitta qarorning soyasida qoldi.
+Дело о конверте не закрыли. Всё хорошее за пять лет осталось в тени одного решения.
+The case of the envelope was never closed. Five years of good work were left in the shadow of one decision.
+
+Prezident farmoni bilan viloyat hokimining o'rinbosari etib tayinlandingiz. Bog'iston odamlari sizni «xalq hokimi» deb kuzatdi.
+Указом Президента вы назначены заместителем хокима области. Жители Багистана провожали вас как «народного хокима».
+By presidential decree you have been appointed deputy governor of the region. The people of Bogiston saw you off as “the people's governor”.
+
+Siz Bog'iston hokimi lavozimida qoldingiz. Ish davom etadi, muammolar ham.
+Вы остаётесь хокимом Багистана. Работа продолжается, проблемы тоже.
+You remain governor of Bogiston. The work goes on, and so do the problems.
+
+Kengash sizning faoliyatingizga qoniqarsiz baho berdi. O'z arizangiz bilan iste'foga chiqdingiz.
+Кенгаш оценил вашу работу как неудовлетворительную. Вы ушли в отставку по собственному заявлению.
+The council rated your work unsatisfactory. You resigned at your own request.
+
+Endi ortga qarab ko'ring: qaysi qarorlar odamlar hayotida qoldi?
+А теперь оглянитесь назад: какие решения остались в жизни людей?
+Now look back: which of your decisions stayed in people's lives?
+
+# m_istefo
+Iste'fo
+Отставка
+Resignation
+
+Aholi ishonchi juda past tushdi.
+Доверие людей упало очень низко.
+Public trust has fallen very low.
+
+Hokimlik oldida norozilik. Kengash navbatdan tashqari sessiyada ishonchsizlik bildirdi. Siz iste'foga chiqdingiz.
+Протест у хокимията. На внеочередной сессии Кенгаш выразил недоверие. Вы ушли в отставку.
+A protest outside the district office. At an extraordinary session the council passed a vote of no confidence. You resigned.
+
+# m_ozod
+Lavozimdan ozod
+Освобождены от должности
+Removed from office
+
+Viloyat bilan munosabat butunlay buzildi.
+Отношения с областью окончательно испортились.
+Relations with the region broke down completely.
+
+Viloyat hokimining qarori bilan lavozimdan ozod qilindingiz. Bu safar hech kim qaytarmadi.
+Решением хокима области вы освобождены от должности. В этот раз никто вас не вернул.
+The regional governor removed you from office. This time nobody brought you back.
+
+# m_charchoq
+Charchoq
+Выгорание
+Burnout
+
+Bosim chegaradan oshdi.
+Давление перешло черту.
+The pressure crossed the line.
+
+Uch kundan beri uxlamagansiz. Ertalab yurak urishi tezlashdi, shifokor ikki hafta dam olishni buyurdi.
+Ты не спишь уже три дня. Утром сердце забилось чаще, врач велел отдыхать две недели.
+You haven't slept for three days. This morning your heart started racing, and the doctor ordered two weeks of rest.
+
+Bu vaqtda hokimlik o'rinbosarlar zimmasida qoldi. Bosimni boshqarish ham ishning bir qismi: dam olish, vazifalarni taqsimlash va «yo'q» deya olish.
+На это время хокимият остался на заместителях. Управлять нагрузкой — тоже часть работы: отдыхать, распределять задачи и уметь говорить «нет».
+Your deputies ran the district office in the meantime. Managing pressure is part of the job too: resting, delegating and being able to say no.

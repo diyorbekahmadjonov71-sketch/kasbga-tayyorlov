@@ -1,0 +1,528 @@
+# m_ishdan
+Lavozimdan ozod qilindingiz
+Вас освободили от должности
+You have been dismissed
+
+Yanvar. Viloyat hokimining qarori o'qib eshittirildi: «Ish samaradorligi pastligi sababli lavozimdan ozod qilinsin».
+Январь. Зачитали решение хокима области: «Освободить от должности в связи с низкой эффективностью работы».
+January. The regional governor's decision was read out: “To be dismissed for poor performance.”
+
+Rasmiy sabab: soliq rejasining 4% ga bajarilmagani. Boshqa uchta tumanda reja undan ham past, ular joyida qoldi.
+Официальная причина: план по налогам недовыполнен на 4%. В трёх других районах план выполнен ещё хуже, а их хокимы остались на местах.
+The official reason: the tax plan was missed by 4%. In three other districts the shortfall was bigger, and their governors stayed.
+
+Siz kabinetdagi narsalaringizni qutiga yig'dingiz.
+Вы сложили вещи из кабинета в коробку.
+You packed your things from the office into a box.
+
+Uyga qaytdingiz. Onangiz kutib turgan ekan.
+Вы вернулись домой. Мать, оказывается, ждала вас.
+You came home. Your mother had been waiting for you.
+
+{ayol:Qizim|O'g'lim}, eshitdim. Nima bo'ldi o'zi? Qo'shnilar har xil gapiryapti.
+{ayol:Доченька|Сынок}, я слышала. Что же случилось? Соседи говорят всякое.
+My {ayol:daughter|son}, I heard. What happened? The neighbours are saying all sorts of things.
+
+Rostini aytaman: noqonuniy buyruqni bajarmadim
+Скажу правду: я не выполнил{ayol:а|} незаконный приказ
+Tell her the truth: I refused to carry out an illegal order
+
+Onangiz uzoq jim turdi, keyin qo'lingizni ushladi: «Otang ham shunday edi. Bir burda non topiladi, lekin nom bir marta ketadi».
+Мать долго молчала, потом взяла вас за руку: «Твой отец был таким же. Кусок хлеба найдётся, а доброе имя теряют один раз».
+Your mother was silent for a long time, then took your hand: “Your father was the same. There's always bread to be found, but a good name is lost only once.”
+
+Hech narsa bo'lmadi, charchadim, dam olaman
+Ничего не случилось, просто устал{ayol:а|}, отдохну
+Nothing happened, I'm just tired, I'll rest
+
+Onangiz ishonmadi, lekin so'ramadi ham.
+Мать не поверила, но расспрашивать не стала.
+Your mother didn't believe it, but she didn't ask.
+
+Ertasiga nima qilasiz?
+Что вы сделаете на следующий день?
+What will you do the next day?
+
+Sudga da'vo: lavozimga tiklash va noqonuniy bo'shatish uchun kompensatsiya
+Иск в суд: восстановление в должности и компенсация за незаконное увольнение
+Go to court: reinstatement and compensation for unlawful dismissal
+
+Advokat hujjatlarni ko'rib, «Rasmiy sabab zaif, boshqa tumanlar bilan solishtirsa bo'ladi», dedi.
+Адвокат посмотрел документы: «Официальная причина слабая, можно сравнить с другими районами».
+Your lawyer looked at the papers: “The official reason is weak, we can compare it with other districts.”
+
+Korrupsiyaga qarshi kurashish agentligiga barcha yozuvlar bilan murojaat
+Обращение в Агентство по противодействию коррупции со всеми записями
+Go to the Anti-Corruption Agency with all my notes
+
+Agentlik tergovchisi sizdan uch soat davomida ko'rsatma oldi.
+Следователь агентства три часа брал у вас показания.
+The agency's investigator took your statement for three hours.
+
+Sud ham, Agentlik ham: ikkala yo'l
+И суд, и агентство: оба пути
+Both the court and the agency
+
+Endi kunlaringiz sud va tergov o'rtasida o'tadi.
+Теперь ваши дни проходят между судом и следствием.
+Now your days are split between the court and the investigation.
+
+Jim turaman, vaqti kelib hammasi ochiladi
+Промолчу: придёт время, и всё откроется
+Say nothing: in time it will all come out
+
+Siz kutishga qaror qildingiz.
+Вы решили ждать.
+You decided to wait.
+
+# m_ishsiz
+Ishsiz hokim
+Хоким без работы
+A governor without a job
+
+Aprel. Ishsizligingizga uchinchi oy.
+Апрель. Третий месяц без работы.
+April. Your third month without work.
+
+Ipoteka to'lovi keldi. Onangizning dori-darmoni. Qizingiz universitet kontraktini so'rayapti.
+Пришёл платёж по ипотеке. Матери нужны лекарства. Дочь спрашивает про контракт в университете.
+The mortgage payment is due. Your mother needs medicine. Your daughter is asking about university fees.
+
+Telefon jiringladi. Raqam notanish.
+Зазвонил телефон. Номер незнакомый.
+The phone rings. An unknown number.
+
+Assalomu alaykum. Anvar Rahimov, «Oltin Saroy Invest». Bizga tajribali rahbar kerak: direktor o'rinbosari, oyiga 40 million. Faqat bitta shart: sud va boshqa murojaatlaringizni qaytarib olasiz. O'tgan ishni unutamiz.
+Здравствуйте. Анвар Рахимов, «Oltin Saroy Invest». Нам нужен опытный руководитель: заместитель директора, 40 миллионов в месяц. Условие одно: вы отзываете иск и другие обращения. Прошлое забудем.
+Hello. Anvar Rahimov, Oltin Saroy Invest. We need an experienced manager: deputy director, 40 million a month. Just one condition: you withdraw your lawsuit and the other complaints. We'll forget the past.
+
+Rozi bo'laman. Oilam muhimroq
+Соглашусь. Семья важнее
+Agree. My family matters more
+
+Ertasiga advokatingiz da'voni qaytarib oldi. Bank hisobingizga avans tushdi.
+На следующий день ваш адвокат отозвал иск. На счёт пришёл аванс.
+The next day your lawyer withdrew the lawsuit. An advance arrived in your account.
+
+Yo'q. Bu pora, faqat boshqa nomda
+Нет. Это взятка, только под другим именем
+No. This is a bribe by another name
+
+Investor kuldi: «Hali o'ylab ko'rasiz». Siz qo'ng'iroqni yozib oldingiz va advokatga berdingiz.
+Инвестор рассмеялся: «Ещё подумаете». Вы записали разговор и передали его адвокату.
+The investor laughed: “You'll think about it.” You recorded the call and gave it to your lawyer.
+
+{not sotildi: Kechqurun mahalladagi kollej direktori keldi. Iqtisodiyot fanidan dars berishni taklif qildi, maoshi kichik, lekin halol.}
+{not sotildi: Вечером пришёл директор колледжа из вашей махалли. Предложил преподавать экономику: зарплата небольшая, зато честная.}
+{not sotildi: In the evening the head of the local college came round. He offered you a job teaching economics: a small salary, but an honest one.}
+
+Kollejda dars beraman
+Буду преподавать в колледже
+Teach at the college
+
+Talabalar sizni hokim sifatida emas, o'qituvchi sifatida tanidi. Har dars oxirida savollar ko'p.
+Студенты узнали в вас не хокима, а преподавателя. В конце каждого урока много вопросов.
+The students know you not as a governor but as a teacher. There are lots of questions after every class.
+
+Faqat sud ishiga to'liq e'tibor beraman
+Полностью займусь судебным делом
+Give the court case my full attention
+
+Advokat bilan har kuni hujjat ustida o'tirasiz.
+Каждый день вы сидите с адвокатом над документами.
+Every day you sit over the papers with your lawyer.
+
+# m_sotildi_yakun
+Boshqa yo'l
+Другой путь
+Another road
+
+Iyul. «Oltin Saroy Invest»dagi kabinetingiz.
+Июль. Ваш кабинет в «Oltin Saroy Invest».
+July. Your office at Oltin Saroy Invest.
+
+Sizning da'voingiz qaytarib olingach, tekshiruv sekinlashdi. Savdo markazi qurilishi tezlashdi. Ota-onalar endi sizga ham ishonmaydi.
+После отзыва вашего иска проверка замедлилась. Строительство торгового центра ускорилось. Родители теперь не верят и вам.
+Once you withdrew your lawsuit the inquiry slowed down. The shopping centre is going up faster. Now the parents don't trust you either.
+
+Bir yildan keyin Agentlik baribir sxemani ochdi. Siz guvoh sifatida so'roq qilindingiz, nomingiz esa endi sxema bilan birga tilga olinadi.
+Через год агентство всё равно раскрыло схему. Вас допросили как свидетеля, а ваше имя теперь упоминают вместе со схемой.
+A year later the agency uncovered the scheme anyway. You were questioned as a witness, and now your name is mentioned together with the scheme.
+
+# m_oqlanish
+Nomingiz oqlandi
+Ваше имя оправдано
+Your name is cleared
+
+Iyul. Ertalab barcha kanallarda bitta xabar.
+Июль. Утром на всех каналах одна новость.
+July. In the morning every channel has the same news.
+
+Korrupsiyaga qarshi kurashish agentligi va prokuratura: viloyat hokimining sobiq birinchi o'rinbosari Botir Salimov yer uchastkalarini auksionsiz berish sxemasi bo'yicha ushlandi.
+Агентство по противодействию коррупции и прокуратура: бывший первый заместитель хокима области Ботир Салимов задержан по делу о схеме раздачи земельных участков без аукциона.
+The Anti-Corruption Agency and the prosecutor: Botir Salimov, former first deputy to the regional governor, has been arrested over a scheme to hand out land without auctions.
+
+{aksga: Tergovchi aytdi: «Sizning yozuvlaringiz va o'z vaqtida qilgan murojaatingiz ishni tezlashtirdi».}
+{aksga: Следователь сказал: «Ваши записи и своевременное обращение ускорили дело».}
+{aksga: The investigator said: “Your notes and your timely report moved the case along.”}
+
+{yozma: Siz yozma topshiriq so'raganingiz va uni ololmaganingiz ham dalil bo'ldi.}
+{yozma: Доказательством стало и то, что вы попросили письменное поручение и не получили его.}
+{yozma: The fact that you asked for a written order and never got one was evidence too.}
+
+{sud: Sud sizni lavozimga tiklash va majburiy bo'sh yurgan davr uchun ish haqini to'lash haqida qaror chiqardi.}
+{sud: Суд постановил восстановить вас в должности и выплатить зарплату за время вынужденного прогула.}
+{sud: The court ordered you to be reinstated and paid for the time you were kept out of work.}
+
+Hokimlik oldida sizni yuzlab odamlar kutib oldi.
+У хокимията вас встретили сотни людей.
+Hundreds of people met you outside the district office.
+
+Lavozimga qaytdingiz. Kabinet o'sha-o'sha, faqat endi stol ustida ota-onalarning maktab petitsiyasi turibdi.
+Вы вернулись в должность. Кабинет тот же, только на столе теперь лежит петиция родителей о школе.
+You're back in office. The room is the same, but now the parents' school petition is on the desk.
+
+# v_xursand
+Qaytganingiz bilan
+С возвращением
+Welcome back
+
+Ra'no opa, Navbahor mahallasi.
+Раъно-опа, махалля Навбахор.
+Ra'no opa, Navbahor mahalla.
+
+Bolam, qaytganingizni eshitib, non yopib keldim. Ko'chamizdagi chiroqlarni eslaysizmi? Hali ham yonib turibdi.
+{ayol:Доченька|Сынок}, услышала, что ты верну{ayol:лась|лся}, испекла лепёшек. Помнишь фонари на нашей улице? До сих пор горят.
+My {ayol:daughter|son}, I heard you were back, so I baked you some bread. Remember the lights on our street? They're still on.
+
+Rahmat, opa. Endi har oyda mahallalarda ochiq qabul o'tkazaman
+Спасибо, опа. Теперь каждый месяц буду проводить открытый приём в махаллях
+Thank you, opa. From now on I'll hold an open reception in the mahallas every month
+
+Ra'no opa duo qilib chiqib ketdi.
+Раъно-опа благословила вас и ушла.
+Ra'no opa gave you her blessing and left.
+
+Rahmat. Lekin hammasi oldinda
+Спасибо. Но всё ещё впереди
+Thank you. But it's all still ahead
+
+Opa kulib qo'ydi: «Oldinda bo'lsa, yaxshi».
+Раъно-опа улыбнулась: «Раз впереди, это хорошо».
+She smiled: “If it's ahead, that's good.”
+
+# m_qaytish
+Yerni nima qilamiz?
+Что делать с землёй?
+What to do with the land?
+
+Endi Istiqlol bog'i yonidagi yer bo'sh, investor shartnomasi sud tomonidan bekor qilingan.
+Теперь земля у парка Истиклол свободна, договор инвестора суд отменил.
+The land by Istiqlol Park is free now: the court cancelled the investor's contract.
+
+Ota-onalar maktab kutmoqda, ekologlar daraxtlarni saqlashni talab qilmoqda, budjetchilar esa auksiondan pul kutmoqda.
+Родители ждут школу, экологи требуют сохранить деревья, а финансисты ждут денег с аукциона.
+The parents want a school, the environmentalists want the trees kept, and the finance people want the auction money.
+
+Maktab: daraxtlarga tegmasdan, bog'ning bo'sh qismiga. Loyiha ochiq jamoatchilik muhokamasidan o'tadi
+Школа: на свободной части парка, деревья не трогаем. Проект пройдёт открытое общественное обсуждение
+A school on the empty part of the park, without touching the trees. The project goes to open public discussion
+
+Jamoatchilik muhokamasida 2 100 kishi qatnashdi, 91% qo'llab-quvvatladi.
+В обсуждении участвовали 2 100 человек, 91% поддержали.
+2,100 people took part in the discussion and 91% were in favour.
+
+Yerni ochiq auksionga chiqaraman, tushgan pulga maktab boshqa joyda quriladi
+Выставлю землю на открытый аукцион, а на вырученные деньги построим школу в другом месте
+Put the land up for open auction and use the money to build the school elsewhere
+
+Auksion shaffof o'tdi, lekin ota-onalar: «Maktab yana uzoqda bo'ladi» deyishdi.
+Аукцион прошёл прозрачно, но родители сказали: «Школа опять будет далеко».
+The auction was transparent, but the parents said, “The school will be far away again.”
+
+Bog'ni to'liq tiklayman, maktab uchun boshqa yer qidiramiz
+Полностью восстановлю парк, а для школы поищем другое место
+Restore the whole park and look for another site for the school
+
+Bog' saqlandi. Ota-onalar kutishda davom etmoqda.
+Парк сохранили. Родители продолжают ждать.
+The park was saved. The parents are still waiting.
+
+# m_norozilik
+Norozilik
+Протест
+The protest
+
+Yanvar. Istiqlol bog'i o'rnida qurilish ketmoqda.
+Январь. На месте парка Истиклол идёт стройка.
+January. Construction is under way where Istiqlol Park used to be.
+
+Har shanba ota-onalar panjara oldiga yig'ilmoqda. Bugun 300 kishi. Bloggerlar jonli efirda.
+Каждую субботу родители собираются у забора. Сегодня их 300. Блогеры ведут прямой эфир.
+Every Saturday parents gather at the fence. Today there are 300 of them. Bloggers are streaming live.
+
+Ichki ishlar bo'limi boshlig'i qo'ng'iroq qildi: «Tarqatib yuboraylikmi?»
+Звонил начальник отдела внутренних дел: «Разогнать?»
+The head of the police department called: “Shall we break it up?”
+
+Yo'q. O'zim chiqaman va odamlar bilan gaplashaman
+Нет. Сам{ayol:а|} выйду и поговорю с людьми
+No. I'll go out and talk to people myself
+
+Siz chiqdingiz. Savol bitta edi: «Bu yer kimga va qaysi hujjat bilan berildi?» Siz javob topolmadingiz.
+Вы вышли. Вопрос был один: «Кому и по какому документу отдали эту землю?» Ответа у вас не нашлось.
+You went out. There was only one question: “Who was this land given to, and on what document?” You had no answer.
+
+Rostini aytaman: buyruq yuqoridan bo'lgan. Bo'lgan ishni Agentlikka o'zim ma'lum qilaman
+Скажу правду: приказ был сверху. Я сам{ayol:а|} сообщу в агентство о том, что произошло
+Tell the truth: the order came from above. I'll report what happened to the agency myself
+
+Olomon jim bo'ldi. Kechqurun telefoningiz to'xtovsiz jiringladi. Siz o'z ixtiyoringiz bilan bergan ko'rsatma keyinchalik javobgarlikni yengillashtirishi mumkin.
+Толпа замолчала. Вечером телефон звонил не переставая. Показания, которые вы дали добровольно, позже могут смягчить ответственность.
+The crowd went silent. That evening your phone didn't stop ringing. A statement you gave of your own free will may lighten your liability later.
+
+Boshqa tumanda maktab quramiz deb va'da beraman
+Пообещаю построить школу в другом районе
+Promise to build a school in another part of town
+
+Va'da sovuq qabul qilindi.
+Обещание встретили холодно.
+The promise got a cold reception.
+
+Ha, tarqatinglar
+Да, разгоните
+Yes, break it up
+
+Video butun mamlakat bo'ylab tarqaldi. Endi bu nafaqat Bog'iston masalasi.
+Видео разошлось по всей стране. Теперь это дело не только Багистана.
+The video spread across the whole country. Now it's not just Bogiston's problem.
+
+Hech narsa qilmaymiz, o'zlari tarqaladi
+Ничего не делаем, сами разойдутся
+Do nothing, they'll go home by themselves
+
+Norozilik har hafta kattalashmoqda.
+Протест растёт с каждой неделей.
+The protest grows every week.
+
+# v_startap
+Startap
+Стартап
+A start-up
+
+Otabek, 26 yosh, kichik IT-startap asoschisi.
+Отабек, 26 лет, основатель небольшого IT-стартапа.
+Otabek, 26, founder of a small IT start-up.
+
+Mahalla do'konlari uchun buyurtma ilovasi qildik. 12 kishi ishlaydi. Ofis ijarasi qimmat, IT-markazda 3 ta stol bersangiz bo'ladi.
+Мы сделали приложение заказов для магазинов махалли. Работают 12 человек. Аренда офиса дорогая, нам бы 3 стола в IT-центре.
+We built an ordering app for neighbourhood shops. 12 people work with us. Office rent is high; 3 desks in the IT centre would do.
+
+IT-markazda tanlov orqali imtiyozli joy beramiz
+Дадим льготные места в IT-центре по конкурсу
+Offer reduced-price places in the IT centre through a competition
+
+Otabek bir yilda 30 kishiga ish berdi.
+За год Отабек дал работу 30 людям.
+Within a year Otabek had given jobs to 30 people.
+
+Ofis o'rniga grant beramiz, faqat menga tanish bo'lgan ekspertlar komissiyasi orqali
+Вместо офиса дадим грант, но только через комиссию знакомых мне экспертов
+Give a grant instead of an office, but only through a panel of experts I know
+
+Komissiya tarkibi savol uyg'otdi.
+Состав комиссии вызвал вопросы.
+The make-up of the panel raised questions.
+
+Hozir bunga vaqt yo'q
+Сейчас на это нет времени
+There's no time for this now
+
+Otabek Toshkentga ko'chib ketdi.
+Отабек переехал в Ташкент.
+Otabek moved to Tashkent.
+
+# v_suv_navbat
+Suv grafigi
+График полива
+The irrigation schedule
+
+Fermerlar vakili.
+Представитель фермеров.
+The farmers' representative.
+
+Kanaldagi suv navbati yana buzildi. Yuqoridagilar ko'p oladi, pastdagilarga yetmaydi. Bir-birimiz bilan janjallashib qoldik.
+Очередь на воду в канале опять нарушена. Верхние берут много, нижним не хватает. Мы уже переругались друг с другом.
+The water rota on the canal has broken down again. Those upstream take too much and there's not enough downstream. We've all fallen out with each other.
+
+Suv o'lchagichlar va ochiq grafik: har bir fermer o'z soatini telefonda ko'radi
+Водомеры и открытый график: каждый фермер видит свои часы в телефоне
+Water meters and an open schedule: every farmer sees his hours on his phone
+
+Janjallar ikki oyda kamaydi.
+За два месяца ссор стало меньше.
+Within two months there were fewer quarrels.
+
+Suv xo'jaligi o'zi hal qilsin
+Пусть водхоз решает сам
+Let the water department sort it out
+
+Navbat bo'yicha mushtlashuv bo'ldi.
+Из-за очереди дошло до драки.
+The rota ended in a fist fight.
+
+Pastdagilar kamroq ekin eksin
+Пусть нижние сеют меньше
+Tell those downstream to plant less
+
+Qodir aka: «Unda biz qayerga boramiz?»
+Кодир-ака: «А нам тогда куда деваться?»
+Qodir aka: “Then where are we supposed to go?”
+
+# m_pripiska
+Raqamni «to'g'rilash»
+«Поправить» цифру
+“Correcting” the number
+
+Viloyatdan ko'rsatkich: shu chorakda 2 000 ta yangi ish o'rni. Haqiqatda 640 ta.
+Показатель из области: 2 000 новых рабочих мест за квартал. На деле 640.
+The region's target: 2,000 new jobs this quarter. The real figure is 640.
+
+Botir Salimov telefonda: «Hamma tumanlar bajardi. Sen ham bajarasan. O'zingni sxemadan tashqari deb o'ylama».
+Ботир Салимов по телефону: «Все районы выполнили. И ты выполнишь. Не думай, что ты вне схемы».
+Botir Salimov on the phone: “Every district has done it. So will you. Don't think you're outside the scheme.”
+
+Bandlik bo'limi boshlig'i qog'ozni ko'rsatdi: «Mahalla bo'yicha taqsimlab yozsak, bilinmaydi».
+Начальник отдела занятости показал бумагу: «Распишем по махаллям, никто не заметит».
+The head of the employment department showed a sheet of paper: “If we spread it over the mahallas, nobody will notice.”
+
+2 000 deb yozamiz
+Напишем 2 000
+Write 2,000
+
+Hisobot ketdi. Endi siz ikkinchi marta hujjatga qo'l qo'ydingiz.
+Отчёт ушёл. Вы уже второй раз подписали такой документ.
+The report went off. This is the second time you have put your name to a document like this.
+
+640 deb yozamiz va sabablarini ko'rsatamiz
+Напишем 640 и укажем причины
+Write 640 and explain why
+
+Botir Salimov telefonni qo'yib qo'ydi.
+Ботир Салимов бросил трубку.
+Botir Salimov hung up.
+
+# v_tomorqa
+Tomorqa
+Приусадебный участок
+A household plot
+
+Zulfiya opa, 49 yosh, Oqsoy.
+Зульфия-опа, 49 лет, Аксай.
+Zulfiya opa, 49, Oqsoy.
+
+Tomorqamizda issiqxona qilmoqchimiz, mahallada 20 ayol. Urug' va plyonka uchun kichik kredit kerak, bank «daromadingiz rasmiy emas» deydi.
+Хотим поставить теплицы на участках, нас в махалле 20 женщин. На семена и плёнку нужен небольшой кредит, а банк говорит: «Доход у вас неофициальный».
+We want to put up greenhouses on our plots, 20 women in our mahalla. We need a small loan for seeds and film, but the bank says our income isn't official.
+
+Mahalla bankiri va xotin-qizlar faoli bilan guruh krediti, o'qitish va xaridor bilan shartnoma
+Групповой кредит через банкира махалли и активистку по делам женщин, обучение и договор с покупателем
+A group loan through the mahalla banker and the women's officer, plus training and a contract with a buyer
+
+Bir mavsumda 20 oila qo'shimcha daromad topdi.
+За один сезон 20 семей получили дополнительный доход.
+In a single season 20 families earned extra income.
+
+Hokimlik nomidan urug' sotib olib beramiz
+Купим семена от имени хокимията
+Buy the seeds in the name of the district office
+
+Urug' keldi, lekin ekishni bilmaganlar ko'p edi.
+Семена привезли, но многие не умели их сажать.
+The seeds arrived, but many of them didn't know how to plant them.
+
+Bank bilan o'zingiz gaplashing
+Поговорите с банком сами
+Talk to the bank yourselves
+
+Zulfiya opa indamay chiqib ketdi.
+Зульфия-опа молча вышла.
+Zulfiya opa left without a word.
+
+# m_homiylik
+«Ixtiyoriy» homiylik
+«Добровольное» спонсорство
+“Voluntary” sponsorship
+
+Viloyat bayramiga tayyorgarlik. Har bir tumandan 2 mlrd so'm «homiylik» kutilmoqda.
+Подготовка к областному празднику. С каждого района ждут 2 млрд сумов «спонсорства».
+Preparations for the regional festival. Each district is expected to bring 2 bn soums of “sponsorship”.
+
+Ro'yxat tayyor: 60 tadbirkor, har biridan «imkoniyatiga qarab».
+Список готов: 60 предпринимателей, с каждого «по возможности».
+The list is ready: 60 businesses, each “according to their means”.
+
+Tadbirkorlar orasida gap yuribdi: «Bermasak, tekshiruv keladi».
+Среди предпринимателей ходит разговор: «Не дадим — придёт проверка».
+Business owners are saying to each other, “If we don't pay, the inspectors will come.”
+
+Ro'yxat bo'yicha yig'amiz
+Собираем по списку
+Collect it according to the list
+
+Pul yig'ildi. Uch tadbirkor sexini yopishini e'lon qildi.
+Деньги собрали. Три предпринимателя объявили, что закрывают цеха.
+The money was collected. Three owners announced they were closing their workshops.
+
+Majburiy yig'im bo'lmaydi. Kim xohlasa, ochiq hisob raqamga o'tkazadi va ro'yxat e'lon qilinadi
+Принудительных сборов не будет. Кто хочет, переведёт на открытый счёт, список опубликуем
+No forced collection. Whoever wants to can pay into an open account, and the list will be published
+
+Ixtiyoriy ravishda 0,4 mlrd yig'ildi. Viloyat norozi.
+Добровольно собрали 0,4 млрд. Область недовольна.
+0.4 bn was raised voluntarily. The region is unhappy.
+
+# m_tergov
+Tergov
+Следствие
+The investigation
+
+Oktabr. Hokimlik oldida prokuratura mashinasi.
+Октябрь. У хокимията машина прокуратуры.
+October. A prosecutor's car is outside the district office.
+
+Tuman prokurori Sherzod Aliyev kabinetga kirdi.
+В кабинет вошёл прокурор района Шерзод Алиев.
+Sherzod Aliyev, the district prosecutor, walks into your office.
+
+Istiqlol bog'i yerining berilishi bo'yicha jinoyat ishi qo'zg'atildi. Farmoyishda sizning imzoingiz bor. Ko'rsatma berasizmi?
+По передаче земли у парка Истиклол возбуждено уголовное дело. На распоряжении стоит ваша подпись. Дадите показания?
+A criminal case has been opened over the land by Istiqlol Park. Your signature is on the order. Will you make a statement?
+
+{aksga: Siz norozilik paytida o'z ixtiyoringiz bilan Agentlikka murojaat qilgansiz. Bu inobatga olinadi.}
+{aksga: Во время протеста вы добровольно обратились в агентство. Это учтут.}
+{aksga: During the protest you went to the agency of your own free will. That will be taken into account.}
+
+To'liq hamkorlik: kim, qachon, qanday buyurganini va {pora_oldi:paketni ham|hamma narsani} aytaman
+Полное сотрудничество: расскажу, кто, когда и как приказал, {pora_oldi:и про пакет тоже|ничего не утаю}
+Full cooperation: tell them who gave the order, when and how, {pora_oldi:and about the package too|holding nothing back}
+
+Ko'rsatmangiz sxemaning yuqori bo'g'inini ochdi. Ammo imzo baribir sizniki.
+Ваши показания открыли верхнее звено схемы. Но подпись всё равно ваша.
+Your statement exposed the top of the scheme. But the signature is still yours.
+
+Men faqat buyruqni bajardim
+Я лишь выполнял{ayol:а|} приказ
+I was only following orders
+
+Jinoyat kodeksining 40-moddasi: jinoiyligi oldindan ayon buyruqni bajargan shaxs umumiy asosda javob beradi.
+Статья 40 Уголовного кодекса: тот, кто исполнил заведомо преступный приказ, отвечает на общих основаниях.
+Article 40 of the Criminal Code: a person who carries out an order they know to be criminal is liable like anyone else.
+
+Hammasini o'rinbosarim tayyorlagan, men bilmasdim
+Всё подготовила моя заместительница, я не знал{ayol:а|}
+My deputy prepared everything, I didn't know
+
+Nodira jim turdi, keyin barcha yozishmalarni stolga qo'ydi.
+Нодира помолчала, а потом положила на стол всю переписку.
+Nodira said nothing for a moment, then put all the correspondence on the table.

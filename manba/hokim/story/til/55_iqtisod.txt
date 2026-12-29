@@ -1,0 +1,265 @@
+# k_soliq
+Soliq: hammaga bir xilmi yoki tabaqalashganmi?
+Налог: одинаковый для всех или дифференцированный?
+Tax: the same for everyone, or different rates?
+
+Tuman Kengashi sessiyasi: kelasi yil uchun yer solig'i koeffitsiyentlari.
+Сессия районного Кенгаша: коэффициенты земельного налога на следующий год.
+A session of the district council: land tax coefficients for next year.
+
+Kengash mahalla va ko'cha kesimida 0,7 dan 3,0 gacha koeffitsiyent qo'llashi mumkin. Moliya bo'limi uch variant tayyorladi.
+Кенгаш может применять коэффициент от 0,7 до 3,0 по махаллям и улицам. Финансовый отдел подготовил три варианта.
+The council may set a coefficient from 0.7 to 3.0 for each mahalla and street. The finance department has prepared three options.
+
+Prognoz. Birinchi variant: hammaga bir xil 1,0. Tushum o'zgarmaydi, lekin chekkadagi kambag'al mahallalarga og'ir.
+Прогноз. Первый вариант: для всех одинаково, 1,0. Поступления не изменятся, но окраинным небогатым махаллям тяжело.
+The forecast. Option one: the same 1.0 for everyone. Revenue stays level, but it's hard on the poorer outlying mahallas.
+
+Ikkinchi: tabaqalashgan, markaz 2,5, chekka 0,7. Tushum taxminan 8 foiz oshadi, lekin markazdagi tadbirkorlar norozi, soliqdan qochish ko'payishi mumkin.
+Второй: дифференцированный, центр 2,5, окраина 0,7. Поступления вырастут примерно на 8 процентов, но предприниматели центра недовольны, могут чаще уходить от налогов.
+Option two: different rates, 2.5 in the centre and 0.7 on the outskirts. Revenue rises by about 8 per cent, but businesses in the centre are unhappy and tax evasion may grow.
+
+Uchinchi: tabaqalashgan, lekin jismoniy shaxslar uchun o'sish 1,3 baravardan oshmaydi. Tushum taxminan 5 foiz oshadi, keskinlik kamroq.
+Третий: дифференцированный, но рост для физических лиц не больше чем в 1,3 раза. Поступления вырастут примерно на 5 процентов, напряжения меньше.
+Option three: different rates, but with increases for individuals capped at 1.3 times. Revenue rises by about 5 per cent, with less tension.
+
+Hammaga bir xil: 1,0
+Для всех одинаково: 1,0
+The same for everyone: 1.0
+
+Chekka mahallalar uchun soliq og'ir bo'lib qoldi.
+Для окраинных махаллей налог оказался тяжёлым.
+The tax turned out heavy for the outlying mahallas.
+
+Tabaqalashgan: 0,7 dan 2,5 gacha
+Дифференцированный: от 0,7 до 2,5
+Different rates: from 0.7 to 2.5
+
+Biz ko'proq to'laymiz-u, yo'l baribir chuqur.
+Платим мы больше, а дорога всё равно в ямах.
+We pay more, and the road is still full of potholes.
+
+Tabaqalashgan, jismoniy shaxslarga 1,3 baravar chegara bilan
+Дифференцированный, с пределом 1,3 раза для физических лиц
+Different rates, with a cap of 1.3 times for individuals
+
+Murosa. Deputatlar ko'pchilik ovoz bilan qabul qildi.
+Компромисс. Депутаты приняли его большинством голосов.
+A compromise. The deputies passed it by a majority.
+
+Qarorning haqiqiy natijasi yil davomida ko'rinadi. «Budjet» panelida reja va haqiqiy tushumni kuzatib boring.
+Настоящий результат решения будет виден в течение года. Следите за планом и поступлениями на панели «Бюджет».
+The real result will show over the year. Watch planned and actual revenue on the “Budget” panel.
+
+# e_komir
+Qish uchun ko'mir
+Уголь на зиму
+Coal for the winter
+
+Sentyabr. Qishga tayyorgarlik: maktab, bog'cha va poliklinika qozonxonalari uchun ko'mir.
+Сентябрь. Подготовка к зиме: уголь для котельных школ, детсадов и поликлиники.
+September. Getting ready for winter: coal for the boilers of schools, kindergartens and the clinic.
+
+Gidrometning qish prognozi: iliq qish {p_iliq} foiz, odatiy {p_odatiy} foiz, qattiq {p_qattiq} foiz ehtimol bilan.
+Прогноз Гидромета на зиму: тёплая с вероятностью {p_iliq} процентов, обычная {p_odatiy}, суровая {p_qattiq}.
+The weather service's winter forecast: a {p_iliq} per cent chance of a mild winter, {p_odatiy} per cent average, {p_qattiq} per cent severe.
+
+Omborda {komir_t} tonna bor. Odatiy qishga taxminan 2 400 tonna, qattiq qishga 3 100 tonna kerak. Hozir tonnasi {komir_narx_t}, qishda 1 million 150 ming so'm bo'ladi.
+На складе {komir_t} т. Для обычной зимы нужно примерно 2 400 тонн, для суровой 3 100. Сейчас тонна стоит {komir_narx_t}, зимой будет 1 миллион 150 тысяч сумов.
+There are {komir_t} tonnes in store. An average winter takes about 2,400 tonnes, a severe one 3,100. A tonne costs {komir_narx_t} now and will cost 1,150,000 soums in winter.
+
+Iliq qishga mo'ljal: 1 900 tonnagacha to'ldiramiz
+Расчёт на тёплую зиму: доведём до 1 900 тонн
+Plan for a mild winter: stock up to 1,900 tonnes
+
+Odatiy qishga: 2 400 tonnagacha
+На обычную зиму: до 2 400 тонн
+For an average winter: up to 2,400 tonnes
+
+Qattiq qishga zaxira bilan: 3 100 tonnagacha
+На суровую зиму, с запасом: до 3 100 тонн
+For a severe winter, with a reserve: up to 3,100 tonnes
+
+Ko'mir sotib olindi. Qish kelgach, prognoz qanchalik to'g'ri chiqqanini ko'rasiz.
+Уголь закупили. Придёт зима — увидите, насколько верным был прогноз.
+The coal has been bought. When winter comes, you'll see how good the forecast was.
+
+# e_zaxira
+Narx barqarorlashtirish zaxirasi
+Запас для стабилизации цен
+A price stabilisation stock
+
+Oktyabr. Hosil yig'ildi: kartoshka kilosi {kart_narx} so'm, piyoz {piyoz_narx} so'm.
+Октябрь. Урожай собран: килограмм картофеля стоит {kart_narx} сумов, лука {piyoz_narx}.
+October. The harvest is in: potatoes are {kart_narx} soums a kilo, onions {piyoz_narx}.
+
+Sovutgichli omborimiz 1 500 tonnalik. Bahorda narx odatda 1,5-2 baravar oshadi, lekin har yil emas: import kelsa, narx tushib qoladi. Mahsulot omborda oyiga 2-4 foiz chiriydi.
+Наш холодильный склад вмещает 1 500 тонн. Весной цена обычно растёт в 1,5–2 раза, но не каждый год: придёт импорт, и цена упадёт. На складе за месяц портится 2–4 процента.
+Our cold store holds 1,500 tonnes. In spring prices usually go up 1.5 to 2 times, but not every year: if imports arrive, the price falls. In storage 2 to 4 per cent spoils each month.
+
+Kartoshka 600 t, piyoz 400 t olamiz
+Купим картофель 600 т и лук 400 т
+Buy 600 t of potatoes and 400 t of onions
+
+Faqat kartoshka 800 t: barqarorroq
+Только картофель, 800 т: он стабильнее
+Only potatoes, 800 t: they're steadier
+
+Xavf katta. Bu yil zaxira qilmaymiz
+Риск большой. В этом году запас не делаем
+Too risky. No stock this year
+
+«Budjet» panelidagi «Ombor» bo'limida xohlagan payt sotib olish yoki sotish mumkin.
+Покупать и продавать можно в любое время: раздел «Склад» на панели «Бюджет».
+You can buy or sell at any time in the “Store” section of the “Budget” panel.
+
+# e_zaxira_sot
+Zaxirani qachon sotamiz?
+Когда продавать запас?
+When to sell the stock?
+
+Mart. Bozorda narx ko'tarilgan: kartoshka {kart_narx}, piyoz {piyoz_narx} so'm. Omborda kartoshka {ombor_k} t, piyoz {ombor_p} t.
+Март. На базаре цены выросли: картофель {kart_narx}, лук {piyoz_narx} сумов. На складе картофеля {ombor_k} т, лука {ombor_p} т.
+March. Prices have risen at the bazaar: potatoes {kart_narx}, onions {piyoz_narx} soums. In store: {ombor_k} t of potatoes, {ombor_p} t of onions.
+
+Qozog'istondagi xaridor bozor narxidan 20 foiz qimmat olmoqchi. Lekin ichki bozorda narx baland, odamlar shikoyat qilyapti.
+Покупатель из Казахстана готов взять на 20 процентов дороже рынка. Но и на внутреннем рынке цены высокие, люди жалуются.
+A buyer from Kazakhstan will pay 20 per cent above the market. But prices are high at home too, and people are complaining.
+
+Ichki bozorga chiqaramiz: narx tushsin
+Выставим на внутренний рынок: пусть цена упадёт
+Sell at home: bring the price down
+
+Eksportga sotamiz: budjetga ko'proq tushadi
+Продадим на экспорт: в бюджет придёт больше
+Export it: more money for the budget
+
+Kutamiz: aprelda narx yana oshishi mumkin
+Подождём: в апреле цена может ещё вырасти
+Wait: the price may rise again in April
+
+# e_eksport
+Eksport salohiyati
+Экспортный потенциал
+Export potential
+
+Issiqxona kooperativi raisi keldi: pomidorni Qozog'istonga eksport qilmoqchi.
+Пришёл председатель тепличного кооператива: хочет экспортировать помидоры в Казахстан.
+The head of the greenhouse cooperative is here: he wants to export tomatoes to Kazakhstan.
+
+Sertifikat va refrijerator logistikasi qimmat. Tuman 1,2 mlrd so'mlik logistika subsidiyasi bersa, kelasi yildan 200 ta ish o'rni va soliq tushumi oshadi. Bozor yo'qotilsa, pul qaytmaydi.
+Сертификат и перевозка рефрижератором стоят дорого. Если район даст логистическую субсидию 1,2 млрд сумов, со следующего года будет 200 рабочих мест и больше налогов. Потеряем рынок — деньги не вернутся.
+Certification and refrigerated transport are expensive. If the district gives a logistics subsidy of 1.2 bn soums, from next year there will be 200 jobs and more tax revenue. If the market is lost, the money won't come back.
+
+Subsidiya beramiz (1,2 mlrd)
+Дадим субсидию (1,2 млрд)
+Give the subsidy (1.2 bn)
+
+Faqat sertifikatlashga yordam beramiz (0,3 mlrd)
+Поможем только с сертификацией (0,3 млрд)
+Help only with certification (0.3 bn)
+
+Budjetda bunga joy yo'q
+В бюджете на это нет места
+There's no room for this in the budget
+
+# m_hayfsan
+Intizomiy jazo
+Дисциплинарное взыскание
+Disciplinary action
+
+Viloyat hokimligidan qo'ng'iroq.
+Звонок из хокимията области.
+A call from the regional governor's office.
+
+Tumaningiz bo'yicha kamchiliklar: {jazo_sabab}.
+Недостатки по вашему району: {jazo_sabab}.
+Shortcomings in your district: {jazo_sabab}.
+
+{jazo == 1:Farmoyish bilan sizga hayfsan e'lon qilindi. Bu birinchi ogohlantirish.}
+{jazo == 1:Распоряжением вам объявлен выговор. Это первое предупреждение.}
+{jazo == 1:You have been given an official reprimand. This is the first warning.}
+
+{jazo == 2:Ikkinchi jazo: maoshingizning 30 foizi miqdorida jarima. Yana takrorlansa, lavozimdan ozod etilasiz.}
+{jazo == 2:Второе взыскание: штраф в размере 30 процентов зарплаты. Повторится — освободят от должности.}
+{jazo == 2:The second penalty: a fine of 30 per cent of your salary. If it happens again, you'll be dismissed.}
+
+Xatolarni tuzataman, bir haftada reja beraman
+Исправлю ошибки, за неделю представлю план
+I'll put it right and send a plan within a week
+
+Bu adolatsiz, sharoitni bilmaysiz
+Это несправедливо, вы не знаете обстановки
+That's unfair, you don't know the situation here
+
+# m_intizom_ozod
+Lavozimdan ozod etildingiz
+Вас освободили от должности
+You have been dismissed
+
+Viloyat hokimining farmoyishi keldi.
+Пришло распоряжение хокима области.
+The regional governor's order has arrived.
+
+Hayfsan va jarimadan keyin ham kamchiliklar takrorlandi: {jazo_sabab}. Siz lavozimdan ozod etildingiz.
+И после выговора и штрафа недостатки повторились: {jazo_sabab}. Вы освобождены от должности.
+Even after the reprimand and the fine the shortcomings were repeated: {jazo_sabab}. You are dismissed.
+
+Kabinetni bo'shatishga bir kun berildi. Nodira hujjatlarni indamay qabul qilib oldi.
+На то, чтобы освободить кабинет, дали один день. Нодира молча приняла документы.
+You were given one day to clear the office. Nodira took over the papers in silence.
+
+# m_xazina_fosh
+Tekshiruv
+Проверка
+The audit
+
+Hisob palatasi tekshiruvi. Obodonlashtirish jamg'armasidan «xizmat safari» nomi bilan chiqarilgan pul topildi.
+Проверка Счётной палаты. Нашли деньги, которые вывели из фонда благоустройства под видом «командировки».
+An audit by the Accounts Chamber. They found the money taken from the public works fund as a “business trip”.
+
+Hujjatlarda sizning imzongiz. Pul qaytarilmagan. Budjet mablag'ini o'zlashtirish jinoyat.
+На документах ваша подпись. Деньги не возвращены. Присвоение бюджетных средств — преступление.
+Your signature is on the documents. The money was not returned. Misappropriating public funds is a crime.
+
+Hammasini tan olaman
+Признаюсь во всём
+Confess everything
+
+Tan olish jazoni yengillashtirishi mumkin, lekin lavozim bilan xayrlashdingiz.
+Признание может смягчить наказание, но с должностью вы простились.
+A confession may reduce the punishment, but you have lost your post.
+
+Moliya bo'limi boshlig'i aybdor
+Виноват начальник финансового отдела
+The head of finance is to blame
+
+Ilhom Karimov hamma yozishmalarni tergovchiga berdi.
+Илхом Каримов отдал следователю всю переписку.
+Ilhom Karimov gave the investigator all the messages.
+
+# m_pora_fosh
+Pora ochildi
+Взятка раскрыта
+The bribe comes out
+
+Davron Saidov boshqa ish bo'yicha ushlandi va tergovda sizga bergan «sovg'a»larini aytib berdi.
+Даврона Саидова задержали по другому делу, и на следствии он рассказал о «подарках», которые делал вам.
+Davron Saidov was arrested in another case and told the investigators about the “gifts” he had given you.
+
+Telefon yozuvlari, guvohlar bor. Endi gap tushuntirish xatida emas.
+Есть записи телефонных разговоров и свидетели. Объяснительной теперь не обойтись.
+There are phone recordings and witnesses. A letter of explanation won't be enough now.
+
+# m_qarz_yakun
+Qarz
+Долг
+Debt
+
+Kreditlar, qarindoshlardan olingan qarzlar, o'yindagi yo'qotishlar... Bank sudga berdi.
+Кредиты, долги родственникам, проигрыши... Банк подал в суд.
+Bank loans, money owed to relatives, gambling losses... The bank has gone to court.
+
+Bundan chiqishning yo'li bor, lekin hokimlikdan ketishingizga to'g'ri keladi.
+Выход есть, но с должности хокима придётся уйти.
+There's a way out of this, but you'll have to leave office.

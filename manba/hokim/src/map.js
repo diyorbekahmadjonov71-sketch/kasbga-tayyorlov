@@ -174,7 +174,7 @@ export function siteFor(key, loc){
   const m = MAH[loc] || MAH.navbahor;
   const hs = HOUSES.filter(h => h.mah === m.id && !h.me);
   const h = hs[hash(key) % hs.length];
-  return { x: h.gate[0], z: h.gate[1], name: m.n + " mahallasi", mah: m.id, house: h, park: parkFor(h.gate[0], h.gate[1]) };
+  return { x: h.gate[0], z: h.gate[1], name: m.n + " mahallasi", nm: ["{0} mahallasi", m.n], mah: m.id, house: h, park: parkFor(h.gate[0], h.gate[1]) };
 }
 
 // ---------- road graph for the navigator, the bus and traffic ----------

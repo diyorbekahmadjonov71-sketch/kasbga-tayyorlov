@@ -50,7 +50,7 @@ export function createOffice(W, opts = {}){
   const { personSpec, makePerson, animPerson, setMood, setTalking } = opts.people || CARTOON, drawPeople = opts.people ? opts.people.drawPeople : null;
   const { renderer } = W;
   const ME = opts.me || "hokim", AIDE = opts.aide || "nodira", PLATE = opts.plate || "TUMAN HOKIMI", CH = opts.channel || "BOG'ISTON 24";
-  const LIVE = !!W.camFor;
+  const LIVE = !!W.camFor, tr = opts.T || (s => s); // tr: the words of the paper and the television in the chosen language; the name plate stays Uzbek, as in a real office
   const scene = new THREE.Scene();
   scene.background = new THREE.Color("#141a22");
   const camera = new THREE.PerspectiveCamera(40, 1, .05, 80);
@@ -265,9 +265,9 @@ export function createOffice(W, opts = {}){
     const x = docTex.userData.x, w = 1240, h = 886;
     x.fillStyle = "#fbf8f1"; x.fillRect(0, 0, w, h);
     x.fillStyle = "rgba(0,0,0,.05)"; x.fillRect(0, h - 10, w, 10);
-    const [kname, kc] = DOC_KIND[d.kind] || DOC_KIND.masala;
+    const [kn0, kc] = DOC_KIND[d.kind] || DOC_KIND.masala, kname = tr(kn0);
     x.fillStyle = "#6b6b6b"; x.font = `600 24px ${FONT}`; x.textAlign = "center"; x.textBaseline = "alphabetic";
-    x.fillText("O'ZBEKISTON RESPUBLIKASI · BOG'ISTON TUMANI HOKIMLIGI".replace(/'/g, "ʻ"), w / 2, 58);
+    x.fillText(tr("O'ZBEKISTON RESPUBLIKASI · BOG'ISTON TUMANI HOKIMLIGI").replace(/'/g, "ʻ"), w / 2, 58);
     x.fillStyle = kc; x.fillRect(70, 78, w - 140, 4);
     x.textAlign = "left"; x.font = `800 28px ${FONT}`; const kw = x.measureText(kname).width + 40;
     x.fillStyle = kc; roundRect(x, 70, 104, kw, 48, 24); x.fill(); x.fillStyle = "#fff"; x.fillText(kname, 90, 138);
@@ -284,7 +284,7 @@ export function createOffice(W, opts = {}){
     x.fillStyle = "#777"; x.font = `500 24px ${FONT}`; x.fillText(d.foot || "", 70, h - 52);
     // stamp
     x.save(); x.translate(w - 210, h - 140); x.rotate(-.2); x.globalAlpha = .55; x.strokeStyle = kc; x.lineWidth = 7; x.beginPath(); x.arc(0, 0, 92, 0, 7); x.stroke(); x.lineWidth = 3; x.beginPath(); x.arc(0, 0, 76, 0, 7); x.stroke();
-    x.fillStyle = kc; let sf = 28; x.font = `800 ${sf}px ${FONT}`; while(x.measureText(d.stamp || "IJRO UCHUN").width > 140 && sf > 14){ sf--; x.font = `800 ${sf}px ${FONT}`; } x.textAlign = "center"; x.fillText(d.stamp || "IJRO UCHUN", 0, 10); x.restore();
+    x.fillStyle = kc; let sf = 28; x.font = `800 ${sf}px ${FONT}`; while(x.measureText(d.stamp || tr("IJRO UCHUN")).width > 140 && sf > 14){ sf--; x.font = `800 ${sf}px ${FONT}`; } x.textAlign = "center"; x.fillText(d.stamp || tr("IJRO UCHUN"), 0, 10); x.restore();
     docTex.needsUpdate = true;
   }
   function roundRect(x, a, b, w, h, r){ x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
@@ -342,9 +342,9 @@ export function createOffice(W, opts = {}){
   function drawTvCap(label, live = true){
     const x = tvCapTex.userData.x; x.fillStyle = "#0b0f14"; x.fillRect(0, 0, 1024, 72);
     x.textBaseline = "middle"; x.textAlign = "left";
-    if(live){ x.fillStyle = "#d92b2b"; roundRect(x, 14, 14, 110, 44, 8); x.fill(); x.fillStyle = "#fff"; x.font = `800 26px ${FONT}`; x.fillText("JONLI", 34, 37); }
-    x.fillStyle = "#e9eef4"; x.font = `700 30px ${FONT}`; x.fillText(label, live ? 142 : 24, 37);
-    x.fillStyle = "#8fa0b3"; x.font = `600 24px ${FONT}`; x.textAlign = "right"; x.fillText(CH.replace("'", "ʻ"), 1004, 37);
+    let lw = 0; if(live){ const w0 = tr("JONLI"); x.font = `800 26px ${FONT}`; lw = x.measureText(w0).width + 40; x.fillStyle = "#d92b2b"; roundRect(x, 14, 14, lw, 44, 8); x.fill(); x.fillStyle = "#fff"; x.fillText(w0, 34, 37); }
+    x.fillStyle = "#e9eef4"; x.font = `700 30px ${FONT}`; x.fillText(label, live ? lw + 32 : 24, 37);
+    x.fillStyle = "#8fa0b3"; x.font = `600 24px ${FONT}`; x.textAlign = "right"; x.fillText(tr(CH).replace("'", "ʻ"), 1004, 37);
     tvCapTex.needsUpdate = true;
   }
 
@@ -359,7 +359,7 @@ export function createOffice(W, opts = {}){
       chartTex.needsUpdate = true; tvShow(chartTex); drawTvCap(tvLabel, true); return;
     }
     tvMode = "live"; tvLoc = loc; tvShow(null);
-    tvLabel = label || (W.locs[loc] && W.locs[loc].name) || ""; drawTvCap(tvLabel, true); tvAng = 0; tvFrame = 0;
+    tvLabel = label || (W.locs[loc] && tr(W.locs[loc].name)) || ""; drawTvCap(tvLabel, true); tvAng = 0; tvFrame = 0;
   }
   function tvCall(img, name, role){
     tvMode = "call"; const x = callTex.userData.x, w = 1024, h = 576;
@@ -369,7 +369,7 @@ export function createOffice(W, opts = {}){
     if(img){ const im = new Image(); im.onload = () => draw(im); im.src = img; }
     x.fillStyle = "#fff"; x.font = `800 40px ${FONT}`; x.textAlign = "center"; x.fillText(name || "", w / 2, 480);
     x.fillStyle = "#9fb3c8"; x.font = `600 26px ${FONT}`; x.fillText(role || "", w / 2, 522);
-    x.fillStyle = "#2ecc71"; x.beginPath(); x.arc(60, 50, 10, 0, 7); x.fill(); x.fillStyle = "#cfe"; x.font = `700 24px ${FONT}`; x.textAlign = "left"; x.fillText("Video qo'ng'iroq".replace("'", "ʻ").replace("'", "ʻ"), 80, 58);
+    x.fillStyle = "#2ecc71"; x.beginPath(); x.arc(60, 50, 10, 0, 7); x.fill(); x.fillStyle = "#cfe"; x.font = `700 24px ${FONT}`; x.textAlign = "left"; x.fillText(tr("Video qo'ng'iroq").replace("'", "ʻ").replace("'", "ʻ"), 80, 58);
     callTex.needsUpdate = true; tvShow(callTex); drawTvCap(name || "", false);
   }
 
@@ -560,7 +560,7 @@ export function createOffice(W, opts = {}){
   }
   function onPointer(e){ const r = renderer.domElement.getBoundingClientRect(); pointer.x = ((e.clientX - r.left) / r.width - .5) * 2; pointer.y = ((e.clientY - r.top) / r.height - .5) * 2; }
   window.addEventListener("pointermove", onPointer);
-  setTOD("day"); tvLive("tuman"); if(LIVE) drawTvCap(W.locs.tuman.name, true);
+  setTOD("day"); tvLive("tuman"); if(LIVE) drawTvCap(tr(W.locs.tuman.name), true);
   return {
     /** the first look at this room must not stop the game: its programs, pictures and shadows are made ready behind the start window */
     warm: async () => { const put = () => { if(drawPeople) drawPeople(scene, camera, 0, { H: 1.84, floor: 0, shade: false }); }; put(); await warm(renderer, scene, camera); put(); rehearse(renderer, scene, camera, o => o.geometry && o.geometry.instanceCount === 0); if(LIVE) W.rehearseTo(rt, tvCam); },
@@ -568,7 +568,7 @@ export function createOffice(W, opts = {}){
     render, resize, setTOD, setSeason, setBottomInset, setTopInset,
     setActor, enter, leave, leaveGuests, freeSeat, has: id => !!actors[id] && actors[id].state !== "leaving",
     anchor, talk, mood, lookAll, shot, shotKey: () => shotKey, setDoc, doc: () => doc,
-    tvLive, tvCall, ring, phonePose,
+    tvLive, tvCall, ring, phonePose, /** the words on the television again: the language was changed */ relabel: () => { if(tvMode === "live") tvLive(tvLoc); },
     dispose: () => { window.removeEventListener("pointermove", onPointer); rt.dispose(); }
   };
 }

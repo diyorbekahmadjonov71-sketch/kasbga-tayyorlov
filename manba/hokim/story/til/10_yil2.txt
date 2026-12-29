@@ -1,0 +1,648 @@
+# k_kengash
+Kengash oldida hisobot
+Отчёт перед Кенгашем
+Reporting to the council
+
+{yil}-yil yakuni. Tuman xalq deputatlari Kengashi sessiyasida hisobot berasiz.
+Конец {yil} года. Вы отчитываетесь на сессии районного Кенгаша народных депутатов.
+The end of {yil}. You report to a session of the District Council of People's Deputies.
+
+2023-yilgi Konstitutsiyadan beri hokim Kengashga raislik qilmaydi. Kengash raisi alohida saylanadi va hokimdan hisobot so'raydi.
+Со времён Конституции 2023 года хоким не возглавляет Кенгаш. Его председателя избирают отдельно, и он требует у хокима отчёта.
+Since the 2023 Constitution the governor no longer chairs the council. Its chair is elected separately and holds the governor to account.
+
+Hurmatli hokim, deputatlar savol beradi.
+Уважаемый хоким, у депутатов есть вопросы.
+Governor, the deputies have questions.
+
+Sho'rko'lda 3 100 kishi hamon ichimlik suvisiz. Bu yil nega boshqa loyihalar ustun bo'ldi?
+В Шуркуле 3 100 человек всё ещё без питьевой воды. Почему в этом году важнее оказались другие проекты?
+In Shorkol 3,100 people still have no drinking water. Why did other projects come first this year?
+
+Sho'rko'l suvi bo'yicha ish boshlangani yaxshi. Lekin markaz ko'chalari hali ham chuqur. Keyingi rejangiz qanday?
+Хорошо, что по воде в Шуркуле началась работа. Но улицы центра всё ещё в ямах. Каков ваш дальнейший план?
+It's good that work on Shorkol's water has begun. But the streets of the centre are still full of potholes. What is your next plan?
+
+Kambag'al oilalar ro'yxatidan 60 oila «chiqarilgan», lekin ularning daromadi o'zgarmagan, degan murojaatlar bor. Izoh bering.
+Есть обращения, что 60 семей «вывели» из списка малообеспеченных, хотя доход у них не изменился. Прокомментируйте.
+We have had complaints that 60 families were “removed” from the low-income list although their income hasn't changed. Your comment?
+
+Bog'cha va maktab o'rinlari bo'yicha qanday natijaga erishdik? Tug'ilish kamayayotgan bo'lsa, rejalar o'zgaradimi?
+Каких результатов мы добились по местам в детсадах и школах? Если рождаемость падает, изменятся ли планы?
+What have we achieved on kindergarten and school places? If births are falling, will the plans change?
+
+Istiqlol bog'i yonidagi yer auksionsiz berilgani haqida aholi murojaatlari ko'p. Qaysi hujjat asosida berildi?
+Много обращений жителей о том, что землю у парка Истиклол отдали без аукциона. На основании какого документа?
+Many residents write that the land by Istiqlol Park was given away without an auction. On the basis of what document?
+
+Qish va sel mavsumidan xulosalaringiz qanday? Keyingi yil uchun tayyorgarlik bormi?
+Какие выводы вы сделали из зимы и сезона селей? Есть ли подготовка на следующий год?
+What have you learned from the winter and the mudflow season? Are you prepared for next year?
+
+Siz lavozimga sud qarori bilan qaytdingiz. Bu davrdagi bo'shliqni qanday to'ldirasiz?
+Вы вернулись в должность по решению суда. Как восполните упущенное за это время?
+You returned to office by a court ruling. How will you make up for the time lost?
+
+Tuman tergov ostida. Aholi ishonchini qanday tiklaysiz?
+Район под следствием. Как вы вернёте доверие людей?
+The district is under investigation. How will you win back people's trust?
+
+Besh yillik natijalarni sarhisob qilsak bo'ladimi?
+Подведём итоги пяти лет?
+Shall we sum up the results of five years?
+
+Raqamlar bilan halol javob beraman: nima bo'ldi, nima bo'lmadi va keyingi qadamlar
+Отвечу честно и с цифрами: что получилось, что нет и какие шаги дальше
+Answer honestly with numbers: what worked, what didn't, and the next steps
+
+Deputatlar hamma narsaga rozi emas, lekin hisobot ochiq bo'lgani qayd etildi.
+Депутаты согласны не со всем, но отметили, что отчёт был открытым.
+The deputies don't agree with everything, but they noted that the report was open.
+
+Yutuqlarni ko'rsataman, muammolarni oldingi rahbariyatga bog'layman
+Покажу успехи, а проблемы свяжу с прежним руководством
+Show the successes and blame the problems on the previous leadership
+
+Zalda norozi shovqin. Bloger Madina «Hisobot emas, reklama» deb yozdi.
+В зале недовольный гул. Блогер Мадина написала: «Не отчёт, а реклама».
+An unhappy murmur in the hall. The blogger Madina wrote, “Not a report, an advert.”
+
+Har bir mahalla uchun ochiq reja e'lon qilaman: muddat va mas'ul bilan
+Объявлю открытый план по каждой махалле: со сроками и ответственными
+Publish an open plan for every mahalla, with deadlines and names
+
+Deputatlar rejani ijro nazoratiga oldi. Endi har chorakda hisob berasiz.
+Депутаты взяли план на контроль. Теперь вы отчитываетесь каждый квартал.
+The deputies will monitor the plan. Now you report every quarter.
+
+# v_gaz_ballon
+Suyultirilgan gaz
+Сжиженный газ
+Bottled gas
+
+Muqaddas opa, 58 yosh, Oqsoy mahallasi.
+Мукаддас-опа, 58 лет, махалля Аксай.
+Muqaddas opa, 58, Oqsoy mahalla.
+
+Mahallamiz tabiiy gazga ulanmagan. Ballon gaz shoxobchasida navbat ikki kun, narxi ham oshib ketdi. Uyda nevaram bor, chaqaloq.
+В нашей махалле нет природного газа. За баллоном на станции стоят по два дня, и цена выросла. А дома внучка, грудная.
+Our mahalla has no mains gas. The queue for bottled gas is two days long and the price has shot up. I have a baby grandchild at home.
+
+Tumanda 3 600 xonadon gazlashtirilmagan.
+В районе 3 600 домов без газа.
+3,600 homes in the district have no mains gas.
+
+Ijtimoiy xodim bilan ro'yxat tuzib, chaqaloqli va keksa oilalarga ballonni uyiga yetkazish tartibini joriy qilaman
+Составим список с соцработником и наладим доставку баллонов домой семьям с младенцами и пожилыми
+Draw up a list with social workers and have bottles delivered to families with babies and elderly people
+
+Birinchi hafta 410 oilaga yetkazildi. Navbat ham qisqardi.
+За первую неделю баллоны получили 410 семей. И очередь сократилась.
+In the first week 410 families got their bottles. The queue got shorter too.
+
+Hammaga hokimlik hisobidan ballon sotib olib beraman
+Куплю баллоны всем за счёт хокимията
+Buy bottles for everyone at the district's expense
+
+Mablag' tez tugadi, boshqa tumanlardan ham «bizga ham» degan murojaatlar keldi.
+Деньги быстро кончились, а из других районов пошли обращения: «И нам тоже».
+The money ran out fast, and requests came in from other districts: “Us too.”
+
+Gaz ta'minoti tashkilotiga murojaat yuboring, ular hal qiladi
+Направьте обращение газовикам, они решат
+Write to the gas company, they'll deal with it
+
+Muqaddas opa yig'lab chiqib ketdi.
+Мукаддас-опа вышла в слезах.
+Muqaddas opa left in tears.
+
+# v_qarindosh
+Qarindosh
+Родственник
+A relative
+
+Jamshid, xolangizning o'g'li, 33 yosh.
+Жамшид, сын вашей тёти, 33 года.
+Jamshid, your aunt's son, 33.
+
+{ayol:Opa|Aka}, obodonlashtirish boshqarmasi boshlig'i o'rni bo'shabdi. Men qurilish institutini bitirganman, ishni bilaman. Bir og'iz gapingiz kifoya.
+{ayol:Сестра|Брат}, освободилось место начальника управления благоустройства. Я окончил строительный институт, дело знаю. Одного твоего слова хватит.
+The post of head of public works is open. I finished the construction institute, I know the job. One word from you is enough.
+
+Tayinlayman. O'zimizning odam ishonchli bo'ladi
+Назначу. Свой человек надёжнее
+Appoint him. Family can be trusted
+
+Rahmat, {ayol:opa|aka}! Uyda hamma sizni duo qilyapti.
+Спасибо, {ayol:сестра|брат}! Дома все за тебя молятся.
+Thank you! Everyone at home is praying for you.
+
+Ochiq tanlovda qatnashsin. Men esa manfaatlar to'qnashuvini e'lon qilib, tanlovdan chetlanaman
+Пусть участвует в открытом конкурсе. А я заявлю о конфликте интересов и отстранюсь
+Let him enter an open competition. I'll declare a conflict of interest and step aside
+
+Tanlovda uch nomzod bor edi. Jamshid ikkinchi o'rinni oldi. Uyda biroz xafagarchilik bo'ldi, lekin hujjatlar toza.
+В конкурсе было три кандидата. Жамшид занял второе место. Дома немного обиделись, зато документы чистые.
+There were three candidates. Jamshid came second. There were some hurt feelings at home, but the paperwork is clean.
+
+Yo'q, qarindoshlarim mening tizimimda ishlamaydi
+Нет, мои родственники в моей системе не работают
+No, my relatives don't work in my system
+
+{ayol:Opa|Aka}, men ham fuqaroman-ku... Tanlovda qatnashish huquqim yo'qmi?
+{ayol:Сестра|Брат}, я ведь тоже гражданин... Разве у меня нет права участвовать в конкурсе?
+But I'm a citizen too... Don't I have the right to apply?
+
+Qarindoshni taqiqlash shart emas. Muhimi u sizga bo'ysunmasin va siz uning tayinlovida qatnashmang.
+Запрещать родственнику не обязательно. Важно, чтобы он вам не подчинялся и чтобы вы не участвовали в его назначении.
+You don't have to ban relatives. What matters is that he doesn't report to you and that you take no part in appointing him.
+
+# n_qarindosh
+«Hokimning xolavachchasi boshqarma boshlig'i»
+«Двоюродный брат хокима — начальник управления»
+“Governor's cousin heads the department”
+
+Odob-axloq komissiyasi manfaatlar to'qnashuvi haqida xabar berilmaganini aniqladi. Tayinlov qayta ko'rib chiqilmoqda.
+Комиссия по этике установила, что о конфликте интересов не сообщили. Назначение пересматривают.
+The ethics commission found that the conflict of interest had not been declared. The appointment is under review.
+
+# m_bogcha_maktab
+Bog'chami yoki maktab?
+Детсад или школа?
+Kindergarten or school?
+
+Ta'lim uchun 20 mlrd so'm bor. Nodira yangi demografik prognozni olib keldi.
+На образование есть 20 млрд сумов. Нодира принесла новый демографический прогноз.
+There are 20 bn soums for education. Nodira has brought a new population forecast.
+
+Tug'ilish yiliga 3–4% kamaymoqda. 3–6 yoshli bolalar hozir 18 400, 2031-yilga taxminan 17 100 bo'ladi. Bog'cha qamrovi 71%, 80% ga chiqish uchun 1 650 o'rin kerak.
+Рождаемость падает на 3–4% в год. Детей 3–6 лет сейчас 18 400, к 2031 году будет примерно 17 100. Охват детсадами 71%, чтобы дойти до 80%, нужно 1 650 мест.
+Births are falling by 3–4% a year. There are 18,400 children aged 3 to 6 now; by 2031 there will be about 17,100. Kindergartens cover 71%, and reaching 80% takes 1,650 more places.
+
+Maktabda esa boshqa manzara: 2019–2022-yillarda tug'ilgan katta avlod hozir maktabga kirmoqda. O'quvchilar yana 6–7 yil o'sadi, tanqislik 6 300 o'rin.
+В школах картина другая: сейчас туда идёт большое поколение 2019–2022 годов рождения. Число учеников будет расти ещё 6–7 лет, не хватает 6 300 мест.
+Schools are a different picture: the big generation born in 2019–2022 is starting school now. Pupil numbers will grow for another 6–7 years, and we're short of 6,300 places.
+
+Davlat bog'chasi 300 o'rin: 18 mlrd. Maktab ilovasi 600 o'rin: 18 mlrd. Kamida 150 o'rinli nodavlat bog'chalar uchun davlat 5 mlrd gacha, 7 yilga imtiyozli kredit beradi. Hokimlik faqat yer va kommunikatsiyani ta'minlaydi.
+Государственный детсад на 300 мест: 18 млрд. Школьная пристройка на 600 мест: 18 млрд. Для частных детсадов от 150 мест государство даёт льготный кредит до 5 млрд на 7 лет. Хокимият обеспечивает только землю и коммуникации.
+A state kindergarten for 300: 18 bn. A school extension for 600: 18 bn. For private kindergartens with at least 150 places the state gives a low-interest loan of up to 5 bn for 7 years. The district only provides land and utilities.
+
+Ikkita davlat bog'chasi (20 mlrd, 600 o'rin)
+Два государственных детсада (20 млрд, 600 мест)
+Two state kindergartens (20 bn, 600 places)
+
+Bog'cha navbati keskin qisqaradi. Maktablar esa uch smenada qoladi.
+Очередь в детсады резко сократится. А школы останутся в три смены.
+The kindergarten queue will shrink sharply. But schools stay on three shifts.
+
+Maktab ilovasi (18 mlrd) va 2 ta nodavlat bog'cha uchun yer va kommunikatsiya (2 mlrd)
+Школьная пристройка (18 млрд), а также земля и коммуникации для 2 частных детсадов (2 млрд)
+A school extension (18 bn) plus land and utilities for 2 private kindergartens (2 bn)
+
+Ikki tadbirkor kreditga ariza berdi. Davlat puli bilan ham maktab, ham bog'cha o'rni paydo bo'ladi.
+Два предпринимателя подали на кредит. За государственные деньги появятся места и в школе, и в детсаду.
+Two entrepreneurs applied for the loan. The same public money brings both school and kindergarten places.
+
+Cheklangan budjetda boshqalarning mablag'ini jalb qilish dastagi juda katta.
+Когда бюджет ограничен, привлечь чужие средства — очень сильный рычаг.
+On a tight budget, bringing in other people's money is a very powerful lever.
+
+Bitta davlat bog'chasi (18 mlrd), qolganini zaxiraga
+Один государственный детсад (18 млрд), остальное в резерв
+One state kindergarten (18 bn), the rest in reserve
+
+Ehtiyotkor yo'l. Lekin maktab muammosi joyida qoldi.
+Осторожный путь. Но проблема школ осталась.
+A cautious way. But the school problem hasn't moved.
+
+# n_maktab_smena
+Ota-onalar: «Bolalarimiz kechki soat 6 da maktabdan qaytmoqda»
+Родители: «Наши дети возвращаются из школы в 6 вечера»
+Parents: “Our children get home from school at 6 in the evening”
+
+14-maktabda uchinchi smena darslari qorong'ida tugamoqda. Ota-onalar maktab oldiga yig'ildi.
+В школе № 14 уроки третьей смены заканчиваются в темноте. Родители собрались у школы.
+At School 14 the third shift finishes after dark. Parents gathered outside the school.
+
+# v_yoshlar_it
+Dasturlash to'garagi
+Кружок программирования
+A coding club
+
+Zarina Ergasheva, 19 yosh, talaba.
+Зарина Эргашева, 19 лет, студентка.
+Zarina Ergasheva, 19, a student.
+
+Tumanda 40 ga yaqin yosh mustaqil dasturlashni o'rganyapmiz. Internet sekin, uchrashadigan joy yo'q. Eski kutubxona binosi bo'sh turibdi.
+В районе около 40 молодых людей сами учатся программировать. Интернет медленный, собраться негде. А старое здание библиотеки пустует.
+About 40 of us in the district are teaching ourselves to code. The internet is slow and we have nowhere to meet. The old library building is standing empty.
+
+Kutubxona binosini IT-markazga aylantiramiz: ta'mir, internet, kompyuterlar (2 mlrd)
+Превратим библиотеку в IT-центр: ремонт, интернет, компьютеры (2 млрд)
+Turn the library into an IT centre: repairs, internet, computers (2 bn)
+
+Zarina mahallalarda e'lon tarqatdi: birinchi oyda 160 kishi yozildi.
+Зарина разнесла объявления по махаллям: в первый месяц записались 160 человек.
+Zarina put up notices in the mahallas: 160 people signed up in the first month.
+
+Binoni xususiy o'quv markaziga auksion orqali ijaraga beramiz, ular kurs ochadi
+Сдадим здание через аукцион частному учебному центру, он откроет курсы
+Lease the building by auction to a private training centre that will run courses
+
+Kurslar ochildi, lekin pullik. Kam ta'minlangan oilalar yoshlari kira olmadi.
+Курсы открылись, но платные. Молодёжь из небогатых семей туда не попала.
+The courses opened, but they cost money. Young people from poorer families couldn't join.
+
+Hozir budjet yo'q, keyinroq
+Сейчас бюджета нет, позже
+There's no budget now, maybe later
+
+Zarina: «Unda biz ham Toshkentga ketamiz».
+Зарина: «Тогда и мы уедем в Ташкент».
+Zarina: “Then we'll leave for Tashkent too.”
+
+# v_qurilish_nizo
+Qo'shnining ikkinchi qavati
+Второй этаж соседа
+The neighbour's second floor
+
+Ravshan Hamidov, 45 yosh, Navbahor mahallasi.
+Равшан Хамидов, 45 лет, махалля Навбахор.
+Ravshan Hamidov, 45, Navbahor mahalla.
+
+Qo'shnim ruxsatsiz ikkinchi qavat qurdi, ko'chaga 1,5 metr chiqib ketdi. Hovlimga quyosh tushmaydi, yomg'ir suvi menikiga oqadi.
+Сосед без разрешения построил второй этаж и вылез на улицу на полтора метра. В мой двор не попадает солнце, дождевая вода течёт ко мне.
+My neighbour built a second floor without a permit and pushed 1.5 metres into the street. My yard gets no sun and his rainwater runs into it.
+
+Qurilish inspeksiyasi tekshirsin: kadastr bo'yicha chegarani aniqlab, buzilgan qismini qonun bo'yicha olib tashlatamiz
+Пусть проверит строительная инспекция: определим границу по кадастру, а нарушение уберут по закону
+Send the building inspectorate: check the boundary in the cadastre and have the violation removed by law
+
+Inspeksiya ko'chaga chiqqan qismni buzishni buyurdi. Qo'shni sudga berdi, lekin hujjatlar toza.
+Инспекция велела снести часть, вышедшую на улицу. Сосед подал в суд, но документы чистые.
+The inspectorate ordered the part in the street to be pulled down. The neighbour went to court, but the paperwork is clean.
+
+Ikkalangizni chaqirib, mahalla raisi ishtirokida murosa qilamiz
+Вызову обоих, договоримся с участием председателя махалли
+Call both of them in and find a compromise with the mahalla chairman
+
+Qo'shni tarnovni to'g'riladi, lekin qavat joyida qoldi. Murosa yarim adolat.
+Сосед поправил водосток, но этаж остался. Компромисс — это полсправедливости.
+My neighbour fixed the gutter, but the floor stayed. A compromise is half of justice.
+
+Fuqarolik nizosi, sudga boring
+Это гражданский спор, идите в суд
+It's a civil dispute, go to court
+
+Sud bir yil davom etadi...
+Суд тянется целый год...
+A court case takes a year...
+
+# m_gisht
+Tutun va ish o'rinlari
+Дым и рабочие места
+Smoke and jobs
+
+Navbahor aholisi g'isht zavodidan shikoyat qilmoqda.
+Жители Навбахора жалуются на кирпичный завод.
+Navbahor residents are complaining about the brick factory.
+
+Poliklinika ma'lumoti: Navbahorda bolalarda nafas yo'llari kasalliklari bilan murojaat bir yilda 38% oshgan. Ekologiya inspeksiyasi zavodda filtrlar yo'qligini aniqladi.
+Данные поликлиники: в Навбахоре обращений с болезнями дыхательных путей у детей за год стало больше на 38%. Экологическая инспекция установила, что на заводе нет фильтров.
+The clinic's data: in Navbahor visits for children's breathing problems rose 38% in a year. The environmental inspectorate found that the factory has no filters.
+
+Zavodda 140 kishi ishlaydi, yiliga 2,1 mlrd soliq to'laydi.
+На заводе работают 140 человек, он платит 2,1 млрд налогов в год.
+The factory employs 140 people and pays 2.1 bn in taxes a year.
+
+Hokim {ayol:opa|aka}, filtrga pulim yo'q. Yopsangiz, 140 oila ko'chada qoladi.
+Хоким, на фильтр у меня денег нет. Закроете — 140 семей окажутся на улице.
+Governor, I have no money for a filter. Close me down and 140 families are out on the street.
+
+Faoliyatni sud orqali to'xtatish
+Остановить работу через суд
+Stop it through the court
+
+Havo tozalandi. 140 ishchi esa yangi ish qidirmoqda.
+Воздух стал чище. А 140 рабочих ищут новую работу.
+The air got cleaner. And 140 workers are looking for new jobs.
+
+6 oy muddat: filtr o'rnatish, havoni o'lchaydigan datchik va ochiq monitoring. Bajarilmasa, yopiladi
+Срок 6 месяцев: поставить фильтр, датчик воздуха и открытый мониторинг. Не выполнит — закроем
+Give 6 months: a filter, an air sensor and open monitoring. If not, it closes
+
+Egasi bank krediti oldi. Datchik ko'rsatkichlari endi mahalla chatiga chiqadi.
+Владелец взял банковский кредит. Показания датчика теперь выходят в чат махалли.
+The owner took out a bank loan. The sensor readings now go to the mahalla chat.
+
+Zavodni sanoat zonasiga ko'chirish uchun yer va qisman subsidiya (6 mlrd)
+Земля и частичная субсидия на перенос завода в промзону (6 млрд)
+Land and a partial subsidy to move the factory to the industrial zone (6 bn)
+
+Qimmat, lekin ham havo, ham ish o'rinlari saqlanadi.
+Дорого, зато сохранятся и воздух, и рабочие места.
+It's expensive, but it saves both the air and the jobs.
+
+Hozircha tegmaymiz: ish o'rinlari muhimroq
+Пока не трогаем: рабочие места важнее
+Leave it for now: the jobs matter more
+
+Navbahorliklar: «Bizning bolalarimiz sog'lig'i 140 ish o'rnidan arzonmi?»
+Навбахорцы: «Здоровье наших детей дешевле 140 рабочих мест?»
+Navbahor residents: “Is our children's health worth less than 140 jobs?”
+
+# n_gisht_filtr
+G'isht zavodi filtr o'rnatdi: chang 70% kamaydi
+Кирпичный завод поставил фильтр: пыли на 70% меньше
+Brick factory fits a filter: 70% less dust
+
+Mahalla chatidagi datchik ko'rsatkichlari 6 oyda me'yorga tushdi. Zavod ishchilari ishda qoldi.
+За 6 месяцев показания датчика в чате махалли пришли в норму. Рабочие остались на местах.
+Within 6 months the sensor readings in the mahalla chat were back to normal. The workers kept their jobs.
+
+# n_gisht_bola
+Navbahorda bolalar kasallanishi yana oshdi
+В Навбахоре дети снова стали чаще болеть
+Children's illnesses rise again in Navbahor
+
+Ota-onalar viloyatga jamoaviy murojaat yo'lladi. Ekologiya qo'mitasi zavodga jarima soldi.
+Родители отправили коллективное обращение в область. Комитет экологии оштрафовал завод.
+Parents sent a joint appeal to the region. The ecology committee fined the factory.
+
+# v_ayol_himoya
+Yordam so'rab
+Просьба о помощи
+Asking for help
+
+Saodat, 31 yosh. Ko'zida qora dog'.
+Саодат, 31 год. Под глазом синяк.
+Saodat, 31. She has a black eye.
+
+Erim ichadi va uradi. Qaynonam «sabr qil» deydi. Ikki bolam bor, ketadigan joyim yo'q.
+Муж пьёт и бьёт меня. Свекровь говорит: «Терпи». У меня двое детей, идти мне некуда.
+My husband drinks and hits me. My mother-in-law says “be patient”. I have two children and nowhere to go.
+
+Xotin-qizlar faoli va IIB bilan bog'layman: himoya orderi, vaqtinchalik boshpana va yuridik yordam
+Свяжу вас с активисткой по делам женщин и с милицией: охранный ордер, временное жильё и помощь юриста
+Put her in touch with the women's officer and the police: a protection order, a temporary shelter and legal help
+
+Profilaktika inspektori himoya orderi rasmiylashtirdi. Saodat bolalari bilan vaqtincha xavfsiz joyga joylashdi.
+Инспектор профилактики оформил охранный ордер. Саодат с детьми временно живёт в безопасном месте.
+The prevention inspector issued a protection order. Saodat and her children are in a safe place for now.
+
+Bunday holatda «oilaviy masala» deb qaytarish xavfli. Mutaxassislarga yo'naltirish kerak.
+В таком случае отправлять назад со словами «дело семейное» опасно. Нужно направить к специалистам.
+In a case like this, sending someone away because “it's a family matter” is dangerous. They need to be referred to specialists.
+
+Mahalla raisi ikkalangizni yarashtirsin
+Пусть председатель махалли вас помирит
+Let the mahalla chairman reconcile you two
+
+Ikki haftadan keyin Saodat yana keldi, bu safar kasalxonadan.
+Через две недели Саодат пришла снова, на этот раз из больницы.
+Two weeks later Saodat came back, this time from the hospital.
+
+Eringizni chaqirib, o'zim gaplashaman
+Вызову вашего мужа и сам{ayol:а|} с ним поговорю
+Call your husband in and talk to him myself
+
+Eri «uydagi gap uyda qolsin» dedi. Uyda vaziyat yomonlashdi. Siz mutaxassis emassiz.
+Муж сказал: «Что в доме, то пусть в доме и останется». Дома стало хуже. Вы не специалист.
+The husband said, “What happens at home stays at home.” Things got worse there. You are not a specialist.
+
+# v_avtobus
+Avtobus yo'q
+Нет автобуса
+No bus
+
+Oqsoylik talabalar guruhi.
+Группа студентов из Аксая.
+A group of students from Oqsoy.
+
+Kollejga 9 km. Avtobus ertalab bitta, kechqurun yo'q. Qizlar qorong'ida yo'lda qoladi.
+До колледжа 9 км. Автобус утром один, вечером его нет. Девушки остаются на дороге в темноте.
+It's 9 km to college. There's one bus in the morning and none in the evening. The girls are left on the road in the dark.
+
+Yangi yo'nalish: tanlov orqali xususiy tashuvchi, hokimlik birinchi yil ziyonni qoplaydi (0,8 mlrd)
+Новый маршрут: частный перевозчик по конкурсу, убытки первого года покрывает хокимият (0,8 млрд)
+A new route: a private carrier chosen by tender, with the district covering the first year's losses (0.8 bn)
+
+Kuniga 6 qatnov. Bir yildan keyin yo'nalish o'zini oqlay boshladi.
+Шесть рейсов в день. Через год маршрут начал окупаться.
+Six trips a day. A year later the route began to pay for itself.
+
+Kollej yotoqxonasida joy ajratishni so'rayman
+Попрошу места в общежитии колледжа
+Ask for places in the college dormitory
+
+Yotoqxonada 20 o'rin bor, talabalar esa 140 nafar.
+В общежитии 20 мест, а студентов 140.
+The dormitory has 20 places, and there are 140 of us.
+
+Taksi xizmatlari bor-ku
+Есть же такси
+There are taxis, aren't there?
+
+Taksi kuniga 30 ming. Talaba stipendiyasidan ko'p.
+Такси — 30 тысяч в день. Это больше стипендии.
+A taxi is 30,000 a day. That's more than a student grant.
+
+# m_kambagal
+Ro'yxatni «tozalash»
+«Почистить» список
+“Cleaning up” the list
+
+Viloyatdan topshiriq: chorak oxirigacha kambag'al oilalar soni 30% kamayishi kerak.
+Поручение из области: до конца квартала число малообеспеченных семей должно снизиться на 30%.
+An order from the region: the number of low-income families must fall by 30% by the end of the quarter.
+
+Navbahor mahallasi raisi Karim aka maslahat bilan keldi.
+Председатель махалли Навбахор Карим-ака пришёл с советом.
+Karim aka, chairman of the Navbahor mahalla, has come with some advice.
+
+Ro'yxatda 212 oila. Ochig'ini aytay: ulardan 60 tasini «kambag'allikdan chiqdi» deb yozamiz. Baribir yordam olib bo'lishgan. Hamma mahallalar shunday qilyapti.
+В списке 212 семей. Скажу прямо: 60 из них запишем как «вышедшие из бедности». Помощь они всё равно уже получили. Все махалли так делают.
+There are 212 families on the list. Let me be frank: we'll write down 60 of them as “no longer poor”. They've already had their help anyway. Every mahalla does it.
+
+Haqiqatda esa shu chorakda daromadi oshgan oilalar 18 ta.
+А на деле за этот квартал доход вырос у 18 семей.
+In reality, 18 families' incomes went up this quarter.
+
+60 oilani ro'yxatdan chiqaramiz, ko'rsatkich bajarilsin
+Выведем 60 семей из списка, пусть показатель выполнится
+Take 60 families off the list so the target is met
+
+Viloyat sizni yig'ilishda maqtadi.
+На областном совещании вас похвалили.
+You were praised at the regional meeting.
+
+Haqiqiy natija: 18 oila. Qolganlarga kasb, kredit va tomorqa bo'yicha aniq reja
+Реальный результат: 18 семей. Остальным чёткий план: профессия, кредит, приусадебный участок
+The real result: 18 families. For the rest, a clear plan: skills, loans, household plots
+
+Viloyatda tanqid eshitdingiz. Lekin keyingi chorakda yana 34 oila haqiqatan daromad topdi.
+В области вас раскритиковали. Зато в следующем квартале ещё 34 семьи действительно стали зарабатывать.
+You were criticised at the region. But the next quarter another 34 families really did find an income.
+
+Viloyatga raqamlar bilan xat: real holat va 2 choraklik reja. Muddatni uzaytirishni so'rayman
+Письмо в область с цифрами: реальное положение и план на 2 квартала. Попрошу продлить срок
+Write to the region with numbers: the real situation and a two-quarter plan. Ask for more time
+
+Javob keldi: «Reja ma'qul, lekin nazoratda». Raqam bilan gaplashsangiz, ba'zan tinglashadi.
+Пришёл ответ: «План принят, но на контроле». Когда говоришь цифрами, иногда слушают.
+The answer came: “The plan is approved, but under supervision.” When you talk in numbers, sometimes they listen.
+
+# n_soxta_royxat
+Qishda «kambag'allikdan chiqqan» oilalar nafaqasiz qoldi
+«Вышедшие из бедности» семьи остались зимой без пособия
+Families “no longer poor” lose their benefits in winter
+
+Ro'yxatdan chiqarilgan oilalar ijtimoiy yordamdan mahrum bo'ldi. Bloger Madina ro'yxatlarni solishtirib chiqdi.
+Семьи, исключённые из списка, лишились социальной помощи. Блогер Мадина сравнила списки.
+The families taken off the list lost their social support. The blogger Madina compared the lists.
+
+# v_jurnalist
+Tender hujjatlari
+Тендерные документы
+The tender documents
+
+Madina Tursunova, «Bog'iston 24» blogeri.
+Мадина Турсунова, блогер «Багистан 24».
+Madina Tursunova, blogger at Bogiston 24.
+
+Yo'l ta'miri bo'yicha shartnomalarni so'rayman: kim yutgan, qancha, qanday narxda. Rasmiy so'rovim bir oydan beri javobsiz.
+Прошу договоры по ремонту дорог: кто выиграл, сколько, по какой цене. Мой официальный запрос уже месяц без ответа.
+I'm asking for the road repair contracts: who won, how much, at what price. My official request has gone unanswered for a month.
+
+Barcha shartnomalarni ochiq ma'lumotlar portaliga joylaymiz. Bundan buyon har chorakda
+Выложим все договоры на портал открытых данных. И впредь каждый квартал
+Put all the contracts on the open data portal, and do it every quarter from now on
+
+Madina tahlil qildi: ikki shartnomada narx bozordan 18% yuqori ekan. Pudratchi bilan qayta muzokara qilindi.
+Мадина провела анализ: в двух договорах цена выше рыночной на 18%. С подрядчиком провели новые переговоры.
+Madina analysed them: in two contracts the price was 18% above the market. The contractor was called back to the table.
+
+Faqat umumiy summani beramiz
+Дадим только общую сумму
+Give only the total amount
+
+Umumiy summa hech narsani ko'rsatmaydi. Demak, nimanidir yashiryapsiz.
+Общая сумма ничего не показывает. Значит, вы что-то скрываете.
+The total shows nothing. So you are hiding something.
+
+Bloggerlarga hujjat berilmaydi
+Блогерам документы не выдают
+Documents are not given to bloggers
+
+Yaxshi. Unda o'zimiz topamiz.
+Хорошо. Тогда мы найдём сами.
+Fine. Then we'll find them ourselves.
+
+# n_madina_post
+«Hokimlik tender hujjatlarini yashirmoqda»
+«Хокимият скрывает тендерные документы»
+“District office hides tender documents”
+
+Post 120 ming marta ko'rildi. Izohlarda eng ko'p takrorlangan so'z: «nega?».
+Пост посмотрели 120 тысяч раз. Самое частое слово в комментариях: «почему?».
+The post has 120,000 views. The most common word in the comments is “why?”
+
+# v_itlar
+Daydi itlar
+Бездомные собаки
+Stray dogs
+
+14-maktab ota-onalar qo'mitasi raisi.
+Председатель родительского комитета школы № 14.
+The chair of School 14's parents' committee.
+
+Maktab atrofida daydi itlar to'dasi yuribdi. O'tgan hafta bir bolani tishlab oldi.
+Вокруг школы бегает стая бездомных собак. На прошлой неделе укусили ребёнка.
+There's a pack of stray dogs around the school. Last week a child was bitten.
+
+Veterinariya xizmati bilan dastur: tutish, emlash, sterilizatsiya va boshpana
+Программа с ветеринарной службой: отлов, прививки, стерилизация и приют
+A programme with the veterinary service: catching, vaccinating, sterilising and a shelter
+
+Uch oyda maktab atrofi tinchidi. Dastur keyingi yil ham davom etadi.
+За три месяца вокруг школы стало спокойно. Программа продолжится и в следующем году.
+Within three months it was calm around the school. The programme continues next year.
+
+Ommaviy yo'q qilish
+Массовое уничтожение
+Kill them all
+
+Video ijtimoiy tarmoqlarga tarqaldi.
+Видео разошлось по соцсетям.
+The video spread on social media.
+
+Bu veterinariyaning ishi, ularga xat yuboraman
+Это дело ветеринаров, отправлю им письмо
+That's the vets' job: send them a letter
+
+Xat ketdi. Itlar joyida.
+Письмо ушло. Собаки на месте.
+The letter went out. The dogs are still there.
+
+# n_itlar
+Itlarni yo'q qilish videosi tarqaldi
+Разошлось видео об уничтожении собак
+Video of the dog killings spreads
+
+Hayvon huquqlari faollari norozilik bildirdi. Muammoning ildizi esa joyida: ko'cha itlari yana ko'paymoqda.
+Зоозащитники выразили протест. А корень проблемы остался: бездомных собак снова становится больше.
+Animal rights activists protested. The root of the problem is still there: the number of strays is growing again.
+
+# m_daraxt
+140 ta chinor
+140 чинар
+140 plane trees
+
+Sharqiy yo'lni kengaytirish loyihasi viloyat mablag'i hisobidan boshlanmoqda.
+На средства области начинается проект расширения Восточной дороги.
+A project to widen the Eastern Road is starting with regional money.
+
+Pudratchi: «Loyihada yo'l chetidagi 140 ta chinor va terak kesiladi. Ruxsat masalasini siz hal qilasiz».
+Подрядчик: «По проекту вдоль дороги вырубят 140 чинар и тополей. Разрешение за вами».
+The contractor: “Under the design, 140 plane trees and poplars along the road will be cut down. The permit is up to you.”
+
+Daraxtlarning ko'pi 40–60 yoshda. Muqobil loyiha, ya'ni yo'lni daraxtlar orasidan o'tkazish va velosiped yo'lagi, 3,5 mlrd qimmat va 2 oy kech.
+Большинству деревьев 40–60 лет. Другой проект, где дорога идёт между деревьями и есть велодорожка, на 3,5 млрд дороже и на 2 месяца дольше.
+Most of the trees are 40 to 60 years old. The alternative design, with the road running between the trees and a cycle path, costs 3.5 bn more and takes 2 months longer.
+
+Qimmatbaho daraxtlarni kesishga moratoriy muddatsiz. Daraxt kesishni nazarda tutuvchi mahalliy hokimiyat hujjatlarini qabul qilish taqiqlangan.
+Мораторий на вырубку ценных деревьев бессрочный. Местным властям запрещено принимать документы, предусматривающие вырубку.
+The moratorium on felling valuable trees has no end date. Local authorities are banned from issuing documents that provide for cutting trees.
+
+Kesishga ruxsat beraman, yo'l muddatida bitsin
+Разрешу вырубку, пусть дорога будет в срок
+Allow the felling so the road is finished on time
+
+Arra ovozi ertalab boshlandi. Kechqurun ijtimoiy tarmoqlarda suratlar tarqaldi.
+Утром заработали пилы. К вечеру по соцсетям разошлись снимки.
+The saws started in the morning. By evening the pictures were all over social media.
+
+Loyihani o'zgartiramiz: daraxtlar qoladi, velosiped yo'lagi qo'shiladi (3,5 mlrd)
+Меняем проект: деревья остаются, добавляется велодорожка (3,5 млрд)
+Change the design: the trees stay and a cycle path is added (3.5 bn)
+
+Yo'l ikki oy kech bitdi, lekin soyali va chiroyli chiqdi.
+Дорогу закончили на два месяца позже, зато она вышла тенистой и красивой.
+The road was finished two months late, but it turned out shady and beautiful.
+
+Daraxtlarni boshqa joyga ko'chirib o'tkazamiz (1,2 mlrd)
+Пересадим деревья в другое место (1,2 млрд)
+Move the trees somewhere else (1.2 bn)
+
+Katta daraxtlarni ko'chirish qiyin: bir yildan keyin ularning 40 foizi tutdi.
+Пересаживать большие деревья трудно: через год прижилось 40 процентов.
+Moving big trees is hard: a year later 40 per cent had taken root.
+
+# n_daraxt
+Ekologiya inspeksiyasi: daraxtlar noqonuniy kesilgan
+Экологическая инспекция: деревья вырубили незаконно
+Environmental inspectorate: the trees were felled illegally
+
+Pudratchiga jarima solindi, ruxsat bergan mansabdorlarga nisbatan tekshiruv boshlandi. Har bir kesilgan daraxt o'rniga ko'chat ekish majburiyati yuklandi.
+Подрядчика оштрафовали, в отношении должностных лиц, давших разрешение, начали проверку. За каждое срубленное дерево обязали посадить саженцы.
+The contractor was fined and the officials who gave the permit are under investigation. Saplings must be planted for every tree felled.

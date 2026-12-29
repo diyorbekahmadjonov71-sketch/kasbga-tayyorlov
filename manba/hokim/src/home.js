@@ -66,7 +66,7 @@ export function createHome(W, opts = {}){
     x.fillStyle = "#2f5a24"; for(let i = 0; i < 26; i++){ x.beginPath(); x.arc(50 + R() * 180, 140 + R() * 26, 10 + R() * 8, 0, 7); x.fill(); }
     x.fillStyle = "#ffcf7a"; x.fillRect(300, 250, 60, 40); x.fillStyle = "#c9b28a"; x.fillRect(0, h * .72 - 20, w, 10);
   });
-  const tvTex = canvasTex(512, 288, (x, w, h) => { const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#1f6fb5"); g.addColorStop(1, "#0f3d6e"); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = "#ffd54a"; x.beginPath(); x.arc(140, 150, 60, 0, 7); x.fill(); x.fillStyle = "#fff"; x.font = "700 40px Rubik, sans-serif"; x.fillText("Futbol: 2-1", 230, 160); });
+  const tvTex = canvasTex(512, 288, (x, w, h) => { const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#1f6fb5"); g.addColorStop(1, "#0f3d6e"); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = "#ffd54a"; x.beginPath(); x.arc(140, 150, 60, 0, 7); x.fill(); x.fillStyle = "#fff"; x.font = "700 40px Rubik, sans-serif"; x.fillText("2 : 1", 260, 164); });
   const M = {
     floor: new THREE.MeshStandardMaterial({ color: "#7a5236", roughness: .6 }), wall: new THREE.MeshStandardMaterial({ color: "#efe4d2", roughness: .95 }), wall2: new THREE.MeshStandardMaterial({ color: "#e6d8c1", roughness: .95 }), wood: mat("#6b3f24", { r: .45 }), woodD: mat("#3e2416", { r: .5 }),
     cloth: mat("#f6f1e6", { r: .9 }), chair: mat("#7a4a2c", { r: .5 }), cushion: mat("#9b2a2a", { r: .9 }), sofa: mat("#3f5f7a", { r: .9 }), gold: mat("#c99a3b", { r: .3, m: .8 }), black: mat("#16181c", { r: .4 }),

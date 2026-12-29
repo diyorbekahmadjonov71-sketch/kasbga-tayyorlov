@@ -4,10 +4,13 @@
 import fs from "fs";
 import { Story } from "inkjs";
 import { hashLine, voiceParams } from "../src/voice.js";
+import { createTil } from "../src/til.js";
 import { CHARS, PLAN, HOT, MUST, FOLLOW } from "../src/data.js";
 import { MORE, MORE_FOLLOW, MORE_MUST, templateSpots } from "../src/hot.js";
 
 const json = fs.readFileSync("build/story.json", "utf8");
+// the story holds marks, the Uzbek texts are in storytil.json (the recorded voices are Uzbek only)
+const TL = createTil({ texts: JSON.parse(fs.readFileSync("build/storytil.json", "utf8")), lang: "uz" }), tx = s => TL.tx(s), fill = x => Array.isArray(x) ? TL.T(...x) : x;
 const out = new Map();
 const add = (who, text, spec, ayol) => {
   if(!text) return;
@@ -22,7 +25,7 @@ const res = (w, ayol) => w === "turmush" ? (ayol ? "rustam" : "feruza") : w;
 // same apostrophe rules as build.mjs, so the hash matches the text the game shows
 const conv = t => t.replace(/([oOgG])'(?=[A-Za-z])/g, "$1ʻ").replace(/([A-Za-z])'(?=[A-Za-z])/g, "$1ʼ").replace(/([gG])'(?=[\s,.;:!?»"\)\]])/g, "$1ʻ");
 // a place's resident is either a CHARS id or an inline { n, r, spec }; inline residents speak as "hot_<id>"
-const spot = (h, id, say) => { const inl = typeof h.who !== "string"; add(inl ? "hot_" + id.replace(/_tek$/, "") : h.who, conv(say), inl ? h.who.spec : CHARS[h.who].spec, false); };
+const spot = (h, id, say) => { const inl = typeof h.who !== "string"; add(inl ? "hot_" + id.replace(/_tek$/, "") : h.who, conv(fill(say)), inl ? h.who.spec : CHARS[h.who].spec, false); };
 for(const h of [...HOT, ...MUST, ...MORE, ...MORE_MUST, ...templateSpots()]) spot(h, h.id, h.say);
 for(const [id, f] of Object.entries({ ...FOLLOW, ...MORE_FOLLOW })) for(const v of [f.ok, f.no]) spot(f, id, v.say);
 for(let run = 0; run < RUNS; run++){
@@ -44,14 +47,14 @@ for(let run = 0; run < RUNS; run++){
       let first = true, news = false, guard = 0;
       while(guard++ < 200){
         while(st.canContinue){
-          const text = st.Continue().trim(); const T = tagsOf(st.currentTags);
-          if(first){ news = T.kind === "yangilik"; if(news) add(null, T.title || text); first = false; }
+          const text = tx(st.Continue()); const T = tagsOf(st.currentTags);
+          if(first){ news = T.kind === "yangilik"; if(news) add(null, tx(T.title) || text); first = false; }
           if(news || !text) continue;
           const w0 = res(T.who, ayol); const who = w0 && CHARS[w0] ? w0 : null;
           add(who, text, who ? CHARS[who].spec : null, ayol);
         }
         const ch = st.currentChoices; if(!ch.length) break;
-        ch.forEach(c => add("hokim", c.text, null, ayol));
+        ch.forEach(c => add("hokim", tx(c.text), null, ayol));
         st.ChooseChoiceIndex(run % 5 === 0 ? 0 : run % 5 === 1 ? ch.length - 1 : Math.floor(Math.random() * ch.length));
       }
       if(st.variablesState["yakun"]){ ended = true; break; }

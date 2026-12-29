@@ -1,0 +1,1418 @@
+# k_kompyuter
+Kompyuterlar ta'miri
+Ремонт компьютеров
+Repairing the computers
+
+Hokimlikdagi 14 ta kompyuter bir haftada ishdan chiqdi: elektr kuchlanishi sakrab, bloklar kuydi.
+За неделю в хокимияте вышли из строя 14 компьютеров: скакнуло напряжение, сгорели блоки питания.
+14 computers at the district office broke down in a week: the voltage jumped and the power supplies burned out.
+
+Ta'mirga zaxira jamg'armadan 120 million so'm ajratildi. Pudratchi «Kompyuter Servis» MChJ ishni uch kunda bitirdi.
+На ремонт из резервного фонда выделили 120 миллионов сумов. Подрядчик, ООО «Kompyuter Servis», закончил за три дня.
+120 million soums were allocated from the reserve fund. The contractor, Kompyuter Servis LLC, finished in three days.
+
+Hokim, ish tayyor. Aslida 70 millionga tushdi: bloklarni ulgurji oldik. Qolgan 50 millionni... hujjatda «to'liq sarflandi» deb yozamiz. Bu sizning ulushingiz, ofisga kichik minnatdorchilik.
+Хоким, работа готова. На деле вышло 70 миллионов: блоки взяли оптом. А остальные 50... в документах напишем «израсходовано полностью». Это ваша доля, маленькая благодарность офису.
+Governor, the job is done. It actually came to 70 million: we bought the parts wholesale. As for the other 50 million... we'll write “spent in full”. That's your share, a small thank-you to the office.
+
+Bunday «qoldiq» moliya bo'limi hisobotida ko'rinmaydi. Lekin har bir chek va dalolatnoma Hisob palatasi tekshiruvida ochiladi.
+Такой «остаток» в отчёте финансового отдела не видно. Но при проверке Счётной палаты вскроется каждый чек и акт.
+A “leftover” like that doesn't show in the finance report. But an audit by the Accounts Chamber opens up every receipt and certificate.
+
+Konvertni olaman. Hech kim bilmaydi
+Возьму конверт. Никто не узнает
+Take the envelope. Nobody will know
+
+Rahmat, hokim. Keyingi xaridlarda ham biz bilan ishlaysiz-a?
+Спасибо, хоким. И следующие закупки с нами, да?
+Thank you, Governor. You'll work with us on the next purchases too, right?
+
+Qolgan 50 million budjetga qaytarilsin, dalolatnoma haqiqiy summa bilan qayta yozilsin
+Вернуть 50 миллионов в бюджет, а акт переписать на реальную сумму
+The 50 million goes back to the budget and the certificate is rewritten with the real amount
+
+Pudratchi yuzini burishtirdi, lekin hujjatni qayta yozdi. Moliya bo'limi qoldiqni zaxira jamg'armaga qaytardi.
+Подрядчик поморщился, но документ переписал. Финансовый отдел вернул остаток в резервный фонд.
+The contractor made a face, but he rewrote the document. The finance department returned the money to the reserve fund.
+
+Qoldiqqa 14-maktab informatika xonasiga kompyuter olinsin, xarid ochiq tanlov orqali
+На остаток купить компьютеры для кабинета информатики школы № 14, закупка через открытый конкурс
+Use the money for computers for School 14's IT classroom, bought by open tender
+
+Informatika xonasiga 9 ta kompyuter keldi. O'qituvchi Gulnora opa rasmini ijtimoiy tarmoqqa joylab, rahmat aytdi.
+В кабинет информатики привезли 9 компьютеров. Учительница Гульнора-опа выложила фото в соцсеть и поблагодарила.
+9 computers arrived for the IT classroom. The teacher, Gulnora opa, posted a photo and said thank you.
+
+# n_kompyuter_fosh
+«Kompyuter ta'miri: 120 million qayerga ketdi?»
+«Ремонт компьютеров: куда ушли 120 миллионов?»
+“Computer repairs: where did 120 million go?”
+
+Hisob palatasi tekshiruvi ta'mir narxi bozor narxidan 1,7 baravar qimmat yozilganini aniqladi. Pudratchi «summani hokimlik aytgan» dedi. Ish prokuraturaga yuborildi.
+Проверка Счётной палаты установила, что цену ремонта завысили в 1,7 раза против рыночной. Подрядчик сказал: «Сумму назвал хокимият». Дело передали в прокуратуру.
+The Accounts Chamber found that the repair bill was 1.7 times the market price. The contractor said, “The district office named the figure.” The case went to the prosecutor.
+
+# o_orinbosar1
+O'rinbosar haqida mish-mish
+Слухи о заместителе
+Rumours about a deputy
+
+Kech soat 7. Nodira Qosimova eshikni yopib, past ovozda gapirdi.
+Семь вечера. Нодира Касымова закрыла дверь и заговорила вполголоса.
+Seven in the evening. Nodira Qosimova closed the door and lowered her voice.
+
+Hokim, uchta tadbirkor alohida-alohida bir xil gapni aytdi: qurilish va kommunal bo'yicha o'rinbosaringiz Baxtiyor Sobirov tenderda «yutish» uchun shartnoma summasining 8–10 foizini so'rayotgan ekan.
+Хоким, три предпринимателя порознь сказали одно и то же: ваш заместитель по строительству и коммунальному хозяйству Бахтиёр Собиров за «победу» в тендере просит 8–10 процентов от суммы договора.
+Governor, three businessmen have separately told me the same thing: your deputy for construction and utilities, Baxtiyor Sobirov, asks for 8–10 per cent of the contract to “win” a tender.
+
+Dalil yo'q, faqat gap. Lekin oxirgi yarim yilda yo'l va kanalizatsiya tenderlarini doim ikki firma yutyapti.
+Доказательств нет, только слова. Но последние полгода тендеры по дорогам и канализации всегда выигрывают две фирмы.
+There's no proof, just talk. But for the last six months the same two firms have won every road and sewer tender.
+
+Ichki nazorat xizmati jimgina tekshirsin: tender hujjatlari, narxlar, g'oliblar ro'yxati
+Пусть внутренний контроль тихо проверит: тендерные документы, цены, список победителей
+Have internal control check quietly: tender documents, prices, the list of winners
+
+Yaxshi. Ikki hafta ichida hujjatlarni yig'ib beraman. Hech kimga aytmang.
+Хорошо. Соберу документы за две недели. Никому не говорите.
+Good. I'll have the documents in two weeks. Don't tell anyone.
+
+Dalil bo'lmasa, gap-so'zga quloq solmayman. Baxtiyor ishini yaxshi qilyapti
+Без доказательств слухам не верю. Бахтиёр работает хорошо
+Without proof I don't listen to gossip. Baxtiyor does his job well
+
+Nodira bosh irg'adi, lekin ketayotganda: «Keyin kech bo'lib qolmasin», dedi.
+Нодира кивнула, но, уходя, сказала: «Только бы потом не было поздно».
+Nodira nodded, but on her way out she said, “Let's hope it won't be too late.”
+
+Baxtiyorni chaqirib, ochiq so'rayman
+Вызову Бахтиёра и спрошу прямо
+Call Baxtiyor in and ask him straight out
+
+Hokim, bu tuhmat! Raqobatchilar yutqazgani uchun gap tarqatyapti. Men yigirma yildan beri qurilishdaman.
+Хоким, это клевета! Конкуренты проиграли, вот и распускают слухи. Я двадцать лет в строительстве.
+Governor, this is slander! My competitors lost, so they're spreading rumours. I've been in construction for twenty years.
+
+Baxtiyor ketdi. Ertasi kuni ikki tender hujjati arxivdan «yo'qolib» qoldi.
+Бахтиёр ушёл. На следующий день документы двух тендеров «пропали» из архива.
+Baxtiyor left. The next day the files of two tenders “went missing” from the archive.
+
+# o_orinbosar2
+O'rinbosar va tender
+Заместитель и тендер
+The deputy and the tender
+
+Qabulga «Yusupov Yo'l Qurilish» MChJ direktori Akmal Yusupov keldi. Qo'lida telefon va bank ko'chirmasi.
+На приём пришёл Акмаль Юсупов, директор ООО «Yusupov Yo'l Qurilish». В руках телефон и банковская выписка.
+Akmal Yusupov, director of Yusupov Yo'l Qurilish LLC, has come to the reception with a phone and a bank statement in his hands.
+
+Hokim, men Oqsoy yo'li tenderida yutish uchun Baxtiyor Sobirovga 80 million berdim. U yana 40 million so'radi, aks holda shartnomani bekor qilarmish. Mana, ovoz yozuvi va pul o'tkazmasi.
+Хоким, чтобы выиграть тендер на дорогу в Аксай, я дал Бахтиёру Собирову 80 миллионов. Он просит ещё 40, иначе расторгнет договор. Вот запись разговора и перевод.
+Governor, I paid Baxtiyor Sobirov 80 million to win the Oqsoy road tender. Now he wants 40 more or he'll cancel the contract. Here's the recording and the bank transfer.
+
+Ichki nazorat ham tasdiqladi: so'nggi 9 ta tenderning 7 tasini bir guruh firmalar yutgan, narxlar bozordan 25–40 foiz baland. Baxtiyorning kuyovi shu firmalardan birining ta'sischisi.
+Внутренний контроль подтвердил: 7 из последних 9 тендеров выиграла одна группа фирм, цены на 25–40 процентов выше рынка. Зять Бахтиёра — учредитель одной из них.
+Internal control has confirmed it: one group of firms won 7 of the last 9 tenders at prices 25–40 per cent above the market. Baxtiyor's son-in-law co-owns one of them.
+
+Hokim, men sizga oldinroq aytgandim. Endi gap emas, dalil bor.
+Хоким, я говорила вам раньше. Теперь это не слова, а доказательства.
+Governor, I told you before. Now it's not talk, it's proof.
+
+Baxtiyorning viloyatda tanishlari kuchli. Uni ishdan olsangiz, «yuqori»dan qo'ng'iroq bo'lishi aniq.
+У Бахтиёра сильные знакомые в области. Уволите его — «сверху» точно позвонят.
+Baxtiyor has powerful friends at the region. If you dismiss him, there will certainly be a call from “above”.
+
+Lavozimidan chetlatish bo'yicha taqdimnoma va hamma materialni prokuraturaga topshiraman
+Внесу представление об отстранении и передам все материалы в прокуратуру
+Propose his removal and hand all the evidence to the prosecutor
+
+Hokim, men buni unutmayman... Hammasi sizning boshingizga ham tushadi.
+Хоким, я этого не забуду... Всё это обернётся и против вас.
+I won't forget this, Governor... It will all come down on your head too.
+
+Akmal Yusupov ko'zlari namlanib qo'l berdi. Ertasi kuni yana uch tadbirkor o'z hikoyasi bilan keldi.
+Акмаль Юсупов со слезами на глазах пожал вам руку. На следующий день пришли ещё три предпринимателя со своими историями.
+Akmal Yusupov shook your hand with tears in his eyes. The next day three more businessmen came with their own stories.
+
+Shov-shuvsiz «o'z xohishi bilan» ariza yozdiraman, ish ochilmaydi
+Пусть без шума напишет заявление «по собственному желанию», дело не открываем
+Let him resign quietly “at his own request”, with no case opened
+
+Baxtiyor ariza yozib ketdi. Akmal Yusupov esa: «Demak, pul qaytmaydi. Bu tumanda adolat yo'q ekan», dedi.
+Бахтиёр написал заявление и ушёл. А Акмаль Юсупов сказал: «Значит, денег не вернут. Нет в этом районе справедливости».
+Baxtiyor resigned and left. Akmal Yusupov said, “So I won't get my money back. There's no justice in this district.”
+
+Baxtiyorni chaqirib ogohlantiraman: pulni Akmalga qaytarsin, endi o'zim nazorat qilaman
+Вызову Бахтиёра и предупрежу: пусть вернёт Акмалю деньги, теперь я контролирую сам{ayol:а|}
+Call Baxtiyor in and warn him: he returns Akmal's money, and from now on I'm watching
+
+Baxtiyor pulni qaytardi va uzoq minnatdorchilik bildirdi. Bir oydan keyin u yana o'sha firmalar bilan uchrasha boshladi.
+Бахтиёр вернул деньги и долго благодарил. Через месяц он снова стал встречаться с теми же фирмами.
+Baxtiyor returned the money and thanked you at length. A month later he was meeting the same firms again.
+
+Baxtiyor bilan «kelishaman»: tenderlardan menga ham ulush tushadi
+«Договорюсь» с Бахтиёром: и мне доля с тендеров
+“Come to terms” with Baxtiyor: a share of the tenders for me too
+
+Hokim, biz bir jamoamiz. Har chorakda ham shunday bo'ladi.
+Хоким, мы одна команда. Так будет каждый квартал.
+Governor, we're one team. It'll be like this every quarter.
+
+Akmal Yusupov eshikdan chiqayotib: «Men buni Korrupsiyaga qarshi kurashish agentligiga olib boraman», dedi.
+Акмаль Юсупов, выходя, сказал: «Я пойду с этим в Агентство по противодействию коррупции».
+On his way out Akmal Yusupov said, “I'm taking this to the Anti-Corruption Agency.”
+
+# n_orinbosar_qamoq
+«Hokim o'rinbosari tender porasi bilan qo'lga olindi»
+«Заместителя хокима задержали за взятку на тендере»
+“Deputy governor arrested for tender bribes”
+
+Prokuratura Baxtiyor Sobirovga nisbatan jinoyat ishi qo'zg'atdi. Tenderlar ochiq elektron tizimga o'tkazildi, keyingi yo'l ta'miri 23 foiz arzon tushdi. Viloyat ham bu ishni «ijobiy tajriba» deb e'tirof etdi.
+Прокуратура возбудила дело против Бахтиёра Собирова. Тендеры перевели в открытую электронную систему, следующий ремонт дороги вышел на 23 процента дешевле. Область назвала это «положительным опытом».
+The prosecutor opened a case against Baxtiyor Sobirov. Tenders moved to an open electronic system, and the next road repair came out 23 per cent cheaper. Even the region called it “good practice”.
+
+# n_orinbosar_fosh
+«Tender porasi: hokim nega jim turdi?»
+«Взятки на тендерах: почему молчал хоким?»
+“Tender bribes: why did the governor keep quiet?”
+
+{orin_fosh == "sherik": Agentlik o'rinbosarning telefonidagi yozishmalarda «hokim bilan kelishilgan» degan xabarlarni topdi. Hokimga nisbatan ham tekshiruv boshlandi.}
+{orin_fosh == "sherik": Агентство нашло в телефоне заместителя сообщения «с хокимом согласовано». Проверку начали и в отношении хокима.}
+{orin_fosh == "sherik": The agency found messages on the deputy's phone saying “agreed with the governor”. The governor is now under investigation too.}
+
+{orin_fosh == "ogoh": Akmal Yusupov ovoz yozuvini blogerga berdi. Hokim pora haqida bilgani, lekin ishni yopib qo'ygani ma'lum bo'ldi.}
+{orin_fosh == "ogoh": Акмаль Юсупов отдал запись блогеру. Выяснилось, что хоким знал о взятке, но замял дело.}
+{orin_fosh == "ogoh": Akmal Yusupov gave the recording to a blogger. It came out that the governor knew about the bribe and hushed it up.}
+
+Baxtiyor Sobirov hibsga olindi. Tergovchilar hokimlikdagi barcha tender hujjatlarini olib ketdi.
+Бахтиёра Собирова арестовали. Следователи забрали из хокимията все тендерные документы.
+Baxtiyor Sobirov was arrested. Investigators took every tender file from the district office.
+
+# k_tender_maktab
+Maktab ta'miri tenderi
+Тендер на ремонт школы
+The school repair tender
+
+14-maktabni kapital ta'mirlash: 2,4 mlrd so'mlik tender. Davlat xaridlari tizimiga uch firma ariza berdi.
+Капитальный ремонт школы № 14: тендер на 2,4 млрд сумов. Заявки в систему госзакупок подали три фирмы.
+A full renovation of School 14: a tender worth 2.4 bn soums. Three firms have bid through the state procurement system.
+
+«Saidov Qurilish» eng qimmat taklif berdi, lekin direktor Davron Saidov qabulga kelib, gapni aylantirmasdan aytdi.
+«Saidov Qurilish» дала самую высокую цену, зато директор Даврон Саидов пришёл на приём и сказал без обиняков.
+Saidov Qurilish made the highest bid, but its director, Davron Saidov, came to see you and spoke plainly.
+
+Hokim, biz yutamiz, siz esa 10 foiz — 240 million olasiz. Komissiyadagilar bilan o'zim gaplashaman. Boshqa ikki firmani «hujjati to'liq emas» deb chiqarib yuborishadi.
+Хоким, побеждаем мы, а вы получаете 10 процентов — 240 миллионов. С комиссией я поговорю сам. Две другие фирмы снимут: «документы неполные».
+Governor, we win and you get 10 per cent, 240 million. I'll talk to the commission myself. The other two firms will be thrown out for “incomplete documents”.
+
+Eng arzon taklif «Bunyod Servis»dan: 1,9 mlrd. Ular yangi firma, lekin ikkita maktabni sifatli ta'mirlagan.
+Самое дешёвое предложение у «Bunyod Servis»: 1,9 млрд. Фирма новая, но две школы отремонтировала качественно.
+The lowest bid is from Bunyod Servis: 1.9 bn. They're a new firm, but they've done good work on two schools.
+
+240 millionni olaman. Saidov yutadi
+Беру 240 миллионов. Побеждает Саидов
+Take the 240 million. Saidov wins
+
+Davron Saidov qo'l siqib chiqdi. Komissiya ikki raqobatchini «hujjat kamchiligi» bilan chetlatdi.
+Даврон Саидов пожал вам руку и вышел. Комиссия сняла двух конкурентов за «недостатки в документах».
+Davron Saidov shook your hand and left. The commission threw out both rivals for “faults in the documents”.
+
+Tender ochiq o'tadi: eng yaxshi narx va sifat yutadi. Davronning taklifini rad etaman
+Тендер пройдёт открыто: победят лучшая цена и качество. Предложение Даврона отклоняю
+An open tender: the best price and quality win. Turn down Davron's offer
+
+«Bunyod Servis» yutdi. Tejalgan 500 million maktab oshxonasi jihozlariga yo'naltirildi.
+Победила «Bunyod Servis». Сэкономленные 500 миллионов пошли на оборудование школьной столовой.
+Bunyod Servis won. The 500 million saved went on equipment for the school canteen.
+
+Afsus, hokim. Bu tumanda biz bilan do'st bo'lganlar yutadi edi...
+Жаль, хоким. В этом районе выигрывал тот, кто с нами дружил...
+A pity, Governor. In this district those who were friends with us used to win...
+
+Rad etaman va Davronning taklifini Korrupsiyaga qarshi kurashish agentligiga yozma yuboraman
+Откажу и письменно сообщу о предложении Даврона в Агентство по противодействию коррупции
+Refuse, and report Davron's offer in writing to the Anti-Corruption Agency
+
+Agentlik «nazorat ostida pul berish» tadbiri o'tkazdi. Davron Saidov 240 million bilan qo'lga olindi. Tumanda bu voqea bir hafta gapirildi.
+Агентство провело операцию с контролируемой передачей денег. Даврона Саидова задержали с 240 миллионами. В районе об этом говорили неделю.
+The agency set up a controlled handover. Davron Saidov was caught with the 240 million. The district talked about it for a week.
+
+# n_tender_fosh
+«Maktab ta'miri: ikki yilda tom yana oqdi»
+«Ремонт школы: за два года крыша снова потекла»
+“School renovation: roof leaking again within two years”
+
+Ta'mirdan bir yil o'tib, 14-maktabning tomi oqib, sinflarda suv to'plandi. Ekspertiza smetada yozilgan materiallarning 40 foizi umuman ishlatilmaganini aniqladi. Prokuratura tender komissiyasi a'zolarini so'roqqa chaqirdi.
+Через год после ремонта крыша школы № 14 потекла, в классах стояла вода. Экспертиза установила, что 40 процентов материалов из сметы вообще не использовали. Прокуратура вызвала членов тендерной комиссии на допрос.
+A year after the renovation School 14's roof leaked and classrooms were flooded. Experts found that 40 per cent of the materials in the estimate had never been used. The prosecutor called in the tender commission for questioning.
+
+# k_avtopark
+Xizmat mashinalari
+Служебные машины
+Official cars
+
+Hokimlik avtoparkini yangilash: 6 ta xizmat avtomobili, 1,8 mlrd so'm. Avtosalon vakili qabulga keldi.
+Обновление автопарка хокимията: 6 служебных автомобилей, 1,8 млрд сумов. На приём пришёл представитель автосалона.
+Renewing the district office's fleet: 6 official cars for 1.8 bn soums. A car dealer's representative has come to see you.
+
+Hokim, biz bilan ishlasangiz, sizga shaxsan bitta mashina «sovg'a»: rasmiylashtirishni turmush o'rtog'ingiz nomiga qilamiz. Narxni esa biroz yuqoriroq yozamiz, hech kim sezmaydi.
+Хоким, если работаете с нами, вам лично одна машина в «подарок»: оформим на {ayol:вашего мужа|вашу жену}. А цену напишем чуть повыше, никто не заметит.
+Governor, if you work with us, there's one car as a “gift” for you personally: we'll put it in your {ayol:husband's|wife's} name. We'll write the price a little higher, nobody will notice.
+
+Aslida 6 ta mashina shart emas. Eskilarining 4 tasini ta'mirlab, 2 ta yangi olish ham mumkin: 0,7 mlrd.
+На самом деле 6 машин не нужны. Можно отремонтировать 4 старые и купить 2 новые: 0,7 млрд.
+We don't really need 6 cars. We could repair 4 of the old ones and buy 2 new: 0.7 bn.
+
+«Sovg'a»ni olaman, 6 ta mashina avtosalondan
+Беру «подарок», 6 машин из автосалона
+Take the “gift”, buy 6 cars from the dealer
+
+Hovlingizga yangi oq mashina keldi. Qo'shnilar «hokimning maoshi shuncha ekanmi?» deb shivirlashdi.
+У вас во дворе новая белая машина. Соседи шепчутся: «Неужели у хокима такая зарплата?»
+There's a new white car in your yard. The neighbours whisper, “Does a governor really earn that much?”
+
+2 ta yangi mashina ochiq tanlov orqali, qolganlari ta'mirlanadi. «Sovg'a» yo'q
+2 новые машины через открытый конкурс, остальные ремонтируем. Никаких «подарков»
+2 new cars by open tender, repair the rest. No “gifts”
+
+Tejalgan 1,1 mlrd ikkita mahalla yo'lini asfaltlashga ketdi.
+Сэкономленные 1,1 млрд пошли на асфальт для дорог двух махаллей.
+The 1.1 bn saved went to asphalt the roads of two mahallas.
+
+Hech qanday yangi mashina olinmaydi: bu yil hokimlik eskisida yuradi
+Новых машин не покупаем: в этом году хокимият ездит на старых
+No new cars at all: this year the district office drives the old ones
+
+Hamid aka eski «Nexia»ni yana bir yil tuzatib yurishga va'da berdi.
+Хамид-ака пообещал подлатать старую «Нексию» и проездить на ней ещё год.
+Hamid aka promised to patch up the old Nexia and keep it running for another year.
+
+# n_avtopark_fosh
+«Hokimning turmush o'rtog'i nomidagi yangi mashina»
+«Новая машина на имя {ayol:мужа|жены} хокима»
+“New car in the name of the governor's {ayol:husband|wife}”
+
+Bloger Madina avtosalon hujjatlarini e'lon qildi: hokimlik mashinalarni bozor narxidan 30 foiz qimmat olgan, xuddi shu kuni hokim oilasi nomiga «sovg'a» avtomobil rasmiylashtirilgan.
+Блогер Мадина опубликовала документы автосалона: хокимият купил машины на 30 процентов дороже рынка, а в тот же день на семью хокима оформили автомобиль в «подарок».
+The blogger Madina published the dealer's documents: the district office paid 30 per cent over the market price, and on the same day a “gift” car was registered to the governor's family.
+
+# k_majlis
+Kengaytirilgan majlis
+Расширенное совещание
+The big meeting
+
+Hokimlikda kengaytirilgan majlis: sektor rahbarlari, mahalla raislari, prokuror, ichki ishlar va soliq bo'limi boshliqlari.
+Расширенное совещание в хокимияте: руководители секторов, председатели махаллей, прокурор, начальники милиции и налоговой.
+A big meeting at the district office: sector heads, mahalla chairmen, the prosecutor, the heads of the police and the tax office.
+
+Kun tartibida: kuz-qish mavsumiga tayyorgarlik, ko'mir va gaz zaxirasi, maktablar isitish tizimi. 41 ta mahalladan 12 tasida qozonxonalar hali ta'mirlanmagan.
+Повестка: подготовка к осени и зиме, запасы угля и газа, отопление школ. В 12 из 41 махалли котельные ещё не отремонтированы.
+On the agenda: getting ready for autumn and winter, coal and gas stocks, school heating. In 12 of the 41 mahallas the boiler houses haven't been repaired yet.
+
+Kun tartibida: yangi ish o'rinlari. Reja 3 200 ta, haqiqatda 1 900 ta. Sektor rahbarlari raqamlarni «chiroyli» qilib ko'rsatishni taklif qilmoqda.
+Повестка: новые рабочие места. План 3 200, на деле 1 900. Руководители секторов предлагают показать цифры «красивее».
+On the agenda: new jobs. The plan is 3,200, the reality 1,900. The sector heads suggest making the numbers look “nicer”.
+
+Kun tartibida: suv va kanalizatsiya. Yozda 9 ta mahallada ichimlik suvi haftada ikki kun keldi, aholi murojaatlari ikki baravar ko'paydi.
+Повестка: вода и канализация. Летом в 9 махаллях питьевая вода шла два дня в неделю, обращений стало вдвое больше.
+On the agenda: water and sewers. In summer 9 mahallas had drinking water two days a week, and complaints doubled.
+
+Kun tartibida: soliq tushumi va yashirin iqtisodiyot. Bozor va to'yxonalarning yarmi kassa apparatisiz ishlayapti.
+Повестка: налоги и теневая экономика. Половина базара и той-хан работает без кассовых аппаратов.
+On the agenda: tax revenue and the shadow economy. Half of the bazaar and the wedding halls work without cash registers.
+
+Kun tartibida: besh yillik dastur ijrosi. Va'da qilingan loyihalarning qaysilari bajarilmagani hisoblab chiqildi.
+Повестка: выполнение пятилетней программы. Подсчитали, какие из обещанных проектов не выполнены.
+On the agenda: the five-year programme. A count has been made of the promised projects that were never finished.
+
+Hokim, sektor rahbarlari topshiriqlarni «bajarildi» deb yozadi, lekin joyiga borsangiz, ish boshlanmagan bo'ladi. Majlisda qanday yo'l tutasiz?
+Хоким, руководители секторов пишут «выполнено», а приедешь на место — работа не начата. Какую линию выберете на совещании?
+Governor, the sector heads write “done”, but when you go and look, the work hasn't started. How will you run the meeting?
+
+Har bir topshiriqqa muddat va shaxsiy mas'ul, haftalik ijro nazorati, yolg'on hisobot uchun intizomiy jazo
+На каждое поручение срок и личный ответственный, еженедельный контроль, за ложный отчёт — взыскание
+A deadline and a named person for every task, weekly checks, and penalties for false reports
+
+Majlis uch soat davom etdi. Har bir rahbar o'z muddatini imzolab chiqdi. Endi topshiriqlar natijasi tezroq chiqadi.
+Совещание шло три часа. Каждый руководитель подписал свои сроки. Теперь результат по поручениям будет быстрее.
+The meeting lasted three hours. Every head signed for his own deadlines. Now tasks will get done faster.
+
+Hammaning oldida qattiq tanqid qilaman, eng yomon ikki rahbarni shu yerning o'zida ishdan bo'shataman
+Жёстко раскритикую всех при всех и прямо здесь уволю двух худших руководителей
+Tear into them in front of everyone and fire the two worst heads on the spot
+
+Zal jim bo'ldi. Bloger Madina «hokim baqirdi» degan videoni joylashtirdi. Ikki kundan keyin ishdan olinganlardan biri sudga murojaat qildi.
+Зал притих. Блогер Мадина выложила видео «Хоким кричит». Через два дня один из уволенных подал в суд.
+The room went silent. The blogger Madina posted a video, “The governor shouts”. Two days later one of those dismissed went to court.
+
+Majlisni 30 daqiqada tugatib, hammani joyiga — mahallalarga yuboraman
+Закончу за 30 минут и отправлю всех на места, в махалли
+Finish in 30 minutes and send everyone out to the mahallas
+
+Rahbarlar majlisxona o'rniga mahallalarda kun o'tkazdi. Ba'zilari esa shunchaki uyiga ketdi.
+Руководители провели день в махаллях, а не в зале. А некоторые просто ушли домой.
+The heads spent the day in the mahallas instead of the meeting room. Some of them simply went home.
+
+Raqamlarni «chiroyli» qilib, viloyatga hisobot beramiz
+Сделаем цифры «красивыми» и отчитаемся перед областью
+Make the numbers look “nice” and report to the region
+
+Hisobot chiroyli chiqdi. Lekin joylardagi muammolar o'z joyida qoldi.
+Отчёт вышел красивым. А проблемы на местах остались на месте.
+The report looked beautiful. The problems on the ground stayed where they were.
+
+# l_bozor
+Yangi dehqon bozori
+Новый дехканский рынок
+A new farmers' market
+
+Markaziy bozor tor: kuniga 4 000 kishi, atrofidagi ko'chalar ertalabdan tirband. Fermerlar mahsulotini yo'l chetida sotyapti.
+Центральному базару тесно: 4 000 человек в день, улицы вокруг стоят с самого утра. Фермеры продают урожай на обочине.
+The Central Bazaar is cramped: 4,000 people a day, and the streets around are jammed from morning. Farmers sell their produce by the roadside.
+
+Sanoat zonasida, katta yo'l bo'yida 2 gektar bo'sh yer bor. Yangi bozor 600 ta savdo joyi, sovutgichli ombor va avtoturargoh bilan qurilishi mumkin.
+В промзоне, у большой дороги, есть 2 свободных гектара. Там можно построить рынок на 600 торговых мест, с холодильным складом и парковкой.
+There are 2 vacant hectares by the main road in the industrial zone. A market with 600 stalls, cold storage and a car park would fit there.
+
+Hokim, «Agro Savdo Invest» bozorni o'z mablag'imiz — 9 mlrd so'mga quradi. Bizga yer va uch yilga soliq imtiyozi kerak, xolos.
+Хоким, «Agro Savdo Invest» построит рынок на свои деньги — 9 млрд сумов. Нам нужны только земля и налоговая льгота на три года.
+Governor, Agro Savdo Invest will build the market with our own money, 9 bn soums. All we need is the land and a tax break for three years.
+
+Budjet hisobidan qurish ham mumkin: 5 mlrd so'm. Unda ijara pullari to'g'ridan-to'g'ri tuman budjetiga tushadi.
+Можно построить и за счёт бюджета: 5 млрд сумов. Тогда аренда пойдёт прямо в бюджет района.
+We could also build it from the budget for 5 bn soums. Then the rent goes straight to the district.
+
+Budjetda bunga hozir pul yo'q. Faqat investor varianti qoladi.
+В бюджете на это сейчас нет денег. Остаётся только вариант с инвестором.
+There's no money for that in the budget now. The investor is the only option.
+
+Investor bilan DXSH: yer auksion orqali, ijara narxi shartnomada 5 yilga qat'iy yoziladi
+ГЧП с инвестором: земля через аукцион, цена аренды твёрдо записана в договоре на 5 лет
+A partnership with the investor: land by auction, and rents fixed in the contract for 5 years
+
+Shartnoma imzolandi. Muhandislik tarmoqlarini ulash tuman zimmasida: 0,8 mlrd. Qurilish bir yilda bitadi.
+Договор подписан. Подключение инженерных сетей за районом: 0,8 млрд. Стройка займёт год.
+The contract is signed. The district pays for the utility connections: 0.8 bn. Construction takes a year.
+
+Budjet hisobidan quramiz: bozor tumanniki bo'ladi
+Строим за счёт бюджета: рынок будет принадлежать району
+Build it from the budget: the market will belong to the district
+
+Qurilish boshlandi. Budjet qisildi, lekin bozor kelajakda har yili ijara daromadi beradi.
+Стройка началась. Бюджет ужался, зато рынок каждый год будет приносить доход от аренды.
+Construction has begun. The budget is squeezed, but the market will bring in rent every year.
+
+Investor «kichik iltimos» qildi: bozorning 10 foiz ulushi qaynimning nomiga. Roziman
+У инвестора «маленькая просьба»: 10 процентов рынка на имя брата {ayol:мужа|жены}. Соглашусь
+The investor has a “small request”: 10 per cent of the market in my {ayol:husband's|wife's} brother's name. Agree
+
+Hokim, oilangiz endi bozor sherigi. Hech qanday hujjatda ismingiz yo'q.
+Хоким, теперь ваша семья — партнёр рынка. Вашего имени нет ни в одном документе.
+Governor, your family is now a partner in the market. Your name isn't on any document.
+
+Hozir emas: avval eski bozorni tartibga keltiramiz
+Не сейчас: сначала наведём порядок на старом базаре
+Not now: first put the old bazaar in order
+
+Fermerlar yana bir yil yo'l chetida savdo qiladi.
+Фермеры ещё год будут торговать на обочине.
+The farmers will trade by the roadside for another year.
+
+# n_bozor_ulush
+«Yangi bozorning yashirin sherigi — hokimning qaynisi»
+«Тайный партнёр нового рынка — родственник хокима»
+“The new market's secret partner is the governor's in-law”
+
+Ro'yxatdan o'tkazish hujjatlari tarqaldi: bozor ulushining 10 foizi hokimning qaynisi nomida. Ijara narxi bir yilda ikki baravar oshgani ham ma'lum bo'ldi. Korrupsiyaga qarshi kurashish agentligi tekshiruv boshladi.
+Разошлись регистрационные документы: 10 процентов рынка записаны на брата {ayol:мужа|жены} хокима. Стало известно и то, что за год аренда выросла вдвое. Агентство по противодействию коррупции начало проверку.
+The registration papers leaked: 10 per cent of the market belongs to the governor's {ayol:husband's|wife's} brother. It also emerged that rents doubled within a year. The Anti-Corruption Agency has opened an inquiry.
+
+# l_bozor_infra
+Bozor atrofi: tirbandlik
+Вокруг рынка: заторы
+Around the market: traffic jams
+
+Yangi bozor ishga tushdi. Kuniga 6 000 kishi va 900 ta mashina keladi, qo'shni tumanlardan ham.
+Новый рынок заработал. В день приезжают 6 000 человек и 900 машин, в том числе из соседних районов.
+The new market is open. 6,000 people and 900 cars come every day, some from neighbouring districts.
+
+Katta yo'lda ertalab 2 kilometr tirbandlik. Avtoturargoh to'lib, mashinalar yo'l chetiga qo'yilyapti. Bozor oldida bekat yo'q, hojatxona bitta, chiqindi kechqurungacha olib ketilmayapti.
+Утром на большой дороге пробка 2 километра. Парковка забита, машины стоят на обочине. Остановки у рынка нет, туалет один, мусор лежит до вечера.
+In the morning there's a 2-kilometre jam on the main road. The car park is full and cars are left on the verge. There's no bus stop, only one toilet, and the rubbish lies there until evening.
+
+Odam ko'paydi, savdo ham ko'paydi: soliq tushumi oyiga 0,1 mlrd oshdi. Endi infratuzilma ortda qolyapti.
+Людей больше — торговли больше: налоги выросли на 0,1 млрд в месяц. А инфраструктура отстаёт.
+More people means more trade: tax revenue is up 0.1 bn a month. But the infrastructure is falling behind.
+
+Kompleks yechim: qo'shimcha avtoturargoh, svetofor, yangi avtobus yo'nalishi va bekat, chiqindi grafigi (1,4 mlrd)
+Комплексно: ещё одна парковка, светофор, новый автобусный маршрут с остановкой, график вывоза мусора (1,4 млрд)
+The full package: more parking, traffic lights, a new bus route and stop, a rubbish schedule (1.4 bn)
+
+Bir oyda tirbandlik ikki baravar qisqardi. Avtobus yo'nalishi qo'shni qishloqlarni ham bozorga ulab berdi.
+За месяц заторы сократились вдвое. Автобус связал с рынком и соседние кишлаки.
+Within a month the jams were halved. The bus route linked the neighbouring villages to the market too.
+
+Avtoturargoh va hojatxona investor hisobidan: shartnomadagi majburiyatni talab qilaman
+Парковка и туалеты за счёт инвестора: потребую выполнить обязательства по договору
+Parking and toilets at the investor's expense: hold him to the contract
+
+Investor norozi bo'ldi, lekin shartnomani ochib ko'rgach, rozi bo'ldi. Tuman faqat bekat va svetoforni o'z zimmasiga oldi.
+Инвестор был недоволен, но открыл договор и согласился. Район взял на себя только остановку и светофор.
+The investor was unhappy, but when he opened the contract he agreed. The district paid only for the bus stop and the lights.
+
+Hozircha YHXB xodimlari va yo'l belgilari bilan cheklanamiz
+Пока ограничимся сотрудниками ДПС и дорожными знаками
+Just traffic police and road signs for now
+
+Ertalabki tirbandlik qoldi. Tez yordam mashinasi bir marta bozor oldida 20 daqiqa turib qoldi.
+Утренние пробки остались. Однажды скорая простояла у рынка 20 минут.
+The morning jams remained. Once an ambulance was stuck outside the market for 20 minutes.
+
+# l_shifoxona
+Yangi shifoxona
+Новая больница
+A new hospital
+
+Tuman poliklinikasi kuniga 900 bemorni qabul qiladi, binosi 1974-yilda qurilgan. Murakkab operatsiya uchun odamlar 60 kilometr uzoqdagi viloyat markaziga boradi.
+Районная поликлиника принимает 900 пациентов в день, здание построено в 1974 году. На сложные операции люди едут в областной центр за 60 километров.
+The district clinic sees 900 patients a day in a building from 1974. For major operations people travel 60 kilometres to the regional centre.
+
+Sog'liqni saqlash vazirligi ikki tumanga bitta ko'p tarmoqli shifoxona — 150 o'rinli, jarrohlik va tug'ruq bo'limi bilan qurishni taklif qildi. Qaysi tumanda bo'lishi hali hal qilinmagan.
+Минздрав предложил построить одну многопрофильную больницу на два района: 150 мест, хирургия и роддом. В каком районе, ещё не решено.
+The Health Ministry has offered one general hospital for two districts: 150 beds, with surgery and a maternity ward. Which district gets it hasn't been decided.
+
+Bosh shifokor aytadi: bino qurish yarim ish, asosiysi — shifokorlar. Tumanda 34 ta shifokor yetishmaydi, yosh mutaxassislar uy va maosh tufayli kelmayapti.
+Главврач говорит: построить здание — полдела, главное — врачи. В районе не хватает 34 врачей, молодые не едут из-за жилья и зарплаты.
+The head doctor says a building is only half the job; what matters is doctors. The district is short of 34, and young ones don't come because of housing and pay.
+
+Vazirlik va viloyat bilan birgalikda qurish: tuman ulushi 6 mlrd, shifokorlar uchun 40 xonadonli uy ham loyihaga
+Строим вместе с министерством и областью: доля района 6 млрд, в проекте и дом на 40 квартир для врачей
+Build it with the ministry and the region: the district's share is 6 bn, with a block of 40 flats for doctors
+
+Ikki tuman ichida tanlov bizga tushdi: yer, yo'l va kommunikatsiya tayyorligi hal qildi. Qurilish boshlandi.
+Из двух районов выбрали наш: решила готовность земли, дорог и коммуникаций. Стройка началась.
+Of the two districts, ours was chosen: having the land, roads and utilities ready decided it. Construction has begun.
+
+DXSH: xususiy klinika quradi, davlat tibbiy sug'urta paketi bo'yicha bepul xizmatlar uchun to'laydi
+ГЧП: строит частная клиника, а государство платит за бесплатные услуги по пакету медстрахования
+A partnership: a private clinic builds it, and the state pays for free services under the health insurance package
+
+Klinika tez qurildi, lekin pullik xizmatlar ko'pligi haqida birinchi shikoyatlar ham keldi.
+Клинику построили быстро, но пришли и первые жалобы, что много платных услуг.
+The clinic went up fast, but so did the first complaints about too many paid services.
+
+Faqat eski poliklinikani ta'mirlaymiz (1,5 mlrd), shifoxona qo'shni tumanga qolsin
+Только отремонтируем старую поликлинику (1,5 млрд), больница пусть достанется соседнему району
+Just renovate the old clinic (1.5 bn) and let the neighbouring district have the hospital
+
+Qo'shni tuman shifoxonani oldi. Bizning bemorlar endi u yerga borib navbatda turadi.
+Больницу получил соседний район. Наши пациенты теперь стоят в очереди там.
+The neighbouring district got the hospital. Now our patients queue there.
+
+# l_shifo_infra
+Shifoxona atrofi
+Вокруг больницы
+Around the hospital
+
+Yangi shifoxonaga kuniga 1 200 bemor kelyapti: uchtasidan biri qo'shni tumanlardan.
+В новую больницу приходят 1 200 пациентов в день, каждый третий из соседних районов.
+The new hospital gets 1,200 patients a day, one in three from neighbouring districts.
+
+Shifoxona oldida bekat va dorixona yo'q, bemorlarning qarindoshlari tunni mashinada o'tkazyapti. Yosh shifokorlar uy topolmay, ikki kishi ishdan ketdi.
+У больницы нет ни остановки, ни аптеки, родственники больных ночуют в машинах. Молодые врачи не находят жилья, двое уволились.
+There's no bus stop or pharmacy, and patients' relatives sleep in their cars. Young doctors can't find housing; two have quit.
+
+Atrofga kichik bizneslar ham kelmoqchi: dorixona, oshxona, mehmonxona. Ular yer so'rayapti.
+Сюда хочет прийти и малый бизнес: аптека, столовая, гостиница. Просят землю.
+Small businesses want to come too: a pharmacy, a canteen, a hotel. They're asking for land.
+
+Avtobus yo'nalishi va bekat, yer auksioni orqali dorixona va mehmonxona, shifokorlarga ijara kompensatsiyasi (1,1 mlrd)
+Автобус и остановка, аптека и гостиница через земельный аукцион, врачам компенсация аренды (1,1 млрд)
+A bus route and stop, a pharmacy and hotel by land auction, rent support for doctors (1.1 bn)
+
+Uch oyda shifoxona atrofida 80 ta yangi ish o'rni paydo bo'ldi. Yosh shifokorlar ham qola boshladi.
+За три месяца у больницы появилось 80 новых рабочих мест. И молодые врачи стали оставаться.
+Within three months there were 80 new jobs around the hospital. Young doctors began to stay.
+
+Faqat bekat: qolganini bozor o'zi hal qiladi
+Только остановка: остальное решит рынок
+Just a bus stop: the market will do the rest
+
+Dorixonalar paydo bo'ldi, lekin shifokorlar yetishmasligi saqlanib qoldi.
+Аптеки появились, а врачей по-прежнему не хватает.
+Pharmacies appeared, but there still aren't enough doctors.
+
+Joylarni «tanish» tadbirkorlarga auksionsiz beraman
+Отдам места «знакомым» предпринимателям без аукциона
+Give the plots to businessmen I know, without an auction
+
+Shifoxona darvozasi oldida bir kunda uchta «o'zimizning» dorixona ochildi.
+За один день у ворот больницы открылись три «своих» аптеки.
+In one day three “friendly” pharmacies opened at the hospital gate.
+
+# n_shifo_yer
+«Shifoxona atrofidagi yerlar kimga berildi?»
+«Кому отдали землю вокруг больницы?»
+“Who got the land around the hospital?”
+
+Yer ajratish hujjatlari auksionsiz rasmiylashtirilgani aniqlandi. Dorixonalarda dori narxi tuman o'rtachasidan 20 foiz baland. Prokuratura ajratilgan yerlarni qayta tekshirmoqda.
+Выяснилось, что землю оформили без аукциона. Лекарства в этих аптеках на 20 процентов дороже, чем в среднем по району. Прокуратура проверяет выделенные участки.
+It turned out the land had been given without an auction. Medicine there costs 20 per cent more than the district average. The prosecutor is reviewing the plots.
+
+# s_navroz
+Navro'z sayli
+Народное гулянье на Навруз
+The Navruz fair
+
+Navro'zga ikki hafta qoldi. Tadbirkorlar Istiqlol bog'ida 10 kunlik sayl va yarmarka uchun savdo joylari so'rayapti: sumalak, halim, attraksionlar, hunarmandlar.
+До Навруза две недели. Предприниматели просят торговые места для 10-дневной ярмарки в парке Истиклол: сумаляк, халим, аттракционы, ремесленники.
+Two weeks to Navruz. Businesses are asking for pitches at a 10-day fair in Istiqlol Park: sumalak, halim, rides, craftspeople.
+
+Har yili joylar «tanish-bilish» orqali taqsimlanardi, kichik hunarmandlarga joy qolmasdi.
+Каждый год места раздавали «по знакомству», мелким ремесленникам ничего не доставалось.
+Every year the pitches went to people with connections, and small craftspeople got nothing.
+
+Joylar ochiq onlayn auksionda, 20 foizi hunarmand va nogironligi bor tadbirkorlarga bepul
+Места на открытом онлайн-аукционе, 20 процентов бесплатно ремесленникам и предпринимателям с инвалидностью
+Pitches by open online auction, with 20 per cent free for craftspeople and entrepreneurs with disabilities
+
+Sayl gavjum o'tdi. 140 ta tadbirkor qatnashdi, budjetga 150 million tushdi.
+Гулянье прошло шумно. Участвовали 140 предпринимателей, бюджет получил 150 миллионов.
+The fair was packed. 140 businesses took part and the budget earned 150 million.
+
+Joylarni o'zimizning ishonchli tadbirkorlarga beramiz, «minnatdorchilik»dan voz kechmayman
+Отдам места своим надёжным предпринимателям и от «благодарности» не откажусь
+Give the pitches to our own trusted people, and accept their “thanks”
+
+Hunarmandlar bog' darvozasi oldida norozilik qilib turishdi.
+Ремесленники вышли с протестом к воротам парка.
+The craftspeople stood in protest at the park gate.
+
+Savdo kerak emas: faqat bayram konserti
+Торговля не нужна: только праздничный концерт
+No stalls: just a holiday concert
+
+Konsert yaxshi o'tdi, lekin bog' kechqurun bo'shab qoldi.
+Концерт прошёл хорошо, но вечером парк опустел.
+The concert went well, but in the evening the park was empty.
+
+# s_aquapark
+Yozgi suv parki
+Летний аквапарк
+A summer water park
+
+Yoz. Jazirama +42 °C. Tadbirkor Kamola Nazarova kanal bo'yidagi bo'sh yerda yozgi suv parki va basseyn ochmoqchi.
+Лето. Жара +42 °C. Предпринимательница Камола Назарова хочет открыть на свободной земле у канала летний аквапарк с бассейном.
+Summer. A heatwave of 42 °C. The entrepreneur Kamola Nazarova wants to open a summer water park with a pool on vacant land by the canal.
+
+Har yozda kanalda bolalar cho'kib ketadi: o'tgan yili 3 ta holat. Basseyn bo'lsa, bolalar kanalga tushmaydi. 40 kishi ishga kiradi. Yerni ijaraga bersangiz bas.
+Каждое лето в канале тонут дети: в прошлом году 3 случая. Будет бассейн — в канал не полезут. Работу получат 40 человек. Мне нужна только земля в аренду.
+Every summer children drown in the canal: 3 last year. With a pool, they won't go into the canal. 40 people will get jobs. All I need is a lease on the land.
+
+Yer 5 yilga auksion orqali, xavfsizlik va qutqaruvchi talabi shartnomada
+Земля на 5 лет через аукцион, требования безопасности и спасатели в договоре
+The land for 5 years by auction, with safety rules and lifeguards in the contract
+
+Iyul oxirida suv parki ochildi. Kanaldagi cho'kish holatlari bu yozda qayd etilmadi.
+Аквапарк открылся в конце июля. Этим летом в канале никто не утонул.
+The water park opened at the end of July. Nobody drowned in the canal this summer.
+
+Yer beraman, lekin «tuman jamg'armasiga» norasmiy hissa qo'shsin
+Землю дам, но пусть внесёт неофициальный взнос «в фонд района»
+Give the land, but she makes an unofficial contribution “to the district fund”
+
+Kamola Nazarova rozi bo'ldi, lekin chiqib ketayotganda ko'zlarida ishonch qolmagandi.
+Камола Назарова согласилась, но, когда она уходила, в её глазах уже не было доверия.
+Kamola Nazarova agreed, but as she left the trust had gone from her eyes.
+
+Kanal bo'yi suv xo'jaligi zonasi: ruxsat bermayman
+Берег канала — зона водного хозяйства: не разрешу
+The canal bank is a water management zone: refuse
+
+Bolalar yana kanalda cho'milishda davom etdi.
+Дети так и продолжили купаться в канале.
+The children went on swimming in the canal.
+
+# s_muz
+Qishki muz maydoni
+Зимний каток
+The winter ice rink
+
+Noyabr. Kamola Nazarova yana keldi: endi qishda bog'da muz maydoni va Yangi yil yarmarkasi ochmoqchi.
+Ноябрь. Камола Назарова пришла снова: теперь хочет открыть в парке каток и новогоднюю ярмарку.
+November. Kamola Nazarova is back: now she wants to open an ice rink and a New Year fair in the park.
+
+Muz maydoni qishning uch oyi ishlaydi. Elektr va suvni tuman ulab bersa, qolganini o'zim qilaman. Maktab o'quvchilariga ertalab bepul.
+Каток работает три зимних месяца. Если район подключит электричество и воду, остальное сделаю сама. Школьникам по утрам бесплатно.
+The rink runs for the three winter months. If the district connects power and water, I'll do the rest. Free for schoolchildren in the mornings.
+
+Hamkorlikda: tuman elektr va suvni ulaydi (0,2 mlrd), o'quvchilarga bepul vaqt shartnomada
+Вместе: район подключает электричество и воду (0,2 млрд), бесплатные часы для школьников в договоре
+Do it together: the district connects power and water (0.2 bn), with free hours for pupils in the contract
+
+Dekabrdan muz maydoni ishga tushdi. Kechqurunlari bog' yana gavjum.
+С декабря каток заработал. По вечерам парк снова полон людей.
+The rink opened in December. In the evenings the park is full of people again.
+
+Faqat tadbirkor hisobidan, tuman aralashmaydi
+Только за счёт предпринимателя, район не участвует
+At her own expense, the district stays out of it
+
+Maydon kichikroq bo'ldi, narxi baland. Lekin baribir ochildi.
+Каток вышел меньше, а цена выше. Но он всё-таки открылся.
+The rink turned out smaller and dearer. But it did open.
+
+Bog'da shovqin kerak emas
+В парке шум не нужен
+We don't need noise in the park
+
+Qishda bog' yana bo'm-bo'sh.
+Зимой парк опять совсем пустой.
+In winter the park is empty again.
+
+# s_qovun
+Qovun sayli
+Праздник дыни
+The melon festival
+
+Avgust–sentyabr: qovun-tarvuz mavsumi. Fermerlar mahsulotni katta yo'l chetida, issiqda, chang ichida sotyapti. Ikki marta yo'l-transport hodisasi bo'ldi.
+Август–сентябрь: сезон дынь и арбузов. Фермеры продают урожай на обочине большой дороги, в жару и пыль. Уже две аварии.
+August–September: melon season. Farmers sell by the main road in the heat and dust. There have been two accidents already.
+
+Ulgurji xaridorlar narxni tushirib yuboryapti: fermer qovunni kilosi 1 500 so'mdan beryapti, shaharda u 6 000 so'm.
+Оптовики сбивают цену: фермер отдаёт дыню по 1 500 сумов за кило, а в городе она 6 000.
+Wholesalers push the price down: a farmer sells melons at 1,500 soums a kilo, and in the city they cost 6,000.
+
+«Qovun sayli»: yo'l bo'yida xavfsiz savdo maydonchasi, sovutgichli ombor va eksport kooperativi (0,3 mlrd)
+«Праздник дыни»: безопасная торговая площадка у дороги, холодильный склад и экспортный кооператив (0,3 млрд)
+A melon festival: a safe trading area by the road, cold storage and an export cooperative (0.3 bn)
+
+Sayl maydonchasida 60 ta fermer savdo qildi. Kooperativ birinchi bor Qozog'istonga 40 tonna qovun jo'natdi.
+На площадке торговали 60 фермеров. Кооператив впервые отправил в Казахстан 40 тонн дынь.
+60 farmers traded on the site. The cooperative sent its first 40 tonnes of melons to Kazakhstan.
+
+Yo'l chetidagi savdoni taqiqlaymiz, jarima
+Запретим торговлю на обочине, штрафы
+Ban roadside trading, with fines
+
+Yo'l tozalandi, lekin fermerlar hosilni ulgurjichiga arzonga topshirdi.
+Дорогу освободили, но фермеры отдали урожай оптовикам за бесценок.
+The road was cleared, but the farmers sold their harvest cheaply to the wholesalers.
+
+Fermerlar o'zi hal qilsin
+Пусть фермеры решают сами
+Let the farmers sort it out
+
+Hammasi avvalgidek qoldi.
+Всё осталось как было.
+Everything stayed as it was.
+
+# n_yangi_yil
+Yangi yil archasi
+Новогодняя ёлка
+The New Year tree
+
+31-dekabr arafasi. Hokimlik maydonidagi katta archa chiroqlari yondi. Odamlar oilalari bilan chiqqan, bolalar qor bobo bilan rasmga tushyapti.
+Канун 31 декабря. На площади перед хокимиятом зажглись огни большой ёлки. Люди вышли семьями, дети фотографируются с Кор-бобо.
+New Year's Eve. The lights of the big tree on the district square have come on. Families are out, and children are having their pictures taken with Qor Bobo.
+
+Aholi o'tgan yilgi va'dangizni eslaydi: {vada_matn}. Bu va'da bajarildi, odamlar buni ko'rib turibdi.
+Люди помнят ваше прошлогоднее обещание: {vada_matn}. Оно выполнено, и люди это видят.
+People remember what you promised last year: {vada_matn}. The promise was kept, and people can see it.
+
+O'tgan yili shu archa oldida va'da bergan edingiz: {vada_matn}. Bajarilmadi. Bloger Madina o'sha videoni qayta joylashtirdi.
+В прошлом году у этой ёлки вы обещали: {vada_matn}. Не выполнено. Блогер Мадина снова выложила то видео.
+Last year, by this tree, you promised: {vada_matn}. It wasn't kept. The blogger Madina has posted that video again.
+
+Hokim, aholiga bayram sovg'alari masalasi: kam ta'minlangan oilalardagi 2 400 bola va 600 yolg'iz keksa bor.
+Хоким, вопрос о праздничных подарках: в малообеспеченных семьях 2 400 детей и ещё 600 одиноких пожилых.
+Governor, about the holiday gifts: there are 2,400 children in low-income families and 600 elderly people living alone.
+
+Budjetdan sovg'a: bolalarga o'yinchoq va shirinlik, keksalarga oziq-ovqat to'plami (0,6 mlrd)
+Подарки из бюджета: детям игрушки и сладости, пожилым продуктовые наборы (0,6 млрд)
+Gifts from the budget: toys and sweets for the children, food parcels for the elderly (0.6 bn)
+
+Sovg'alarni mahalla raislari bilan uyma-uy tarqatdik.
+Подарки мы разнесли по домам вместе с председателями махаллей.
+We took the gifts from door to door with the mahalla chairmen.
+
+Homiy tadbirkorlar hisobidan: ular reklama uchun tayyor
+За счёт предпринимателей-спонсоров: они готовы ради рекламы
+Paid for by sponsors: they're happy to do it for the publicity
+
+Homiylar sovg'a berdi. Ba'zilari keyinroq «endi navbat sizda» degan ma'noda qo'ng'iroq qila boshladi.
+Спонсоры дали подарки. Некоторые потом стали звонить с намёком: «Теперь ваша очередь».
+The sponsors gave the gifts. Later some of them began calling, hinting, “Now it's your turn.”
+
+Sovg'a o'rniga bayram konserti va bepul attraksionlar
+Вместо подарков праздничный концерт и бесплатные аттракционы
+Instead of gifts, a holiday concert and free rides
+
+Yoshlar xursand. Keksalarning bir qismi «bizni unutishdi» dedi.
+Молодёжь довольна. Часть пожилых сказала: «О нас забыли».
+Young people are happy. Some of the elderly said, “They forgot about us.”
+
+Endi mikrofon sizda. Odamlar yangi yil uchun nima va'da qilishingizni kutyapti.
+А теперь микрофон у вас. Люди ждут, что вы пообещаете на новый год.
+Now the microphone is yours. People are waiting to hear what you'll promise for the new year.
+
+«Yangi yilda 12 ta mahalla ko'chasi asfaltlanadi»
+«В новом году заасфальтируем улицы 12 махаллей»
+“In the new year we'll asphalt the streets of 12 mahallas”
+
+Maydonda olqishlar. Bloger Madina bu gapni yozib oldi.
+Площадь аплодирует. Блогер Мадина записала эти слова.
+Applause across the square. The blogger Madina wrote those words down.
+
+«Yangi yilda bog'chaga navbat qisqaradi: yangi guruhlar va oilaviy bog'chalar»
+«В новом году очередь в детсады станет короче: новые группы и семейные детсады»
+“In the new year the kindergarten queue will get shorter: new groups and family kindergartens”
+
+Yosh onalar qarsak chaldi. Endi bu raqamlar har oy kuzatiladi.
+Молодые мамы захлопали. Теперь за этими цифрами будут следить каждый месяц.
+Young mothers clapped. From now on those numbers will be watched every month.
+
+«Yangi yilda ishsizlik kamayadi: yangi korxonalar, kasb kurslari»
+«В новом году безработица снизится: новые предприятия, курсы профессий»
+“In the new year unemployment will fall: new businesses, job training”
+
+Yoshlar orasida olqish. Endi bu va'da har oyning statistikasida ko'rinadi.
+Молодёжь аплодирует. Теперь это обещание видно в статистике каждого месяца.
+Applause from the young. From now on this promise shows in every month's statistics.
+
+«Yangi yilda ichimlik suvi yetmagan mahallalarga suv keladi»
+«В новом году вода придёт в махалли, где её не хватает»
+“In the new year water will reach the mahallas that go short”
+
+Keksalar duo qildi. Suv masalasi tumanning eng og'riqli joyi.
+Пожилые благословили вас. Вода — самое больное место района.
+The elderly gave you their blessing. Water is the district's sorest spot.
+
+Va'da bermayman: faqat tabriklayman, ishni gap emas, natija ko'rsatsin
+Обещаний не дам: только поздравлю, пусть за работу говорит результат
+No promises: just good wishes, and let results speak for the work
+
+Ba'zilar buni kamtarlik deb tushundi, ba'zilar esa «demak, reja yo'q» dedi.
+Одни сочли это скромностью, другие сказали: «Значит, плана нет».
+Some took it for modesty, others said, “So there's no plan.”
+
+Archa chiroqlari ostida bolalar «Yangi yil muborak!» deb baqirishdi.
+Под огнями ёлки дети закричали: «С Новым годом!»
+Under the lights of the tree the children shouted, “Happy New Year!”
+
+# c_dacha
+«Hurmatli odam»ga yer
+Земля «уважаемому человеку»
+Land for “a respected person”
+
+Viloyatdan tanish raqam. Botir Salimovning yordamchisi.
+Знакомый номер из области. Помощник Ботира Салимова.
+A familiar number from the region. It's Botir Salimov's assistant.
+
+Hokim, suv ombori bo'yida bir gektar yer bor-ku. Bir hurmatli odamga dacha uchun kerak. Auksion-pauksionsiz, tez rasmiylashtirib bersangiz, yuqorida sizni yaxshi eslashadi.
+Хоким, у водохранилища есть гектар земли. Нужен одному уважаемому человеку под дачу. Оформите быстро, без всяких аукционов, и наверху вас будут вспоминать добром.
+Governor, there's a hectare by the reservoir. A respected person needs it for a country house. Get it done quickly, without any auctions, and you'll be well thought of up here.
+
+Bajaraman: viloyat bilan munosabat muhim
+Выполню: отношения с областью важны
+Do it: relations with the region matter
+
+Yaxshi, hokim. Biz siz kabi tushunadigan odamlarni qadrlaymiz.
+Хорошо, хоким. Мы ценим людей, которые, как вы, всё понимают.
+Good, Governor. We value people who understand things the way you do.
+
+Faqat ochiq auksion orqali: kim ko'p narx bersa, o'sha oladi
+Только через открытый аукцион: кто больше даст, тот и получит
+Only through an open auction: the highest bidder gets it
+
+Telefon jim bo'lib qoldi. Auksionda yer 200 millionga sotildi, pul budjetga tushdi.
+В трубке стало тихо. На аукционе землю продали за 200 миллионов, деньги пошли в бюджет.
+The line went quiet. The land sold at auction for 200 million, and the money went to the budget.
+
+Suv ombori bo'yi qo'riqlanadigan hudud: rad etaman
+Берег водохранилища — охраняемая зона: откажу
+The reservoir bank is a protected zone: refuse
+
+Tushunarli. Unda kelgusi safar sizdan ham hech narsa so'ramaymiz...
+Понятно. Тогда и мы в следующий раз ни о чём вас не попросим...
+I see. Then next time we won't ask you for anything either...
+
+# n_dacha_fosh
+«Suv ombori qirg'og'ida auksionsiz dacha»
+«Дача без аукциона на берегу водохранилища»
+“A country house by the reservoir, no auction”
+
+Sun'iy yo'ldosh suratlari tarqaldi: suv muhofaza zonasida beton devor va hovuz qurilgan. Yer hokim qarori bilan auksionsiz berilgani ma'lum bo'ldi.
+Разошлись спутниковые снимки: в водоохранной зоне построены бетонный забор и бассейн. Стало известно, что землю отдали решением хокима без аукциона.
+Satellite pictures spread: a concrete wall and a pool have been built in the water protection zone. It came out that the governor gave the land away without an auction.
+
+# c_intervyu
+Jonli efir
+Прямой эфир
+Live on air
+
+Viloyat televideniyesidan qo'ng'iroq: bugun soat 15:00 da «Ochiq muloqot» jonli efiriga taklif, 2 soat.
+Звонок с областного телевидения: сегодня в 15:00 приглашают в прямой эфир программы «Открытый диалог», на 2 часа.
+A call from regional television: you're invited to the live programme “Open Dialogue” today at 15:00, for 2 hours.
+
+Aynan shu vaqtda Oqsoy mahallasida sel xavfi bo'yicha qirg'oq tekshiruvi rejalashtirilgan.
+Как раз на это время в махалле Аксай назначен осмотр берега: угроза селя.
+At exactly that time you're due to inspect the river bank in Oqsoy, where there's a mudflow risk.
+
+Efirga boraman: butun viloyat ko'radi
+Поеду в эфир: увидит вся область
+Go on air: the whole region will see it
+
+Efir yaxshi o'tdi. Lekin qirg'oqqa borilmadi, mahalla raisi «hokim televizorda, biz esa suv ichida» deb yozdi.
+Эфир прошёл хорошо. Но на берег никто не поехал, и председатель махалли написал: «Хоким в телевизоре, а мы в воде».
+The programme went well. But nobody went to the river bank, and the mahalla chairman wrote, “The governor is on TV and we are in the water.”
+
+O'rnimga matbuot kotibini yuboraman, o'zim qirg'oqqa boraman
+Вместо себя отправлю пресс-секретаря, а сам{ayol:а|} поеду на берег
+Send the press secretary instead and go to the river bank myself
+
+Qirg'oqdagi ikki xavfli joy aniqlandi va o'sha kuni gabion tashlandi.
+На берегу нашли два опасных места и в тот же день уложили габионы.
+Two dangerous spots were found on the bank, and gabions were laid the same day.
+
+Efirni kechga ko'chirishni so'rayman: avval qirg'oq, keyin studiya
+Попрошу перенести эфир на вечер: сначала берег, потом студия
+Ask to move the broadcast to the evening: the river bank first, then the studio
+
+Kechki efirda qirg'oqdan olingan videoni ko'rsatdingiz. Kun og'ir, lekin ikkala ish ham bo'ldi.
+В вечернем эфире вы показали видео с берега. День был тяжёлый, зато сделано и то и другое.
+On the evening programme you showed the video from the river bank. It was a hard day, but you did both.
+
+# c_konsert
+Forumga «tomoshabin»
+«Зрители» на форум
+“An audience” for the forum
+
+Viloyatdan topshiriq: ertaga soat 11:00 da viloyat markazidagi forumga tumandan 400 kishi — o'qituvchi va shifokorlar — olib borilsin.
+Поручение из области: завтра к 11:00 привезти из района на форум в областной центр 400 человек — учителей и врачей.
+An order from the region: bring 400 people, teachers and doctors, to a forum in the regional centre tomorrow at 11:00.
+
+Ertaga ish kuni. Maktablarda dars, poliklinikada qabul bor.
+Завтра рабочий день. В школах уроки, в поликлинике приём.
+Tomorrow is a working day. There are lessons in the schools and patients at the clinic.
+
+Topshiriq — topshiriq: avtobuslar tayyorlansin
+Поручение есть поручение: готовьте автобусы
+An order is an order: get the buses ready
+
+Maktablarda darslar qoldirildi, poliklinikada navbat ikki baravar uzaydi.
+В школах сорвались уроки, очередь в поликлинике выросла вдвое.
+Lessons were cancelled and the queue at the clinic doubled.
+
+Faqat xohlovchilar, dam olish kunidagi tadbirga
+Только желающие, и на мероприятие в выходной
+Only volunteers, and only for an event at the weekend
+
+Tumandan 60 kishi bordi. Viloyatdan «reja bajarilmadi» degan xat keldi.
+Из района поехали 60 человек. Из области пришло письмо: «План не выполнен».
+60 people went from the district. A letter came from the region: “The plan was not met.”
+
+Rad etaman: o'qituvchi va shifokor o'z ish joyida bo'lishi kerak
+Откажу: учитель и врач должны быть на своём рабочем месте
+Refuse: teachers and doctors belong at their work
+
+Botir Salimov qisqa javob berdi: «Yaxshi, eslab qolamiz».
+Ботир Салимов ответил коротко: «Хорошо, запомним».
+Botir Salimov's answer was short: “Fine, we'll remember.”
+
+# c_futbol
+Futbol klubi
+Футбольный клуб
+The football club
+
+«Bog'iston» futbol klubi egasi qo'ng'iroq qildi.
+Звонит владелец футбольного клуба «Багистан».
+The owner of the Bogiston football club is on the phone.
+
+Hokim, sizni klubning faxriy raisi qilib saylamoqchimiz. Har bir uy o'yinida tribunada bo'lasiz. Faqat... budjetdan 1,5 mlrd homiylik ajratsangiz, klub Superligaga chiqadi.
+Хоким, хотим избрать вас почётным председателем клуба. На каждом домашнем матче вы на трибуне. Только... если выделите из бюджета 1,5 млрд спонсорства, клуб выйдет в Суперлигу.
+Governor, we'd like to make you honorary president of the club. You'd be in the stand at every home game. Only... if you put 1.5 bn of sponsorship in the budget, the club will reach the Super League.
+
+Roziman: futbol — yoshlar g'ururi
+Соглашусь: футбол — гордость молодёжи
+Agree: football is the pride of our young people
+
+Har yakshanba stadionda o'tkazasiz. Shu pulga ikki bog'cha ta'mirlansa bo'lardi, deyishdi ota-onalar.
+Каждое воскресенье вы проводите на стадионе. Родители сказали: на эти деньги можно было отремонтировать два детсада.
+You spend every Sunday at the stadium. Parents said that money could have repaired two kindergartens.
+
+Faxriy rais bo'laman, lekin pul faqat bolalar sport maktabiga
+Почётным председателем буду, но деньги только детской спортивной школе
+Accept the title, but the money goes only to the children's sports school
+
+Klub egasi biroz xafa bo'ldi, lekin bolalar sport maktabiga yangi maydon qurildi.
+Владелец клуба немного обиделся, зато у детской спортшколы появилось новое поле.
+The owner was a little offended, but the children's sports school got a new pitch.
+
+Rad etaman: ish vaqtim tuman uchun
+Откажу: моё рабочее время принадлежит району
+Refuse: my working time belongs to the district
+
+Klub egasi telefonni qo'ydi.
+Владелец клуба положил трубку.
+The owner hung up.
+
+# c_kredit
+«Maxsus» kredit
+«Особый» кредит
+A “special” loan
+
+Tijorat banki filiali boshqaruvchisi qo'ng'iroq qildi.
+Звонит управляющий филиалом коммерческого банка.
+The manager of a commercial bank branch is calling.
+
+Hokim, sizga shaxsan yillik 8 foizli uy krediti taklif qilamiz — boshqalarga 24 foiz. Evaziga tuman budjet tashkilotlarining hisob raqamlari bizning bankka o'tkazilsa...
+Хоким, лично вам предлагаем кредит на жильё под 8 процентов годовых — другим под 24. А взамен счета бюджетных организаций района перейдут в наш банк...
+Governor, for you personally we have a home loan at 8 per cent a year; for others it's 24. In return, the accounts of the district's public institutions move to our bank...
+
+Roziman: 8 foiz — juda yaxshi shart
+Соглашусь: 8 процентов — очень хорошие условия
+Agree: 8 per cent is a very good deal
+
+Kredit bir kunda rasmiylashtirildi. Budjet tashkilotlari hisoblari esa «texnik sabablar» bilan boshqa bankka ko'chirildi.
+Кредит оформили за день. А счета бюджетных организаций «по техническим причинам» перевели в этот банк.
+The loan was arranged in a day. And the public institutions' accounts were moved to that bank “for technical reasons”.
+
+Rad etaman: bu manfaatlar to'qnashuvi
+Откажу: это конфликт интересов
+Refuse: this is a conflict of interest
+
+Tushunarli, hokim. Taklif har doim kuchda.
+Понятно, хоким. Предложение всегда в силе.
+I understand, Governor. The offer stands.
+
+# n_kredit_fosh
+«Hokimga 8 foizli kredit: tasodifmi?»
+«Кредит хокиму под 8 процентов: совпадение?»
+“An 8 per cent loan for the governor: a coincidence?”
+
+Markaziy bank tekshiruvi tuman budjet tashkilotlari hisoblari ko'chirilgan kuni hokim imtiyozli kredit olganini aniqladi. Bank filiali boshqaruvchisi ishdan olindi.
+Проверка Центрального банка установила: льготный кредит хоким получил в тот день, когда перевели счета бюджетных организаций. Управляющего филиалом уволили.
+The Central Bank found that the governor got the low-interest loan on the day the public accounts were moved. The branch manager was dismissed.
+
+# h_gap
+Sinfdoshlar gapi
+Гап одноклассников
+Old classmates
+
+Telefoningizga sinfdoshlar guruhidan xabar: «Bugun gap! Restoranda, soat 20:00. Hokim ham kelsin, hammamiz kutyapmiz».
+В телефоне сообщение из группы одноклассников: «Сегодня гап! В ресторане, в 20:00. И хоким пусть приходит, все ждём».
+A message from your old class group: “Get-together tonight! At the restaurant, 20:00. The governor should come too, we're all waiting.”
+
+Ertaga ertalab soat 8:00 da viloyat hokimi tumanga keladi. Hali ma'ruza tayyor emas.
+Завтра в 8:00 в район приезжает хоким области. Доклад ещё не готов.
+Tomorrow at 8:00 the regional governor is coming to the district. Your report isn't ready yet.
+
+Boraman: yigirma yillik do'stlar
+Пойду: дружим двадцать лет
+Go: we've been friends for twenty years
+
+Gap tun yarmigacha cho'zildi. Ertalab ma'ruza chala qoldi, viloyat hokimi ikki marta savolni takrorladi.
+Гап затянулся до полуночи. Утром доклад остался недописанным, хоким области дважды повторил вопрос.
+It went on until midnight. In the morning the report was unfinished, and the regional governor had to repeat his question twice.
+
+Bir soatga kirib chiqaman, keyin ma'ruzaga
+Зайду на час, а потом за доклад
+Drop in for an hour, then back to the report
+
+Sinfdoshlar «hokim bo'lib, bizni unutdi» deb hazillashdi, lekin tushunishdi.
+Одноклассники пошутили: «Стал{ayol:а|} хокимом и забыл{ayol:а|} нас», — но поняли.
+Your classmates joked, “You became governor and forgot us,” but they understood.
+
+Bormayman, ish muhim
+Не пойду, работа важнее
+Stay away, work matters more
+
+Guruhda kimdir «Kattalashib ketdi» deb yozdi.
+Кто-то написал в группе: «Зазнал{ayol:ась|ся}».
+Someone wrote in the group, “Too important for us now.”
+
+# h_baliq
+Baliq ovi
+Рыбалка
+A fishing trip
+
+Sherali qo'ng'iroq qildi: «Shanba-yakshanba Chorvoqqa baliq oviga ketamiz! Hammasi tayyor, faqat siz yetishmaysiz».
+Звонит Шерали: «В выходные едем на Чарвак рыбачить! Всё готово, не хватает только тебя».
+Sherali is calling: “We're going fishing at Charvak this weekend! Everything's ready, the only thing missing is you.”
+
+Shanba kuni tumanda umumiy hashar rejalashtirilgan: 41 ta mahalla ko'cha va ariqlarni tozalaydi.
+На субботу в районе назначен общий хашар: 41 махалля чистит улицы и арыки.
+There's a district-wide hashar on Saturday: 41 mahallas are cleaning their streets and ditches.
+
+Ketaman: ikki kun dam olish kerak
+Поеду: нужны два дня отдыха
+Go: I need two days off
+
+Baliq ko'p tutildi. Hasharda hokim yo'qligini bloger Madina alohida qayd etdi.
+Рыбы наловили много. Блогер Мадина отдельно отметила, что хокима на хашаре не было.
+You caught a lot of fish. The blogger Madina made a point of saying the governor wasn't at the hashar.
+
+Hasharda bo'laman, yakshanba kuni oila bilan dam olaman
+Буду на хашаре, а в воскресенье отдохну с семьёй
+Be at the hashar, and rest with the family on Sunday
+
+Shanba kuni belkurak bilan ariq tozaladingiz, yakshanba esa oilangiz bilan bog'da bo'ldingiz.
+В субботу вы с лопатой чистили арык, а воскресенье провели с семьёй в парке.
+On Saturday you cleared a ditch with a spade, and on Sunday you were in the park with your family.
+
+# h_toy_taklif
+Uzoqdagi to'y
+Свадьба далеко
+A wedding far away
+
+Taniqli tadbirkor o'g'lining to'yiga taklif qildi: boshqa viloyatda, chorshanba kuni, ikki kunlik. «Sizni to'rga o'tqazamiz», dedi.
+Известный предприниматель пригласил вас на свадьбу сына: в другой области, в среду, на два дня. Сказал: «Посадим вас на почётное место».
+A well-known businessman has invited you to his son's wedding: in another region, on a Wednesday, for two days. “You'll be at the head table,” he said.
+
+Bu tadbirkor tumandagi yer auksionida qatnashmoqchi.
+Этот предприниматель собирается участвовать в земельном аукционе района.
+That businessman is planning to bid in the district's land auction.
+
+Boraman: hurmat qilib chaqirgan
+Поеду: пригласил из уважения
+Go: he invited me out of respect
+
+Ikki kun ish to'xtadi. Auksion oldidan to'ydagi rasmlar ijtimoiy tarmoqqa chiqdi.
+Работа стояла два дня. Перед аукционом фото со свадьбы попали в соцсети.
+Work stopped for two days. Photos from the wedding appeared on social media just before the auction.
+
+Tabriknoma va gul yuboraman, o'zim bormayman
+Отправлю поздравление и цветы, сам{ayol:а|} не поеду
+Send a card and flowers, but don't go
+
+Tadbirkor biroz xafa bo'ldi, lekin hech narsa demadi.
+Предприниматель немного обиделся, но ничего не сказал.
+The businessman was a little offended, but said nothing.
+
+# h_tugilgan
+Tug'ilgan kun
+День рождения
+The birthday
+
+Do'stingizning tug'ilgan kuni, qimmat restoranda. Hisobni tadbirkor Davron Saidov to'lamoqchi.
+День рождения вашего друга в дорогом ресторане. Счёт хочет оплатить предприниматель Даврон Саидов.
+Your friend's birthday at an expensive restaurant. The businessman Davron Saidov wants to pay the bill.
+
+Davron yana tender haqida gap ochmoqchi, deyishyapti.
+Говорят, Даврон опять хочет завести разговор о тендере.
+They say Davron wants to bring up the tender again.
+
+Boraman: do'stimning bayrami
+Пойду: это праздник друга
+Go: it's my friend's party
+
+Kechasi Davron yoningizga o'tirib, ikki soat tender haqida gapirdi.
+Вечером Даврон подсел к вам и два часа говорил о тендере.
+That evening Davron sat down next to you and talked about the tender for two hours.
+
+Boraman, lekin o'z ulushimni o'zim to'layman va ish haqida gapirmayman
+Пойду, но за себя заплачу сам{ayol:а|} и о делах говорить не буду
+Go, but pay my own share and not talk business
+
+Davron kulimsiradi: «Hokim juda qattiqqo'l ekan».
+Даврон усмехнулся: «Строгий у нас хоким».
+Davron smiled: “Our governor is very strict.”
+
+Bormayman, do'stimni alohida tabriklayman
+Не пойду, поздравлю друга отдельно
+Stay away and congratulate my friend separately
+
+Do'stingiz tushundi, lekin biroz xafa bo'ldi.
+Друг понял, но немного обиделся.
+Your friend understood, but was a little hurt.
+
+# l_lunapark
+Lunapark tenderi
+Тендер на лунапарк
+The funfair tender
+
+Bahorga tayyorgarlik: kanal ortidagi katta yo'l bo'yida 2 gektar bo'sh yerda lunapark — attraksionlar bog'i qurish uchun tender e'lon qilindi.
+Подготовка к весне: на 2 свободных гектарах у большой дороги за каналом объявлен тендер на лунапарк.
+Getting ready for spring: a tender for a funfair has been announced for 2 vacant hectares by the main road beyond the canal.
+
+Tumanda bolalar uchun birorta attraksion yo'q: dam olish kuni oilalar viloyat markaziga ketadi. Davlat xaridlari portaliga uchta taklif tushdi.
+В районе для детей нет ни одного аттракциона: в выходные семьи уезжают в областной центр. На портал госзакупок пришли три предложения.
+The district has no rides for children at all: at weekends families go to the regional centre. Three bids came in on the procurement portal.
+
+Birinchisi «Funland Grupp»: yer ijarasi uchun yiliga 0,9 mlrd, 14 ta yangi attraksion, xavfsizlik sertifikati bor, 120 ta ish o'rni. Ikkinchisi «Saidov Qurilish»: 0,5 mlrd, 10 ta attraksion. Uchinchisi «Bog'iston Ko'ngilochar» kooperativi: 0,35 mlrd, 8 ta ishlatilgan attraksion, 60 ta ish o'rni.
+Первое — «Funland Grupp»: аренда земли 0,9 млрд в год, 14 новых аттракционов, есть сертификат безопасности, 120 рабочих мест. Второе — «Saidov Qurilish»: 0,5 млрд, 10 аттракционов. Третье — кооператив «Bog'iston Ko'ngilochar»: 0,35 млрд, 8 подержанных аттракционов, 60 рабочих мест.
+The first is Funland Grupp: 0.9 bn a year in rent, 14 new rides, a safety certificate, 120 jobs. The second is Saidov Qurilish: 0.5 bn, 10 rides. The third is the Bog'iston Ko'ngilochar cooperative: 0.35 bn, 8 second-hand rides, 60 jobs.
+
+Hokim, tender — rasmiyatchilik. Biz yutsak, sizga 80 million «minnatdorchilik». Attraksionlarni arzonroq joydan olamiz, kim tekshirardi?
+Хоким, тендер — формальность. Победим мы — вам 80 миллионов «благодарности». Аттракционы возьмём подешевле, кто станет проверять?
+Governor, the tender is a formality. If we win, there's 80 million of “thanks” for you. We'll get cheaper rides, who's going to check?
+
+G'olib — «Funland Grupp»: eng yuqori narx, yangi va sertifikatlangan attraksionlar
+Победитель — «Funland Grupp»: самая высокая цена, новые аттракционы с сертификатом
+Funland Grupp wins: the highest rent and new, certified rides
+
+Shartnoma imzolandi, aprelda ochiladi. Davron Saidov natijani bahslashmoqchi bo'ldi, lekin tender hujjatlari toza chiqdi.
+Договор подписан, открытие в апреле. Даврон Саидов хотел оспорить результат, но тендерные документы оказались чистыми.
+The contract is signed and it opens in April. Davron Saidov tried to challenge the result, but the tender papers were clean.
+
+G'olib — «Saidov Qurilish», 80 millionni olaman
+Победитель — «Saidov Qurilish», беру 80 миллионов
+Saidov Qurilish wins, and I take the 80 million
+
+Davron Saidov qo'l siqib chiqdi. Bir oydan keyin attraksionlar sertifikatsiz, hujjatsiz kela boshladi.
+Даврон Саидов пожал вам руку. Через месяц аттракционы стали приходить без сертификатов и документов.
+Davron Saidov shook your hand and left. A month later the rides began to arrive with no certificates and no papers.
+
+G'olib — mahalliy kooperativ: narxi past, lekin ish o'rinlari tumanda qoladi
+Победитель — местный кооператив: цена низкая, зато рабочие места останутся в районе
+The local cooperative wins: a low price, but the jobs stay in the district
+
+Kooperativ ishga kirishdi: eski attraksionlarni bo'yab, ta'mirlashmoqda.
+Кооператив взялся за дело: красит и чинит старые аттракционы.
+The cooperative got to work, painting and repairing the old rides.
+
+Tenderni bekor qilaman: yer keyinroq kerak bo'ladi
+Отменю тендер: земля ещё пригодится
+Cancel the tender: the land may be needed later
+
+Oilalar dam olish kunlari yana viloyat markaziga ketadi.
+По выходным семьи снова уезжают в областной центр.
+At weekends families go off to the regional centre again.
+
+# l_lunapark_ochilish
+Lunapark ochilishi
+Открытие лунапарка
+The funfair opens
+
+Aprel. Lunapark ochildi. Darvoza oldida navbat, bolalar charxpalak tomon yugurishyapti, havoda paxta qand hidi.
+Апрель. Лунапарк открылся. У ворот очередь, дети бегут к колесу обозрения, пахнет сахарной ватой.
+April. The funfair has opened. There's a queue at the gate, children are running to the big wheel, and the air smells of candyfloss.
+
+Birinchi kuni 6 000 kishi keldi. Har bir attraksionda sertifikat, operator va tibbiyot xodimi bor.
+В первый день пришли 6 000 человек. У каждого аттракциона сертификат, оператор и медик.
+6,000 people came on the first day. Every ride has a certificate, an operator and a medic.
+
+Odamlar xursand, lekin charxpalak g'ichirlab aylanyapti. Operatorlar o'qitilmagan, deyishyapti.
+Люди довольны, но колесо обозрения скрипит. Говорят, операторов никто не обучал.
+People are happy, but the big wheel creaks as it turns. They say the operators haven't been trained.
+
+Eski karusellar yangi bo'yoqda yaltirayapti. Narxlar arzon, odam ko'p.
+Старые карусели блестят свежей краской. Цены низкие, народу много.
+The old carousels shine with fresh paint. Prices are low and it's crowded.
+
+Hokim, kirish narxi bo'yicha qaror kerak.
+Хоким, нужно решение по цене входа.
+Governor, we need a decision on the entry price.
+
+Kam ta'minlangan oilalar bolalari uchun haftada bir kun bepul kirish
+Для детей из малообеспеченных семей раз в неделю вход бесплатный
+Free entry one day a week for children from low-income families
+
+Har shanba ertalab mahallalardan avtobusda bolalar keladigan bo'ldi.
+Теперь каждую субботу утром детей привозят из махаллей на автобусе.
+Now a bus brings children from the mahallas every Saturday morning.
+
+Odatiy narxlar: lunapark o'zini o'zi qoplasin
+Обычные цены: пусть лунапарк сам себя окупает
+Normal prices: let the funfair pay for itself
+
+Lunapark birinchi oydayoq daromadga chiqdi.
+Лунапарк вышел в плюс в первый же месяц.
+The funfair made a profit in its first month.
+
+Mansabdorlar oilalariga «VIP» bepul chiptalar
+Бесплатные билеты «VIP» для семей чиновников
+Free “VIP” tickets for officials' families
+
+Bloger Madina «VIP navbat» videosini joylashtirdi.
+Блогер Мадина выложила видео «VIP-очередь».
+The blogger Madina posted a video called “The VIP queue”.
+
+# n_lunapark_avariya
+«Lunaparkda halokat: charxpalak to'xtab qoldi, ikki bola jarohatlandi»
+«Авария в лунапарке: колесо обозрения встало, пострадали двое детей»
+“Funfair accident: big wheel stops, two children hurt”
+
+Ekspertiza attraksionlarda xavfsizlik sertifikati yo'qligini aniqladi. Lunapark vaqtincha yopildi, prokuratura tender hujjatlarini o'rganmoqda.
+Экспертиза установила, что у аттракционов нет сертификатов безопасности. Лунапарк временно закрыт, прокуратура изучает тендерные документы.
+Experts found that the rides had no safety certificates. The funfair is closed for now and the prosecutor is studying the tender papers.
+
+# n_lunapark_eski
+«Lunaparkdagi eski karusel yarim yo'lda to'xtadi»
+«Старая карусель в лунапарке встала на полпути»
+“Old carousel at the funfair stops mid-ride”
+
+Bolalar 40 daqiqa karuselda qolib ketdi, hech kim jarohat olmadi. Kooperativ jarimaga tortildi va attraksionni yangisiga almashtirishga va'da berdi.
+Дети просидели на карусели 40 минут, никто не пострадал. Кооператив оштрафовали, он обещал заменить аттракцион на новый.
+Children were stuck on the carousel for 40 minutes; nobody was hurt. The cooperative was fined and promised to replace the ride.
+
+# l_oybarchin
+«Oybarchin» muz saroyi tenderi
+Тендер на ледовый дворец «Ойбарчин»
+The Oybarchin ice palace tender
+
+Qishga tayyorgarlik: tumanning birinchi muz saroyi — «Oybarchin» uchun tender. Saroyda yopiq muz maydoni, tashqarida qishki ochiq muz, figurali uchish va xokkey to'garaklari bo'ladi.
+Подготовка к зиме: тендер на первый в районе ледовый дворец «Ойбарчин». Внутри крытый каток, снаружи зимний открытый лёд, секции фигурного катания и хоккея.
+Getting ready for winter: a tender for the district's first ice palace, Oybarchin. It will have an indoor rink, an open-air winter rink, and figure skating and hockey clubs.
+
+Uchta taklif keldi, budjetdan qurish varianti ham bor.
+Пришли три предложения, есть и вариант строить за счёт бюджета.
+Three bids came in, and building it from the budget is an option too.
+
+«Oybarchin Sport» (Kamola Nazarova): DXSH, o'z mablag'i 14 mlrd, maktab o'quvchilariga ertalab bepul. «Muz Invest»: 18 mlrd, lekin yerni bepul va 10 yil soliqsiz so'raydi. «Arzon Muz»: 9 mlrd, sovutish uskunasi eski.
+«Oybarchin Sport» (Камола Назарова): ГЧП, свои 14 млрд, школьникам по утрам бесплатно. «Muz Invest»: 18 млрд, но просит землю бесплатно и 10 лет без налогов. «Arzon Muz»: 9 млрд, холодильная установка старая.
+Oybarchin Sport (Kamola Nazarova): a partnership, 14 bn of its own money, free mornings for schoolchildren. Muz Invest: 18 bn, but it wants the land free and 10 years without tax. Arzon Muz: 9 bn, with old refrigeration equipment.
+
+Hokim, «Muz Invest»ni bir ko'rib chiqing. Bu yerdan ham tavsiya bor.
+Хоким, присмотритесь к «Muz Invest». Есть рекомендация и отсюда.
+Governor, take a look at Muz Invest. They come recommended from up here.
+
+G'olib — «Oybarchin Sport»: DXSH, bolalar uchun bepul soatlar shartnomada
+Победитель — «Oybarchin Sport»: ГЧП, бесплатные часы для детей в договоре
+Oybarchin Sport wins: a partnership, with free hours for children in the contract
+
+Hokim, dekabr oxirigacha muz quyamiz! Birinchi bolalar xokkey jamoasini ham tuzamiz.
+Хоким, к концу декабря зальём лёд! И соберём первую детскую хоккейную команду.
+Governor, we'll have the ice ready by the end of December! And we'll put together the first children's hockey team.
+
+G'olib — «Muz Invest»: viloyat tavsiyasi, yer bepul, 10 yil soliqsiz
+Победитель — «Muz Invest»: рекомендация области, земля бесплатно, 10 лет без налогов
+Muz Invest wins: recommended by the region, free land, 10 years without tax
+
+Viloyatdan mamnun qo'ng'iroq bo'ldi. Mahalliy tadbirkorlar esa «yana o'sha tanishlar» deb shivirlashdi.
+Из области позвонили довольные. А местные предприниматели перешёптываются: «Опять те же знакомые».
+There was a pleased call from the region. But local businesses whisper, “The same old friends again.”
+
+G'olib — «Arzon Muz»: eng arzon taklif
+Победитель — «Arzon Muz»: самое дешёвое предложение
+Arzon Muz wins: the cheapest bid
+
+Qurilish tez boshlandi. Muhandislar eski sovutish uskunasi elektrni juda ko'p yeyishini ogohlantirishdi.
+Стройка началась быстро. Инженеры предупредили, что старая холодильная установка съедает очень много электричества.
+Construction began quickly. The engineers warned that the old refrigeration unit eats up a lot of electricity.
+
+Budjet hisobidan quramiz (8 mlrd): saroy tumanniki bo'ladi
+Строим за счёт бюджета (8 млрд): дворец будет принадлежать району
+Build it from the budget (8 bn): the palace will belong to the district
+
+Budjet qisildi, lekin saroy tumanniki: chipta pullari budjetga tushadi.
+Бюджет ужался, зато дворец районный: деньги за билеты идут в бюджет.
+The budget is squeezed, but the palace is the district's own, and the ticket money goes to the budget.
+
+# l_oybarchin_ochilish
+«Oybarchin» ochilishi
+Открытие «Ойбарчина»
+Oybarchin opens
+
+Yanvar. «Oybarchin» muz saroyi ochildi. Muz ustida bolalar va yoshlar, tepada rangli chiroqlar yonmoqda.
+Январь. Ледовый дворец «Ойбарчин» открылся. На льду дети и молодёжь, над ними цветные огни.
+January. The Oybarchin ice palace has opened. Children and young people are on the ice under coloured lights.
+
+Har kuni ertalab 7 dan 9 gacha maktab o'quvchilari bepul uchadi. Figurali uchish to'garagiga 300 bola yozildi.
+Каждое утро с 7 до 9 школьники катаются бесплатно. В секцию фигурного катания записались 300 детей.
+Every morning from 7 to 9 schoolchildren skate for free. 300 children have joined the figure skating club.
+
+Muz biroz yumshoq, uskunalar shovqin qilyapti. Lekin odamlar baribir kelishdi.
+Лёд мягковат, установка шумит. Но люди всё равно пришли.
+The ice is a bit soft and the equipment is noisy. But people came all the same.
+
+Saroy chiroyli chiqdi. Chipta narxi esa ko'pchilik uchun qimmat, deyishyapti.
+Дворец получился красивым. Но говорят, что билеты для многих дорогие.
+The palace turned out beautiful. But people say the tickets are too expensive for many.
+
+Qishki «Oybarchin kubogi» — maktablararo bolalar musobaqasini e'lon qilaman
+Объявлю зимний «Кубок Ойбарчин» — детские соревнования между школами
+Announce the winter Oybarchin Cup, a children's contest between schools
+
+Musobaqaga 14 ta maktabdan jamoa yozildi.
+На соревнования записались команды 14 школ.
+Teams from 14 schools signed up.
+
+Yozda saroy sport to'garaklari uchun ochiq qolsin
+Пусть и летом дворец открыт для спортивных секций
+Keep the palace open for sports clubs in summer too
+
+Yozda ham xokkey va figurali uchish mashg'ulotlari davom etadigan bo'ldi.
+Теперь хоккей и фигурное катание не прекращаются и летом.
+Now hockey and figure skating go on through the summer.
+
+# n_oybarchin_muz
+«Oybarchin»da muz eridi
+В «Ойбарчине» растаял лёд
+The ice melts at Oybarchin
+
+Eski sovutish uskunasi qishning eng sovuq kunida ishdan chiqdi. Maktablararo musobaqa bekor qilindi, saroyning elektr qarzi 0,4 mlrd ga yetdi.
+Старая холодильная установка сломалась в самый холодный день зимы. Соревнования между школами отменили, долг дворца за электричество дошёл до 0,4 млрд.
+The old refrigeration unit broke down on the coldest day of winter. The school contest was cancelled and the palace's electricity debt reached 0.4 bn.
+
+# n_oybarchin_soliq
+«Muz saroyiga 10 yil soliqsiz — kimning tavsiyasi bilan?»
+«Ледовый дворец 10 лет без налогов — по чьей рекомендации?»
+“Ice palace pays no tax for 10 years: who recommended that?”
+
+Jurnalistlar «Muz Invest» ta'sischilaridan biri viloyat mansabdorining qarindoshi ekanini aniqladi. Soliq imtiyozi qayta ko'rib chiqilmoqda.
+Журналисты выяснили, что один из учредителей «Muz Invest» — родственник областного чиновника. Налоговую льготу пересматривают.
+Journalists found that one of the founders of Muz Invest is related to a regional official. The tax break is under review.
+
+# t_maktab_avtobus
+Maktab avtobusi
+Школьный автобус
+The school bus
+
+Yangi o'quv yili oldidan qabulga 14-maktab direktori Gulnora Ergasheva va ota-onalar vakili keldi.
+Перед новым учебным годом на приём пришли директор школы № 14 Гульнора Эргашева и представительница родителей.
+Before the new school year Gulnora Ergasheva, head of School 14, has come with a parents' representative.
+
+Hokim, chekka mahallalardagi 600 dan ortiq bola maktabga 3–4 kilometr piyoda yuradi, qishda qorong'ida, katta yo'l bo'yida. O'tgan yili ikki bola yo'l-transport hodisasiga tushdi.
+Хоким, больше 600 детей из дальних махаллей ходят в школу пешком по 3–4 километра, зимой в темноте, вдоль большой дороги. В прошлом году двое попали под машину.
+Governor, more than 600 children from the outlying mahallas walk 3–4 kilometres to school, in the dark in winter, along the main road. Last year two of them were hit by cars.
+
+Taklifimiz: sariq maktab avtobuslari. Ertalab va tushdan keyin mahallalardan maktabgacha qatnaydi, haydovchi va kuzatuvchi bilan.
+Наше предложение: жёлтые школьные автобусы. Утром и после обеда из махаллей до школы, с водителем и сопровождающим.
+Our proposal: yellow school buses. From the mahallas to school in the morning and back in the afternoon, with a driver and an attendant.
+
+Hisob: 6 ta yangi avtobus — 2,4 mlrd so'm. Yoki xususiy tashuvchi bilan shartnoma: tuman har oy yo'l haqini to'laydi.
+Расчёт: 6 новых автобусов — 2,4 млрд сумов. Или договор с частным перевозчиком: район каждый месяц платит за проезд.
+The figures: 6 new buses for 2.4 bn soums. Or a contract with a private carrier, with the district paying the fares every month.
+
+Budjetdan 6 ta yangi avtobus: haydovchilar tibbiy ko'rikdan, GPS kuzatuv bilan
+6 новых автобусов из бюджета: водители проходят медосмотр, есть GPS-контроль
+6 new buses from the budget: medical checks for the drivers and GPS tracking
+
+Sentyabrdan sariq avtobuslar chekka mahallalarga qatnay boshladi. Ota-onalar guruhida «nihoyat» degan xabarlar ko'paydi.
+С сентября жёлтые автобусы пошли в дальние махалли. В родительской группе всё чаще пишут: «Наконец-то».
+In September the yellow buses began running to the outlying mahallas. The parents' chat is full of “at last”.
+
+Xususiy tashuvchi bilan ochiq tender: tuman oyiga 0,05 mlrd to'laydi
+Открытый тендер с частным перевозчиком: район платит 0,05 млрд в месяц
+An open tender for a private carrier: the district pays 0.05 bn a month
+
+Tenderda uch firma qatnashdi. G'olib sariq avtobuslarni o'z hisobidan olib keldi.
+В тендере участвовали три фирмы. Победитель привёз жёлтые автобусы за свой счёт.
+Three firms took part. The winner brought the yellow buses at its own expense.
+
+Qarindoshimning firmasidan ishlatilgan avtobuslarni «sariq» qilib bo'yab olamiz
+Возьмём подержанные автобусы у фирмы моего родственника и перекрасим в жёлтый
+Buy used buses from my relative's firm and paint them yellow
+
+Avtobuslar keldi, lekin ikkitasining tormozi g'ichirlaydi. Direktor indamadi.
+Автобусы пришли, но у двух скрипят тормоза. Директор промолчала.
+The buses came, but the brakes on two of them squeal. The head teacher said nothing.
+
+Hozircha pul yo'q: ota-onalar o'zlari tashkil qilsin
+Пока денег нет: пусть родители организуют сами
+There's no money for now: let the parents organise it
+
+Ota-onalar navbat bilan bolalarni o'z mashinalarida olib borishga kelishdi.
+Родители договорились возить детей по очереди на своих машинах.
+The parents agreed to take turns driving the children in their own cars.
+
+# n_maktab_avtobus
+«Maktab avtobusi yo'lda to'xtab qoldi: 30 bola qorda kutdi»
+«Школьный автобус встал на дороге: 30 детей ждали на снегу»
+“School bus breaks down: 30 children wait in the snow”
+
+Tekshiruv avtobuslar 15 yillik eski texnika ekanini va bozor narxidan ikki baravar qimmat olinganini aniqladi. Xarid hujjatlari prokuraturaga yuborildi.
+Проверка установила, что автобусам по 15 лет, а купили их вдвое дороже рынка. Документы закупки передали в прокуратуру.
+An inspection found that the buses are 15 years old and were bought at twice the market price. The purchase papers went to the prosecutor.
