@@ -1,0 +1,242 @@
+# cg_kochish_dovut
+Cho'ldagi post
+Пост в пустыне
+A checkpoint in the desert
+
+Yanvar. Yangi buyruq: «Dovut-ota» posti, Qoraqalpog'istonning eng chekka nuqtasi. Atrofda faqat cho'l va yuk mashinalari.
+Январь. Новый приказ: пост «Даут-ата», самый дальний край Каракалпакстана. Вокруг только пустыня и грузовики.
+January. A new order: the Dovut-ota checkpoint, at the far edge of Karakalpakstan. Nothing around but desert and lorries.
+
+Postda oilalar uchun uy yo'q, faqat yotoqxona. Eng yaqin maktab yuz kilometr naridagi. Biz Nukusda qolamiz, siz esa oyda ikki marta kelasiz.
+Жилья для семей на посту нет, только общежитие. Ближайшая школа за сто километров. Мы останемся в Нукусе, а ты будешь приезжать два раза в месяц.
+There's no family housing at the checkpoint, only a dormitory. The nearest school is a hundred kilometres away. We'll stay in Nukus, and you'll come twice a month.
+
+{ayol:Oyi|Dada}, endi sizni faqat telefonda ko'ramanmi?
+{ayol:Мама|Папа}, я теперь буду видеть тебя только в телефоне?
+{ayol:Mum|Dad}, will I only see you on the phone now?
+
+«Har kech video qo'ng'iroq qilaman. Va'da»
+«Буду звонить по видео каждый вечер. Обещаю»
+“I'll video-call every evening. I promise”
+
+Va'dangizni eslab qolamiz.
+Мы запомним твоё обещание.
+We'll remember that promise.
+
+«Bir yil — tez o'tadi»
+«Год пролетит быстро»
+“A year goes by quickly”
+
+Siz uchun tez o'tadi. Biz uchun — sanab o'tadigan kunlar.
+Для тебя быстро. А мы будем считать дни.
+For you it does. For us, we'll be counting the days.
+
+# cd_boron
+Qum bo'roni
+Песчаная буря
+Sandstorm
+
+Mart. Cho'lda qum bo'roni. Ko'rinish o'n metr. Post oldida yuzlab yuk mashinasi to'xtab qolgan.
+Март. В пустыне песчаная буря. Видимость десять метров. Перед постом встали сотни грузовиков.
+March. A sandstorm in the desert. Visibility is ten metres. Hundreds of lorries are stuck in front of the checkpoint.
+
+Yo'lni yopdik. Lekin haydovchilar ikki kundan beri kutyapti: suv tugagan, ba'zilarida yoqilg'i ham yo'q.
+Дорогу мы закрыли. Но водители ждут уже два дня: вода кончилась, у некоторых нет и топлива.
+We've closed the road. But the drivers have been waiting for two days: they're out of water, and some have no fuel either.
+
+Boshliq: «Postdan tashqari masala bizniki emas. Hokimlik, favqulodda vaziyatlar ko'rsin.»
+Начальник: «То, что за пределами поста, не наше дело. Пусть разбираются хокимият и МЧС».
+The commander: “Anything outside the checkpoint isn't our business. Let the district office and the emergency service deal with it.”
+
+Saparbay aka xonaga kirdi: «Haydovchilardan biri qandli diabet, dori tugagan. Yordam bering.»
+В комнату вошёл Сапарбай-ака: «У одного водителя диабет, лекарство закончилось. Помогите».
+Saparbay aka comes into the room: “One of the drivers is diabetic and he's out of medicine. Please help.”
+
+Post zaxirasidan suv va tibbiy yordam, favqulodda xizmatga darhol xabar
+Дам воду и медпомощь из запасов поста и сразу сообщу спасателям
+Give water and medical help from the checkpoint's stores and alert the emergency service at once
+
+Kechasi favqulodda vaziyatlar xizmati mashinasi yetib keldi. Haydovchi kasalxonaga olib ketildi.
+Ночью пробилась машина МЧС. Водителя увезли в больницу.
+The emergency service got through during the night. The driver was taken to hospital.
+
+Buyruq bo'yicha: faqat xabar beraman, postdan chiqmaymiz
+По приказу: только сообщу, за пределы поста не выходим
+Follow the order: just report it, we don't leave the checkpoint
+
+Yordam ertalab keldi. Tun haydovchilar uchun juda uzun bo'ldi.
+Помощь пришла утром. Для водителей эта ночь тянулась очень долго.
+Help came in the morning. It was a very long night for the drivers.
+
+# cd_migrant
+Migrantlar avtobusi
+Автобус с мигрантами
+The migrants' bus
+
+Rossiyaga ketayotgan migrantlar avtobusi. Qirq kishi, hammasi chiqish zalida.
+Автобус с мигрантами, едущими в Россию. Сорок человек, все в зале выезда.
+A bus of migrant workers on their way to Russia. Forty people, all in the departure hall.
+
+Uka, men Olimjon. Ikki yildan beri ishsizman. Rossiyada qurilishda ish topdim. Lekin baza nimadir ko'rsatyapti, shekilli?
+Я Олимжон. Два года без работы. В России нашёл место на стройке. Но база, кажется, что-то показывает?
+I'm Olimjon. Two years without work. I've found a building job in Russia. But the database is showing something, isn't it?
+
+Baza: MIB, aliment qarzi. Chiqish cheklangan. Lekin ostida yana bir yozuv: «Aliment to'lovchining fuqarolik javobgarligi sug'urta qilingan».
+База: БПИ, долг по алиментам. Выезд ограничен. Но ниже ещё одна запись: «Гражданская ответственность плательщика алиментов застрахована».
+Database: Enforcement Bureau, unpaid child support. Exit restricted. But there's another line below: “The payer's civil liability is insured.”
+
+Aliment to'layman! Faqat bu yerda ish yo'q. Ishlamasam, qanday to'layman?
+Заплачу я алименты! Просто здесь работы нет. Если не работать, чем платить?
+I'll pay the child support! There's just no work here. If I don't work, how can I pay?
+
+Sug'urta polisi bor: 3 oygacha chiqishga ruxsat, o'tkazaman
+Страховой полис есть: выезд разрешён на срок до 3 месяцев, пропущу
+He has the insurance policy: exit is allowed for up to 3 months, let him through
+
+Olimjon pasportini olib, ko'zlarida yosh bilan avtobusga chiqdi. «Har oy pul yuboraman», dedi.
+Олимжон взял паспорт и со слезами на глазах сел в автобус. «Буду присылать деньги каждый месяц», — сказал он.
+Olimjon took his passport and got on the bus with tears in his eyes. “I'll send money every month,” he said.
+
+MIB cheklovi bor — rad etaman
+Есть ограничение БПИ, откажу
+There's an Enforcement Bureau restriction: refuse
+
+Bir haftadan keyin shikoyat keldi: polis bor edi, qoida bo'yicha o'tkazilishi kerak edi.
+Через неделю пришла жалоба: полис был, по правилам его нужно было пропустить.
+A week later a complaint arrived: he had the policy, and by the rules he should have been let through.
+
+# cd_qizlar
+«Ishga» ketayotgan qizlar
+Девушки, едущие «на работу»
+Girls travelling “for work”
+
+Chiqish zali. Ikki yosh qiz va ularning yonida o'ziga ishongan ayol. Ayolning qo'lida uchala pasport.
+Зал выезда. Две молодые девушки и с ними уверенная в себе женщина. Все три паспорта у неё в руках.
+The departure hall. Two young women, and with them a very confident older woman. She is holding all three passports.
+
+Qizlarni ishga olib ketyapman, Moskvada kafeda ofitsiantlik. Hujjatlari joyida, tezroq bo'ling.
+Везу девочек на работу, официантками в кафе в Москве. Документы в порядке, давайте побыстрее.
+I'm taking the girls to a job, waitressing in a café in Moscow. Their papers are fine, be quick.
+
+Qizlardan biri — o'n to'qqiz yoshli Gulasal — ko'zini yerdan uzmaydi.
+Одна из девушек, девятнадцатилетняя Гуласал, не поднимает глаз.
+One of them, nineteen-year-old Gulasal, won't lift her eyes from the floor.
+
+Ha... opa topib berdi. Manzilini bilmayman, borganimda ko'rsatishadi. Qarzni ishlab beramiz, dedi.
+Да... это она нам нашла. Адреса не знаю, на месте покажут. Сказала, долг отработаем.
+Yes... she found it for us. I don't know the address, they'll show us when we get there. She said we'll work off the debt.
+
+Hammasini qo'shimcha suhbatga: qizlar bilan alohida gaplashamiz
+Всех на дополнительную беседу: с девушками поговорим отдельно
+All of them to a further interview: talk to the girls separately
+
+Alohida suhbatda qiz yig'lab yubordi: «Qarz» haqida, pasportni qaytarmasliklari haqida aytib berdi. Ayolni DXX va ichki ishlar xodimlari olib ketishdi.
+Наедине девушка расплакалась и рассказала про «долг» и про то, что паспорта им не вернут. Женщину забрали сотрудники СГБ и милиции.
+On her own, the girl broke down and told you about the “debt” and that they wouldn't get their passports back. State Security and the police took the woman away.
+
+Hujjatlari to'g'ri — o'tkazaman
+Документы в порядке, пропущу
+Their papers are in order: let them through
+
+Uch oydan keyin konsullikdan xabar keldi: Gulasal qutqarildi, lekin ko'p narsadan kechikkan edi.
+Через три месяца пришло сообщение из консульства: Гуласал спасли, но слишком многое уже случилось.
+Three months later word came from the consulate: Gulasal had been rescued, but too late for many things.
+
+# cd_yolgiz
+Konsert
+Концерт
+The concert
+
+Iyul. Yotoqxona. Kechki soat o'nda telefoningiz jiringladi.
+Июль. Общежитие. В десять вечера зазвонил телефон.
+July. The dormitory. At ten in the evening your phone rings.
+
+{ayol:Oyi|Dada}, bugun maktabda konsert bo'ldi. Men raqsga tushdim. Hamma ota-onalar keldi...
+{ayol:Мама|Папа}, сегодня в школе был концерт. Я танцевала. У всех пришли родители...
+{ayol:Mum|Dad}, there was a concert at school today. I danced. Everyone's parents came...
+
+U siz uchun video yozib qo'ydi. Lekin men bilaman, u sizni zalda kutgan.
+Она записала для тебя видео. Но я знаю, что она ждала тебя в зале.
+She recorded a video for you. But I know she was looking for you in the hall.
+
+Ta'tilni so'rab, dam olish kunlari Nukusga boraman
+Попрошу отпуск и на выходные поеду в Нукус
+Ask for leave and go to Nukus for the weekend
+
+Shanba kuni Sabina sizni avtobus bekatida kutib oldi. Konsertni uyda yana bir bor ko'rsatdi.
+В субботу Сабина встретила вас на автостанции. Дома она показала весь концерт ещё раз.
+On Saturday Sabina met you at the bus station. At home she performed the whole concert again.
+
+Videoni hozir ko'raman va uzoq gaplashamiz
+Посмотрю видео прямо сейчас, и мы долго поговорим
+Watch the video right now and have a long talk
+
+Ikki soat gaplashdingiz. Sabina uxlab qolgunicha telefon qo'yilmadi.
+Вы проговорили два часа. Трубку не клали, пока Сабина не уснула.
+You talked for two hours. You didn't hang up until Sabina fell asleep.
+
+# cd_dori
+Konserva ostida
+Под консервами
+Under the tinned food
+
+Furgon haydovchisi Farrux. Yuk xatida: «oziq-ovqat, konserva». Furgon og'ir cho'kkan.
+Водитель фургона Фаррух. В накладной: «продукты, консервы». Фургон сильно просел.
+Farrux, a van driver. The waybill says “food, tinned goods”. The van is sitting very low.
+
+Hamma hujjat bor, aka. Konserva, makaron. Sizga ham bir yashik qoldiraman, yo'lda yeysiz.
+Все документы на месте. Консервы, макароны. Вам тоже ящик оставлю, покушаете.
+All the papers are here. Tinned food, pasta. I'll leave you a box too, you can have it later.
+
+Hamkasbingiz furgonga qaradi: «Og'irligi deklaratsiyadagidan ancha ko'p».
+Коллега посмотрел на фургон: «Он намного тяжелее, чем в декларации».
+Your colleague looks at the van: “It's a lot heavier than the declaration says.”
+
+Bojxonaga: furgonni to'liq ochib, rentgendan o'tkazish
+На таможню: вскрыть фургон полностью и просветить рентгеном
+To customs: open the van completely and X-ray it
+
+Konserva yashiklari ostida — o'n minglab dori qadoqlari, sertifikatsiz. Bojxona ish qo'zg'atdi.
+Под ящиками с консервами оказались десятки тысяч упаковок лекарств без сертификатов. Таможня возбудила дело.
+Under the boxes of tinned food were tens of thousands of packs of medicine without certificates. Customs opened a case.
+
+Bir yashik konserva — hech gap emas. O'tkazaman
+Ящик консервов — пустяк. Пропущу
+A box of tinned food is nothing. Let him through
+
+Ikki oydan keyin bu dorilar dorixonalarda soxta sertifikat bilan sotilayotgani aniqlandi.
+Через два месяца выяснилось, что эти лекарства продавали в аптеках с поддельными сертификатами.
+Two months later it turned out the medicine was being sold in pharmacies with forged certificates.
+
+# cd_hamkor
+Ikki postning bir chegarasi
+Два поста, одна граница
+Two checkpoints, one border
+
+Qo'shni davlat chegarachilari bilan qo'shma mashg'ulot. Ularning kapitani siz bilan choy ichmoqda.
+Совместные учения с пограничниками соседней страны. Их капитан пьёт с вами чай.
+A joint exercise with the neighbouring country's border guards. Their captain is having tea with you.
+
+Bizda ham navbat, sizda ham. Yuk mashinalari ikki tomonda to'planadi. Elektron navbatni birga qilsak, haydovchilar cho'lda kutmaydi.
+Очереди и у нас, и у вас. Грузовики копятся с обеих сторон. Если сделать электронную очередь общей, водители не будут ждать в пустыне.
+We have queues, you have queues. Lorries pile up on both sides. If we shared one electronic queue, the drivers wouldn't have to wait in the desert.
+
+Bu taklifni yuqoriga yozsak bo'ladi. Lekin ma'lumot almashish — maxfiy masala ham.
+Это предложение можно отправить наверх. Но обмен данными — вопрос ещё и секретный.
+We could send that proposal up. But sharing data is also a sensitive matter.
+
+Rasmiy taklif yozamiz: navbat ma'lumotlari, shaxsiy ma'lumotlarsiz
+Напишем официальное предложение: данные об очереди, без персональных данных
+Write an official proposal: queue data only, no personal data
+
+Taklif yuqoriga ketdi. Bir yildan keyin ikki tomon navbati bitta tizimda ko'rina boshladi.
+Предложение ушло наверх. Через год очередь обеих сторон стала видна в одной системе.
+The proposal went up. A year later both sides' queues could be seen in one system.
+
+Bu biz hal qiladigan masala emas
+Это не нам решать
+That's not for us to decide
+
+Qozoq kapitan yelka qisdi. Yuk mashinalari cho'lda kutishda davom etdi.
+Казахский капитан пожал плечами. Грузовики так и продолжали ждать в пустыне.
+The Kazakh captain shrugged. The lorries went on waiting in the desert.

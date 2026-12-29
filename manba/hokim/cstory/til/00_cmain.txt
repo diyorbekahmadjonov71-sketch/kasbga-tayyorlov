@@ -1,0 +1,122 @@
+# cg_kirish
+Birinchi kun
+Первый день
+First day
+
+Termiz. Ertalab soat yetti, havo allaqachon qizib ketgan. Siz harbiy oliygoh diplomi va leytenant pogonlari bilan «Ayritom» postiga keldingiz.
+Термез. Семь утра, а воздух уже раскалён. Вы прибыли на пост «Айритом» с дипломом военного института и лейтенантскими погонами.
+Termez. Seven in the morning, and the air is already hot. You have arrived at the Ayritom checkpoint with a diploma from the military institute and a lieutenant's shoulder boards.
+
+Xush kelibsiz, leytenant. Men post boshlig'iman. Bugun hech kim sizdan natija so'ramaydi: avval postni, odamlarni, kabinangizni ko'ring.
+Добро пожаловать, лейтенант. Я начальник поста. Сегодня от вас никто не ждёт результатов: сначала осмотрите пост, познакомьтесь с людьми, со своей кабиной.
+Welcome, Lieutenant. I'm in command of this checkpoint. Nobody expects results from you today: first take a look at the post, the people, your booth.
+
+Bu yer — O'zbekiston bilan Afg'oniston o'rtasidagi yagona o'tkazish punkti. Ko'prikning narigi tomoni Hayraton, undan Mozori Sharifgacha bir soatlik yo'l.
+Это единственный пункт пропуска между Узбекистаном и Афганистаном. По ту сторону моста Хайратон, оттуда до Мазари-Шарифа час езды.
+This is the only crossing point between Uzbekistan and Afghanistan. Across the bridge is Hairatan, and from there it's an hour's drive to Mazar-i-Sharif.
+
+Siz pasport nazoratidasiz: har bir yo'lovchi sizning kabinangiz oldida to'xtaydi. Bojxona, karantin, veterinariya — ular alohida. Lekin birinchi «qo'riqchi» siz.
+Вы на паспортном контроле: каждый путник останавливается у вашей кабины. Таможня, карантин, ветеринары работают отдельно. Но первый «страж» здесь вы.
+You work at passport control: every traveller stops at your booth. Customs, quarantine and the vets are separate. But the first “guard” is you.
+
+«Tushundim, o'rtoq podpolkovnik. Qoidalarni o'rganaman»
+«{ayol:Поняла|Понял}, товарищ подполковник. Изучу правила»
+“Understood, Lieutenant Colonel. I'll learn the rules”
+
+Yaxshi. Sizni ustoz inspektorga biriktiraman: 22 yildan beri shu kabinada. Uning bir haftasi sizning bir yilingizga teng.
+Хорошо. Прикреплю вас к инспектору-наставнику: он в этой кабине уже 22 года. Его неделя стоит вашего года.
+Good. I'll put you with a mentor: he has been in this booth for 22 years. One week of his is worth a year of yours.
+
+«Navbatlar qanchalik uzun bo'ladi?»
+«А большие здесь бывают очереди?»
+“How long do the queues get?”
+
+Savdo kuni — kuniga mingdan ortiq odam, yuzlab yuk mashinasi. Navbatni ham, xavfsizlikni ham birdek ushlab turish — eng qiyini.
+В торговый день больше тысячи человек и сотни грузовиков. Труднее всего удержать сразу и очередь, и безопасность.
+On a market day, more than a thousand people and hundreds of lorries. Keeping both the queue and security under control is the hardest part.
+
+Hozircha kiyim-boshingizni oling, xizmat uyining kalitini ham. Oilangiz kechqurun keladimi?
+Пока получите форму и ключ от служебного жилья. Семья приедет вечером?
+For now, collect your uniform and the key to your service housing. Is your family arriving this evening?
+
+# cg_tanishuv
+Kabina bilan tanishuv
+Знакомство с кабиной
+Getting to know the booth
+
+Ustoz inspektor sizni 3-kabinaga olib keldi. Stol ustida skaner, monitor, muhr.
+Инспектор-наставник привёл вас к кабине № 3. На столе сканер, монитор, штамп.
+Your mentor has brought you to booth 3. On the desk are a scanner, a monitor and a stamp.
+
+Mana sizning joyingiz. Pasportni skanerga qo'yasiz — baza o'zi so'raydi: qidiruv, cheklovlar, kirish taqiqi. Lekin baza hammasini bilmaydi. Ko'z bilan ham ko'rish kerak.
+Вот ваше место. Кладёте паспорт на сканер, и база сама проверяет розыск, ограничения, запрет на въезд. Но база знает не всё. Надо смотреть и глазами.
+This is your place. You put the passport on the scanner and the database checks for wanted persons, restrictions and entry bans. But the database doesn't know everything. You have to use your eyes too.
+
+Birinchi: rasm. Yuzga qarang, keyin rasmga. Ikkinchi: pastdagi ikki qator — MRZ. Undagi sana sahifadagi sana bilan bir xil bo'lishi kerak. Soxtalashtiruvchilar ko'pincha shu yerda adashadi.
+Первое: фото. Посмотрите на лицо, потом на снимок. Второе: две строки внизу, MRZ. Дата в них должна совпадать с датой на странице. На этом подделыватели чаще всего и ошибаются.
+First, the photo. Look at the face, then at the picture. Second, the two lines at the bottom, the MRZ. The date there must match the date on the page. That's where forgers slip up most often.
+
+Uchinchi: odamning o'zi. Qo'li titrayaptimi, ko'zini olib qochyaptimi, savolga tutilib javob beryaptimi. Bularni hech qaysi baza yozmaydi.
+Третье: сам человек. Дрожат ли руки, отводит ли он глаза, запинается ли в ответах. Этого ни одна база не запишет.
+Third, the person. Are the hands shaking, are they avoiding your eyes, do they stumble over the answers? No database will ever tell you that.
+
+«Siz qachondir xato qilganmisiz?»
+«Вы когда-нибудь ошибались?»
+“Have you ever made a mistake?”
+
+Bir marta. Yosh edim, navbat uzun edi, bitta yigitni shoshib o'tkazdim. Keyin bilsam, qidiruvda ekan. O'shandan beri bazani har doim tekshiraman, navbat qancha bo'lmasin.
+Один раз. Я был молод, очередь длинная, пропустил одного парня в спешке. Потом узнал: он был в розыске. С тех пор всегда проверяю базу, какой бы ни была очередь.
+Once. I was young, the queue was long, and I waved one lad through in a hurry. Later I found out he was wanted. Since then I always check the database, however long the queue.
+
+«Navbat uzaysa-chi? Boshliq shoshiradi-ku»
+«А если очередь растёт? Начальник же торопит»
+“What if the queue gets longer? The commander will be rushing us”
+
+Shoshiradi. Lekin xato o'tkazgan odam uchun javobni boshliq emas, siz berasiz. Tez ishlang, lekin ko'zingiz ochiq bo'lsin.
+Торопит. Но за пропущенного по ошибке отвечать не начальнику, а вам. Работайте быстро, но с открытыми глазами.
+He will. But if someone gets through by mistake, it's you who answers for it, not the commander. Work fast, but keep your eyes open.
+
+Bugun o'quv smenasi: yonimda o'tirasiz, men faqat maslahat beraman.
+Сегодня учебная смена: я сижу рядом и только подсказываю.
+Today is a training shift: I'll sit beside you and only give advice.
+
+# cg_attest
+Yillik attestatsiya
+Годовая аттестация
+Annual review
+
+Dekabr. Postda yillik attestatsiya komissiyasi. Stol ustida sizning yil davomidagi ish ko'rsatkichlaringiz.
+Декабрь. На посту работает годовая аттестационная комиссия. На столе показатели вашей службы за год.
+December. The annual review board is at the checkpoint. Your results for the year are on the table.
+
+Bu yil {toliq} nafar yo'lovchi sizdan o'tdi, xato qarorlar soni — {xato_soni}. Komissiya xulosasini aytaman.
+Пассажиров за год: {toliq}, ошибочных решений: {xato_soni}. Оглашаю заключение комиссии.
+Travellers this year: {toliq}. Wrong decisions: {xato_soni}. Here is the board's conclusion.
+
+Xizmat yaxshi. Komissiya navbatdagi unvonga tavsiya qildi. Tabriklayman!
+Служите хорошо. Комиссия рекомендовала вас к очередному званию. Поздравляю!
+Good service. The board has recommended you for the next rank. Congratulations!
+
+Bu yil unvon berilmaydi. Xatolar ko'p, rahbariyat bahosi past. Kelasi yil ko'rsatkichlaringizni ko'raman.
+Звания в этом году не будет. Ошибок много, оценка руководства низкая. Посмотрим на ваши показатели через год.
+No promotion this year. Too many mistakes, and the leadership rates you low. We'll look at your results next year.
+
+Yana bir gap: siz haqingizda buyruq keldi. Yanvardan boshqa postga o'tkazilasiz. Biz uchun bu odatiy: bugun shu yerda, ertaga boshqa chegarada.
+И ещё: на вас пришёл приказ. С января вас переводят на другой пост. Для нас это обычное дело: сегодня здесь, завтра на другой границе.
+One more thing: an order has come for you. From January you're being transferred to another checkpoint. That's normal for us: here today, on another border tomorrow.
+
+«Buyruq — buyruq. Tayyorman»
+«Приказ есть приказ. {ayol:Готова|Готов}»
+“An order is an order. I'm ready”
+
+To'g'ri. Uyda esa bu gapni boshqacha qabul qilishadi, buni ham bilaman.
+Верно. А вот дома эту новость примут иначе, это я тоже знаю.
+Right. But at home they'll take the news differently, and I know that too.
+
+«Oilam yana ko'chadi... Iltimos qilsam bo'ladimi?»
+«Семье опять переезжать... Можно попросить оставить нас здесь?»
+“My family will have to move again... Could I ask to stay?”
+
+Iltimos qabul qilinmaydi, lekin oilangizga xizmat uyi masalasini so'rab ko'raman.
+Такие просьбы не принимают, но насчёт служебного жилья для семьи я узнаю.
+Requests like that aren't accepted, but I'll ask about service housing for your family.

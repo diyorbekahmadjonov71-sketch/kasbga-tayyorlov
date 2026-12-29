@@ -1,0 +1,197 @@
+# cg_kochish_gisht
+Poytaxtga yaqin
+Ближе к столице
+Closer to the capital
+
+Yanvar. Toshkent viloyati. Yangi qurilgan «G'ishtko'prik» posti. Oila yana birga — ijaradagi kvartirada.
+Январь. Ташкентская область. Недавно построенный пост «Гишткуприк». Семья снова вместе, в съёмной квартире.
+January. Tashkent region. The newly built Gishtkoprik checkpoint. The family is together again, in a rented flat.
+
+Nihoyat bitta uyda! Toshkentda ish ham ko'p. Lekin ijara narxini ko'rdingizmi? Kompensatsiya yarmini ham qoplamaydi.
+Наконец-то все в одном доме! И работы в Ташкенте много. Но ты видишь, сколько стоит аренда? Компенсация не покрывает и половины.
+All under one roof at last! And there's plenty of work in Tashkent. But have you seen the rent? The allowance doesn't even cover half of it.
+
+{ayol:Oyi|Dada}, bu yerda maktabda robototexnika to'garagi bor ekan!
+{ayol:Мама|Папа}, а здесь в школе есть кружок робототехники!
+{ayol:Mum|Dad}, there's a robotics club at the school here!
+
+«Endi hammamiz bir joydamiz. Qolgani eplanadi»
+«Теперь мы все вместе. С остальным справимся»
+“We're all in one place now. We'll manage the rest”
+
+Bir yil bo'lsa ham.
+Хотя бы на год.
+Even if it's only for a year.
+
+# cgk_yangi
+Yangi tizim
+Новая система
+The new system
+
+Yangi post. Avtomatik shlagbaumlar, yuzni taniydigan kameralar, yangi dastur. Hamma narsa yaltiraydi, lekin hech kim tizimni to'liq bilmaydi.
+Новый пост. Автоматические шлагбаумы, камеры с распознаванием лиц, новая программа. Всё блестит, но до конца в системе не разбирается никто.
+A new checkpoint. Automatic barriers, face-recognition cameras, new software. Everything shines, but nobody fully understands the system.
+
+Yangi dastur o'zi solishtiradi: pasport, yuz, bazalar. Siz faqat tasdiqlaysiz. Tez va xatosiz!
+Новая программа сама всё сверяет: паспорт, лицо, базы. Вам остаётся только подтвердить. Быстро и без ошибок!
+The new software does the comparing itself: passport, face, databases. You just confirm. Fast and error-free!
+
+Birinchi soatda dastur ikki marta «mos» dedi, holbuki rasm va yuz ancha farq qilardi.
+За первый час программа дважды показала «совпадает», хотя фото и лицо заметно отличались.
+In the first hour it said “match” twice, although the photo and the face were clearly different.
+
+Dasturga ishonaman, lekin har bir holatni ko'z bilan ham tekshiraman
+Программе верю, но каждый случай проверяю и глазами
+Trust the software, but check every case with my own eyes too
+
+Xatolar ro'yxatini axborot tizimlari mas'uli ishlab chiquvchilarga yubordi. Bir oyda dastur aniqligi sezilarli oshdi.
+Ответственная за информационные системы отправила список ошибок разработчикам. За месяц точность программы заметно выросла.
+The information systems officer sent the list of errors to the developers. Within a month the software was noticeably more accurate.
+
+Dastur «mos» desa — o'tkazaman, navbat ham qisqaradi
+Программа пишет «совпадает» — пропускаю, и очередь короче
+If the software says “match”, let them through: the queue gets shorter too
+
+Navbat qisqardi. Lekin bir hafta o'tib, soxta pasport bilan o'tgan odam boshqa joyda ushlandi.
+Очередь сократилась. Но через неделю человека, прошедшего по поддельному паспорту, задержали в другом месте.
+The queue got shorter. But a week later a man who had crossed on a forged passport was caught somewhere else.
+
+# cgk_pul
+Kurtka ichida
+Под курткой
+Inside the jacket
+
+Piyoda o'tayotgan yigit. Juda ko'p kiyingan — yozda ham qalin kurtka.
+Пешеход, молодой парень. Одет слишком тепло: летом в толстой куртке.
+A young man crossing on foot. He's wearing far too much: a thick jacket in summer.
+
+Tadbirkorman, Chimkentga mol olishga ketyapman. Pulim bor, kartada.
+Я предприниматель, еду в Шымкент за товаром. Деньги есть, на карте.
+I'm in business, I'm going to Shymkent for stock. I have money, it's on my card.
+
+Kurtkasi notabiiy qalin. Savol bersam, gapi chalkashib ketyapti.
+Куртка неестественно толстая. Задаю вопросы, а он путается в ответах.
+His jacket is unnaturally thick. When I ask questions, he gets tangled up in his answers.
+
+Bojxonaga qo'shimcha tekshiruvga yuboraman
+Отправлю на дополнительный таможенный досмотр
+Send him to customs for an extra check
+
+Bojxona kurtka astaridan millionlab rubl topdi — deklaratsiya qilinmagan.
+Под подкладкой таможня нашла миллионы рублей, в декларации их не было.
+Customs found millions of roubles in the lining, undeclared.
+
+Pul bojxonaning ishi, men pasportni tekshiraman — o'tkazaman
+Деньги — дело таможни, моё дело паспорт. Пропущу
+Money is customs' business, mine is the passport: let him through
+
+Yigit bojxonadan ham shoshib o'tib ketdi. Keyin bilsangiz, kurtka ichida katta summa bo'lgan ekan.
+Парень быстро проскочил и таможню. Потом выяснилось, что под курткой была крупная сумма.
+He hurried through customs as well. You found out later that there had been a large sum inside the jacket.
+
+# cgk_tanish
+Qarindoshning iltimosi
+Просьба родственника
+A relative's request
+
+Telefon jiringladi: Botir tog'a, onangizning amakivachchasi.
+Звонит телефон: дядя Ботир, двоюродный брат вашей матери.
+The phone rings: Uncle Botir, your mother's cousin.
+
+Jiyan, bilasanmi, men yuk tashiyman. Bitta mashinam uch kundan beri navbatda. Sen o'sha yerdasan-ku — bir oldinga o'tkazib yuborsang. Qarzdor qolmayman!
+Слушай, ты же знаешь, я грузы вожу. Одна моя машина третий день в очереди. Ты ведь там служишь, пропусти её вперёд. В долгу не останусь!
+You know I'm in haulage, right? One of my lorries has been in the queue for three days. You're there, so move it up a bit. I won't forget it!
+
+Onangiz ham yonimda, salom aytyapti.
+И мама твоя рядом, привет передаёт.
+Your mother is right here, she sends her love.
+
+«Tog'a, navbat hamma uchun bir. Elektron navbatdan foydalaning»
+«Дядя, очередь одна для всех. Запишитесь в электронную»
+“Uncle, the queue is the same for everyone. Use the electronic queue”
+
+Botir tog'a xafa bo'ldi. Keyingi to'yda u siz bilan salomlashmadi.
+Дядя Ботир обиделся. На следующей свадьбе он с вами не поздоровался.
+Uncle Botir took offence. At the next wedding he didn't say hello to you.
+
+Bir marta — qarindosh-ku. O'tkazib yuboraman
+Один раз, родственник же. Пропущу
+Just this once, he's family. Let it through
+
+Mashina navbatsiz o'tdi. Botir tog'a ertasiga «sovg'a» yubordi. Kamera esa shlagbaum ustida edi.
+Машина прошла без очереди. На следующий день дядя Ботир прислал «подарок». А камера висела прямо над шлагбаумом.
+The lorry skipped the queue. The next day Uncle Botir sent a “gift”. But there was a camera right above the barrier.
+
+# cgk_bloger
+Kamera oldida
+На камеру
+On camera
+
+Navbatda telefon bilan suratga olayotgan yigit. U bloger: yuz minglab obunachi.
+Парень в очереди снимает на телефон. Он блогер, у него сотни тысяч подписчиков.
+A young man in the queue is filming on his phone. He's a blogger with hundreds of thousands of followers.
+
+Do'stlar, mana O'zbekiston chegarasi! Uch soat navbat! Hozir inspektordan so'raymiz: nega bunday?
+Друзья, вот она, граница Узбекистана! Три часа в очереди! Сейчас спросим инспектора, почему так!
+Friends, here it is, the border of Uzbekistan! A three-hour queue! Let's ask the inspector why!
+
+Pasport nazorati zalida suratga olish taqiqlangan. Lekin uning savoli ham asossiz emas.
+В зале паспортного контроля снимать запрещено. Но и вопрос у него не пустой.
+Filming is banned in the passport control hall. But his question isn't unreasonable either.
+
+Xushmuomala tushuntiraman: zalda suratga olish taqiqlangan, savolni matbuot xizmatiga yozing
+Вежливо объясню: в зале снимать нельзя, а вопрос направьте в пресс-службу
+Explain politely: no filming in the hall, please send the question to the press office
+
+Bloger telefonni o'chirdi. Kechqurun post matbuot xizmati unga navbatlar haqida ochiq javob berdi.
+Блогер выключил телефон. Вечером пресс-служба поста открыто ответила ему про очереди.
+The blogger put his phone away. That evening the press office gave him an open answer about the queues.
+
+Telefonini olib, videoni o'chirtiraman
+Заберу телефон и заставлю удалить видео
+Take his phone and make him delete the video
+
+Video boshqa telefondan baribir chiqdi: «Chegarachi telefonimni tortib oldi». Ko'rishlar soni million.
+Видео всё равно вышло, с другого телефона: «Пограничник отобрал у меня телефон». Миллион просмотров.
+The video came out anyway, from another phone: “The border officer grabbed my phone.” A million views.
+
+# cgk_ichki
+Ichki tekshiruv
+Внутренняя проверка
+Internal inspection
+
+Ichki xavfsizlik bo'limi. Rejali tekshiruv: har bir inspektorning bank hisoblari, kameralar yozuvlari.
+Отдел внутренней безопасности. Плановая проверка: банковские счета каждого инспектора, записи камер.
+Internal security. A routine inspection: every inspector's bank accounts and camera footage.
+
+Kameralarda sizning kabinangizda bir nechta shubhali holat bor. Tushuntirib bering.
+На камерах в вашей кабине есть несколько подозрительных эпизодов. Объясните.
+The cameras show several suspicious moments in your booth. Explain them.
+
+Sizga savollar yo'q. Hisoblaringiz toza, kameralarda shubhali holat yo'q.
+К вам вопросов нет. Счета чистые, на камерах ничего подозрительного.
+We have no questions for you. Your accounts are clean and there's nothing suspicious on camera.
+
+Haqiqatni aytaman va olgan pulimni qaytaraman
+Скажу правду и верну взятые деньги
+Tell the truth and give back the money I took
+
+Komissiya qattiq hayfsan berdi, lekin ishni sudga oshirmadi: «Birinchi va oxirgi marta».
+Комиссия объявила строгий выговор, но до суда дело не довела: «В первый и последний раз».
+The board gave you a severe reprimand but didn't take it to court: “The first and last time.”
+
+Hech narsa olmaganman. Bu tasodif
+«Я ничего не {ayol:брала|брал}. Это совпадение»
+“I took nothing. It's a coincidence”
+
+Inspektor indamadi va bir nechta qog'ozni papkaga soldi.
+Инспектор промолчал и положил в папку несколько листов.
+The inspector said nothing and put a few sheets into his folder.
+
+«Tekshiruv kerak. Hammamiz uchun»
+«Проверка нужна. Для всех нас»
+“Inspections are needed. For all of us”
+
+Inspektor qo'l berdi. Postda kimdir bu tekshiruvdan o'tolmadi.
+Инспектор пожал вам руку. Кто-то на посту эту проверку не прошёл.
+The inspector shook your hand. Someone at the checkpoint didn't pass that inspection.

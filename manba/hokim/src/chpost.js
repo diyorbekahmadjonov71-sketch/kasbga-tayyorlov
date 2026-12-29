@@ -41,7 +41,9 @@ const TEKSH = { me: v3(12.3, 0, -4.0), spots: [[v3(13.3, 0, -5.05), [v3(11.9, 0,
 const BESIDE = [v3(.82, 0, -.98), v3(-.78, 0, -1.0), v3(1.7, 0, .6)]; // an arm's length and more from the seated player, so no idle hand rests on his cap // colleagues step into the booth behind the player (the third waits in the passage)
 const SEAT_H = .5;
 
-export function createCheckpoint(W, { lowPower = false, tex, people: PD, cars: CP } = {}) {
+/** T(uzbek, …values): a text in the player's language. The big words on the walls stay in Uzbek as at a real post, the line under them and the screens follow the player; relabel() paints them again */
+export function createCheckpoint(W, { lowPower = false, tex, people: PD, cars: CP, T: tr = (s) => s } = {}) {
+  const signsL = []; // the signs to paint again when the language changes
   const { renderer } = W, hi = !lowPower, low = lowPower;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(42, 1, .05, 2400);
   const ME = "hokim";
@@ -112,7 +114,7 @@ export function createCheckpoint(W, { lowPower = false, tex, people: PD, cars: C
     for (const [x, z] of [[-14, -5], [-14, -7.2], [13.5, -4]]) { b.add(box(1.2, .02, .6), M.led, x, H - .012, z); b.add(box(1.26, .03, .66), M.alu, x, H - .006, z); }
     for (const [x, z] of [[-4.5, 4.4], [4.5, 4.4], [-4.5, -4.4], [4.5, -4.4]]) b.add(box(.6, .02, .6), M.alu2, x, H - .01, z); b.build(ceiling, false, false); }
   // ---------- signs ----------
-  const sign = (txt, sub, w, h, col = "#1d3f2c", acc = "#e2b33c") => canvasTex(1024, Math.round(1024 * h / w), (x, W2, H2) => { const g = x.createLinearGradient(0, 0, 0, H2); g.addColorStop(0, col); g.addColorStop(1, new THREE.Color(col).multiplyScalar(.78).getStyle()); x.fillStyle = g; x.fillRect(0, 0, W2, H2); x.fillStyle = acc; x.fillRect(0, H2 - 7, W2, 7); x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = `800 ${Math.round(H2 * (sub ? .36 : .5))}px ${FONT}`; x.fillText(fixA(txt), W2 / 2, H2 * (sub ? .38 : .5)); if (sub) { x.font = `600 ${Math.round(H2 * .22)}px ${FONT}`; x.fillStyle = "#d2e6d8"; x.fillText(sub, W2 / 2, H2 * .74); } });
+  const sign = (txt, sub0, w, h, col = "#1d3f2c", acc = "#e2b33c") => { const H0 = Math.round(1024 * h / w), t = canvasTex(1024, H0), draw = (x, W2, H2) => { const own = tr(sub0 || txt), sub = own !== txt ? own : null, g = x.createLinearGradient(0, 0, 0, H2); g.addColorStop(0, col); g.addColorStop(1, new THREE.Color(col).multiplyScalar(.78).getStyle()); x.fillStyle = g; x.fillRect(0, 0, W2, H2); x.fillStyle = acc; x.fillRect(0, H2 - 7, W2, 7); x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = `800 ${Math.round(H2 * (sub ? .36 : .5))}px ${FONT}`; x.fillText(fixA(txt), W2 / 2, H2 * (sub ? .38 : .5), W2 * .96); if (sub) { x.font = `600 ${Math.round(H2 * .22)}px ${FONT}`; x.fillStyle = "#d2e6d8"; x.fillText(sub, W2 / 2, H2 * .74, W2 * .94); } }, paint = () => { draw(t.userData.x, 1024, H0); t.needsUpdate = true; }; paint(); signsL.push(paint); return t; };
   const lit = (t) => new THREE.MeshBasicMaterial({ map: t, toneMapped: false, color: new THREE.Color(.92, .92, .92) });
   const hangSign = (t, w, h, x, y, z, ry = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), lit(t)); m.position.set(x, y, z); m.rotation.y = ry; root.add(m); const back = new THREE.Mesh(box(w + .08, h + .08, .06), M.dark); back.position.set(x - Math.sin(ry) * .035, y, z - Math.cos(ry) * .035); back.rotation.y = ry; root.add(back); for (const s of [-1, 1]) st.add(cyl(.008, .008, H - y - h / 2, 6), M.alu, x + Math.cos(ry) * s * w * .4, y + h / 2 + (H - y - h / 2) / 2, z - Math.sin(ry) * s * w * .4); return m; };
   // a sign seen from both sides: one dark box, a face on each side of it
@@ -128,11 +130,11 @@ export function createCheckpoint(W, { lowPower = false, tex, people: PD, cars: C
   // ---------- booths ----------
   const boothNo = (n) => canvasTex(256, 256, (x, w, h) => { x.fillStyle = "#1d3f2c"; x.fillRect(0, 0, w, h); x.fillStyle = "#fff"; x.font = `900 170px ${FONT}`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(n), w / 2, h / 2 + 8); });
   // what the inspector's monitor shows: the empty card of the passport programme
-  const pcT = canvasTex(640, 384, (x, w, h) => {
-    x.fillStyle = "#e9eef1"; x.fillRect(0, 0, w, h); x.fillStyle = "#1d3f2c"; x.fillRect(0, 0, w, 58); x.fillStyle = "#e2b33c"; x.fillRect(0, 58, w, 5); x.fillStyle = "#fff"; x.font = "700 27px Rubik, sans-serif"; x.textBaseline = "middle"; x.textAlign = "left"; x.fillText("PASPORT NAZORATI", 22, 31);
+  const pcDraw = (x, w, h) => {
+    x.fillStyle = "#e9eef1"; x.fillRect(0, 0, w, h); x.fillStyle = "#1d3f2c"; x.fillRect(0, 0, w, 58); x.fillStyle = "#e2b33c"; x.fillRect(0, 58, w, 5); x.fillStyle = "#fff"; x.font = "700 27px Rubik, sans-serif"; x.textBaseline = "middle"; x.textAlign = "left"; x.fillText(tr("PASPORT NAZORATI"), 22, 31, w - 44);
     x.fillStyle = "#fff"; x.fillRect(20, 84, w - 40, 210); x.fillStyle = "#cfd8dc"; x.fillRect(38, 102, 136, 174); x.fillStyle = "#9fb0b8"; x.beginPath(); x.arc(106, 166, 34, 0, 7); x.fill(); x.beginPath(); x.ellipse(106, 262, 56, 48, 0, Math.PI, 0); x.fill();
-    x.font = "500 19px Inter, sans-serif"; ["Familiyasi", "Ismi", "Tug'ilgan sana", "Pasport raqami", "Bazada"].forEach((t, i) => { x.fillStyle = "#5c7078"; x.fillText(t, 198, 116 + i * 36); x.fillStyle = "#dbe3e6"; x.fillRect(372, 104 + i * 36, 214, 22); });
-    x.fillStyle = "#1f8a4c"; x.fillRect(20, 312, 250, 52); x.fillStyle = "#fff"; x.font = "700 22px Rubik, sans-serif"; x.fillText("SKANER TAYYOR", 44, 339); x.fillStyle = "#c9d3d7"; x.fillRect(290, 312, 156, 52); x.fillRect(464, 312, 156, 52); }), pcM = new THREE.MeshBasicMaterial({ map: pcT, color: new THREE.Color(.86, .86, .86) });
+    x.font = "500 19px Inter, sans-serif"; ["Familiyasi", "Ismi", "Tug'ilgan sana", "Pasport raqami", "Bazada"].forEach((t, i) => { x.fillStyle = "#5c7078"; x.fillText(tr(t), 198, 116 + i * 36, 166); x.fillStyle = "#dbe3e6"; x.fillRect(372, 104 + i * 36, 214, 22); });
+    x.fillStyle = "#1f8a4c"; x.fillRect(20, 312, 250, 52); x.fillStyle = "#fff"; x.font = "700 22px Rubik, sans-serif"; x.fillText(tr("SKANER TAYYOR"), 44, 339, 204); x.fillStyle = "#c9d3d7"; x.fillRect(290, 312, 156, 52); x.fillRect(464, 312, 156, 52); }, pcT = canvasTex(640, 384, pcDraw), pcM = new THREE.MeshBasicMaterial({ map: pcT, color: new THREE.Color(.86, .86, .86) });
   const lights = [], screens = [];
   BOOTH_X.forEach((bx, i) => {
     // the cabin: aluminium posts, panels below, frosted glass above, a clear window at the counter, the roof with its number
@@ -174,7 +176,7 @@ export function createCheckpoint(W, { lowPower = false, tex, people: PD, cars: C
     st.add(box(.4, .5, .3), M.dark, -1.6, 1.25, -4.6); st.add(box(.36, .26, .02), M.screen, -1.6, 1.3, -4.44); for (const z of [-3.2, -7.2]) st.add(box(.9, .76, .9), M.steel, -2.6, .38, z);
     for (const [x, z] of [[2.5, -5.4], [5.2, -5.4]]) { st.add(rbox(1.8, .05, .8, .01), M.steel, x, .82, z); for (const s of [-1, 1]) st.add(box(.04, .8, .7), M.alu2, x + s * .85, .4, z); }
     st.add(box(4.6, .004, .5), M.green, -6.5, .004, -6.4); st.add(box(4.6, .004, .5), M.red, 6.8, .004, -6.4);
-    const corr = (t, col, x) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.4, .55), lit(sign(t, col === "#2e8b57" ? "Nothing to declare" : "Goods to declare", 4.4, 1, col, "#fff"))); m.position.set(x, 2.9, -7.6); root.add(m); }; corr("YASHIL YO'LAK", "#2e8b57", -6.5); corr("QIZIL YO'LAK", "#a32b22", 6.8); }
+    const corr = (t, col, x) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.4, .55), lit(sign(t, col === "#2e8b57" ? "NOTHING TO DECLARE" : "GOODS TO DECLARE", 4.4, 1, col, "#fff"))); m.position.set(x, 2.9, -7.6); root.add(m); }; corr("YASHIL YO'LAK", "#2e8b57", -6.5); corr("QIZIL YO'LAK", "#a32b22", 6.8); }
   // benches, plants, flags, cameras on the ceiling
   for (const [x, z] of [[-9.6, 6], [-9.6, 3.5], [9.6, 6], [9.6, 3.5]]) { st.add(rbox(.5, .05, 1.8, .02), M.alu, x, .45, z); st.add(rbox(.05, .4, 1.8, .02), M.alu, x + (x < 0 ? -.23 : .23), .66, z, 0, 0, x < 0 ? .1 : -.1); for (const d of [-.75, .75]) st.add(box(.04, .44, .44), M.alu2, x, .22, z + d); }
   const plants = new THREE.Group(); root.add(plants);
@@ -306,15 +308,15 @@ export function createCheckpoint(W, { lowPower = false, tex, people: PD, cars: C
     x.fillStyle = "#efe9d8"; x.fillRect(0, 0, w, h); x.strokeStyle = "rgba(80,90,70,.25)"; x.lineWidth = 1; for (let k = 0; k < w; k += 64) { x.beginPath(); x.moveTo(k, 0); x.lineTo(k, h); x.stroke(); } for (let k = 0; k < h; k += 64) { x.beginPath(); x.moveTo(0, k); x.lineTo(w, k); x.stroke(); }
     x.strokeStyle = "#c0392b"; x.lineWidth = 6; x.setLineDash([22, 12]); x.beginPath(); let y = 140; x.moveTo(0, y); for (let px = 0; px <= w; px += 64) { y = 140 + Math.sin(px * .01) * 40 + r() * 30; x.lineTo(px, y); } x.stroke(); x.setLineDash([]);
     if (S0.land === "river") { x.strokeStyle = "#4f86b3"; x.lineWidth = 14; x.beginPath(); x.moveTo(0, 170); for (let px = 0; px <= w; px += 64) x.lineTo(px, 170 + Math.sin(px * .012) * 30); x.stroke(); }
-    x.fillStyle = "#1d3f2c"; x.beginPath(); x.arc(520, 330, 14, 0, 7); x.fill(); x.font = `700 30px ${FONT}`; x.fillText(fixA(SITES[site].n), 545, 340);
-    x.fillStyle = "#333"; x.font = `800 34px ${FONT}`; x.fillText(fixA("Chegara uchastkasi: " + (S0.nb || "xalqaro reyslar")), 30, h - 30); mapTex.needsUpdate = true;
+    x.fillStyle = "#1d3f2c"; x.beginPath(); x.arc(520, 330, 14, 0, 7); x.fill(); x.font = `700 30px ${FONT}`; x.fillText(fixA(tr(SITES[site].n)), 545, 340);
+    x.fillStyle = "#333"; x.font = `800 34px ${FONT}`; x.fillText(fixA(tr("Chegara uchastkasi: {0}", tr(S0.nb || "xalqaro reyslar"))), 30, h - 30, w - 60); mapTex.needsUpdate = true;
   }
   let lane = "kirish";
-  function paintLane() { const x = laneTex.userData.x; x.fillStyle = lane === "kirish" ? "#1f5f8b" : "#7a4a12"; x.fillRect(0, 0, 1024, 256); x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = `800 100px ${FONT}`; x.fillText(lane === "kirish" ? "KIRISH" : "CHIQISH", 512, 100); x.font = `600 56px ${FONT}`; x.fillStyle = "#e6eef6"; x.fillText(lane === "kirish" ? "ARRIVALS · 3-KABINA" : "DEPARTURES · 3-KABINA", 512, 196); laneTex.needsUpdate = true; }
+  function paintLane() { const x = laneTex.userData.x; x.fillStyle = lane === "kirish" ? "#1f5f8b" : "#7a4a12"; x.fillRect(0, 0, 1024, 256); x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = `800 100px ${FONT}`; x.fillText(lane === "kirish" ? "KIRISH" : "CHIQISH", 512, 100); x.font = `600 56px ${FONT}`; x.fillStyle = "#e6eef6"; x.fillText(tr(lane === "kirish" ? "ARRIVALS · 3-KABINA" : "DEPARTURES · 3-KABINA"), 512, 196, 980); laneTex.needsUpdate = true; }
   function paintBoard(t) {
-    const x = boardTex.userData.x, w = 1024, h = 512; x.fillStyle = "#0e1622"; x.fillRect(0, 0, w, h); x.fillStyle = "#e6eef6"; x.font = `800 54px ${FONT}`; x.textBaseline = "middle"; x.textAlign = "left"; x.fillText(fixA(SITES[site].n.toUpperCase()), 36, 60);
-    x.font = `700 44px ${FONT}`; x.fillStyle = "#9fb3c8"; x.fillText(fixA(`Navbatda: ${queueN} kishi`), 36, 170); x.fillText(fixA(`Kutish: ~${Math.max(5, Math.round(queueN * 1.6))} daqiqa`), 36, 240);
-    x.fillStyle = "#3dff6a"; x.fillText(clock, 36, 330); x.fillStyle = "#e2b33c"; x.font = `600 34px ${FONT}`; x.fillText(fixA("Hujjatlaringizni tayyorlab turing"), 36, 430); boardTex.needsUpdate = true;
+    const x = boardTex.userData.x, w = 1024, h = 512; x.fillStyle = "#0e1622"; x.fillRect(0, 0, w, h); x.fillStyle = "#e6eef6"; x.font = `800 54px ${FONT}`; x.textBaseline = "middle"; x.textAlign = "left"; x.fillText(fixA(tr(SITES[site].n).toUpperCase()), 36, 60, w - 72);
+    x.font = `700 44px ${FONT}`; x.fillStyle = "#9fb3c8"; x.fillText(fixA(tr("Navbatda: {0} kishi", queueN)), 36, 170, w - 72); x.fillText(fixA(tr("Kutish: ~{0} daqiqa", Math.max(5, Math.round(queueN * 1.6)))), 36, 240, w - 72);
+    x.fillStyle = "#3dff6a"; x.fillText(clock, 36, 330); x.fillStyle = "#e2b33c"; x.font = `600 34px ${FONT}`; x.fillText(fixA(tr("Hujjatlaringizni tayyorlab turing")), 36, 430, w - 72); boardTex.needsUpdate = true;
     const c = cctvTex.userData.x; c.fillStyle = "#101418"; c.fillRect(0, 0, 512, 320); for (let i = 0; i < 4; i++) { const gx = (i % 2) * 256, gy = Math.floor(i / 2) * 160; c.fillStyle = ["#2b3a2e", "#3a3a32", "#2c3440", "#3a2e2e"][i]; c.fillRect(gx + 4, gy + 4, 248, 152); c.fillStyle = "rgba(255,255,255,.75)"; c.font = "600 18px monospace"; c.fillText(`CAM ${i + 1}  ${clock}`, gx + 12, gy + 26); for (let k = 0; k < 5; k++) { c.fillStyle = "rgba(220,220,200,.55)"; c.fillRect(gx + 30 + k * 40 + Math.sin(t + k + i) * 6, gy + 80, 10, 30); } } cctvTex.needsUpdate = true;
   }
   let queueN = 0, clock = "09:00";
@@ -547,6 +549,7 @@ export function createCheckpoint(W, { lowPower = false, tex, people: PD, cars: C
     warm: async () => { await warm(renderer, scene, camera); rehearse(renderer, scene, camera, (o) => o.geometry && o.geometry.instanceCount === 0); },
     scene, camera, render, setBottomInset: (px) => { bottomTarget = px; }, setTopInset: (px) => { topInset = px; }, setRightInset: (px) => { rightTarget = px; },
     setSite, site: () => site, setTOD, setSeason: () => {}, setLane: (l) => { lane = l; paintLane(); }, setClock: (c) => { clock = c; },
+    /** the language was changed: the signs, the map and the screens again */ relabel() { signsL.forEach((f) => f()); pcDraw(pcT.userData.x, 640, 384); pcT.needsUpdate = true; paintLane(); paintMap(); paintBoard(lastPaint); },
     setMe, placeMe, cur: () => cur, setQueue, setQueueCount, queueLen: () => queueN, callNext, dismiss, atWindow: () => !!atWin,
     has, enter, leaveGuests, anchor, talk, mood, lookAll, shot, shotKey: () => shotKey, portrait, people: P, dispose: () => {}
   };

@@ -1,0 +1,238 @@
+# cg_kochish_aero
+Aeroport
+Аэропорт
+The airport
+
+Yanvar. Yangi buyruq: Toshkent xalqaro aeroporti. Smenalar sutkalik, reyslar kechayu kunduz.
+Январь. Новый приказ: международный аэропорт Ташкента. Смены суточные, рейсы днём и ночью.
+January. A new order: Tashkent International Airport. Shifts are 24 hours long, with flights day and night.
+
+Toshkentda qolamiz! Bolalar maktabini o'zgartirmaydi! Birinchi marta ikki yil bir joyda!
+Остаёмся в Ташкенте! Детям не менять школу! Впервые два года на одном месте!
+We're staying in Tashkent! The children don't have to change schools! Two years in one place for the first time!
+
+Hech qayoqqa ko'chmaymizmi? Rostdanmi?
+Мы никуда не переезжаем? Правда?
+We're not moving anywhere? Really?
+
+«Rost. Hech bo'lmasa bir yil»
+«Правда. Хотя бы год»
+“Really. At least for a year”
+
+Sabina sizni quchoqladi. Uyda birinchi marta qutilar yechilmay turibdi.
+Сабина обняла вас. Впервые коробки в доме не нужно разбирать.
+Sabina hugged you. For the first time there are no boxes to unpack at home.
+
+# cx_egate
+E-Gate
+E-Gate
+E-Gates
+
+Aeroportda yangi elektron darvozalar — E-Gate. O'zbekiston fuqarolari pasportni skanerga qo'yadi, yuz tekshiriladi, turniket ochiladi.
+В аэропорту новые электронные ворота E-Gate. Граждане Узбекистана кладут паспорт на сканер, лицо сверяется, турникет открывается.
+The airport has new electronic gates, the E-Gates. Citizens of Uzbekistan put their passport on the scanner, the face is checked and the turnstile opens.
+
+Endi O'zbekiston fuqarolarining katta qismi bizning kabinaga kelmaydi. Biz murakkab holatlar uchunmiz: chet elliklar, bolalar, baza signallari.
+Теперь большинство граждан Узбекистана к нашей кабине не подходит. Мы для сложных случаев: иностранцы, дети, сигналы базы.
+Most citizens of Uzbekistan don't come to our booth any more. We're for the difficult cases: foreigners, children, database alerts.
+
+Kelgan qiz — yangi inspektor. Uni sizga biriktiraman. Birinchi kun.
+Эта девушка — новый инспектор. Прикрепляю её к вам. Первый день.
+This young woman is a new inspector. I'm putting her with you. It's her first day.
+
+Men qo'rqyapman. Sizda ham birinchi kun shunday bo'lganmi?
+Мне страшно. У вас в первый день тоже так было?
+I'm scared. Was your first day like this too?
+
+Termizdagi ustozimning gaplarini aytaman: rasm, MRZ, baza, odamning o'zi
+Передам слова наставника из Термеза: фото, MRZ, база, сам человек
+Pass on what my mentor in Termez told me: the photo, the MRZ, the database, the person
+
+Yosh inspektor daftariga yozib oldi. Uning ko'zi sizga Termizdagi o'zingizni eslatdi.
+Девушка записала это в блокнот. Её глаза напомнили вам вас самих в Термезе.
+She wrote it down in her notebook. The look in her eyes reminded you of yourself in Termez.
+
+«Qo'rqmang. Dasturlar hammasini ko'radi»
+«Не бойтесь. Программа всё видит»
+“Don't worry. The software sees everything”
+
+Bir hafta o'tib, yosh inspektor dastur o'tkazib yuborgan soxta pasportni birinchi bo'lib payqadi — o'zi, sizsiz.
+Через неделю девушка первой заметила поддельный паспорт, который пропустила программа. Сама, без вас.
+A week later she was the first to spot a forged passport the software had missed. On her own, without you.
+
+# cx_london
+Londonga sakkiz yo'lovchi
+Восемь пассажиров в Лондон
+Eight passengers to London
+
+Tungi reys: Toshkent–London. Kabinaga bir guruh erkak keladi, hammasining qo'lida Britaniya pasporti.
+Ночной рейс Ташкент — Лондон. К кабине подходит группа мужчин, у всех британские паспорта.
+A night flight, Tashkent to London. A group of men come to the booth, all with British passports.
+
+Good evening. Business trip. Please, quickly.
+Good evening. Business trip. Please, quickly.
+Good evening. Business trip. Please, quickly.
+
+Pasportlar yangi, lekin rasmdagi yuzlar bir-biriga g'alati o'xshash, laminatda pufakcha bor. Inglizchasi ham ikki jumladan nariga o'tmaydi.
+Паспорта новые, но лица на фото странно похожи, а под ламинатом пузырьки. И по-английски они знают не больше двух фраз.
+The passports are new, but the faces in the photos look oddly alike and there are bubbles in the laminate. And their English doesn't go beyond two sentences.
+
+Navbatchini chaqiraman, butun guruhni qo'shimcha tekshiruvga
+Вызову дежурного: всю группу на дополнительную проверку
+Call the duty officer: the whole group to secondary inspection
+
+Ekspertiza: sakkizta pasportning hammasi soxta. Ular boshqa davlat fuqarolari ekan. Guruh Londonga emas, tergovga ketdi.
+Экспертиза: все восемь паспортов поддельные. Это граждане другой страны. Группа отправилась не в Лондон, а к следователю.
+The experts say all eight passports are forged. The men are citizens of another country. The group went not to London but to an investigator.
+
+Faqat birini tekshiraman, qolganlari reysga ulgursin
+Проверю одного, остальные пусть успевают на рейс
+Check one of them, let the others make their flight
+
+Bittasi ushlandi. Yettitasi uchib ketdi. Londondagi chegara xizmati ertalab so'rov yubordi.
+Одного задержали. Семеро улетели. Утром пограничная служба Лондона прислала запрос.
+One was caught. Seven flew out. In the morning the border service in London sent an inquiry.
+
+# cx_dubay
+Dubayga «ish»
+«Работа» в Дубае
+“A job” in Dubai
+
+Dubay reysi. Yosh qiz va uni kuzatib kelgan ayol. Qizning chiptasi faqat bir tomonga.
+Рейс в Дубай. Молодая девушка и женщина, которая её провожает. Билет у девушки только в одну сторону.
+The Dubai flight. A young woman and an older woman seeing her off. The girl's ticket is one-way only.
+
+Dubayda kafeda ish bor ekan, oyiga ming dollar. Bu opa hammasini tayyorlab berdi, hatto chiptani ham.
+В Дубае есть работа в кафе, тысяча долларов в месяц. Эта опа всё устроила, даже билет купила.
+There's a café job in Dubai, a thousand dollars a month. This lady arranged everything for me, even the ticket.
+
+Qizim, tezroq. Reys ketadi. Inspektor, hammasi qonuniy, ish shartnomasi ham bor.
+Доченька, быстрее, рейс уйдёт. Инспектор, всё законно, и трудовой договор есть.
+Hurry, dear, you'll miss the flight. Inspector, it's all legal, there's an employment contract too.
+
+Shartnoma inglizchada, qiz uni o'qimagan. Ish beruvchining manzili yo'q.
+Договор на английском, девушка его не читала. Адреса работодателя нет.
+The contract is in English and she hasn't read it. There's no address for the employer.
+
+Qizni alohida suhbatga olib, maxsus bo'linmaga xabar beraman
+Поговорю с девушкой отдельно и сообщу в специальное подразделение
+Talk to the girl in private and inform the special unit
+
+Alohida xonada qiz hamma narsani aytib berdi. «Opa» esa odam savdosi bo'yicha ushlangan guruh a'zosi bo'lib chiqdi.
+В отдельной комнате девушка всё рассказала. А «опа» оказалась участницей группы, задержанной за торговлю людьми.
+In a separate room the girl told you everything. The “helpful lady” turned out to belong to a group arrested for human trafficking.
+
+Hujjatlar to'g'ri — o'tkazaman
+Документы в порядке, пропущу
+The papers are in order: let her through
+
+Bir oydan keyin qizning onasi postga keldi: «Qizim bilan aloqa yo'q. Siz uni ko'rgansiz...»
+Через месяц на пост пришла мать девушки: «С дочкой нет связи. Вы же её видели...»
+A month later the girl's mother came to the checkpoint: “I can't reach my daughter. You saw her...”
+
+# cx_vip
+«Men kimligimni bilasizmi?»
+«Вы знаете, кто я?»
+“Do you know who I am?”
+
+Biznes-klass yo'lovchisi. Qimmat kostyum, qimmat soat. Baza: MIB, chiqish cheklangan — sud qarori bo'yicha katta qarz.
+Пассажир бизнес-класса. Дорогой костюм, дорогие часы. База: БПИ, выезд ограничен, крупный долг по решению суда.
+A business-class passenger. Expensive suit, expensive watch. Database: Enforcement Bureau, exit restricted, a large debt under a court ruling.
+
+Bu xato. Otam kim ekanini bilasizmi? Hozir bitta qo'ng'iroq qilsam, siz ertaga ishsizsiz.
+Это ошибка. Вы знаете, кто мой отец? Один звонок, и завтра вы без работы.
+This is a mistake. Do you know who my father is? One call from me and tomorrow you're out of a job.
+
+Smena boshlig'i kabinaga kirib keldi: «Bir qarang-chi, balki tizim xatosidir?»
+В кабину вошёл начальник смены: «Посмотрите ещё раз, может, это сбой системы?»
+The shift supervisor walks into the booth: “Take another look, maybe it's a system error?”
+
+Baza aniq: chiqish cheklangan. Rad etaman, MIBga murojaat qilishni tushuntiraman
+База ясна: выезд ограничен. Откажу и объясню, как обратиться в БПИ
+The database is clear: exit restricted. Refuse, and explain how to contact the Enforcement Bureau
+
+Yo'lovchi qichqirib ketdi. Ertasi kuni smena boshlig'i sizga qo'l berdi: «To'g'ri qildingiz. Men ham bosim ostida edim».
+Пассажир ушёл с криком. На следующий день начальник смены пожал вам руку: «Вы правильно поступили. На меня тоже давили».
+He left shouting. The next day the shift supervisor shook your hand: “You did the right thing. I was under pressure too.”
+
+Boshliq aytdi — o'tkazaman
+Начальник сказал, значит, пропущу
+The supervisor said so: let him through
+
+Bir haftadan keyin ommaviy axborot vositalarida: «Qarzdor amaldor o'g'li chet elga qanday chiqib ketdi?» Tekshiruv sizdan boshlandi.
+Через неделю в СМИ: «Как сын чиновника с долгами вылетел за границу?» Проверку начали с вас.
+A week later in the media: “How did an official's son with debts manage to fly abroad?” The inspection started with you.
+
+# cx_deport
+Uyga qaytganlar
+Вернувшиеся домой
+Sent home
+
+Moskvadan charter reys: yuzlab deportatsiya qilingan yurtdoshlar. Ko'pchiligining qo'lida faqat sumka.
+Чартер из Москвы: сотни депортированных соотечественников. У большинства в руках одна сумка.
+A charter flight from Moscow: hundreds of deported fellow countrymen. Most of them have only one bag.
+
+Aka... ikki yil ishladim, oxirgi oylik berilmadi. Telefon ham olib qo'yildi. Endi u yerga besh yil kira olmayman.
+Два года работал, за последний месяц не заплатили. Телефон тоже отобрали. Теперь пять лет не смогу туда въехать.
+I worked there for two years, and they never paid me for the last month. They took my phone too. Now I can't go back for five years.
+
+O'zbekiston fuqarosi o'z yurtiga hamisha kiritiladi. Lekin ko'pchilikda pul ham, yo'l haqi ham yo'q.
+Гражданина Узбекистана на родину впускают всегда. Но у многих нет ни денег, ни на что доехать домой.
+A citizen of Uzbekistan is always let into the country. But many of them have no money, not even for the trip home.
+
+Pasport nazoratidan tez o'tkazaman, ish topish markazlari haqida ma'lumot beraman
+Быстро проведу через паспортный контроль и расскажу о центрах занятости
+Get them through passport control quickly and tell them about the employment centres
+
+Yigit varaqani buklab cho'ntagiga soldi. «Rahmat, aka. Birinchi marta kimdir odamday gaplashdi».
+Парень сложил листовку и убрал в карман. «Спасибо. Впервые кто-то поговорил по-человечески».
+The young man folded the leaflet and put it in his pocket. “Thank you. That's the first time anyone has talked to me like a human being.”
+
+Qoida bo'yicha tekshiraman, boshqa narsa mening ishim emas
+Проверю по правилам, остальное не моё дело
+Check them by the rules, the rest isn't my job
+
+Yigit indamay o'tib ketdi. Zalda yuzlab xuddi shunday yigit.
+Парень молча прошёл. В зале сотни таких же парней.
+The young man walked past in silence. There are hundreds just like him in the hall.
+
+# cx_yakun
+Besh yil
+Пять лет
+Five years
+
+Dekabr. Besh yillik xizmat: Termiz, Andijon, Dovut-ota, G'ishtko'prik va aeroport. Smena boshlig'i sizni xonasiga chaqirdi.
+Декабрь. Пять лет службы: Термез, Андижан, Даут-ата, Гишткуприк и аэропорт. Начальник смены пригласил вас к себе.
+December. Five years of service: Termez, Andijan, Dovut-ota, Gishtkoprik and the airport. The shift supervisor has called you to his office.
+
+{toliq} nafar yo'lovchi, besh xil chegara, besh xil hayot. Komissiya sizni ko'rib chiqdi.
+Пассажиров за это время: {toliq}. Пять разных границ, пять разных жизней. Комиссия рассмотрела ваше дело.
+Travellers so far: {toliq}. Five different borders, five different lives. The board has reviewed your case.
+
+Navbatdagi unvonga tavsiya bor. Tabriklayman!
+Вас рекомендовали к очередному званию. Поздравляю!
+You've been recommended for the next rank. Congratulations!
+
+Unvon bu yil berilmaydi. Lekin tajribangiz katta.
+Звания в этом году не будет. Но опыт у вас большой.
+No promotion this year. But you have a lot of experience.
+
+Endi tanlov sizda: shu yerda qolasizmi yoki yosh inspektorlarga dars berasizmi?
+Теперь выбор за вами: останетесь здесь или будете учить молодых инспекторов?
+Now the choice is yours: will you stay here, or teach young inspectors?
+
+Aeroportda qolaman: smena — mening joyim
+Останусь в аэропорту: смена — это моё место
+Stay at the airport: the shift is where I belong
+
+Yaxshi. Ertaga — navbatdagi reys.
+Хорошо. Завтра следующий рейс.
+Good. Tomorrow, the next flight.
+
+O'quv markazida dars beraman: Termizdagi ustozim kabi
+Буду преподавать в учебном центре, как мой наставник в Термезе
+Teach at the training centre, like my mentor in Termez
+
+O'quv markazi sizni kutadi. Birinchi darsingizni «Rasm, MRZ, baza, odamning o'zi» deb boshlaysiz.
+Учебный центр ждёт вас. Первый урок вы начнёте словами: «Фото, MRZ, база, сам человек».
+The training centre is waiting for you. You'll start your first lesson with: “The photo, the MRZ, the database, the person.”
