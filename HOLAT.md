@@ -256,6 +256,26 @@ python3 qoshish.py <markaz xarita.bin> yangi/xarita.bin chilonzor.json ../assets
 
 **Kodda.** `B.key[i]` — binoning doimiy raqami (birinchi burchagining joyidan): devor rangi, derazalari va tomi shundan tanlanadi, xarita yangilanganda ko'rinishi o'zgarmaydi. `M.deck(x, z, m)` — bu joy ustidan ko'prik yoki uning ko'tarilishi o'tadimi: daraxt, fonar va bannerlar yo'l o'tkazgich ichiga tushmaydi. Hajmi: `shahar-xarita.js` 1,29 MB (avval 1,1 MB), ochilishi 0,2 soniya. Hududdan chiqib ketadigan bir tomonli yo'lda navigator yo'l topolmaydi (qaytish yo'q), manzilga to'g'ri chiziq ko'rsatadi, avvalgidek.
 
+## Oddiy binolar: haqiqiy hajm, tom cheti va ikkinchi qavat (taksi va YPX, 2026-12-29)
+
+2-akkaunt qildi (foydalanuvchi so'rovi: shahardagi har bir joy hozirgi ko'rinishiga maksimal o'xshasin; branch `oyin/oddiy-binolar`). Avval oddiy bino surat yopishtirilgan tekis quti edi.
+
+**Bo'rtma** (`src/shbortma.js`, faqat haydovchiga yaqin bo'laklarda):
+- Panel uyda lojiyalar ustuni (ochig'i ichkariga chuqur, oynavandi tekis), g'isht uyda alohida balkonlar, eski suvoqli uyda balyustradali balkon, yangi uyda shisha panjarali balkon; derazalar yonida konditsionerlar
+- Podyezd eshigi va soyaboni hovli tomonda, idora va maktablarning kirish joyi ko'cha tomonda
+- Tosh idoralarda ustun, belbog' va karniz, shisha minoralarda qovurg'alar, panjarali binolarda ustun va plitalar
+- Do'konlar: peshlavha bo'rtib turadi, ustidan beton soyabon o'tgan; ketma-ket sakkizta do'kon har xil (avval bir xili yonma-yon kelardi)
+- Tomda shamollatish, 8 qavatdan baland uylarda lift xonasi, antenna, idoralarda sovitgichlar
+
+**Past uylar** (`shbino.js`): tom cheti ostida taxta va chetki yog'och bor (avval tagidan osmon ko'rinardi), devorning tom ostidagi joyi qorong'iroq (`aC.a`), 5,7 m dan baland uylarning ikkinchi qavatida derazalar (`UP`; avval tekis oq devor edi, bunday uylar 4,5 mingga yaqin).
+
+**Qanday ishlaydi.**
+- Balkonning old tomoni devor rasmining o'zi, bir metr oldinga surilgan: `u` — deraza ustuni, `v` — qavat, shader xuddi shu katakchani tanlaydi. Katakcha qaysi qatordan ekanini (ochiq yoki oynavand balkon) kod ham bilishi kerak, shuning uchun `rowOf()` shaderdagi `hash12` ni takrorlaydi: **`wallc()` dagi katakcha tanlash o'zgarsa, `rowOf()` ham o'zgartiriladi.** `aB.w = 3` bo'lsa, rasm bo'lagi qanday bo'lsa shunday olinadi (balyustrada, konditsioner).
+- `shahar.js`: `S.stream` avval bo'lakning o'zini, keyin yaqinlarining bo'rtmasini yasaydi (`carve`, qadamlarga bo'lingan, kadr uzilmaydi). `QUALITY.relief`: yuqori sifatda 230 m, o'rtachada 150 m, pastda 80 m. Uzoqlashganda yashiriladi, keyin xotiradan chiqadi. Har yaqin bo'lakka bitta qo'shimcha chaqiruv, o'rtacha 7 ming, ko'pi bilan 38 ming uchburchak.
+- Yerdan 2,5 m gacha hech narsa devordan 0,25 m dan ko'p chiqmaydi (odamlar devor yonidan yuradi); 2,3 m dan tor yo'lakda balkon qo'yilmaydi.
+- **Past sifat** (ko'p telefonlar, jumladan iPhone): soyadagi devorlar o'rta sifatdagidan 4–5 marta qorong'i edi, chunki u yerda osmon rasmidan keladigan yorug'lik yo'q. Endi uning o'rnini yarim shar chirog'i to'ldiradi (`shahar.js` dagi `if (!q.hi)`), yorug'lik o'rta sifat bilan deyarli bir xil.
+- Quyosh soyasi buyumga yopishib turadi: `shadow.bias` -0,0001, `normalBias` 0,03 (avval -0,00035 va 0,06, balkon va tom ostida yorug' tirqish qolardi).
+
 ## Toshkent xaritasini yangilash (taksi va YPX, 2026-12-28)
 
 1-akkaunt qildi (foydalanuvchi so'rovi, branch `oyin/xarita-261227`). Xarita endi OpenStreetMap'ning 27.12.2026 nusxasidan (`uzbekistan-261227_osm.pbf`, Geofabrik, ODbL; foydalanuvchi yuklab bergan). Eski xaritaga qaraganda 8 ta yangi ko'cha bo'lagi (jami taxminan 1,3 km), olib tashlangan yo'l yo'q; 20 698 binodan 20 565 tasi o'zgarmagan va avvalgi ko'rinishida qoldi. Maktab, bog'cha va shifoxonalar endi OSM'ning o'zidan: 71, 49 va 46 ta (oldingi `center.json` da 6, 6 va 17 edi), piyoda o'tish joylari ham OSM'dan.
