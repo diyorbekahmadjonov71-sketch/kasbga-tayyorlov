@@ -11,7 +11,9 @@ import { mehmonxona, HOTEL, HOVLI, xiyobon, XIY, xiyLampa, YOLAK, FAVR, muzey, M
 import { navoiy, NAVOIY } from "./navoiy.js";
 import { teleminora, TELE } from "./teleminora.js";
 import { chorsu, CHORSU } from "./chorsu.js";
-import { nest, NEST, koklar, KOKLAR, otel, OTEL, uchlik, UCHLIK } from "./shahar_city.js";
+import { nest, NEST, koklar, KOKLAR, otel, OTEL, uchlik, UCHLIK, park, PARK, parkPrep } from "./shahar_city.js";
+import { minor, MINOR } from "./minor.js";
+import { forum, FORUM, sirk, SIRK } from "./forum.js";
 import { soatlar, SOAT, gishtlar, GISHT } from "./minora.js";
 import { rnd, inPoly, doira } from "./asbob.js";
 
@@ -24,22 +26,26 @@ const JOYLAR = [
   { key: "imrs", x: IMRS.x, z: IMRS.z, near: 260, far: 900, hide: IMRS.hide, looks: IMRS.looks, build: imrs, areas: IMRS_YER.lawn.map((p) => [2, p]) },
   { key: "paxtakor", x: PAXTA.x, z: PAXTA.z, near: 420, far: 2600, hide: PAXTA.hide, build: paxtakor, cuts: [PAXTA.cut], areas: [[7, PAXTA.yer]] },
   { key: "hotel", x: HOTEL.x, z: HOTEL.z, near: 460, far: 3000, hide: HOTEL.hide, build: mehmonxona, keep: [HOVLI.keep], walls: HOVLI.bed, trees: HOVLI.tree.map((t, i) => [...t, i * 1.3]) },
-  { key: "xiyobon", x: XIY.x, z: XIY.z, near: 300, far: 700, build: xiyobon, prep: xiyLampa, keep: [XIY.atrof], young: { p: XIY.atrof, step: 9.5, share: .62, h: [3, 6.8], mix: [.2, .38, .44], no: [[XIY.x, XIY.z, 33], ...FAVR.map((p) => [(p[0] + p[40]) / 2, (p[1] + p[41]) / 2, 10])], cut: YOLAK } },
-  { key: "muzey", x: MUZEY.x, z: MUZEY.z, near: 380, far: 1800, hide: MUZEY.hide, build: muzey, keep: [doira(MUZEY.x, MUZEY.z, 46), MUZEY.may, [1487, 1214, 1512, 1228, 1505, 1268, 1500, 1283, 1482, 1279, 1498, 1262]], areas: [[7, MUZEY.may]] },
+  { key: "xiyobon", x: XIY.x, z: XIY.z, near: 300, far: 700, build: xiyobon, prep: xiyLampa, walls: [doira(XIY.x, XIY.z, 16.4, 28), ...XIY.fav], keep: [XIY.atrof], young: { p: XIY.atrof, step: 9.5, share: .62, h: [3, 6.8], mix: [.2, .38, .44], no: [[XIY.x, XIY.z, 33], ...FAVR.map((p) => [(p[0] + p[40]) / 2, (p[1] + p[41]) / 2, 10])], cut: YOLAK } },
+  { key: "muzey", x: MUZEY.x, z: MUZEY.z, near: 380, far: 1800, hide: MUZEY.hide, build: muzey, walls: [doira(MUZEY.x, MUZEY.z, 40.2), MUZEY.zina, MUZEY.fav], keep: [doira(MUZEY.x, MUZEY.z, 46), MUZEY.may, [1487, 1214, 1512, 1228, 1505, 1268, 1500, 1283, 1482, 1279, 1498, 1262]], areas: [[7, MUZEY.may]] },
   { key: "soat", x: SOAT.x, z: SOAT.z, near: 330, far: 1500, hide: SOAT.hide, build: soatlar },
   { key: "gisht", x: GISHT.x, z: GISHT.z, near: 330, far: 1100, hide: GISHT.hide, build: gishtlar },
   { key: "navoiy", x: NAVOIY.x, z: NAVOIY.z, near: 380, far: 1700, hide: NAVOIY.hide, build: navoiy, walls: NAVOIY.walls, keep: NAVOIY.keep, areas: NAVOIY.areas },
   { key: "tele", x: TELE.x, z: TELE.z, near: 900, far: 1e9, sky: true, hide: TELE.hide, build: teleminora, walls: TELE.walls, keep: TELE.keep, areas: TELE.areas },
   { key: "chorsu", x: CHORSU.x, z: CHORSU.z, near: 420, far: 2600, hide: CHORSU.hide, looks: CHORSU.looks, build: chorsu, walls: CHORSU.walls, keep: CHORSU.keep, areas: CHORSU.areas },
-  { key: "nest", x: NEST.x, z: NEST.z, near: 520, far: 3600, hide: NEST.hide, looks: NEST.looks, build: nest },
+  { key: "nest", x: NEST.x, z: NEST.z, near: 520, far: 3600, hide: NEST.hide, looks: NEST.looks, build: nest, keep: [NEST.keep, NEST.keep2], young: { p: NEST.keep, step: 9, share: .4, h: [2.6, 5], mix: [.3, .5, .7] } },
+  { key: "park", x: PARK.x, z: PARK.z, near: 420, far: 1200, prep: parkPrep, build: park, keep: [PARK.atrof], young: { p: PARK.atrof, step: 11, share: .6, h: [2.6, 6.2], mix: [.34, .56, .74] } },
   { key: "koklar", x: KOKLAR.x, z: KOKLAR.z, near: 420, far: 3000, hide: KOKLAR.hide, looks: KOKLAR.looks, build: koklar },
   { key: "otel", x: OTEL.x, z: OTEL.z, near: 430, far: 3000, hide: OTEL.hide, build: otel },
   { key: "uchlik", x: UCHLIK.x, z: UCHLIK.z, near: 460, far: 3000, hide: UCHLIK.hide, build: uchlik },
+  { key: "minor", x: MINOR.x, z: MINOR.z, near: 400, far: 2600, hide: MINOR.hide, looks: MINOR.looks, build: minor, walls: MINOR.walls, keep: MINOR.keep, areas: MINOR.areas, trees: MINOR.tree.map((t, i) => [...t, i * 1.7]), young: { p: MINOR.bog, step: 9, share: .42, h: [2.4, 5], mix: [.24, .34, .62], cut: [MINOR.areas[0][1]], no: [[1173, -1281, 9]] } },
+  { key: "forum", x: FORUM.x, z: FORUM.z, near: 400, far: 2400, hide: FORUM.hide, build: forum },
+  { key: "sirk", x: SIRK.x, z: SIRK.z, near: 360, far: 1500, hide: SIRK.hide, build: sirk, walls: [doira(SIRK.x, SIRK.z, 36.6)] },
 ];
 /** before the city is built: whose outlines are drawn here, where nothing else may stand */
 function prepare(M, hide) { for (const j of JOYLAR) { if (j.when && !j.when(M)) continue; if (j.prep) j.prep(M); hide(...(j.hide || []).flatMap((c) => M.build(...c))); for (const c of j.open || []) for (const i of M.build(...c)) M.B.off[i] = 1; for (const p of j.walls || []) M.extra("walls", p); for (const [k, p] of j.areas || []) M.extra("areas", p, k); for (const p of j.keep || []) M.extra("keep", p); for (const p of j.cuts || []) M.extra("cuts", p); for (const [c, o] of j.looks || []) for (const i of M.build(...c)) for (const k in o) M.B[k][i] = o[k]; M.X.trees.push(...(j.trees || [])); if (j.young) young(M, j.young); } }
 /** what is seen from the whole city (the television tower): no fog of its own, only paler with the distance */
-function skyMesh(T, g2) { const g = g2.geo(T), c = g.getAttribute("aC"), v = new Float32Array(c.count * 3); for (let i = 0; i < c.count; i++) for (let k = 0; k < 3; k++) v[i * 3 + k] = Math.pow(c.array[i * 4 + k] / 255, 2.2); g.setAttribute("color", new T.BufferAttribute(v, 3)); const m = new T.Mesh(g, new T.MeshLambertMaterial({ vertexColors: true, fog: false })); m.renderOrder = -1; return m; }
+function skyMesh(T, g2) { const g = g2.geo(T), c = g.getAttribute("aC"), v = new Float32Array(c.count * 3); for (let i = 0; i < c.count; i++) for (let k = 0; k < 3; k++) v[i * 3 + k] = Math.pow(c.array[i * 4 + k] / 255, 2.2); g.setAttribute("color", new T.BufferAttribute(v, 3)); for (const k of ["uv", "aM", "aC"]) g.deleteAttribute(k); const m = new T.Mesh(g, new T.MeshLambertMaterial({ vertexColors: true, fog: false })); m.renderOrder = -1; return m; }
 /** young trees on the lawns inside the outline p: about one on every step x step metres with the given share, h: heights from, to */
 function young(M, { p, step, share, h, mix = [.42, .7, .88], no = [], cut = [] }) { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (let i = 0; i < p.length; i += 2) { a = Math.min(a, p[i]); b = Math.max(b, p[i]); c = Math.min(c, p[i + 1]); d = Math.max(d, p[i + 1]); } const A = new Map(), of = (t) => { if (!A.has(t)) A.set(t, [M.areas(t).filter((q) => q.kind < 4), M.lanes(t), M.ground(t).w]); return A.get(t); }; let n = 0;
   for (let z = c; z < d; z += step) for (let x = a; x < b; x += step) { const k = ++n * 7 + 3, X = x + (rnd(k) - .5) * step * .8, Z = z + (rnd(k + 1) - .5) * step * .8; if (rnd(k + 2) > share || !inPoly(p, X, Z) || no.some((q) => Math.hypot(q[0] - X, q[1] - Z) < q[2]) || cut.some((q) => inPoly(q, X, Z))) continue; const t = M.tileAt(X, Z); if (t < 0) continue; const ox = M.tileX(t), oz = M.tileZ(t), lx = X - ox, lz = Z - oz, [ar, ln, w] = of(t); if (!ar.some((q) => inPoly(q.p[0], lx, lz)) || w.some((r) => inPoly(r[0], lx, lz)) || M.onRoad(X, Z, 3) || M.wallD(X, Z, 3) < 3) continue;

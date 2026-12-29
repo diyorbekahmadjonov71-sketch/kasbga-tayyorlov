@@ -17,6 +17,7 @@ with sync_playwright() as p:
         g=b.new_page(viewport={"width":w,"height":h}); g.on("pageerror",lambda e:er.append(str(e)[:400])); g.on("console",lambda m:er.append(m.text[:600]) if m.type in("error","warning") and "404" not in m.text and "GPU stall" not in m.text and "GL Driver" not in m.text else None)
         g.goto(f"http://127.0.0.1:{P}/ob.html?sifat={os.environ.get('SIFAT','high')}"); g.wait_for_function("document.title.startsWith('tayyor')||document.title.startsWith('xato')",timeout=240000)
         if g.title()!="tayyor": print(g.title()[:900]); break
+        if os.environ.get("HAJM"): print("uchburchaklar (yaqin, uzoq):",g.evaluate("OB.S.obida.map(q=>q.j.key+' '+q.tri.map(v=>(v/1000).toFixed(1)).join('/')).join(', ')"))
         for n in l:
             k=K[n]; r=g.evaluate("([c,h,r])=>OB.shot(c,h,r)",[k["cam"],k.get("soat",11),k.get("roll",0)]); g.screenshot(path=f"{OUT}/{n}.png",timeout=120000); print(n,r,flush=True)
         g.close()

@@ -16,8 +16,6 @@ const ST = [
   { b: 3.4, f: 3.1, c: ["#ffffff", "#f7ead8", "#ece6df", "#f0f0ee", "#e8d6c4"] },
   { b: 3.6, f: 3.5, c: ["#ffffff", "#f6f6f2", "#eef2f5"] },
   { b: 3.4, f: 3.3, c: ["#ffffff"] }, , , ,
-  { b: 3.1, f: 3.5, c: ["#fff6e6"] }, // 11 the hotel's concrete screen, 12 white columns (both drawn in shjoy.js)
-  { b: 3.4, f: 5.2, c: ["#ffffff"] },
 ];
 // pieces of the two pictures of old-quarter walls: x from, to (of 942), row, width in metres; g = gate
 const OLD = [[[0, 235, 0, 2.2], [3, 178, 1, 1.6, 1], [240, 492, 0, 2.5], [492, 792, 0, 2.9, 1], [796, 940, 0, 1.4], [180, 476, 1, 2.9, 1], [480, 702, 1, 2.1], [704, 940, 1, 2.2]], [[2, 206, 0, 2], [208, 548, 0, 3.2, 1], [552, 838, 0, 2.7], [2, 200, 1, 1.9], [204, 500, 1, 2.8, 1], [504, 840, 1, 3.1, 1]]];
