@@ -8,15 +8,15 @@ export const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => (v < a ? 
 export const rnd = (n) => { let t = (n + 0x6d2b79f5) | 0; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
 export class Qur {
-  constructor() { this.p = []; this.n = []; this.u = []; this.c = []; this.m = []; this.i = []; this.at(0, 0, 0); this.set("#ffffff"); this.ao = 1; this.du = 0; this.dv = 0; this.lamps = []; }
+  constructor() { this.p = []; this.n = []; this.u = []; this.c = []; this.m = []; this.i = []; this.at(0, 0, 0); this.tun = 0; this.set("#ffffff"); this.ao = 1; this.du = 0; this.dv = 0; this.lamps = []; }
   /** a lamp that lights the ground at night (shchiroq.js) */
   lamp(x, z, k = .55) { const [X, Z] = this.world(x, z); this.lamps.push([X, Z, k]); return this; }
   /** the frame in which the next pieces are built: origin, turn. Local x to the right and z towards the one who looks at the front, y up */
   at(x, z, ry = 0, y = 0) { this.X = x; this.Z = z; this.Y = y; this.R = ry; this.s = Math.sin(ry); this.k = Math.cos(ry); return this; }
   /** the same, but given by two points on the ground: the front runs from a to b, its outside is on the left hand of the way when seen from above with north up and x to the east: a is on the left for the one who looks at the front */
   along(a, b, y = 0) { return this.at(a[0], a[1], Math.atan2(-(b[1] - a[1]), b[0] - a[0]), y); }
-  /** colour and material of the next pieces: id and two numbers 0-255 */
-  set(c, id = 0, a = 0, b = 0, d = 0) { this.col = hex(c); this.mt = [id, a, b, d]; return this; }
+  /** colour and material of the next pieces: id and two numbers 0-255. tun: lit from below at night (index.js) */
+  set(c, id = 0, a = 0, b = 0, d = 0) { this.col = hex(c); this.mt = [id + this.tun, a, b, d]; return this; }
   get k3() { return this.p.length / 3; }
   world(x, z) { return [this.X + x * this.k + z * this.s, this.Z - x * this.s + z * this.k]; }
   v(x, y, z, nx, ny, nz, u, v, ao = this.ao) { const { s, k } = this; this.p.push(this.X + x * k + z * s, this.Y + y, this.Z - x * s + z * k); this.n.push((nx * k + nz * s) * 127, ny * 127, (-nx * s + nz * k) * 127, 0); this.u.push(u + this.du, v + this.dv); const c = this.col; this.c.push(c[0], c[1], c[2], ao * 255); const m = this.mt; this.m.push(m[0], m[1], m[2], m[3]); return this.p.length / 3 - 1; }

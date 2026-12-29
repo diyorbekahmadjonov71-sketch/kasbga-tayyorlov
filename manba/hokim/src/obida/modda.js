@@ -12,7 +12,7 @@ uniform sampler2D tNz; uniform sampler2D tSky; uniform mediump sampler2DArray tY
 float gR; float gM; float gG; vec3 gL; vec2 gB; float gT;
 float ln2(float d,float hw,float fw){ return clamp((hw-abs(d))/fw+.5,0.,1.)*min(1.,2.*hw/fw+.12); }
 vec3 obida(){
-  float id=vMm.x; vec2 u=vUu, fw=max(fwidth(vUu),vec2(.0004)); vec3 c=pow(vCl,vec3(2.2)); gR=.86; gM=0.; gG=0.; gL=vec3(0.); gB=vec2(0.); gT=0.;
+  float id=vMm.x, lit=step(99.5,id); id-=lit*100.; vec2 u=vUu, fw=max(fwidth(vUu),vec2(.0004)); vec3 c=pow(vCl,vec3(2.2)); gR=.86; gM=0.; gG=0.; gL=vec3(0.); gB=vec2(0.); gT=0.;
   vec4 n1=texture2D(tNz,vec2(vWp.x+vWp.z,vWp.y*1.3)*.047), n2=texture2D(tNz,vWp.xz*.0131+vWp.y*.009), n3=texture2D(tNz,vec2((vWp.x-vWp.z)*.31,vWp.y*.043));
   float dirt=(.9+.2*n1.r)*(.93+.14*n2.g), run=smoothstep(.55,.95,n3.r);
   if(id<.5){ c*=dirt; c*=1.-run*.09; if(vMm.y>.5) gL=c*vec3(1.,.80,.52)*vMm.y*.011*uNight; }
@@ -23,7 +23,7 @@ vec3 obida(){
     vec2 g=vMm.yz*.05, q=u/g, i=floor(q), f=(q-i-.5)*g; float fr=1.-(1.-ln2(abs(f.x)-g.x*.5,.032,fw.x))*(1.-ln2(abs(f.y)-g.y*.5,.032,fw.y)), h=hash12(i+7.3), h2=hash12(i.yx*1.7+3.1); vec3 fc=vec3(vMm.w/255.); fc*=fc;
     gG=1.-fr; gR=mix(.08,.5,fr); c=mix(c*(.62+.55*h),fc,fr); float on=step(1.-uNight*.42,h2); gL=mix(vec3(1.,.76,.46),vec3(.88,.94,1.),step(.6,h))*gG*on*uNight*(.35+.65*h)*(.5+.5*smoothstep(-.5,.5,f.y/g.y)); if(mod(vMm.w,2.)>.5){ vec4 z=texture2D(tNz,vec2(u.x*.021,u.y*.06+.3)); gL=vec3(1.,.80,.55)*gG*uNight*(.16+.62*z.r*smoothstep(.0,1.,fract(u.y/4.4)+.25))*(.85+.3*h); } }
   else if(id<3.5){ // brick, running bond
-    vec2 b=vec2(.255,.0775); float r=floor(u.y/b.y); vec2 q=vec2(u.x/b.x+.5*mod(r,2.),u.y/b.y), i=floor(q), f=(q-i-.5)*b; float k=clamp(1.5-fw.y/b.y*1.15,0.,1.), mo=max(ln2(abs(f.x)-b.x*.5,.0055,fw.x),ln2(abs(f.y)-b.y*.5,.0055,fw.y)), h=hash12(i), h2=hash12(i+91.7), t=vMm.y/255.;
+    vec2 b=vec2(.255,.0775); float r=floor(u.y/b.y); vec2 q=vec2(u.x/b.x+.5*mod(r,2.),u.y/b.y), i=floor(q), f=(q-i-.5)*b; float k=clamp(1.3-fw.y/b.y*2.3,0.,1.), mo=max(ln2(abs(f.x)-b.x*.5,.0055,fw.x),ln2(abs(f.y)-b.y*.5,.0055,fw.y)), h=hash12(i), h2=hash12(i+91.7), t=vMm.y/255.;
     vec3 bc=c*(1.+(h-.5)*mix(.22,.62,t)); bc=mix(bc,bc*vec3(1.10,.97,.80),h2*.7); bc=mix(bc,bc*vec3(.66,.60,.58),step(.90,h2)*.75*t); bc*=.93+.16*texture2D(tNz,u*1.7).r; vec3 mc=mix(c,vec3(.56,.53,.47),.55)*.86; c=mix(mix(c*.985,mc,.12),mix(bc,mc,mo),k); gB=vec2(sign(f.x)*smoothstep(b.x*.5-.016,b.x*.5-.004,abs(f.x)),sign(f.y)*smoothstep(b.y*.5-.014,b.y*.5-.003,abs(f.y)))*k*k*.55; c*=dirt*(1.-run*.10); gR=.93; }
   else if(id<4.5){ // stone slabs
     vec2 g=vMm.yz*.05; float r=floor(u.y/g.y); vec2 q=vec2(u.x/g.x+.5*mod(r,2.)*step(vMm.w,127.),u.y/g.y), i=floor(q), f=(q-i-.5)*g; float jo=max(ln2(abs(f.x)-g.x*.5,.004,fw.x),ln2(abs(f.y)-g.y*.5,.004,fw.y)), h=hash12(i+3.7), sp=texture2D(tNz,u*3.1).r, s2=texture2D(tNz,u*.83+h).g; float po=mod(vMm.w,128.)/127.; float lt=smoothstep(.55,.85,c.g); c*=mix(.90,.97,lt)+mix(.18,.05,lt)*h; c*=mix(.84+.22*sp+.12*s2,.93+.06*sp+.05*s2,lt); c*=1.-jo*.45; c*=dirt; gR=mix(.85,.22,po); gG=po*.45*(1.-jo); gT=1.; }
@@ -42,6 +42,14 @@ vec3 obida(){
   else if(id<14.5){ float s=vMm.y*.01, x=fract(u.x/s)-.5, k=clamp(1.4-fw.x/s*1.5,0.,1.); float fin=smoothstep(.30,.24,abs(x)); c*=mix(.62,mix(.13,1.,fin),k)*(.93+.14*n2.r); gB.x=x*fin*k*1.2; gR=.5; gM=.3; }
   else if(id<15.5){ float p=texture2D(tNz,u*.55).r, q=texture2D(tNz,u*2.9).g; c*=(.78+.26*p)*(.88+.2*q)*(1.-run*.22); gR=.94; }
   else if(id<16.5){ c*=.93+.10*n2.r; c*=1.-run*.05; gR=.62; gL=uGlow*.55*uNight*(.75+.35*n2.g); }
+  else if(id>27.5){ // scales of a tiled dome: rhombs in rows (a: size, dm)
+    float s=vMm.y*.1, aa=max(fw.x,fw.y)/s; vec2 q=u/s; float a=q.x+q.y, b=q.x-q.y; vec2 i=floor(vec2(a,b)), f=fract(vec2(a,b)); float h=hash12(i), e=min(min(f.x,f.y),min(1.-f.x,1.-f.y)), k=clamp(1.5-aa*3.,0.,1.); c*=mix(1.,(.74+.42*h)*mix(.55,1.,smoothstep(.0,.10,e))*(.82+.36*f.x),k)*dirt; gR=.34; gG=.14; }
+  else if(id>26.5){ // brick with figures of glazed brick: stepped rhombs (a: size of a brick figure, 0.7 cm)
+    float s=vMm.y*.007, aa=max(fw.x,fw.y)/s; vec2 i=floor(u/s), f=abs(fract(u/s)-.5); float a=mod(i.x+i.y,16.), b=mod(i.x-i.y,16.), k=clamp(1.7-aa*2.6,0.,1.), h=hash12(i); vec3 br=c*(.70+.34*h)*dirt, tq=vec3(.05,.30,.34), dk=vec3(.03,.04,.09), wh=vec3(.50,.50,.47);
+    float ln=step(a,.5)+step(b,.5), l2=step(abs(a-4.),.5)*step(4.,b)*step(b,12.)+step(abs(b-4.),.5)*step(4.,a)*step(a,12.)+step(abs(a-12.),.5)*step(4.,b)*step(b,12.)+step(abs(b-12.),.5)*step(4.,a)*step(a,12.), l3=step(abs(a-8.),1.5)*step(abs(b-8.),1.5); vec3 o=br; o=mix(o,tq*(.8+.5*h),clamp(l2,0.,1.)); o=mix(o,dk,l3); o=mix(o,mix(dk,wh,step(.5,fract((i.x+i.y*2.)*.5))),clamp(ln,0.,1.)); o*=1.-.30*smoothstep(.40,.48,max(f.x,f.y))*k; c=mix(mix(br,tq*1.6,.22),o,k); gR=.7; gG=.03*l2; }
+  else if(id>25.5){ // glazed tiles: eight-pointed stars and crosses in blue, white lines between (a: size of a star, dm)
+    float s=vMm.y*.1, aa=max(fw.x,fw.y)/s; vec2 q=fract(u/s)-.5, p=abs(q); float d=min(max(p.x,p.y)-.335,(p.x+p.y)*.7071-.335), k=clamp(1.6-aa*4.5,0.,1.), h=hash12(floor(u/s)), in2=min(max(p.x,p.y)-.13,(p.x+p.y)*.7071-.13), li=ln2(d,.028,aa); vec2 z=abs(fract(u/s+.5)-.5); float cr=min(max(z.x,z.y)-.09,(z.x+z.y)*.7071-.09);
+    vec3 dk=vec3(.045,.10,.30), wh=vec3(.70,.74,.76), o=mix(c*.8,c*(.92+.3*h),step(d,0.)); o=mix(o,dk,1.-smoothstep(-aa,aa,-d-.02)*1.); o=mix(o,wh,1.-smoothstep(-aa,aa,in2)); o=mix(o,vec3(.10,.42,.46),1.-smoothstep(-aa,aa,cr)); o=mix(o,wh,li*.9); c=mix(mix(c,mix(dk,wh,.42),.42),o,k)*dirt; gR=.32; gG=.10; }
   else if(id>24.5){ // stone lattice over dark glass (a: size of a figure, dm)
     float s=vMm.y*.1, aa=max(fw.x,fw.y)/s; vec2 q=fract(u/s)-.5, z=fract(u/s+.5)-.5; float l=max(max(ln2(length(q)-.36,.055,aa),ln2(length(z)-.36,.055,aa)),max(ln2(abs(q.x)-abs(q.y),.05,aa),0.)), k=clamp(1.5-aa*7.,0.,1.); vec3 st=vec3(.52,.58,.68); c=mix(mix(vec3(.05,.07,.12),st,.45),mix(vec3(.02,.028,.05),st*dirt,l),k); gL=vec3(1.,.80,.5)*uNight*.10*(1.-l*k); }
   else if(id>23.5){ // painted ornament on marble: rings that pass over each other, eight-leaved flowers (a: size of a figure, dm)
@@ -67,6 +75,7 @@ vec3 obida(){
     float a=texture2D(tNz,vWp.xz*.13+vec2(uT*.021,uT*.013)).r, b=texture2D(tNz,vWp.xz*.31-vec2(uT*.017,-uT*.029)).g, d=texture2D(tNz,vWp.xz*.77+vec2(-uT*.05,uT*.041)).r; gB=(vec2(a+d*.6,b+a*.6)-.8)*.12; c*=.60+.14*a+.08*b; gR=.10; gG=.62; }
   else if(id>17.5){ vec2 i=floor(u/.5), f=(u/.5-i-.5)*.5; float w=mod(i.x+i.y,2.)*step(.5,mod(i.y,2.)+mod(i.x,2.)*.6), k=clamp(1.4-fw.y*2.,0.,1.); float sq=ln2(max(abs(f.x),abs(f.y)),.17,max(fw.x,fw.y))*w, jo=max(ln2(abs(f.x)-.25,.004,fw.x),ln2(abs(f.y)-.25,.004,fw.y)); c*=(.8+.3*hash12(i))*(.85+.25*texture2D(tNz,u*2.1).r); c=mix(c,vec3(.72,.71,.67),mix(.10,sq,k)); c*=1.-jo*.35*k; gR=.8; gT=1.; }
   else { float s=vMm.y*.01, y=fract(u.y/s), k=clamp(1.4-fw.y/s*1.5,0.,1.); c*=(.86+.2*texture2D(tNz,u*1.3).r)*mix(.90,1.-.42*smoothstep(.86,1.,y)+.10*smoothstep(.10,.0,y),k); gR=.85; gT=1.; }
+  if(lit>.5) gL+=c*vec3(1.,.83,.60)*uNight*(.07+.34*exp(-max(vWp.y,0.)*.10))*(.8+.4*n2.b); // floodlights at its foot
   return c;
 }
 `;

@@ -14,6 +14,7 @@ import { chorsu, CHORSU } from "./chorsu.js";
 import { nest, NEST, koklar, KOKLAR, otel, OTEL, uchlik, UCHLIK, park, PARK, parkPrep } from "./shahar_city.js";
 import { minor, MINOR } from "./minor.js";
 import { forum, FORUM, sirk, SIRK } from "./forum.js";
+import { kokaldosh, KOKAL, jome, JOME } from "./eski.js";
 import { soatlar, SOAT, gishtlar, GISHT } from "./minora.js";
 import { rnd, inPoly, doira } from "./asbob.js";
 
@@ -27,19 +28,21 @@ const JOYLAR = [
   { key: "paxtakor", x: PAXTA.x, z: PAXTA.z, near: 420, far: 2600, hide: PAXTA.hide, build: paxtakor, cuts: [PAXTA.cut], areas: [[7, PAXTA.yer]] },
   { key: "hotel", x: HOTEL.x, z: HOTEL.z, near: 460, far: 3000, hide: HOTEL.hide, build: mehmonxona, keep: [HOVLI.keep], walls: HOVLI.bed, trees: HOVLI.tree.map((t, i) => [...t, i * 1.3]) },
   { key: "xiyobon", x: XIY.x, z: XIY.z, near: 300, far: 700, build: xiyobon, prep: xiyLampa, walls: [doira(XIY.x, XIY.z, 16.4, 28), ...XIY.fav], keep: [XIY.atrof], young: { p: XIY.atrof, step: 9.5, share: .62, h: [3, 6.8], mix: [.2, .38, .44], no: [[XIY.x, XIY.z, 33], ...FAVR.map((p) => [(p[0] + p[40]) / 2, (p[1] + p[41]) / 2, 10])], cut: YOLAK } },
-  { key: "muzey", x: MUZEY.x, z: MUZEY.z, near: 380, far: 1800, hide: MUZEY.hide, build: muzey, walls: [doira(MUZEY.x, MUZEY.z, 40.2), MUZEY.zina, MUZEY.fav], keep: [doira(MUZEY.x, MUZEY.z, 46), MUZEY.may, [1487, 1214, 1512, 1228, 1505, 1268, 1500, 1283, 1482, 1279, 1498, 1262]], areas: [[7, MUZEY.may]] },
-  { key: "soat", x: SOAT.x, z: SOAT.z, near: 330, far: 1500, hide: SOAT.hide, build: soatlar },
+  { key: "muzey", tun: 1, x: MUZEY.x, z: MUZEY.z, near: 380, far: 1800, hide: MUZEY.hide, build: muzey, walls: [doira(MUZEY.x, MUZEY.z, 40.2), MUZEY.zina, MUZEY.fav], keep: [doira(MUZEY.x, MUZEY.z, 46), MUZEY.may, [1487, 1214, 1512, 1228, 1505, 1268, 1500, 1283, 1482, 1279, 1498, 1262]], areas: [[7, MUZEY.may]] },
+  { key: "soat", tun: 1, x: SOAT.x, z: SOAT.z, near: 330, far: 1500, hide: SOAT.hide, build: soatlar },
   { key: "gisht", x: GISHT.x, z: GISHT.z, near: 330, far: 1100, hide: GISHT.hide, build: gishtlar },
-  { key: "navoiy", x: NAVOIY.x, z: NAVOIY.z, near: 380, far: 1700, hide: NAVOIY.hide, build: navoiy, walls: NAVOIY.walls, keep: NAVOIY.keep, areas: NAVOIY.areas },
+  { key: "navoiy", tun: 1, x: NAVOIY.x, z: NAVOIY.z, near: 380, far: 1700, hide: NAVOIY.hide, build: navoiy, walls: NAVOIY.walls, keep: NAVOIY.keep, areas: NAVOIY.areas },
   { key: "tele", x: TELE.x, z: TELE.z, near: 900, far: 1e9, sky: true, hide: TELE.hide, build: teleminora, walls: TELE.walls, keep: TELE.keep, areas: TELE.areas },
-  { key: "chorsu", x: CHORSU.x, z: CHORSU.z, near: 420, far: 2600, hide: CHORSU.hide, looks: CHORSU.looks, build: chorsu, walls: CHORSU.walls, keep: CHORSU.keep, areas: CHORSU.areas },
+  { key: "chorsu", tun: 1, x: CHORSU.x, z: CHORSU.z, near: 420, far: 2600, hide: CHORSU.hide, looks: CHORSU.looks, build: chorsu, walls: CHORSU.walls, keep: CHORSU.keep, areas: CHORSU.areas },
+  { key: "kokaldosh", tun: 1, x: KOKAL.x, z: KOKAL.z, near: 400, far: 2200, hide: KOKAL.hide, build: kokaldosh, walls: KOKAL.walls, keep: KOKAL.keep, areas: KOKAL.areas },
+  { key: "jome", tun: 1, x: JOME.x, z: JOME.z, near: 380, far: 2200, hide: JOME.hide, looks: JOME.looks, build: jome, walls: JOME.walls, keep: JOME.keep },
   { key: "nest", x: NEST.x, z: NEST.z, near: 520, far: 3600, hide: NEST.hide, looks: NEST.looks, build: nest, keep: [NEST.keep, NEST.keep2], young: { p: NEST.keep, step: 9, share: .4, h: [2.6, 5], mix: [.3, .5, .7] } },
   { key: "park", x: PARK.x, z: PARK.z, near: 420, far: 1200, prep: parkPrep, build: park, keep: [PARK.atrof], young: { p: PARK.atrof, step: 11, share: .6, h: [2.6, 6.2], mix: [.34, .56, .74] } },
   { key: "koklar", x: KOKLAR.x, z: KOKLAR.z, near: 420, far: 3000, hide: KOKLAR.hide, looks: KOKLAR.looks, build: koklar },
   { key: "otel", x: OTEL.x, z: OTEL.z, near: 430, far: 3000, hide: OTEL.hide, build: otel },
   { key: "uchlik", x: UCHLIK.x, z: UCHLIK.z, near: 460, far: 3000, hide: UCHLIK.hide, build: uchlik },
-  { key: "minor", x: MINOR.x, z: MINOR.z, near: 400, far: 2600, hide: MINOR.hide, looks: MINOR.looks, build: minor, walls: MINOR.walls, keep: MINOR.keep, areas: MINOR.areas, trees: MINOR.tree.map((t, i) => [...t, i * 1.7]), young: { p: MINOR.bog, step: 9, share: .42, h: [2.4, 5], mix: [.24, .34, .62], cut: [MINOR.areas[0][1]], no: [[1173, -1281, 9]] } },
-  { key: "forum", x: FORUM.x, z: FORUM.z, near: 400, far: 2400, hide: FORUM.hide, build: forum },
+  { key: "minor", tun: 1, x: MINOR.x, z: MINOR.z, near: 400, far: 2600, hide: MINOR.hide, looks: MINOR.looks, build: minor, walls: MINOR.walls, keep: MINOR.keep, areas: MINOR.areas, trees: MINOR.tree.map((t, i) => [...t, i * 1.7]), young: { p: MINOR.bog, step: 9, share: .42, h: [2.4, 5], mix: [.24, .34, .62], cut: [MINOR.areas[0][1]], no: [[1173, -1281, 9]] } },
+  { key: "forum", tun: 1, x: FORUM.x, z: FORUM.z, near: 400, far: 2400, hide: FORUM.hide, build: forum },
   { key: "sirk", x: SIRK.x, z: SIRK.z, near: 360, far: 1500, hide: SIRK.hide, build: sirk, walls: [doira(SIRK.x, SIRK.z, 36.6)] },
 ];
 /** before the city is built: whose outlines are drawn here, where nothing else may stand */
@@ -55,7 +58,7 @@ function create({ THREE: T, S, WX, hi }) {
   const mat = obidaMaterial(T, { tex: S.tex, env: S.env, WX, hi }), pan = panjaraMaterial(T, { env: S.env, tex: S.tex }), Y = new Yozuv(1024), L = [], LL = [], pics = [];
   // pictures the game already has: the logo of the institute, given by the user for the billboards
   const pic = { imrs: S.furn.F.boardf && S.furn.F.boardf.m.material.map }; Y.pic = (g, k, x, y, z, w) => { if (!pic[k]) return; const m = new T.Mesh(new T.PlaneGeometry(w, w * 4.11 / 5.6), new T.MeshLambertMaterial({ map: pic[k], emissive: "#ffffff", emissiveMap: pic[k], emissiveIntensity: .12 })), [X, Z] = g.world(x, z); m.position.set(X, g.Y + y, Z); m.rotation.y = g.R; m.updateMatrix(); m.matrixAutoUpdate = false; S.scene.add(m); pics.push([m, X, Z]); };
-  for (const j of JOYLAR) { const g = new Qur(), f = new Panjara(), y0 = Y.i.length; j.build(g, f, Y); LL.push(...g.lamps); const m = new T.Mesh(g.geo(T), mat), near = [m]; m.castShadow = m.receiveShadow = true; if (f.i.length) { const p = f.mesh(T, pan); p.renderOrder = 3; near.push(p); } const g2 = new Qur(); j.build(g2, null, null, true); const far = j.sky ? skyMesh(T, g2) : new T.Mesh(g2.geo(T), mat); far.castShadow = false; for (const q of [...near, far]) { q.matrixAutoUpdate = false; S.scene.add(q); } L.push({ j, near, far, tri: [g.i.length / 3, g2.i.length / 3] }); }
+  for (const j of JOYLAR) { const g = new Qur(), f = new Panjara(), y0 = Y.i.length; g.tun = j.tun ? 100 : 0; j.build(g, f, Y); LL.push(...g.lamps); const m = new T.Mesh(g.geo(T), mat), near = [m]; m.castShadow = m.receiveShadow = true; if (f.i.length) { const p = f.mesh(T, pan); p.renderOrder = 3; near.push(p); } const g2 = new Qur(); g2.tun = g.tun; j.build(g2, null, null, true); const far = j.sky ? skyMesh(T, g2) : new T.Mesh(g2.geo(T), mat); far.castShadow = false; for (const q of [...near, far]) { q.matrixAutoUpdate = false; S.scene.add(q); } L.push({ j, near, far, tri: [g.i.length / 3, g2.i.length / 3] }); }
   S.obLamps = LL; const ym = Y.i.length ? Y.mesh(T, S.env) : null; if (ym) { ym.matrixAutoUpdate = false; ym.renderOrder = 4; S.scene.add(ym); }
   const k = S.q.name === "high" ? 1 : S.q.name === "mid" ? .8 : .6; S.obida = L;
   return { look(x, z, t = 0) { uT.value = t % 600; let any = false; for (const q of L) { const d = Math.hypot(q.j.x - x, q.j.z - z), n = d < q.j.near * k; for (const m of q.near) m.visible = n; if (q.j.sky && !n) { const f = 1 - Math.exp(-((d * .00034) ** 2)), m = q.far.material; m.color.setScalar(1 - f * .9); m.emissive.copy(S.env.haze).multiplyScalar(f * .92); } q.far.visible = !n && d < q.j.far; if (d < 500) any = true; } if (ym) ym.visible = any; for (const [m, a, b] of pics) m.visible = Math.hypot(a - x, b - z) < 200 * k; } };
