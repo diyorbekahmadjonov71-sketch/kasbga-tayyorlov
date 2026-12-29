@@ -106,7 +106,7 @@ export function createFurniture(S, scene) {
   const signAt = [], sign = (e, s, d, n, extra = .75, up = 0) => { if (s < 1 || s > e.len - 1) return; const [x, z, dx, dz] = side(e, s, (e.w / 2 + extra) * d); if (!ok(x, z, .2)) return; const h = face(-dx * d, -dz * d); put("signpole", x, z, h); put("plate", x + Math.sin(h) * .05, z + Math.cos(h) * .05, h, 1, YK + 2.4 + up, n); put("back", x + Math.sin(h) * .042, z + Math.cos(h) * .042, h, 1, YK + 2.4 + up, 0); block(x, z, 1.6); signAt.push(x, z); return true; };
   // lamps
   for (const e of M.E) {
-    if (e.inner) continue; const low = e.cls > 0 && e.w < 6.5, both = e.w > 14.5 && !e.one, s0 = e.ca + 6, s1 = e.len - e.cb - 6, gap = low ? 46 : e.cls ? 30 : 34; if (s1 - s0 < 12) continue; const n = Math.max(1, Math.floor((s1 - s0) / gap)); for (let i = 0; i <= n; i++) { const s = s0 + (s1 - s0) * i / n; for (const sd of both ? [-1, 1] : [e.one ? 1 : i % 2 ? 1 : -1]) { if (e.prof && Math.abs(M.height(e, s)) > .01) continue; const [x, z, dx, dz] = side(e, s, (e.w / 2 + .62) * sd); if (!ok(x, z)) continue; put("lamp", x, z, Math.atan2(-dx * -sd, dz * -sd) + Math.PI, low ? .76 : 1); block(x, z, 3.4); spots.push(x, z); } }
+    if (e.inner) continue; const low = e.cls > 0 && e.w < 6.5, both = e.w > 14.5 && !e.one, s0 = e.ca + 6, s1 = e.len - e.cb - 6, gap = low ? 46 : e.cls ? 30 : 34; if (s1 - s0 < 12) continue; const n = Math.max(1, Math.floor((s1 - s0) / gap)); for (let i = 0; i <= n; i++) { const s = s0 + (s1 - s0) * i / n; for (const sd of both ? [-1, 1] : [e.one ? 1 : i % 2 ? 1 : -1]) { if (e.prof && Math.abs(M.height(e, s)) > .01) continue; const [x, z, dx, dz] = side(e, s, (e.w / 2 + .62) * sd); if (!ok(x, z) || M.deck(x, z, 1.2)) continue; put("lamp", x, z, Math.atan2(-dx * -sd, dz * -sd) + Math.PI, low ? .76 : 1); block(x, z, 3.4); spots.push(x, z); } }
   }
   // lights
   const heads = new Map(); const head = (t, v) => { if (!heads.has(t)) heads.set(t, []); heads.get(t).push(v); };
@@ -144,7 +144,7 @@ export function createFurniture(S, scene) {
   { let nb = 0, acc = 150; const used = new Set(); for (const e of M.E) { if (e.inner || e.cls || e.w < 9 || nb >= 100) continue; const L0 = e.ca + 25, L1 = e.len - e.cb - 25; if (L1 - L0 < 40) continue; acc += L1 - L0; if (acc < 320) continue; acc -= 320;
     for (let j = 0; j < 3; j++) { const d = e.one || h2(e.i, j + 7) < .5 ? 1 : -1, s = L0 + (L1 - L0) * h2(e.i, j + 31), [x, z, dx, dz] = side(e, s, (e.w / 2 + 5) * d), fx = d * (-dx * .87 + dz * .5), fz = d * (-dz * .87 - dx * .5), h = Math.atan2(fx, fz), ax = Math.cos(h) * 3, az = -Math.sin(h) * 3;
       const cell = Math.floor(x / 420) * 4096 + Math.floor(z / 420); if (used.has(cell)) continue;
-      if (!ok(x, z, 1) || M.wallD(x, z, 3) < 2.5 || S.busy(x, z) || [[ax, az], [-ax, -az]].some(([u, v]) => M.onRoad(x + u, z + v, .4) || M.wallD(x + u, z + v, 2) < 1.2)) continue;
+      if (!ok(x, z, 1) || M.wallD(x, z, 3) < 2.5 || S.busy(x, z) || M.deck(x, z, 4) || [[ax, az], [-ax, -az]].some(([u, v]) => M.onRoad(x + u, z + v, .4) || M.wallD(x + u, z + v, 2) < 1.2)) continue;
       if (put("board", x, z, h)) { put("boardf", x, z, h); block(x, z, 13); /* no tree crowns in front of the logo */ boards.push(x, z, h); used.add(cell); nb++; break; } } } }
   function lanesFree() { return true; }
   S.spots = spots; const pip = (r, x, z) => { let c = false; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) if (r[i + 1] > z !== r[j + 1] > z && x < ((r[j] - r[i]) * (z - r[i + 1])) / (r[j + 1] - r[i + 1]) + r[i]) c = !c; return c; }, parkL = new Map();

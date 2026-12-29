@@ -108,7 +108,7 @@ put("piyoda", [len(mids)]); [put("piyoda", [a, b, dm(s)]) for a, b, s in mids]
 put("bekat", [len(stops)]); [put("bekat", [i, dm(s), sd]) for i, s, sd in stops]
 put("bekat", [len(lines)]); [put("bekat", [len(r)]+[v for q in r for v in q]) for r in lines]
 put("joy", [len(places)]); [put("joy", [ord(k), nm(n), dm(x), dm(z), i, dm(s), sd]) for k, n, x, z, i, s, sd in places]
-raw = b"".join(sec.values()); hd = json.dumps(dict(v=1, plitka=TILE, tx0=tx0, tz0=tz0, nx=tx1-tx0, nz=tz1-tz0, chegara=R0, tashqi=R1, nomlar=nl, bolim=[[k, len(v)] for k, v in sec.items()], manba="© OpenStreetMap contributors (ODbL)"), ensure_ascii=False, separators=(",", ":")).encode()
+raw = b"".join(sec.values()); hd = json.dumps(dict(v=1, plitka=TILE, tx0=tx0, tz0=tz0, nx=tx1-tx0, nz=tz1-tz0, chegara=R0, tashqi=R1, **({"qism": Q0} if len(Q0) > 1 else {}), nomlar=nl, bolim=[[k, len(v)] for k, v in sec.items()], manba="© OpenStreetMap contributors (ODbL)"), ensure_ascii=False, separators=(",", ":")).encode()
 z = zlib.compress(struct.pack("<I", len(hd))+hd+raw, 9); open(OUT+"/xarita.bin", "wb").write(z)
 log("bino", nb, "names", len(nl), "raw", len(raw), "file", len(z), {k: (len(v), len(zlib.compress(bytes(v), 9))) for k, v in sec.items()})
 if os.environ.get("TEKSHIR"):
