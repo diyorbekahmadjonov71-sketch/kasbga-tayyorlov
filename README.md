@@ -273,6 +273,8 @@ manba/hokim/              hokim rejimi manbasi
   src/trip.js             safar sahnasi: xarita ustida parvoz, aeroport, muammo joyi (src/uzmap.json — Natural Earth chegaralari)
   src/airport.js          aeroport va samolyot modeli, qo'nish va uchish traektoriyalari
   cstory/*.ink            chegarachi rejimi voqealari: 5 ta punkt, oila va xatolar oqibati
+  cstory/til/*.txt        shu voqealarning ruscha va inglizcha tarjimasi (uch qatordan)
+  til.cjs, src/til.js     uch tilli hikoya va oynalar uchun umumiy vositalar; src/ctil.js — chegarachi oynalarining so'zlari
   src/chpost.js           chegarachi rejimi: 3D zal, kabinalar, navbat, boshliq va tekshiruv xonalari, 5 ta punkt manzarasi
   src/chuy.js             chegarachi rejimi: uy (YPX uyi) va Dovut-ota yotoqxonasi, video qo'ng'iroq
   src/chodam.js           chegarachi rejimi: odamlar, forma va kiyim ranglari (YPX odam modellaridan)
@@ -284,6 +286,7 @@ manba/hokim/              hokim rejimi manbasi
   test/walk.mjs           600 ta avtomatik o'yin bilan barcha shoxlarni tekshirish
   test/vwalk.mjs          vazir rejimi: 300 ta avtomatik o'yin, barcha knotlar va personajlar
   test/vsim.mjs           vazir rejimi: 60 oylik budjet, qarz, g'azna va reyting balansi
+  test/til.mjs            tarjimasi yo'q so'z qolmaganini tekshiradi
   test/cwalk.mjs          chegarachi rejimi: 200 ta avtomatik o'yin, barcha knotlar, personajlar va kartalar
   test/sim.mjs            60 oylik moliya va iqtisod balansini tekshirish
   test/map.mjs            tuman rejasi: hech bir uy yo'lda emas, har bir joyga yo'l bor

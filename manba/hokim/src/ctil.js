@@ -419,7 +419,7 @@ Tanishuv|Знакомство|Getting to know the post
 Smena oldidan|Перед сменой|Before the shift
 Kabinada|В кабине|At the booth
 Boshliq xonasida|В кабинете начальника|In the commander's office
-Qo'shimcha tekshiruv|Дополнительная проверка|Secondary inspection
+Qo'shimcha tekshiruv|Доп. проверка|Secondary inspection
 Uyda|Дома|At home
 Telefon|Телефон|Phone
 Yangi xizmat joyi|Новое место службы|A new posting

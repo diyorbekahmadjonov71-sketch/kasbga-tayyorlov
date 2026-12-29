@@ -3959,7 +3959,7 @@ varying vec3 vS;`).replace("#include <roughnessmap_fragment>","float roughnessFa
 .hk-cards{position:absolute;left:16px;top:calc(var(--topH,72px) + 84px);z-index:3;display:grid;gap:8px;width:min(330px,calc(100vw - 32px))}
 .card{position:relative;border-radius:14px;background:#fef6dc;border:1px solid #f0d98a;padding:10px 34px 10px 12px;font-size:13.5px;box-shadow:0 12px 28px -18px rgba(0,0,0,.6);animation:lnin .4s ease-out}
 .card b{display:block;font:700 13.5px Rubik,sans-serif;margin-bottom:2px;cursor:pointer}
-.card b::before{content:"Bilasizmi? ";color:#b37609}
+.card b::before{content:var(--bilasiz,"Bilasizmi? ");color:#b37609}
 .card a{color:#0a5259;font-size:12px;word-break:break-word}
 .card .x{position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:8px;border:0;background:rgba(0,0,0,.06);font-size:16px;line-height:1}
 .hk-fade{position:absolute;inset:0;background:#0b1116;opacity:0;pointer-events:none;z-index:8;transition:opacity .22s}
@@ -4000,6 +4000,7 @@ varying vec3 vS;`).replace("#include <roughnessmap_fragment>","float roughnessFa
 .st{width:min(620px,100%)}
 .st h2{font-size:clamp(28px,5vw,44px)}
 .st .lead{font-size:16px;color:#2c434a}
+.hk:not(.tk) .md.start [role=group]{display:flex;gap:6px;margin:8px 0 10px}.hk:not(.tk) .md.start [role=group] button{min-height:40px;padding:4px 15px;border-radius:11px;border:2px solid var(--line);background:#fff;font:700 13.5px Rubik,sans-serif}.hk:not(.tk) .md.start [role=group] button[aria-pressed=true]{background:var(--t);border-color:var(--t);color:#fff} /* the language: til.js, boshoyna.js */
 .gsel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .gsel button{border:2px solid var(--line);border-radius:16px;background:#fff;padding:10px;display:grid;justify-items:center;gap:6px;font-weight:700}
 .gsel button[aria-pressed=true]{border-color:var(--t);background:#e9f5f6}
@@ -4157,6 +4158,10 @@ varying vec3 vS;`).replace("#include <roughnessmap_fragment>","float roughnessFa
 .gsel .hk-ph{display:block;width:96px;height:96px;border-radius:18px;background:radial-gradient(circle at 50% 38%,#b9d3d5 0 21%,transparent 22%),radial-gradient(ellipse at 50% 104%,#b9d3d5 0 44%,transparent 45%),#e3f1f2;animation:hkph 1.4s ease-in-out infinite alternate}@keyframes hkph{to{opacity:.55}}.hk-load{flex:1 0 100%;height:12px;border-radius:7px;background:#dfe7e9;overflow:hidden;margin:0 0 2px}.hk-load u{display:block;height:100%;background:var(--t);border-radius:7px;transition:width .35s}.md.start .mbtn[disabled]{opacity:.82;cursor:progress}
 .md.start .acts,.hk-ov .md>.acts:last-child{position:sticky;bottom:-20px;margin-bottom:-20px;padding:10px 0 20px;background:linear-gradient(rgba(255,253,246,0),var(--paper) 10px);z-index:2} /* a long window (rules, reports): its button is always in sight */
 
+/* hokim va chegarachi: katta ekranda boshlash oynasi keng: til, kasb haqida, qahramon va tugmalar surmasdan ko'rinadi */
+@media (min-width:900px) and (min-height:501px){.hk:not(.tk) .md.start{width:min(820px,100%)}.hk:not(.tk) .md.start .feat{grid-template-columns:repeat(3,1fr)}.hk:not(.tk) .md.start .gsel button{display:flex;align-items:center;justify-content:center;gap:14px;padding:7px}.hk:not(.tk) .md.start .gsel img,.hk:not(.tk) .md.start .gsel .hk-ph{width:72px;height:72px}}
+@media (max-width:559px){.hk:not(.tk) .md.start .feat{display:none}}
+
 /* telefon yotiq ushlanganda (hokim va chegarachi): tepa bitta qator, yozuv va tugmalar ixcham, sahnaning ko'p qismi ochiq qoladi */
 @media (max-height:500px) and (min-width:560px){
   .hk:not(.tk) .hk-top{padding:4px 8px;gap:6px;flex-wrap:nowrap}
@@ -4181,7 +4186,7 @@ varying vec3 vS;`).replace("#include <roughnessmap_fragment>","float roughnessFa
   .hk:not(.tk) .hk-ov{padding:8px}.hk:not(.tk) .hk-ov2{padding:8px}
   .hk:not(.tk) .hk-fxs{left:8px;top:auto;bottom:8px;transform:none;justify-items:start;width:156px}.hk:not(.tk) .fxr{justify-content:flex-start}.hk:not(.tk) .fxr span{font-size:12px;padding:3px 9px}
   .hk .md{padding:14px 18px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}.hk .md h2{font-size:21px;margin-bottom:5px}.hk .md p{margin-bottom:7px}
-  .hk .md .acts{position:sticky;bottom:-14px;margin:8px 0 -14px;padding:8px 0 14px;background:linear-gradient(rgba(255,253,246,0),var(--paper) 9px);z-index:2}.hk .md.start{width:min(740px,100%)}.hk .md.start .feat{display:none}.hk .md.start .gsel{margin:4px 0}.hk .md.start .gsel button{display:flex;align-items:center;justify-content:center;gap:12px;padding:5px;min-height:0}.hk .md.start .gsel img,.hk .md.start .gsel i{width:52px;height:52px;margin:0;border-radius:12px;flex:none}
+  .hk .md .acts{position:sticky;bottom:-14px;margin:8px 0 -14px;padding:8px 0 14px;background:linear-gradient(rgba(255,253,246,0),var(--paper) 9px);z-index:2}.hk .md.start{width:min(740px,100%)}.hk .md.start .feat{display:none}.hk:not(.tk) .md.start [role=group]{margin:4px 0 6px}.hk:not(.tk) .md.start [role=group] button{min-height:36px}.hk .md.start .gsel{margin:4px 0}.hk .md.start .gsel button{display:flex;align-items:center;justify-content:center;gap:12px;padding:5px;min-height:0}.hk .md.start .gsel img,.hk .md.start .gsel i{width:52px;height:52px;margin:0;border-radius:12px;flex:none}
   .hk .hk-m small,.hk .hk-m small b{white-space:nowrap}.hk .hk-m small{gap:5px}
   .hk.tk .hk-ms{flex:1 1 0;min-width:0;gap:4px}.hk.tk .hk-m{flex:1 1 0;min-width:0!important}.hk.tk .hk-m small{display:block;overflow:hidden;text-overflow:ellipsis;font-size:10px;line-height:1.15}.hk.tk .hk-m small b{display:block;font-size:13px} /* shahar o'yinlari: nomi ustida, qiymati ostida, bir-biriga yopishmaydi */
   .hk:not(.tk) .hk-walk{left:8px;top:calc(var(--topH,44px) + 6px);width:270px;padding:7px 8px;gap:6px;max-height:calc(100% - var(--topH,44px) - 96px)}.hk:not(.tk) .hk-walk .wk-h small{display:none}

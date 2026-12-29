@@ -90,7 +90,7 @@ export async function start(host, opts = {}){
   root.appendChild(extra);
   const $ = s => root.querySelector(s);
   const cv = $(".hk-cv"), ov = $(".hk-ov"), bub = $(".hk-bub"), bubTx = $(".hk-bub .tx"), tailEl = $(".hk-bub .tl"), cap = $(".hk-cap"), capP = $(".hk-cap p"), chEl = $(".hk-ch"), bot = $(".hk-bot"), nextBtn = $(".hk-next"), fadeEl = $(".hk-fade"), caseEl = $(".hk-case"), fxs = $(".hk-fxs"), cardsEl = $(".hk-cards"), topEl = $(".hk-top"), desk = $(".cg-desk");
-  let C = null; // the post, made when the files are here
+  let C = null, ready = false; // the post, made when the files are here; ready: everything is made, only the start window is open
   /** the words that stay on the screen, in the chosen language: at the start and when the language is changed in the start window */
   function drawStatic(){
     document.documentElement.lang = TL.lang; root.style.setProperty("--bilasiz", JSON.stringify(T("Bilasizmi?") + " ")); root.setAttribute("aria-label", T("Chegarachi: 5 yil")); cv.setAttribute("aria-label", T("Chegara o'tkazish punktining 3D ko'rinishi"));
@@ -105,7 +105,7 @@ export async function start(host, opts = {}){
   // the start window is open while the files are on their way and the post is being built (a test scene has none)
   if(opts.scene){ ov.hidden = false; ov.innerHTML = `<div class="md"><h2>${T("Chegara posti yuklanmoqda…")}</h2></div>`; }
   const start0 = opts.scene ? null : createStart({ ov, t_: T, skin: "hk", load: "Yuklanmoqda…", UI: UI0, feat: FEAT, can: can ? 1 : 0, cont: can ? { toString: () => T("Davom ettirish ({0})", sana(saved.m)) } : "" /* read again at every drawing: the language may have changed */,
-    lang: { get: () => TL.li, set: v => { TL.li = v; } }, redraw: () => { drawStatic(); if(C){ C.relabel(); drawTop(false); } }, leave: () => { root.remove(); if(opts.onExit) opts.onExit(); } });
+    lang: { get: () => TL.li, set: v => { TL.li = v; } }, redraw: () => { drawStatic(); if(C) C.relabel(); if(ready) drawTop(false); }, leave: () => { root.remove(); if(opts.onExit) opts.onExit(); } });
   const gone = () => start0 && start0.st.gone, prog = v => { if(start0) start0.prog(v); }, NONE = { exit(){} };
   try { await Promise.all(["800 40px Rubik", "700 30px Rubik", "600 30px Rubik"].flatMap(f => [document.fonts.load(f), document.fonts.load(f, "Жя")])); } catch(e){} // the signs of the post are drawn with these
   const lowPower = window.innerWidth < 760 || /Android|iPhone|iPad/i.test(navigator.userAgent);
@@ -585,7 +585,7 @@ export async function start(host, opts = {}){
     const pm = W.portrait({ seed: 8, female: false, age: "adult", skin: "#e0ac83", uniform: "#4b5a2c", hat: "furaj", rank: 1, capBand: "#1f6b3a", hair: "#2b211b" }, "happy");
     const pf = W.portrait({ seed: 7, female: true, age: "adult", skin: "#efc9a8", uniform: "#4b5a2c", hat: "furaj", rank: 1, capBand: "#1f6b3a", hair: "#3b2414", scarf: null }, "happy");
     await setMode("punkt"); C.setMe(meSpec()); C.placeMe("kabina"); C.shot("hall", null, .01);
-    prog(1); if(gone()) return exit(); const v = await start0.go([pm, pf], () => { S.ayol = start0.st.ayol; }); closeModal();
+    ready = true; prog(1); if(gone()) return exit(); const v = await start0.go([pm, pf], () => { S.ayol = start0.st.ayol; }); closeModal();
     if(v === "exit") return exit();
     if(v === "cont" && can){ S = Object.assign(fresh(), saved); try { story.state.LoadJson(S.ink); } catch(e){} }
     else { const ay = S.ayol; S = fresh(); S.ayol = ay; story.ResetState(); }
