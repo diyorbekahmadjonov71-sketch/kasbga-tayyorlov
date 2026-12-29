@@ -26,9 +26,12 @@ export function blinkLamps(g, meshes, { f = [.7, .7], r = [.68, .86], L, hi = tr
 export const lampK = (d, nt) => (d.lamp === 2 ? 0 : d.lamp === 1 ? Math.max(nt, .45) : nt);
 export const beamK = (d, nt) => (d.lamp === 2 ? 0 : d.lamp === 1 ? Math.max(nt, .1) : nt);
 
+/** pictures of the driver's buttons: the arrow of a real dashboard's turn signal (not the steering arrows of a phone) and the horn */
+const ARROW = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true"${k === 2 ? ' style="transform:scaleX(-1)"' : ""}><path d="M11 3.2 2.2 12 11 20.8V16h10.6V8H11z" fill="currentColor"/></svg>`;
+const HORN = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 8.2v5.2M2.4 10.8h7.2L16.4 6v9.6l-6.8-4.8z" fill="currentColor"/><path d="M5.6 11v3.2a3 3 0 0 0 3 3h.8a3 3 0 0 0 3-3V13M19.2 8.6a3.8 3.8 0 0 1 0 4.4M21.6 6.6a7 7 0 0 1 0 8.4"/></svg>`;
 /** the game's turn signal: keys and two buttons by the speedometer, a click while it blinks, off by itself once the turn is made */
 export function createBlink({ dash, spd, snd, label }) {
-  const mk = (k) => { const b = document.createElement("button"); b.className = "tk-tl"; b.dataset.tl = k; b.type = "button"; b.textContent = k === 1 ? "◀" : "▶"; b.setAttribute("aria-pressed", "false"); return b; };
+  const mk = (k) => { const b = document.createElement("button"); b.className = "tk-tl"; b.dataset.tl = k; b.type = "button"; b.innerHTML = ARROW(k) + `<kbd>${k === 1 ? "&lt;" : "&gt;"}</kbd>`; b.setAttribute("aria-pressed", "false"); return b; };
   const bl = mk(1), br = mk(2); dash.insertBefore(bl, spd); spd.after(br);
   const B = { side: 0, on: false, t: 0, h0: 0, turned: 0, car: null,
     set(k) { B.side = B.side === k ? 0 : k; B.t = 0; B.on = !!B.side; B.turned = 0; if (B.car) B.h0 = B.car.h; if (B.side) snd.tick && snd.tick(true); B.draw(); },
@@ -46,20 +49,26 @@ export function createBlink({ dash, spd, snd, label }) {
 
 /** words of the driver's other buttons, in the three languages of the games */
 export const AID = {
-  more: ["Boshqa tugmalar", "Другие кнопки", "More buttons"], haz: ["Avariya chirog'i", "Аварийка", "Hazard lights"], horn: ["Signal", "Сигнал", "Horn"],
+  more: ["Boshqa tugmalar", "Другие кнопки", "More buttons"], haz: ["Avariya chirog'i", "Аварийка", "Hazard lights"], horn: ["Signal (bosib turing)", "Сигнал (удерживайте)", "Horn (hold)"],
+  how: ["Burilishdan oldin povorotnik: spidometr yonidagi yashil strelkalar. Yonida signal tugmasi.", "Перед поворотом включайте поворотник: зелёные стрелки у спидометра. Рядом кнопка сигнала.", "Signal before you turn: the green arrows by the speedometer. The horn button is next to them."],
+  howK: ["Burilishdan oldin povorotnik: chapga < (vergul), o'ngga > (nuqta) tugmasi. Signal: H.", "Перед поворотом включайте поворотник: влево < (клавиша Б), вправо > (клавиша Ю). Сигнал: H.", "Signal before you turn: < (comma) left, > (full stop) right. Horn: H."],
   lamp: [["Faralar: avto", "Фары: авто", "Lights: auto"], ["Faralar: yoqiq", "Фары: включены", "Lights: on"], ["Faralar: o'chiq", "Фары: выключены", "Lights: off"]],
   cruise: ["Kruiz-kontrol", "Круиз-контроль", "Cruise control"], cruiseS: ["Kruiz", "Круиз", "Cruise"], cruiseOff: ["Kruiz o'chdi", "Круиз выключен", "Cruise off"], cruiseLow: ["Kruiz 20 km/soatdan tez yurganda yoqiladi", "Круиз включается на скорости от 20 км/ч", "Cruise works from 20 km/h"],
   road: ["Yo'lga qaytish", "Вернуться на дорогу", "Back to the road"], roadStop: ["Avval to'xtang", "Сначала остановитесь", "Stop first"], kmh: ["km/soat", "км/ч", "km/h"],
 };
 
 /** the driver's other controls: hazard lights, headlights (auto, on, off), horn, cruise control and back to the road.
- *  A «⋯» button by the speedometer opens them (on a phone the only way); keys: / hazard, F lights, H horn (held), I cruise, T back to the road. */
+ *  The horn has its own button beside the turn signals (held = it sounds); a «⋯» button opens the rest (on a phone the only way); keys: / hazard, F lights, H horn (held), I cruise, T back to the road. */
 export function createAids({ dash, lim, snd, t_, blink, toRoad, toast = () => {}, focus = () => {} }) {
   const el = (tag, cls, html = "") => { const e = document.createElement(tag); e.className = cls; e.innerHTML = html; return e; };
-  const cr = el("div", "tk-cr"), more = el("button", "tk-more", "⋯"), pan = el("div", "tk-aids"); cr.hidden = true; pan.hidden = true; more.type = "button"; more.setAttribute("aria-expanded", "false");
-  pan.innerHTML = ["haz", "lamp", "horn", "cruise", "road"].map((a) => `<button type="button" data-a="${a}"><i></i><span></span><kbd>${{ haz: "/", lamp: "F", horn: "H", cruise: "I", road: "T" }[a]}</kbd></button>`).join("");
-  lim.after(cr); lim.before(more); dash.append(pan); // «⋯» beside the turn signals, before the limit sign
-  const A = { lamp: 0, cruise: 0, hornT: 0, hornOn: false, car: null,
+  const cr = el("div", "tk-cr"), more = el("button", "tk-more", "⋯"), hn = el("button", "tk-tl tk-hn", HORN + "<kbd>H</kbd>"), pan = el("div", "tk-aids"); hn.type = "button"; cr.hidden = true; pan.hidden = true; more.type = "button"; more.setAttribute("aria-expanded", "false");
+  pan.innerHTML = ["haz", "lamp", "cruise", "road"].map((a) => `<button type="button" data-a="${a}"><i></i><span></span><kbd>${{ haz: "/", lamp: "F", cruise: "I", road: "T" }[a]}</kbd></button>`).join("");
+  lim.after(cr); lim.before(hn, more); dash.append(pan); // the horn and «⋯» beside the turn signals, before the limit sign
+  const A = { lamp: 0, cruise: 0, hornT: 0, hornOn: false, held: false, car: null,
+    /** a line for the card before the first drive: where the turn signals and the horn are */
+    how: (touch) => t_(touch ? AID.how : AID.howK),
+    /** the three buttons glow for a few seconds, so that a new player sees them */
+    show(on = true) { for (const b of dash.querySelectorAll(".tk-tl")) b.classList.toggle("new", on); },
     hazard() { blink.set(3); A.draw(); },
     lights() { A.lamp = (A.lamp + 1) % 3; A.draw(); toast(t_(AID.lamp[A.lamp])); },
     honk(s = .45) { A.hornT = Math.max(A.hornT, s); },
@@ -69,16 +78,18 @@ export function createAids({ dash, lim, snd, t_, blink, toRoad, toast = () => {}
     /** the pedals as cruise control holds the speed; gas pressed: he drives faster for a while, as in a real car */
     apply(inp, kmh) { if (!A.cruise || !inp) return; if (inp.brake > 0 || inp.hand > 0 || kmh < 12) { A.cruise = 0; A.draw(); return; } if (!inp.gas) inp.gas = Math.max(0, Math.min(1, (A.cruise - kmh) * .14 + .18 * (kmh < A.cruise + 1))); },
     /** every frame: lamps and horn for the car model and the sound; held: H or the button */
-    tick(dt, car, held) { A.car = car; car.lamp = A.lamp; A.hornT = Math.max(0, A.hornT - dt); const on = !!held || A.hornT > 0; if (on !== A.hornOn) { A.hornOn = on; if (snd.horn) snd.horn(on); } },
-    off() { A.cruise = 0; A.hornT = 0; if (A.hornOn && snd.horn) snd.horn(false); A.hornOn = false; A.draw(); },
+    tick(dt, car, held) { A.car = car; car.lamp = A.lamp; A.hornT = Math.max(0, A.hornT - dt); const on = !!held || A.held || A.hornT > 0; if (on !== A.hornOn) { A.hornOn = on; hn.classList.toggle("on", on); if (snd.horn) snd.horn(on); } },
+    off() { A.cruise = 0; A.hornT = 0; A.held = false; if (A.hornOn && snd.horn) snd.horn(false); A.hornOn = false; hn.classList.remove("on"); A.draw(); },
     draw() { cr.hidden = !A.cruise; cr.textContent = A.cruise ? `${t_(AID.cruiseS)} ${A.cruise}` : ""; const b = (a) => pan.querySelector(`[data-a="${a}"]`);
       b("haz").setAttribute("aria-pressed", String(blink.side === 3)); b("lamp").dataset.m = A.lamp; b("lamp").querySelector("span").textContent = t_(AID.lamp[A.lamp]); b("cruise").setAttribute("aria-pressed", String(!!A.cruise)); },
-    labels() { more.title = t_(AID.more); more.setAttribute("aria-label", t_(AID.more)); for (const a of ["haz", "horn", "cruise", "road"]) pan.querySelector(`[data-a="${a}"] span`).textContent = t_(AID[a]); A.draw(); },
+    labels() { more.title = t_(AID.more); more.setAttribute("aria-label", t_(AID.more)); hn.title = t_(AID.horn); hn.setAttribute("aria-label", t_(AID.horn)); for (const a of ["haz", "cruise", "road"]) pan.querySelector(`[data-a="${a}"] span`).textContent = t_(AID[a]); A.draw(); },
     open(v = pan.hidden) { pan.hidden = !v; more.setAttribute("aria-expanded", String(v)); } };
   blink.onDraw = () => { const b = pan.querySelector('[data-a="haz"]'); if (b) b.setAttribute("aria-pressed", String(blink.side === 3)); };
   more.addEventListener("click", (e) => { e.preventDefault(); A.open(); });
+  hn.addEventListener("pointerdown", (e) => { e.preventDefault(); A.held = true; A.honk(.25); try { hn.setPointerCapture(e.pointerId); } catch (q) {} }); // a short tap sounds too
+  for (const n of ["pointerup", "pointercancel", "lostpointercapture"]) hn.addEventListener(n, () => { A.held = false; }); hn.addEventListener("click", (e) => { e.preventDefault(); if (!e.detail) A.honk(); focus(); }); // e.detail 0: Enter or Space on the button
   pan.addEventListener("click", (e) => { const b = e.target.closest("[data-a]"); if (!b) return; e.preventDefault(); const a = b.dataset.a, kmh = A.car ? Math.abs(A.car.u) * 3.6 : 0;
-    if (a === "haz") A.hazard(); if (a === "lamp") A.lights(); if (a === "cruise") A.cruiseSet(kmh); if (a === "road") A.road(kmh); if (a === "horn") A.honk(); if (a !== "horn") { A.open(false); focus(); } });
+    if (a === "haz") A.hazard(); if (a === "lamp") A.lights(); if (a === "cruise") A.cruiseSet(kmh); if (a === "road") A.road(kmh); A.open(false); focus(); });
   return A;
 }
 
