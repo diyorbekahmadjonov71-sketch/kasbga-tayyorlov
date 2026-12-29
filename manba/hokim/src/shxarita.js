@@ -26,6 +26,12 @@ export function openMap(b64) {
   const yol = rd("yolak"), lp = new Uint32Array(NT); for (let t = 0; t < NT; t++) { lp[t] = yol.pos(); for (let k = yol(); k > 0; k--) { yol(); yol(); skip(yol, yol() * 2); } }
   M.lanes = (t) => { yol.seek(lp[t]); const l = []; for (let k = yol(); k > 0; k--) { const type = yol(), w = yol() / 5, m = yol(), p = new Float32Array(m * 2); let x = 0, z = 0; for (let i = 0; i < m; i++) { x += yol(); z += yol(); p[i * 2] = x / 10; p[i * 2 + 1] = z / 10; } l.push({ type, w, p }); } return l; };
 
+  // ---- what the famous places add before anything is built (src/obida): walls that are no buildings of the map, surfaces of the ground, places kept free of trees and street furniture, trees, holes in the ground. Polygons are [x, z, ...] in world metres
+  const X = (M.X = { walls: [], areas: [], keep: [], trees: [], cuts: [] }), hit = (l, x, z, m = 0) => { for (const q of l) { const b = q.b; if (x < b[0] - m || x > b[1] + m || z < b[2] - m || z > b[3] + m) continue; const r = q.p; let c = false; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) if (r[i + 1] > z !== r[j + 1] > z && x < ((r[j] - r[i]) * (z - r[i + 1])) / (r[j + 1] - r[i + 1]) + r[i]) c = !c; if (c) return q; } return null; };
+  M.extra = (k, p, kind = 0) => { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (let i = 0; i < p.length; i += 2) { a = Math.min(a, p[i]); b = Math.max(b, p[i]); c = Math.min(c, p[i + 1]); d = Math.max(d, p[i + 1]); } X[k].push({ p, kind, b: [a, b, c, d] }); };
+  M.free = (x, z) => !!hit(X.keep, x, z);
+  { const own = M.areas; M.areas = (t) => { const l = own(t), ox = M.tileX(t), oz = M.tileZ(t); for (const q of X.areas) if (q.b[1] > ox && q.b[0] < ox + T && q.b[3] > oz && q.b[2] < oz + T) l.push({ kind: q.kind, p: [Float32Array.from(q.p, (v, i) => v - (i % 2 ? oz : ox))] }); return l; }; }
+
   // ---- buildings: flat arrays, footprints in world metres
   const cnt = rd("bino"), bt = rd("binot"), bp = rd("binop"), tb = (M.tileB = new Uint32Array(NT + 1)); let nb = 0; for (let t = 0; t < NT; t++) { tb[t] = nb; nb += cnt(); } tb[NT] = nb;
   const B = (M.B = { n: nb, kind: new Uint8Array(nb), shop: new Uint8Array(nb), roof: new Uint8Array(nb), h: new Float32Array(nb), rh: new Float32Array(nb), m: new Float32Array(nb), s: new Uint32Array(nb + 1), hole: new Map(), off: new Uint8Array(nb) }), P = [];
@@ -100,14 +106,18 @@ export function openMap(b64) {
   // ---- buildings for collisions and for keeping things out of walls
   const BG = 20, bgx = Math.ceil((M.R1[2] - M.R1[0]) / BG) + 1, bcell = new Map(), pt = B.p;
   for (let i = 0; i < nb; i++) { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let k = B.s[i]; k < B.s[i + 1]; k++) { const x = pt[k * 2], z = pt[k * 2 + 1]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z; } for (let z = Math.floor((z0 - M.R1[1]) / BG); z <= Math.floor((z1 - M.R1[1]) / BG); z++) for (let x = Math.floor((x0 - M.R1[0]) / BG); x <= Math.floor((x1 - M.R1[0]) / BG); x++) { const q = x + z * bgx; if (!bcell.has(q)) bcell.set(q, []); bcell.get(q).push(i); } }
+  /** building numbers change with every update of the map, so a building is named by the middle of its outline and its area: a list with the nearest one within 4 m and 20 % (and its doubles), empty if there is none */
+  let mid = null; M.build = (x, z, a) => { if (!mid) { mid = new Map(); for (let i = 0; i < nb; i++) { let q = 0, u = 0, v = 0; for (let k = B.s[i], j = B.s[i + 1] - 1; k < B.s[i + 1]; j = k++) { const c = pt[j * 2] * pt[k * 2 + 1] - pt[k * 2] * pt[j * 2 + 1]; q += c; u += (pt[j * 2] + pt[k * 2]) * c; v += (pt[j * 2 + 1] + pt[k * 2 + 1]) * c; } if (!q) continue; u /= 3 * q; v /= 3 * q; const g = Math.floor(u / 8) + ":" + Math.floor(v / 8), l = mid.get(g), e = [i, u, v, Math.abs(q / 2)]; l ? l.push(e) : mid.set(g, [e]); } }
+    const r = [], gx = Math.floor(x / 8), gz = Math.floor(z / 8); for (let u = -1; u < 2; u++) for (let v = -1; v < 2; v++) for (const e of mid.get(gx + u + ":" + (gz + v)) || []) { const q = Math.hypot(e[1] - x, e[2] - z) / 4 + Math.abs(e[3] - a) / a / .2; if (q < 1) r.push([q, e[0]]); } r.sort((p, q) => p[0] - q[0]); return r.filter((e) => e[0] < r[0][0] + .03).map((e) => e[1]); };
   M.bcell = (x, z) => bcell.get(Math.floor((x - M.R1[0]) / BG) + Math.floor((z - M.R1[1]) / BG) * bgx); M.BG = BG;
   const inside = (i, x, z) => { let c = false; const a = B.s[i], b = B.s[i + 1]; for (let k = a, j = b - 1; k < b; j = k++) { const zi = pt[k * 2 + 1], zj = pt[j * 2 + 1]; if (zi > z !== zj > z && x < ((pt[j * 2] - pt[k * 2]) * (z - zi)) / (zj - zi) + pt[k * 2]) c = !c; } return c; };
   /** the building that stands at x, z (or -1) */
-  M.inB = (x, z) => { const l = M.bcell(x, z); if (l) for (const i of l) if (!B.off[i] && inside(i, x, z)) return i; return -1; };
+  M.inB = (x, z) => { const l = M.bcell(x, z); if (l) for (const i of l) if (!B.off[i] && inside(i, x, z)) return i; return X.walls.length && hit(X.walls, x, z) ? nb : -1; };
   /** distance from x, z to the nearest wall within r; 0 inside a building */
   M.wallD = (x, z, r = 6, out = null) => {
     let d = r; const x0 = Math.floor((x - r - M.R1[0]) / BG), x1 = Math.floor((x + r - M.R1[0]) / BG), z0 = Math.floor((z - r - M.R1[1]) / BG), z1 = Math.floor((z + r - M.R1[1]) / BG);
     for (let v = z0; v <= z1; v++) for (let u = x0; u <= x1; u++) { const l = bcell.get(u + v * bgx); if (l) for (const i of l) { if (B.off[i]) continue; if (!out && inside(i, x, z)) return 0; for (let k = B.s[i], j = B.s[i + 1] - 1; k < B.s[i + 1]; j = k++) { const ax = pt[j * 2], az = pt[j * 2 + 1], vx = pt[k * 2] - ax, vz = pt[k * 2 + 1] - az, L = vx * vx + vz * vz || 1; let t = ((x - ax) * vx + (z - az) * vz) / L; t = t < 0 ? 0 : t > 1 ? 1 : t; const qx = ax + vx * t, qz = az + vz * t, q = Math.hypot(qx - x, qz - z); if (q < d) { d = q; if (out) { out.x = qx; out.z = qz; out.i = i; } } } } }
+    for (const w of X.walls) { const b = w.b, r = w.p; if (x < b[0] - d || x > b[1] + d || z < b[2] - d || z > b[3] + d) continue; if (!out && hit([w], x, z)) return 0; for (let k = 0, j = r.length - 2; k < r.length; j = k, k += 2) { const ax = r[j], az = r[j + 1], vx = r[k] - ax, vz = r[k + 1] - az, L = vx * vx + vz * vz || 1; let t = ((x - ax) * vx + (z - az) * vz) / L; t = t < 0 ? 0 : t > 1 ? 1 : t; const qx = ax + vx * t, qz = az + vz * t, q = Math.hypot(qx - x, qz - z); if (q < d) { d = q; if (out) { out.x = qx; out.z = qz; out.i = nb; } } } }
     return d;
   };
   return M;

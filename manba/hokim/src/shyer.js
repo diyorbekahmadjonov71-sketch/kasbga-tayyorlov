@@ -16,11 +16,18 @@ export class Mesh3 {
     g.setIndex(new THREE.BufferAttribute(this.n3 > 65535 ? new Uint32Array(this.i) : new Uint16Array(this.i), 1)); return g;
   }
 }
-/** fills polygon rings (local metres) at height y */
-export function fill(m, rings, y, k, ox, oz) {
+/** the parts of triangle t = [x, z, ...] that lie outside the convex outlines c (each { p, b }); null when it is not touched */
+function cutTri(t, cuts) {
+  let L = [t], any = false; for (const { p, b } of cuts) { const N = []; let ar = 0; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) ar += p[j] * p[i + 1] - p[i] * p[j + 1]; const sg = ar > 0 ? 1 : -1;
+    for (const q of L) { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < q.length; i += 2) { x0 = Math.min(x0, q[i]); x1 = Math.max(x1, q[i]); z0 = Math.min(z0, q[i + 1]); z1 = Math.max(z1, q[i + 1]); } if (x1 < b[0] || x0 > b[1] || z1 < b[2] || z0 > b[3]) { N.push(q); continue; }
+      let r = q; const out = []; for (let i = 0; i < p.length && r.length > 4; i += 2) { const j = (i + 2) % p.length, ax = p[i], az = p[i + 1], ex = p[j] - ax, ez = p[j + 1] - az, sd = (x, z) => (ex * (z - az) - ez * (x - ax)) * sg, I = [], O = []; for (let k = 0; k < r.length; k += 2) { const m = (k + 2) % r.length, u = sd(r[k], r[k + 1]), v = sd(r[m], r[m + 1]); if (u >= 0) I.push(r[k], r[k + 1]); if (u <= 0) O.push(r[k], r[k + 1]); if ((u > 0 && v < 0) || (u < 0 && v > 0)) { const f = u / (u - v), X = r[k] + (r[m] - r[k]) * f, Z = r[k + 1] + (r[m + 1] - r[k + 1]) * f; I.push(X, Z); O.push(X, Z); } } if (O.length > 5) out.push(O); r = I; }
+      if (r.length > 5) { any = true; N.push(...out); } else N.push(q); } L = N; } return any ? L : null;
+}
+/** fills polygon rings (local metres) at height y; cuts: convex outlines left open */
+export function fill(m, rings, y, k, ox, oz, cuts = null) {
   let n = 0; const f = [], holes = []; rings.forEach((r, i) => { if (i) holes.push(n); for (let j = 0; j < r.length; j++) f.push(r[j]); n += r.length / 2; });
   const tr = Earcut.triangulate(f, holes.length ? holes : null, 2), b = m.n3; for (let j = 0; j < n; j++) m.v(ox + f[j * 2], y, oz + f[j * 2 + 1], 0, 1, 0, k);
-  for (let j = 0; j < tr.length; j += 3) { const a = tr[j], c = tr[j + 1], d = tr[j + 2], cr = (f[c * 2] - f[a * 2]) * (f[d * 2 + 1] - f[a * 2 + 1]) - (f[c * 2 + 1] - f[a * 2 + 1]) * (f[d * 2] - f[a * 2]); if (cr > 0) m.tri(b + a, b + d, b + c); else m.tri(b + a, b + c, b + d); }
+  for (let j = 0; j < tr.length; j += 3) { const a = tr[j], c = tr[j + 1], d = tr[j + 2], cr = (f[c * 2] - f[a * 2]) * (f[d * 2 + 1] - f[a * 2 + 1]) - (f[c * 2 + 1] - f[a * 2 + 1]) * (f[d * 2] - f[a * 2]); if (cuts) { const L = cutTri([a, c, d].flatMap((q) => [f[q * 2], f[q * 2 + 1]]), cuts); if (L) { for (const q of L) { const o = m.n3, n2 = q.length / 2; let s = 0; for (let i = 0, g = n2 - 1; i < n2; g = i++) s += q[g * 2] * q[i * 2 + 1] - q[i * 2] * q[g * 2 + 1]; for (let i = 0; i < n2; i++) m.v(ox + q[i * 2], y, oz + q[i * 2 + 1], 0, 1, 0, k); for (let i = 1; i + 1 < n2; i++) s > 0 ? m.tri(o, o + i + 1, o + i) : m.tri(o, o + i, o + i + 1); } continue; } } if (cr > 0) m.tri(b + a, b + d, b + c); else m.tri(b + a, b + c, b + d); }
 }
 
 // ---- the shader shared by the ground, the roads and the structures
@@ -162,7 +169,8 @@ export function layRoads(M) {
 export function buildGround(M, t, G, roads, painted) {
   const m = new Mesh3(), ox = M.tileX(t), oz = M.tileZ(t), T = M.T;
   if (G.road) { if (G.r.length) for (const p of G.r) fill(m, p, 0, [2], ox, oz); else { const a = m.v(ox, 0, oz, 0, 1, 0, [2]), b = m.v(ox + T, 0, oz, 0, 1, 0, [2]), c = m.v(ox + T, 0, oz + T, 0, 1, 0, [2]), d = m.v(ox, 0, oz + T, 0, 1, 0, [2]); m.quad(a, d, c, b); } }
-  for (const g of G.g) fill(m, g.p, YK, [0, g.kind], ox, oz);
+  const cuts = M.X.cuts.filter((q) => q.b[1] > ox && q.b[0] < ox + T && q.b[3] > oz && q.b[2] < oz + T).map((q) => ({ p: Array.from(q.p, (v, i) => v - (i % 2 ? oz : ox)), b: [q.b[0] - ox, q.b[1] - ox, q.b[2] - oz, q.b[3] - oz] }));
+  for (const g of G.g) fill(m, g.p, YK, [0, g.kind], ox, oz, cuts.length ? cuts : null);
   const inW = (x, z) => { for (const w of G.w) { const r = w[0]; let c = false; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) if (r[i + 1] > z !== r[j + 1] > z && x < ((r[j] - r[i]) * (z - r[i + 1])) / (r[j + 1] - r[i + 1]) + r[i]) c = !c; if (c) return true; } return false; };
   for (const g of G.g) for (const r of g.p) { let s = 0; for (let i = 0, n = r.length; i < n; i += 2) {
     const j = (i + 2) % n, x0 = r[i], z0 = r[i + 1], x1 = r[j], z1 = r[j + 1], l = Math.hypot(x1 - x0, z1 - z0); if (l < .05) continue;

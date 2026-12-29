@@ -2,6 +2,7 @@
 // Joyi va o'lchami OpenStreetMap'dan. Yozuv va belgilar qo'yilmagan.
 import * as THREE from "three";
 import { YK } from "./shxarita.js";
+import { WX } from "./shobhavo.js";
 import OUT from "./shtashqi.json"; // outlines whose own parts are drawn anyway
 
 const col = (c) => new THREE.Color(c), W = col("#ece8de"), W2 = col("#d9d3c4"), TQ = col("#2ba3b4"), TQ2 = col("#1d7f96"), GLASS = col("#22333d"), GOLD = col("#c79a3c"), GR = col("#8d8a84");
@@ -37,38 +38,25 @@ export function drawnFacades(size) {
     x.fillStyle = "#f3f0e8"; x.fillRect(0, 0, size, u * .34); y.fillStyle = "#000"; y.fillRect(0, 0, size, u * .34); x.fillStyle = "#2f86a0"; x.fillRect(0, u * .11, size, u * .12); x.fillStyle = "#e9e4d3"; for (let i = 0; i < 32; i++) { x.save(); x.translate((i + .5) * u / 8, u * .17); x.rotate(Math.PI / 4); x.fillRect(-u * .03, -u * .03, u * .06, u * .06); x.restore(); } x.fillStyle = "rgba(0,0,0,.28)"; x.fillRect(0, u * .34, size, u * .03); x.fillStyle = "#cfcabd"; x.fillRect(0, size - u * .12, size, u * .12); y.fillRect(0, size - u * .12, size, u * .12); grain(x, .035); out.push([c, m]); }
   return out;
 }
-/** before anything is built: which buildings look different, which are only outlines */
+/** the famous places built in detail: a file of its own, shahar-obida.js (src/obida) */
+const OBIDA = () => (typeof window === "undefined" ? null : window.ShObida);
+/** before anything is built: which buildings look different, which are only outlines. A building is named by the middle of its outline and its area (M.build) */
 export function prepareJoy(M) {
-  const B = M.B; B.hid = new Uint8Array(B.n); for (const i of OUT) B.hid[i] = 1; const set = (i, o) => { for (const k in o) B[k][i] = o[k]; }, hide = (...l) => l.forEach((i) => { B.hid[i] = 1; });
-  for (const i of [17908, 17910]) set(i, { kind: 11, shop: 0 }); set(17908, { h: 62 }); set(17910, { h: 66 }); // the hotel
-  set(18327, { kind: 12, h: 21, shop: 0 }); set(18326, { kind: 12, h: 26, m: 0, rh: 15, roof: 3, shop: 0 }); // the palace of forums
-  set(17556, { kind: 12, h: 13.5, shop: 0 }); hide(17554, 17555, 17557, 17141); // the Timurid museum
-  hide(14257); set(14268, { h: 9, m: 0, kind: 5, shop: 1 }); // Chorsu
-  hide(14683, 15112, 15113, 15114, 15115, 15116, 15117, 15119); set(15111, { kind: 12, h: 12.5, shop: 0 }); // the circus
-  hide(18321); // the clock tower
+  const B = M.B; B.hid = new Uint8Array(B.n); const set = (c, o) => { for (const i of M.build(...c)) for (const k in o) B[k][i] = o[k]; }, hide = (...l) => l.forEach((i) => { B.hid[i] = 1; }), gone = (...l) => l.forEach((c) => hide(...M.build(...c)));
+  gone(...OUT); set([1723, 1661.5, 9868], { kind: 12, h: 21, shop: 0 }); set([1715.8, 1656.2, 3129], { kind: 12, h: 26, m: 0, rh: 15, roof: 3, shop: 0 }); // the palace of forums
+  gone([-1592.3, -27.1, 7389], [-1594.8, 9.7, 3186], [-1594.7, 9.7, 2531], [-1594.7, 9.5, 1352], [-1594.6, 9.6, 894], [-1594.5, 9.7, 1933], [-1594.4, 9.5, 525], [-1594.4, 9.4, 250]); set([-1594.9, 10.2, 3817], { kind: 12, h: 12.5, shop: 0 }); // the circus
+  if (OBIDA()) OBIDA().prepare(M, hide);
 }
 export const SQUARE = { x: 1487, z: 1479 };
 export function createJoy(S, hi) {
   const { scene, M, env } = S, list = [], mat = hi ? new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .62, envMapIntensity: .6 }) : new THREE.MeshLambertMaterial({ vertexColors: true });
   mat.onBeforeCompile = (s) => { s.uniforms.uNt = env.night; s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uNt;").replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\n totalEmissiveRadiance+=vColor*uNt*.20;"); };
   const put = (g, r = 700) => { const m = new THREE.Mesh(g.geo(), mat); m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; m.userData.r = r; scene.add(m); list.push(m); return m; }, y = YK;
-  { // the museum: ribbed turquoise dome, crown of battlements, white columns all round
-    const g = new G3(), x = 1422.4, z = 1201.3, H = 13.6; g.lathe(x, z, [[17.4, H], [17.4, H + 3.4], [17.9, H + 3.4], [17.9, H + 4.1]], 48, (t, j) => (j === 1 || j === 0 ? W : TQ2)); g.lathe(x, z, [[17, H + 4.1], [18, H + 6], [18.2, H + 8], [17.2, H + 11], [14.4, H + 14.2], [10, H + 16.8], [5, H + 18.4], [1.2, H + 19]], 160, (t, j) => (Math.floor(t * 80) % 2 ? TQ : TQ2), { ribs: 80, amp: .035 }); g.lathe(x, z, [[1.2, H + 19], [1.5, H + 19.6], [.5, H + 20.4], [.9, H + 21.2], [.3, H + 22], [.05, H + 25]], 12, GOLD);
-    for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2; g.box(x + Math.cos(a) * 36.6, y + H, z + Math.sin(a) * 36.6, .5, i % 2 ? 1.1 : 2.0, 1.6, -a, i % 2 ? W : TQ, W2); } g.lathe(x, z, [[37.4, y + 11.6], [40, y + 11.6], [40, y + 13.1], [40.4, y + 13.1], [40.4, y + 13.9], [36, y + 14.1]], 72, (t, j) => (j === 2 ? TQ2 : W)); for (let i = 0; i < 48; i++) { const a = (i + .5) / 48 * Math.PI * 2; g.lathe(x + Math.cos(a) * 39.2, z + Math.sin(a) * 39.2, [[.8, y - .1], [.8, y + .5], [.46, y + .7], [.42, y + 10.8], [.75, y + 11.6]], 8, W); } put(g); }
-  { // Chorsu: a wide tiled dome on a ring of white arches
-    const g = new G3(), x = -2248, z = -253, R = 44, N = 24, P = []; for (let k = 0; k <= 13; k++) { const t = k / 13 * 1.42; P.push([Math.cos(t) * R * .985, 6.4 + Math.sin(t) * 16.5]); } const A = col("#6fb7ba"), A2 = col("#4a93ad"), A3 = col("#d5e4da"), A4 = col("#2f6f93"); g.lathe(x, z, [[R - 3.2, y - .1], [R - 3.2, 6.6]], 72, GLASS); g.lathe(x, z, P, 192, (t, j) => { const q = t * N, f = q - Math.floor(q), d = Math.abs(f - .5) * 2; if (d > .86) return A3; if (j === 3 || j === 8) return A4; if (d < .16) return A2; return (Math.floor(f * 8) + j) % 2 ? A : A2; }); g.lathe(x, z, [[6.8, 22.6], [6.8, 24.2], [7.4, 24.2], [5, 25.6], [.2, 26.4]], 32, W);
-    for (let i = 0; i < N; i++) { const a0 = i / N * Math.PI * 2, a1 = (i + 1) / N * Math.PI * 2; let q = null; for (let k = 0; k <= 10; k++) { const t = k / 10, a = a0 + (a1 - a0) * t, h = 8.4 * Math.pow(Math.max(0, 4 * t * (1 - t)), .55), r = R + 2.6 - h * .42, p = [x + Math.cos(a) * r, y + h, z + Math.sin(a) * r]; if (q) g.beam(q, p, .62, .62, W, 5); q = p; } } put(g); }
   { // the circus: a shallow dome with white ribs
     const g = new G3(), x = -1594.8, z = 9.8, H = 12.6, P = []; for (let k = 0; k <= 9; k++) { const t = k / 9 * 1.5; P.push([Math.cos(t) * 35.4, H + Math.sin(t) * 14]); } g.lathe(x, z, P, 128, (t) => (Math.floor(t * 64) % 4 === 0 ? W : TQ)); g.lathe(x, z, [[5, H + 13.6], [5, H + 16], [5.6, H + 16], [3, H + 17.6], [.1, H + 18.4]], 24, W); put(g); }
-  { // the clock tower
-    const g = new G3(), x = 1486, z = 1653, ry = .17, C = col("#e2c99d"), C2 = col("#f1e2c4"), D = col("#7b5a3c"), B = (w, y0, h, c, c2 = c) => g.box(x, y0, z, w, h, w, ry, c, c2), at = (a, b) => [x + a * Math.cos(ry) + b * Math.sin(ry), z - a * Math.sin(ry) + b * Math.cos(ry)]; B(7.2, y - .1, 1.2, GR); B(5.4, y, 19.5, C); for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { const [u, v] = at(a * 2.55, b * 2.55); g.box(u, y, v, .9, 20, .9, ry, C2); } B(6.5, y + 19.6, .8, C2); B(5.7, y + 20.4, 5.6, C); B(6.7, y + 26, .7, C2); for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { const [u, v] = at(a * 1.5, b * 1.5); g.box(u, y + 26.7, v, .5, 3, .5, ry, C2); } B(4.2, y + 29.7, .5, C2); g.pyr(x, y + 30.2, z, 4.2, 2.6, ry, D); g.lathe(x, z, [[.12, y + 32.4], [.05, y + 35]], 6, GOLD);
-    for (let i = 0; i < 4; i++) { const a = ry + i * Math.PI / 2, nx = Math.sin(a), nz = Math.cos(a), px = x + nx * 2.9, pz = z + nz * 2.9, rx = nz, rz = -nx, Y = y + 23.2, o = g.v(px, Y, pz, nx, 0, nz, W); for (let k = 0; k <= 24; k++) { const t = k / 24 * Math.PI * 2; g.v(px + rx * Math.cos(t) * 2.05, Y + Math.sin(t) * 2.05, pz + rz * Math.cos(t) * 2.05, nx, 0, nz, W); if (k) g.i.push(o, o + k, o + k + 1); } const hand = (t, L, w) => { const c = Math.cos(t), s = Math.sin(t), e = .03, P = (u, v) => g.v(px + nx * e + rx * (c * u - s * v), Y + s * u + c * v, pz + nz * e + rz * (c * u - s * v), nx, 0, nz, GLASS); g.quad(P(-.2, -w), P(L, -w * .4), P(L, w * .4), P(-.2, w)); }; hand(2.5, 1.15, .13); hand(.9, 1.7, .09); for (let k = 0; k < 12; k++) { const t = k / 6 * Math.PI, c = Math.cos(t), s = Math.sin(t), P = (u, v) => g.v(px + nx * .02 + rx * (c * u - s * v), Y + s * u + c * v, pz + nz * .02 + rz * (c * u - s * v), nx, 0, nz, GLASS); g.quad(P(1.62, -.06), P(1.9, -.06), P(1.9, .06), P(1.62, .06)); } const [bx, bz] = [x + nx * 2.72, z + nz * 2.72]; g.box(bx, y + 2, bz, 2.1, 13.5, .06, a, D); g.box(bx, y + 6, bz, 1.5, 7.5, .1, a, GLASS); } put(g, 900); }
-  { // the square: a granite pedestal in the middle of the round path
-    const g = new G3(), { x, z } = SQUARE, a = 1.2, D = col("#5b3a33"), D2 = col("#8a8781"); g.lathe(x, z, [[11, y - .05], [11, y + .16], [10.6, y + .16]], 48, D2); g.disc(x, y + .16, z, 10.6, 48, col("#a5a099")); g.box(x, y + .16, z, 6.4, .3, 9.2, a, D2); g.box(x, y + .46, z, 5.4, .3, 8.2, a, D2); g.box(x, y + .76, z, 4.0, .35, 6.6, a, D); g.box(x, y + 1.1, z, 3.2, 3.1, 5.8, a, D); g.box(x, y + 4.2, z, 3.7, .35, 6.3, a, D); put(g, 420); S.pedestal = { x, y: y + 4.55, z, h: a }; }
-  // the television tower far in the north is seen from everywhere: it has no fog of its own, only a paler colour
-  const tm = new THREE.MeshLambertMaterial({ vertexColors: true, fog: false }), tv = (() => { const g = new G3(), x = 1911, z = -2352, C = col("#c3c8cc"), Rd = col("#b8473a"), Wh = col("#e9e9e6"); g.lathe(x, z, [[6.5, 0], [4.6, 90], [4.2, 225]], 10, C); for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2 + .4; g.beam([x + Math.cos(a) * 46, 0, z + Math.sin(a) * 46], [x + Math.cos(a) * 4.5, 93, z + Math.sin(a) * 4.5], 3.6, 2.2, C, 6); } g.lathe(x, z, [[4.4, 94], [10.5, 98], [11.5, 102], [11.5, 109], [9, 114], [4.4, 118]], 20, (t, j) => (j === 2 || j === 3 ? GLASS : C)); g.lathe(x, z, [[4.2, 219], [7, 222], [7, 230], [3, 234]], 14, C); for (let i = 0; i < 8; i++) g.lathe(x, z, [[2.7 - i * .3, 232 + i * 18], [2.45 - i * .3, 250 + i * 18]], 8, i % 2 ? Wh : Rd); const m = new THREE.Mesh(g.geo(), tm); m.frustumCulled = true; m.matrixAutoUpdate = false; m.renderOrder = -1; scene.add(m); return m; })();
-  const hz = new THREE.Color(), one = new THREE.Color(1, 1, 1);
-  S.joyLook = (x, z) => { for (const m of list) { const c = m.geometry.boundingSphere.center, p = m.position; m.visible = (c.x + p.x - x) ** 2 + (c.z + p.z - z) ** 2 < Math.min(m.userData.r, S.q.view * 1.25) ** 2; } const d = Math.hypot(1911 - x, -2352 - z), f = 1 - Math.exp(-((d * .00034) ** 2)); hz.copy(env.haze); tm.color.copy(one).multiplyScalar(1 - f * .9); tm.emissive.copy(hz).multiplyScalar(f * .92); };
+  S.pedestal = { x: SQUARE.x, y: 4.62, z: SQUARE.z, h: 1.2 };
+  const ob = OBIDA() ? OBIDA().create({ THREE, S, WX, hi }) : null;
+  S.joyLook = (x, z, t = 0) => { if (ob) ob.look(x, z, t); for (const m of list) { const c = m.geometry.boundingSphere.center, p = m.position; m.visible = (c.x + p.x - x) ** 2 + (c.z + p.z - z) ** 2 < Math.min(m.userData.r, S.q.view * 1.25) ** 2; } };
   S.joy = list; return list;
 }
 /** the horseman on the pedestal; his model comes with the later files */
