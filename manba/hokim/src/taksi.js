@@ -142,7 +142,7 @@ export async function start(host, opts = {}){
   /** a place by road e, s metres along it, off metres to the right for those who go in direction d */
   const by = (e, s, off, d = 1) => { M.at(e, clamp(s, 0, e.len), o1); const dx = o1.dx * d, dz = o1.dz * d; return { x: o1.x - dz * off, z: o1.z + dx * off, h: Math.atan2(dx, dz), e, s, d }; };
   const gy = (x, z, ref = 0) => W.ground(x, z, ref).y;
-  const inMap = (p, m = 140) => p.x > M.R0[0] + m && p.z > M.R0[1] + m && p.x < M.R0[2] - m && p.z < M.R0[3] - m;
+  const inMap = (p, m = 140) => M.inMap(p.x, p.z, m);
 
   // ---------- places: where a person waits on the pavement and where the car stops next to the kerb ----------
   const roadOk = e => e && !e.inner && !e.prof && e.w >= 6 && e.len > 36 && e.cls < 2;
