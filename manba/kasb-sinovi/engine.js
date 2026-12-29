@@ -2,8 +2,14 @@
 const P = window.PROFS || [];
 const BY = {}; P.forEach(p => { BY[p.id] = p; const h = HOME[p.id] || ["office","desk"]; p.home = h[0]; p.desk = h[1]; });
 const spec = ti => ((SC[S.pid] || [])[ti]) || {};
-const TR = {diq:"Diqqat", his:"Hisob", mul:"Muloqot", hal:"Halollik", str:"Strategiya", bil:"Bilim"};
-const TK = Object.keys(TR);
+/* ---------- til: Bilga, shu sahifa va hamma o'yinlar uchun bitta tanlov (localStorage dagi bilga-lang) ---------- */
+const LANGS = [["uz","O'zbekcha"],["ru","Русский"],["en","English"]], LKEY = "bilga-lang", LASK = "mnj-til";
+let LI = 0; try { LI = Math.max(0, LANGS.findIndex(l => l[0] === localStorage.getItem(LKEY))); } catch(e){}
+const L = (uz, ru, en) => [uz, ru, en][LI];
+/** kasbning matni tanlangan tilda (til.js): n — nomi, job, salT, lad, learn, what */
+const TL = (p, k) => { const t = LI ? (window.TIL || {})[p.id] : null; return t && t[k] ? t[k][LI - 1] : k === "learn" ? ((window.MNJ || {})[p.id] || {}).learn : p[k]; };
+const TRS = {diq:["Diqqat","Внимание","Attention"], his:["Hisob","Расчёт","Numbers"], mul:["Muloqot","Общение","Communication"], hal:["Halollik","Честность","Integrity"], str:["Strategiya","Стратегия","Strategy"], bil:["Bilim","Знания","Knowledge"]};
+const TK = Object.keys(TRS), TR = new Proxy(TRS, {get:(o, k) => o[k] && o[k][LI]});
 const KEY = "kasb-sinovi-v1";
 const N = 5;
 const KIND = {doc:"Hujjat tekshirish", ch:"Qaror qabul qilish", al:"Mablag' taqsimlash", ca:"Hisob-kitob", rk:"Ustuvorlikni belgilash"};
@@ -37,7 +43,7 @@ const IC = {
 };
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k] || ""}</svg>`;
 const STAR = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="${on ? "#f0b429" : "none"}" stroke="${on ? "#f0b429" : "currentColor"}" stroke-width="1.6" stroke-linejoin="round" opacity="${on ? 1 : .35}"/></svg>`;
-const stars = (n, cls) => `<span class="stars ${cls || ""}" role="img" aria-label="${n} yulduz">${[0,1,2].map(i => STAR(i < n)).join("")}</span>`;
+const stars = (n, cls) => `<span class="stars ${cls || ""}" role="img" aria-label="${L(`${n} yulduz`, `звёзд: ${n}`, `stars: ${n}`)}">${[0,1,2].map(i => STAR(i < n)).join("")}</span>`;
 const fmt = n => Math.round(n).toLocaleString("ru-RU");
 const num = v => (Math.round(v * 100) / 100).toLocaleString("ru-RU");
 const sgn = x => (x > 0 ? "+" : "") + x;
@@ -107,27 +113,28 @@ const look = (p, cls) => MJ(p.id) ? `<img class="${cls || ""}" src="kasb/${p.id}
 function vHome(){
  const ms = matches();
  return `<section class="mnj" id="mnj" style="--c:${P[RI].c}"><div class="wrap mnj-in">
- <div class="mnj-l"><h1 class="mnj-h">Keyingi kasbingiz qaysi?</h1>
- <div class="mnj-top"><p>Kasb egalarini chapga yoki o'ngga suring, oldinga chiqqanini o'ynab ko'ring.</p>${ms.length ? `<button class="tbtn" data-a="ring" data-v="${P.indexOf(ms[0].p)}">Sizga eng mos: ${ms[0].p.n} · ${ms[0].v}%</button>` : ""}</div>
- <div class="mnj-sw"><div class="mnj-stage" id="ring" tabindex="0" role="listbox" aria-label="Kasblar aylanasi: chap va o'ng strelka bilan tanlang">
-  <div class="mnj-big" id="ringBig" aria-hidden="true" style="--n:${P[RI].n.length}">${P[RI].n}</div><div class="mnj-floor"></div><div class="mnj-glow"></div>
-  ${P.map((p, i) => `<button class="mnj-p" data-i="${i}" role="option" aria-label="${p.n}" tabindex="-1" style="--c:${p.c}">${look(p)}<span class="mnj-nm">${p.n}</span></button>`).join("")}
- </div><button class="mnj-ar l" data-a="ring" data-v="-1" aria-label="Oldingi kasb">‹</button><button class="mnj-ar r" data-a="ring" data-v="+1" aria-label="Keyingi kasb">›</button></div>
- <div class="mnj-ros" id="ringRos">${P.map((p, i) => `<button class="mnj-t${i === RI ? " on" : ""}" data-a="ring" data-v="${i}" aria-label="${p.n}"${i === RI ? ` aria-current="true"` : ""} style="--c:${p.c};--fy:${(MJ(p.id) || {}).fy || .2}">${look(p)}</button>`).join("")}</div></div>
+ <div class="mnj-l"><h1 class="mnj-h">${L("Keyingi kasbingiz qaysi?", "Ваша следующая профессия?", "What’s your next job?")}</h1>
+ <div class="mnj-top"><p>${L("Kasb egalarini chapga yoki o'ngga suring, oldinga chiqqanini o'ynab ko'ring.", "Листайте влево и вправо и попробуйте профессию того, кто впереди.", "Swipe left or right and try the job of whoever steps forward.")}</p>${ms.length ? `<button class="tbtn" data-a="ring" data-v="${P.indexOf(ms[0].p)}">${L("Sizga eng mos", "Вам подходит", "Your best match")}: ${TL(ms[0].p, "n")} · ${ms[0].v}%</button>` : ""}</div>
+ <div class="mnj-sw"><div class="mnj-stage" id="ring" tabindex="0" role="listbox" aria-label="${L("Kasblar aylanasi: chap va o'ng strelka bilan tanlang", "Круг профессий: выбирайте стрелками влево и вправо", "Ring of professions: choose with the left and right arrow keys")}">
+  <div class="mnj-big" id="ringBig" aria-hidden="true" style="--n:${TL(P[RI], "n").length}">${TL(P[RI], "n")}</div><div class="mnj-floor"></div><div class="mnj-glow"></div>
+  ${P.map((p, i) => `<button class="mnj-p" data-i="${i}" role="option" aria-label="${TL(p, "n")}" tabindex="-1" style="--c:${p.c}">${look(p)}<span class="mnj-nm">${TL(p, "n")}</span></button>`).join("")}
+ </div><button class="mnj-ar l" data-a="ring" data-v="-1" aria-label="${L("Oldingi kasb", "Предыдущая профессия", "Previous profession")}">‹</button><button class="mnj-ar r" data-a="ring" data-v="+1" aria-label="${L("Keyingi kasb", "Следующая профессия", "Next profession")}">›</button></div>
+ <div class="mnj-ros" id="ringRos">${P.map((p, i) => `<button class="mnj-t${i === RI ? " on" : ""}" data-a="ring" data-v="${i}" aria-label="${TL(p, "n")}"${i === RI ? ` aria-current="true"` : ""} style="--c:${p.c};--fy:${(MJ(p.id) || {}).fy || .2}">${look(p)}</button>`).join("")}</div></div>
  <article class="mnj-info" id="ringInfo" style="--c:${P[RI].c}">${ringInfo(P[RI])}</article>
  </div>
- <p class="wrap mnj-note">Demo versiya. Barcha holatlar, ismlar, raqamlar va maoshlar shartli; qonun-qoidalar o'yin uchun soddalashtirilgan.</p></section>`;
+ <p class="wrap mnj-note">${L("Demo versiya. Barcha holatlar, ismlar, raqamlar va maoshlar shartli; qonun-qoidalar o'yin uchun soddalashtirilgan.", "Демоверсия. Все ситуации, имена, цифры и зарплаты условные; законы и правила упрощены для игры.", "Demo version. All situations, names, figures and salaries are made up; laws and rules are simplified for the game.")}</p></section>`;
 }
 function ringInfo(p){
  const m = MJ(p.id) || {}, b = G.best[p.id];
  const f = m.fmt && !/^3D/.test(m.fmt) && typeof UCH3D !== "undefined" && UCH3D[p.id] ? "3D o'yin · 5 kunlik ish haftasi" : m.fmt;
- const pay = p.salT ? p.salT : `${(p.salL || "Oylik maosh")}: ${fmt(p.sal)} so'm`;
- return `${f || b || G.cert[p.id] ? `<div class="mnj-hd">${f ? `<p class="mnj-fmt">${f}</p>` : ""}${b ? stars(b.st) : ""}${G.cert[p.id] ? `<span class="cbadge" style="position:static">Sertifikat</span>` : ""}</div>` : ""}<h2>${p.n}</h2>
- <div class="mnj-act"><button class="mnj-go" data-a="pick" data-v="${p.id}"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.6v12.8L15 9z" fill="currentColor"/></svg>O'ynash</button></div>
- <p class="mnj-job">${p.job}</p>
- ${m.learn ? `<h3>O'yinda nimalarni o'rganasiz</h3><ul class="mnj-learn">${m.learn.map(l => `<li>${l}</li>`).join("")}</ul>` : ""}
- <h3>Rivojlanadigan ko'nikmalar</h3><div class="mnj-sk">${TK.map(k => `<span>${TR[k]}<i aria-label="${p.w[k]} / 3">${[1, 2, 3].map(n => `<u class="${n <= p.w[k] ? "on" : ""}"></u>`).join("")}</i></span>`).join("")}</div>
- <p class="mnj-meta"><span><b>${pay}</b></span><span>Lavozim: ${p.lad.join(" → ")}</span></p>`;
+ const ft = LI && f && (window.TILFMT || {})[f] ? window.TILFMT[f][LI - 1] : f, only = LI && ((window.TIL || {})[p.id] || {}).uz;
+ const pay = p.salT ? TL(p, "salT") : `${LI ? L("", "Зарплата в месяц", "Monthly salary") : p.salL || "Oylik maosh"}: ${fmt(p.sal)} ${L("so'm", "сумов", "so'm")}`;
+ return `${f || b || G.cert[p.id] ? `<div class="mnj-hd">${ft ? `<p class="mnj-fmt">${ft}</p>` : ""}${b ? stars(b.st) : ""}${G.cert[p.id] ? `<span class="cbadge" style="position:static">${L("Sertifikat", "Сертификат", "Certificate")}</span>` : ""}</div>` : ""}<h2>${TL(p, "n")}</h2>
+ <div class="mnj-act"><button class="mnj-go" data-a="pick" data-v="${p.id}"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.6v12.8L15 9z" fill="currentColor"/></svg>${L("O'ynash", "Играть", "Play")}</button></div>
+ ${only ? `<p class="mnj-only">${L("", "Эта игра пока только на узбекском языке.", "This game is in Uzbek only for now.")}</p>` : ""}<p class="mnj-job">${TL(p, "job")}</p>
+ ${m.learn ? `<h3>${L("O'yinda nimalarni o'rganasiz", "Чему вы научитесь в игре", "What you learn in the game")}</h3><ul class="mnj-learn">${TL(p, "learn").map(l => `<li>${l}</li>`).join("")}</ul>` : ""}
+ <h3>${L("Rivojlanadigan ko'nikmalar", "Какие навыки развиваете", "Skills you build")}</h3><div class="mnj-sk">${TK.map(k => `<span>${TR[k]}<i aria-label="${p.w[k]} / 3">${[1, 2, 3].map(n => `<u class="${n <= p.w[k] ? "on" : ""}"></u>`).join("")}</i></span>`).join("")}</div>
+ <p class="mnj-meta"><span><b>${pay}</b></span><span>${L("Lavozim", "Карьера", "Career")}: ${TL(p, "lad").join(" → ")}</span></p>`;
 }
 /** the ring: drag or swipe sideways, the arrows, the arrow keys, a click on a person; the nearest one comes to the front */
 let RING = null;
@@ -147,7 +154,7 @@ function ringInit(){
    const on = Math.abs(d) < .5; el.classList.toggle("on", on); el.setAttribute("aria-selected", String(on));
   });
   const k = ((Math.round(pos) % N) + N) % N;
-  if(k !== shown){ shown = k; RI = k; try { sessionStorage.setItem("mnj-ring", String(k)); } catch(e){} const p = P[k]; sec.style.setProperty("--c", p.c); info.style.setProperty("--c", p.c); info.innerHTML = ringInfo(p); big.textContent = p.n; big.style.setProperty("--n", p.n.length); [info, big].forEach(e => { e.classList.remove("sw"); void e.offsetWidth; e.classList.add("sw"); });
+  if(k !== shown){ shown = k; RI = k; try { sessionStorage.setItem("mnj-ring", String(k)); } catch(e){} const p = P[k]; sec.style.setProperty("--c", p.c); info.style.setProperty("--c", p.c); info.innerHTML = ringInfo(p); big.textContent = TL(p, "n"); big.style.setProperty("--n", TL(p, "n").length); [info, big].forEach(e => { e.classList.remove("sw"); void e.offsetWidth; e.classList.add("sw"); });
    tiles.forEach((t, i) => { t.classList.toggle("on", i === k); if(i === k) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current"); });
    const t = tiles[k]; if(t && ros.scrollWidth > ros.clientWidth + 2) ros.scrollTo({ left: t.offsetLeft - (ros.clientWidth - t.offsetWidth) / 2, behavior: red ? "auto" : "smooth" });
    oldindan(p.id); }
@@ -309,15 +316,15 @@ function radar(r){
  const axes = TK.map((k, i) => { const e = pt(i, 1); return `<line x1="${cx}" y1="${cy}" x2="${e[0].toFixed(1)}" y2="${e[1].toFixed(1)}" stroke="var(--line)"/>`; }).join("");
  const lab = TK.map((k, i) => { const e = pt(i, 1.14); const anc = Math.abs(e[0] - cx) < 4 ? "middle" : (e[0] > cx ? "start" : "end"); return `<text x="${e[0].toFixed(1)}" y="${(e[1] + (i === 0 ? -4 : (i === 3 ? 6 : 0))).toFixed(1)}" text-anchor="${anc}" dominant-baseline="middle">${TR[k]} ${Math.round(r[i] * 100)}%</text>`; }).join("");
  const dots = TK.map((k, i) => { const e = pt(i, Math.max(.04, r[i])); return `<circle cx="${e[0].toFixed(1)}" cy="${e[1].toFixed(1)}" r="4.5" fill="#0d6b74"/>`; }).join("");
- return `<svg class="radar" viewBox="0 0 ${W} ${H}" role="img" aria-label="Ko'nikmalar diagrammasi">${grid}${axes}<polygon points="${poly(i => Math.max(.04, r[i]))}" fill="#14a3ad" fill-opacity=".28" stroke="#0d6b74" stroke-width="2.5" stroke-linejoin="round"/>${dots}${lab}</svg>`;
+ return `<svg class="radar" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("Ko'nikmalar diagrammasi", "Диаграмма навыков", "Skills chart")}">${grid}${axes}<polygon points="${poly(i => Math.max(.04, r[i]))}" fill="#14a3ad" fill-opacity=".28" stroke="#0d6b74" stroke-width="2.5" stroke-linejoin="round"/>${dots}${lab}</svg>`;
 }
 function vProf(){
  const ms = matches();
  const sk = skills() || {}, r = TK.map(k => sk[k] || 0);
  const rows = P.filter(p => G.best[p.id] || G.cert[p.id]), certs = rows.some(p => G.cert[p.id]);
  const strong = TK.map((k, i) => [k, r[i]]).filter(x => x[1] >= .6).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => TR[x[0]].toLowerCase());
- return `<div class="wrap" style="padding-top:20px"><button class="back" data-a="home">← Barcha kasblar</button><h1 class="ph">Kasbiy profilim</h1><p class="lead" style="margin:0">Profil har bir o'yindagi qarorlaringizdan yig'iladi: qaysi ko'nikmalarda kuchli ekaningiz va qaysi kasblar sizga mos kelishi. Qancha ko'p kasb o'ynasangiz, natija shuncha aniq bo'ladi.</p>
- ${ms.length ? `<div class="prof"><div class="box">${radar(r)}<p class="small" style="margin:6px 0 0">Har bir o'q bitta ko'nikma: shu ko'nikma kerak bo'lgan kasblardagi natijalaringizdan yig'iladi.${strong.length ? ` Eng kuchli tomonlaringiz: ${strong.join(" va ")}.` : ""}</p></div><div><h2>Sizga mos kasblar</h2><div class="match">${ms.slice(0, 5).map(m => `<button class="mrow" style="--c:${m.p.c}" data-a="pick" data-v="${m.p.id}">${MJ(m.p.id) ? `<span class="ava face" style="--fy:${MJ(m.p.id).fy || .2}">${look(m.p)}</span>` : ava({...m.p.av})}<span><b>${m.p.n}</b><span class="bar"><i style="width:${m.v}%"></i></span></span><b>${m.v}%</b></button>`).join("")}</div><h2 style="margin-top:24px">Natijalarim</h2><div class="scroll"><table class="facts"><thead><tr><th>Kasb</th><th>Baho</th><th>Ball</th>${certs ? "<th>Sertifikat</th>" : ""}</tr></thead><tbody>${rows.map(p => { const b = G.best[p.id]; return `<tr><td>${p.n}</td><td>${b ? stars(b.st) : "—"}</td><td>${b ? b.sc : "—"}</td>${certs ? `<td>${G.cert[p.id] ? "bor" : "—"}</td>` : ""}</tr>`; }).join("")}</tbody></table></div><div class="acts"><button class="btn" data-a="reset">Natijalarni o'chirish</button></div></div></div>` : `<div class="empty box"><p>Hali birorta kasb oxirigacha o'ynalmagan. Bitta kasbni oxirigacha o'ynang, profilingiz shu yerda paydo bo'ladi.</p><button class="btn pri" data-a="home">Kasb tanlash</button></div>`}</div>`;
+ return `<div class="wrap" style="padding-top:20px"><button class="back" data-a="home">← ${L("Barcha kasblar", "Все профессии", "All professions")}</button><h1 class="ph">${L("Kasbiy profilim", "Мой профиль", "My profile")}</h1><p class="lead" style="margin:0">${L("Profil har bir o'yindagi qarorlaringizdan yig'iladi: qaysi ko'nikmalarda kuchli ekaningiz va qaysi kasblar sizga mos kelishi. Qancha ko'p kasb o'ynasangiz, natija shuncha aniq bo'ladi.", "Профиль складывается из ваших решений в играх: какие навыки у вас сильные и какие профессии вам подходят. Чем больше профессий вы попробуете, тем точнее результат.", "Your profile grows out of your decisions in the games: which skills are your strong ones and which professions suit you. The more professions you try, the more exact it gets.")}</p>
+ ${ms.length ? `<div class="prof"><div class="box">${radar(r)}<p class="small" style="margin:6px 0 0">${L("Har bir o'q bitta ko'nikma: shu ko'nikma kerak bo'lgan kasblardagi natijalaringizdan yig'iladi.", "Каждая ось показывает один навык: он считается по результатам в профессиях, где этот навык нужен.", "Each axis is one skill: it is worked out from your results in the professions that need it.")}${strong.length ? ` ${L("Eng kuchli tomonlaringiz", "Ваши сильные стороны", "Your strongest sides")}: ${strong.join(L(" va ", " и ", " and "))}.` : ""}</p></div><div><h2>${L("Sizga mos kasblar", "Подходящие вам профессии", "Professions that suit you")}</h2><div class="match">${ms.slice(0, 5).map(m => `<button class="mrow" style="--c:${m.p.c}" data-a="pick" data-v="${m.p.id}">${MJ(m.p.id) ? `<span class="ava face" style="--fy:${MJ(m.p.id).fy || .2}">${look(m.p)}</span>` : ava({...m.p.av})}<span><b>${TL(m.p, "n")}</b><span class="bar"><i style="width:${m.v}%"></i></span></span><b>${m.v}%</b></button>`).join("")}</div><h2 style="margin-top:24px">${L("Natijalarim", "Мои результаты", "My results")}</h2><div class="scroll"><table class="facts"><thead><tr><th>${L("Kasb", "Профессия", "Profession")}</th><th>${L("Baho", "Оценка", "Rating")}</th><th>${L("Ball", "Баллы", "Points")}</th>${certs ? `<th>${L("Sertifikat", "Сертификат", "Certificate")}</th>` : ""}</tr></thead><tbody>${rows.map(p => { const b = G.best[p.id]; return `<tr><td>${TL(p, "n")}</td><td>${b ? stars(b.st) : "—"}</td><td>${b ? b.sc : "—"}</td>${certs ? `<td>${G.cert[p.id] ? L("bor", "есть", "yes") : "—"}</td>` : ""}</tr>`; }).join("")}</tbody></table></div><div class="acts"><button class="btn" data-a="reset">${L("Natijalarni o'chirish", "Удалить результаты", "Delete my results")}</button></div></div></div>` : `<div class="empty box"><p>${L("Hali birorta kasb oxirigacha o'ynalmagan. Bitta kasbni oxirigacha o'ynang, profilingiz shu yerda paydo bo'ladi.", "Вы ещё не прошли ни одной профессии до конца. Пройдите хотя бы одну, и здесь появится ваш профиль.", "You haven’t finished any profession yet. Finish one, and your profile will appear here.")}</p><button class="btn pri" data-a="home">${L("Kasb tanlash", "Выбрать профессию", "Choose a profession")}</button></div>`}</div>`;
 }
 
 /* ---------- modal ---------- */
@@ -332,7 +339,7 @@ function modal(){
  } else if(m.k === "quit"){
   ov.innerHTML = `<div class="news" role="dialog" aria-modal="true" aria-labelledby="qh" style="--c:${c}"><h3 id="qh">O'yindan chiqasizmi?</h3><p>Joriy o'yindagi natijalar saqlanmaydi.</p><div class="acts"><button class="btn pri" data-a="quitYes">Ha, chiqish</button><button class="btn" data-a="close">Davom etish</button></div></div>`;
  } else if(m.k === "reset"){
-  ov.innerHTML = `<div class="news" role="dialog" aria-modal="true" aria-labelledby="rh" style="--c:${c}"><h3 id="rh">Barcha natijalarni o'chirasizmi?</h3><p>Profil, eng yaxshi natijalar va sertifikatlar shu brauzerdan o'chiriladi.</p><div class="acts"><button class="btn pri" data-a="resetYes">Ha, o'chirish</button><button class="btn" data-a="close">Bekor qilish</button></div></div>`;
+  ov.innerHTML = `<div class="news" role="dialog" aria-modal="true" aria-labelledby="rh" style="--c:${c}"><h3 id="rh">${L("Barcha natijalarni o'chirasizmi?", "Удалить все результаты?", "Delete all results?")}</h3><p>${L("Profil, eng yaxshi natijalar va sertifikatlar shu brauzerdan o'chiriladi.", "Профиль, лучшие результаты и сертификаты будут удалены из этого браузера.", "Your profile, best results and certificates will be deleted from this browser.")}</p><div class="acts"><button class="btn pri" data-a="resetYes">${L("Ha, o'chirish", "Да, удалить", "Yes, delete")}</button><button class="btn" data-a="close">${L("Bekor qilish", "Отмена", "Cancel")}</button></div></div>`;
  }
  ov.hidden = false;
  const b = ov.querySelector(".btn.pri"); if(b) b.focus();
@@ -513,14 +520,35 @@ function oldindan(id){
 // counted at mynextjob.goatcounter.com as events (only the game's name, nothing about the player); without the counter nothing happens
 const gc = (path, title) => { try { const g = window.goatcounter; if(g && g.count) g.count({ path, title, event: true }); } catch(e){} };
 function launch3D(id){
- const [file, name, title, what, bg] = UCH3D[id], html = document.documentElement; clearTimeout(ODD);
- const go = () => { gc("oyin-ochildi/" + id, title + ": o'yin ochildi"); html.style.overflow = "hidden"; window[name].start(document.body, { onExit: () => { html.style.overflow = ""; S = {scr:"home"}; render(); top(); }, onFinish: r => { gc("oyin-tugadi/" + id, title + ": oxirigacha o'ynaldi"); const b = G.best[id]; if(!b || r.score > b.sc){ G.best[id] = {sc: r.score, st: r.stars}; saveG(); } } }); };
+ const [file, name, title, what, bg] = UCH3D[id], html = document.documentElement; clearTimeout(ODD); const nm = LI ? TL(BY[id], "n") : title;
+ const go = () => { gc("oyin-ochildi/" + id, title + ": o'yin ochildi"); html.style.overflow = "hidden"; window[name].start(document.body, { onExit: () => { html.style.overflow = ""; try { LI = Math.max(0, LANGS.findIndex(l => l[0] === localStorage.getItem(LKEY))); } catch(e){} /* til o'yin ichida almashgan bo'lishi mumkin */ S = {scr:"home"}; head(); render(); top(); }, onFinish: r => { gc("oyin-tugadi/" + id, title + ": oxirigacha o'ynaldi"); const b = G.best[id]; if(!b || r.score > b.sc){ G.best[id] = {sc: r.score, st: r.stars}; saveG(); } } }); };
  if(window[name]) return go(); if(document.querySelector(".mnj-yuk")) return;
  const ld = document.createElement("div"); ld.className = "mnj-yuk"; ld.setAttribute("role", "status"); ld.style.background = `rgba(${bg},.94)`;
- ld.innerHTML = `<div><b>${title} rejimi yuklanmoqda</b><span>${what}</span><i><u></u></i></div>`; document.body.appendChild(ld);
- yukla(file).then(() => { ld.remove(); go(); }, () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = title + " rejimini yuklab bo'lmadi. Internetni tekshirib, yana bosing."; app.prepend(m); });
+ ld.innerHTML = `<div><b>${L(title + " rejimi yuklanmoqda", "Загружается: " + nm, "Loading: " + nm)}</b><span>${LI ? TL(BY[id], "what") : what}</span><i><u></u></i></div>`; document.body.appendChild(ld);
+ yukla(file).then(() => { ld.remove(); go(); }, () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = L(title + " rejimini yuklab bo'lmadi. Internetni tekshirib, yana bosing.", "Не удалось загрузить: " + nm + ". Проверьте интернет и нажмите ещё раз.", "Could not load: " + nm + ". Check your internet connection and press again."); app.prepend(m); });
+}
+/** sarlavha tanlangan tilda va til tugmalari */
+function head(){
+ const nav = document.querySelector(".tnav"), set = (q, t) => { const b = nav && nav.querySelector(q); if(b) b.textContent = t; }; document.documentElement.lang = LANGS[LI][0];
+ set("[data-a=home]", L("Kasblar", "Профессии", "Professions")); set("[data-a=prof]", L("Kasbiy profilim", "Мой профиль", "My profile")); set("#toPlat", L("Platformaga qaytish", "На платформу", "Back to the platform"));
+ const lo = document.querySelector(".logo"), lg = document.getElementById("lgs"); if(lo) lo.setAttribute("aria-label", "MyNextJob: " + L("bosh sahifa", "главная страница", "home page"));
+ if(lg) lg.innerHTML = LANGS.map((l, i) => `<button data-a="lang" data-v="${i}" lang="${l[0]}" aria-pressed="${i === LI}" aria-label="${l[1]}">${l[0].toUpperCase()}</button>`).join("");
+}
+function setLang(i){ LI = i; try { localStorage.setItem(LKEY, LANGS[i][0]); localStorage.setItem(LASK, "1"); } catch(e){} head(); render(); }
+/** sayt birinchi marta ochilganda til so'raladi (bir marta, har bir qurilmada); keyin tanlangan ish davom etadi. Bilga'dan til tanlab kelgan odamdan so'ralmaydi */
+function askLang(then){
+ let asked = false; try { asked = !!localStorage.getItem(LASK) || (/(^#|&)p(&|$)/.test(location.hash) && !!localStorage.getItem(LKEY)); } catch(e){}
+ if(asked) return then();
+ const el = document.createElement("div"), html = document.documentElement, mine = (navigator.languages || [navigator.language || ""]).map(x => LANGS.findIndex(l => l[0] === String(x).slice(0, 2))).find(i => i >= 0);
+ el.className = "lgq"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Tilni tanlang. Выберите язык. Choose your language."); el.setAttribute("translate", "no");
+ const lo = document.querySelector(".logo svg");
+ el.innerHTML = `<div class="lgq-in">${lo ? lo.outerHTML : ""}<h2>MyNextJob</h2><p><span lang="uz">Tilni tanlang</span><br><span lang="ru">Выберите язык</span><br><span lang="en">Choose your language</span></p><div class="lgq-b">${LANGS.map((l, i) => `<button data-i="${i}" lang="${l[0]}"><b>${l[1]}</b><small>${["O'zbek tilida o'ynash", "Играть на русском", "Play in English"][i]}</small></button>`).join("")}</div></div>`;
+ document.body.appendChild(el); html.style.overflow = "hidden"; const bs = [...el.querySelectorAll("button")]; bs[mine ?? LI].focus({preventScroll:true});
+ el.addEventListener("keydown", e => { const k = bs.indexOf(document.activeElement), d = {ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1, Tab:e.shiftKey ? -1 : 1}[e.key]; if(d){ e.preventDefault(); bs[(k + d + 3) % 3].focus(); } e.stopPropagation(); });
+ el.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if(!b) return; el.remove(); html.style.overflow = ""; setLang(+b.dataset.i); then(); });
 }
 const A = {
+ lang:v => setLang(+v),
  home:() => { S = {scr:"home"}; render(); top(); },
  ring:v => { if(!RING) return; if(v === "-1" || v === "+1") RING.step(+v); else RING.to(+v); },
  pick:v => { if(UCH3D[v]) return launch3D(v); S = {scr:"brief", pid:v}; render(); top(); },
@@ -576,7 +604,7 @@ document.addEventListener("keydown", e => {
 
 window.claude?.hot?.snapshot?.(() => ({S, G}));
 // opened from the Bilga platform: a link back to it, and straight into one profession (#p&kasb=id)
-const deepLink = () => { const hp = new URLSearchParams(location.hash.slice(1)); if(hp.has("p") && !document.getElementById("toPlat")){ const nav = document.querySelector(".tnav"); if(nav){ const a = document.createElement("a"); a.id = "toPlat"; a.className = "tbtn"; a.href = "../index.html#/oyinlar"; a.textContent = "Platformaga qaytish"; nav.prepend(a); } } const k = hp.get("kasb"); if(k && window.PROFS.some(p => p.id === k)){ history.replaceState(null, "", location.pathname + location.search + "#p"); A.pick(k); } };
-const boot = d => { if(d && d.S && d.S.scr){ S = d.S; if(d.G) G = d.G; } render(); deepLink(); };
+const deepLink = () => { const hp = new URLSearchParams(location.hash.slice(1)); if(hp.has("p") && !document.getElementById("toPlat")){ const nav = document.querySelector(".tnav"); if(nav){ const a = document.createElement("a"); a.id = "toPlat"; a.className = "tbtn"; a.href = "../index.html#/oyinlar"; nav.prepend(a); head(); } } const k = hp.get("kasb"); if(k && window.PROFS.some(p => p.id === k)){ history.replaceState(null, "", location.pathname + location.search + "#p"); A.pick(k); } };
+const boot = d => { if(d && d.S && d.S.scr){ S = d.S; if(d.G) G = d.G; } head(); render(); askLang(deepLink); };
 if(window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data ?? {});
 }
