@@ -519,13 +519,17 @@ function oldindan(id){
 }
 // counted at mynextjob.goatcounter.com as events (only the game's name, nothing about the player); without the counter nothing happens
 const gc = (path, title) => { try { const g = window.goatcounter; if(g && g.count) g.count({ path, title, event: true }); } catch(e){} };
+/** brauzer 3D chiza oladimi (WebGL 2)? Bo'lmasa o'yin yuklanish oynasida qotib qolardi */
+let CHIZ = null; const chizadi = () => { if(CHIZ === null) try { const g = document.createElement("canvas").getContext("webgl2"), x = g && g.getExtension("WEBGL_lose_context"); CHIZ = !!g; if(x) x.loseContext(); } catch(e){ CHIZ = false; } return CHIZ; };
 function launch3D(id){
  const [file, name, title, what, bg] = UCH3D[id], html = document.documentElement; clearTimeout(ODD); const nm = LI ? TL(BY[id], "n") : title;
+ const xabar = t => { const o = app.querySelector(".box.o3d"); if(o) o.remove(); const m = document.createElement("p"); m.className = "box o3d"; m.setAttribute("role", "alert"); m.textContent = t; app.prepend(m); top(); };
+ if(!chizadi()) return xabar(L("Bu brauzer 3D grafikani ko'rsata olmayapti, shuning uchun o'yin ochilmaydi. Sahifani Chrome, Safari yoki Edge'ning yangi versiyasida oching. Kompyuterda brauzer sozlamalaridagi «apparat tezlashtirish» yoqilganini tekshiring.", "Этот браузер не может показать 3D-графику, поэтому игра не откроется. Откройте страницу в новой версии Chrome, Safari или Edge. На компьютере проверьте, включено ли в настройках браузера «аппаратное ускорение».", "This browser can't show 3D graphics, so the game won't open. Use a recent version of Chrome, Safari or Edge. On a computer, check that hardware acceleration is turned on in the browser settings."));
  const go = () => { gc("oyin-ochildi/" + id, title + ": o'yin ochildi"); html.style.overflow = "hidden"; window[name].start(document.body, { onExit: () => { html.style.overflow = ""; try { LI = Math.max(0, LANGS.findIndex(l => l[0] === localStorage.getItem(LKEY))); } catch(e){} /* til o'yin ichida almashgan bo'lishi mumkin */ S = {scr:"home"}; head(); render(); top(); }, onFinish: r => { gc("oyin-tugadi/" + id, title + ": oxirigacha o'ynaldi"); const b = G.best[id]; if(!b || r.score > b.sc){ G.best[id] = {sc: r.score, st: r.stars}; saveG(); } } }); };
  if(window[name]) return go(); if(document.querySelector(".mnj-yuk")) return;
  const ld = document.createElement("div"); ld.className = "mnj-yuk"; ld.setAttribute("role", "status"); ld.style.background = `rgba(${bg},.94)`;
  ld.innerHTML = `<div><b>${L(title + " rejimi yuklanmoqda", "Загружается: " + nm, "Loading: " + nm)}</b><span>${LI ? TL(BY[id], "what") : what}</span><i><u></u></i></div>`; document.body.appendChild(ld);
- yukla(file).then(() => { ld.remove(); go(); }, () => { ld.remove(); const m = document.createElement("p"); m.className = "box"; m.textContent = L(title + " rejimini yuklab bo'lmadi. Internetni tekshirib, yana bosing.", "Не удалось загрузить: " + nm + ". Проверьте интернет и нажмите ещё раз.", "Could not load: " + nm + ". Check your internet connection and press again."); app.prepend(m); });
+ yukla(file).then(() => { ld.remove(); go(); }, () => { ld.remove(); xabar(L(title + " rejimini yuklab bo'lmadi. Internetni tekshirib, yana bosing.", "Не удалось загрузить: " + nm + ". Проверьте интернет и нажмите ещё раз.", "Could not load: " + nm + ". Check your internet connection and press again.")); });
 }
 /** sarlavha tanlangan tilda va til tugmalari */
 function head(){
