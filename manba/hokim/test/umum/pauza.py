@@ -8,7 +8,7 @@ E = os.environ.get; IDS = E("IDS", "hokim,sudya,talim,oqituvchi,shifokor,chegara
 W, H = map(int, E("O", "1280x800").split("x"))
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=E("CHROME", "/usr/bin/google-chrome"), args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--no-sandbox"])
-    c = b.new_context(viewport={"width": W, "height": H}); g = c.new_page(); er = []
+    c = b.new_context(viewport={"width": W, "height": H}); c.add_init_script("localStorage.setItem('mnj-til', '1')"); g = c.new_page(); er = []
     g.on("pageerror", lambda e: er.append("PAGE " + str(e)[:300]))
     g.goto(f"http://localhost:{E('PORT', '8766')}/oyinlar/index.html"); g.wait_for_timeout(1500)
     vis = lambda: g.evaluate("()=>{const e=document.querySelector('.pz-ov');return !!e&&!e.hidden}")
