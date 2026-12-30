@@ -35,7 +35,7 @@ export function plant(M, t, G, lanes, areas, busy) {
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
     const gi = Math.floor(ox / S) + i, gj = Math.floor(oz / S) + j, a = h2(gi, gj), x = ox + (i + .15 + .7 * h2(gi, gj + 7919)) * S, z = oz + (j + .15 + .7 * h2(gj, gi + 104729)) * S; if (x >= ox + T || z >= oz + T || x < R1[0] + 3 || z < R1[1] + 3 || x > R1[2] - 3 || z > R1[3] - 3) continue;
     const lx = x - ox, lz = z - oz; let k = -1; for (const g of G.g) if (pip(g.p[0], lx, lz) && !g.p.some((r, q) => q && pip(r, lx, lz))) { k = g.kind; break; } if (k < 0) continue;
-    let ar = -1; for (const q of areas) if (pip(q.p[0], lx, lz)) { ar = q.kind; if (ar > 1) break; } if (ar === 2 || ar === 5 || ar === 6 || ar === 7) continue;
+    let ar = -1; for (const q of areas) if (pip(q.p[0], lx, lz)) { ar = q.kind; if (ar > 1) break; } if (ar === 2 || ar >= 5) continue;
     const p = ar === 1 ? .62 : ar === 0 ? .36 : ar === 3 ? .4 : ar === 4 ? .1 : k === 4 ? .85 : k === 2 ? .21 : .17; if (a > p) continue;
     if (k === 4) { if (M.onRoad(x, z, .7) || M.deck(x, z, 3) || busy(x, z) || lane(x, z, .3)) continue; if (h2(gi, gj + 3) < .3 && !M.onRoad(x, z, 1.5)) out.push(x, z, 6 + 3 * a, h2(gj, gi) < .5 ? 3 : 0, a * 6.28); else bush.push(x, z, .8 + .5 * a, a * 6.28); continue; }
     if (M.onRoad(x, z, 6.2) || M.deck(x, z, 4.5) || lane(x, z, 1.3) || busy(x, z)) continue; const w = M.wallD(x, z, 3.4); if (w < (k === 2 ? 1.1 : 3)) continue;
@@ -55,7 +55,7 @@ export function createTrees(S, scene) {
   const TURN = "vec3 rt=vec3(viewMatrix[0][0],0.,viewMatrix[2][0]); rt/=max(length(rt),1e-3); transformed=aP.xyz+rt*position.x*aP.w*aQ.y+vec3(0.,position.y*aP.w,0.); transformed.x+=sin(uT*1.1+aP.x*.3)*position.y*position.y*.06; transformed.z+=cos(uT*.9+aP.z*.3)*position.y*position.y*.05; vU=vec2((clamp(uv.x,.004,.996)*(aQ.z>.5?-1.:1.)+(aQ.z>.5?1.:0.)+aQ.x)*.25,uv.y); vS=aQ.w; vH=position.y;";
   const uT = { value: 0 }, cardMat = new THREE.MeshLambertMaterial({ map: tex.daraxt, side: THREE.DoubleSide });
   cardMat.onBeforeCompile = snowy(cardMat, (s) => { s.uniforms.uT = uT; s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nuniform float uT;" + CARD).replace("#include <begin_vertex>", "vec3 transformed; " + TURN); s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec2 vU; varying float vS; varying float vH;").replace("#include <map_fragment>", "vec4 td=texture2D(map,vU); if(td.a<.42) discard; diffuseColor.rgb=td.rgb*vS*mix(.74,1.1,smoothstep(.25,.95,vH))*1.22;"); });
-  const cardDepth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide }); cardDepth.onBeforeCompile = (s) => { s.uniforms.uT = uT; s.uniforms.tD = { value: tex.daraxt }; s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nuniform float uT;" + CARD).replace("#include <begin_vertex>", "vec3 transformed; " + TURN); s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nuniform sampler2D tD; varying vec2 vU;").replace("#include <map_fragment>", "if(texture2D(tD,vU).a<.42) discard;"); };
+  const uD = { value: tex.daraxt }, cardDepth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide }); cardDepth.onBeforeCompile = (s) => { s.uniforms.uT = uT; s.uniforms.tD = uD; s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nuniform float uT;" + CARD).replace("#include <begin_vertex>", "vec3 transformed; " + TURN); s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nuniform sampler2D tD; varying vec2 vU;").replace("#include <map_fragment>", "if(texture2D(tD,vU).a<.42) discard;"); };
   const far = new THREE.Mesh(g, cardMat); far.customDepthMaterial = cardDepth; far.frustumCulled = false; far.castShadow = true; scene.add(far);
 
   // --- near: trunk, branches and a crown of leaf cards
@@ -81,7 +81,9 @@ export function createTrees(S, scene) {
     near.forEach((w, v) => { w.L.count = w.T.count = cnt[v]; w.L.instanceMatrix.needsUpdate = w.T.instanceMatrix.needsUpdate = w.L.instanceColor.needsUpdate = true; w.L.visible = w.T.visible = cnt[v] > 0; });
     g.instanceCount = n; aP.clearUpdateRanges(); aQ.clearUpdateRanges(); aP.addUpdateRange(0, n * 4); aQ.addUpdateRange(0, n * 4); aP.needsUpdate = aQ.needsUpdate = true; bg.instanceCount = b; bushes.visible = b > 0; bP.needsUpdate = true;
   };
-  return { update, far, near };
+  /** the pictures of another season: leaves (near trees) and whole trees (far ones); null = as in summer. refresh: the lists of trees have been changed by hand */
+  const season = (leaf, card) => { leafMat.map = leafDepth.map = leaf || tex.barg; cardMat.map = uD.value = card || tex.daraxt; };
+  return { update, far, near, bushes, season, refresh: () => { dirty = true; }, all };
 }
 /** a broad-leaved street tree 11 m high */
 function treeGeometry(v) {

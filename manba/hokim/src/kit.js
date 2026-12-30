@@ -1,68 +1,9 @@
-// Shared 3D helpers: materials, batching of static geometry, Kenney model instancing, text textures.
+// Shared 3D helpers of the rooms (office, home, ministry): materials, batching of static geometry, text textures.
 import * as THREE from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import CM from "../assets/colormap.png";
-import CMR from "../assets/colormap-race.png";
 
 export { THREE };
-
-const MODELS = {
-  "building-small-a": require("../assets/building-small-a.glb"),
-  "building-small-b": require("../assets/building-small-b.glb"),
-  "building-small-c": require("../assets/building-small-c.glb"),
-  "building-small-d": require("../assets/building-small-d.glb"),
-  "building-garage": require("../assets/building-garage.glb"),
-  "grass": require("../assets/grass.glb"),
-  "grass-trees": require("../assets/grass-trees.glb"),
-  "grass-trees-tall": require("../assets/grass-trees-tall.glb"),
-  "pavement": require("../assets/pavement.glb"),
-  "pavement-fountain": require("../assets/pavement-fountain.glb"),
-  "road-straight": require("../assets/road-straight.glb"),
-  "road-straight-lightposts": require("../assets/road-straight-lightposts.glb"),
-  "road-corner": require("../assets/road-corner.glb"),
-  "road-intersection": require("../assets/road-intersection.glb"),
-  "road-split": require("../assets/road-split.glb"),
-  "vehicle-truck-red": require("../assets/vehicle-truck-red.glb"),
-  "vehicle-truck-yellow": require("../assets/vehicle-truck-yellow.glb"),
-  "vehicle-truck-green": require("../assets/vehicle-truck-green.glb"),
-  "cloud": require("../assets/cloud.glb"),
-  "coin": require("../assets/coin.glb")
-};
-
-const b64 = s => { const bin = atob(s); const u = new Uint8Array(bin.length); for(let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; };
-
-// Loads every Kenney model once; returns {name: [{geo, mat}]} with geometry already in model space.
-function imgTex(url){
-  return new Promise(res => {
-    const img = new Image();
-    img.onload = () => { const t = new THREE.Texture(img); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true; res(t); };
-    img.onerror = () => res(null);
-    img.src = url;
-  });
-}
-export async function loadModels(){
-  const out = {};
-  // textures come from data: URLs through <img> (allowed by the page's CSP); the GLBs carry no image references
-  const [tCity, tRace] = await Promise.all([imgTex(CM), imgTex(CMR)]);
-  await Promise.all(Object.keys(MODELS).map(n => new Promise(res => {
-    new GLTFLoader().parse(b64(MODELS[n]), "", g => {
-      const parts = [];
-      g.scene.updateMatrixWorld(true);
-      g.scene.traverse(m => {
-        if(m.isMesh){
-          const geo = m.geometry.clone(); geo.applyMatrix4(m.matrixWorld);
-          const mt = m.material;
-          if(mt.userData && mt.userData.cm){ mt.map = n.startsWith("vehicle") ? tRace : tCity; mt.needsUpdate = true; }
-          parts.push({ geo, mat: mt });
-        }
-      });
-      out[n] = parts; res();
-    }, () => { out[n] = []; res(); });
-  })));
-  return out;
-}
 
 // ---------- materials ----------
 const matCache = new Map();
@@ -114,34 +55,6 @@ export class Batcher {
     this.groups.clear();
     return meshes;
   }
-}
-
-// ---------- instancing of Kenney models ----------
-export class Instancer {
-  constructor(models){ this.models = models; this.items = new Map(); }
-  add(name, x, y, z, ry = 0, s = 1){
-    if(!this.items.has(name)) this.items.set(name, []);
-    this.items.get(name).push(new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), new THREE.Vector3(s, s, s)));
-  }
-  build(parent){
-    for(const [name, mats] of this.items){
-      for(const part of (this.models[name] || [])){
-        const im = new THREE.InstancedMesh(part.geo, part.mat, mats.length);
-        mats.forEach((m, i) => im.setMatrixAt(i, m));
-        im.castShadow = true; im.receiveShadow = true;
-        im.instanceMatrix.needsUpdate = true;
-        im.computeBoundingSphere();
-        parent.add(im);
-      }
-    }
-    this.items.clear();
-  }
-}
-export function modelGroup(models, name, s = 1){
-  const g = new THREE.Group();
-  for(const part of (models[name] || [])){ const m = new THREE.Mesh(part.geo, part.mat); m.castShadow = m.receiveShadow = true; g.add(m); }
-  g.scale.setScalar(s);
-  return g;
 }
 
 // ---------- canvas text textures ----------

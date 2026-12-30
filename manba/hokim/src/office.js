@@ -153,10 +153,11 @@ export function createOffice(W, opts = {}){
   // the fourth wall, behind the viewer: only its inner side is drawn, so it closes the room when the camera looks back at a guest and never hides it in the wide picture
   for(const [h, y, z, m] of [[3.6, 1.8, 5.7, M.wall2], [1.0, .5, 5.66, M.woodL], [.06, 1.02, 5.64, M.wood], [.14, 3.45, 5.65, M.trim]]){ const w4 = new THREE.Mesh(new THREE.PlaneGeometry(10.4, h), m); w4.rotation.y = Math.PI; w4.position.set(0, y, z); w4.userData.open = true; scene.add(w4); }
   // windows on the left wall
-  const views = [];
+  const views = [], rtW = LIVE ? screenLike(opts.lowPower ? 688 : 1032, opts.lowPower ? 320 : 480, { samples: 4 }) : null;
   for(const [z, off] of [[-1.5, 0], [1.3, .5]]){
-    const vw = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 2.0), M.view.clone()); vw.material.map = viewTex.clone(); vw.material.map.needsUpdate = true;
-    vw.material.map.repeat.set(.5, 1); vw.material.map.offset.set(off, 0);
+    const vw = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 2.0), LIVE ? screenMaterial(rtW) : M.view.clone());
+    if(LIVE){ const uv = vw.geometry.attributes.uv, a = (1.3 - z) / 4.3; for(let i = 0; i < 4; i++) uv.setX(i, a + uv.getX(i) * 1.5 / 4.3); } // both windows look at one picture of the real town
+    else { vw.material.map = viewTex.clone(); vw.material.map.needsUpdate = true; vw.material.map.repeat.set(.5, 1); vw.material.map.offset.set(off, 0); }
     vw.position.set(-5.08, 2.0, z); vw.rotation.y = Math.PI / 2; scene.add(vw); views.push(vw);
     const g = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 2.0), M.glass); g.position.set(-5.04, 2.0, z); g.rotation.y = Math.PI / 2; scene.add(g);
     st.add(box(.12, .1, 1.7), M.trim, -5.04, .98, z); st.add(box(.12, .1, 1.7), M.trim, -5.04, 3.02, z);
@@ -296,7 +297,11 @@ export function createOffice(W, opts = {}){
 
   // ---------- window view, clock, TV caption ----------
   let tod = "day", season = "spring";
+  // the hokim's windows show the town itself: the bazaar, the poplars along the canal and the mountains, as they are at this season and hour (one still picture, taken when something has changed)
+  const winCam = new THREE.PerspectiveCamera(27, 2.15, .1, 260); winCam.position.set(-2.1, 1.08, -5.4); winCam.lookAt(-2.1 - Math.sin(.34) * 3, 1.13, -5.4 - Math.cos(.34) * 3); let outOld = true;
+  const lookOut = () => { if(!LIVE || !outOld) return; outOld = false; W.photo(rtW, winCam); };
   function paintView(){
+    outOld = true; if(LIVE) return paintClock();
     const x = viewTex.userData.x, w = 1024, h = 512;
     const SK = { day: ["#7fb6dd", "#d8ecf6"], eve: ["#5b6aa0", "#f2b07a"], night: ["#0b1226", "#25335a"] }[tod];
     const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, SK[0]); g.addColorStop(.75, SK[1]); x.fillStyle = g; x.fillRect(0, 0, w, h);
@@ -323,7 +328,9 @@ export function createOffice(W, opts = {}){
     for(let i = 0; i < 14; i++){ const tx = 20 + i * 75 + rr() * 20; x.fillStyle = tod === "night" ? "#0f1a12" : tree; x.beginPath(); x.ellipse(tx, 380, 14, 70, 0, 0, 7); x.fill(); }
     x.fillStyle = tod === "night" ? "#0d1210" : season === "winter" ? "#eef2f5" : "#6d8f4e"; x.fillRect(0, 440, w, 80);
     views.forEach(v => { v.material.map.image = viewTex.image; v.material.map.needsUpdate = true; });
-    // clock
+    paintClock();
+  }
+  function paintClock(){
     const c = clockTex.userData.x; c.fillStyle = "#fbf6ea"; c.fillRect(0, 0, 256, 256); c.strokeStyle = "#3a2215"; c.lineWidth = 8; c.beginPath(); c.arc(128, 128, 118, 0, 7); c.stroke();
     c.fillStyle = "#3a2215"; for(let i = 0; i < 12; i++){ const a = i * Math.PI / 6; c.fillRect(128 + Math.sin(a) * 96 - 3, 128 - Math.cos(a) * 96 - 8, 6, 16); }
     const [hh, mm] = { day: [10, 10], eve: [18, 40], night: [22, 15] }[tod];
@@ -545,11 +552,12 @@ export function createOffice(W, opts = {}){
     const shift = (bottomInset - topInset) / 2, fullH = h + 2 * Math.abs(shift);
     if(Math.abs(shift) > .5) camera.setViewOffset(w, fullH, 0, Math.abs(shift) + shift, w, h); else camera.clearViewOffset();
     camera.aspect = w / fullH; camera.updateProjectionMatrix();
+    lookOut();
     // TV (live town render)
     if(tvMode === "live"){
-      tvFrame++;
-      if(tvFrame % (opts.lowPower ? 6 : 3) === 1){
-        const c = W.camFor(tvLoc, .8); tvAng += dt * (opts.lowPower ? 6 : 3) * .04;
+      const N = opts.lowPower ? 8 : 4; tvFrame++; // the town is a big picture: the television shows every fourth frame of it
+      if(tvFrame % N === 1){
+        const c = W.camFor(tvLoc, .8); tvAng += dt * N * .04;
         const off = c.pos.clone().sub(c.t); off.applyAxisAngle(v3(0, 1, 0), Math.sin(tvAng) * .35);
         tvCam.position.copy(c.t).add(off); tvCam.lookAt(c.t);
         W.renderTo(rt, tvCam);
@@ -563,12 +571,13 @@ export function createOffice(W, opts = {}){
   setTOD("day"); tvLive("tuman"); if(LIVE) drawTvCap(tr(W.locs.tuman.name), true);
   return {
     /** the first look at this room must not stop the game: its programs, pictures and shadows are made ready behind the start window */
-    warm: async () => { const put = () => { if(drawPeople) drawPeople(scene, camera, 0, { H: 1.84, floor: 0, shade: false }); }; put(); await warm(renderer, scene, camera); put(); rehearse(renderer, scene, camera, o => o.geometry && o.geometry.instanceCount === 0); if(LIVE) W.rehearseTo(rt, tvCam); },
+    warm: async () => { const put = () => { if(drawPeople) drawPeople(scene, camera, 0, { H: 1.84, floor: 0, shade: false }); }; put(); await warm(renderer, scene, camera); put(); rehearse(renderer, scene, camera, o => o.geometry && o.geometry.instanceCount === 0); if(LIVE){ W.rehearseTo(rt, tvCam); lookOut(); } },
+    /** the weather has changed: the windows show it */ outside: () => { outOld = true; },
     scene, camera, seats: SEATS,
     render, resize, setTOD, setSeason, setBottomInset, setTopInset,
     setActor, enter, leave, leaveGuests, freeSeat, has: id => !!actors[id] && actors[id].state !== "leaving",
     anchor, talk, mood, lookAll, shot, shotKey: () => shotKey, setDoc, doc: () => doc,
     tvLive, tvCall, ring, phonePose, /** the words on the television again: the language was changed */ relabel: () => { if(tvMode === "live") tvLive(tvLoc); },
-    dispose: () => { window.removeEventListener("pointermove", onPointer); rt.dispose(); }
+    dispose: () => { window.removeEventListener("pointermove", onPointer); rt.dispose(); if(rtW) rtW.dispose(); }
   };
 }

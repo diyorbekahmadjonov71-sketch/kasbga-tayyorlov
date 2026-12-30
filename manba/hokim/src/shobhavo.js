@@ -14,6 +14,7 @@ export const WX = {
   time: { value: 0 }, // o'yin vaqti, soniya (pauzada to'xtaydi)
   light: { value: 1 }, // kunduz 1, tunda kamroq: tomchi va parchalarning yorqinligi
   wipe: { value: 1.6 }, // oyna tozalagichining bir borib-kelish vaqti, soniya
+  grass: { value: new THREE.Vector3(1, 1, 1) }, // maysaning rangi: hokim o'yinidagi fasllar (hkshahar.js), boshqa o'yinlarda o'zgarmaydi
 };
 /** turi bo'yicha: osmon, tuman, tutilish (1 — quruq yo'l), shahar mashinalarining tezligi */
 const KIND = {

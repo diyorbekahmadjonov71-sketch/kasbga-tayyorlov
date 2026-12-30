@@ -19,8 +19,9 @@ export const QUALITY = {
   mid: { name: "mid", view: 460, relief: 150, mask: 384, hi: true, tex: false, trees: 300, near3d: 45, shadow: 1536, shadowR: 70, ratio: 1.4 },
   low: { name: "low", view: 330, relief: 80, mask: 256, hi: false, tex: false, trees: 200, near3d: 24, shadow: 1024, shadowR: 48, ratio: 1.1 },
 };
-export async function createShahar({ scene, renderer, map, pack, q = QUALITY.high }) {
-  const M = openMap(map), tex = await loadTextures(pack, q.tex, Math.min(q.hi ? 8 : 2, renderer.capabilities.getMaxAnisotropy())), env = createSky(scene, tex, q.hi), S = { M, tex, env, q, THREE, scene }; prepareJoy(M);
+/** own: another town than Tashkent (the governor's district, hkshahar.js): own.prep(M) instead of the famous places, own.zona: parts of the town where the light can go out (shbino.js) */
+export async function createShahar({ scene, renderer, map, pack, q = QUALITY.high, own = null }) {
+  const M = openMap(map), tex = await loadTextures(pack, q.tex, Math.min(q.hi ? 8 : 2, renderer.capabilities.getMaxAnisotropy())), env = createSky(scene, tex, q.hi), S = { M, tex, env, q, THREE, scene }; if (own) { M.B.hid = new Uint8Array(M.B.n); own.prep(M); } else prepareJoy(M);
   const pm = new THREE.PMREMGenerator(renderer); { const eq = tex.osmon.clone(); eq.mapping = THREE.EquirectangularReflectionMapping; const s2 = new THREE.Scene(), dm = new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { a: { value: tex.osmon } }, vertexShader: "varying vec3 v; void main(){ v=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }", fragmentShader: "uniform sampler2D a; varying vec3 v; void main(){ vec3 d=normalize(v); float el=asin(clamp(d.y,-1.,1.))/1.5708; vec3 c=textureLod(a,vec2(atan(d.x,d.z)*.15915+.5,clamp(el*.97+.012,.012,.985)),0.).rgb; c=d.y<0.?mix(vec3(.42,.40,.36),c*.6,exp(d.y*9.)):c*1.25; gl_FragColor=vec4(c,1.); }" })); s2.add(dm); S.envMap = pm.fromScene(s2, 0, .1, 100).texture; dm.geometry.dispose(); dm.material.dispose(); }
   scene.environment = q.hi ? S.envMap : null; scene.environmentIntensity = .55;
   // the lowest quality has no light from the picture of the sky: its hemisphere light makes up for it, otherwise walls in the shade are nearly black
@@ -28,7 +29,7 @@ export async function createShahar({ scene, renderer, map, pack, q = QUALITY.hig
 
   const zebraNear = (() => { const g = new Map(), K = 30, k = (x, z) => Math.floor(x / K) + "," + Math.floor(z / K); for (const z of M.Z) { const q = k(z.x, z.z); if (!g.has(q)) g.set(q, []); g.get(q).push(z); } return (x, z, r) => { const a = Math.floor(x / K), b = Math.floor(z / K); for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const q of g.get(a + i + "," + (b + j)) || []) if ((q.x - x) ** 2 + (q.z - z) ** 2 < r * r) return q; return null; }; })();
   S.zebraNear = zebraNear;
-  const roads = layRoads(M), wm = wallMaterial(tex, env, q.hi), tiles = new Map(), free = [];
+  const roads = layRoads(M), wm = wallMaterial(tex, env, q.hi, null, own ? own.zona : null), tiles = new Map(), free = [];
   S.wm = wm;
 
   // ---- bridges and tunnels stand all the time
@@ -87,7 +88,7 @@ export async function createShahar({ scene, renderer, map, pack, q = QUALITY.hig
   // ---- light that goes with the player
   const sun = env.sun; sun.castShadow = true; sun.shadow.mapSize.set(q.shadow, q.shadow); { const c = sun.shadow.camera, r = q.shadowR; c.left = -r; c.right = r; c.top = r; c.bottom = -r; c.near = 1; c.far = 420; } sun.shadow.bias = -.0001; sun.shadow.normalBias = .03;
   S.light = (x, z, fx = 0, fz = 0) => { const r = q.shadowR, px = r * 2 / q.shadow; let cx = x + fx * r * .55, cz = z + fz * r * .55; cx = Math.round(cx / px / 8) * px * 8; cz = Math.round(cz / px / 8) * px * 8; sun.target.position.set(cx, 0, cz); sun.position.copy(env.dir).multiplyScalar(210).add(sun.target.position); sun.target.updateMatrixWorld(); };
-  S.furn = createFurniture(S, scene); S.trees = createTrees(S, scene); blockJoy(S); createJoy(S, q.hi);
+  S.furn = createFurniture(S, scene); S.trees = createTrees(S, scene); if (own) S.joyLook = () => {}; else { blockJoy(S); createJoy(S, q.hi); }
   /** things that depend on where one looks from; t = seconds of the game world */
   S.lampLight = createLampLight(() => S.furn.F.lamp.t.values(), env, () => S.furn.F.lamp2.t.values()); if (S.obLamps) S.lampLight.own = S.obLamps; S.onTile.push({ add: () => { S.lampLight.dirty = true; } });
   S.look = (cam, t = 0) => { S.trees.update(cam.position.x, cam.position.z, t); S.furn.update(cam.position.x, cam.position.z, t); S.lampLight.update(cam.position.x, cam.position.z); S.joyLook(cam.position.x, cam.position.z, t); };
