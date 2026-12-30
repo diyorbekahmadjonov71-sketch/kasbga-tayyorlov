@@ -14,17 +14,17 @@ fs.rmSync("build/src", { recursive: true, force: true }); fs.mkdirSync("build/sr
 const OK = "ʻ", TUT = "ʼ";
 for(const f of fs.readdirSync("src", { withFileTypes: true }).filter(q => q.isFile()).map(q => q.name)){
   let s = fs.readFileSync("src/" + f, "utf8");
-  if(["data.js", "game.js", "office.js", "hot.js", "vdata.js", "vgame.js", "ministry.js", "trip.js", "chpost.js", "chuy.js", "cdata.js", "cgame.js", "ctil.js"].includes(f)){
+  if(["data.js", "game.js", "office.js", "hot.js", "vdata.js", "vgame.js", "ministry.js", "trip.js", "chpost.js", "chuy.js", "cdata.js", "cgame.js", "ctil.js", "htil.js"].includes(f)){
     s = s.replace(/([oOgG])'(?=[A-Za-z])/g, "$1" + OK).replace(/([A-Za-z])'(?=[A-Za-z])/g, "$1" + TUT).replace(/([gG])'(?=[\s,.;:!?»"\)\]])/g, "$1" + OK);
   }
-  if(f === "ctil.js") s = s.replace(/([gG])'(?=\|)/g, "$1" + OK); // end of an Uzbek word before the next language
+  if(f === "ctil.js" || f === "htil.js") s = s.replace(/([gG])'(?=\|)/g, "$1" + OK); // end of an Uzbek word before the next language
   if(f === "world.js") s = s.replace(/BOG'ISTON/g, "BOG" + OK + "ISTON").replace(/G'ISHT/g, "G" + OK + "ISHT").replace(/BOG'CHA/g, "BOG" + OK + "CHA").replace(/name: "([^"]*)"/g, (m, t) => 'name: "' + t.replace(/([oOgG])'(?=[A-Za-z])/g, "$1" + OK).replace(/([A-Za-z])'(?=[A-Za-z])/g, "$1" + TUT) + '"');
-  s = s.replace("../build/story.json", "../story.json").replace("../build/vstory.json", "../vstory.json").replace("../build/vcast.json", "../vcast.json").replace("../build/cstory.json", "../cstory.json").replace("../build/ccast.json", "../ccast.json").replace("../build/cstorytil.json", "../cstorytil.json");
+  s = s.replace("../build/story.json", "../story.json").replace("../build/vstory.json", "../vstory.json").replace("../build/vcast.json", "../vcast.json").replace("../build/cstory.json", "../cstory.json").replace("../build/ccast.json", "../ccast.json").replace("../build/cstorytil.json", "../cstorytil.json").replace("../build/storytil.json", "../storytil.json");
   if(f === "kit.js") s = s.replace(/require\("\.\.\/assets\/([\w-]+)\.glb"\)/g, 'require("../glb/$1.glb")').replace(/from "\.\.\/assets\//g, 'from "../../assets/');
   fs.writeFileSync("build/src/" + f, s);
 }
 const only = process.argv.includes("--chegara"); // only the border guard game
-if(!only) await esbuild.build({ entryPoints: ["build/src/game.js"], bundle: true, minify: true, outfile: "dist/hokim.js", format: "iife", loader: { ".glb": "base64", ".png": "dataurl", ".css": "text", ".json": "text" }, logLevel: "warning", nodePaths: ["node_modules"], legalComments: "none", target: "es2020" });
+if(!only) await esbuild.build({ entryPoints: ["build/src/game.js"], bundle: true, minify: true, charset: "utf8", outfile: "dist/hokim.js", format: "iife", loader: { ".glb": "base64", ".png": "dataurl", ".css": "text", ".json": "text" }, logLevel: "warning", nodePaths: ["node_modules"], legalComments: "none", target: "es2020" });
 if(!only) await esbuild.build({ entryPoints: ["build/src/vgame.js"], bundle: true, minify: true, outfile: "dist/vazir.js", format: "iife", loader: { ".glb": "base64", ".png": "dataurl", ".css": "text", ".json": "text" }, logLevel: "warning", nodePaths: ["node_modules"], legalComments: "none", target: "es2020" });
 await esbuild.build({ entryPoints: ["build/src/cgame.js"], bundle: true, minify: true, charset: "utf8", outfile: "dist/chegara.js", format: "iife", loader: { ".glb": "base64", ".png": "dataurl", ".css": "text", ".json": "text" }, logLevel: "warning", nodePaths: ["node_modules"], legalComments: "none", target: "es2020" });
 console.log("dist/vazir.js", (fs.statSync("dist/vazir.js").size / 1024).toFixed(0), "KB");

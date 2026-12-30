@@ -1,5 +1,5 @@
-// Voices: 1) pre-generated audio files ovoz/<hash>.mp3 (listed in ovoz/index.json),
-// 2) the browser's Uzbek speech voice (Microsoft Edge: Madina / Sardor online voices), 3) subtitles only.
+// Voices: 1) pre-generated audio files ovoz/<hash>.mp3 (listed in ovoz/index.json; Uzbek only),
+// 2) the browser's speech voice of the chosen language (Uzbek: Microsoft Edge, Madina / Sardor online voices), 3) subtitles only.
 export function hashLine(who, text){
   const s = (who || "") + "|" + text;
   let h = 0x811c9dc5;
@@ -7,10 +7,12 @@ export function hashLine(who, text){
   return h.toString(16).padStart(8, "0");
 }
 // what TTS should read: spell out units and join thousands so numbers are read as one number
-export function speakable(text){
-  return String(text)
-    .replace(/[«»"]/g, "")
-    .replace(/(\d)\s(?=\d{3}\b)/g, "$1")
+const ruEnd = n => { const k = +n % 100, d = k % 10; return n.includes(",") ? "а" : k > 10 && k < 20 ? "ов" : d === 1 ? "" : d > 1 && d < 5 ? "а" : "ов"; };
+export function speakable(text, lang = "uz"){
+  const s = String(text).replace(/[«»"“”]/g, "").replace(/(\d)\s(?=\d{3}\b)/g, "$1");
+  if(lang === "ru") return s.replace(/(\d+(?:,\d+)?)\s*(млрд|млн)/g, (m, n, u) => n + " " + (u === "млрд" ? "миллиард" : "миллион") + ruEnd(n)).replace(/млрд/g, "миллиардов").replace(/млн/g, "миллионов").replace(/кВт·ч/g, "киловатт-часов").replace(/ГЧП/g, "государственно-частное партнёрство").replace(/\s+—\s+/g, ", ");
+  if(lang === "en") return s.replace(/(\d)\s?bn\b/g, "$1 billion").replace(/(\d)M\b/g, "$1 million").replace(/\s+—\s+/g, ", ");
+  return s
     .replace(/(\d)\s?%/g, "$1 foiz")
     .replace(/\bmlrd\b/g, "milliard").replace(/\bmln\b/g, "million").replace(/\bkm\b/g, "kilometr").replace(/\bkVt·soat\b/g, "kilovatt soat")
     .replace(/\bO'RQ-|\bOʻRQ-/g, "qonun ").replace(/\s+—\s+/g, ", ").replace(/–/g, " dan ")
@@ -31,12 +33,12 @@ export function createVoice(opts = {}){
   let on = true;
   let synthVoices = [];
   let cur = null; // { stop() }
-  const listeners = [];
+  const listeners = [], lang = opts.lang || (() => "uz"); let voicesOf = "";
   const supported = typeof window !== "undefined" && "speechSynthesis" in window;
   function pickVoices(){
     if(!supported) return;
-    const all = window.speechSynthesis.getVoices() || [];
-    synthVoices = all.filter(v => /^uz/i.test(v.lang) || /uzbek|o'zbek|madina|sardor/i.test(v.name));
+    const all = window.speechSynthesis.getVoices() || [], l = voicesOf = lang();
+    synthVoices = l === "uz" ? all.filter(v => /^uz/i.test(v.lang) || /uzbek|o'zbek|madina|sardor/i.test(v.name)) : all.filter(v => v.lang.toLowerCase().startsWith(l));
     listeners.forEach(f => f());
   }
   if(supported){ pickVoices(); window.speechSynthesis.onvoiceschanged = pickVoices; }
@@ -49,11 +51,11 @@ export function createVoice(opts = {}){
     } catch(e){ files = null; }
     listeners.forEach(f => f());
   })();
-  function mode(){ if(files && files.size) return "audio"; if(synthVoices.length) return "browser"; return "none"; }
+  function mode(){ if(voicesOf !== lang()) pickVoices(); if(files && files.size && lang() === "uz") return "audio"; if(synthVoices.length) return "browser"; return "none"; }
   function voiceFor(female){
     if(!synthVoices.length) return null;
-    const fem = synthVoices.find(v => /madina|female|ayol/i.test(v.name));
-    const mal = synthVoices.find(v => /sardor|male|erkak/i.test(v.name) && !/female/i.test(v.name));
+    const fem = synthVoices.find(v => /madina|female|ayol|svetlana|dariya|irina|milena|katya|alena|jenny|aria|zira|samantha|libby|sonia|hazel|susan/i.test(v.name));
+    const mal = synthVoices.find(v => /sardor|male|erkak|dmitry|pavel|yuri|maxim|guy|david|ryan|daniel|george|mark|alex/i.test(v.name) && !/female/i.test(v.name));
     return female ? (fem || synthVoices[0]) : (mal || synthVoices[synthVoices.length - 1]);
   }
   function stop(){ if(cur){ const c = cur; cur = null; c.stop(); } }
@@ -71,10 +73,11 @@ export function createVoice(opts = {}){
         a.play().catch(() => fin(false));
       });
     }
+    if(voicesOf !== lang()) pickVoices();
     if(!supported || !synthVoices.length) return Promise.resolve(false);
     return new Promise(res => {
-      const u = new SpeechSynthesisUtterance(speakable(text));
-      const v = voiceFor(!!info.female); if(v){ u.voice = v; u.lang = v.lang; } else u.lang = "uz-UZ";
+      const u = new SpeechSynthesisUtterance(speakable(text, lang()));
+      const v = voiceFor(!!info.female); if(v){ u.voice = v; u.lang = v.lang; } else u.lang = { uz: "uz-UZ", ru: "ru-RU", en: "en-GB" }[lang()];
       u.pitch = info.pitch || 1; u.rate = (info.rate || 1) * 1.02;
       let done = false; const fin = ok => { if(done) return; done = true; clearTimeout(guard); if(cur && cur.u === u) cur = null; res(ok); };
       u.onend = () => fin(true); u.onerror = () => fin(false);

@@ -2,9 +2,9 @@
 // Til tanlovi Bilga va o'yinlar bilan bitta kalitda: localStorage dagi "bilga-lang" (uz, ru, en). Yangi kasb qo'shilsa, shu yerga ham qator qo'shing.
 // uz: true — o'yinning o'zi hozircha faqat o'zbekcha, kartochkada shu haqda yozuv chiqadi (tarjima qilingach, olib tashlang).
 window.TIL = {
-hokim:{uz:true, n:["Хоким района","District governor"],
- job:["Вы хоким района Богистон. На ваш стол ложатся заявки предпринимателей, обращения махаллей и поручения сверху. Каждая подпись влияет на бюджет района и на жизнь людей.",
-  "You are the governor of Bog'iston district. Applications from entrepreneurs, requests from neighbourhoods and orders from above land on your desk. Every signature affects the district budget and people’s lives."],
+hokim:{n:["Хоким района","District governor"],
+ job:["Вы хоким Багистанского района. На ваш стол ложатся заявки предпринимателей, обращения махаллей и поручения сверху. Каждая подпись влияет на бюджет района и на жизнь людей.",
+  "You are the governor of Bogiston district. Applications from entrepreneurs, requests from neighbourhoods and orders from above land on your desk. Every signature affects the district budget and people’s lives."],
  lad:[["Хоким района","Заместитель хокима области","Хоким области"],["District governor","Deputy regional governor","Regional governor"]],
  what:["3D-район и события пяти лет","a 3D district and five years of events"],
  learn:[["Сверять заявления граждан с документами и принимать справедливые решения","Распределять бюджет района: сначала жизнь и здоровье, потом нужды большинства","Замечать давление в тендерах, «откаты» и просьбы знакомых, отказывать и сообщать о них"],

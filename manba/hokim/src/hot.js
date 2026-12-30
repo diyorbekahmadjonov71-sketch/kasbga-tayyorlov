@@ -1,7 +1,7 @@
 // More places the hokim inspects in the district. Every place is visited once; templates add the same kind of problem in other mahallas.
 // e: pul (mlrd, minus = spend), g (groups), m (meters), ko (indicators), intizom, flag, due (follow-up next month), jarima (fine on the offender)
 const P = o => o;
-const W = (n, r, o) => ({ n, r, spec: P(o) });
+const W = (n, r, o) => ({ n, r, spec: P({ female: false, ...o }) }); // jinsi yozilmagan bo'lsa, erkak (aks holda tasodifan tanlanib, «Sobir aka» ayol bo'lib chiqardi)
 // places near roads
 const A = {
   markaz: [-1.6, .7], markaz2: [3.4, .7], markaz3: [6.6, .7], markazG: [-6.2, .7], gArb: [-9.4, .7],
@@ -278,81 +278,81 @@ const MAH = [
 ];
 const NAMES = [["Baxtiyor aka", false, "adult"], ["Xurshida opa", true, "old"], ["Ravshan", false, "young"], ["Gulbahor opa", true, "adult"], ["Abdulla aka", false, "old"], ["Nodira opa", true, "adult"], ["Sherzod", false, "young"], ["Muattar opa", true, "old"], ["Odil aka", false, "adult"], ["Iroda", true, "young"], ["Komil aka", false, "old"], ["Sabohat opa", true, "adult"]];
 const TPL = [
-  { k: "chiroq", t: m => `${m} mahallasida ko'cha chiroqlari yonmaydi`, ico: "💡", c: "#e0a030", vaqt: 30,
-    say: (m, n) => `Kechasi ${m} ko'chalari qop-qorong'i. ${n} ta ustundan bittasi yonadi, qizlar kechqurun uyga yolg'iz qaytolmaydi.`,
+  { k: "chiroq", t: m => ["{0} mahallasida ko'cha chiroqlari yonmaydi", m], ico: "💡", c: "#e0a030", vaqt: 30,
+    say: (m, n) => ["Kechasi {0} ko'chalari qop-qorong'i. {1} ta ustundan bittasi yonadi, qizlar kechqurun uyga yolg'iz qaytolmaydi.", m, n],
     ops: [["Quyosh panelli chiroqlar (0,04 mlrd)", { pul: -.04, g: { oila: 3 } }], ["Elektr tarmoqlariga ta'mir topshirig'i", { g: { oila: 1 } }]] },
-  { k: "quvur", t: m => `${m}: eski suv quvurlari`, ico: "💧", c: "#2a8fb5", vaqt: 35,
-    say: (m, n) => `${m}dagi quvurlar 1970-yillardan qolgan, haftada ${n % 4 + 2} marta yoriladi. Suvdan zang hidi keladi.`,
+  { k: "quvur", t: m => ["{0}: eski suv quvurlari", m], ico: "💧", c: "#2a8fb5", vaqt: 35,
+    say: (m, n) => ["{0}dagi quvurlar 1970-yillardan qolgan, haftada {1} marta yoriladi. Suvdan zang hidi keladi.", m, n % 4 + 2],
     ops: [["Quvurlarni bosqichma-bosqich almashtirish (0,12 mlrd)", { pul: -.12, ko: { suv: .2 }, g: { oila: 3 } }], ["Avariya ta'miri bilan cheklanamiz", { pul: -.02, g: { oila: -1 } }]] },
-  { k: "chiqindi", t: m => `${m}da chiqindi olib ketilmayapti`, ico: "♻", c: "#6b8e23", vaqt: 25,
-    say: (m, n) => `Chiqindi mashinasi ${n % 3 + 2} haftadan beri kelmadi. Konteynerlar to'lib, it-mushuk titib yuribdi.`,
+  { k: "chiqindi", t: m => ["{0}da chiqindi olib ketilmayapti", m], ico: "♻", c: "#6b8e23", vaqt: 25,
+    say: (m, n) => ["Chiqindi mashinasi {0} haftadan beri kelmadi. Konteynerlar to'lib, it-mushuk titib yuribdi.", n % 3 + 2],
     ops: [["Tashuvchi kompaniyaga jarima, grafik ochiq e'lon qilinsin", { g: { oila: 3 }, ko: { havo: .5 } }], ["Qo'shimcha konteynerlar (0,01 mlrd)", { pul: -.01, g: { oila: 1 } }]] },
-  { k: "yol", t: m => `${m}: tuproq yo'l`, ico: "⚑", c: "#5b5f66", vaqt: 30,
-    say: (m, n) => `${m}ning ichki yo'li hali ham tuproq. Yomg'irda loy, yozda chang. ${n * 3} xonadon yashaydi.`,
+  { k: "yol", t: m => ["{0}: tuproq yo'l", m], ico: "⚑", c: "#5b5f66", vaqt: 30,
+    say: (m, n) => ["{0}ning ichki yo'li hali ham tuproq. Yomg'irda loy, yozda chang. {1} xonadon yashaydi.", m, n * 3],
     ops: [["Shag'al va keyingi yil asfalt rejasi (0,06 mlrd)", { pul: -.06, ko: { yol: -.5 }, g: { oila: 2 } }], ["Tashabbusli budjetga taklif qilinsin", { g: { oila: 1 } }]] },
-  { k: "gaz", t: m => `${m} gazga ulanmagan`, ico: "🔥", c: "#c0392b", vaqt: 35,
-    say: (m, n) => `${m}ning yangi ko'chasida ${n * 2} xonadon gazsiz. Qishda ko'mir va o'tin bilan isinamiz.`,
+  { k: "gaz", t: m => ["{0} gazga ulanmagan", m], ico: "🔥", c: "#c0392b", vaqt: 35,
+    say: (m, n) => ["{0}ning yangi ko'chasida {1} xonadon gazsiz. Qishda ko'mir va o'tin bilan isinamiz.", m, n * 2],
     ops: [["Gaz tarmog'i loyihasini Investitsiya dasturiga kiritaman", { m: { viloyat: 1 }, g: { oila: 2 } }], ["Ijtimoiy ko'mir ajratamiz (0,02 mlrd)", { pul: -.02, g: { oila: 2, keksa: 1 } }]] },
-  { k: "maktab_tom", t: m => `${m} maktabida tom oqadi`, ico: "✎", c: "#0f7c74", vaqt: 30,
-    say: (m, n) => `Yomg'ir yog'sa, ${n % 5 + 2} ta sinfga chelak qo'yamiz. Bolalar paltoda o'tiradi.`,
+  { k: "maktab_tom", t: m => ["{0} maktabida tom oqadi", m], ico: "✎", c: "#0f7c74", vaqt: 30,
+    say: (m, n) => ["Yomg'ir yog'sa, {0} ta sinfga chelak qo'yamiz. Bolalar paltoda o'tiradi.", n % 5 + 2],
     ops: [["Tomni ta'mirlash (0,05 mlrd)", { pul: -.05, g: { oila: 3 }, ko: { maktab: .1 } }], ["Kelasi yilgi ta'mir dasturiga", { g: { oila: -1 } }]] },
-  { k: "tibbiyot", t: m => `${m}da oilaviy shifokor punkti yopiq`, ico: "+", c: "#c0392b", vaqt: 30,
-    say: (m, n) => `Punktdagi shifokor nafaqaga chiqqan, o'rniga hech kim yo'q. Bemorlar ${n % 6 + 5} km yuradi.`,
+  { k: "tibbiyot", t: m => ["{0}da oilaviy shifokor punkti yopiq", m], ico: "+", c: "#c0392b", vaqt: 30,
+    say: (m, n) => ["Punktdagi shifokor nafaqaga chiqqan, o'rniga hech kim yo'q. Bemorlar {0} km yuradi.", n % 6 + 5],
     ops: [["Yosh shifokorga uy-joy imtiyozi bilan vakansiya (0,02 mlrd)", { pul: -.02, g: { keksa: 4 } }], ["Haftada ikki kun ko'chma shifokor", { g: { keksa: 2 } }]] },
-  { k: "ish", t: m => `${m}da yoshlar ishsiz`, ico: "⚙", c: "#9a6a12", vaqt: 30,
-    say: (m, n) => `Mahallamizdan ${n * 4} yigit shu yil Rossiyaga ketdi. Bu yerda ish yo'q, bo'lsa ham oyligi kam.`,
+  { k: "ish", t: m => ["{0}da yoshlar ishsiz", m], ico: "⚙", c: "#9a6a12", vaqt: 30,
+    say: (m, n) => ["Mahallamizdan {0} yigit shu yil Rossiyaga ketdi. Bu yerda ish yo'q, bo'lsa ham oyligi kam.", n * 4],
     ops: [["Mahallada tikuv sexi uchun bino va kredit yo'li", { g: { yosh: 3, ishchi: 2 }, ko: { ishsiz: -.05 } }], ["Kasb-hunar kurslariga yo'llanma", { g: { yosh: 2 } }]] },
-  { k: "avtobus", t: m => `${m}ga avtobus qatnamaydi`, ico: "🚌", c: "#2a5ea8", vaqt: 30,
-    say: (m, n) => `Markazga ${n % 5 + 4} km piyoda yuramiz yoki taksiga 15 ming beramiz. Talabalar kuniga 30 ming yo'lkira to'laydi.`,
+  { k: "avtobus", t: m => ["{0}ga avtobus qatnamaydi", m], ico: "🚌", c: "#2a5ea8", vaqt: 30,
+    say: (m, n) => ["Markazga {0} km piyoda yuramiz yoki taksiga 15 ming beramiz. Talabalar kuniga 30 ming yo'lkira to'laydi.", n % 5 + 4],
     ops: [["Yangi yo'nalish uchun tashuvchi tanlovi", { g: { yosh: 2, ishchi: 3 } }], ["Ertalab va kechqurun maktab avtobusi (0,02 mlrd)", { pul: -.02, g: { oila: 2 } }]] },
-  { k: "ichimlik", t: m => `${m}ga ichimlik suvi mashinada keladi`, ico: "💧", c: "#2a8fb5", vaqt: 35,
-    say: (m, n) => `Bir bochka suv ${n * 5} ming so'm. Haftada bir keladi, kelmasa ariq suvini qaynatib ichamiz.`,
+  { k: "ichimlik", t: m => ["{0}ga ichimlik suvi mashinada keladi", m], ico: "💧", c: "#2a8fb5", vaqt: 35,
+    say: (m, n) => ["Bir bochka suv {0} ming so'm. Haftada bir keladi, kelmasa ariq suvini qaynatib ichamiz.", n * 5],
     ops: [["Quduq va suv tozalash qurilmasi (0,15 mlrd)", { pul: -.15, ko: { suv: .3 }, g: { oila: 4 } }], ["Suv mashinasi grafigini kafolatlaymiz (0,01 mlrd)", { pul: -.01, g: { oila: 1 } }]] },
-  { k: "oshxona", t: m => `${m} maktabida oshxona ishlamaydi`, ico: "🍲", c: "#b37609", vaqt: 30,
-    say: (m, n) => `Bolalar ${n % 4 + 6} soat och o'tiradi. Bufetda faqat chips va gazli suv sotiladi.`,
+  { k: "oshxona", t: m => ["{0} maktabida oshxona ishlamaydi", m], ico: "🍲", c: "#b37609", vaqt: 30,
+    say: (m, n) => ["Bolalar {0} soat och o'tiradi. Bufetda faqat chips va gazli suv sotiladi.", n % 4 + 6],
     ops: [["Oshxonani ta'mirlab, issiq ovqat tashkil qilamiz (0,04 mlrd)", { pul: -.04, g: { oila: 3 }, ko: { maktab: .1 } }], ["Bufet assortimentini sog'lom ovqatga almashtirish talabi", { g: { oila: 2 } }]] },
-  { k: "sport", t: m => `${m}da sport maydoni yo'q`, ico: "⚽", c: "#3f8f6b", vaqt: 30,
-    say: (m, n) => `Bolalar yo'lda to'p tepadi, mashinalar orasida. Bo'sh yer bor, faqat ${n % 3 + 1} gektar atrofida.`,
+  { k: "sport", t: m => ["{0}da sport maydoni yo'q", m], ico: "⚽", c: "#3f8f6b", vaqt: 30,
+    say: (m, n) => ["Bolalar yo'lda to'p tepadi, mashinalar orasida. Bo'sh yer bor, faqat {0} gektar atrofida.", n % 3 + 1],
     ops: [["Mini-futbol maydoni va turniklar (0,05 mlrd)", { pul: -.05, g: { yosh: 4 } }], ["Maktab maydonini kechqurun ochiq qilamiz", { g: { yosh: 2 } }]] },
-  { k: "ariq", t: m => `${m}: ariqlar tiqilib qolgan`, ico: "≈", c: "#2a8fb5", vaqt: 25,
-    say: (m, n) => `Ariqlarga axlat tashlashadi, suv tomorqalargacha yetib bormayapti. ${n * 6} xonadonning ekini quriyapti.`,
+  { k: "ariq", t: m => ["{0}: ariqlar tiqilib qolgan", m], ico: "≈", c: "#2a8fb5", vaqt: 25,
+    say: (m, n) => ["Ariqlarga axlat tashlashadi, suv tomorqalargacha yetib bormayapti. {0} xonadonning ekini quriyapti.", n * 6],
     ops: [["Hashar va texnika bilan tozalash, jarima tartibini e'lon qilish", { g: { fermer: 2, oila: 2 } }], ["Mahalla o'zi tozalasin", { g: { oila: -1 } }]] },
-  { k: "uy", t: m => `${m}: yosh oilalar uy kutyapti`, ico: "⌂", c: "#9a6a12", vaqt: 30,
-    say: (m, n) => `Biz ${n % 4 + 3} yildan beri ijarada. Ipoteka uchun boshlang'ich to'lovni yig'olmayapmiz, ijaraning o'zi oylikning yarmi.`,
+  { k: "uy", t: m => ["{0}: yosh oilalar uy kutyapti", m], ico: "⌂", c: "#9a6a12", vaqt: 30,
+    say: (m, n) => ["Biz {0} yildan beri ijarada. Ipoteka uchun boshlang'ich to'lovni yig'olmayapmiz, ijaraning o'zi oylikning yarmi.", n % 4 + 3],
     ops: [["Yosh oilalar uchun subsidiyali ipoteka dasturi bo'yicha ro'yxat va tushuntirish", { g: { yosh: 3, oila: 2 } }], ["Arzon uy-joy qurilishi uchun yer maydonini auksionga chiqaramiz", { g: { yosh: 2 }, pul: .05 }]] }
 ];
 // urgent jobs that come up every day somewhere in the district: two or three of them must be done before the hokim goes home.
 // nz: the order goes to a responsible body and the hokim comes back a month later to check it
 const MTPL = [
-  { k: "tf", t: m => `${m}: transformator yonib ketdi`, ico: "⚡", c: "#e0a030", vaqt: 45, when: () => true,
-    say: (m, n) => `Transformator kechasi yonib ketdi, ${n * 4} xonadon chiroqsiz. Muzlatgichlar eriyapti, nasoslar ham to'xtagan.`,
+  { k: "tf", t: m => ["{0}: transformator yonib ketdi", m], ico: "⚡", c: "#e0a030", vaqt: 45, when: () => true,
+    say: (m, n) => ["Transformator kechasi yonib ketdi, {0} xonadon chiroqsiz. Muzlatgichlar eriyapti, nasoslar ham to'xtagan.", n * 4],
     ops: [["Zaxira transformator bugunoq, ishni o'zim kutib turaman (0,04 mlrd)", { pul: -.04, g: { oila: 3 }, m: { bosim: 2 } }], ["Elektr tarmoqlariga 24 soatlik topshiriq, keyin o'zim tekshiraman", { g: { oila: 1 }, nz: true }]] },
-  { k: "kanal", t: m => `${m}: kanalizatsiya toshib ketdi`, ico: "⚠", c: "#6b8e23", vaqt: 45, when: () => true,
-    say: (m, n) => `Kanalizatsiya quduqlari toshib, ko'chaga oqyapti. Bolalar maktabga shu suv ustidan o'tyapti. Hid uylarga kirdi.`,
+  { k: "kanal", t: m => ["{0}: kanalizatsiya toshib ketdi", m], ico: "⚠", c: "#6b8e23", vaqt: 45, when: () => true,
+    say: (m, n) => ["Kanalizatsiya quduqlari toshib, ko'chaga oqyapti. Bolalar maktabga shu suv ustidan o'tyapti. Hid uylarga kirdi."],
     ops: [["Assenizatsiya mashinalari va ta'mir brigadasi hozir (0,02 mlrd)", { pul: -.02, g: { oila: 3 }, ko: { havo: .3 } }], ["Suvoqovaga ikki kunlik topshiriq, natijani o'zim nazorat qilaman", { g: { oila: 1 }, nz: true }]] },
-  { k: "daraxt", t: m => `${m}: daraxt yiqilib, sim uzildi`, ico: "⚠", c: "#3f7d3a", vaqt: 40, when: S => S.season !== "summer",
-    say: (m, n) => `Kuchli shamolda katta terak yiqilib, elektr simini uzdi. Sim yerda yotibdi, atrofda bolalar o'ynaydi.`,
+  { k: "daraxt", t: m => ["{0}: daraxt yiqilib, sim uzildi", m], ico: "⚠", c: "#3f7d3a", vaqt: 40, when: S => S.season !== "summer",
+    say: (m, n) => ["Kuchli shamolda katta terak yiqilib, elektr simini uzdi. Sim yerda yotibdi, atrofda bolalar o'ynaydi."],
     ops: [["Hududni o'rab, elektrchilar va kran shu zahoti (0,01 mlrd)", { pul: -.01, g: { oila: 3 }, m: { bosim: 2 } }], ["Obodonlashtirish xizmatiga topshiriq, ertaga nazorat", { g: { oila: -1 }, nz: true }]] },
-  { k: "isitish", t: m => `${m} bog'chasida isitish ishlamayapti`, ico: "❄", c: "#4a7fb5", vaqt: 50, when: S => S.season === "winter",
-    say: (m, n) => `Bog'chada xonalar 12 daraja. ${n * 5} bola paltoda o'tiribdi, ikkitasi isitmalab uyga ketdi. Qozonxona pompasi buzilgan.`,
+  { k: "isitish", t: m => ["{0} bog'chasida isitish ishlamayapti", m], ico: "❄", c: "#4a7fb5", vaqt: 50, when: S => S.season === "winter",
+    say: (m, n) => ["Bog'chada xonalar 12 daraja. {0} bola paltoda o'tiribdi, ikkitasi isitmalab uyga ketdi. Qozonxona pompasi buzilgan.", n * 5],
     ops: [["Yangi pompa va vaqtincha elektr isitgichlar, bugun (0,03 mlrd)", { pul: -.03, g: { oila: 4 } }], ["Qozonxona xizmatiga topshiriq, ikki kundan keyin o'zim kelaman", { g: { oila: 1 }, nz: true }]] },
-  { k: "suv", t: m => `${m}ga uch kundan beri suv kelmayapti`, ico: "💧", c: "#2a8fb5", vaqt: 45, when: S => S.season === "summer" || S.season === "spring",
-    say: (m, n) => `Uch kundirki kranlardan suv kelmayapti. Odamlar ariqdan suv tashiyapti, qariyalar chelak ko'tara olmayapti.`,
+  { k: "suv", t: m => ["{0}ga uch kundan beri suv kelmayapti", m], ico: "💧", c: "#2a8fb5", vaqt: 45, when: S => S.season === "summer" || S.season === "spring",
+    say: (m, n) => ["Uch kundirki kranlardan suv kelmayapti. Odamlar ariqdan suv tashiyapti, qariyalar chelak ko'tara olmayapti."],
     ops: [["Suv tashuvchi mashinalar va nasos ta'miri, kechgacha (0,02 mlrd)", { pul: -.02, g: { oila: 3, keksa: 2 }, ko: { suv: .1 } }], ["Suvoqovaga topshiriq: 48 soatda tiklansin, nazoratni o'zim qilaman", { g: { oila: 1 }, nz: true }]] },
-  { k: "lift", t: m => `${m}: liftda odamlar qolib ketdi`, ico: "⇅", c: "#5b5f66", vaqt: 35, when: () => true,
-    say: (m, n) => `To'qqiz qavatli uyda lift o'rtada to'xtab qoldi, ichida ona va ikki bola. Boshqaruv kompaniyasi telefonni ko'tarmayapti.`,
+  { k: "lift", t: m => ["{0}: liftda odamlar qolib ketdi", m], ico: "⇅", c: "#5b5f66", vaqt: 35, when: () => true,
+    say: (m, n) => ["To'qqiz qavatli uyda lift o'rtada to'xtab qoldi, ichida ona va ikki bola. Boshqaruv kompaniyasi telefonni ko'tarmayapti."],
     ops: [["Favqulodda xizmat va boshqaruv kompaniyasi rahbari shu yerga", { g: { oila: 3 }, m: { bosim: 2 } }], ["Odamlarni chiqargach, kompaniyaga liftlarni tekshirish topshirig'i", { g: { oila: 1 }, nz: true }]] },
-  { k: "zahar", t: m => `${m} maktabida ovqatdan zaharlanish`, ico: "+", c: "#c0392b", vaqt: 55, when: () => true,
-    say: (m, n) => `Tushlikdan keyin ${n + 3} o'quvchida qorin og'rig'i, uchtasini tez yordam olib ketdi. Ota-onalar maktab oldiga yig'ilgan.`,
+  { k: "zahar", t: m => ["{0} maktabida ovqatdan zaharlanish", m], ico: "+", c: "#c0392b", vaqt: 55, when: () => true,
+    say: (m, n) => ["Tushlikdan keyin {0} o'quvchida qorin og'rig'i, uchtasini tez yordam olib ketdi. Ota-onalar maktab oldiga yig'ilgan.", n + 3],
     ops: [["Sanitariya xizmati, ovqat yetkazuvchi bilan shartnoma to'xtatiladi", { g: { oila: 4 }, m: { bosim: 3 } }], ["Yetkazuvchiga tekshiruv topshirig'i, natijani o'zim ko'raman", { g: { oila: 1 }, nz: true }]] },
-  { k: "chuqur", t: m => `${m}: yo'l o'pirilib ketdi`, ico: "⚑", c: "#5b5f66", vaqt: 40, when: () => true,
-    say: (m, n) => `Yo'l o'rtasida ikki metrlik o'pirilish. Ostida eski quvur yorilgan bo'lsa kerak. Bir mashina g'ildiragi bilan tushib ketdi.`,
+  { k: "chuqur", t: m => ["{0}: yo'l o'pirilib ketdi", m], ico: "⚑", c: "#5b5f66", vaqt: 40, when: () => true,
+    say: (m, n) => ["Yo'l o'rtasida ikki metrlik o'pirilish. Ostida eski quvur yorilgan bo'lsa kerak. Bir mashina g'ildiragi bilan tushib ketdi."],
     ops: [["To'siq, belgilar va tungi ta'mir (0,03 mlrd)", { pul: -.03, ko: { yol: -.2 }, g: { ishchi: 2 } }], ["Yo'l xizmatiga uch kunlik topshiriq, keyin nazorat", { g: { ishchi: 1 }, nz: true }]] },
-  { k: "gazhid", t: m => `${m}da gaz hidi`, ico: "🔥", c: "#c0392b", vaqt: 40, when: S => S.season === "winter" || S.season === "autumn",
-    say: (m, n) => `Ko'cha bo'ylab gaz hidi. Avariya xizmati bir soatdan beri kelmadi, odamlar uylaridan chiqib turibdi.`,
+  { k: "gazhid", t: m => ["{0}da gaz hidi", m], ico: "🔥", c: "#c0392b", vaqt: 40, when: S => S.season === "winter" || S.season === "autumn",
+    say: (m, n) => ["Ko'cha bo'ylab gaz hidi. Avariya xizmati bir soatdan beri kelmadi, odamlar uylaridan chiqib turibdi."],
     ops: [["Gaz ta'minoti rahbarini chaqiraman, uchastka berkitiladi va tekshiriladi", { g: { oila: 3 }, m: { bosim: 3 } }], ["Avariya xizmatiga topshiriq va butun ko'chada quvurlar tekshiruvi, nazorat menda", { g: { oila: 2 }, nz: true }]] },
-  { k: "quduq", t: m => `${m}: qopqog'i yo'q quduq`, ico: "!", c: "#c0392b", vaqt: 35, when: () => true,
-    say: (m, n) => `Maktab yo'lida kanalizatsiya qudug'ining qopqog'ini o'g'irlab ketishgan. Kechqurun bola tushib ketishiga oz qoldi.`,
+  { k: "quduq", t: m => ["{0}: qopqog'i yo'q quduq", m], ico: "!", c: "#c0392b", vaqt: 35, when: () => true,
+    say: (m, n) => ["Maktab yo'lida kanalizatsiya qudug'ining qopqog'ini o'g'irlab ketishgan. Kechqurun bola tushib ketishiga oz qoldi."],
     ops: [["Hoziroq qopqoq va to'siq qo'yilsin (0,005 mlrd)", { pul: -.005, g: { oila: 3 } }], ["Barcha quduqlarni tekshirish topshirig'i, bir oydan keyin nazorat", { g: { oila: 2 }, nz: true }]] }
 ];
 export function mustTemplates(){
@@ -360,7 +360,7 @@ export function mustTemplates(){
   MTPL.forEach((T, ti) => MAH.forEach(([m, loc], mi) => {
     const [n, female, age] = NAMES[(ti * 2 + mi) % NAMES.length]; const num = 5 + (ti * 3 + mi * 5) % 9;
     out.push({ id: `m_${T.k}_${mi}`, must: true, mtpl: T.k, t: T.t(m), loc, ico: T.ico, c: T.c, vaqt: T.vaqt, when: T.when,
-      who: W(n, `${m} mahallasi`, { seed: 600 + ti * 20 + mi, female, age, scarf: female && age !== "young" ? "#5aa9a1" : null, hat: !female && age === "old" ? "doppi" : "none" }),
+      who: W(n, ["{0} mahallasi", m], { seed: 600 + ti * 20 + mi, female, age, scarf: female && age !== "young" ? "#5aa9a1" : null, hat: !female && age === "old" ? "doppi" : "none" }),
       say: T.say(m, num), ops: T.ops });
   }));
   return out;
@@ -370,7 +370,7 @@ export function templateSpots(){
   TPL.forEach((T, ti) => MAH.forEach(([m, loc], mi) => {
     const [n, female, age] = NAMES[(ti + mi) % NAMES.length]; const num = 7 + (ti * 3 + mi * 5) % 9;
     out.push({ id: `t_${T.k}_${mi}`, tpl: T.k, t: T.t(m), loc, ico: T.ico, c: T.c, vaqt: T.vaqt, when: () => true,
-      who: W(n, `${m} mahallasi`, { seed: 300 + ti * 10 + mi, female, age, scarf: female && age !== "young" ? "#c0504d" : null, hat: !female && age === "old" ? "doppi" : "none" }),
+      who: W(n, ["{0} mahallasi", m], { seed: 300 + ti * 10 + mi, female, age, scarf: female && age !== "young" ? "#c0504d" : null, hat: !female && age === "old" ? "doppi" : "none" }),
       say: T.say(m, num), ops: T.ops });
   }));
   return out;

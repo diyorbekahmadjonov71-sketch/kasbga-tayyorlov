@@ -3884,7 +3884,7 @@ uniform sampler2D tChiroq; uniform vec4 uChiroq; uniform vec3 uChiroqC; uniform 
 .row{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:8px 0 4px}
 .note{font-size:11.5px;color:#56707a;margin-top:12px;line-height:1.4}
 .grp{display:grid;gap:7px}
-.grp div{display:grid;grid-template-columns:96px 1fr 30px;gap:8px;align-items:center;font-size:12.5px}
+.grp div{display:grid;grid-template-columns:112px 1fr 30px;gap:8px;align-items:center;font-size:12.5px}
 .grp div span{font-weight:600}
 .grp div small{grid-column:1/-1;color:#56707a;margin-top:-6px;font-size:11px}
 /* case header */
@@ -4189,8 +4189,9 @@ uniform sampler2D tChiroq; uniform vec4 uChiroq; uniform vec3 uChiroqC; uniform 
   .hk .hk-m small{display:block!important;overflow:hidden;text-overflow:ellipsis;line-height:1.15;font-size:9.5px!important}.hk .hk-m small b{display:block;font-size:12.5px!important}.hk .hk-m .sh{display:block!important}
   .hk .hk-btns{flex:none;width:auto!important;gap:3px}.hk .hk-btns .hk-b{min-height:34px;padding:3px 6px;font-size:11.5px}
   .hk .hk-btns .hk-b.pz{font-size:0;padding:3px 9px}.hk .hk-b.pz::before{margin:0}
+  .hk:not(.tk):not(.cg):not(:lang(uz)) .hk-btns .hk-b:not(.vo):not(.pz){padding:3px 4px;font-size:10.8px}.hk:not(.tk):not(.cg):not(:lang(uz)) .hk-btns .hk-b.vo,.hk:not(.tk):not(.cg):not(:lang(uz)) .hk-btns .hk-b.pz{padding:3px 7px} /* ruscha va inglizcha so'zlar uzunroq */
 }
-@media (max-height:500px) and (min-width:560px) and (max-width:700px){.hk .hk-me{display:none}.hk .hk-m{padding:2px 4px}.hk .hk-m small b{font-size:12px!important}}
+@media (max-height:500px) and (min-width:560px) and (max-width:700px){.hk .hk-me{display:none}.hk .hk-m{padding:2px 4px}.hk .hk-m small b{font-size:12px!important}.hk:not(.tk):not(.cg):lang(ru) .hk-m small{font-size:9px!important}}
 @media (max-width:1279px) and (min-width:761px){ /* planshet va kichik oyna: ko'rsatkichlar bitta qatorda */
   .hk .hk-ms{flex-wrap:nowrap;gap:4px;min-width:0}.hk .hk-m{min-width:0!important;flex:0 1 auto;padding:4px 6px}.hk .hk-m small{gap:5px;white-space:nowrap}
   .hk:not(.tk) .hk-m .lg{display:none}.hk:not(.tk) .hk-m .sh{display:inline}
@@ -4202,6 +4203,7 @@ uniform sampler2D tChiroq; uniform vec4 uChiroq; uniform vec3 uChiroqC; uniform 
 @media (max-width:820px) and (min-width:761px){.hk .hk-m{padding:4px 5px}.hk .hk-m small b{font-size:12.5px}}
 @media (max-width:420px){ /* narrow phone: seven buttons beside the photo (with the pause button) */
   .hk:not(.tk) .hk-btns{gap:2px}.hk:not(.tk) .hk-btns .hk-b{padding:3px 4px}.hk:not(.tk) .hk-btns .hk-b.vo,.hk:not(.tk) .hk-btns .hk-b.pz{padding:3px 7px}
+  .hk:not(.tk):not(.cg):lang(ru) .hk-btns .hk-b:not(.vo):not(.pz){font-size:10.8px}
 }
 `;var Vy=`/* Shahar o'yinlari (taksi, YPX) interfeysi */
 .tk{--t:#1d4f91;--t2:#163c6e;--gold:#f2c14e;background:#a9d6ea}

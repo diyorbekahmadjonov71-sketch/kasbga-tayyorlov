@@ -1,0 +1,620 @@
+# m_qish
+Qahraton
+Лютый холод
+Deep freeze
+
+Yanvar, tungi soat 2. Termometr −18 °C. Telefon jiringladi.
+Январь, два часа ночи. Термометр показывает −18 °C. Звонит телефон.
+January, two in the morning. The thermometer says −18 °C. The phone rings.
+
+Oqsoyda transformator yonib ketdi. 1 200 xonadon chiroqsiz. Tuman bo'yicha gaz bosimi ham tushib ketdi, ko'p uylarda qozon o'chgan.
+В Аксае сгорел трансформатор. 1 200 домов без света. Давление газа упало по всему району, во многих домах погасли котлы.
+A transformer has burned out in Oqsoy. 1,200 homes have no power. Gas pressure has dropped across the district and boilers have gone out in many homes.
+
+Tug'ruqxona generatorda, yoqilg'i 8 soatga yetadi.
+Роддом на генераторе, топлива хватит на 8 часов.
+The maternity hospital is on a generator with fuel for 8 hours.
+
+Birinchi qaror. Vaqt kam.
+Первое решение. Времени мало.
+Your first decision. There's little time.
+
+Shtab: tug'ruqxona va poliklinikaga yoqilg'i, avariya brigadasi Oqsoyga, maktablarni isitish punktiga aylantirish
+Штаб: топливо роддому и поликлинике, аварийная бригада в Аксай, школы сделать пунктами обогрева
+Set up a headquarters: fuel for the maternity hospital and clinic, a repair crew to Oqsoy, schools as warming points
+
+Ertalabgacha 3 ta maktab isitish punktiga aylandi: choy, adyol, zaryad uchun rozetka. Tug'ruqxona yoqilg'i bilan ta'minlandi.
+К утру 3 школы стали пунктами обогрева: чай, одеяла, розетки для зарядки. Роддом обеспечили топливом.
+By morning 3 schools were warming points, with tea, blankets and sockets for charging phones. The maternity hospital got its fuel.
+
+Avval viloyat ruxsatini kutamiz, o'zboshimchalik qilmaymiz
+Сначала дождёмся разрешения области, без самоуправства
+Wait for the region's permission first, no acting on our own
+
+Ruxsat ertalab 9 da keldi. Tun davomida odamlar o'zlari gulxan yoqib isindi.
+Разрешение пришло в 9 утра. Всю ночь люди сами грелись у костров.
+Permission came at 9 in the morning. All night people had warmed themselves around bonfires.
+
+Ertalab ko'ramiz
+Посмотрим утром
+We'll see in the morning
+
+Ertalab tug'ruqxona generatori o'chib qolgani ma'lum bo'ldi. Bemorlar boshqa tumanga ko'chirildi.
+Утром выяснилось, что генератор роддома заглох. Пациентов перевезли в другой район.
+In the morning it turned out the maternity hospital's generator had stopped. The patients were moved to another district.
+
+Gazlashtirilmagan 3 600 xonadon isitish mavsumida elektrni imtiyozli bazaviy me'yorda oladi. Ro'yxat avtomatik, ariza talab qilinmaydi. Odamlar buni bilmaydi.
+3 600 домов без газа получают электричество в отопительный сезон по льготной базовой норме. Список автоматический, заявление не нужно. Люди об этом не знают.
+The 3,600 homes without gas get electricity at a reduced basic rate in the heating season. The list is automatic, no application needed. People don't know that.
+
+Soat 7 da viloyatdan qo'ng'iroq.
+В 7 часов звонок из области.
+At 7 o'clock there's a call from the region.
+
+Eshitdim. Bloggerlarga hech narsa demang. Hammasi joyida, vaziyat nazoratda, deb yozing.
+Я слышал. Блогерам ничего не говорите. Напишите: всё в порядке, ситуация под контролем.
+I've heard. Don't tell the bloggers anything. Write that everything is fine and the situation is under control.
+
+Aholiga rost gapiraman: nima bo'ldi, qachon tiklanadi, qayerda isinish mumkin
+Скажу людям правду: что случилось, когда починят, где можно согреться
+Tell people the truth: what happened, when it will be fixed, where they can get warm
+
+Ochiq xabar vahimani kamaytirdi: odamlar isitish punktlariga keldi, telefonlar tinchidi.
+Открытое сообщение уменьшило панику: люди пришли в пункты обогрева, телефоны утихли.
+The open message calmed the panic: people came to the warming points and the phones went quiet.
+
+«Vaziyat nazoratda» deb yozamiz
+Напишем: «Ситуация под контролем»
+Write that “the situation is under control”
+
+Oqsoyliklar o'z uylaridan videolar joylay boshladi: muzlagan derazalar, qorong'i ko'chalar.
+Жители Аксая начали выкладывать видео из своих домов: обледеневшие окна, тёмные улицы.
+People in Oqsoy began posting videos from their homes: frozen windows, dark streets.
+
+Transformator kechqurun almashtirildi.
+Трансформатор заменили к вечеру.
+The transformer was replaced by evening.
+
+# n_qish_fosh
+«Vaziyat nazoratda» va muzlagan uylar
+«Ситуация под контролем» и замёрзшие дома
+“Under control”, and frozen homes
+
+Rasmiy xabar va aholi videolari yonma-yon tarqaldi. Ishonchni yo'qotish bir kecha, tiklash esa oylar oladi.
+Официальное сообщение и видео жителей разошлись рядом. Потерять доверие можно за ночь, а возвращать его придётся месяцами.
+The official message and the residents' videos spread side by side. Trust can be lost overnight; winning it back takes months.
+
+# v_sovuq_uy
+Sovuq uy
+Холодный дом
+A cold house
+
+Hamida opa, 74 yosh, yolg'iz yashaydi.
+Хамида-опа, 74 года, живёт одна.
+Hamida opa, 74, lives alone.
+
+Uyimda pech bor, ko'mir tugadi. Elektr isitkich yoqsam, to'lovga pensiyam yetmaydi.
+Дома печь, а уголь кончился. Включу обогреватель — пенсии на оплату не хватит.
+I have a stove, but I'm out of coal. If I turn on the electric heater, my pension won't cover the bill.
+
+Ijtimoiy xodim bugunoq ko'mir olib boradi. Imtiyozli elektr me'yori ro'yxatida bor-yo'qligini tekshiramiz
+Соцработник отвезёт уголь сегодня же. Проверим, есть ли она в списке льготной нормы электричества
+A social worker takes her coal today. Check if she's on the reduced electricity list
+
+Hamida opa ro'yxatda ekan, lekin bilmagan. Endi isitkichni qo'rqmay yoqadi.
+Оказалось, Хамида-опа в списке, просто не знала. Теперь она включает обогреватель без страха.
+It turned out Hamida opa was on the list and didn't know it. Now she turns her heater on without fear.
+
+Mahalla raisiga topshiraman
+Поручу председателю махалли
+Leave it to the mahalla chairman
+
+Mahalla raisi ikki kundan keyin bordi.
+Председатель махалли пришёл через два дня.
+The mahalla chairman went two days later.
+
+Keyingi qabulga keling
+Приходите на следующий приём
+Come to the next reception
+
+Keyingi qabul bir oydan keyin edi.
+Следующий приём был через месяц.
+The next reception was a month away.
+
+# v_talaba
+Grant uchun tayyorgarlik
+Подготовка к гранту
+Studying for a grant
+
+Ulug'bek, 17 yosh, 11-sinf.
+Улугбек, 17 лет, 11-й класс.
+Ulug'bek, 17, in his last year of school.
+
+Universitetga tayyorlanyapman, lekin tumanda ingliz tili va matematika bo'yicha bepul kurs yo'q. Repetitorga oyiga 1,2 mln kerak.
+Готовлюсь в университет, но в районе нет бесплатных курсов по английскому и математике. Репетитору нужно 1,2 млн в месяц.
+I'm preparing for university, but there are no free English or maths courses in the district. A tutor costs 1.2 million a month.
+
+IT-markaz va maktablarda kechki bepul kurslar: eng yaxshi o'qituvchilarga qo'shimcha to'lov (0,7 mlrd)
+Бесплатные вечерние курсы в IT-центре и школах: доплата лучшим учителям (0,7 млрд)
+Free evening courses at the IT centre and schools, with extra pay for the best teachers (0.7 bn)
+
+Yozgacha 230 o'quvchi kursga qatnadi.
+До лета на курсы ходили 230 учеников.
+230 pupils attended the courses before summer.
+
+Homiy topib, faqat a'lochilarga grant beramiz
+Найдём спонсора и дадим гранты только отличникам
+Find a sponsor and give grants only to the top pupils
+
+20 ta grant bor edi, ariza 300 ta.
+Грантов было 20, заявок 300.
+There were 20 grants and 300 applications.
+
+Mustaqil o'qing, internet bor-ku
+Занимайтесь сами, интернет же есть
+Study on your own, you have the internet
+
+Ulug'bek indamay chiqib ketdi.
+Улугбек молча вышел.
+Ulug'bek left without a word.
+
+# m_sel
+Sel xavfi
+Угроза селя
+Mudflow warning
+
+Uch kundan beri yomg'ir. Favqulodda vaziyatlar bo'limi ogohlantirdi: tog'larda sel xavfi yuqori.
+Третий день дождь. Отдел по чрезвычайным ситуациям предупредил: в горах высокая угроза селя.
+It has been raining for three days. The emergency department has warned of a high risk of mudflows in the mountains.
+
+Oqsoy daryosi bo'yida 46 xonadon xavfli zonada. Odamlar uyini tashlab ketishni istamaydi.
+У реки Аксай 46 домов в опасной зоне. Люди не хотят бросать свои дома.
+46 homes by the Oqsoy river are in the danger zone. People don't want to leave them.
+
+Ko'chirish 0,9 mlrd: maktab sport zali, ovqat, transport. Agar sel kelmasa, «behuda vahima» deyishadi.
+Эвакуация — 0,9 млрд: школьный спортзал, еда, транспорт. Если сель не придёт, скажут: «Зря паниковали».
+Evacuation costs 0.9 bn: a school gym, food, transport. If no mudflow comes, they'll say you panicked for nothing.
+
+Majburiy ko'chirish: hozir, kechasi
+Обязательная эвакуация: сейчас, ночью
+Compulsory evacuation: now, at night
+
+Ko'pchilik norozi bo'lib, sport zaliga ko'chdi.
+Большинство с недовольством перебралось в спортзал.
+Most people moved to the gym, unhappy about it.
+
+Ixtiyoriy ko'chirish va qum qoplari bilan dambani mustahkamlash
+Добровольная эвакуация и укрепление дамбы мешками с песком
+Voluntary evacuation, and strengthen the dam with sandbags
+
+Qum qoplari bilan 300 metr damba tiklandi. 46 oiladan 19 tasi ko'chdi.
+Мешками с песком подняли 300 метров дамбы. Из 46 семей уехали 19.
+300 metres of the dam were built up with sandbags. 19 of the 46 families left.
+
+Kutamiz: ehtimol sel kelmaydi
+Ждём: возможно, сель не придёт
+Wait: the mudflow may never come
+
+Kecha tinch o'tdi...
+Ночь прошла спокойно...
+The night was quiet...
+
+Tong otishi bilan tog'dan loyqa oqim tushdi.
+На рассвете с гор сошёл грязевой поток.
+At dawn a torrent of mud came down from the mountains.
+
+Uylarni suv bosdi, lekin hech kim jabrlanmadi. Odamlar «yaxshiyamki ko'chirdingiz» demoqda.
+Дома затопило, но никто не пострадал. Люди говорят: «Хорошо, что вы нас вывезли».
+The houses were flooded, but nobody was hurt. People are saying, “Thank goodness you moved us.”
+
+Damba bir qismini to'xtatdi, lekin 27 xonadonni suv bosdi. 9 kishi kasalxonaga yotqizildi.
+Часть потока дамба остановила, но 27 домов затопило. 9 человек попали в больницу.
+The dam held back part of it, but 27 homes were flooded. 9 people were taken to hospital.
+
+Zararni hisoblash va kompensatsiya: zaxira jamg'armasidan (2 mlrd)
+Посчитать ущерб и выплатить компенсацию из резервного фонда (2 млрд)
+Assess the damage and pay compensation from the reserve fund (2 bn)
+
+Komissiya bir hafta ichida har bir xonadonni xatlab chiqdi.
+За неделю комиссия обошла каждый дом.
+Within a week the commission had visited every home.
+
+Uylarni xavfsiz joyga ko'chirish uchun yer ajratish: daryo bo'yida qurilishni taqiqlash
+Выделить землю, чтобы переселить людей в безопасное место, а у реки запретить строить
+Allocate land in a safe place for new homes and ban building by the river
+
+Uzoq muddatli yechim. Keyingi selda bu zona bo'sh bo'ladi.
+Долгосрочное решение. К следующему селю эта зона будет пустой.
+A long-term solution. When the next mudflow comes, this zone will be empty.
+
+# v_fermer_urug
+O'g'it narxi
+Цена удобрений
+The price of fertiliser
+
+Qodir aka yana keldi.
+Снова пришёл Кодир-ака.
+Qodir aka is back.
+
+O'g'it narxi oshdi, bank kredit bermayapti: «Garov yo'q» deydi. Ekish muddati o'tib ketyapti.
+Удобрения подорожали, банк кредит не даёт: «Нет залога». А сроки сева уходят.
+Fertiliser has gone up, and the bank won't lend: “no collateral”. The sowing season is slipping away.
+
+Fermerlar kooperativi: birgalikda ulgurji xarid va garov o'rniga kelajakdagi hosil shartnomasi
+Кооператив фермеров: общая оптовая закупка, а вместо залога договор на будущий урожай
+A farmers' cooperative: buy wholesale together and use the coming harvest as security
+
+Kooperativ 26 fermerni birlashtirdi. Narx 15% arzonga tushdi.
+Кооператив объединил 26 фермеров. Цена упала на 15%.
+The cooperative brought 26 farmers together. The price came down by 15%.
+
+Hokimlik nomidan bankka kafolat xati
+Гарантийное письмо банку от имени хокимията
+A letter of guarantee to the bank from the district office
+
+Hokimlikning bunday kafolat berish vakolati yo'q. Bank xatni qabul qilmadi.
+У хокимията нет полномочий давать такие гарантии. Банк письмо не принял.
+The district office has no authority to give such guarantees. The bank rejected the letter.
+
+Bozor iqtisodiyoti, o'zingiz hal qiling
+Рыночная экономика, решайте сами
+It's a market economy, sort it out yourself
+
+Qodir aka uch gektarni ekmay qoldirdi.
+Кодир-ака оставил три гектара незасеянными.
+Qodir aka left three hectares unsown.
+
+# v_direktor
+Maktab direktori
+Директор школы
+The head teacher
+
+Gulnora Ergasheva, 14-maktab direktori.
+Гульнора Эргашева, директор школы № 14.
+Gulnora Ergasheva, head of School 14.
+
+Rahmat sizga. Ilova ochilgach uchinchi smena yo'qoldi. Endi boshqa iltimos: o'qituvchilarni yig'ilish va hisobotlarga juda ko'p chaqirishadi.
+Спасибо вам. С новой пристройкой третья смена исчезла. Теперь другая просьба: учителей слишком часто вызывают на собрания и за отчётами.
+Thank you. Since the extension opened, the third shift is gone. Now another request: teachers are called to too many meetings and asked for too many reports.
+
+Uchinchi smena davom etyapti. O'qituvchilar charchagan, bolalar kechki 6 da uyga ketadi. Bundan tashqari, o'qituvchilarni yig'ilish va hisobotlarga juda ko'p chaqirishadi.
+Третья смена всё ещё есть. Учителя устали, дети уходят домой в шесть вечера. К тому же учителей слишком часто вызывают на собрания и за отчётами.
+The third shift is still going. The teachers are exhausted and the children go home at six in the evening. On top of that, teachers are called to too many meetings and asked for too many reports.
+
+O'qituvchilarni dars vaqtida tadbir va yig'ilishlarga chaqirishni taqiqlovchi buyruq chiqaraman
+Издам приказ: не вызывать учителей на мероприятия и собрания во время уроков
+Issue an order banning calling teachers to events and meetings during lessons
+
+Viloyat bo'limi «tadbirlarga odam kerak» deb norozi. Ammo darslar qoldirilmay qoldi.
+Областной отдел недоволен: «На мероприятия нужны люди». Зато уроки больше не срываются.
+The regional department is unhappy: “We need people at events.” But lessons are no longer cancelled.
+
+Hisobotlarni bitta elektron shaklga birlashtiramiz
+Объединим отчёты в одну электронную форму
+Combine the reports into one electronic form
+
+O'qituvchilar haftasiga 3 soat tejadi.
+Учителя стали экономить 3 часа в неделю.
+The teachers now save 3 hours a week.
+
+Hamma joyda shunday, chidash kerak
+Так везде, надо терпеть
+It's the same everywhere, you have to put up with it
+
+Ikki yosh o'qituvchi xususiy maktabga ketdi.
+Два молодых учителя ушли в частную школу.
+Two young teachers left for a private school.
+
+# v_issiq
+Jazirama
+Зной
+Heatwave
+
+Iyul. Havo +44 °C. Poliklinika bosh shifokori qo'ng'iroq qildi.
+Июль. На улице +44 °C. Звонит главный врач поликлиники.
+July. It's 44 °C outside. The head doctor of the clinic is calling.
+
+Issiq urishi bilan keksalar ko'p kelyapti. Ba'zi mahallalarda elektr cheklovlari tufayli konditsioner ham ishlamayapti.
+Много пожилых с тепловым ударом. В некоторых махаллях из-за ограничений электричества не работают и кондиционеры.
+Lots of elderly people are coming in with heatstroke. In some mahallas the air conditioners aren't working either because of power cuts.
+
+Masjid, maktab va kutubxonalarda salqin xonalar, mahalla yettiligi yolg'iz keksalarni xatlab chiqsin
+Прохладные комнаты в мечетях, школах и библиотеках, а «семёрка» махалли обойдёт одиноких пожилых
+Cool rooms in mosques, schools and libraries, and the mahalla team visits every elderly person living alone
+
+Mahalla yettiligi 1 100 yolg'iz keksani ro'yxatga oldi, har kuni xabar oladi.
+«Семёрка» махалли взяла на учёт 1 100 одиноких пожилых и навещает их каждый день.
+The mahalla team registered 1,100 elderly people living alone and checks on them every day.
+
+Telegramda ogohlantirish e'lon qilamiz
+Дадим предупреждение в Telegram
+Post a warning on Telegram
+
+Ogohlantirish yetib bordi, lekin yolg'iz keksalarning ko'pi Telegramdan foydalanmaydi.
+Предупреждение разошлось, но большинство одиноких пожилых Telegram не пользуется.
+The warning went out, but most elderly people living alone don't use Telegram.
+
+Bu sog'liqni saqlash bo'limining ishi
+Это дело отдела здравоохранения
+That's the health department's job
+
+Shu hafta tez yordam chaqiruvlari 60% oshdi.
+За неделю вызовов скорой стало больше на 60%.
+Ambulance calls went up 60% this week.
+
+# m_yoz
+Suv navbati
+Очередь за водой
+Queue for water
+
+Yoz. Suv iste'moli eng yuqori nuqtada.
+Лето. Потребление воды на пике.
+Summer. Water use is at its peak.
+
+Sho'rko'lda yangi quvur ishlayapti. Ammo nasos stansiyasi kuchsiz: kechqurun yuqori ko'chalarga suv yetib bormayapti.
+В Шуркуле работает новый водопровод. Но насосная станция слабая: вечером до верхних улиц вода не доходит.
+Shorkol's new pipes are working. But the pumping station is weak, and in the evening water doesn't reach the upper streets.
+
+Sho'rko'lning yarmi suvga ulangan. Qolgan 1 500 kishi hamon mashinadan suv sotib olyapti, poliklinikada ichburug' holatlari ko'paydi.
+Половина Шуркуля подключена к воде. Остальные 1 500 человек всё ещё покупают её с машины, в поликлинике стало больше случаев дизентерии.
+Half of Shorkol is connected. The other 1,500 people still buy water from the truck, and the clinic sees more dysentery.
+
+Sho'rko'lda ichburug' bilan 64 bola kasalxonaga tushdi. Sanepid xulosasi: ifloslangan suv.
+В Шуркуле 64 ребёнка попали в больницу с дизентерией. Заключение санэпидстанции: загрязнённая вода.
+64 children from Shorkol are in hospital with dysentery. The sanitary service's finding: contaminated water.
+
+Variantlar ham, narxi ham har xil.
+Варианты разные, и цены разные.
+There are different options at different prices.
+
+Yangi nasos va to'liq tarmoq (9 mlrd)
+Новый насос и полная сеть (9 млрд)
+A new pump and the full network (9 bn)
+
+Uzoq muddatli yechim, lekin byudjetning katta qismi ketdi.
+Долгосрочное решение, но ушла большая часть бюджета.
+A long-term solution, but it took a large part of the budget.
+
+Suv tashish grafigi va bepul suv mashinalari (1,5 mlrd), quvur keyingi yil
+График подвоза и бесплатные водовозы (1,5 млрд), трубы в следующем году
+A delivery schedule and free water trucks (1.5 bn), with pipes next year
+
+Vaqtinchalik yechim. Yozdan omon chiqildi, muammo qoldi.
+Временное решение. Лето пережили, проблема осталась.
+A temporary solution. You got through the summer; the problem remains.
+
+Tashabbusli budjetga loyiha qilib kiritish
+Внести проектом в «Инициативный бюджет»
+Enter it as a project in the participatory budget
+
+Ovoz berish kuzda bo'ladi. Bu yoz baribir suvsiz o'tadi.
+Голосование будет осенью. Это лето всё равно пройдёт без воды.
+The vote is in autumn. This summer will pass without water anyway.
+
+# f_park_qongiroq
+«Bo'sh tutib turing»
+«Придержите участок»
+“Keep that land free”
+
+Avgust oxiri. Viloyat hokimining birinchi o'rinbosari Botir Salimov qo'ng'iroq qildi.
+Конец августа. Звонит первый заместитель хокима области Ботир Салимов.
+Late August. Botir Salimov, first deputy to the regional governor, is on the phone.
+
+Istiqlol bog'i yonidagi 2 gektar bormi? Hech kimga bermay turing. Yaxshi investor bor, kuzda gaplashamiz.
+Те 2 гектара у парка Истиклол свободны? Никому не отдавайте. Есть хороший инвестор, осенью поговорим.
+Those 2 hectares by Istiqlol Park, are they free? Don't give them to anyone. I have a good investor, we'll talk in autumn.
+
+U yer parkning bir qismi, 60 ga yaqin katta daraxt bor. Yonidagi yangi massivdan 900 oila ko'chib kelmoqda, 14-maktab esa to'lib ketgan.
+Эта земля — часть парка, там около 60 больших деревьев. В новый массив рядом въезжают 900 семей, а школа № 14 переполнена.
+That land is part of the park, with about 60 big trees. 900 families are moving into the new estate next to it, and School 14 is overcrowded.
+
+Tushunarli
+Понятно
+I understand
+
+Kuzda nima bo'lishini kutasiz.
+Вы ждёте, что будет осенью.
+You wait to see what autumn brings.
+
+Qanday investor? Auksion bo'ladimi?
+Какой инвестор? Аукцион будет?
+What investor? Will there be an auction?
+
+Hammasini vaqti kelganda bilasiz.
+Всему своё время, узнаете.
+You'll find out when the time comes.
+
+# v_park_ota_ona
+Massivga maktab
+Школа для массива
+A school for the estate
+
+Yangi massivdagi ota-onalar tashabbus guruhi.
+Инициативная группа родителей из нового массива.
+A parents' group from the new estate.
+
+900 oila ko'chib keldi. Yaqin atrofda maktab yo'q, 14-maktab bolalarni qabul qilmayapti. Bog' yonidagi bo'sh yerga maktab qurilsa, bolalar piyoda boradi.
+Въехали 900 семей. Рядом школы нет, школа № 14 детей не принимает. Если построить школу на свободной земле у парка, дети будут ходить пешком.
+900 families have moved in. There's no school nearby, and School 14 isn't taking any more children. If a school were built on the free land by the park, they could walk there.
+
+Bu yerni maktab uchun ko'rib chiqaman, investitsiya dasturiga kiritamiz
+Рассмотрю эту землю под школу, внесём в инвестиционную программу
+I'll look at the land for a school and we'll put it in the investment programme
+
+Ota-onalar 1 400 imzoli petitsiya qoldirdi.
+Родители оставили петицию с 1 400 подписями.
+The parents left a petition with 1,400 signatures.
+
+Bu yer boshqa maqsadga mo'ljallangan
+Эта земля предназначена для других целей
+That land is meant for something else
+
+Qanday maqsadga? Nega hech kim bilmaydi?
+Для каких целей? Почему никто не знает?
+For what? Why does nobody know?
+
+Hozircha aniq javob bera olmayman
+Пока не могу дать точного ответа
+I can't give a definite answer yet
+
+Ota-onalar petitsiyani baribir qoldirib ketdi.
+Родители всё равно оставили петицию.
+The parents left the petition all the same.
+
+# v_madina
+Mish-mishlar
+Слухи
+Rumours
+
+Madina Tursunova yana keldi.
+Снова пришла Мадина Турсунова.
+Madina Tursunova is back.
+
+Istiqlol bog'i yonidagi yer «katta odamlarga» berilarmish, degan gap yuribdi. Rostmi?
+Говорят, землю у парка Истиклол отдают «большим людям». Это правда?
+There's talk that the land by Istiqlol Park is going to “important people”. Is it true?
+
+Hech qanday qaror yo'q. Yer bo'yicha har qanday qaror faqat ochiq auksion va jamoatchilik muhokamasi orqali bo'ladi
+Никакого решения нет. Любое решение по земле будет только через открытый аукцион и общественное обсуждение
+There's no decision. Any decision on that land will be made only through an open auction and public discussion
+
+Yozib qo'ydim. Shu so'zlaringizni eslab qolaman.
+Записала. Я запомню эти слова.
+I've written that down. I'll remember those words.
+
+Izoh yo'q
+Без комментариев
+No comment
+
+«Izoh yo'q» ham javob.
+«Без комментариев» — тоже ответ.
+“No comment” is an answer too.
+
+Bunday gaplarni tarqatmang
+Не распространяйте такие слухи
+Don't spread rumours like that
+
+Demak, gap bor ekan.
+Значит, что-то есть.
+So there is something to it.
+
+# m_buyruq
+Buyruq
+Приказ
+The order
+
+Oktabr. Kechqurun soat 9 da maxsus telefon jiringladi.
+Октябрь. В девять вечера зазвонил специальный телефон.
+October. At nine in the evening the special phone rings.
+
+Eshit. Istiqlol bog'i yonidagi 2 gektarni «Oltin Saroy Invest»ga savdo markazi uchun berasan. Auksionsiz. Vazirlar Mahkamasi qarori keyin chiqadi, hozircha sen farmoyish chiqar. Ertaga ertalab loyiha stolimda bo'lsin.
+Слушай. 2 гектара у парка Истиклол отдашь «Oltin Saroy Invest» под торговый центр. Без аукциона. Решение Кабинета Министров выйдет потом, а пока выпусти распоряжение ты. Завтра утром проект должен быть у меня на столе.
+Listen. You'll give the 2 hectares by Istiqlol Park to Oltin Saroy Invest for a shopping centre. No auction. The Cabinet of Ministers' decision will come later; for now you issue the order. I want the draft on my desk tomorrow morning.
+
+Bu masalani telefonda muhokama qilmaymiz. Tushundingmi?
+По телефону мы это не обсуждаем. Ты {ayol:поняла|понял}?
+We don't discuss this on the phone. Do you understand?
+
+Siz bilasiz: qishloq xo'jaligiga mo'ljallanmagan bo'sh yer tadbirkorlik uchun faqat E-IJRO AUKSION orqali beriladi. Istisno faqat Prezident yoki Vazirlar Mahkamasi qarori bilan. Bunday qaror yo'q. Parkdagi 60 ta daraxt esa moratoriy ostida.
+Вы знаете: свободную несельскохозяйственную землю для бизнеса дают только через E-IJRO AUKSION. Исключение — только по решению Президента или Кабинета Министров. Такого решения нет. А 60 деревьев парка под мораторием.
+You know the law: vacant non-agricultural land goes to businesses only through E-IJRO AUKSION. The only exception is a decision by the President or the Cabinet of Ministers. There is no such decision. And the park's 60 trees are under the moratorium.
+
+Shu yerni ota-onalar maktab uchun so'rab turibdi. 14-maktab to'lgan.
+Эту же землю родители просят под школу. Школа № 14 переполнена.
+The parents are asking for the same land for a school. School 14 is full.
+
+Javob bering.
+Ответьте.
+Answer him.
+
+Bajaraman
+Выполню
+I'll do it
+
+Avval yozma topshiriq bering
+Сначала дайте письменное поручение
+Give me the order in writing first
+
+Yozma?! Sen menga shart qo'yyapsanmi? Ertaga farmoyish bo'lmasa, sening o'rningga boshqasi o'tiradi.
+Письменное?! Ты мне условия ставишь? Не будет завтра распоряжения — на твоём месте сядет другой.
+In writing?! Are you setting me conditions? If there's no order tomorrow, someone else will be sitting in your chair.
+
+Yozma topshiriq yo'q. Lekin endi hamma narsa aniq: bu buyruq qonuniy bo'lsa, nega yozmaydi?
+Письменного поручения нет. Но теперь всё ясно: если приказ законный, почему он его не пишет?
+There is no written order. But now everything is clear: if the order is legal, why won't he put it in writing?
+
+Rad etaman
+Отказываюсь
+I refuse
+
+Rad etaman: yer faqat auksion orqali, park daraxtlari himoyada. Bu yerga maktab qurish taklifini kiritaman
+Отказываюсь: земля только через аукцион, деревья парка под защитой. Внесу предложение построить здесь школу
+I refuse: the land goes only through an auction and the park's trees are protected. I'll propose building a school there
+
+Farmoyish ertalab imzolandi. Uch kundan keyin parkka ekskavatorlar kirdi.
+Утром распоряжение подписано. Через три дня в парк въехали экскаваторы.
+The order was signed in the morning. Three days later the excavators drove into the park.
+
+Kechqurun investor Anvar Rahimov o'zi keldi.
+Вечером пришёл сам инвестор, Анвар Рахимов.
+In the evening the investor, Anvar Rahimov, came in person.
+
+Hokim {ayol:opa|aka}, katta rahmat. Bizdan ham minnatdorchilik bo'ladi.
+Хоким, огромное спасибо. С нашей стороны тоже будет благодарность.
+Governor, thank you so much. We'll show our gratitude too.
+
+Stolga qalin paket qo'ydi.
+Он положил на стол толстый пакет.
+He put a thick package on the desk.
+
+Olaman
+Возьму
+Take it
+
+Paket seyfga tushdi. Endi siz bu sxemaning bir qismisiz.
+Пакет лёг в сейф. Теперь вы часть этой схемы.
+The package went into the safe. Now you are part of the scheme.
+
+Paketni olmayman. Farmoyishni imzoladim, shuning o'zi yetarli
+Пакет не возьму. Я подписал{ayol:а|} распоряжение, этого достаточно
+Refuse the package. I signed the order, that's enough
+
+Investor yelka qisdi: «Xohishingiz».
+Инвестор пожал плечами: «Как хотите».
+The investor shrugged: “As you wish.”
+
+Ertasiga park atrofi temir panjara bilan o'raldi.
+На следующий день парк обнесли железным забором.
+The next day an iron fence went up around the park.
+
+Telefonda uzoq sukut. Keyin qisqa gudoklar.
+В трубке долгое молчание. Потом короткие гудки.
+A long silence on the line. Then the short beeps of a dead call.
+
+Siz maktab qurilishi taklifini investitsiya dasturiga yubordingiz.
+Вы отправили предложение о строительстве школы в инвестиционную программу.
+You sent the school proposal to the investment programme.
+
+Nodira eshik oldida turibdi.
+Нодира стоит в дверях.
+Nodira is standing in the doorway.
+
+Endi ehtiyot bo'ling. Bunday rad javobi unutilmaydi. Hammasini yozib qo'ying: sana, soat, kim nima dedi.
+Теперь будьте осторожны. Такой отказ не забывают. Записывайте всё: дату, время, кто что сказал.
+Be careful now. A refusal like that isn't forgotten. Write everything down: the date, the time, who said what.
+
+Korrupsiyaga qarshi kurashish agentligiga hozir xabar beraman
+Сейчас же сообщу в Агентство по противодействию коррупции
+Report it to the Anti-Corruption Agency right now
+
+Xabar ro'yxatga olindi. Agentlik javobi: «Ma'lumot tekshiruvga olindi».
+Сообщение зарегистрировано. Ответ агентства: «Информация принята к проверке».
+The report was registered. The agency's reply: “The information is being checked.”
+
+Hozircha jim turaman, hujjatlarni yig'ib qo'yaman
+Пока промолчу и соберу документы
+Stay quiet for now and gather the documents
+
+Siz hamma narsani yozib, seyfga qo'ydingiz.
+Вы всё записали и положили в сейф.
+You wrote everything down and put it in the safe.

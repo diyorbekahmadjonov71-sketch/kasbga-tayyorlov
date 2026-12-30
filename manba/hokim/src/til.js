@@ -56,7 +56,7 @@ export function createTil({ texts = {}, words = "", lang } = {}){
   }
   const loc = () => li === 2 ? "en-US" : "ru-RU";
   return {
-    T, tx, miss, map, get li(){ return li; }, get lang(){ return LANGS[li]; },
+    T, tx, miss, map, /** is this one of the words of the list? */ has: s => map.has(key(s)), get li(){ return li; }, get lang(){ return LANGS[li]; },
     set li(n){ li = n; try { localStorage.setItem(LKEY, LANGS[n]); } catch(e){} },
     /** numbers: 1 234,5 in Uzbek and Russian, 1,234.5 in English */
     f1: n => (Math.round(n * 10) / 10).toLocaleString(loc()), fmt: n => Math.round(n).toLocaleString(loc())

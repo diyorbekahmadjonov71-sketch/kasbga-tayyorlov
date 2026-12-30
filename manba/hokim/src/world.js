@@ -4,6 +4,7 @@ import { PZ } from "./pauza.js";
 import { THREE, Batcher, Instancer, loadModels, modelGroup, mat, rbox, box, cyl, sph, cone, textTex, stripeTex, flagTex, rng, ease } from "./kit.js";
 import { personSpec, makePerson, animPerson, addSign, setMood, setUmbrella, drawPeople, portraitOf } from "./hkodam.js";
 import { createMalibu } from "./hkmalibu.js";
+import { createEye } from "./hkkamera.js";
 import { makeVehicle, carMix } from "./cars.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -39,7 +40,7 @@ export const LOCS = {
 
 export async function createWorld(canvas, opts = {}){
   const models = await loadModels();
-  const hooks = []; let view = null;
+  const hooks = [], tr = opts.T || (s => s); let view = null; // tr: the name of a place in the chosen language (the signs on the buildings stay Uzbek)
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: !!opts.keep });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.lowPower ? 1.25 : 1.75));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -1039,7 +1040,7 @@ export async function createWorld(canvas, opts = {}){
     const L0 = LOCS[key] || LOCS.tuman; const L = { ...L0, d: L0.d * dMul }; const { t, pos } = camFor(L);
     fly = { t0: performance.now(), dur: dur * 1000, fromT: controls.target.clone(), fromP: camera.position.clone(), toT: t, toP: pos };
     tagPos = key === "tuman" ? null : new THREE.Vector3(L.p[0], L.p[1] + 1.4, L.p[2]);
-    tag.textContent = labelText || L.name; tag.hidden = !tagPos;
+    tag.textContent = labelText || tr(L.name); tag.hidden = !tagPos;
   }
   { const { t, pos } = camFor(LOCS.tuman); controls.target.copy(t); camera.position.copy(pos); }
 
@@ -1102,7 +1103,7 @@ export async function createWorld(canvas, opts = {}){
     stageAt = { key, center, dir, side }; layout();
     if(close){
       stageAt.close = true; stageAt.n = 0; frameStage(1300);
-      tag.textContent = L.name; tagPos = new THREE.Vector3(base.x, (L.p[1] || 0) + 1.0, base.z); tag.hidden = false;
+      tag.textContent = tr(L.name); tagPos = new THREE.Vector3(base.x, (L.p[1] || 0) + 1.0, base.z); tag.hidden = false;
     }
   }
   // everybody who speaks is in the picture; the fewer they are, the nearer the camera comes
@@ -1140,7 +1141,7 @@ export async function createWorld(canvas, opts = {}){
   hooks.push((dt, t) => { for(const id in actors){ const p = actors[id]; if(p.userData.pop < 1){ p.userData.pop = Math.min(1, p.userData.pop + dt * 4); p.scale.setScalar(PS * 1.15 * ease(p.userData.pop)); } animPerson(p, t, dt); } });
 
   // ---------- walk & drive mode: the hokim drives the service car himself, parks at the roadside and walks to people ----------
-  const walkG = new THREE.Group(); dyn.add(walkG);
+  const walkG = new THREE.Group(); dyn.add(walkG); const eye = createEye(() => [world, ...Object.values(sites)]);
   const CAR_S = .55, VMAX = 2.3;
   const WK = { on: false, me: null, fol: null, car: null, ring: null, inCar: true, lock: false, ctl: { steer: 0, gas: 0, brake: 0 }, v: 0, camHead: 0, sites: {}, target: null, gpsPts: null, gpsLen: 0, gpsT: 0, cb: {},
     zone: undefined, zoneT: 0, nearT: 0, auto: false, revT: 0, prevGas: false, seq: null, jam: null, bus: null, zoom: 1, inBox: new Set(), avoid: null, bump: 0, stuck: 0 };
@@ -1179,7 +1180,7 @@ export async function createWorld(canvas, opts = {}){
   // in the rain most people walk under an umbrella (always the hokim)
   const rainGear = (p, k = .65) => { if(weather.kind === "rain" && R() < k) setUmbrella(p, true); return p; };
   function walkStart(o){
-    walkStop(); WK.on = true; fly = null; controls.enabled = false; tag.hidden = true;
+    walkStop(); WK.on = true; WK.goal = null; eye.reset(); fly = null; controls.enabled = false; tag.hidden = true;
     Object.assign(WK, { lock: false, v: 0, ctl: { steer: 0, gas: 0, brake: 0 }, sites: {}, target: null, gpsPts: null, gpsLen: 0, cb: o, zone: undefined, seq: null, jam: null, bus: null, inBox: new Set(), avoid: null, auto: !!o.auto, bump: 0, stuck: 0 });
     WK.me = person(o.spec, 1.2); WK.fol = o.follower ? person(o.follower, 1.15) : null;
     WK.car = makeCar(); WK.car.scale.setScalar(CAR_S); walkG.add(WK.car);
@@ -1384,7 +1385,7 @@ export async function createWorld(canvas, opts = {}){
     if(hit.kind === "ped" && sp > .3){ const p = hit.p; p.down = true; p.g.rotation.x = -Math.PI / 2; p.g.position.y = .03; p.g.userData.anim = "idle"; }
   }
   function arrive(s0){
-    WK.v = 0; WK.lock = true;
+    WK.v = 0; WK.lock = true; WK.goal = s0;
     // on a narrow street the car may come from either way: it stops at the place's kerb facing the way it came
     let to = s0.park; const [fx, fz] = fwd(WK.car.rotation.y);
     if(Math.sin(to.ry) * fx + Math.cos(to.ry) * fz < 0) to = { ...to, ry: to.ry + Math.PI };
@@ -1448,7 +1449,7 @@ export async function createWorld(canvas, opts = {}){
     return out;
   }
   function backToCar(){
-    if(WK.inCar) return Promise.resolve();
+    WK.goal = null; if(WK.inCar) return Promise.resolve();
     const car = WK.car; let [rx, rz] = rightOf(car.rotation.y); const me = WK.me;
     if((me.position.x - car.position.x) * rx + (me.position.z - car.position.z) * rz < 0){ rx = -rx; rz = -rz; }
     return runSeq([{ k: "walk", pts: [V3(car.position.x + rx * .22, car.position.z + rz * .22)] }, { k: "enter" }]).then(() => { WK.lock = false; WK.v = 0; WK.ap = null; });
@@ -1593,8 +1594,11 @@ export async function createWorld(canvas, opts = {}){
       camera.position.lerp(want, Math.min(1, dt * 4)); camera.position.x += fz * shake; camera.position.y += shake; camera.position.z -= fx * shake; controls.target.lerp(wtmp.set(fp.x + fx * 1.1, .12, fp.z + fz * 1.1), Math.min(1, dt * 5));
       WK.ring.visible = false;
     } else {
-      const want = new THREE.Vector3(fp.x + .55 * k, 1.35 * k, fp.z + 1.55 * k);
-      camera.position.lerp(want, Math.min(1, dt * 2.5)); controls.target.lerp(wtmp.set(fp.x, .2, fp.z), Math.min(1, dt * 3));
+      // the side from which houses, fences and trees do not hide the people who talk
+      const G = WK.goal && Math.hypot(WK.goal.x - fp.x, WK.goal.z - fp.z) < 1.6 ? WK.goal : Object.values(WK.sites).find(q => !q.done && q.npc && Math.hypot(q.x - fp.x, q.z - fp.z) < 1) || null;
+      const E = eye.at(G ? G.x : fp.x, G ? G.z : fp.z, G ? G.npc : null, k, dt);
+      const want = new THREE.Vector3(fp.x + E[0] * k, E[1] * k, fp.z + E[2] * k);
+      camera.position.lerp(want, Math.min(1, dt * 2.5)); controls.target.lerp(wtmp.set(fp.x, canvas.clientHeight < 500 && aspect > 1 ? .4 : .2, fp.z), Math.min(1, dt * 3)); // on a phone held sideways the people stand a little lower: the speech is above their heads
       WK.ring.visible = true; WK.ring.position.set(fp.x, .04, fp.z); WK.ring.scale.setScalar(1 + Math.sin(t * 4) * .08);
     }
     camera.lookAt(controls.target);
@@ -1883,7 +1887,7 @@ export async function createWorld(canvas, opts = {}){
 
   return {
     THREE, scene, camera, renderer, controls, models,
-    _sim: (n, dt) => { for(let i = 0; i < n; i++){ t += dt; trafficStep(dt, t); pedStep(dt, t); paxStep(dt, t); } }, _traffic: traffic, _peds: peds, _walkers: walkers, _pax: pax, _walkStep: walkStep, _gone: busGone, _simT: () => t, _strolls: strollG, _stops: STOPS, _wk: WK, _respawn: () => RESPAWN.n,
+    _sim: (n, dt) => { for(let i = 0; i < n; i++){ t += dt; trafficStep(dt, t); pedStep(dt, t); paxStep(dt, t); } }, _traffic: traffic, _peds: peds, _walkers: walkers, _pax: pax, _walkStep: walkStep, _gone: busGone, _simT: () => t, _strolls: strollG, _stops: STOPS, _wk: WK, _eye: eye, _respawn: () => RESPAWN.n,
     setSchoolBuses, focus, setSeason, setTime, setWeather, weather: () => weather.kind, setArcha: on => { archa.visible = !!on; }, setExtraTraffic, setBlackout, setSite, crowd, clearCrowd, clearCrowds, queue, burst,
     setSmoke: on => { smokeOn = !!on; },
     setFlood: on => { flood.visible = true; floodTarget = on ? .18 : -.25; },

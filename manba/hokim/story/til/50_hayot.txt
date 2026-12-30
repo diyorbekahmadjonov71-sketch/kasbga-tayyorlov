@@ -1,0 +1,1121 @@
+# h_tanishuv
+Oila davrasida
+В кругу семьи
+With the family
+
+{kech_keldi:Soat {kech_vaqt}. Hokimlikdagi birinchi kun cho'zilib ketdi, uyga kech qaytdingiz. Lekin uyda hech kim yotmagan: dasturxon tuzalgan, hamma sizni kutib o'tiribdi.|Kech soat sakkiz. Hokimlikdagi birinchi kundan keyin uyga qaytdingiz.}
+{kech_keldi:На часах {kech_vaqt}. Первый день в хокимияте затянулся, вы вернулись поздно. Но дома никто не лёг: стол накрыт, все ждут вас.|Восемь вечера. Вы вернулись домой после первого дня в хокимияте.}
+{kech_keldi:It's {kech_vaqt}. Your first day at the district office ran late. But nobody at home has gone to bed: the table is laid and everyone is waiting for you.|Eight in the evening. You are home after your first day at the district office.}
+
+Dasturxon atrofida hamma: turmush o'rtog'ingiz, to'rt farzandingiz va onangiz.
+За столом все: {ayol:ваш муж|ваша жена}, четверо детей и ваша мать.
+Everyone is at the table: your {ayol:husband|wife}, your four children and your mother.
+
+{kech_keldi:Bugun birinchi kun, kech bo'lsa ham kutdik! Mohinur ham uxlamadi. Xo'sh, hokimimiz, qalay o'tdi?|Xo'sh, hokimimiz, birinchi kun qalay o'tdi?}
+{kech_keldi:Сегодня первый день, мы ждали, хоть и поздно! Мохинур тоже не уснула. Ну, наш хоким, как прошло?|Ну, наш хоким, как прошёл первый день?}
+{kech_keldi:It's your first day, so we waited, late as it is! Mohinur wouldn't sleep either. So, Governor, how did it go?|So, Governor, how was your first day?}
+
+{ayol:Oyi|Dada}, endi sizni televizorda ko'rsatishadimi?
+{ayol:Мама|Папа}, теперь тебя будут показывать по телевизору?
+{ayol:Mum|Dad}, will you be on television now?
+
+Bolam, lavozim katta, mas'uliyati undan ham katta. Uyni ham unutma.
+{ayol:Доченька|Сынок}, должность большая, а ответственность ещё больше. И о доме не забывай.
+My {ayol:daughter|son}, it's a big position, and the responsibility is bigger still. Don't forget your home.
+
+Oylik 12 million. Uy xarajati, kommunal, bolalarning o'qishi bor. Bekzodning kontrakti fevralda, Sevaraga repetitor kerak. Oila budjetini qanday yuritamiz?
+Зарплата 12 миллионов. А есть расходы на дом, коммуналка, учёба детей. В феврале контракт Бекзода, Севаре нужен репетитор. Как будем вести семейный бюджет?
+Your salary is 12 million. Then there's the house, the bills, the children's education. Bekzod's tuition is due in February and Sevara needs a tutor. How shall we run the family budget?
+
+Har oy oylikning 20 foizini avtomatik jamg'armaga qo'yamiz
+Каждый месяц 20 процентов зарплаты автоматически откладываем
+Put 20 per cent of the salary into savings automatically every month
+
+To'g'ri. Kutilmagan xarajat bo'lsa, qarz so'ramaymiz.
+Правильно. Если будет неожиданный расход, не придётся занимать.
+Good. If something unexpected comes up, we won't have to borrow.
+
+Hamyonni sen yurit, men ishga berilaman
+Кошелёк веди ты, а я займусь работой
+You run the purse, I'll concentrate on work
+
+Mayli. Faqat keyin «pul qayerga ketdi» demang.
+Ладно. Только потом не говори: «Куда ушли деньги?»
+All right. Just don't ask me later where the money went.
+
+Avval yashab olaylik, jamg'arma keyin
+Сначала поживём, накопления потом
+Let's live a little first, savings can wait
+
+Ko'ramiz. Qish kelsa, gaz puli ham ko'payadi.
+Посмотрим. Придёт зима, и за газ платить больше.
+We'll see. When winter comes, the gas bill goes up too.
+
+Xizmat mashinasi ertalab yettida darvoza oldida bo'ladi. Haydovchi, telefon, hurmat: bu lavozimning qulayliklari. Mas'uliyati esa yuqoridagi tugmalarda: «Hamyon» va «Budjet».
+Служебная машина у ворот в семь утра. Водитель, телефон, уважение: это удобства должности. А ответственность в кнопках наверху: «Кошелёк» и «Бюджет».
+The official car is at the gate at seven in the morning. A driver, a phone, respect: those are the comforts of the job. The responsibility is in the buttons at the top: “Purse” and “Budget”.
+
+# h_kontrakt
+Kontrakt to'lovi
+Оплата контракта
+Tuition fees
+
+Kechki ovqatdan keyin kontrakt to'lovi haqida gap boshlandi.
+После ужина зашёл разговор об оплате учёбы.
+After dinner the talk turned to tuition fees.
+
+{k_bekzod:Bekzodning semestr kontrakti: 9 million.}
+{k_bekzod:Семестр Бекзода: 9 миллионов.}
+{k_bekzod:Bekzod's semester: 9 million.}
+
+{k_sevara:Sevaraning kontrakti: 8,5 million.}
+{k_sevara:Контракт Севары: 8,5 миллиона.}
+{k_sevara:Sevara's tuition: 8.5 million.}
+
+Jami {k_summa} million. Hamyonda {naqd} million bor. Muddat shu oy oxirigacha.
+Всего {k_summa} млн. В кошельке {naqd} млн. Срок до конца месяца.
+{k_summa} million in all. We have {naqd} million in the purse. It's due by the end of the month.
+
+To'liq to'layman
+Оплачу полностью
+Pay in full
+
+Rahmat. Bolalarning o'qishi to'xtamaydi.
+Спасибо. Учёба детей не прервётся.
+Thank you. The children's studies won't stop.
+
+Bankdan ta'lim krediti olamiz (oyiga 2,8%)
+Возьмём образовательный кредит в банке (2,8% в месяц)
+Take an education loan from the bank (2.8% a month)
+
+Kredit bo'lsa ham o'qish to'xtamasin.
+Пусть в кредит, лишь бы учёба не прервалась.
+A loan, then, as long as they keep studying.
+
+Bekzod yarim stavka ishlab, yarmini o'zi to'lasin
+Пусть Бекзод подрабатывает и половину платит сам
+Let Bekzod work part-time and pay half himself
+
+Mayli, kechqurun kurerlik qilaman. Faqat darsga vaqt kam qoladi.
+Ладно, вечерами поработаю курьером. Только на учёбу времени останется мало.
+All right, I'll do deliveries in the evenings. I'll just have less time to study.
+
+# h_sevara_repetitor
+Universitetga tayyorgarlik
+Подготовка к университету
+Preparing for university
+
+Sevara kitoblar uyumi orasidan bosh ko'tardi.
+Севара подняла голову из-за стопки книг.
+Sevara looked up from behind a pile of books.
+
+{ayol:Oyi|Dada}, test markazidagi repetitor oyiga 1,5 million. Grantga kirsam, to'rt yil kontrakt to'lamaysiz.
+{ayol:Мама|Папа}, репетитор в тестовом центре — 1,5 миллиона в месяц. Поступлю на грант — четыре года не платить за контракт.
+{ayol:Mum|Dad}, the tutor at the test centre is 1.5 million a month. If I get a grant, you won't pay tuition for four years.
+
+Repetitorga boramiz: 5 oy, oyiga 1,5 million
+Идём к репетитору: 5 месяцев по 1,5 миллиона
+Get the tutor: 5 months at 1.5 million
+
+Rahmat! Grant uchun hamma narsani qilaman.
+Спасибо! Ради гранта сделаю всё.
+Thank you! I'll do everything I can for that grant.
+
+Onlayn darslar bilan o'zing tayyorlan
+Готовься сама по онлайн-урокам
+Prepare on your own with online lessons
+
+Mayli, harakat qilaman.
+Ладно, постараюсь.
+OK, I'll try.
+
+Grant bo'lmasa, kontrakt to'laymiz
+Не будет гранта — заплатим за контракт
+If there's no grant, we'll pay the tuition
+
+Yaxshi...
+Хорошо...
+All right...
+
+# h_jamgarma
+Pul ishlasin
+Пусть деньги работают
+Making money work
+
+Bank filialidan xodim davlat xizmatchilari uchun omonatlar taqdimotiga keldi.
+Из банка пришла сотрудница с презентацией вкладов для госслужащих.
+Someone from the bank has come to present savings products for public servants.
+
+Omonat yillik 18 foiz atrofida. Aksiyalar ko'proq berishi mumkin, lekin tushishi ham mumkin. Oltin uzoq muddatga qimmatini saqlaydi.
+По вкладу около 18 процентов годовых. Акции могут дать больше, но могут и упасть. Золото держит цену на долгом сроке.
+A deposit pays around 18 per cent a year. Shares may give more, but they can fall too. Gold keeps its value over the long term.
+
+10 millionni omonatga qo'yaman
+Положу 10 миллионов на вклад
+Put 10 million on deposit
+
+5 million oltin, 5 million aksiya
+5 миллионов в золото, 5 миллионов в акции
+5 million in gold, 5 million in shares
+
+Hozircha naqdda turadi
+Пока оставлю наличными
+Keep it in cash for now
+
+Pulni istalgan payt yuqoridagi «Hamyon» tugmasi orqali boshqarish mumkin.
+Деньгами можно распорядиться в любой момент через кнопку «Кошелёк» наверху.
+You can manage your money at any time with the “Purse” button at the top.
+
+# h_dam_olish
+Oilaviy ta'til
+Семейный отпуск
+The family holiday
+
+Yoz. Bolalar ta'tilda, hamma sizga qarab turibdi.
+Лето. У детей каникулы, все смотрят на вас.
+Summer. The children are on holiday and everyone is looking at you.
+
+Hamma sinfdoshlarim Turkiyaga ketyapti!
+Все мои одноклассники едут в Турцию!
+Everyone in my class is going to Turkey!
+
+Hamyonda {naqd} million bor.
+В кошельке {naqd} млн.
+We have {naqd} million in the purse.
+
+Turkiya, 7 kun: 45 million
+Турция, 7 дней: 45 миллионов
+Turkey, 7 days: 45 million
+
+Chorvoq, 3 kun: 8 million
+Чарвак, 3 дня: 8 миллионов
+Charvak, 3 days: 8 million
+
+Qishloqqa, bobomlarnikiga: 1 million
+В кишлак, к дедушке: 1 миллион
+To the village, to Grandad's: 1 million
+
+Bu yil ta'tilga chiqmayman, ish ko'p
+В этом году без отпуска, много работы
+No holiday this year, there's too much work
+
+Yana ishmi...
+Опять работа...
+Work again...
+
+# h_sevara_natija
+Test natijasi
+Результат теста
+The test result
+
+Sevara telefoniga qarab qotib qoldi.
+Севара застыла, глядя в телефон.
+Sevara froze, staring at her phone.
+
+GRANT! Grantga kirdim!
+ГРАНТ! Я поступила на грант!
+A GRANT! I got a grant!
+
+Kontraktga o'tdim. Grantga 4 ball yetmadi. Kontrakt yiliga 17 million.
+Прошла на контракт. До гранта не хватило 4 баллов. Контракт 17 миллионов в год.
+I'm in, but on a paid place. I was 4 points short of a grant. The tuition is 17 million a year.
+
+Tabriklayman! Sovg'a: noutbuk (7 million)
+Поздравляю! Подарок: ноутбук (7 миллионов)
+Congratulations! A present: a laptop (7 million)
+
+Tabriklayman! Kontraktga ketadigan pulni jamg'armaga qo'yamiz
+Поздравляю! Деньги на контракт отложим в накопления
+Congratulations! The tuition money goes into savings
+
+Muhimi o'qish. Kontraktni to'laymiz
+Главное — учёба. Заплатим за контракт
+What matters is studying. We'll pay the tuition
+
+Bir yil tayyorlanib, keyingi yil qayta topshir
+Готовься ещё год и сдавай снова
+Study for another year and take the test again
+
+Bir yil... mayli.
+Целый год... ладно.
+A whole year... all right.
+
+# h_mohinur_maktab
+Birinchi sinf
+Первый класс
+First day of school
+
+Avgust. Mohinur birinchi sinfga boradi.
+Август. Мохинур идёт в первый класс.
+August. Mohinur is starting school.
+
+{ayol:Oyi|Dada}, menga pushti ryukzak, oq ko'ylak va eng chiroyli daftarlar!
+{ayol:Мама|Папа}, мне розовый рюкзак, белую рубашку и самые красивые тетради!
+{ayol:Mum|Dad}, I want a pink backpack, a white shirt and the prettiest exercise books!
+
+Hammasi bo'ladi: 3 million
+Всё будет: 3 миллиона
+She'll have it all: 3 million
+
+Kerakli narsalarni olamiz: 1,5 million
+Купим необходимое: 1,5 миллиона
+Buy what she needs: 1.5 million
+
+Bayram kuni maktab hovlisida ota-onalar sizni tanib qoldi: «Hokim ham boshqalar qatori navbatda turibdi».
+В праздничный день во дворе школы родители узнали вас: «Хоким стоит в очереди, как все».
+On the big day parents in the schoolyard recognised you: “The governor is queuing like everyone else.”
+
+# h_jasur_telefon
+Yangi telefon
+Новый телефон
+A new phone
+
+Jasur xonasidan chiqmayapti: sinfdoshlarining hammasida yangi telefon.
+Жасур не выходит из комнаты: у всех одноклассников новые телефоны.
+Jasur won't leave his room: everyone in his class has a new phone.
+
+{ayol:Oyi|Dada}, menga ham yangi telefon olib bering. 6 million. Eskisi qotib qoladi.
+{ayol:Мама|Папа}, купи и мне новый телефон. 6 миллионов. Старый зависает.
+{ayol:Mum|Dad}, buy me a new phone too. It's 6 million. The old one keeps freezing.
+
+Olib beraman
+Куплю
+Buy it
+
+Zo'r!
+Круто!
+Awesome!
+
+Yozda o'zing ishlab yarmini top, yarmini men qo'shaman
+Половину заработай летом сам, половину добавлю я
+Earn half yourself this summer and I'll add the other half
+
+Mayli, bobomning bog'ida ishlayman.
+Ладно, поработаю у дедушки в саду.
+OK, I'll work in Grandad's orchard.
+
+Hozir imkon yo'q
+Сейчас нет возможности
+We can't afford it now
+
+Hammaning ota-onasi oladi-ku...
+Всем же родители покупают...
+Everyone else's parents buy them one...
+
+# h_mohinur_tugilgan
+Tug'ilgan kun
+День рождения
+The birthday
+
+Mohinurning tug'ilgan kuni yaqinlashyapti.
+Скоро день рождения Мохинур.
+Mohinur's birthday is coming up.
+
+Men ham kafeda o'tkazmoqchiman, 20 ta do'stim bilan!
+Я тоже хочу отпраздновать в кафе, с 20 друзьями!
+I want my party in a café too, with 20 friends!
+
+Kafe: 4 million
+Кафе: 4 миллиона
+A café: 4 million
+
+Uyda, onang pishirgan tort bilan
+Дома, с домашним тортом
+At home, with a home-made cake
+
+# h_ziyofat
+Ziyofat
+Застолье
+The banquet
+
+Tumandagi tadbirkorning yubileyi. Sizni to'rga o'tqazishdi.
+Юбилей предпринимателя района. Вас посадили на почётное место.
+A local businessman's anniversary party. You have been given the seat of honour.
+
+Hokim, sizning sharafingizga! Bir qadah ko'taring, yo'q demang.
+Хоким, за вас! Поднимите бокал, не отказывайтесь.
+Governor, to you! Raise a glass, don't say no.
+
+Rahmat, men ichmayman. Choy bilan qo'llab-quvvatlayman
+Спасибо, я не пью. Поддержу чаем
+Thank you, I don't drink. I'll join you with tea
+
+Hurmatli odam-da!
+Достойный человек!
+Now that's a person to respect!
+
+Bir qadah, odob uchun
+Один бокал, из вежливости
+One glass, to be polite
+
+Bugun dam olamiz, to'ldiring!
+Сегодня отдыхаем, наливайте!
+Tonight we relax, fill it up!
+
+Ertasi kuni Telegram kanallarda video tarqaldi: «Hokim ziyofatda». Viloyat hokimi tushuntirish xati so'radi.
+На следующий день в Telegram-каналах разошлось видео: «Хоким на застолье». Хоким области потребовал объяснительную.
+The next day a video went round the Telegram channels: “Governor at a banquet”. The regional governor demanded a written explanation.
+
+Davron Saidov stol ustidan sizga egildi. Hokim, bog'cha yonidagi yer masalasi... bir ko'rib bersangiz.
+Даврон Саидов наклонился к вам через стол. Хоким, по поводу земли у детсада... вы бы посмотрели.
+Davron Saidov leans across the table. Governor, about that land by the kindergarten... if you could take a look.
+
+Ariza bo'lsa, E-auksion orqali. Ziyofatda ish gaplashmaymiz
+Есть заявка — через E-auksion. На застолье о делах не говорим
+If you have a request, go through E-auksion. We don't talk business at a party
+
+Mayli, ertaga kiring
+Ладно, зайдите завтра
+All right, come and see me tomorrow
+
+# h_sigaret
+Bir dona sigaret
+Одна сигарета
+One cigarette
+
+Viloyatdagi uzun yig'ilishdan keyin hovlida hamkasblar chekib turibdi.
+После долгого совещания в области коллеги курят во дворе.
+After a long meeting at the regional office your colleagues are smoking in the yard.
+
+Oling, asabni bosadi. Hokimlarda bosim katta, bilaman.
+Берите, успокаивает нервы. У хокимов давление большое, я знаю.
+Have one, it calms the nerves. Governors are under a lot of pressure, I know.
+
+Rahmat, chekmayman
+Спасибо, не курю
+No thanks, I don't smoke
+
+Bitta-da...
+Одну так одну...
+Just one, then...
+
+Bir haftadan keyin o'zingiz ham quti olib yuradigan bo'ldingiz. Kuniga bir quti: oyiga taxminan 750 ming so'm.
+Через неделю вы уже сами носите с собой пачку. Пачка в день — это примерно 750 тысяч сумов в месяц.
+A week later you were carrying a packet of your own. A packet a day is about 750,000 soums a month.
+
+Chekaman
+Закурю
+Have a smoke
+
+Tashlaganman, rahmat
+Я бросил{ayol:а|}, спасибо
+I've quit, thanks
+
+# h_chekish_bolalar
+Kichkina iltimos
+Маленькая просьба
+A small request
+
+Mohinur sizga rasm chizib keldi: yurak, uning ustida sigaret va katta qizil chiziq.
+Мохинур принесла вам рисунок: сердце, на нём сигарета и большая красная черта.
+Mohinur brought you a drawing: a heart with a cigarette on it, crossed out in red.
+
+{ayol:Oyi|Dada}, o'qituvchimiz aytdi, chekish yurakka yomon ekan. Tashlaysizmi?
+{ayol:Мама|Папа}, учительница сказала, что курить вредно для сердца. Ты бросишь?
+{ayol:Mum|Dad}, our teacher says smoking is bad for the heart. Will you stop?
+
+Tashlayman, qizim. Va'da
+Брошу, доченька. Обещаю
+I'll stop, sweetheart. I promise
+
+Birinchi haftalar qiyin bo'ladi: asab tez buziladi. Lekin oyiga 750 ming so'm va sog'lig'ingiz qoladi.
+Первые недели трудно: нервы сдают быстро. Зато с вами останутся 750 тысяч сумов в месяц и здоровье.
+The first weeks are hard and your temper is short. But you keep 750,000 soums a month, and your health.
+
+Keyinroq, hozir ishda bosim katta
+Позже, сейчас на работе тяжело
+Later, there's too much pressure at work now
+
+Mohinur rasmni indamay stol ustiga qo'ydi.
+Мохинур молча положила рисунок на стол.
+Mohinur put the drawing on the table without a word.
+
+# h_sherali_loyiha
+Oyiga 10 foiz
+10 процентов в месяц
+10 per cent a month
+
+Sinfdoshingiz Sherali yangi mashinada mehmonga keldi.
+В гости на новой машине приехал ваш одноклассник Шерали.
+Your old classmate Sherali has come to visit in a new car.
+
+Do'stim, «Silk Profit» degan loyiha bor. Oyiga 10 foiz kafolat! Men uch oydan beri olyapman, mana mashina. Sen uchun alohida joy bor.
+Дружище, есть проект «Silk Profit». Гарантия 10 процентов в месяц! Я получаю уже три месяца, вот и машина. Для тебя есть отдельное место.
+My friend, there's a project called Silk Profit. A guaranteed 10 per cent a month! I've been getting it for three months, look at the car. I have a place just for you.
+
+Litsenziyasi bormi? Yo'q bo'lsa, rahmat
+А лицензия есть? Если нет, спасибо
+Does it have a licence? If not, no thanks
+
+Eh, sen hamisha shunaqa ehtiyotkorsan.
+Эх, вечно ты осторожничаешь.
+Oh, you're always so careful.
+
+5 million bilan sinab ko'raman
+Попробую на 5 миллионов
+Try it with 5 million
+
+20 million qo'yaman
+Вложу 20 миллионов
+Put in 20 million
+
+# h_piramida_yopildi
+Loyiha yopildi
+Проект закрылся
+The project is gone
+
+Sherali telefonni ko'tarmayapti. «Silk Profit» sayti yopilgan.
+Шерали не берёт трубку. Сайт «Silk Profit» закрыт.
+Sherali isn't answering his phone. The Silk Profit website is closed.
+
+Telegramda yuzlab odam pulini qidiryapti. Ularning orasida tumaningizdagi o'qituvchilar ham bor.
+В Telegram сотни людей ищут свои деньги. Среди них и учителя вашего района.
+Hundreds of people on Telegram are looking for their money. Teachers from your district are among them.
+
+Pulimiz ketdimi?
+Наши деньги пропали?
+Is our money gone?
+
+Ha. Xato qildim. Endi faqat litsenziyali bank
+Да. Это моя ошибка. Теперь только банк с лицензией
+Yes. I made a mistake. From now on, only licensed banks
+
+Aldanganlarni yig'ib, huquqni muhofaza qilish organlariga ariza beramiz
+Соберём обманутых и подадим заявление в правоохранительные органы
+Bring the victims together and file a report with the police
+
+# h_sherali_bukmeker
+Bitta stavka
+Одна ставка
+One bet
+
+Futbol kechasi. Sherali telefonida ilovani ko'rsatyapti.
+Вечер футбола. Шерали показывает приложение на телефоне.
+Football night. Sherali is showing you an app on his phone.
+
+Qara, «Paxtakor» yutadi, koeffitsiyent 1,9. Besh million qo'ysang, to'qqiz yarim qaytadi. Men o'tgan hafta 20 million yutdim!
+Смотри, «Пахтакор» выиграет, коэффициент 1,9. Поставишь пять миллионов — вернётся девять с половиной. На прошлой неделе я выиграл 20 миллионов!
+Look, Pakhtakor will win, the odds are 1.9. Put in five million and you get nine and a half back. I won 20 million last week!
+
+Qimorga pul tikmayman
+На азартные игры денег не трачу
+I don't gamble
+
+Zerikarli odamsan-da.
+Скучный ты человек.
+You're no fun.
+
+Bir marta, qiziqish uchun: 2 million
+Один раз, ради интереса: 2 миллиона
+Just once, for fun: 2 million
+
+{yut: «Paxtakor» yutdi! 3,8 million qaytdi. Sherali kuldi: «Ko'rdingmi? Endi o'zing o'ynaysan».|«Paxtakor» 0:1 yutqazdi. 2 million ketdi. Sherali: «Keyingisida qaytaramiz».}
+{yut: «Пахтакор» выиграл! Вернулось 3,8 миллиона. Шерали рассмеялся: «Видал? Теперь сам будешь играть».|«Пахтакор» проиграл 0:1. 2 миллиона пропали. Шерали: «На следующей отыграемся».}
+{yut: Pakhtakor won! 3.8 million came back. Sherali laughed: “See? Now you'll play on your own.”|Pakhtakor lost 0–1. 2 million gone. Sherali: “We'll win it back next time.”}
+
+5 million!
+5 миллионов!
+5 million!
+
+{yut2: Yutdingiz! 9,5 million. Yuragingiz tez urib ketdi: «Yana bir marta...»|Yutqazdingiz. 5 million bir daqiqada ketdi.}
+{yut2: Вы выиграли! 9,5 миллиона. Сердце забилось: «Ещё разок...»|Вы проиграли. 5 миллионов ушли за одну минуту.}
+{yut2: You won! 9.5 million. Your heart is racing: “Just one more time...”|You lost. 5 million gone in a minute.}
+
+# h_qimor_tun
+Tungi stavka
+Ночная ставка
+A bet in the night
+
+Tungi soat ikki. Telefon ekranida yana stavka.
+Два часа ночи. На экране телефона опять ставка.
+Two in the morning. There's another bet on your phone screen.
+
+Kecha ham yutqazdingiz. «Qaytarib olaman» degan fikr tinch qo'ymayapti.
+Вчера вы тоже проиграли. Мысль «отыграюсь» не даёт покоя.
+You lost yesterday too. The thought of winning it back won't leave you alone.
+
+Hali ham uxlamadingizmi? Telefoningizda nima bor?
+Ты ещё не спишь? Что у тебя в телефоне?
+Are you still awake? What's on your phone?
+
+Rostini aytaman va ilovani o'chiraman. Yordam so'rayman
+Скажу правду и удалю приложение. Попрошу помощи
+Tell the truth, delete the app and ask for help
+
+Qiyin bo'ladi. Lekin birga yengamiz.
+Будет трудно. Но вместе справимся.
+It will be hard. But we'll get through it together.
+
+Ish xatlari, uxla
+Рабочие письма, спи
+Work messages, go to sleep
+
+# h_oylik_yetmadi
+Oylik yetmadi
+Зарплаты не хватило
+The salary ran out
+
+Oy oxiri. Hamyonda {naqd} million qoldi, to'lovlar esa kutib turibdi.
+Конец месяца. В кошельке осталось {naqd} млн, а платежи ждут.
+The end of the month. There's {naqd} million left in the purse, and the bills are waiting.
+
+Kommunal, bolalar, kredit... Bu oy yetmaydi.
+Коммуналка, дети, кредит... В этом месяце не хватит.
+The utilities, the children, the loan... We won't make it this month.
+
+Kechqurun darvoza qo'ng'irog'i chalindi. Moliya bo'limi boshlig'i Ilhom Karimov ekan.
+Вечером позвонили в ворота. Это Илхом Каримов, начальник финансового отдела.
+In the evening someone rang at the gate. It was Ilhom Karimov, head of the finance department.
+
+Hokim, obodonlashtirish jamg'armasida qoldiq turibdi. «Xizmat safari» qilib rasmiylashtiramiz, keyingi oy qaytarasiz. Hech kim sezmaydi.
+Хоким, в фонде благоустройства есть остаток. Оформим как «командировку», в следующем месяце вернёте. Никто не заметит.
+Governor, there's some money left in the public works fund. We'll book it as a “business trip” and you pay it back next month. Nobody will notice.
+
+Yo'q. Bu budjet puli. Xarajatni o'zim qisqartiraman
+Нет. Это бюджетные деньги. Свои расходы я сокращу сам{ayol:а|}
+No. That's public money. I'll cut my own spending
+
+Tushunarli. Men shunchaki yordam bermoqchi edim.
+Понятно. Я просто хотел помочь.
+I see. I only wanted to help.
+
+Bankdan iste'mol krediti olaman
+Возьму потребительский кредит в банке
+Take a consumer loan from the bank
+
+Mayli, 20 million. Keyingi oy qaytaraman
+Ладно, 20 миллионов. В следующем месяце верну
+All right, 20 million. I'll pay it back next month
+
+Bo'ldi, hujjatini o'zim qilaman.
+Готово, документы оформлю сам.
+Done, I'll handle the paperwork.
+
+Rad etaman va moliya bo'limini tekshirtiraman
+Откажусь и проверю финансовый отдел
+Refuse, and have the finance department audited
+
+Tekshiruv ko'rsatdiki, jamg'armadagi «qoldiq»dan avval ham foydalanishgan. Ilhom Karimov lavozimdan chetlatildi.
+Проверка показала, что «остатком» фонда пользовались и раньше. Илхома Каримова отстранили от должности.
+The audit showed the fund's “leftovers” had been used before. Ilhom Karimov was removed from his post.
+
+# h_davron_uyda
+Uyga kelgan sovg'a
+Подарок на дом
+A gift at home
+
+Kechqurun darvozaga qimmat mashina to'xtadi. Tadbirkor Davron Saidov, qo'lida katta quti.
+Вечером у ворот остановилась дорогая машина. Предприниматель Даврон Саидов, в руках большая коробка.
+In the evening an expensive car stopped at the gate. It's the businessman Davron Saidov with a big box in his hands.
+
+Hokim, bayram munosabati bilan oilangizga kichik sovg'a. Qutida televizor, ichida ham... ozgina narsa. Faqat sanoat zonasidagi tender...
+Хоким, к празднику вашей семье маленький подарок. В коробке телевизор, а внутри ещё... кое-что. Вот только тендер в промзоне...
+Governor, a small gift for your family for the holiday. There's a television in the box, and a little something else inside. It's just that tender in the industrial zone...
+
+Qutini qaytaraman. Tender ochiq o'tadi
+Верну коробку. Тендер пройдёт открыто
+Give the box back. The tender will be open
+
+Tushunarli. Sizni boshqacha odam deyishgandi.
+Понятно. Мне говорили, что вы не такой человек, как другие.
+I see. They told me you were a different sort of person.
+
+Sovg'ani olaman, tenderni keyin ko'ramiz
+Подарок возьму, а тендер потом посмотрим
+Take the gift and see about the tender later
+
+Qaytaraman va Korrupsiyaga qarshi kurashish agentligiga yozma xabar beraman
+Верну и письменно сообщу в Агентство по противодействию коррупции
+Return it and report it in writing to the Anti-Corruption Agency
+
+# h_kredit_mashina
+Yangi mashina
+Новая машина
+A new car
+
+Kechki choy ustida mashina haqida gap ochildi.
+За вечерним чаем зашёл разговор о машине.
+Over evening tea the talk turned to the car.
+
+Boshqa tumanlarning hokimlari yangi mashinada yurishadi, biznikini qarang. Bank birinchi to'lovsiz kredit beryapti: 80 million.
+Хокимы других районов ездят на новых машинах, а посмотри на нашу. Банк даёт кредит без первого взноса: 80 миллионов.
+The governors of other districts drive new cars, and look at ours. The bank is offering a loan with no down payment: 80 million.
+
+Eski mashina yuradi. Kredit olmaymiz
+Старая ещё ездит. Кредит не берём
+The old one still runs. No loan
+
+Kreditga yangi mashina olamiz (80 million, oyiga 2,8%)
+Возьмём новую машину в кредит (80 миллионов, 2,8% в месяц)
+Buy a new car on credit (80 million, 2.8% a month)
+
+Oyiga to'lov 4 million atrofida bo'ladi. Uni hamyon har oy his qiladi.
+Платёж будет около 4 миллионов в месяц. Кошелёк почувствует его каждый месяц.
+The payment will be around 4 million a month. Your purse will feel it every time.
+
+# h_haydovchi
+Xizmat mashinasi
+Служебная машина
+The official car
+
+Shanba kuni. Turmush o'rtog'ingiz bozorga, bolalar to'garakka borishi kerak.
+Суббота. {ayol:Мужу|Жене} нужно на базар, детям в кружок.
+Saturday. Your {ayol:husband|wife} needs to go to the bazaar and the children to their club.
+
+Hamid aka hovlida, xizmat mashinasida kutyapti. Hammasini olib borsa bo'ladi-ku?
+Хамид-ака ждёт во дворе в служебной машине. Он ведь может всех отвезти?
+Hamid aka is waiting in the yard with the official car. He could take us all, couldn't he?
+
+Yo'q, xizmat mashinasi faqat ish uchun. Taksi chaqiramiz
+Нет, служебная машина только для работы. Вызовем такси
+No, the official car is for work only. We'll call a taxi
+
+Mayli, bir martaga hech narsa qilmaydi
+Ладно, от одного раза ничего не случится
+All right, once won't hurt
+
+Dushanba kuni ijtimoiy tarmoqda rasm: hokimlik mashinasi bozor oldida. Izohlar ko'p.
+В понедельник в соцсетях фото: машина хокимията у базара. Комментариев много.
+On Monday there's a photo on social media: the district office's car outside the bazaar. Lots of comments.
+
+# h_sport
+Sog'liq
+Здоровье
+Health
+
+Shifokor ko'rigi: qon bosimi ko'tarilgan, vazn ortgan.
+Осмотр врача: давление повышено, вес вырос.
+The check-up: high blood pressure, weight gain.
+
+{ayol:Oyi|Dada}, ertalab birga yugurmaymizmi?
+{ayol:Мама|Папа}, давай бегать по утрам вместе?
+{ayol:Mum|Dad}, shall we go running together in the mornings?
+
+Har kuni ertalab 30 daqiqa yuguramiz
+Бегаем каждое утро по 30 минут
+Run for 30 minutes every morning
+
+Vaqt yo'q
+Нет времени
+No time
+
+# h_ona_kasal
+Onangizning operatsiyasi
+Операция матери
+Your mother's operation
+
+Onangiz kechasi yuragini ushlab qoldi. Tez yordam kelguncha daqiqalar soatdek o'tdi.
+Ночью вашей матери стало плохо с сердцем. Минуты до приезда скорой тянулись как часы.
+Your mother had heart trouble in the night. The minutes until the ambulance came felt like hours.
+
+Operatsiya kerak, 25 million. Davlat hisobidan bo'lsa, navbat bilan uch oy kutiladi.
+Нужна операция, 25 миллионов. За счёт государства — по очереди, ждать три месяца.
+She needs an operation, 25 million. If the state pays, there's a three-month waiting list.
+
+Jamg'armadan to'laymiz, bugunoq
+Заплатим из накоплений, сегодня же
+Pay from savings, today
+
+Bankdan kredit olamiz
+Возьмём кредит в банке
+Take out a bank loan
+
+Tanish shifokorga «hokim» nomidan qo'ng'iroq qilaman: navbatsiz va bepul
+Позвоню знакомому врачу от имени «хокима»: без очереди и бесплатно
+Call a doctor I know in the name of “the governor”: free, and ahead of the queue
+
+Operatsiya bepul va navbatsiz bo'ldi. Navbatda turgan boshqa bemor esa yana kutdi.
+Операцию сделали бесплатно и без очереди. А другой пациент, стоявший в очереди, ждал дальше.
+The operation was free and she jumped the queue. Another patient on the list went on waiting.
+
+Davlat navbatida kutamiz
+Подождём в государственной очереди
+Wait on the state list
+
+Uch oy onangiz uchun ham, siz uchun ham og'ir o'tdi.
+Эти три месяца дались тяжело и матери, и вам.
+Those three months were hard on your mother and on you.
+
+Onam, tezroq tuzaling.
+Бабушка, поправляйся скорее.
+Get well soon, Grandma.
+
+# h_navroz
+Navro'z
+Навруз
+Navruz
+
+Navro'z. Mahallada sumalak qaynayapti, sizni ham chaqirishdi.
+Навруз. В махалле варят сумаляк, позвали и вас.
+Navruz. The mahalla is cooking sumalak and you've been invited too.
+
+Hokim, sumalakni bir aralashtiring, niyat qiling!
+Хоким, помешайте сумаляк и загадайте желание!
+Governor, give the sumalak a stir and make a wish!
+
+Bu lavozimning eng yaxshi tomoni: odamlar orasida bo'lish.
+Лучшее в этой должности — быть среди людей.
+The best part of this job is being among people.
+
+Tun bo'yi qozon boshida qolaman, mahalla bilan gaplashaman
+Останусь у котла на всю ночь, поговорю с махаллёй
+Stay by the cauldron all night and talk with the neighbours
+
+Bir soat bo'lib, ishga qaytaman
+Побуду час и вернусь к работе
+Stay for an hour, then go back to work
+
+# h_toy_mehmon
+To'yda hurmatli mehmon
+Почётный гость на свадьбе
+Guest of honour at a wedding
+
+Taniqli fermerning o'g'li uylanyapti, sizni to'rga chaqirishdi.
+Женится сын известного фермера, вас позвали на почётное место.
+A well-known farmer's son is getting married and you are at the head table.
+
+Hokimning o'zi keldi!
+Сам хоким пришёл!
+The governor has come in person!
+
+To'yona: 1 million, tabrik so'zi aytaman
+Подарок: 1 миллион, и скажу поздравление
+A gift of 1 million and a few words
+
+To'yona: 5 million, hamma ko'rsin
+Подарок: 5 миллионов, пусть все видят
+A gift of 5 million, so everyone sees
+
+Tabriklab, tez ketaman
+Поздравлю и быстро уйду
+Congratulate them and leave early
+
+Mezbon sizga qadah uzatdi.
+Хозяин протянул вам бокал.
+The host holds out a glass to you.
+
+Rahmat, ichmayman
+Спасибо, не пью
+Thank you, I don't drink
+
+Bir qadah
+Один бокал
+Just one glass
+
+# h_bekzod_ish
+Diplom va ish
+Диплом и работа
+A diploma and a job
+
+Bekzod diplom oldi.
+Бекзод получил диплом.
+Bekzod has graduated.
+
+{ayol:Oyi|Dada}, tumandagi bandlik bo'limida bo'sh o'rin bor ekan. Bir og'iz gapirsangiz, olishadi.
+{ayol:Мама|Папа}, в районном отделе занятости есть вакансия. Скажешь одно слово, и меня возьмут.
+{ayol:Mum|Dad}, there's a vacancy in the district employment office. One word from you and they'll take me.
+
+O'zing tanlovda qatnash. Men aralashmayman
+Участвуй в конкурсе сам. Я вмешиваться не буду
+Apply in the open competition. I won't interfere
+
+Bekzod tanlovdan o'tolmadi, lekin xususiy bankka o'z kuchi bilan ishga kirdi. Bir yildan keyin rahmat aytdi.
+Конкурс Бекзод не прошёл, зато сам устроился в частный банк. Через год сказал вам спасибо.
+Bekzod didn't pass, but he found a job at a private bank by himself. A year later he thanked you.
+
+Bo'lim boshlig'iga qo'ng'iroq qilaman
+Позвоню начальнику отдела
+Call the head of the office
+
+Bekzod ishga olindi. Bu manfaatlar to'qnashuvi: qonunga ko'ra, bunday holat deklaratsiya qilinishi kerak edi.
+Бекзода взяли. Это конфликт интересов: по закону о нём нужно было заявить.
+Bekzod got the job. This is a conflict of interest: by law it should have been declared.
+
+# h_toy_reja
+To'y rejasi
+План свадьбы
+Planning the wedding
+
+Bekzod uylanmoqchi. Qiz tomoni bilan gaplashildi.
+Бекзод хочет жениться. С семьёй невесты договорились.
+Bekzod wants to get married. The bride's family has agreed.
+
+To'yxona, 600 mehmon, sarpo... Hamma «hokimning o'g'li to'yi»ni kutyapti. Kamida 140 million.
+Той-хана, 600 гостей, подарки родне... Все ждут «свадьбу сына хокима». Не меньше 140 миллионов.
+A wedding hall, 600 guests, gifts for the in-laws... Everyone is expecting “the governor's son's wedding”. At least 140 million.
+
+Menga katta to'y shart emas. Pulni uy-joyga qo'ysak yaxshi edi.
+Мне большая свадьба не нужна. Лучше бы вложить деньги в жильё.
+I don't need a big wedding. I'd rather put the money into a home.
+
+Hamyon va jamg'armada jami {boylik} million bor. To'y kuzda.
+В кошельке и накоплениях всего {boylik} млн. Свадьба осенью.
+There's {boylik} million in the purse and savings altogether. The wedding is in autumn.
+
+Ixcham to'y: 150 mehmon, 50 million
+Скромная свадьба: 150 гостей, 50 миллионов
+A small wedding: 150 guests, 50 million
+
+Katta to'y: 140 million. Odamlar nima deydi?
+Большая свадьба: 140 миллионов. А то что люди скажут?
+A big wedding: 140 million. What would people say otherwise?
+
+Katta to'y, tadbirkorlar «homiylik» qiladi
+Большая свадьба, предприниматели «помогут»
+A big wedding, with businesses as “sponsors”
+
+# h_toy
+Bekzodning to'yi
+Свадьба Бекзода
+Bekzod's wedding
+
+To'y kuni.
+День свадьбы.
+The wedding day.
+
+{toy_tur == "kichik":Ixcham, samimiy to'y. Mehmonlar ham, kelin tomon ham mamnun. Xarajat: 50 million.}
+{toy_tur == "kichik":Скромная, душевная свадьба. Довольны и гости, и семья невесты. Расходы: 50 миллионов.}
+{toy_tur == "kichik":A small, warm wedding. Both the guests and the bride's family are happy. Cost: 50 million.}
+
+{toy_tur == "katta":600 mehmon, mashhur xonanda. To'y tuman bo'ylab gap bo'ldi. Xarajat: 140 million.}
+{toy_tur == "katta":600 гостей, известный певец. О свадьбе говорил весь район. Расходы: 140 миллионов.}
+{toy_tur == "katta":600 guests, a famous singer. The whole district talked about it. Cost: 140 million.}
+
+{toy_tur == "homiy":To'yxona, xonanda, sarpoga «homiylar» to'ladi. Ular orasida tender kutayotgan tadbirkorlar ham bor. O'zingizdan 40 million ketdi.}
+{toy_tur == "homiy":Зал, певца и подарки оплатили «спонсоры». Среди них предприниматели, которые ждут тендеров. Из своих ушло 40 миллионов.}
+{toy_tur == "homiy":“Sponsors” paid for the hall, the singer and the gifts. Some of them are businesses waiting for tenders. You spent 40 million of your own.}
+
+Rahmat, {ayol:oyi|dada}. Hayotimdagi eng baxtli kun.
+Спасибо, {ayol:мама|папа}. Это самый счастливый день в моей жизни.
+Thank you, {ayol:Mum|Dad}. This is the happiest day of my life.
+
+Bir haftadan keyin jurnalist rasmiy so'rov yubordi: «Hokim o'g'lining to'yi kim hisobidan bo'ldi?»
+Через неделю журналист прислал официальный запрос: «За чей счёт была свадьба сына хокима?»
+A week later a journalist sent an official request: “Who paid for the governor's son's wedding?”
+
+Homiylarga pullarini qaytaraman va ochiq tushuntiraman (100 million)
+Верну спонсорам деньги и открыто всё объясню (100 миллионов)
+Pay the sponsors back and explain openly (100 million)
+
+Javob bermayman
+Не отвечу
+Don't answer
+
+# h_jarima_uyda
+Jarima
+Штраф
+The fine
+
+Oylik 30 foiz kam keldi.
+Зарплата пришла на 30 процентов меньше.
+Your salary came 30 per cent short.
+
+Nega oylik kam?
+Почему зарплата меньше?
+Why is the salary so low?
+
+Ishda xatolarim bor. Tuzataman
+У меня есть ошибки по работе. Исправлю
+I made mistakes at work. I'll put them right
+
+Viloyat adolatsiz
+Область несправедлива
+The region is being unfair
+
+# h_kechki
+Kechki ovqat
+Ужин
+Dinner
+
+Oddiy kechki ovqat. Hamma joyida.
+Обычный ужин. Всё на своих местах.
+An ordinary dinner. Everything is in its place.
+
+{ayol:Oyi|Dada}, matematikadan uyga vazifani tushuntirib bera olasizmi?
+{ayol:Мама|Папа}, поможешь мне с домашкой по математике?
+{ayol:Mum|Dad}, can you explain my maths homework to me?
+
+Albatta, kitobni olib kel
+Конечно, неси учебник
+Of course, bring the book
+
+Bugun charchadim, hujjatlarni ko'rishim kerak
+Сегодня устал{ayol:а|}, нужно посмотреть документы
+I'm tired today, and I have papers to read
+
+# h_ishsiz_uy
+Ishsiz oy
+Месяц без работы
+A month without work
+
+Lavozimsiz yana bir oy. Hamyonda {naqd} million.
+Ещё один месяц без должности. В кошельке {naqd} млн.
+Another month out of office. There's {naqd} million in the purse.
+
+Maosh yo'q, lekin xarajat o'sha-o'sha. Bolalar so'ramayapti, lekin ko'zlaridan bilinib turibdi.
+Зарплаты нет, а расходы те же. Дети не спрашивают, но по глазам всё видно.
+There's no salary, but the expenses are the same. The children don't ask, but you can see it in their eyes.
+
+Kollejda dars beraman: oyiga 3 million
+Буду преподавать в колледже: 3 миллиона в месяц
+Teach at the college: 3 million a month
+
+Jamg'arma bilan chidaymiz, sud qarorini kutamiz
+Проживём на накопления, дождёмся решения суда
+Live on savings and wait for the court's decision
+
+# h_kech
+Kech qaytdingiz
+Вы вернулись поздно
+Home late
+
+Soat {kech_vaqt}. Uyga kirdingiz: ovqat sovib qolgan, bolalar o'z xonalariga kirib ketgan.
+На часах {kech_vaqt}. Вы вошли: ужин остыл, дети разошлись по комнатам.
+It's {kech_vaqt}. You come in: dinner has gone cold and the children are in their rooms.
+
+Yana kech qoldingiz. Bolalar sizni kutib-kutib, ovqatni o'zlari yeyishdi.
+Опять поздно. Дети ждали тебя, ждали и поели сами.
+Late again. The children waited and waited for you, then ate on their own.
+
+{kech_soni >= 2:Bu oy ham, o'tgan oy ham shunday bo'ldi. Bolalar sizni ko'proq televizorda ko'radigan bo'lishdi.}
+{kech_soni >= 2:И в этом месяце так, и в прошлом. Дети чаще видят тебя по телевизору.}
+{kech_soni >= 2:It was the same last month. The children see you on television more than at home.}
+
+Kechirasan. Ish ko'p edi, ertaga vaqtliroq kelaman
+Прости. Было много работы, завтра приду пораньше
+I'm sorry. There was a lot of work, I'll be earlier tomorrow
+
+Ertaga ham shunday deysiz.
+Завтра ты скажешь то же самое.
+You'll say the same tomorrow.
+
+Men ham dam olmayapman-ku! Hokimlik oson deb o'ylaysanmi?
+Я ведь тоже не отдыхаю! Думаешь, быть хокимом легко?
+I'm not resting either! Do you think being a governor is easy?
+
+Hech kim oson demadi. Lekin uyda ham sizni kutadigan odamlar bor.
+Никто не говорит, что легко. Но и дома есть люди, которые тебя ждут.
+Nobody said it was easy. But there are people waiting for you at home too.
+
+Bolalarning xonasiga kirib, har biri bilan gaplashaman
+Зайду к детям и поговорю с каждым
+Go to the children's rooms and talk to each of them
+
+Jasur uxlab qolgan ekan. Mohinur ko'zini ochib: «{ayol:Oyi|Dada}, keldingizmi?» dedi.
+Жасур уже спал. Мохинур открыла глаза: «{ayol:Мама|Папа}, ты приш{ayol:ла|ёл}?»
+Jasur was already asleep. Mohinur opened her eyes: “{ayol:Mum|Dad}, are you home?”
+
+# h_kech_ultimatum
+Jiddiy gap
+Серьёзный разговор
+A serious talk
+
+Yana kech. Bu safar turmush o'rtog'ingiz yotmagan, oshxonada kutib o'tiribdi.
+Опять поздно. На этот раз {ayol:муж не лёг и ждёт|жена не легла и ждёт} вас на кухне.
+Late again. This time your {ayol:husband|wife} hasn't gone to bed and is waiting in the kitchen.
+
+Uch oydan beri bolalar sizni kechki ovqatda ko'rmadi. Mohinur maktabdagi bayramga kim keladi deb so'radi. Men javob topolmadim.
+Три месяца дети не видели тебя за ужином. Мохинур спросила, кто придёт к ней на школьный праздник. Мне нечего было ответить.
+The children haven't seen you at dinner for three months. Mohinur asked who is coming to her school party. I had no answer.
+
+Va'da beraman: kelasi oy soat sakkizgacha uyda bo'laman
+Обещаю: в следующем месяце буду дома к восьми
+I promise: next month I'll be home by eight
+
+Ko'ramiz. Bu safar va'dangizda turing.
+Посмотрим. В этот раз сдержи слово.
+We'll see. Keep your word this time.
+
+Ishimni tushun. Hozir boshqacha iloji yo'q
+Пойми мою работу. Сейчас иначе никак
+Understand my job. There's no other way right now
+
+Turmush o'rtog'ingiz indamay xonaga kirib ketdi. Bir necha kun uyda sovuq jimlik bo'ldi.
+{ayol:Муж молча ушёл|Жена молча ушла} в комнату. Несколько дней дома стояла холодная тишина.
+Your {ayol:husband|wife} went to the bedroom without a word. For several days there was a cold silence at home.
+
+# h_uy_remont
+Kvartira eskirdi
+Квартира обветшала
+The flat needs work
+
+Kechki ovqatdan keyin turmush o'rtog'ingiz kvartira haqida gap ochdi.
+После ужина {ayol:муж заговорил|жена заговорила} о квартире.
+After dinner your {ayol:husband|wife} brought up the flat.
+
+Bu kvartirada o'n yildan beri yashaymiz. Oshxona eskirdi, vannaxonada quvur oqyapti, bolalarning xonasi tor. Jamg'armamiz {jamgarma} million bo'ldi. Remont qilamizmi yoki hovliga yig'amizmi?
+Мы живём в этой квартире десять лет. Кухня старая, в ванной течёт труба, детям тесно. Накоплений у нас {jamgarma} млн. Сделаем ремонт или копим на дом с двором?
+We've lived in this flat for ten years. The kitchen is old, a pipe leaks in the bathroom, the children's room is cramped. We have {jamgarma} million saved. Shall we renovate, or save for a house with a yard?
+
+Yaxshi remont: usta, sifatli material (38 million)
+Хороший ремонт: мастер, качественные материалы (38 миллионов)
+A good renovation: a craftsman, quality materials (38 million)
+
+Rahmat! Bolalar o'z xonasini o'zi tanlasin.
+Спасибо! Пусть дети сами выберут, какой будет их комната.
+Thank you! Let the children choose how their room looks.
+
+Arzonroq remont: faqat oshxona va vannaxona (15 million)
+Ремонт подешевле: только кухня и ванная (15 миллионов)
+A cheaper one: just the kitchen and bathroom (15 million)
+
+Mayli, hech bo'lmasa quvur oqmaydi.
+Ладно, хоть труба течь не будет.
+Fine, at least the pipe won't leak.
+
+Remont qilmaymiz: hovliga yig'amiz
+Ремонт не делаем: копим на дом
+No renovation: save for a house
+
+Hovli orzusi yaxshi. Faqat yig'ilgan pulni sovurib yubormaylik.
+Мечта о доме — это хорошо. Только бы не растратить накопленное.
+A house is a good dream. Let's just not fritter away what we've saved.
+
+Hozir emas, ish ko'p
+Не сейчас, много работы
+Not now, there's too much work
+
+Har safar shunday deysiz.
+Ты каждый раз так говоришь.
+You say that every time.
+
+# h_uy_hovli
+Hovli taklifi
+Дом на продажу
+A house for sale
+
+Turmush o'rtog'ingiz telefonda e'lon ko'rsatdi: Navbahor mahallasida hovli sotilyapti.
+{ayol:Муж показал|Жена показала} на телефоне объявление: в махалле Навбахор продаётся дом с двором.
+Your {ayol:husband|wife} showed you an advert: a house with a yard is for sale in the Navbahor mahalla.
+
+Olti sotix, to'rt xona, so'ri, uzumzor. 820 million so'm. Kvartirani 450 ga sotsak, 370 yetmaydi. Jamg'armada {jamgarma} million bor. Bolalar hovlida o'ssin!
+Шесть соток, четыре комнаты, топчан, виноградник. 820 миллионов сумов. Продадим квартиру за 450 — не хватит 370. Накоплений {jamgarma} млн. Пусть дети растут во дворе!
+A 600-square-metre plot, four rooms, a tea platform, a vineyard. 820 million soums. If we sell the flat for 450, we're 370 short. We have {jamgarma} million in savings. Let the children grow up with a yard!
+
+Bank xodimi ipoteka shartlarini aytdi: 20 yil, yillik taxminan 18 foiz, boshlang'ich to'lov kamida 100 million.
+Сотрудница банка назвала условия ипотеки: 20 лет, около 18 процентов годовых, первый взнос не меньше 100 миллионов.
+The bank gave the mortgage terms: 20 years, about 18 per cent a year, a down payment of at least 100 million.
+
+Kvartirani sotamiz, 100 million o'zimizdan, qolgan 270 millionga ipoteka (oyiga ~4,2 million)
+Продаём квартиру, 100 миллионов своих, на остальные 270 ипотека (~4,2 миллиона в месяц)
+Sell the flat, put in 100 million of our own and take a mortgage for the other 270 (~4.2 million a month)
+
+Har oy 4 milliondan ortiq to'lov yengil emas. Endi har bir xarajatni o'ylab qilamiz.
+Больше 4 миллионов каждый месяц — это нелегко. Теперь каждую трату обдумываем.
+More than 4 million every month isn't easy. From now on we think about every expense.
+
+Davron aka bitta hovlini «arzon» berib turibdi: atigi 50 million to'laysiz
+Даврон-ака «дёшево» отдаёт один дом: платить всего 50 миллионов
+Davron aka is offering a house “cheap”: just 50 million
+
+Bolam, tekinga hech kim hovli bermaydi. Bu «arzon»ning haqini u bir kun so'raydi.
+{ayol:Доченька|Сынок}, даром дом никто не отдаст. Цену за это «дёшево» он однажды спросит.
+My {ayol:daughter|son}, nobody gives a house away for nothing. One day he will ask his price for that “cheap”.
+
+Kvartirada qolamiz: ipoteka yuki og'ir
+Остаёмся в квартире: ипотека слишком тяжёлая
+Stay in the flat: the mortgage is too heavy
+
+Mayli. Lekin bolalar katta bo'lyapti.
+Ладно. Только дети растут.
+All right. But the children are growing up.
