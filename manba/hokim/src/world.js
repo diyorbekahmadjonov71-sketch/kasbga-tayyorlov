@@ -6,7 +6,7 @@ import { PZ } from "./pauza.js";
 import { THREE, rng, ease } from "./kit.js";
 import { personSpec, makePerson, animPerson, addSign, setMood, setUmbrella, setCold, drawPeople, portraitOf } from "./hkodam.js";
 import { createMalibu } from "./hkmalibu.js";
-import { createEye } from "./hkkamera.js";
+import { createEye, TALK } from "./hkkamera.js";
 import { createTown, townQuality } from "./hkshahar.js";
 import { createSites, JOY, MUZ } from "./hkqurilish.js";
 import { TUTUN, BOZOR, archa as makeArcha, ARCHA } from "./hkbino.js";
@@ -91,23 +91,25 @@ export async function createWorld(canvas, opts = {}){
   // ---------- crowds ----------
   const crowds = {};
   /** n people who walk about in a rectangle (units), a stop here and there; hard: circles [x, z, r] in metres that nobody walks through */
+  /** the strip from the people who speak to the camera (units): those who stroll about turn back before it, who is in it already is not drawn */
+  const onStage = (x, z) => { const c = stageAt && stageAt.close ? stageAt.center : WK.on && WK.clearTop && WK.goal ? WK.goal : null; if(!c) return false; let dx = camera.position.x - c.x, dz = camera.position.z - c.z; const L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L; const a = (x - c.x) * dx + (z - c.z) * dz; return a > -.45 && a < Math.min(L, 1.6) + .1 && Math.abs((x - c.x) * dz - (z - c.z) * dx) < .5; };
   function wanderers(n, x0, x1, z0, z1, seed, kids = 0, hard = []){
     const rr = rng(seed), out = [], g = new THREE.Group(), H = hard.map(([x, z, r]) => [x / K, z / K, r / K]); dyn.add(g);
     const off = (x, z) => H.every(([a, b, r]) => Math.hypot(a - x, b - z) > r), way = (ax, az, bx, bz) => { for(let i = 1; i <= 12; i++) if(!off(ax + (bx - ax) * i / 12, az + (bz - az) * i / 12)) return false; return true; };
     const pick = () => { let p; for(let k = 0; k < 40; k++){ p = [x0 + rr() * (x1 - x0), z0 + rr() * (z1 - z0)]; if(off(...p)) break; } return p; };
     for(let i = 0; i < n; i++){ const p = makePerson(personSpec(Math.floor(rr() * 99999), i < kids ? { age: "child" } : {}), "happy"), q = pick(); p.scale.setScalar(PS); p.position.set(q[0], UP, q[1]); p.userData.goal = null; p.userData.rest = rr() * 3; g.add(p); out.push(p); }
-    return { stop: () => dyn.remove(g), step: (dt, t, show) => { for(let i = 0; i < out.length; i++){ const p = out[i]; p.visible = i < show; if(!p.visible) continue; const u = p.userData;
+    return { stop: () => dyn.remove(g), step: (dt, t, show) => { for(let i = 0; i < out.length; i++){ const p = out[i], hid = onStage(p.position.x, p.position.z); p.visible = i < show && !hid; if(i >= show) continue; const u = p.userData;
       if(u.rest > 0){ u.rest -= dt; u.anim = "idle"; } else { if(!u.goal) for(let k = 0; k < 14 && !u.goal; k++){ const q = pick(); if(way(p.position.x, p.position.z, ...q)) u.goal = q; } if(!u.goal){ u.rest = 1; continue; } const dx = u.goal[0] - p.position.x, dz = u.goal[1] - p.position.z, d = Math.hypot(dx, dz);
-        if(d < .03){ u.goal = null; u.rest = 1 + rr() * 4; } else { const v = Math.min(d, .15 * dt); p.position.x += dx / d * v; p.position.z += dz / d * v; p.rotation.y = Math.atan2(dx, dz); u.anim = "walk"; } }
+        if(d < .03){ u.goal = null; u.rest = 1 + rr() * 4; } else { const v = Math.min(d, .15 * dt); if(!hid && onStage(p.position.x + dx / d * v, p.position.z + dz / d * v)){ u.goal = null; u.rest = .4; continue; } p.position.x += dx / d * v; p.position.z += dz / d * v; p.rotation.y = Math.atan2(dx, dz); u.anim = "walk"; } }
       animPerson(p, t, dt); } } };
   }
   /** people who walk along paths: P the corners [x, z] in metres, E which corners are joined */
   function pathWalkers(n, P, E, seed, kids = 0){
     const rr = rng(seed), out = [], g = new THREE.Group(), next = P.map(() => []); for(const [a, b] of E){ next[a].push(b); next[b].push(a); } dyn.add(g);
     for(let i = 0; i < n; i++){ const p = makePerson(personSpec(Math.floor(rr() * 99999), i < kids ? { age: "child" } : {}), "happy"), [a, b] = E[Math.floor(rr() * E.length)], k = rr(); p.scale.setScalar(PS); Object.assign(p.userData, { a, b, k, off: (rr() - .5) * 1.1, v: 1.05 + rr() * .35, rest: 0, anim: "walk" }); g.add(p); out.push(p); }
-    return { stop: () => dyn.remove(g), step: (dt, t, show) => { for(let i = 0; i < out.length; i++){ const p = out[i], u = p.userData; p.visible = i < show; if(!p.visible) continue; const A = P[u.a], B = P[u.b], L = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, dx = (B[0] - A[0]) / L, dz = (B[1] - A[1]) / L;
+    return { stop: () => dyn.remove(g), step: (dt, t, show) => { for(let i = 0; i < out.length; i++){ const p = out[i], u = p.userData, hid = onStage(p.position.x, p.position.z); p.visible = i < show && !hid; if(i >= show) continue; const A = P[u.a], B = P[u.b], L = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, dx = (B[0] - A[0]) / L, dz = (B[1] - A[1]) / L;
       if(u.rest > 0){ u.rest -= dt; u.anim = "idle"; } else { u.anim = "walk"; u.k += u.v * dt / L; if(u.k >= 1){ const w = next[u.b].filter(q => q !== u.a), c = w.length ? w[Math.floor(rr() * w.length)] : u.a; u.a = u.b; u.b = c; u.k = 0; if(rr() < .12) u.rest = 2 + rr() * 4; continue; } }
-      const x = A[0] + dx * L * u.k - dz * u.off, z = A[1] + dz * L * u.k + dx * u.off; u.px = u.px === undefined ? x : u.px + (x - u.px) * Math.min(1, dt * 3); u.pz = u.pz === undefined ? z : u.pz + (z - u.pz) * Math.min(1, dt * 3); p.position.set(u.px / K, UP, u.pz / K); if(u.rest <= 0) p.rotation.y = Math.atan2(dx, dz); animPerson(p, t, dt); } } };
+      const x = A[0] + dx * L * u.k - dz * u.off, z = A[1] + dz * L * u.k + dx * u.off; if(!hid && u.px !== undefined && onStage(x / K, z / K)){ const c = u.a; u.a = u.b; u.b = c; u.k = 1 - u.k; continue; } u.px = u.px === undefined ? x : u.px + (x - u.px) * Math.min(1, dt * 3); u.pz = u.pz === undefined ? z : u.pz + (z - u.pz) * Math.min(1, dt * 3); p.position.set(u.px / K, UP, u.pz / K); if(u.rest <= 0) p.rotation.y = Math.atan2(dx, dz); animPerson(p, t, dt); } } };
   }
   /** the open rink of «Oybarchin»: they skate round in winter only */
   function skaters(n){
@@ -338,7 +340,7 @@ export async function createWorld(canvas, opts = {}){
   const SUNSET = [17.3, 17.95, 18.5, 19, 19.6, 19.95, 19.9, 19.3, 18.5, 17.7, 17.05, 16.95];
   /** min: minutes since midnight; at: at once, otherwise the hours pass before the eyes (after a visit) */
   function setClock(min, month, at){ const s = SUNSET[month % 12], h = min / 60; lightTo = h < s ? 20.1 - (s - h) * 7.7 / (s - 12.4) : Math.min(21.3, 20.1 + h - s); if(at) lightStep(9); }
-  function lightStep(dt){ const q = lightTo - town.hour, a = Math.abs(q); if(a < .02) return; town.setTime(town.hour + Math.sign(q) * Math.min(a, dt * Math.max(.5, a * 1.5))); expo = renderer.toneMappingExposure; tod = town.hour > 20.4 ? "night" : town.hour > 18.4 ? "eve" : "day"; }
+  function lightStep(dt){ const q = lightTo - town.hour, a = Math.abs(q); if(a < .02) return; town.setTime(town.hour + Math.sign(q) * Math.min(a, dt * Math.max(.5, a * 1.5))); expo = renderer.toneMappingExposure; }
   /** light of the houses and lamps of a mahalla off or on; "town": of the streets outside the mahallas */
   function setBlackout(key, on){ town.dark(key, on); }
   function setSeason(s){ season = ["winter", "spring", "summer", "autumn"].includes(s) ? s : "spring"; setCold(season === "winter"); town.season(season); sites.season(season); setWeather(weather.kind === "snow" && season !== "winter" ? null : weather.kind); }
@@ -377,7 +379,7 @@ export async function createWorld(canvas, opts = {}){
   // everybody who speaks is in the picture; the fewer they are, the nearer the camera comes
   function frameStage(dur){
     const { center, dir } = stageAt, n = Math.max(2, stageAt.n || Object.keys(actors).length), asp = canvas.clientWidth / Math.max(1, canvas.clientHeight);
-    const wide = (n - 1) / 2 * (asp < 1 ? .2 : .225) + .165, D = Math.min(asp < 1 ? 3.0 : 1.36, Math.max(asp < 1 ? 1.62 : 1.06, wide / (Math.tan(camera.fov * Math.PI / 360) * asp))), h = .3;
+    const wide = (n - 1) / 2 * (asp < 1 ? .2 : .225) + .165, D = Math.min(asp < 1 ? 3.0 : 1.36, Math.max(asp < 1 ? 1.62 : canvas.clientHeight < 500 ? .9 : 1, wide / (Math.tan(camera.fov * Math.PI / 360) * asp))), h = .3;
     if(stageAt.D && Math.abs(stageAt.D - D) < .045) return; stageAt.D = D;
     const tgt = center.clone(); tgt.y = .19; const pos = tgt.clone().addScaledVector(dir, Math.cos(h) * D); pos.y += Math.sin(h) * D;
     fly = { t0: performance.now(), dur, fromT: controls.target.clone(), fromP: camera.position.clone(), toT: tgt, toP: pos };
@@ -862,9 +864,13 @@ export async function createWorld(canvas, opts = {}){
     } else {
       // the side from which houses, fences and trees do not hide the people who talk
       const G = WK.goal && Math.hypot(WK.goal.x - fp.x, WK.goal.z - fp.z) < 1.6 ? WK.goal : Object.values(WK.sites).find(q => !q.done && q.npc && Math.hypot(q.x - fp.x, q.z - fp.z) < 1) || null;
-      const E = eye.at(G ? G.x : fp.x, G ? G.z : fp.z, G ? G.npc : null, k, car && car.position.x < 900 ? [car.position.x, car.position.z, car.rotation.y] : null);
-      const want = new THREE.Vector3(fp.x + E[0] * k, E[1] * k, fp.z + E[2] * k);
-      camera.position.lerp(want, Math.min(1, dt * 2.5)); controls.target.lerp(wtmp.set(fp.x, canvas.clientHeight < 500 && aspect > 1 ? .3 : .16, fp.z), Math.min(1, dt * 3)); // on a phone held sideways the people stand a little lower: the speech is above their heads
+      const E = eye.at(G ? G.x : fp.x, G ? G.z : fp.z, G ? G.npc : null, k, car && car.position.x < 900 ? [car.position.x, car.position.z, car.rotation.y] : null, G && WK.fol ? [G.x - .11, G.z - .11] : null);
+      // while they talk the camera is close and looks between the two; on the way it follows him from farther off
+      const y = G && G.npc && TALK.includes(E), w = y ? Math.max(0, 1 - Math.hypot(G.x - fp.x, G.z - fp.z) / .5) : 0, cx = fp.x + (y ? (G.x + G.npc[0]) / 2 - fp.x : 0) * w, cz = fp.z + (y ? (G.z + G.npc[1]) / 2 - fp.z : 0) * w, low = canvas.clientHeight < 500 && aspect > 1;
+      // their heads come right under the speech (WK.clearTop, pixels), whatever the size of the screen and of the answers below
+      const Hp = canvas.clientHeight, zoom = y ? k * (1 + insetCur / Hp) : k; let ty = y ? .14 : low ? .3 : .16; if(y && WK.clearTop) ty = Math.max(.08, Math.min(.42, .231 + (WK.clearTop - (Hp - insetCur) / 2) * .65 * Math.hypot(E[0], E[1] - .14, E[2]) * zoom / (Hp + insetCur)));
+      const want = new THREE.Vector3(cx + E[0] * zoom, E[1] * zoom, cz + E[2] * zoom);
+      camera.position.lerp(want, Math.min(1, dt * 2.5)); controls.target.lerp(wtmp.set(cx, ty, cz), Math.min(1, dt * 3)); // on a phone held sideways the people stand a little lower: the speech is above their heads
       WK.ring.visible = true; WK.ring.position.set(fp.x, fp.y + .006, fp.z); WK.ring.scale.setScalar(1 + Math.sin(t * 4) * .08);
     }
     camera.lookAt(controls.target);
@@ -1017,7 +1023,7 @@ export async function createWorld(canvas, opts = {}){
       c.wait = want === 0 && c.v < .05 && !c.red && !(c.hold > 0) && !(c.dwell > 0) ? (c.wait || 0) + dt : 0;
       if(c.ride && c.wait > 6){ c.wait = 0; if(!c.blk && WK.jam) c.past = true; if(c.blk && !c.blk.ride) place(c.blk, true); else for(const o of traffic) if(!o.ride && Math.hypot(o.g.position.x - px, o.g.position.z - pz) < 2.6) place(o, true); continue; }
       if(c.ride && c.goal){ c.still = c.v < .05 && !(c.dwell > 0) ? (c.still || 0) + dt : 0; if(c.still > 40 || (!c.route.length && c.nn !== undefined && Math.hypot(c.goal.bx - px, c.goal.bz - pz) > 14)){ toStop(c); continue; } }
-      if(c.wait > 14){ place(c, true); RESPAWN.n++; continue; }
+      if(c.wait > (Math.hypot(px - controls.target.x, pz - controls.target.z) < 10 ? 50 : 14)){ place(c, true); RESPAWN.n++; continue; } // a knot far away is undone by moving a car; before the eyes nobody vanishes so soon
       c.v += Math.sign(want - c.v) * Math.min(Math.abs(want - c.v), 2.6 * dt);
       const step = c.v * dt; c.g.userData.blink = c.turn && toNode < 2.4 ? (c.uturn || c.dx * (GRAPH[c.nn].z - B.z) - c.dz * (GRAPH[c.nn].x - B.x) < 0 ? 1 : -1) : c.dwell > 0 ? -1 : 0;
       if(step > 0 && c.off !== c.offT) c.off += Math.sign(c.offT - c.off) * Math.min(Math.abs(c.offT - c.off), step * .7);
@@ -1048,7 +1054,7 @@ export async function createWorld(canvas, opts = {}){
   // ---------- main loop ----------
   const clock = new THREE.Clock(); let running = true, resting = !!opts.rest; let t = 0;
   const tmpV = new THREE.Vector3();
-  let inset = 0, insetCur = 0;
+  let inset = 0, insetCur = 0, lift = 0; // lift: how much higher the picture is drawn, so that the speech does not cover the heads (story scenes)
   function resize(){
     const w = canvas.clientWidth, h = canvas.clientHeight; if(!w || !h) return;
     renderer.setSize(w, h, false); applyInset();
@@ -1056,7 +1062,7 @@ export async function createWorld(canvas, opts = {}){
   function applyInset(){
     const w = canvas.clientWidth, h = canvas.clientHeight; if(!w || !h) return;
     const shift = insetCur / 2, fullH = h + 2 * Math.abs(shift);
-    if(Math.abs(shift) > .5) camera.setViewOffset(w, fullH, 0, Math.abs(shift) + shift, w, h); else camera.clearViewOffset();
+    if(Math.abs(shift) > .5 || Math.abs(lift) > .5) camera.setViewOffset(w, fullH, 0, Math.abs(shift) + shift + lift, w, h); else camera.clearViewOffset();
     camera.aspect = w / fullH; camera.updateProjectionMatrix();
   }
   const ro = new ResizeObserver(resize); ro.observe(canvas);
@@ -1079,6 +1085,8 @@ export async function createWorld(canvas, opts = {}){
       if(k >= 1) fly = null;
     }
     if(Math.abs(inset - insetCur) > .5){ insetCur += (inset - insetCur) * Math.min(1, dt * 7); applyInset(); }
+    { let y = 1e9; const H = canvas.clientHeight; if(stageAt && stageAt.close && WK.clearTop && !view && !fly) for(const id in actors){ const q = anchorOf(id).project(camera); if(q.z < 1) y = Math.min(y, (.5 - q.y * .5) * H); }
+      const want = y < 1e9 ? Math.max(-.34 * H, Math.min(0, lift + y - WK.clearTop)) : 0; if(Math.abs(want - lift) > .8){ lift += (want - lift) * Math.min(1, dt * 5); applyInset(); } }
     // the ride is a time-lapse: twice as fast at first, four times on a long way, at the usual pace when the stop is near
     const sq = WK.on && WK.busC && WK.seq && WK.seq.steps[0];
     if(sq && sq.k === "bus"){ sq.rt = (sq.rt || 0) + dt; const q = WK.busC.g.position, near = Math.hypot(sq.stop.bx - q.x, sq.stop.bz - q.z) < 4; for(let k = near ? 0 : sq.carry && sq.rt > 8 ? 3 : 1; k > 0; k--){ t += dt; trafficStep(dt, t); pedStep(dt, t); paxStep(dt, t); } }
@@ -1090,9 +1098,9 @@ export async function createWorld(canvas, opts = {}){
     for(const v of Object.values(venues)) v.step(dt, t, far(...v.at) < 14 ? v.n(cold) : 0);
     const nearC = Math.hypot(controls.target.x, controls.target.z) < 20;
     for(const p of walkers){
-      p.visible = nearC; if(!nearC) continue;
+      const hid = onStage(p.position.x, p.position.z); p.visible = nearC && !hid; if(!nearC) continue;
       const P = p.userData.path; const k = P.axis;
-      p.position[k] += P.v * dt;
+      p.position[k] += P.v * dt; if(!hid && onStage(p.position.x, p.position.z)){ P.v = -P.v; p.position[k] += P.v * dt * 2; }
       if(p.position[k] > P.to){ p.position[k] = P.to; P.v = -Math.abs(P.v); } else if(p.position[k] < P.from){ p.position[k] = P.from; P.v = Math.abs(P.v); }
       p.rotation.y = k === "x" ? (P.v > 0 ? Math.PI / 2 : -Math.PI / 2) : (P.v > 0 ? 0 : Math.PI);
       p.position.y = gy(p.position.x, p.position.z); animPerson(p, t, dt);
@@ -1122,7 +1130,7 @@ export async function createWorld(canvas, opts = {}){
   // the picture of the town in another picture (the television in the office): the camera given is in units
   let tvAt = "";
   function onTv(rt, c, draw, cars = true){
-    c.updateMatrixWorld(); follow(camM, c); const P = camM.position, d = new THREE.Vector3(0, 0, -1).applyQuaternion(camM.quaternion), k = d.y < -.04 ? Math.min(400, -P.y / d.y) : 80, x = P.x + d.x * k, z = P.z + d.z * k, key = [Math.round(x / 4), Math.round(z / 4), tod, season, weather.kind].join();
+    c.updateMatrixWorld(); follow(camM, c); const P = camM.position, d = new THREE.Vector3(0, 0, -1).applyQuaternion(camM.quaternion), k = d.y < -.04 ? Math.min(400, -P.y / d.y) : 80, x = P.x + d.x * k, z = P.z + d.z * k, key = [Math.round(x / 4), Math.round(z / 4), town.hour.toFixed(1), season, weather.kind].join();
     sites.tick(0, t); show(camM, x, z, k, 0, null, cars); const e = renderer.toneMappingExposure, s = renderer.shadowMap, au = s.autoUpdate; renderer.toneMappingExposure = expo; s.autoUpdate = false; if(key !== tvAt){ tvAt = key; s.needsUpdate = true; } draw(); s.autoUpdate = au; renderer.toneMappingExposure = e;
   }
   resize(); setSeason("spring"); setTime("day"); frame();
@@ -1149,7 +1157,7 @@ export async function createWorld(canvas, opts = {}){
     stage, stageActor, clearStage, anchorOf, hasActor: id => !!actors[id], npc, npcRemove,
     actorTalk: (id, on) => { const p = actors[id]; if(p) p.userData.talking = !!on; },
     activeCam: () => camera,
-    walk: { start: walkStart, stop: walkStop, on: () => WK.on, done: spotDone, add: addSite, target: setTarget, input: c => { Object.assign(WK.ctl, c); }, lock: v => { WK.lock = !!v; if(v) WK.v = 0; }, auto: v => { WK.auto = !!v; WK.ap = null; WK.v = 0; if(!v && WK.target) computeGps(); },
+    walk: { start: walkStart, stop: walkStop, on: () => WK.on, done: spotDone, add: addSite, target: setTarget, input: c => { Object.assign(WK.ctl, c); }, /** how many pixels at the top are taken by the speech (0: nobody speaks) */ clear: px => { WK.clearTop = px; }, lock: v => { WK.lock = !!v; if(v) WK.v = 0; }, auto: v => { WK.auto = !!v; WK.ap = null; WK.v = 0; if(!v && WK.target) computeGps(); },
       backToCar, carTo, placeJam, clearJam, detour, canDetour, takeBus, walkOn, nextLight, _crash: (kind, sp) => { if(WK.cb.onCrash) WK.cb.onCrash({ kind, speed: sp }); }, dist: () => WK.gpsLen, speed: () => WK.v, inCar: () => WK.inCar, busy: () => !!WK.seq,
       face: (x, z) => { if(WK.me) WK.me.rotation.y = Math.atan2(x - WK.me.position.x, z - WK.me.position.z); }, pos: () => WK.me ? [WK.me.position.x, WK.me.position.z] : null,
       anchor: (out) => { const o = WK.inCar ? WK.car : WK.me; if(!o) return null; return (out || new THREE.Vector3()).set(o.position.x, WK.inCar ? .24 : .3, o.position.z); } },

@@ -316,7 +316,7 @@ export async function start(host, opts = {}){
   }
   function hideBubble(){ bub.hidden = true; bubWho = null; }
   function placeBubble(snap){
-    if(bub.hidden || !bubWho){ if(isRoom()) room().setTopInset(topH); return; }
+    if(bub.hidden || !bubWho){ if(isRoom()) room().setTopInset(topH); else W.walk.clear(0); return; }
     let p = null, cam = null;
     if(isRoom()){ p = room().anchor(bubWho, bubV); cam = room().camera; }
     else if(mode === "field" || mode === "walk"){ p = mode === "walk" && bubWho === "hokim" ? W.walk.anchor(bubV) : W.anchorOf(bubWho, bubV); cam = W.camera; }
@@ -325,7 +325,7 @@ export async function start(host, opts = {}){
     if(p && cam){ p.project(cam); if(p.z < 1 && Math.abs(p.x) < 1.25 && Math.abs(p.y) < 1.25){ x = (p.x * .5 + .5) * w; y = (-p.y * .5 + .5) * h; tail = true; } }
     const low = h <= 500 && w > 560, side = low && !caseEl.hidden ? caseEl.offsetLeft + caseEl.offsetWidth + 8 : 8; // a phone held sideways: the bubble is wide and flat, beside the case card, so that the face under it stays in view
     const topMin = topEl.offsetHeight + (low ? 6 : caseEl.hidden ? 8 : caseEl.offsetHeight + 16), botMax = h - bot.offsetHeight - 10; bub.style.maxWidth = low ? Math.max(260, w - side - 8) + "px" : "";
-    if(isRoom()) room().setTopInset(topMin + bh); // the speaker's face stays below the bubble
+    if(isRoom()) room().setTopInset(topMin + bh); else W.walk.clear(topMin + bh + 14); // the speaker's face stays below the bubble
     let left = Math.max(side, Math.min(w - bw - 8, x - bw / 2));
     let top = y - bh - 18; if(top < topMin){ top = topMin; } if(top + bh > botMax) top = Math.max(topMin, botMax - bh);
     if(bubPos && !snap){ left = bubPos[0] + (left - bubPos[0]) * .25; top = bubPos[1] + (top - bubPos[1]) * .25; }
@@ -467,6 +467,7 @@ export async function start(host, opts = {}){
     const head = lines.find(l => l.tags.kind) || { tags: {} };
     const kind = head.tags.kind || "masala"; kindNow = kind; caseTitle = head.tags.title || ""; caller = null;
     if(kind === "yangilik"){ caseEl.hidden = true; await setMode("town"); return newsModal(lines); }
+    if(kind === "kechki"){ W.setTime("night"); O.setTOD("night"); } // the staff still in the office late in the evening: the lamps are on, it is dark outside
     const field = FIELD.has(kind);
     let defB = null, visId = null;
     clearCards(); hist = [];

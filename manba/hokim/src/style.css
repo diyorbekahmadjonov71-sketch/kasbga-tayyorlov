@@ -263,6 +263,9 @@
 /* ---- driving: panel at the top left, pedals at the bottom ---- */
 .hk-walk{left:12px;top:calc(var(--topH,56px) + 10px);bottom:auto;transform:none;width:300px;max-height:calc(100% - var(--topH,56px) - 130px);overflow:auto;display:flex;flex-direction:column;gap:8px;align-items:stretch;padding:10px}
 .hk-walk .wk-l{flex-direction:column;flex-wrap:nowrap}
+/* while somebody speaks the list makes room for the people */
+.hk-walk{transition:opacity .3s .5s,visibility .3s .5s}
+.hk:has(.hk-bub:not([hidden])) .hk-walk{opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .wk-l button{width:100%}
 .wk-l button.sel{border-color:#14a3ad;box-shadow:0 0 0 2px rgba(20,196,207,.35);background:#effbfc}
 .wk-k{margin:0;font-size:11px;color:#647a82}

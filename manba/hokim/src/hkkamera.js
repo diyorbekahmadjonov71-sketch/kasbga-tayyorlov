@@ -9,6 +9,9 @@ import { JOY } from "./hkqurilish.js";
 // qayerdan qarash mumkin (odamga nisbatan, map.js birligida; 1 birlik = 8 metr): birinchisi odatiysi, u ochiq bo'lsa, hech narsa o'zgarmaydi
 export const EYES = [[.42, .6, 1.12], [-.42, .6, 1.12], [1.12, .6, .42], [-1.12, .6, .42], [1.12, .6, -.42], [-1.12, .6, -.42], [.42, .6, -1.12], [-.42, .6, -1.12],
   [.32, 1.05, .85], [-.32, 1.05, .85], [.85, 1.05, -.32], [-.85, 1.05, -.32], [.32, 1.05, -.85], [-.32, 1.05, -.85], [.1, 1.5, .4]];
+// suhbat: yaqinroqdan (taxminan 7 metr) va sal yondan, kinodagidek hokimning yelkasi ortidan; hech biri to'g'ri kelmasa, yuqoridagilar
+const RING = (r, h, n) => Array.from({ length: n }, (_, i) => [Math.sin(i / n * Math.PI * 2) * r, h, Math.cos(i / n * Math.PI * 2) * r]);
+export const TALK = [...RING(.88, .36, 16), ...RING(1.06, .52, 12)];
 const HEAD = .2, FEET = .05;
 
 /** T: shahar (hkshahar.js), Q: qarorlar bilan qurilgan binolar (createSites) */
@@ -24,8 +27,8 @@ export function createEye(T, Q){
       if(b && J.h > 3){ const P = (u, v) => [J.x + c * u + s * v, J.z - s * u + c * v], f = [P(-a - 3.4, e + 3.4), P(a + 3.4, e + 3.4), P(a + 3.4, -e - 2.6), P(-a - 3.4, -e - 2.6)]; for(let i = 0; i < 4; i++) w.push([...f[i], ...f[(i + 1) % 4], YK + 2]); } }
     for(const b of TOM) if(Math.hypot(b[0] - x, b[1] - z) < r + 3) q.push(b);
     if(car && Math.hypot(car[0] * K - x, car[1] * K - z) < r) q.push([car[0] * K, car[1] * K, Math.cos(car[2]), Math.sin(car[2]), .95, 2.4, 1.35]); // o'z mashinasi
-    const t = []; for(const l of T.S.trunks.values()) for(let i = 0; i < l.length; i += 5) if(l[i + 3] < 3.5 && Math.abs(l[i] - x) < r && Math.abs(l[i + 1] - z) < r) t.push([l[i], l[i + 1], l[i + 3] === 3 ? l[i + 2] * .2 : .24, l[i + 3] === 3 ? l[i + 2] * .7 : 3]);
-    return { w, q, t };
+    const t = [], c = []; for(const l of T.S.trunks.values()) for(let i = 0; i < l.length; i += 5) if(l[i + 3] < 3.5 && Math.abs(l[i] - x) < r && Math.abs(l[i + 1] - z) < r){ const H1 = l[i + 2], k = l[i + 3]; t.push([l[i], l[i + 1], k === 3 ? H1 * .2 : .24, k === 3 ? H1 * .7 : 3]); c.push([l[i], l[i + 1], H1 * (k === 2 ? .14 : k === 3 ? .2 : .33)]); } // tanasi va shoxlari (c)
+    return { w, q, t, c };
   }
   // o nuqtadan p nuqtagacha hech narsa to'smaydimi (metrda)
   function clear(N, ox, oy, oz, px, py, pz){
@@ -47,17 +50,31 @@ export function createEye(T, Q){
     for(const w of [-.62, -.31, .31, .62]) for(const h of [.08, .34]) if(see(x + rx * w * k, h, z + rz * w * k)) s += .5;
     return s + extra(e) + face(e, x, z, who);
   }
-  function choose(N, x, z, k, who){ let best = EYES[0], bs = -1; for(const e of EYES){ const s = rate(N, e, x, z, k, who); if(s > bs + .01){ bs = s; best = e; } } return best; }
+  // suhbatdagi baho: ikkala bosh ko'rinishi shart; yuzi ko'rinsin va ikkisi bir-birini to'smasin (45 daraja yondan), kamera bilan odamlar orasida hokimning mashinasi yoki yordamchisi turmasin
+  function talk(N, e, x, z, k, who, car, fol){
+    const mx = (x + who[0]) / 2, mz = (z + who[1]) / 2, ox = mx + e[0] * k, oy = e[1] * k, oz = mz + e[2] * k, see = (px, py, pz) => clear(N, ox * K, oy * K, oz * K, px * K, py * K, pz * K);
+    if(!see(x, HEAD, z) || !see(who[0], HEAD, who[1])) return -9;
+    const L = Math.hypot(e[0], e[2]), ux = e[0] / L, uz = e[2] / L, a = who[0] - x, b = who[1] - z, q = Math.hypot(a, b) || 1; let s = (e[1] < .4 ? 1 : 0) - 1.7 * (ux * a + uz * b) / q + 1.6 * Math.abs(ux * b - uz * a) / q + (see(x, FEET, z) ? .8 : 0) + (see(who[0], FEET, who[1]) ? .8 : 0);
+    for(const w of [-.5, -.25, .25, .5]) for(const h of [.06, .3]) if(see(mx + uz * w * k, h, mz - ux * w * k)) s += .3;
+    const side = (p, r, c) => { const dx = mx - ox, dz = mz - oz, D = Math.hypot(dx, dz), t = ((p[0] - ox) * dx + (p[1] - oz) * dz) / (D * D), l = Math.abs((p[0] - ox) * dz - (p[1] - oz) * dx) / D; if(t > -.15 && t < .97 && l < r) s -= c * (1 - .5 * l / r); };
+    if(car) for(const u of [-.2, 0, .2]) side([car[0] + Math.sin(car[2]) * u, car[1] + Math.cos(car[2]) * u], .42, 1.3); if(fol) side(fol, .09, 1.6);
+    for(const [tx, tz, R] of N.c){ const d = Math.hypot(ox * K - tx, oz * K - tz); if(d < R + .4) s -= 1.6 * (1 - .5 * d / (R + .4)); } // shoxlar orasidan qaralmaydi
+    return s;
+  }
+  function choose(N, x, z, k, who, car, fol){
+    let best = EYES[0], bs = -1; if(who){ for(const e of TALK){ const s = talk(N, e, x, z, k, who, car, fol); if(s > bs + .01){ bs = s; best = e; } } if(bs > 0) return best; bs = -1; }
+    for(const e of EYES){ const s = rate(N, e, x, z, k, who); if(s > bs + .01){ bs = s; best = e; } } return best;
+  }
   return {
-    // har kadrda: odam joyi, suhbatdoshi ([x, z] yoki null), ekran masshtabi, uning mashinasi ([x, z, yo'nalish] yoki null); kameraning o'rnini qaytaradi
-    at(x, z, who, k, car = null){
-      if(!at || Math.hypot(at.x - x, at.z - z) > .5 || at.k !== k || !!at.who !== !!who){ at = { x, z, k, who }; cur = choose(near(x * K, z * K, 13 * k, car), x, z, k, who); }
+    // har kadrda: odam joyi, suhbatdoshi ([x, z] yoki null), ekran masshtabi, uning mashinasi ([x, z, yo'nalish] yoki null), yordamchisi ([x, z] yoki null); kameraning o'rnini qaytaradi (TALK dan bo'lsa, ikkisining o'rtasiga nisbatan)
+    at(x, z, who, k, car = null, fol = null){
+      if(!at || Math.hypot(at.x - x, at.z - z) > .5 || at.k !== k || !!at.who !== !!who){ at = { x, z, k, who }; cur = choose(near(x * K, z * K, 13 * k, car), x, z, k, who, car, fol); }
       return cur;
     },
     reset(){ at = null; cur = EYES[0]; },
     /** sinov uchun (test/hokim/joylar.py): kamera o dan p ni ko'radimi (map.js birligida) */
     see(o, p){ const N = near((o[0] + p[0]) / 2 * K, (o[2] + p[2]) / 2 * K, 16); return clear(N, o[0] * K, o[1] * K, o[2] * K, p[0] * K, p[1] * K, p[2] * K); },
     // sinov uchun: shu joyda qaysi tomon tanlanadi va qancha ko'rinadi
-    test(x, z, who, k, car = null){ const N = near(x * K, z * K, 13 * k, car), e = choose(N, x, z, k, who), f = q => +(rate(N, q, x, z, k, who) - extra(q) - face(q, x, z, who)).toFixed(1); return { i: EYES.indexOf(e), odatiy: f(EYES[0]), tanlangan: f(e), n: N.w.length + N.t.length + N.q.length }; }
+    test(x, z, who, k, car = null){ const N = near(x * K, z * K, 13 * k, car), e = choose(N, x, z, k, who, car), f = q => +(rate(N, q, x, z, k, who) - extra(q) - face(q, x, z, who)).toFixed(1), y = TALK.includes(e); return { i: EYES.indexOf(e), yaqin: y, odatiy: f(EYES[0]), tanlangan: f(y ? [e[0] + (who[0] - x) / 2 / k, e[1], e[2] + (who[1] - z) / 2 / k] : e), n: N.w.length + N.t.length + N.q.length }; }
   };
 }
