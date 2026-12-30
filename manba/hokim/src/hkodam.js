@@ -5,7 +5,7 @@
 import * as THREE from "three";
 import { createPeople } from "./shodam.js";
 import { openPeople } from "./shmodel.js";
-import { addUniforms } from "./chodam.js";
+import { addUniforms, dyed } from "./chodam.js";
 import { personSpec as baseSpec } from "./people.js";
 import { textTex } from "./kit.js";
 import { CHARS } from "./data.js";
@@ -23,6 +23,7 @@ export async function loadPeople(prog = () => {}) {
   const A0 = await openPeople(window.ShOdam), data = { ...A0, men: { ...A0.men }, clips: { ...A0.clips } };
   for (const [, w] of FILES.slice(1)) { const B = await openPeople(window[w]); Object.assign(data.men, B.men); Object.assign(data.clips, B.clips); }
   addUniforms(data); for (const t of ["chg", "chgf", "boj", "bojf"]) delete data.men[t]; // the border guards are not needed here
+  if (data.men.solf) data.men.solfq = { ...data.men.solf, map: dyed(data, "solf", [["#46577c", "#23262e"]])[0] }; // Nodira in winter: the same face, dark warm clothes instead of the light shirt
   PD = data; return PD;
 }
 
@@ -58,7 +59,7 @@ export function lookOf(s = {}) {
   if (s.shirt && /^(opa|sotuv|bola|qizcha)$/.test(type) && !id) { tint = hex(s.shirt); const m = Math.max(...tint, .05); tint = tint.map((v) => .55 + .45 * v / m); }
   const ks = s.h || (s.age === "child" ? .62 : s.age === "young" && /^(bola|qizcha)$/.test(type) ? .8 : 1);
   // in winter nobody walks about in a shirt, a summer dress or a skirt: those who have no name in the story put on a hoodie, a jacket or a cardigan
-  const warm = id || s.uniform || s.suit ? null : /^(man\d?|usta)$/.test(type) ? pick(["yigit", "yigit1", "tad", "yigit2", "ota", "yigit3", "dehqon", "yigit4"], h >>> 3) : type === "opa" ? "sotuv" : type === "bankf" ? "tadf" : null;
+  const warm = id === "nodira" ? "solfq" : id || s.uniform || s.suit ? null : /^(man\d?|usta)$/.test(type) ? pick(["yigit", "yigit1", "tad", "yigit2", "ota", "yigit3", "dehqon", "yigit4"], h >>> 3) : type === "opa" ? "sotuv" : type === "bankf" ? "tadf" : null;
   return { type, warm, tint, ks, gait: /^(qiz\d*|opa|ayol|tadf|bankf|solf|vazf|sotuv|ypxf)$/.test(type) ? "yurf" : /^(bola|qizcha)$/.test(type) ? "tez" : "yur" };
 }
 
@@ -166,7 +167,6 @@ export function drawPeople(scene, camera, dt, { H = 1.72, seat = .5, floor = nul
       o.x = P_.x; o.z = P_.z; o.y = P_.y; u.top.position.y = 1.72 * u.ks * H / 1.72;
       if (a === "walk") o.walk(h.v > .05 * ws ? h.v : 0);
       else { o.play(a === "angry" ? "jahl" : u.talking || a === "happy" || a === "talk" ? "gap" : u.mood === "angry" ? "jahl" : "tur"); o.rate = 1; }
-      if (a === "happy") o.y += Math.max(0, Math.sin(o.t * 6 + u.phase)) * .1 * k;
     }
     if (needPose(u)) { if (!o.pose) o.pose = poseOf(u, mh); } else if (o.pose) o.pose = null;
   }

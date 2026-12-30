@@ -164,5 +164,7 @@ export function createFurniture(S, scene) {
     const nt = env.night.value; haloM.visible = nt > .03; pm.emissiveIntensity = .15 + nt * .15;
     const blink = (T * 2) % 1 < .5; near.forEach((h, i) => { const s = h.a ? sig.state(h.a.c, h.a.g, T) : sig.mid(h.m, T); for (let j = 0; j < 3; j++) { const n = "ryg"[j], on = s.c === "x" ? false : s.c === "b" ? n === "g" && blink : s.c === n; lens.instanceColor.setXYZ(i * 3 + j, ...(on ? ON : OFF)[n]); } const g = s.c === "b" ? "g" : s.c, show = s.c !== "x" && s.c !== "y" && s.left < 99; dg.attributes.aN.array[i] = show ? Math.ceil(s.left) : 110; dig.instanceColor.setXYZ(i, ...(DC[g] || [0, 0, 0])); }); lens.instanceColor.needsUpdate = dig.instanceColor.needsUpdate = dg.attributes.aN.needsUpdate = true;
   };
-  return { update, F, heads, glow: glowT, soft: S.softT, again: () => { dirty = true; }, near: hm.uniforms.near };
+  /** is a lamp, a sign, a bench or a bin nearer than r metres to this point (the governor's town: nobody stands in them) */
+  const SIZE = { lamp: .2, lamp2: .15, sigpole: .15, signpole: .06, bench: .75, bin: .3, board: .3 }, thing = (x, z, r) => { const p = per.get(M.tileAt(x, z)); if (p) for (const n in SIZE) { const l = p[n]; if (l) for (let i = 0; i < l.length; i += 5) if (Math.hypot(l[i] - x, l[i + 1] - z) < r + SIZE[n]) return true; } return false; };
+  return { update, F, heads, glow: glowT, soft: S.softT, again: () => { dirty = true; }, near: hm.uniforms.near, thing };
 }

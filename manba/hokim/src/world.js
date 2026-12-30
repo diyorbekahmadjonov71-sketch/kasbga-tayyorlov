@@ -92,7 +92,10 @@ export async function createWorld(canvas, opts = {}){
   const crowds = {};
   /** n people who walk about in a rectangle (units), a stop here and there; hard: circles [x, z, r] in metres that nobody walks through */
   /** the strip from the people who speak to the camera (units): those who stroll about turn back before it, who is in it already is not drawn */
-  const onStage = (x, z) => { const c = stageAt && stageAt.close ? stageAt.center : WK.on && WK.clearTop && WK.goal ? WK.goal : null; if(!c) return false; let dx = camera.position.x - c.x, dz = camera.position.z - c.z; const L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L; const a = (x - c.x) * dx + (z - c.z) * dz; return a > -.45 && a < Math.min(L, 1.6) + .1 && Math.abs((x - c.x) * dz - (z - c.z) * dx) < .5; };
+  // those who wait for the hokim stand at their places all day: strollers turn back before them, passengers of the bus and people from the crossing go round them
+  const hostNear = (x, z, r) => { if(WK.on) for(const id in actors){ const q = actors[id].position; if(actors[id] !== WK.fol && Math.abs(q.x - x) < r && Math.hypot(q.x - x, q.z - z) < r) return q; } return null; };
+  const goRound = g => { const q = hostNear(g.position.x, g.position.z, .085); if(!q) return; const ax = g.position.x - q.x, az = g.position.z - q.z, dx = ax + az * .08 || .001, dz = az - ax * .08, L = Math.hypot(dx, dz); g.position.x = q.x + dx / L * .085; g.position.z = q.z + dz / L * .085; };
+  const onStage = (x, z) => { if(hostNear(x, z, .1)) return true; const c = stageAt && stageAt.close ? stageAt.center : WK.on && WK.clearTop && WK.goal ? WK.goal : null; if(!c) return false; let dx = camera.position.x - c.x, dz = camera.position.z - c.z; const L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L; const a = (x - c.x) * dx + (z - c.z) * dz; return a > -.45 && a < Math.min(L, 1.6) + .1 && Math.abs((x - c.x) * dz - (z - c.z) * dx) < .5; };
   function wanderers(n, x0, x1, z0, z1, seed, kids = 0, hard = []){
     const rr = rng(seed), out = [], g = new THREE.Group(), H = hard.map(([x, z, r]) => [x / K, z / K, r / K]); dyn.add(g);
     const off = (x, z) => H.every(([a, b, r]) => Math.hypot(a - x, b - z) > r), way = (ax, az, bx, bz) => { for(let i = 1; i <= 12; i++) if(!off(ax + (bx - ax) * i / 12, az + (bz - az) * i / 12)) return false; return true; };
@@ -130,13 +133,28 @@ export async function createWorld(canvas, opts = {}){
       p.userData.baseRy = p.rotation.y; p.userData.baseY = 0;
       p.userData.anim = mood === "angry" ? "angry" : mood === "happy" ? "happy" : "idle";
       if(sign && i % 3 === 0) addSign(p, sign, mood === "happy" ? "#1b7f4c" : "#c0392b");
-      g.add(p); people.push(p);
+      g.add(p); people.push(p); if(stageAt && stageAt.key === locKey) walkUp(p, .19, (x - center.x) * side[0] + (z - center.z) * side[1]);
     }
     crowds[id] = { g, people };
   }
   /** may somebody stand here: not on the road, in a wall, in a tree or in a thing of the square */
   const THINGS = [[0, -16.8, 3.3], [7.1, -19.4, 1.35], [-7.1, -19.4, 1.35], [7.1, -14.6, 1.35], [-7.1, -14.6, 1.35], [84, -44.8, 4.8]];
-  function free1(x, z, m = .35){ const X = x * K, Z = z * K; if(M.onRoad(X, Z, .2) || M.inB(X, Z) >= 0 || M.wallD(X, Z, 1.2) < m || THINGS.some(([a, b, r]) => Math.hypot(a - X, b - Z) < r) || sites.inside(X, Z) || (police.visible && Math.abs(X - 1.4) < 3.2 && Math.abs(Z + 12.4) < 1.9) || (xmas.g.visible && Math.hypot(X - ARCHA.x, Z - ARCHA.z) < ARCHA.r + .9)) return false; const T = town.S.trunks.get(M.tileAt(X, Z)); if(T) for(let i = 0; i < T.length; i += 5) if((T[i] - X) ** 2 + (T[i + 1] - Z) ** 2 < .36) return false; return true; }
+  function free1(x, z, m = .35){ const X = x * K, Z = z * K; if(M.onRoad(X, Z, .2) || M.inB(X, Z) >= 0 || M.wallD(X, Z, 1.2) < m || eye.solid(X, Z, Math.min(m, .3)) || town.S.furn.thing(X, Z, .22) || THINGS.some(([a, b, r]) => Math.hypot(a - X, b - Z) < r) || sites.inside(X, Z) || (police.visible && Math.abs(X - 1.4) < 3.2 && Math.abs(Z + 12.4) < 1.9) || (xmas.g.visible && Math.hypot(X - ARCHA.x, Z - ARCHA.z) < ARCHA.r + .9)) return false; const T = town.S.trunks.get(M.tileAt(X, Z)); if(T) for(let i = 0; i < T.length; i += 5) if((T[i] - X) ** 2 + (T[i + 1] - Z) ** 2 < .36) return false; return true; }
+  /** nobody appears out of the air: whoever comes while the place is before our eyes walks up from beyond the edge of the picture (v: units a second, e: from which side); if no way there is free, he already stands there */
+  function walkUp(p, v, e){
+    if(!stageAt || performance.now() - stageAt.t0 < 1200) return; const { x, z } = p.position, ry = p.rotation.y, u = p.userData, { dir, side, center } = stageAt, half = Math.tan(camera.fov * Math.PI / 360) * camera.aspect * (stageAt.D || 1.2) + .12, off = (x - center.x) * side.x + (z - center.z) * side.z;
+    for(const s of e < 0 ? [-1, 1] : [1, -1]) for(const a of [.1, .4, -.12, .75]){
+      const L = (half + (s * e > 0 ? 0 : -s * off)) / Math.cos(a), dx = side.x * s * Math.cos(a) - dir.x * Math.sin(a), dz = side.z * s * Math.cos(a) - dir.z * Math.sin(a); let ok = true;
+      for(let q = .1; q < L && ok; q += .05) ok = free1(x + dx * q, z + dz * q, .3) && !Object.values(actors).some(o => o !== p && Math.hypot(o.position.x - x - dx * q, o.position.z - z - dz * q) < .075);
+      if(!ok) continue; u.to = { x, z, ry, v, anim: u.anim }; u.anim = "walk"; p.position.set(x + dx * L, 0, z + dz * L); p.position.y = gy(p.position.x, p.position.z); p.rotation.y = Math.atan2(-dx, -dz); return;
+    }
+  }
+  /** one step of somebody who is on the way to his place; there he turns to the others */
+  function stepTo(p, dt){
+    const u = p.userData, q = u.to; if(!q) return;
+    if(q.there){ let d = q.ry - p.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); p.rotation.y += d * Math.min(1, dt * 7); if(Math.abs(d) < .03){ p.rotation.y = q.ry; u.to = null; } return; }
+    if(moveTo(p, q, q.v * dt, dt * 9)[1]){ q.there = true; u.anim = q.anim; } p.position.y = gy(p.position.x, p.position.z);
+  }
   function clearCrowd(id){ const c = crowds[id]; if(c){ dyn.remove(c.g); delete crowds[id]; } }
   function clearCrowds(){ Object.keys(crowds).forEach(clearCrowd); }
   // queue of visitors at the reception: before the steps of the hokimiyat, beside the basin
@@ -260,19 +278,22 @@ export async function createWorld(canvas, opts = {}){
     }
     burstM.count = n; burstM.instanceMatrix.needsUpdate = true; burstM.instanceColor.needsUpdate = true;
   }
-  // smoke from the chimney of the brick works: soft puffs that rise, drift with the wind and thin out; they move on the card
-  let smokeOn = true, smokeK = 1;
-  const smU = { uT: { value: 0 }, uK: { value: 1 }, uL: { value: 1 }, uPx: { value: 900 }, uC: { value: new THREE.Color("#8f8b86") } }, smoke = (() => {
+  // smoke from the chimney of the brick works and over a fire: soft puffs that rise, drift with the wind and thin out; they move on the card
+  let smokeOn = true, smokeK = 1, fireOn = false;
+  const smU = { uT: { value: 0 }, uK: { value: 1 }, uL: { value: 1 }, uPx: { value: 900 }, uC: { value: new THREE.Color("#8f8b86") }, uO: { value: new THREE.Vector3(...TUTUN) }, uS: { value: 1 } }, smokeOf = smU => {
     const N = Q.hi ? 90 : 46, a = new Float32Array(N * 4), g = new THREE.BufferGeometry(); for(let i = 0; i < N; i++) a.set([i / N, Math.random(), Math.random(), Math.random()], i * 4);
-    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(N * 3), 3)); g.setAttribute("a", new THREE.BufferAttribute(a, 4)); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(TUTUN[0] + 25, TUTUN[1] + 12, TUTUN[2]), 60);
-    const m = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms: smU, transparent: true, depthWrite: false, fog: false, vertexShader: `attribute vec4 a; uniform float uT; uniform float uPx; varying float vA; varying float vR; varying float vF;
-      void main(){ float k=fract(a.x+uT*.045), q=pow(k,.72); vec3 p=vec3(${TUTUN.map(v => v.toFixed(2)).join(",")})+vec3(46.*k*k+6.*k,20.*q,-14.*k*k); p+=vec3(sin(a.y*40.+uT*.5),sin(a.z*31.+uT*.4)*.5,cos(a.w*37.+uT*.45))*(.25+3.4*k)*.55;
-        vec4 v=viewMatrix*vec4(p,1.); gl_Position=projectionMatrix*v; gl_PointSize=clamp(uPx*(1.5+12.*k)*(.8+.4*a.y)/max(1.,-v.z),1.,420.); vA=smoothstep(0.,.05,k)*pow(1.-k,1.35); vR=a.z*6.28; vF=a.w; }`,
+    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(N * 3), 3)); g.setAttribute("a", new THREE.BufferAttribute(a, 4));
+    const m = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms: smU, transparent: true, depthWrite: false, fog: false, vertexShader: `attribute vec4 a; uniform float uT; uniform float uPx; uniform vec3 uO; uniform float uS; varying float vA; varying float vR; varying float vF;
+      void main(){ float k=fract(a.x+uT*.045), q=pow(k,.72); vec3 p=uO+uS*vec3(46.*k*k+6.*k,20.*q,-14.*k*k); p+=vec3(sin(a.y*40.+uT*.5),sin(a.z*31.+uT*.4)*.5,cos(a.w*37.+uT*.45))*(.25+3.4*k)*.55;
+        vec4 v=viewMatrix*vec4(p,1.); gl_Position=projectionMatrix*v; gl_PointSize=clamp(uPx*uS*(1.5+12.*k)*(.8+.4*a.y)/max(1.,-v.z),1.,420.); vA=smoothstep(0.,.05,k)*pow(1.-k,1.35); vR=a.z*6.28; vF=a.w; }`,
       fragmentShader: `uniform vec3 uC; uniform float uK; uniform float uL; varying float vA; varying float vR; varying float vF; float h(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); } float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
       void main(){ vec2 p=gl_PointCoord-.5; float r=length(p); if(r>.5) discard; vec2 q=mat2(cos(vR),sin(vR),-sin(vR),cos(vR))*p; float d=.6*n(q*5.+vF*9.)+.4*n(q*11.+vF*17.); float a=smoothstep(.5,.03,r)*smoothstep(.12,.75,d)*vA*uK*1.05; gl_FragColor=vec4(uC*(.72+.42*d-.25*p.y)*uL,a);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
-      }` })); m.renderOrder = 6; scene.add(m); return m; })();
+      }` })); m.renderOrder = 6; const o = smU.uO.value, r = 60 * smU.uS.value; g.boundingSphere = new THREE.Sphere(new THREE.Vector3(o.x + r * .42, o.y + r * .2, o.z), r); scene.add(m); return m; }, smoke = smokeOf(smU);
+  /** black smoke over the place of a fire, until the hokim has decided: "bozor" or the place of a call (behind its gate); null: it thins out */
+  const fiU = { ...smU, uK: { value: 0 }, uC: { value: new THREE.Color("#4a4643") }, uO: { value: new THREE.Vector3(0, 2, 0) }, uS: { value: .62 } }, fire = smokeOf(fiU); fire.visible = fire.frustumCulled = false;
+  function setFire(q){ fireOn = !!q; if(!q) return; if(q === "bozor") fiU.uO.value.set(BOZOR.x + 3, 4.6, BOZOR.z1 - 3); else { const L = Math.hypot(q.npc[0] - q.x, q.npc[1] - q.z) || 1; fiU.uO.value.set((q.x + (q.npc[0] - q.x) / L * 1.25) * K, 3.4, (q.z + (q.npc[1] - q.z) / L * 1.25) * K); } fiU.uK.value = 1; }
 
   // ---------- weather, lightning, the mudflow, the police ----------
   const weather = { kind: null }; let season = "spring", flash = 0, nextFlash = 14;
@@ -370,7 +391,7 @@ export async function createWorld(canvas, opts = {}){
     const base = new THREE.Vector3(...L.p); base.y = 0;
     const { dir, center } = spot(L);
     const side = new THREE.Vector3(dir.z, 0, -dir.x);
-    stageAt = { key, center, dir, side }; layout();
+    stageAt = { key, center, dir, side, gap: camera.aspect < 1 ? .2 : .225, t0: performance.now() }; for(const id in actors) inRow(actors[id]);
     if(close){
       stageAt.close = true; stageAt.n = 0; frameStage(1300);
       tag.textContent = tr(L.name); tagPos = new THREE.Vector3(base.x, (L.p[1] || 0) + 1.0, base.z); tag.hidden = false;
@@ -378,37 +399,35 @@ export async function createWorld(canvas, opts = {}){
   }
   // everybody who speaks is in the picture; the fewer they are, the nearer the camera comes
   function frameStage(dur){
-    const { center, dir } = stageAt, n = Math.max(2, stageAt.n || Object.keys(actors).length), asp = canvas.clientWidth / Math.max(1, canvas.clientHeight);
+    const { center, dir } = stageAt, n0 = stageAt.n || Object.keys(actors).length, n = Math.max(2, n0), mid = n0 && n0 % 2 === 0 ? stageAt.gap / 2 : 0, asp = canvas.clientWidth / Math.max(1, canvas.clientHeight);
     const wide = (n - 1) / 2 * (asp < 1 ? .2 : .225) + .165, D = Math.min(asp < 1 ? 3.0 : 1.36, Math.max(asp < 1 ? 1.62 : canvas.clientHeight < 500 ? .9 : 1, wide / (Math.tan(camera.fov * Math.PI / 360) * asp))), h = .3;
-    if(stageAt.D && Math.abs(stageAt.D - D) < .045) return; stageAt.D = D;
-    const tgt = center.clone(); tgt.y = .19; const pos = tgt.clone().addScaledVector(dir, Math.cos(h) * D); pos.y += Math.sin(h) * D;
+    if(stageAt.D && Math.abs(stageAt.D - D) < .045 && stageAt.mid === mid) return; stageAt.D = D; stageAt.mid = mid;
+    const tgt = center.clone().addScaledVector(stageAt.side, mid); tgt.y = .19; const pos = tgt.clone().addScaledVector(dir, Math.cos(h) * D); pos.y += Math.sin(h) * D;
     fly = { t0: performance.now(), dur, fromT: controls.target.clone(), fromP: camera.position.clone(), toT: tgt, toP: pos };
   }
-  function layout(){
-    if(!stageAt) return; const ids = Object.keys(actors); const n = ids.length, gap = camera.aspect < 1 ? .2 : .225;
-    ids.forEach((id, i) => {
-      const p = actors[id]; const off = (i - (n - 1) / 2) * gap;
-      p.position.copy(stageAt.center).addScaledVector(stageAt.side, off); p.position.y = gy(p.position.x, p.position.z);
-      p.rotation.set(0, Math.atan2(stageAt.dir.x, stageAt.dir.z) - off * 1.5, 0);
-    });
-    if(stageAt.close && n && n !== stageAt.n){ stageAt.n = n; frameStage(1000); }
+  // the row of those who speak: the first in the middle, the next ones by turns to the right and to the left of him, so nobody has to move when somebody comes
+  function inRow(p){
+    const i = p.userData.nth || 0, off = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * stageAt.gap;
+    p.position.copy(stageAt.center).addScaledVector(stageAt.side, off); p.position.y = gy(p.position.x, p.position.z);
+    p.rotation.set(0, Math.atan2(stageAt.dir.x, stageAt.dir.z) - off * 1.5, 0); p.userData.to = null; return off;
   }
   function stageActor(id, spec, mood = "calm"){
     let p = actors[id];
-    if(!p){ p = makePerson(personSpec(spec.seed || 1, spec), mood); p.scale.setScalar(PS); p.userData.anim = "idle"; p.userData.pop = 0; stageG.add(p); actors[id] = p; if(weather.kind === "rain" && (id === "hokim" || id === "nodira")) setUmbrella(p, true, id === "hokim" ? "#1d1f24" : "#1f3a6b"); layout(); }
+    if(!p){ p = makePerson(personSpec(spec.seed || 1, spec), mood); p.scale.setScalar(PS); p.userData.anim = "idle"; const nth = Object.values(actors).map(a => a.userData.nth); p.userData.nth = 0; while(nth.includes(p.userData.nth)) p.userData.nth++; stageG.add(p); actors[id] = p; if(id === "hokim" || id === "nodira") setUmbrella(p, weather.kind === "rain", id === "hokim" ? "#1d1f24" : "#1f3a6b"); else rainGear(p);
+      if(stageAt){ const n = Object.keys(actors).length, off = inRow(p); walkUp(p, .22, off || 1); if(stageAt.close && n !== stageAt.n){ stageAt.n = n; frameStage(1000); } } }
     else setMood(p, mood);
     return p;
   }
   function npc(id, spec, x, z, fx, fz, mood){
     let p = actors[id];
-    if(!p){ p = makePerson(personSpec(spec.seed || 1, spec), mood || "calm"); p.scale.setScalar(PS); p.userData.anim = "idle"; p.userData.pop = 0; stageG.add(p); actors[id] = p; }
+    if(!p){ p = makePerson(personSpec(spec.seed || 1, spec), mood || "calm"); p.scale.setScalar(PS); p.userData.anim = "idle"; stageG.add(rainGear(p, .8)); actors[id] = p; }
     p.position.set(x, gy(x, z), z); p.rotation.y = Math.atan2(fx - x, fz - z); return p;
   }
   function npcRemove(id){ const p = actors[id]; if(p){ stageG.remove(p); delete actors[id]; } }
   function clearStage(){ for(const id in actors){ stageG.remove(actors[id]); delete actors[id]; } stageAt = null; }
   const tmpA = new THREE.Vector3();
   function anchorOf(id, out){ const p = actors[id]; if(!p) return null; p.updateMatrixWorld(true); return p.userData.top.getWorldPosition(out || tmpA).multiplyScalar(1 / K); }
-  hooks.push((dt, t) => { for(const id in actors){ const p = actors[id]; if(p.userData.pop < 1){ p.userData.pop = Math.min(1, p.userData.pop + dt * 4); p.scale.setScalar(PS * ease(p.userData.pop)); } animPerson(p, t, dt); } });
+  hooks.push((dt, t) => { for(const id in actors){ const p = actors[id]; if(p === WK.fol) continue; stepTo(p, dt); animPerson(p, t, dt); } });
 
   // ---------- walk & drive mode: the hokim drives the service car himself, parks at the roadside and walks to people ----------
   const walkG = new THREE.Group(); dyn.add(walkG); const eye = createEye(town, sites);
@@ -437,7 +456,7 @@ export async function createWorld(canvas, opts = {}){
   // in the rain most people walk under an umbrella (always the hokim)
   const rainGear = (p, k = .65) => { if(weather.kind === "rain" && R() < k) setUmbrella(p, true); return p; };
   function walkStart(o){
-    walkStop(); WK.on = true; WK.goal = null; eye.reset(); fly = null; controls.enabled = false; tag.hidden = true;
+    walkStop(); WK.on = true; WK.side = BEHIND_HIM; WK.goal = WK.folWay = null; eye.reset(); fly = null; controls.enabled = false; tag.hidden = true;
     Object.assign(WK, { lock: false, v: 0, ctl: { steer: 0, gas: 0, brake: 0 }, sites: {}, target: null, gpsPts: null, gpsLen: 0, cb: o, zone: undefined, seq: null, jam: null, bus: null, inBox: new Set(), avoid: null, auto: !!o.auto, bump: 0, stuck: 0 });
     WK.me = person(o.spec, 1); WK.fol = o.follower ? person(o.follower, 1) : null;
     WK.car = makeCar(); WK.car.scale.setScalar(CAR_S); walkG.add(WK.car);
@@ -640,7 +659,7 @@ export async function createWorld(canvas, opts = {}){
     if(hit.kind === "ped" && sp > .3){ const p = hit.p; p.down = true; p.g.rotation.x = -Math.PI / 2; p.g.position.y = .02; p.g.userData.anim = "idle"; }
   }
   function arrive(s0){
-    WK.v = 0; WK.lock = true; WK.goal = s0;
+    WK.v = 0; WK.lock = true; WK.goal = s0; WK.side = aside(s0);
     // on a narrow street the car may come from either way: it stops at the place's kerb facing the way it came
     let to = s0.park; const [fx, fz] = fwd(WK.car.rotation.y);
     if(Math.sin(to.ry) * fx + Math.cos(to.ry) * fz < 0) to = { ...to, ry: to.ry + Math.PI };
@@ -717,8 +736,22 @@ export async function createWorld(canvas, opts = {}){
     while(out.length > 2 && free(out[out.length - 3], out[out.length - 1]) && Math.hypot(out[out.length - 2].x - x1, out[out.length - 2].z - z1) > Math.hypot(out[out.length - 3].x - x1, out[out.length - 3].z - z1)) out.splice(out.length - 2, 1);
     return mend(x0, z0, out);
   }
+  /** where the assistant stands while he talks: beside or a step behind him, not in a wall, a lamp, a tree or his car */
+  const BEHIND_HIM = [-.11, -.11];
+  function aside(s0){
+    if(!s0.npc) return BEHIND_HIM;
+    const L = Math.hypot(s0.npc[0] - s0.x, s0.npc[1] - s0.z) || 1, dx = (s0.npc[0] - s0.x) / L, dz = (s0.npc[1] - s0.z) / L, q = s0.park, c = q && Math.cos(q.ry), s = q && Math.sin(q.ry);
+    for(const [f, k] of [[-.04, .15], [-.04, -.15], [-.1, .11], [-.1, -.11], [.03, .18], [.03, -.18]]){ const a = dx * f - dz * k, b = dz * f + dx * k, x = s0.x + a, z = s0.z + b, X = q ? x - q.x : 9, Z = q ? z - q.z : 9; if(free1(x, z, .25) && !(q && Math.abs(X * c - Z * s) < .165 && Math.abs(X * s + Z * c) < .35)) return [a, b]; }
+    return BEHIND_HIM;
+  }
+  /** the assistant has something to say herself: she walks round him to where the one who speaks stands (id: of the site); without id she follows him again */
+  function speaker(id){
+    WK.folWay = null; delete actors.nodira; const s0 = id && WK.sites[id], F = WK.fol; if(!s0 || !F) return; actors.nodira = F;
+    const [nx, nz] = s0.npc, L = Math.hypot(nx - s0.x, nz - s0.z) || 1, dx = (nx - s0.x) / L, dz = (nz - s0.z) / L, e = Math.sign((F.position.x - s0.x) * -dz + (F.position.z - s0.z) * dx) || 1, at = (f, k) => [s0.x + dx * f - dz * k, s0.z + dz * f + dx * k];
+    const k = [e, -e].find(q => free1(...at(0, q * .15), .2) && free1(...at(.12, q * .13), .2)) || e; WK.folWay = [at(0, k * .15), at(.12, k * .13), [nx, nz]];
+  }
   function backToCar(){
-    WK.goal = null; if(WK.inCar) return Promise.resolve();
+    WK.goal = null; WK.side = BEHIND_HIM; if(WK.inCar) return Promise.resolve();
     const car = WK.car; let [rx, rz] = rightOf(car.rotation.y); const me = WK.me;
     if((me.position.x - car.position.x) * rx + (me.position.z - car.position.z) * rz < 0){ rx = -rx; rz = -rz; }
     return runSeq([{ k: "walk", pts: [V3(car.position.x + rx * .22, car.position.z + rz * .22)] }, { k: "enter" }]).then(() => { WK.lock = false; WK.v = 0; WK.ap = null; });
@@ -766,7 +799,7 @@ export async function createWorld(canvas, opts = {}){
   // ride the bus on its own lane past the jam, all the way to the place; the bus stops next to it
   const LANE_NODES = new Set(GRAPH.map((n, i) => n.main ? -1 : i).filter(i => i >= 0));
   function takeBus(id){
-    const s0 = WK.sites[id]; const car = WK.car, me = WK.me;
+    const s0 = WK.sites[id]; const car = WK.car, me = WK.me; WK.side = aside(s0);
     const from = WK.inCar ? car.position.clone() : me.position.clone();
     const byDist = (x, z) => STOPS.map((b, i) => ({ b, i, d: Math.hypot(b.x - x, b.z - z) })).sort((a, c) => a.d - c.d);
     const S1 = (byDist(from.x, from.z).find(o => !crossesBarrier(from.x, from.z, o.b.x, o.b.z)) || { b: STOPS[0] }).b;
@@ -834,7 +867,7 @@ export async function createWorld(canvas, opts = {}){
     c.g.position.set(x, 0, z); c.g.rotation.y = Math.atan2(c.dx, c.dz); dyn.add(c.g); traffic.push(c); return c;
   }
   function walkOn(id){
-    const s0 = WK.sites[id]; const me = WK.me; const car = WK.car;
+    const s0 = WK.sites[id]; const me = WK.me; const car = WK.car; WK.side = aside(s0);
     const steps = []; if(WK.inCar) steps.push({ k: "exit" });
     const from = WK.inCar ? car.position : me.position; const pts = footPath(from.x, from.z, s0.x, s0.z);
     let len = 0; for(let i = 1; i < pts.length; i++) len += pts[i].distanceTo(pts[i - 1]);
@@ -842,12 +875,14 @@ export async function createWorld(canvas, opts = {}){
     return { len, done: runSeq(steps) };
   }
   // ---------- per-frame ----------
+  const turnTo = (p, x, z, dt) => { const d = Math.atan2(x - p.position.x, z - p.position.z) - p.rotation.y; p.rotation.y += Math.atan2(Math.sin(d), Math.cos(d)) * Math.min(1, dt * 7); };
   function walkStep(dt, t){
     const me = WK.me, car = WK.car; if(!me) return;
     if(WK.seq) seqStep(dt);
     else if(WK.inCar && !WK.lock){ if(WK.auto) chauffeur(dt * 1.6, t); else drive(dt, t); }
     else if(WK.inCar) WK.v = 0;
-    if(WK.fol && WK.fol.visible && !WK.inCar){ const dx = me.position.x - .11 - WK.fol.position.x, dz = me.position.z - .11 - WK.fol.position.z; if(Math.hypot(dx, dz) > .04){ WK.fol.position.x += dx * Math.min(1, dt * 3); WK.fol.position.z += dz * Math.min(1, dt * 3); WK.fol.rotation.y = Math.atan2(dx, dz); WK.fol.userData.anim = "walk"; } else WK.fol.userData.anim = "idle"; }
+    if(WK.folWay && WK.fol && !WK.inCar){ const F = WK.fol, q = WK.folWay[0]; if(q){ F.userData.anim = "walk"; if(moveTo(F, { x: q[0], z: q[1] }, .2 * dt, dt * 9)[1]) WK.folWay.shift(); } else { F.userData.anim = "idle"; turnTo(F, me.position.x, me.position.z, dt); } }
+    else if(WK.fol && WK.fol.visible && !WK.inCar){ const dx = me.position.x + WK.side[0] - WK.fol.position.x, dz = me.position.z + WK.side[1] - WK.fol.position.z; if(Math.hypot(dx, dz) > .04){ WK.fol.position.x += dx * Math.min(1, dt * 3); WK.fol.position.z += dz * Math.min(1, dt * 3); WK.fol.rotation.y = Math.atan2(dx, dz); WK.fol.userData.anim = "walk"; } else { WK.fol.userData.anim = "idle"; if(WK.goal && WK.goal.npc) turnTo(WK.fol, WK.goal.npc[0], WK.goal.npc[1], dt); } }
     animPerson(me, t, dt); me.position.y = gy(me.position.x, me.position.z); if(WK.fol){ animPerson(WK.fol, t, dt); WK.fol.position.y = gy(WK.fol.position.x, WK.fol.position.z); }
     for(const s0 of Object.values(WK.sites)) if(!s0.done){ s0.sp.position.y = s0.sp.userData.base + Math.sin(t * 3 + s0.x) * .04; s0.sp.visible = !(!WK.inCar && me.visible && Math.hypot(me.position.x - s0.x, me.position.z - s0.z) < .6); } // the sign goes away while he talks there
     for(let i = busGone.length - 1; i >= 0; i--){ const c = busGone[i], q = c.g.position; if(Math.hypot(q.x - me.position.x, q.z - me.position.z) > 16) dropBus(c); }
@@ -864,16 +899,23 @@ export async function createWorld(canvas, opts = {}){
     } else {
       // the side from which houses, fences and trees do not hide the people who talk
       const G = WK.goal && Math.hypot(WK.goal.x - fp.x, WK.goal.z - fp.z) < 1.6 ? WK.goal : Object.values(WK.sites).find(q => !q.done && q.npc && Math.hypot(q.x - fp.x, q.z - fp.z) < 1) || null;
-      const E = eye.at(G ? G.x : fp.x, G ? G.z : fp.z, G ? G.npc : null, k, car && car.position.x < 900 ? [car.position.x, car.position.z, car.rotation.y] : null, G && WK.fol ? [G.x - .11, G.z - .11] : null);
+      const E = eye.at(G ? G.x : fp.x, G ? G.z : fp.z, G ? G.npc : null, k, car && car.position.x < 900 ? [car.position.x, car.position.z, car.rotation.y] : null, G && WK.fol && !G.self ? [G.x + WK.side[0], G.z + WK.side[1]] : null, [camera.position.x, camera.position.z]);
       // while they talk the camera is close and looks between the two; on the way it follows him from farther off
       const y = G && G.npc && TALK.includes(E), w = y ? Math.max(0, 1 - Math.hypot(G.x - fp.x, G.z - fp.z) / .5) : 0, cx = fp.x + (y ? (G.x + G.npc[0]) / 2 - fp.x : 0) * w, cz = fp.z + (y ? (G.z + G.npc[1]) / 2 - fp.z : 0) * w, low = canvas.clientHeight < 500 && aspect > 1;
       // their heads come right under the speech (WK.clearTop, pixels), whatever the size of the screen and of the answers below
       const Hp = canvas.clientHeight, zoom = y ? k * (1 + insetCur / Hp) : k; let ty = y ? .14 : low ? .3 : .16; if(y && WK.clearTop) ty = Math.max(.08, Math.min(.42, .231 + (WK.clearTop - (Hp - insetCur) / 2) * .65 * Math.hypot(E[0], E[1] - .14, E[2]) * zoom / (Hp + insetCur)));
-      const want = new THREE.Vector3(cx + E[0] * zoom, E[1] * zoom, cz + E[2] * zoom);
-      camera.position.lerp(want, Math.min(1, dt * 2.5)); controls.target.lerp(wtmp.set(cx, ty, cz), Math.min(1, dt * 3)); // on a phone held sideways the people stand a little lower: the speech is above their heads
+      orbit(cx, cz, E, zoom, dt); controls.target.lerp(wtmp.set(cx, ty, cz), Math.min(1, dt * 3)); // on a phone held sideways the people stand a little lower: the speech is above their heads
       WK.ring.visible = true; WK.ring.position.set(fp.x, fp.y + .006, fp.z); WK.ring.scale.setScalar(1 + Math.sin(t * 4) * .08);
     }
     camera.lookAt(controls.target);
+  }
+  /** the camera goes round him on an arc, not over his head; the way round is the one without houses, and if there is none it rises above the roof */
+  function orbit(cx, cz, E, k, dt){
+    const wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), x = camera.position.x - cx, z = camera.position.z - cz, a0 = Math.atan2(x, z), r0 = Math.hypot(x, z), a1 = Math.atan2(E[0], E[2]), r1 = Math.hypot(E[0], E[2]) * k, f = Math.min(1, dt * 2.6); let da = wrap(a1 - a0);
+    if(WK.arcE !== E){ WK.arcE = E; const houses = d => { let n = 0; for(let i = 1; i < 9; i++){ const a = a0 + d * i / 9, R = r0 + (r1 - r0) * i / 9; if(M.inB((cx + Math.sin(a) * R) * K, (cz + Math.cos(a) * R) * K) >= 0) n++; } return n; }, other = da - Math.sign(da || 1) * Math.PI * 2; WK.arc = houses(da) > houses(other) ? Math.sign(other) : 0; }
+    if(WK.arc && Math.sign(da) !== WK.arc && Math.abs(da) > .5) da += WK.arc * Math.PI * 2;
+    const a = a0 + Math.sign(da) * Math.min(Math.abs(da) * f, 3.2 * dt), R = r0 + (r1 - r0) * f, px = cx + Math.sin(a) * R, pz = cz + Math.cos(a) * R, b = M.inB(px * K, pz * K), top = b >= 0 ? (M.B.h[b] + (M.B.rh ? M.B.rh[b] : 0) + 1.5) / K : 0, y = E[1] * k;
+    camera.position.set(px, camera.position.y + (Math.max(y, top) - camera.position.y) * Math.min(1, dt * (top > y ? 9 : 2.6)), pz);
   }
   // ---------- people crossing the road ----------
   const peds = [];
@@ -903,7 +945,7 @@ export async function createWorld(canvas, opts = {}){
       if(d < .03 || p.t > 30){ dyn.remove(p.g); peds.splice(i, 1); continue; }
       // people wait if a car is right in front of them
       const blocked = WK.car && Math.hypot(WK.car.position.x - p.g.position.x - dx / d * .2, WK.car.position.z - p.g.position.z - dz / d * .2) < .24;
-      if(!blocked){ p.g.position.x += dx / d * p.v * dt; p.g.position.z += dz / d * p.v * dt; p.g.userData.anim = "walk"; p.g.position.y = gy(p.g.position.x, p.g.position.z); } else p.g.userData.anim = "idle";
+      if(!blocked){ p.g.position.x += dx / d * p.v * dt; p.g.position.z += dz / d * p.v * dt; goRound(p.g); p.g.userData.anim = "walk"; p.g.position.y = gy(p.g.position.x, p.g.position.z); } else p.g.userData.anim = "idle";
       animPerson(p.g, t, dt);
     }
   }
@@ -921,7 +963,7 @@ export async function createWorld(canvas, opts = {}){
   function paxStep(dt, t){
     for(let i = pax.length - 1; i >= 0; i--){
       const p = pax[i]; if(!p.pts.length){ if(p.vanish){ dyn.remove(p.g); pax.splice(i, 1); } continue; }
-      const [d, done] = moveTo(p.g, p.pts[0], .2 * dt, dt * 8); if(done) p.pts.shift(); p.g.position.y = gy(p.g.position.x, p.g.position.z); animPerson(p.g, t, dt);
+      const [d, done] = moveTo(p.g, p.pts[0], .2 * dt, dt * 8); if(done) p.pts.shift(); goRound(p.g); p.g.position.y = gy(p.g.position.x, p.g.position.z); animPerson(p.g, t, dt);
     }
     if((waitT -= dt) > 0) { for(const w of waiting.values()) for(const p of w) animPerson(p, t, dt); return; }
     waitT = 1.5; const fx = controls.target.x, fz = controls.target.z;
@@ -1092,7 +1134,7 @@ export async function createWorld(canvas, opts = {}){
     if(sq && sq.k === "bus"){ sq.rt = (sq.rt || 0) + dt; const q = WK.busC.g.position, near = Math.hypot(sq.stop.bx - q.x, sq.stop.bz - q.z) < 4; for(let k = near ? 0 : sq.carry && sq.rt > 8 ? 3 : 1; k > 0; k--){ t += dt; trafficStep(dt, t); pedStep(dt, t); paxStep(dt, t); } }
     if(WK.on) walkStep(dt, t); else if(!view) controls.update();
     // people
-    for(const c of Object.values(crowds)) for(const p of c.people) animPerson(p, t, dt);
+    for(const c of Object.values(crowds)) for(const p of c.people){ stepTo(p, dt); animPerson(p, t, dt); }
     const far = (x, z) => Math.hypot(x - controls.target.x, z - controls.target.z), cold = season === "winter" || weather.kind === "rain";
     for(const [f, cx, cz, n, on] of strolls) f.step(dt, t, far(cx, cz) < 16 && !(on && !on()) ? (cold ? Math.ceil(n / 3) : n) : 0);
     for(const v of Object.values(venues)) v.step(dt, t, far(...v.at) < 14 ? v.n(cold) : 0);
@@ -1106,7 +1148,7 @@ export async function createWorld(canvas, opts = {}){
       p.position.y = gy(p.position.x, p.position.z); animPerson(p, t, dt);
     }
     trafficStep(dt, t); pedStep(dt, t); paxStep(dt, t); policeStep(dt); if(lightTo !== null) lightStep(dt);
-    smU.uT.value = (smU.uT.value + dt) % 2000; smokeK += ((smokeOn ? 1 : 0) - smokeK) * Math.min(1, dt * .5); smU.uK.value = smokeK; smoke.visible = smokeK > .01; smU.uL.value = (1 - town.env.night.value * .84) * (weather.kind ? .84 : 1);
+    smU.uT.value = (smU.uT.value + dt) % 2000; smokeK += ((smokeOn ? 1 : 0) - smokeK) * Math.min(1, dt * .5); smU.uK.value = smokeK; smoke.visible = smokeK > .01; if(fire.visible || fireOn){ if(!fireOn) fiU.uK.value *= Math.max(0, 1 - dt * .25); fire.visible = fiU.uK.value > .02; } smU.uL.value = (1 - town.env.night.value * .84) * (weather.kind ? .84 : 1);
     burstStep(dt); floodStep(dt); if(xmas.g.visible) xmas.tick(t, town.env.night.value, smU.uPx.value);
     if(weather.kind === "rain" && (nextFlash -= dt) < 0){ flash = .35; nextFlash = 12 + Math.random() * 22; }
     let lit = 1; if(flash > 0){ flash -= dt; lit = flash > .25 || (flash > .1 && flash < .16) ? 1.55 : 1.06; }
@@ -1137,9 +1179,12 @@ export async function createWorld(canvas, opts = {}){
 
   return {
     THREE, scene, camera, cam, renderer, controls, town, sites, fleet,
-    _sim: (n, dt) => { for(let i = 0; i < n; i++){ t += dt; trafficStep(dt, t); pedStep(dt, t); paxStep(dt, t); policeStep(dt); } }, _traffic: traffic, _peds: peds, _walkers: walkers, _pax: pax, _walkStep: walkStep, _gone: busGone, _simT: () => t, _strolls: strolls, _venues: venues, _crowds: crowds, _stops: STOPS, _wk: WK, _eye: eye, _respawn: () => RESPAWN.n, _free: free1, _police: police,
+    /** may the hokim (x, z), the one who speaks (npc) and the assistant stand here, and are both faces seen from near */
+    spotOk: (x, z, npc, park) => free1(x, z, .3) && free1(npc[0], npc[1], .3) && eye.ok(x, z, npc, canvas.clientWidth / Math.max(1, canvas.clientHeight) < 1 ? 1.5 : 1, [park.x, park.z, park.ry]),
+    _actor: id => actors[id], _people: dt => { for(const f of hooks) f(dt, t); for(const c of Object.values(crowds)) for(const p of c.people) stepTo(p, dt); },
+    _sim: (n, dt) => { for(let i = 0; i < n; i++){ t += dt; trafficStep(dt, t); pedStep(dt, t); paxStep(dt, t); policeStep(dt); } }, _traffic: traffic, _peds: peds, _walkers: walkers, _pax: pax, _walkStep: walkStep, _gone: busGone, _simT: () => t, _strolls: strolls, _venues: venues, _crowds: crowds, _stops: STOPS, _wk: WK, _eye: eye, _respawn: () => RESPAWN.n, _free: free1, _aside: aside, _police: police,
     setSchoolBuses, focus, setSeason, setTime, setClock, setWeather, weather: () => weather.kind, setArcha: on => { if(xmas.g.visible === !!on) return; xmas.g.visible = !!on; sites.archa(on); eye.reset(); }, setExtraTraffic, setBlackout, setSite, crowd, clearCrowd, clearCrowds, queue, burst,
-    setSmoke: on => { smokeOn = !!on; },
+    setSmoke: on => { smokeOn = !!on; }, fire: setFire,
     setFlood: on => { if(on) flood.visible = true; floodTo = on ? 1 : 0; },
     police: setPolice,
     portrait, resize, locs: LOCS,
@@ -1158,7 +1203,7 @@ export async function createWorld(canvas, opts = {}){
     actorTalk: (id, on) => { const p = actors[id]; if(p) p.userData.talking = !!on; },
     activeCam: () => camera,
     walk: { start: walkStart, stop: walkStop, on: () => WK.on, done: spotDone, add: addSite, target: setTarget, input: c => { Object.assign(WK.ctl, c); }, /** how many pixels at the top are taken by the speech (0: nobody speaks) */ clear: px => { WK.clearTop = px; }, lock: v => { WK.lock = !!v; if(v) WK.v = 0; }, auto: v => { WK.auto = !!v; WK.ap = null; WK.v = 0; if(!v && WK.target) computeGps(); },
-      backToCar, carTo, placeJam, clearJam, detour, canDetour, takeBus, walkOn, nextLight, _crash: (kind, sp) => { if(WK.cb.onCrash) WK.cb.onCrash({ kind, speed: sp }); }, dist: () => WK.gpsLen, speed: () => WK.v, inCar: () => WK.inCar, busy: () => !!WK.seq,
+      backToCar, speaker, carTo, placeJam, clearJam, detour, canDetour, takeBus, walkOn, nextLight, _crash: (kind, sp) => { if(WK.cb.onCrash) WK.cb.onCrash({ kind, speed: sp }); }, dist: () => WK.gpsLen, speed: () => WK.v, inCar: () => WK.inCar, busy: () => !!WK.seq,
       face: (x, z) => { if(WK.me) WK.me.rotation.y = Math.atan2(x - WK.me.position.x, z - WK.me.position.z); }, pos: () => WK.me ? [WK.me.position.x, WK.me.position.z] : null,
       anchor: (out) => { const o = WK.inCar ? WK.car : WK.me; if(!o) return null; return (out || new THREE.Vector3()).set(o.position.x, WK.inCar ? .24 : .3, o.position.z); } },
     coins: (from, to) => { const L = LOCS[from] || LOCS.hokimiyat; burst(L.p[0] + Math.sin(L.a) * 1.2, .5, L.p[2] + Math.cos(L.a) * 1.2, "coins", 26); },

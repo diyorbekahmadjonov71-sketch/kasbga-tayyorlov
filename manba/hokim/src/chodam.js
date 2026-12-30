@@ -80,12 +80,14 @@ const VARY = {
   yigit: [[["#6f7278"]], [["#26344f"], ["#2c2c2e"]], [["#56604a"]], [["#6a2f34"], ["#3a3d44"]]]
 };
 export const VARIANTS = Object.fromEntries(Object.entries(VARY).map(([t, l]) => [t, l.length]));
-function vary(PD) {
-  for (const t in VARY) { const m = PD.men[t]; if (!m) continue; const img = m.map.image, w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, top = partMask(m.geo, PD.names, TOP, w, h), legs = partMask(m.geo, PD.names, LEGS, w, h), keep = partMask(m.geo, PD.names, KEEP, w, h, 5);
+/** the textures of the same person in clothes of other colours: list = [[top, trousers or nothing], ...] */
+export function dyed(PD, t, list) {
+    const m = PD.men[t], img = m.map.image, w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, top = partMask(m.geo, PD.names, TOP, w, h), legs = partMask(m.geo, PD.names, LEGS, w, h), keep = partMask(m.geo, PD.names, KEEP, w, h, 5);
     const cv0 = document.createElement("canvas"); cv0.width = w; cv0.height = h; const x0 = cv0.getContext("2d", { willReadFrequently: true }); x0.drawImage(img, 0, 0, w, h); const src = x0.getImageData(0, 0, w, h).data;
     for (let k = 0; k < top.length; k++) { if (keep[k]) top[k] = legs[k] = 0; } const mt = mainColour(src, top), ml = mainColour(src, legs);
-    VARY[t].forEach(([up, lo], i) => { const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const x = cv.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0, w, h); const d = x.getImageData(0, 0, w, h); recolor(d.data, keep, [{ m: mt, col: hex(up[0]) }, { m: ml, col: lo ? hex(lo[0]) : null }].filter((c) => c.m)); x.putImageData(d, 0, 0); const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.flipY = m.map.flipY; tx.anisotropy = 4; PD.men[t + (i + 1)] = { ...m, map: tx }; }); }
+    return list.map(([up, lo]) => { const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const x = cv.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0, w, h); const d = x.getImageData(0, 0, w, h); recolor(d.data, keep, [{ m: mt, col: hex(up[0]) }, { m: ml, col: lo ? hex(lo[0]) : null }].filter((c) => c.m)); x.putImageData(d, 0, 0); const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.flipY = m.map.flipY; tx.anisotropy = 4; return tx; });
 }
+function vary(PD) { for (const t in VARY) if (PD.men[t]) dyed(PD, t, VARY[t]).forEach((map, i) => { PD.men[t + (i + 1)] = { ...PD.men[t], map }; }); }
 /** the same body in a plain uniform of another colour, without stripes and badges: from = "ypx" or "ypxf", col = [r, g, b], 0..1 */
 export const uniform = (PD, from, col) => ({ ...PD.men[from], map: repaint(PD.men[from].map.image, col, PD.men[from].geo, PD.names, from === "ypxf" ? [.965, 1.075, .084] : [.90, 1.0, .108]) }); // where the belt and the peak of the cap are on each body
 /** a headscarf for the young woman: her long hair, the ears and the neck become cloth, an oval of the face stays open */

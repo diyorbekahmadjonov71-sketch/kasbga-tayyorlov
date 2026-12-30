@@ -150,7 +150,7 @@ export async function createTown({ scene, renderer, q, tex }) {
   const vines = barglar(S), FS = fasl(S, { ek, mt, vines, q, renderer });
   // words on the buildings of the sites come from the same sheet
   const yoz = () => Object.assign(Object.create(Y), { p: [], n: [], u: [], g: [], i: [] }), yozMesh = (y) => { const g = new THREE.BufferGeometry(); for (const [n, l, k] of [["position", y.p, 3], ["normal", y.n, 3], ["uv", y.u, 2], ["aG", y.g, 1]]) g.setAttribute(n, new THREE.Float32BufferAttribute(l, k)); g.setIndex(y.i); g.computeBoundingSphere(); return new THREE.Mesh(g, text.material); };
-  const W = { S, M, env, q, om, pm, walls, solid, rail, text, fields: ek, T, yoz, yozMesh, hour: HOUR.day };
+  const W = { S, M, env, q, om, pm, walls, solid, rail, text, fields: ek, T, yoz, yozMesh, hour: HOUR.day, raw: { p: G.p, i: G.i } /* for the camera (hkkamera.js), which lets go of it */ };
   W.setTime = (h) => { W.hour = h; env.set(h); const nt = env.night.value; scene.environmentIntensity = (q.hi ? .55 : 0) * Math.max(.12, 1 - nt * .85) * (1 - env.dusk * .3); renderer.toneMappingExposure = .84 + nt * (.62 - WX.snow.value * .44); /* snow gives back the light of the lamps */ env.hemi.intensity *= 1 + nt * .35; if (WX.kind === "fog") scene.fog.density *= 2.1; mt.userData.u.ov.value = WX.ov * .9; T.night(nt); };
   { const was = new Set(scene.children); W.wx = createWeather(W, scene, q); W.drops = scene.children.filter((m) => !was.has(m)); }
   W.time = (k) => W.setTime(HOUR[k] ?? HOUR.day);
