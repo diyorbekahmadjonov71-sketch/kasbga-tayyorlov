@@ -38,7 +38,7 @@ const VTX = `
 attribute vec4 aK; attribute vec2 aT; flat varying vec4 vK; varying vec2 vT; varying vec3 vW;
 `;
 const FRG = NOISE + `
-uniform mediump sampler2DArray tYer; uniform sampler2D tMask; uniform sampler2D tNz; uniform vec4 uTile; uniform float uHi; uniform float uWet; uniform float uSnow;
+uniform mediump sampler2DArray tYer; uniform sampler2D tMask; uniform sampler2D tNz; uniform vec4 uTile; uniform float uHi; uniform float uWet; uniform float uSnow; uniform vec3 uMaysa;
 flat varying vec4 vK; varying vec2 vT; varying vec3 vW; float gRough; float gPaint;
 float ln(float d,float hw,float fw){ return clamp((hw-abs(d))/fw+.5,0.,1.)*min(1.,2.*hw/fw+.15); }
 vec3 asf(vec2 p){ vec3 a=texture(tYer,vec3(p*.31,0.)).rgb; vec3 b=texture(tYer,vec3(p.yx*.083+.37,0.)).rgb; return a*.6+b*.4; }
@@ -49,7 +49,7 @@ vec3 ground0(){
     vec2 mu=(w-uTile.xy+uTile.w)/(uTile.z+2.*uTile.w); vec3 m; if(uHi>.5){ vec2 px=.75/vec2(textureSize(tMask,0)); m=(texture2D(tMask,mu+px*vec2(1.,.4)).rgb+texture2D(tMask,mu+px*vec2(-1.,-.4)).rgb+texture2D(tMask,mu+px*vec2(-.4,1.)).rgb+texture2D(tMask,mu+px*vec2(.4,-1.)).rgb)*.25; } else m=texture2D(tMask,mu).rgb; float r=(nf.r-.5)*.16;
     float pav=smoothstep(.45,.55,m.r+r*.08), asp=smoothstep(.44,.56,m.g+r*.2), gr=smoothstep(.36,.66,m.b+(nf.g-.5)*.9*(1.-m.b)*step(.05,m.b)+r);
     vec3 so=texture(tYer,vec3(w*.17,3.)).rgb*vec3(.96,.93,.89)*(.68+nz.g*.30);
-    vec3 g=texture(tYer,vec3(w*.21,2.)).rgb*.62+texture(tYer,vec3(w.yx*.057,2.)).rgb*.5; g*=vec3(.8,.95,.7)*(.72+nz.r*.52); g=mix(g,so*.8,smoothstep(.62,.85,nf.b)*.5);
+    vec3 g=texture(tYer,vec3(w*.21,2.)).rgb*.62+texture(tYer,vec3(w.yx*.057,2.)).rgb*.5; g*=vec3(.8,.95,.7)*uMaysa*(.72+nz.r*.52); g=mix(g,so*.8,smoothstep(.62,.85,nf.b)*.5);
     vec3 c=mix(so,g,gr);
     if(pav>.003){ vec3 p=texture(tYer,vec3(w*.36,1.)).rgb*(.8+nz.b*.22)*(.94+nf.r*.12); p=mix(p,vec3(.40,.39,.36)*(.8+nf.r*.3),(1.-smoothstep(.56,.62,m.r))*step(m.g,.2)*.8); c=mix(c,p,pav); }
     if(asp>.003){ vec3 a=asf(w)*(.86+nz.g*.26)*vec3(1.05,1.02,.98); c=mix(c,a,asp); }
@@ -99,7 +99,7 @@ vec3 ground(){
 `;
 export function groundMaterial(tex, hi) {
   const m = hi ? new THREE.MeshStandardMaterial({ roughness: .93, metalness: 0, envMapIntensity: .35 }) : new THREE.MeshLambertMaterial();
-  const u = { tYer: { value: tex.yer }, tMask: { value: null }, tNz: { value: tex.nz }, uTile: { value: new THREE.Vector4(0, 0, 200, 3) }, uHi: { value: hi ? 1 : 0 }, uWet: WX.wet, uSnow: WX.snow };
+  const u = { tYer: { value: tex.yer }, tMask: { value: null }, tNz: { value: tex.nz }, uTile: { value: new THREE.Vector4(0, 0, 200, 3) }, uHi: { value: hi ? 1 : 0 }, uWet: WX.wet, uSnow: WX.snow, uMaysa: WX.grass };
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\n" + VTX).replace("#include <project_vertex>", "#include <project_vertex>\n vK=aK; vT=aT; vW=(modelMatrix*vec4(transformed,1.)).xyz; gl_Position.z-=(aK.x>3.5&&aK.x<6.5?4.5e-6:aK.x>2.5&&aK.x<3.5?2.2e-6:aK.x>.5&&aK.x<1.5?1.2e-6:0.)*gl_Position.w;");
@@ -117,7 +117,7 @@ export function paintMask(cv, M, t, G, size) {
   const path = (rings) => { c.beginPath(); for (const r of rings) { for (let i = 0; i < r.length; i += 2) i ? c.lineTo(q(r[i]), q(r[i + 1])) : c.moveTo(q(r[i]), q(r[i + 1])); c.closePath(); } };
   const base = ["#000094", "#000078", "#000020", "", "#0000e0"];
   for (const g of G.g) { path(g.p); c.fillStyle = base[g.kind]; c.fill("evenodd"); }
-  const A = M.areas(t), col = ["#0000ff", "#0000ff", "#0000ff", "#0000c0", "#ff0000", "#ff0000", "#00ff00", "#ff0000"];
+  const A = M.areas(t), col = ["#0000ff", "#0000ff", "#0000ff", "#0000c0", "#ff0000", "#ff0000", "#00ff00", "#ff0000", "#000012", "#00005c"]; // 8 bare soil, 9 dry grass (the governor's district)
   for (const a of A) if (a.kind < 5) { path(a.p); c.fillStyle = col[a.kind]; c.fill("evenodd"); }
   // along the kerb: a strip of grass with trees, then the pavement
   const T = M.T, edge = (a, b, i, j) => (a[i] === 0 && a[j] === 0) || (a[i] === T && a[j] === T) || (a[i + 1] === 0 && a[j + 1] === 0) || (a[i + 1] === T && a[j + 1] === T);

@@ -1,6 +1,6 @@
 // Taniqli joylarning moddalari: bitta shader, modda raqami nuqtadagi aM.x da. Naqshlar metrda hisoblanadi, uzoqda o'chib ketmasdan tekislanadi.
 // 0 bo'yoq/suvoq, 1 qovurg'ali metall (a: qadam, 2 sm), 2 oyna devor (a, b: katak, 5 sm; c: rom, toq son bo'lsa ichi bir tekis yoritilgan zal), 3 g'isht, 4 tosh plita (a, b: 5 sm; c: silliqlik), 5 yotiq panjara (a: sm), 6 yog'och taxta (a: sm),
-// 7 yer rasmi (a: qatlam, b: 1 metrga necha marta, 0.01), 8 o'rindiqlar, 9 maydon maysasi, 10 yugurish yo'lagi, 11 chiroq (a: kuchi), 12 xona derazasi (a, b: katak; c: parda), 13 kechasi yonadigan qobiq, 14 tik panjara (a: sm), 15 beton, 16 mato tom (a: 1 bo'lsa kechasi oq-binafsha), 17 zina yuzi, 18 to'q plitka orasida oq kvadratlar, 19 hovuz suvi, 20 Chorsu gumbazi, 21 o'yma naqsh (a: dm), 22 meva uyumi (a: sm), 23 kesma metall qobiq (a: dm), 24 marmardagi naqsh (a: dm), 25 tosh panjara (a: dm), 26 yulduzli koshin (a: dm), 27 sirli g'ishtli naqsh (a: 0,7 sm), 28 koshinli gumbaz tangachalari (a: dm). Raqamga 100 qo'shilgan bo'lsa, kechasi pastdan yoritiladi (0 da a: kechasi yonib turgan devor)
+// 7 yer rasmi (a: qatlam, b: 1 metrga necha marta, 0.01), 8 o'rindiqlar, 9 maydon maysasi, 10 yugurish yo'lagi, 11 chiroq (a: kuchi), 12 xona derazasi (a, b: katak; c: parda), 13 kechasi yonadigan qobiq, 14 tik panjara (a: sm), 15 beton, 16 mato tom (a: 1 bo'lsa kechasi oq-binafsha), 17 zina yuzi, 18 to'q plitka orasida oq kvadratlar, 19 hovuz suvi, 20 Chorsu gumbazi, 21 o'yma naqsh (a: dm), 22 meva uyumi yoki gullar (a: sm; 10 bo'lsa gul: qorda quriydi), 23 kesma metall qobiq (a: dm), 24 marmardagi naqsh (a: dm), 25 tosh panjara (a: dm), 26 yulduzli koshin (a: dm), 27 sirli g'ishtli naqsh (a: 0,7 sm), 28 koshinli gumbaz tangachalari (a: dm). Raqamga 100 qo'shilgan bo'lsa, kechasi pastdan yoritiladi (0 da a: kechasi yonib turgan devor)
 /** seconds, for water */
 export const uT = { value: 0 };
 export const NOISE = `float hash12(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }`;
@@ -57,7 +57,7 @@ vec3 obida(){
   else if(id>22.5){ // skin of cut metal: a net of triangles with openings between (a: size of a cell, dm)
     float s=vMm.y*.1, aa=max(fw.x,fw.y); vec2 q=u/s; mat2 k2=mat2(1.,0.,-.57735,1.1547); vec2 t=k2*q, i=floor(t), f=t-i; float up=step(f.x+f.y,1.), h=hash12(i*2.+up), e=up>.5?min(min(f.x,f.y),1.-f.x-f.y):min(min(1.-f.x,1.-f.y),f.x+f.y-1.); float w=mix(.05,.20,h), k=clamp(1.5-aa/s*3.2,0.,1.), o=smoothstep(w-aa/s,w+aa/s,e)*step(.16,hash12(i+up*7.3+3.1)); c=mix(c*dirt,vec3(.018,.024,.032),mix(.42,o,k)); gG=o*k*.35; gR=mix(.5,.15,o); gM=.35*(1.-o); gL=vec3(1.,.82,.58)*uNight*mix(.10,o*.30,k)*step(.35,hash12(floor(i*.25))); }
   else if(id>21.5&&id<22.5){ // heaps of fruit: round things side by side (a: size, cm)
-    float s=vMm.y*.01; vec2 q=u/s; q.x+=.5*mod(floor(q.y),2.); vec2 i=floor(q), f=q-i-.5; float r=length(f), h=hash12(i+floor(vWp.xz*3.)); c*=(.62+.6*h)*mix(1.,1.15-1.5*r*r,.8); gB=-f*.9; gR=.5; }
+    float s=vMm.y*.01; vec2 q=u/s; q.x+=.5*mod(floor(q.y),2.); vec2 i=floor(q), f=q-i-.5; float r=length(f), h=hash12(i+floor(vWp.xz*3.)); c*=(.62+.6*h)*mix(1.,1.15-1.5*r*r,.8); if(abs(vMm.y-10.)<.5) c=mix(c,vec3(.30,.24,.17)*(.55+.6*h),smoothstep(.1,.45,uSnow)); /* 10: flowers, withered under snow */ gB=-f*.9; gR=.5; }
   else if(id>19.5&&id<20.5){ // the mosaic of the Chorsu dome: x across one of the 32 fields (0 at the metal rib), m metres up along the dome
     vec2 e=vWp.xz-vec2(-2251.4,-252.7); float r=length(e), m=vWp.y<4.8?(vWp.y-4.8):57.5*(.8961-asin(min(.999,r/57.5))), sec=.19635*r, q=abs(fract(u.x+.5)-.5), x=q*sec, ax=(.5-q)*sec, t=q*2., aa=max(max(fwidth(m),fwidth(x)),.01);
     vec3 T=vec3(.135,.44,.41), L=vec3(.37,.66,.54), V=vec3(.165,.185,.40); vec4 z1=texture2D(tNz,vec2(u.x*.7,m*.05)); T*=.80+.45*z1.r; c=mix(T,L*.95,.30*z1.g);
@@ -89,15 +89,17 @@ const OUT = `
    outgoingLight+=gL; }
 #include <opaque_fragment>`;
 
-export function obidaMaterial(T, { tex, env, WX, hi }) {
+/** lit: how strong the light at the foot of the walls is at night (materials with +100) */
+export function obidaMaterial(T, { tex, env, WX, hi, lit = 1 }) {
   const m = hi ? new T.MeshStandardMaterial({ roughness: .85, metalness: 0, envMapIntensity: .75 }) : new T.MeshLambertMaterial();
   const u = { tNz: { value: tex.nz }, tSky: { value: env.sky }, tYer: { value: tex.yer }, uNight: env.night, uSkyK: env.skyK, uSnow: WX.snow, uWet: WX.wet, uGlow: { value: new T.Vector3(1.0, .80, .92) }, uT };
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 aC; attribute vec4 aM;" + HEAD).replace("#include <begin_vertex>", "#include <begin_vertex>\n vCl=aC.rgb; vAo=aC.a; vMm=aM; vUu=uv; vWp=(modelMatrix*vec4(position,1.)).xyz;");
     s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\n" + HEAD + FRAG).replace("#include <map_fragment>", "diffuseColor.rgb=obida();").replace("#include <roughnessmap_fragment>", "float roughnessFactor=mix(gR,gR*.55,uWet*gT);").replace("#include <metalnessmap_fragment>", "float metalnessFactor=gM;").replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\n" + BUMP).replace("#include <aomap_fragment>", "reflectedLight.indirectDiffuse*=vAo; reflectedLight.directDiffuse*=.62+.38*vAo;" + (hi ? " reflectedLight.indirectSpecular*=vAo;" : "")).replace("#include <opaque_fragment>", OUT);
+    if (lit !== 1) s.fragmentShader = s.fragmentShader.replace("uNight*(.07+.34*exp(", "uNight*" + lit.toFixed(2) + "*(.07+.34*exp(");
   };
-  m.customProgramCacheKey = () => "obida" + hi; m.userData.u = u; return m;
+  m.customProgramCacheKey = () => "obida" + hi + (lit !== 1 ? lit : ""); m.userData.u = u; return m;
 }
 
 /** see-through things: railings, metal fences, glass railings. aF: step of the bars, half their width, height, kind (0 bars and two rails, 1 net, 2 glass pane with a handrail, 3 bars without rails, 4 a jet of water) */

@@ -1,5 +1,7 @@
 # Simulate traffic without drawing and count overlaps between vehicles (oriented boxes) and respawns
+import os
 from playwright.sync_api import sync_playwright
+PORT = os.environ.get('PORT', '8777')
 JS = r"""
 () => {
   const W = HK_W, T = W._traffic;
@@ -22,8 +24,8 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
     pg=b.new_page(viewport={'width':800,'height':500})
     pg.on('pageerror',lambda e: print('PAGEERROR',str(e)[:300],flush=True))
-    pg.goto('http://localhost:8777/scene.html#scene=@walk&m=6')
-    pg.wait_for_function('window.READY',timeout=90000); pg.wait_for_timeout(1500)
-    pg.evaluate("()=>{HK_W.walk.stop(); HK_W.setExtraTraffic(13)}")
+    pg.goto('http://localhost:' + PORT + '/scene.html#scene=@walk&m=6')
+    pg.wait_for_function('window.READY||window.HK_W&&HK_W._wk&&HK_W._wk.me',timeout=90000); pg.wait_for_timeout(1500)
+    pg.evaluate("()=>{HK_W.walk.placeJam=()=>false; HK_W.walk.stop(); HK_W.setExtraTraffic(13)}")
     print(pg.evaluate(JS))
     b.close()

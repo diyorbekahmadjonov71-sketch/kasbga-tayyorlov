@@ -5,14 +5,14 @@
 import * as THREE from "three";
 import { createPeople } from "./shodam.js";
 import { openPeople } from "./shmodel.js";
-import { addUniforms } from "./chodam.js";
+import { addUniforms, dyed } from "./chodam.js";
 import { personSpec as baseSpec } from "./people.js";
 import { textTex } from "./kit.js";
 import { CHARS } from "./data.js";
 import { fayl, fayllar } from "./yukla.js";
 
 export const personSpec = baseSpec;
-const BASE = (() => { try { const s = document.currentScript && document.currentScript.src; return s ? s.slice(0, s.lastIndexOf("/") + 1) : ""; } catch (e) { return ""; } })();
+export const BASE = (() => { try { const s = document.currentScript && document.currentScript.src; return s ? s.slice(0, s.lastIndexOf("/") + 1) : ""; } catch (e) { return ""; } })();
 const FILES = [["shahar-odam", "ShOdam"], ["talim-odam", "ShTalim"], ["idora-odam", "ShIdora"], ["kasb-odam", "ShKasb"], ["savdo-odam", "ShSavdo"]];
 let PD = null;
 
@@ -23,6 +23,7 @@ export async function loadPeople(prog = () => {}) {
   const A0 = await openPeople(window.ShOdam), data = { ...A0, men: { ...A0.men }, clips: { ...A0.clips } };
   for (const [, w] of FILES.slice(1)) { const B = await openPeople(window[w]); Object.assign(data.men, B.men); Object.assign(data.clips, B.clips); }
   addUniforms(data); for (const t of ["chg", "chgf", "boj", "bojf"]) delete data.men[t]; // the border guards are not needed here
+  if (data.men.solf) data.men.solfq = { ...data.men.solf, map: dyed(data, "solf", [["#46577c", "#23262e"]])[0] }; // Nodira in winter: the same face, dark warm clothes instead of the light shirt
   PD = data; return PD;
 }
 
@@ -57,8 +58,15 @@ export function lookOf(s = {}) {
   let tint = [1, 1, 1];
   if (s.shirt && /^(opa|sotuv|bola|qizcha)$/.test(type) && !id) { tint = hex(s.shirt); const m = Math.max(...tint, .05); tint = tint.map((v) => .55 + .45 * v / m); }
   const ks = s.h || (s.age === "child" ? .62 : s.age === "young" && /^(bola|qizcha)$/.test(type) ? .8 : 1);
-  return { type, tint, ks, gait: /^(qiz\d*|opa|ayol|tadf|bankf|solf|vazf|sotuv|ypxf)$/.test(type) ? "yurf" : /^(bola|qizcha)$/.test(type) ? "tez" : "yur" };
+  // in winter nobody walks about in a shirt, a summer dress or a skirt: those who have no name in the story put on a hoodie, a jacket or a cardigan
+  const warm = id === "nodira" ? "solfq" : id || s.uniform || s.suit ? null : /^(man\d?|usta)$/.test(type) ? pick(["yigit", "yigit1", "tad", "yigit2", "ota", "yigit3", "dehqon", "yigit4"], h >>> 3) : type === "opa" ? "sotuv" : type === "bankf" ? "tadf" : null;
+  return { type, warm, tint, ks, gait: /^(qiz\d*|opa|ayol|tadf|bankf|solf|vazf|sotuv|ypxf)$/.test(type) ? "yurf" : /^(bola|qizcha)$/.test(type) ? "tez" : "yur" };
 }
+
+let COLD = false;
+const dress = (look) => (COLD && look.warm) || look.type;
+/** winter has come or gone: people change their clothes */
+export function setCold(on) { COLD = !!on; for (const g of anchors) { const u = g.userData, h = u.hk; if (h.o && h.o.type !== dress(u.look)) { h.o.remove(); h.o = null; } } }
 
 // ---------------------------------------------------------------- the anchors (what the scenes move)
 const anchors = new Set();
@@ -133,19 +141,22 @@ const needPose = (u) => !!(u.pose === "sit" || u.umb || u.sign || u.anim === "ha
 
 /** draw everybody whose anchor is in this scene; H = how tall a grown person is in the scene's own units (before the anchor's scale) */
 /** shade: do shadows fall on the people (outdoors yes; in a room the lamps would draw noses and hair on the faces as beards) */
-export function drawPeople(scene, camera, dt, { H = 1.72, seat = .5, floor = null, shade = true } = {}) {
+const FR = new THREE.Frustum(), FM = new THREE.Matrix4(), BALL = new THREE.Sphere(new THREE.Vector3(), 4);
+export function drawPeople(scene, camera, dt, { H = 1.72, seat = .5, floor = null, shade = true, cull = false } = {}) { // cull: whoever is out of sight is not drawn (the town)
   const P = sys(); if (!P) return;
   if (holder.parent !== scene) scene.add(holder); cur = scene; for (const m of holder.children) if (m.isMesh) m.receiveShadow = shade;
+  if (cull) FR.setFromProjectionMatrix(FM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
   for (const g of anchors) {
     const u = g.userData, h = u.hk; let r = g, vis = g.visible;
     while (r.parent) { r = r.parent; if (!r.visible && r !== scene) vis = false; }
     if (r !== scene) { if (h.o) h.o.on = false; if (!g.parent && ++h.gone > 240) { if (h.o) h.o.remove(); h.o = null; anchors.delete(g); } continue; }
     h.gone = 0; if (!vis) { if (h.o) h.o.on = false; continue; }
-    if (!h.o) { h.o = new P.Odam(u.look.type, { tint: u.look.tint, gait: u.look.gait, far: true }); h.px = undefined; }
+    if (!h.o) { h.o = new P.Odam(dress(u.look), { tint: u.look.tint, gait: u.look.gait, far: true }); h.px = undefined; }
     const o = h.o, mh = PD.men[o.type].h; o.on = true;
     g.updateWorldMatrix(true, false); g.matrixWorld.decompose(P_, Q_, S_); F_.set(0, 0, 1).applyQuaternion(Q_);
     const ws = S_.y, yaw = Math.atan2(F_.x, F_.z), k = ws * H * u.ks / mh;
     if (h.px !== undefined && dt > 0) { const v = Math.hypot(P_.x - h.px, P_.z - h.pz) / dt; h.v += (Math.min(v, 6 * ws) - h.v) * Math.min(1, dt * 8); } h.px = P_.x; h.pz = P_.z;
+    if (cull) { BALL.center.copy(P_); if (!FR.intersectsSphere(BALL)) o.on = false; }
     o.k = k; o.h = yaw; const a = u.anim; u.floorY = floor ?? P_.y;
     if (u.pose === "sit") {
       if (o.clip !== "otir") { o.play("otir", .01); o.old = null; o.f = 1; }
@@ -156,7 +167,6 @@ export function drawPeople(scene, camera, dt, { H = 1.72, seat = .5, floor = nul
       o.x = P_.x; o.z = P_.z; o.y = P_.y; u.top.position.y = 1.72 * u.ks * H / 1.72;
       if (a === "walk") o.walk(h.v > .05 * ws ? h.v : 0);
       else { o.play(a === "angry" ? "jahl" : u.talking || a === "happy" || a === "talk" ? "gap" : u.mood === "angry" ? "jahl" : "tur"); o.rate = 1; }
-      if (a === "happy") o.y += Math.max(0, Math.sin(o.t * 6 + u.phase)) * .1 * k;
     }
     if (needPose(u)) { if (!o.pose) o.pose = poseOf(u, mh); } else if (o.pose) o.pose = null;
   }
@@ -169,9 +179,9 @@ let PR = null;
 export function portraitOf(renderer, spec, size = 220) {
   const P = sys(); if (!P) return "";
   if (!PR) { const sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight("#f4f8fb", "#b9ab98", 1.9)); const key = new THREE.DirectionalLight("#fff3e0", 1.3); key.position.set(-1.0, 1.9, 3); sc.add(key); const rim = new THREE.DirectionalLight("#cfe4ff", .8); rim.position.set(2.2, 2.4, -2.4); sc.add(rim); PR = { sc, cam: new THREE.PerspectiveCamera(24, 1, .05, 20) }; }
-  const look = lookOf(spec), mh = PD.men[look.type].h, was = holder.parent, on = [];
+  const look = lookOf(spec), type = dress(look), mh = PD.men[type].h, was = holder.parent, on = [];
   for (const g of anchors) { const o = g.userData.hk.o; if (o && o.on) { on.push(o); o.on = false; } }
-  const o = new P.Odam(look.type, { x: 0, y: 0, z: 0, h: .3, k: 1.72 * look.ks / mh, tint: look.tint, clip: "tur", far: true }); o.t = .5; o.rate = 0;
+  const o = new P.Odam(type, { x: 0, y: 0, z: 0, h: .3, k: 1.72 * look.ks / mh, tint: look.tint, clip: "tur", far: true }); o.t = .5; o.rate = 0;
   PR.sc.add(holder); P.update(0, PR.cam); const hd = o.joint("Head", new THREE.Vector3());
   PR.cam.position.set(.18, hd.y + .06, 1.32); PR.cam.lookAt(0, hd.y + .03, 0); PR.cam.updateProjectionMatrix(); // the whole head, a hat too
   P.update(0, PR.cam); renderer.render(PR.sc, PR.cam); const url = renderer.domElement.toDataURL("image/png");

@@ -314,7 +314,7 @@ nazorat|контроль|follow-up
 Avval majburiy ishni tugating|Сначала закончите обязательное дело|Finish the urgent job first
 Majburiy ish bor|Есть обязательное дело|There's an urgent job
 Uyga qaytish|Вернуться домой|Go home
-Boshqarish: ← → rul, ↑ gaz, ↓ tormoz va orqaga. O'rtadagi to'siqdan o'tib bo'lmaydi: orqaga «Qayrilish» belgisi yoki chorrahada buriling.|Управление: ← → руль, ↑ газ, ↓ тормоз и задний ход. Через разделитель не проехать: разворот у знака «Qayrilish» или на перекрёстке.|Controls: ← → steer, ↑ accelerate, ↓ brake and reverse. You can't cross the central barrier: turn round at a Qayrilish (U-turn) sign or a crossroads.
+Boshqarish: ← → rul, ↑ gaz, ↓ tormoz va orqaga. O'rtadagi to'siqdan o'tib bo'lmaydi: ko'k qayrilish belgisi yonida yoki chorrahada orqaga buriling.|Управление: ← → руль, ↑ газ, ↓ тормоз и задний ход. Через разделитель не проехать: разворачивайтесь у синего знака разворота или на перекрёстке.|Controls: ← → steer, ↑ accelerate, ↓ brake and reverse. You can't cross the central barrier: turn round at a blue U-turn sign or at a crossroads.
 Bugungi joylar ko'rib chiqildi|Все места на сегодня осмотрены|You have seen every place for today
 Uyga ketasiz: {0}. Kim olib boradi?|Пора домой: {0}. Как поедете?|Time to go home: {0}. How will you travel?
 Avtobusda ketaman|Поеду на автобусе|Take the bus

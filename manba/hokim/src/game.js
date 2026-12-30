@@ -2,9 +2,9 @@
 import { Story } from "inkjs";
 import STORY from "../build/story.json";
 import { createTil } from "./til.js"; import TEXTS from "../build/storytil.json"; import WORDS from "./htil.js";
-import { letGo } from "./yop.js"; import { kitKept } from "./kit.js"; import { carsKept } from "./cars.js"; import { peopleKept } from "./people.js"; import { malibuKept } from "./hkmalibu.js";
+import { letGo } from "./yop.js"; import { kitKept } from "./kit.js"; import { carsKept } from "./hkmashina.js"; import { lampKept } from "./shchiroq.js"; import { fayllar, bigNow, bigLater } from "./yukla.js"; import { peopleKept } from "./people.js"; import { malibuKept } from "./hkmalibu.js";
 import CSS from "./style.css";
-import { createWorld } from "./world.js";
+import { createWorld, townFiles } from "./world.js";
 import { createOffice, DOC_KIND } from "./office.js";
 import { createVoice, voiceParams } from "./voice.js";
 import { GROUPS, CHARS, CARDS, PLAN, STAJ, SEASONS, BUDGET_YEAR, ENDINGS, FOLLOW, HOT, MUST } from "./data.js";
@@ -111,21 +111,21 @@ export async function start(host, opts = {}){
   try { await document.fonts.load("800 40px Rubik", "AЖя"); } catch(e){}
   let topH = 0; const setTopH = () => { topH = topEl.offsetHeight; root.style.setProperty("--topH", topH + "px"); };
   new ResizeObserver(setTopH).observe(topEl); setTopH();
-  const lowPower = window.innerWidth < 760;
-  // the people of the district are the real models of the other games (hkodam.js): their files are loaded first
-  try { await HKODAM.loadPeople(v => prog(v * .75)); if(gone()) return; }
+  const lowPower = window.innerWidth < 760 || /Android|iPhone|iPad/i.test(navigator.userAgent), big = !lowPower && bigNow("hokim.js"); // big: the large pictures of the facades (yukla.js)
+  // the people, streets, houses and cars of the district are those of the other games (hkodam.js, hkshahar.js, hkmashina.js): their files are loaded first
+  try { const v = [0, 0], on = i => q => { v[i] = q; prog((v[0] + v[1]) * .36); }; await Promise.all([HKODAM.loadPeople(on(0)), fayllar(HKODAM.BASE, townFiles(big), on(1))]); if(gone()) return; }
   catch(e){ if(gone()) return; ov.innerHTML = `<div class="md"><h2>${T("Faylni yuklab bo'lmadi")}</h2><p class="sub">${T("{0}. Sahifani yangilang.", esc(e.message))}</p><div class="acts"><button class="mbtn pri" data-v="x">${T("Chiqish")}</button></div></div>`; ov.querySelector("button").onclick = () => { root.remove(); if(opts.onExit) opts.onExit(); }; return; }
-  await sleep(0); const W = await createWorld(cv, { labelHost: root, lowPower, keep: !!opts.keep, T }); prog(.85); await sleep(0); if(gone()) return W.dispose();
+  await sleep(0); const W = await createWorld(cv, { labelHost: root, lowPower, big, keep: !!opts.keep, rest: !opts.scene, T, base: HKODAM.BASE }); prog(.85); await sleep(0); if(gone()) return W.dispose();
   if(opts.keep) window.HK_W = W;
   const O = createOffice(W, { lowPower, people: HKODAM, T }); prog(.92); await sleep(0);
   let Hm = createHome(W, { lowPower, people: HKODAM }); prog(.94); await sleep(0); if(gone()) return W.dispose();
-  if(!opts.scene){ await warm(W.renderer, W.scene, W.camera); rehearse(W.renderer, W.scene, W.camera, o => o.geometry && o.geometry.instanceCount === 0); prog(.96); await sleep(0); await O.warm(); prog(.98); await sleep(0); await Hm.warm(); if(gone()) return W.dispose(); }
+  if(!opts.scene){ await warm(W.renderer, W.scene, W.cam); rehearse(W.renderer, W.scene, W.cam, o => o.geometry && o.geometry.instanceCount === 0); prog(.96); await sleep(0); await O.warm(); prog(.98); await sleep(0); await Hm.warm(); if(gone()) return W.dispose(); }
   // the realistic living room (shxona.js, as in the other games): its file comes after the start and it is built while a window is being read;
   // if the first evening comes sooner, it is built behind the curtain, and without the file the drawn room stays
   let roomP = null;
   const livingRoom = () => (roomP ||= HKODAM.roomFile().then(async P => { if(dead) return; const h = createHome(W, { lowPower, people: HKODAM, room: await createRoom(W.renderer, P, { hi: !lowPower, plates: [[-.51, -.30], [1.10, -.28]], pouf: true }) }); await h.warm(); if(mode !== "home") Hm = h; else spare = h; }).catch(e => { console.warn(e); roomP = null; }));
   let spare = null;
-  async function roomLater(){ await sleep(5000); try { await HKODAM.roomFile(); } catch(e){ return; } for(let k = 0; k < 400 && ov.hidden && !dead; k++) await sleep(150); if(!dead) livingRoom(); }
+  async function roomLater(){ await sleep(5000); try { await HKODAM.roomFile(); } catch(e){ return; } if(!lowPower && !big && !dead) bigLater(HKODAM.BASE, ["shahar-rasm-k1", "shahar-rasm-k2"]); /* a slow line: the large pictures come now, for the next time */ for(let k = 0; k < 400 && ov.hidden && !dead; k++) await sleep(150); if(!dead) livingRoom(); }
   const rnd = () => Math.random();
   const voice = createVoice({ base: opts.voiceBase || "ovoz/", lang: () => TL.lang });
 
@@ -226,13 +226,13 @@ export async function start(host, opts = {}){
       case "crowd": W.crowd("c_" + p[1], p[1], p[2], +p[3] || 8, p[4] ? T(p[4]) : null); if(mode === "office") O.tvLive(p[1]); break;
       case "clear": W.clearCrowds(); break;
       case "time": W.setTime(p[1]); O.setTOD(p[1]); break;
-      case "weather": W.setWeather(p[1] === "none" ? null : p[1]); break;
+      case "weather": W.setWeather(p[1] === "none" ? null : p[1]); O.outside(); break;
       case "blackout": W.setBlackout(p[1], p[2] === "1"); break;
       case "smoke": S.world.smoke = p[1] === "1"; W.setSmoke(S.world.smoke); break;
       case "flood": W.setFlood(p[1] === "1"); break;
       case "police": W.police(p[1] === "1"); break;
       case "coins": W.coins(p[1]); break;
-      case "confetti": { const L = W.locs[p[1]] || W.locs.hokimiyat; W.burst(L.p[0], 1.6, L.p[2], "confetti", 90); if(mode === "office") O.tvLive(p[1] in W.locs ? p[1] : "hokimiyat"); break; }
+      case "confetti": { const L = W.locs[p[1]] || W.locs.hokimiyat; W.burst(L.p[0] + Math.sin(L.a) * 1.5, .6, L.p[2] + Math.cos(L.a) * 1.5, "confetti", 90); if(mode === "office") O.tvLive(p[1] in W.locs ? p[1] : "hokimiyat"); break; }
     }
   }
   const srcA = c => c.src ? `<br><a href="${esc(c.src[1])}" target="_blank" rel="noopener">${esc(T("Manba: {0}", T(c.src[0])))}</a>` : "";
@@ -258,7 +258,7 @@ export async function start(host, opts = {}){
     if(m === "field" && mode === "field"){ W.stage(loc); return; }
     if(m === mode) return;
     await fade(() => {
-      if(mode === "walk"){ W.walk.stop(); walkEl.hidden = true; }
+      if(mode === "walk"){ W.walk.stop(); W.fire(null); walkEl.hidden = true; }
       if(m === "office"){ W.clearStage(); W.setInset(0); W.setView(O); }
       else if(m === "home"){ W.clearStage(); W.setInset(0); W.setView(Hm); }
       else { W.setView(null); O.setBottomInset(0); Hm.setBottomInset(0); W.clearStage(); if(m === "field") W.stage(loc); }
@@ -316,7 +316,7 @@ export async function start(host, opts = {}){
   }
   function hideBubble(){ bub.hidden = true; bubWho = null; }
   function placeBubble(snap){
-    if(bub.hidden || !bubWho){ if(isRoom()) room().setTopInset(topH); return; }
+    if(bub.hidden || !bubWho){ if(isRoom()) room().setTopInset(topH); else W.walk.clear(0); return; }
     let p = null, cam = null;
     if(isRoom()){ p = room().anchor(bubWho, bubV); cam = room().camera; }
     else if(mode === "field" || mode === "walk"){ p = mode === "walk" && bubWho === "hokim" ? W.walk.anchor(bubV) : W.anchorOf(bubWho, bubV); cam = W.camera; }
@@ -325,7 +325,7 @@ export async function start(host, opts = {}){
     if(p && cam){ p.project(cam); if(p.z < 1 && Math.abs(p.x) < 1.25 && Math.abs(p.y) < 1.25){ x = (p.x * .5 + .5) * w; y = (-p.y * .5 + .5) * h; tail = true; } }
     const low = h <= 500 && w > 560, side = low && !caseEl.hidden ? caseEl.offsetLeft + caseEl.offsetWidth + 8 : 8; // a phone held sideways: the bubble is wide and flat, beside the case card, so that the face under it stays in view
     const topMin = topEl.offsetHeight + (low ? 6 : caseEl.hidden ? 8 : caseEl.offsetHeight + 16), botMax = h - bot.offsetHeight - 10; bub.style.maxWidth = low ? Math.max(260, w - side - 8) + "px" : "";
-    if(isRoom()) room().setTopInset(topMin + bh); // the speaker's face stays below the bubble
+    if(isRoom()) room().setTopInset(topMin + bh); else W.walk.clear(topMin + bh + 14); // the speaker's face stays below the bubble
     let left = Math.max(side, Math.min(w - bw - 8, x - bw / 2));
     let top = y - bh - 18; if(top < topMin){ top = topMin; } if(top + bh > botMax) top = Math.max(topMin, botMax - bh);
     if(bubPos && !snap){ left = bubPos[0] + (left - bubPos[0]) * .25; top = bubPos[1] + (top - bubPos[1]) * .25; }
@@ -467,6 +467,7 @@ export async function start(host, opts = {}){
     const head = lines.find(l => l.tags.kind) || { tags: {} };
     const kind = head.tags.kind || "masala"; kindNow = kind; caseTitle = head.tags.title || ""; caller = null;
     if(kind === "yangilik"){ caseEl.hidden = true; await setMode("town"); return newsModal(lines); }
+    if(kind === "kechki"){ W.setTime("night"); O.setTOD("night"); } // the staff still in the office late in the evening: the lamps are on, it is dark outside
     const field = FIELD.has(kind);
     let defB = null, visId = null;
     clearCards(); hist = [];
@@ -476,9 +477,9 @@ export async function start(host, opts = {}){
     } else if(field){
       if(mode === "field") W.clearStage(); // two scenes outside, one after the other: the people of the first one have left
       await setMode("field", loc0 === "qabul" ? "hokimiyat" : loc0);
+      // everybody who speaks in the opening lines is already there; those who come later walk up
       W.stageActor("hokim", meSpec());
-      if(lines.some(l => l.tags.who === "nodira")) W.stageActor("nodira", CHARS.nodira.spec);
-      if(kind === "oila" && lines.some(l => l.tags.who === "turmush")){ const sp = resolveWho("turmush"); W.stageActor(sp, CHARS[sp].spec); }
+      for(const l of lines){ const w = resolveWho(l.tags.who); if(w && w !== "hokim" && CHARS[w]) W.stageActor(w, CHARS[w].spec, moodP(l.tags.mood)); }
       curDoc = null;
     } else {
       await setMode("office");
@@ -635,6 +636,7 @@ export async function start(host, opts = {}){
   }
   // the month's weather: seeded by the month (a reload gives the same sky), shaped by the season
   function wxFor(m){
+    if(S.sky && S.sky.m === m) return S.sky.k; // the day of a snowstorm or of a mudflow warning
     const r = ((m * 2654435761) >>> 0) % 1000 / 1000, mo = m % 12;
     const T = { 11: [["snow", .5], ["fog", .18], ["cloudy", .17]], 0: [["snow", .62], ["fog", .15], ["cloudy", .13]], 1: [["snow", .45], ["rain", .15], ["cloudy", .2]],
       2: [["rain", .38], ["cloudy", .22]], 3: [["rain", .42], ["cloudy", .2]], 4: [["rain", .25], ["cloudy", .15]],
@@ -794,22 +796,24 @@ export async function start(host, opts = {}){
     if(!h.follow && !e.due && (e.nz || (later.length && !h.perk && rnd() < .65))){ nazorat(h.t, opt, h.who, h.loc, h.siteKey || h.id, later, p0, later.find(x => x[0] === "g")?.[1][0]); }
     else defer(h.t, whoN, opt, later, { p: p0, lag: e.pul <= -.1 ? 1 : 0 });
   }
+  const whoAt = h => typeof h.who !== "string" ? h.who : CHARS[h.who];
+  /** the one who called waits at the place from the beginning of the day and stays there after the talk */
+  function waitAt(h){ const id = "w_" + h.id, s = h.site; if(!W.hasActor(id)) W.npc(id, whoAt(h).spec, s.npc[0], s.npc[1], s.x, s.z, "worried"); return id; }
   async function inspect(h){
-    const inl = typeof h.who !== "string"; const c = inl ? h.who : CHARS[h.who]; const wid = inl ? "hot_" + h.id.replace(/_tek$/, "") : h.who;
-    const st = h.site; const [nx, nz] = st.npc;
-    W.npc(wid, c.spec, nx, nz, st.x, st.z, "worried"); W.walk.face(nx, nz);
+    const c = whoAt(h), wid = typeof h.who !== "string" ? "hot_" + h.id.replace(/_tek$/, "") : h.who; // the voice belongs to the person, the figure (aid) to the place
+    const own = h.who === "nodira", aid = own ? "nodira" : waitAt(h); if(own) W.walk.speaker(h.id); W.walk.face(...h.site.npc);
     cap.hidden = true; updateInset();
     const cn = T(c.n), txt = tt(h.say, S.ayol), ops = h.ops.map(o => tt(o[0], S.ayol));
-    showBubble(wid, cn, tt(h.t) + " · " + tt(c.r), "m-worried"); setTalk(wid, true);
+    showBubble(aid, cn, tt(h.t) + " · " + tt(c.r), "m-worried"); setTalk(aid, true);
     hist.push({ n: cn, t: txt });
     voice.say(txt, voiceParams(wid, c.spec, S.ayol)); await typeInto(bubTx, txt);
     const { i } = await waitChoice(ops.map(text => ({ text })), 0);
-    setTalk(wid, false); voice.stop(); hideBubble();
+    setTalk(aid, false); voice.stop(); hideBubble();
     S.hotDone = S.hotDone || {}; if(!h.follow) S.hotDone[h.id] = S.m; if(h.tpl){ S.tplLast = S.tplLast || {}; S.tplLast[h.tpl] = S.m; } if(h.mtpl){ S.mtl = S.mtl || {}; S.mtl[h.mtpl] = S.m; }
     const e = h.ops[i][1]; if(h.follow) S.due = (S.due || []).filter(d => d.id !== h.id); applyHot(e, h, h.ops[i][0], c.n);
     showBubble("hokim", T("Siz"), T("Tuman hokimi"), "me"); await typeInto(bubTx, ops[i]); await sleep(opts.fast ? 0 : 1000); hideBubble();
     if(e.open === "budjet") await budjetPanel();
-    W.npcRemove(wid); S.walkSeen = S.walkSeen || {}; S.walkSeen[h.id] = S.m;
+    if(own) W.walk.speaker(); S.walkSeen = S.walkSeen || {}; S.walkSeen[h.id] = S.m;
   }
   const hm = m => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(Math.floor(m % 60)).padStart(2, "0")}`;
   async function askChoice(text, options){
@@ -822,10 +826,11 @@ export async function start(host, opts = {}){
   const SPOT_LOC = { qor: "navbahor", qozonxona: "maktab", gaz: "shorkol", ariq: "oqsoy", narx: "bozor", hosil: "dala", navbat: "poli", chuqur: "sharqyol", chiqindi: "sanoat", maydon: "park", pandus: "dokon", lenta: "dokon2", konvert: "bogcha", noqonuniy: "navbahor", suvq: "shorkol", quvur: "navbahor", hisobot: "hokimiyat", boron: "sharqyol", yongin: "bozor" };
   const FOL_BASE = { pandus_tek: "pandus", chiqindi_tek: "chiqindi", navbat_tek: "navbat", qurilish_tek: "noqonuniy" };
   function spotSite(h, used){
-    const key = h.siteKey || FOL_BASE[h.id] || h.id; let st = siteFor(key, h.loc || SPOT_LOC[key] || "markaz");
-    for(let k = 1; k < 5 && used.some(u => Math.hypot(u.x - st.x, u.z - st.z) < .9); k++){ const fx = Math.sin(st.park.ry), fz = Math.cos(st.park.ry); const x = st.x + fx * 1.3 * k, z = st.z + fz * 1.3 * k; st = { ...st, x, z, park: parkFor(x, z) }; }
-    const ax = st.x - st.park.x, az = st.z - st.park.z, l = Math.hypot(ax, az) || 1;
-    st.npc = [st.x + ax / l * .3, st.z + az / l * .3]; used.push(st); return st;
+    const key = h.siteKey || FOL_BASE[h.id] || h.id, base = siteFor(key, h.loc || SPOT_LOC[key] || "markaz"), fx = Math.sin(base.park.ry), fz = Math.cos(base.park.ry);
+    // the place itself, or a little farther along the street if it is taken, narrow (a wall, a tree, a pillar) or the faces would be hidden
+    const at = t => { const x = base.x + fx * t, z = base.z + fz * t, park = t ? parkFor(x, z) : base.park, ax = x - park.x, az = z - park.z, l = Math.hypot(ax, az) || 1; return { ...base, x, z, park, npc: [x + ax / l * .21, z + az / l * .21] }; };
+    let st = null, any = null; for(const t of [0, .35, -.35, .7, -.7, 1.1, -1.1, 1.5, -1.5, 2, -2, 2.6, -2.6, 3.3, -3.3, 4.2, -4.2]){ const q = at(t); if(used.some(u => Math.hypot(u.x - q.x, u.z - q.z) < .9)) continue; any = any || q; if(W.spotOk(q.x, q.z, q.npc, q.park)){ st = q; break; } }
+    st = st || any || at(0); used.push(st); return st;
   }
   // traffic jams: what blocks the road and what the hokim can order about it
   const JAMS = [
@@ -844,17 +849,20 @@ export async function start(host, opts = {}){
   ];
   const BHM = 440; // ming so'm, 2026-yil 1-sentyabrdan
   async function walkDay(){
-    await setMode("walk");
     const spots = pickSpots();
     // two or three urgent jobs every day: sometimes a big emergency, the rest from the mahallas
     const nMust = 2 + (rnd() < .45 ? 1 : 0), chosen = [], done0 = S.hotDone || {}, mtl = S.mtl || {};
-    const big = ALLMUST.filter(h => { const d = done0[h.id]; if(d !== undefined && S.m - d < 18) return false; try { return h.when(S); } catch(e){ return false; } });
+    const big = ALLMUST.filter(h => { if(typeof opts.must === "string") return h.id === opts.must; const d = done0[h.id]; if(d !== undefined && S.m - d < 18) return false; try { return h.when(S); } catch(e){ return false; } });
     if(big.length && (rnd() < (S.season === "winter" ? .45 : .3) || opts.must)) chosen.push(big[Math.floor(rnd() * big.length)]);
     const cap = chosen.length ? 2 : nMust; // a big emergency takes most of the afternoon: then one more urgent job, not two
     const small = MUSTT.filter(h => done0[h.id] === undefined && (mtl[h.mtpl] === undefined || S.m - mtl[h.mtpl] >= 3) && (() => { try { return h.when(S); } catch(e){ return false; } })());
     for(let k = small.length - 1; k > 0; k--){ const j = Math.floor(rnd() * (k + 1)); [small[k], small[j]] = [small[j], small[k]]; }
     for(const h of small){ if(chosen.length >= cap) break; if(chosen.some(c => c.mtpl === h.mtpl || c.loc === h.loc)) continue; chosen.push({ ...h }); }
     spots.unshift(...chosen);
+    // the sky agrees with the urgent call: a snowstorm comes with snow, a mudflow with rain
+    const sky = chosen.some(h => h.id === "boron") ? "snow" : chosen.some(h => h.id === "sel_xavf") ? "rain" : "";
+    if(sky && wxFor(S.m) !== sky){ S.sky = { m: S.m, k: sky }; W.setWeather(sky); drawTop(); }
+    await setMode("walk");
     if(!spots.length){ S.arrive = 18 * 60 + 20; return; }
     const used = [siteFor("start", "hokimiyat")]; for(const h of spots) h.site = spotSite(h, used);
     caseEl.hidden = true;
@@ -869,10 +877,10 @@ export async function start(host, opts = {}){
       walkEl.innerHTML = `<div class="wk-h"><b>${T("Tuman bo'ylab")}</b><span class="wk-c ${late ? "late" : clock >= END ? "over" : ""}">${hm(clock)}</span><small>${T(late ? "Uydagilar kutyapti: soat 20:00 dan keyin qaytsangiz, oila norozi bo'ladi." : homeMode === "self" ? "Uyga o'zingiz haydab ketyapsiz: chiziq bo'ylab boring va uy oldida to'xtang." : homeMode ? "Uyga ketyapsiz." : "Hamid aka olib boradi: joyni tanlang. Yo'lda probka bo'lishi mumkin.")}</small></div>
         <div class="wk-l">${spots.map(h => `<button data-w="${h.id}" ${left.has(h.id) ? "" : "disabled"} class="${h.must ? "must" : ""} ${target === h.id ? "sel" : ""}"><i style="background:${h.c}">${h.ico}</i><span>${esc(tt(h.t))}${h.must ? ` <em>${T("majburiy")}</em>` : ""}${h.follow ? ` <em class="fl">${T("nazorat")}</em>` : ""}<small>${esc(whereIs(h, target === h.id && W.walk.dist()))}</small></span></button>`).join("")}</div>
         ${homeMode ? "" : `<div class="wk-a one"><button data-w="end" ${mustLeft() ? "disabled" : ""} title="${mustLeft() ? T("Avval majburiy ishni tugating") : ""}">${T(mustLeft() ? "Majburiy ish bor" : "Uyga qaytish")}</button></div>`}
-        ${homeMode === "self" ? `<p class="wk-k">${T("Boshqarish: ← → rul, ↑ gaz, ↓ tormoz va orqaga. O'rtadagi to'siqdan o'tib bo'lmaydi: orqaga «Qayrilish» belgisi yoki chorrahada buriling.")}</p>` : ""}`;
+        ${homeMode === "self" ? `<p class="wk-k">${T("Boshqarish: ← → rul, ↑ gaz, ↓ tormoz va orqaga. O'rtadagi to'siqdan o'tib bo'lmaydi: ko'k qayrilish belgisi yonida yoki chorrahada orqaga buriling.")}</p>` : ""}`;
     };
     const end = () => { if(done) return; done = true; walkEl.hidden = true; driveEl.hidden = true; zoneEl.hidden = true; finish(); };
-    const tick = () => { const c = walkEl.querySelector(".wk-c"); if(c){ c.textContent = hm(clock); c.classList.toggle("over", clock >= END); c.classList.toggle("late", clock >= 20 * 60); } };
+    const tick = () => { const c = walkEl.querySelector(".wk-c"); if(c){ c.textContent = hm(clock); c.classList.toggle("over", clock >= END); c.classList.toggle("late", clock >= 20 * 60); } W.setClock(clock, S.m); };
     const after = async () => {
       draw();
       if(clock >= END && !asked){ asked = true; await sixOClock(); }
@@ -915,7 +923,7 @@ export async function start(host, opts = {}){
     const atPlace = async (id, carLater) => {
       if(done) return; busy = true; W.walk.lock(true); clearCtl();
       const h = spots.find(x => x.id === id);
-      await inspect(h); left.delete(id); W.walk.done(id); clock += h.vaqt || 45; tick(); if(target === id) target = null;
+      await inspect(h); left.delete(id); W.walk.done(id); if(h.id === "yongin" || h.id === "gaz_portlash") W.fire(null); clock += h.vaqt || 45; tick(); if(target === id) target = null;
       if(carLater){ W.walk.clearJam(); W.walk.carTo(id); flash(T("Haydovchi Hamid aka mashinani shu yerga olib keldi")); }
       await W.walk.backToCar(); clock += 3; busy = false; W.walk.lock(false);
       const nx = spots.find(x => left.has(x.id) && x.must) || (opts.autodrive && spots.find(x => left.has(x.id)));
@@ -973,8 +981,9 @@ export async function start(host, opts = {}){
       else { clock += 35; tick(); W.walk.clearJam(); W.walk.target(target); }
       busy = false; W.walk.lock(false); await after();
     };
+    W.setClock(clock, S.m, true); // the evening falls while he works
     W.walk.start({ spec: meSpec(), follower: CHARS.nodira.spec, start: siteFor("start", "hokimiyat").park, auto: true,
-      sites: spots.map(h => ({ id: h.id, x: h.site.x, z: h.site.z, park: h.site.park, npc: h.site.npc, color: h.c, icon: h.ico })),
+      sites: spots.map(h => ({ id: h.id, x: h.site.x, z: h.site.z, park: h.site.park, npc: h.site.npc, color: h.c, icon: h.ico, self: h.who === "nodira" })),
       onTick: (dt) => {
         if(busy || done) return; clock += dt * (shof() ? 1.5 : .8); tick();
         if(clock >= END && !asked && !homeMode){ asked = true; sixOClock(); }
@@ -983,6 +992,8 @@ export async function start(host, opts = {}){
       onArrive: id => { if(id === "uy"){ W.walk.lock(true); atHome(); } else atPlace(id, false); }, onPick: id => pick(id), onRed: red, onJam: jam, onCrash: c => crash(c),
       onNear: () => { const hh = driveEl.querySelector(".dv-h"); hh.textContent = T("Manzil yaqin: to'xtang"); if(hh._t) hh._t(); hh._t = inTime(() => { hh.textContent = ""; }, 1500); },
       onZone: m => { if(!m) return; zoneEl.textContent = T("{0} mahallasi", T(m.n)); zoneEl.hidden = false; if(zoneEl._t) zoneEl._t(); zoneEl._t = inTime(() => { zoneEl.hidden = true; }, 3200); } });
+    for(const h of spots) if(h.who !== "nodira") waitAt(h);
+    const blaze = spots.find(h => h.id === "yongin" || h.id === "gaz_portlash"); W.fire(blaze ? blaze.id === "yongin" ? "bozor" : blaze.site : null); // smoke is seen from afar until he has decided there
     // controls: keyboard and on-screen pedals
     const ctl = { steer: 0, gas: 0, brake: 0 }, keys = new Set();
     const applyCtl = () => { ctl.steer = (keys.has("right") ? 1 : 0) - (keys.has("left") ? 1 : 0); ctl.gas = keys.has("gas") ? 1 : 0; ctl.brake = keys.has("brake") ? 1 : 0; W.walk.input(ctl); };
@@ -1342,7 +1353,7 @@ export async function start(host, opts = {}){
     if(opts.scene){
       try { await HKODAM.roomFile(); } catch(e){} // the single scenes of the tests show the realistic room too
       closeModal(); S = fresh(); S.ayol = !!opts.ayol; S.qi = opts.qi || 0; drawTop(false); applyWorld(); setupOfficeCast();
-      window.HK = { runKnot, O, W, story, TL, get S(){ return S; } };
+      window.HK = { runKnot, O, W, story, TL, spotSite, get S(){ return S; } };
       S.m = opts.m || 0; S.qi = Math.floor(S.m / 3); applyWorld(); drawTop(false);
       (async () => { try { for(const k of String(opts.scene).split(",")){
         if(k === "@late"){ S.lateNow = true; S.arrive = 21 * 60 + 10; S.lateStreak = 1; continue; }
@@ -1358,8 +1369,8 @@ export async function start(host, opts = {}){
     drawTop(false); ready = true;
     const pm = W.portrait({ seed: 8, female: false, age: "adult", skin: "#e0ac83", suit: true, tie: "#0d6b74", hair: "#2b211b", hat: "none", moustache: false, beard: false, eye: "#4a2c17" }, "happy");
     const pf = W.portrait({ seed: 7, female: true, age: "adult", skin: "#efc9a8", suit: true, tie: "#0d6b74", hair: "#3b2414", scarf: null, eye: "#4a2c17" }, "happy");
-    W.focus("tuman", 2.5);
-    prog(1); if(gone()) return exit(); const v = await start0.go([pm, pf]), g = start0.st.ayol ? "f" : "m"; closeModal(); if(v !== "exit") roomLater();
+    prog(1); if(gone()) return exit(); const go = start0.go([pm, pf]); setTimeout(() => { W.focus("tuman", 2.5); W.rest(false); }, 40); // the town appears behind the window when it can already be used
+    const v = await go, g = start0.st.ayol ? "f" : "m"; closeModal(); if(v !== "exit") roomLater();
     if(v === "exit") return exit();
     if(v === "cont"){
       S = Object.assign(fresh(), saved);
@@ -1396,7 +1407,7 @@ export async function start(host, opts = {}){
   drawVoice = () => { const m = voice.mode(); vb.setAttribute("aria-pressed", voice.on && m !== "none"); vb.title = T(m === "none" ? "Bu brauzerda o'zbekcha ovoz topilmadi. Microsoft Edge'da oching yoki ovoz fayllarini qo'shing." : voice.on ? "Ovoz yoqilgan" : "Ovoz o'chirilgan"); vb.classList.toggle("na", m === "none"); };
   voice.onChange(drawVoice); drawVoice();
   try { const vs = localStorage.getItem("kasb-hokim-voice"); if(vs === "0") voice.on = false; drawVoice(); } catch(e){}
-  function exit(){ if(dead) return; dead = true; if(pz) pz.stop(); off_.abort(); save(); voice.close(); O.dispose(); Hm.dispose(); W.dispose(); letGo(HKODAM.closePeople(), kitKept(), carsKept(), peopleKept(), malibuKept()); root.remove(); if(opts.onExit) opts.onExit(); }
+  function exit(){ if(dead) return; dead = true; if(pz) pz.stop(); off_.abort(); save(); voice.close(); O.dispose(); Hm.dispose(); W.dispose(); letGo(HKODAM.closePeople(), kitKept(), carsKept(), peopleKept(), malibuKept(), lampKept()); root.remove(); if(opts.onExit) opts.onExit(); }
 
   await setup();
   return { exit };

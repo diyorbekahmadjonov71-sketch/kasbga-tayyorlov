@@ -91,10 +91,10 @@ function roof(g, M, i, rings, top, rh, low, kind, seed, tint, far) {
   }
 }
 
-/** material for all buildings. far: the skyline version that hides where near tiles are loaded */
-export function wallMaterial(tex, env, hi, far = null) {
+/** material for all buildings. far: the skyline version that hides where near tiles are loaded. zona: { tZona: a small picture of the town (0 = no light there), uZona: its place } or null */
+export function wallMaterial(tex, env, hi, far = null, zona = null) {
   const m = hi ? new THREE.MeshStandardMaterial({ roughness: .9, metalness: 0, envMapIntensity: .45 }) : new THREE.MeshLambertMaterial();
-  const u = { tF: { value: tex.fasad }, tNz: { value: tex.nz }, tSky: { value: env.sky }, uNight: env.night, uSkyK: env.skyK, uSnow: WX.snow, ...(far || {}) };
+  const u = { tF: { value: tex.fasad }, tNz: { value: tex.nz }, tSky: { value: env.sky }, uNight: env.night, uSkyK: env.skyK, uSnow: WX.snow, ...(far || {}), ...(zona || {}) };
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 aB; attribute vec4 aC; flat varying vec4 vB; flat varying vec4 vC; varying vec2 vU; varying vec3 vW;" + (far ? "\nuniform sampler2D tOn; uniform vec4 uGrid; attribute vec2 aO;" : "")).replace("#include <begin_vertex>", "#include <begin_vertex>\n vB=aB; vC=aC/255.; vU=uv; vW=position;" + (far ? " if(texture2D(tOn,(aO-uGrid.xy)*uGrid.zw).r>.5) transformed=vec3(0.,-900.,0.);" : ""));
@@ -116,6 +116,7 @@ vec3 wallc(){ gGlass=0.; gLit=vec3(0.); float L=vB.x, sd=vB.y; vec2 dx=dFdx(vU),
 `).replace("#include <map_fragment>", "diffuseColor.rgb=wallc();").replace("#include <roughnessmap_fragment>", "float roughnessFactor=mix(.92,.25,gGlass);").replace("#include <opaque_fragment>", `
  { vec3 vv=normalize(vW-cameraPosition); vec3 nn=normalize((vec4(normal,0.)*viewMatrix).xyz); vec3 rr=reflect(vv,nn); float fr=.10+.75*pow(1.-max(0.,dot(-vv,nn)),3.); rr.xz+=(texture2D(tNz,vW.xz*.11+vW.y*.13).rg-.5)*.03; vec2 suv=vec2(atan(rr.x,rr.z)*.15915+.5,clamp(rr.y*.98,.02,.98)); vec3 sk=texture2D(tSky,suv).rgb*uSkyK; sk*=mix(.35,1.,smoothstep(-.10,.14,rr.y)); outgoingLight=mix(outgoingLight,outgoingLight*.55+sk*.85,gGlass*fr); outgoingLight+=gLit; }
 #include <opaque_fragment>`);
+    if (zona) s.fragmentShader = s.fragmentShader.replace(/uNight/g, "gTun").replace("uniform float gTun;", "uniform float uNight; uniform sampler2D tZona; uniform vec4 uZona; float gTun;").replace("vec3 wallc(){", "vec3 wallc(){ gTun=uNight*texture2D(tZona,(vW.xz-uZona.xy)*uZona.zw).r;").replace("c*=vC.rgb;", "c*=vC.rgb; if(L>21.5&&uSnow>.01){ vec3 gn=normalize(cross(dFdx(vW),dFdy(vW))); c=mix(c,vec3(.86,.89,.93)*(.9+n1.r*.14),uSnow*smoothstep(.45,.8,abs(gn.y))*smoothstep(.12,.42,n1.g+.22)*.96); }");
   };
-  m.customProgramCacheKey = () => "bino" + hi + !!far; m.userData.u = u; return m;
+  m.customProgramCacheKey = () => "bino" + hi + !!far + (zona ? "z" : ""); m.userData.u = u; return m;
 }
