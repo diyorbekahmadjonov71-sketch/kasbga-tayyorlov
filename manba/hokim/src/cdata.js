@@ -371,7 +371,8 @@ const SPECS = {
   JP: (r, f, age) => ({ female: f, age, dress: f ? "modern" : "shirt", hat: "none", scarf: null, hair: "#141210" }),
   def: (r, f, age) => ({ female: f, age, dress: f ? "modern" : "shirt", hat: "none", scarf: null })
 };
-// one traveller with documents, the database record and the hidden truth
+// one traveller with documents, the database record and the hidden truth. The words are in Uzbek, the game translates them when it shows them
+// (ctil.js); an answer is a list of parts, a part with a value in it is ["…{0}…", value]
 export function makeTraveler(site, lane, date, r, opts = {}){
   const mix = MIX[site] || MIX.termiz;
   const cit = opts.cit || wpick(r, mix[lane]);
@@ -400,7 +401,7 @@ export function makeTraveler(site, lane, date, r, opts = {}){
   const t = { cit, sur, giv, female, birth, ageY, spec, issue, lane, site, doc: { no: docNo, issued, exp, photo: seed }, visa: null, minor: null, db: { wanted: false, mib: null, ban: null, overstay: 0, today: 0, reg: null }, talk: {} };
   // visa for those who need it
   const vneed = lane === "kirish" && COUNTRIES[cit].visa;
-  if(vneed){ const ok = issue !== "novisa"; const from = addDays(date, -Math.floor(5 + r() * 40)); t.visa = ok ? { type: COUNTRIES[cit].visa === "e-viza" ? "E-viza" : "Ishbilarmonlik vizasi", no: "V" + Math.floor(100000 + r() * 899999), from, to: addDays(from, 30 + Math.floor(r() * 60)), entries: "1 marta" } : (r() < .5 ? null : { type: "Ishbilarmonlik vizasi", no: "V" + Math.floor(100000 + r() * 899999), from: addDays(date, -120), to: addDays(date, -Math.floor(4 + r() * 40)), entries: "1 marta" }); }
+  if(vneed){ const ok = issue !== "novisa"; const from = addDays(date, -Math.floor(5 + r() * 40)); t.visa = ok ? { type: [COUNTRIES[cit].visa === "e-viza" ? "E-viza" : "Ishbilarmonlik vizasi"], no: "V" + Math.floor(100000 + r() * 899999), from, to: addDays(from, 30 + Math.floor(r() * 60)), entries: "1 marta" } : (r() < .5 ? null : { type: ["Ishbilarmonlik vizasi"], no: "V" + Math.floor(100000 + r() * 899999), from: addDays(date, -120), to: addDays(date, -Math.floor(4 + r() * 40)), entries: "1 marta" }); }
   // the forged passport: another face in the photo, or a different birth date in the MRZ
   if(issue === "forged"){ if(r() < .55) t.doc.photo = seed + 31337; else t.mrzBirth = addDays(birth, (r() < .5 ? -1 : 1) * (365 * (2 + Math.floor(r() * 9)))); }
   if(issue === "wanted") t.db.wanted = { by: pick(r, ["Ichki ishlar vazirligi", "Bosh prokuratura", "Interpol"]), what: pick(r, ["firibgarlik", "o'g'irlik", "soliq to'lashdan bo'yin tovlash", "tan jarohati yetkazish"]) };
@@ -412,13 +413,13 @@ export function makeTraveler(site, lane, date, r, opts = {}){
   if(issue === "minor"){ t.minor = { with: ageY >= 15 && r() < .5 ? "yolg'iz" : pick(r, ["buvisi", "amakisi", "qo'shnisi"]), consent: false, commit: r() < .5 }; }
   else if(uz && lane === "chiqish" && ageY < 18){ t.minor = { with: "onasi", consent: true, commit: true }; }
   // what the traveller says when asked: a reason that fits their citizenship, the post, the lane and their age
-  const kidMap = { buvisi: "Buvim bilan", amakisi: "Amakim bilan", "qo'shnisi": "Qo'shnimiz bilan", onasi: "Onam bilan", "yolg'iz": "Yolg'izman" };
-  if(t.minor){ const k = pick(r, KID_REASONS); t.talk.maqsad = `${kidMap[t.minor.with] || "Oilam bilan"}. ${k[0]}`; t.talk.qayerda = k[1]; t.talk.qachon = k[2]; }
-  else { const R = pickReason(r, cit, lane, site, ageY) || ["", "", "", "Ish bilan.", "Mehmonxonada.", "Bir haftadan keyin.", {}]; t.reason = R; t.talk.maqsad = R[3]; t.talk.qayerda = R[4]; t.talk.qachon = R[5]; if(t.visa && R[6].v) t.visa.type = COUNTRIES[cit].visa === "e-viza" ? "E-viza · " + R[6].v.replace(/ vizasi$| viza$/, "") : R[6].v; }
-  if(issue === "traffick"){ t.talk.maqsad = pick(r, ["Dubayda ish bor ekan, ofitsiantlik. Tanish opa topib berdi, oyiga ming dollar.", "Turkiyada mehmonxonada ish, tanishim topib berdi. Hujjatlarni o'zi qildi.", "Moskvada kafeda ishlayman, opa topib berdi, yo'l pulini ham u to'ladi."]); t.talk.qayerda = "Bilmayman, aeroportda kutib olishadi. Pasportimni ham o'sha opa olib qo'ygan edi, hozir qaytarib berdi."; t.talk.qachon = "Chiptam bir tomonga. Qaytish keyin bo'ladi, dedi."; }
-  if(issue === "cash"){ const sum = pick(r, ["30 ming", "45 ming", "60 ming"]); t.talk.maqsad = pick(r, ["Bozorga, mol olishga. Pulim yonimda, naqd.", "Mashina sotib olgani, pulini naqd olib ketyapman.", "Uy oldi-sotdisi, pulni qarindoshimga olib ketyapman."]); t.talk.qachon = `Ertaga qaytaman. Yonimda ${sum} dollar bor.`; }
-  if(issue === "wanted") t.talk.qayerda = pick(r, ["Mehmonxonada... aniq bilmayman hali.", "Tanishimnikida... manzilini keyin aytishadi.", "Hali hal qilmadim."]);
-  if(issue === "forged") t.talk.maqsad += " Tezroq bo'lsangiz, iltimos.";
+  const kidMap = { buvisi: "Buvim bilan.", amakisi: "Amakim bilan.", "qo'shnisi": "Qo'shnimiz bilan.", onasi: "Onam bilan.", "yolg'iz": "Yolg'izman." };
+  if(t.minor){ const k = pick(r, KID_REASONS); t.talk.maqsad = [kidMap[t.minor.with] || "Oilam bilan.", k[0]]; t.talk.qayerda = [k[1]]; t.talk.qachon = [k[2]]; }
+  else { const R = pickReason(r, cit, lane, site, ageY) || ["", "", "", "Ish bilan.", "Mehmonxonada.", "Bir haftadan keyin.", {}]; t.reason = R; t.talk.maqsad = [R[3]]; t.talk.qayerda = [R[4]]; t.talk.qachon = [R[5]]; if(t.visa && R[6].v) t.visa.type = COUNTRIES[cit].visa === "e-viza" ? ["E-viza", R[6].v.replace(/ vizasi$| viza$/, "")] : [R[6].v]; }
+  if(issue === "traffick"){ t.talk.maqsad = [pick(r, ["Dubayda ish bor ekan, ofitsiantlik. Tanish opa topib berdi, oyiga ming dollar.", "Turkiyada mehmonxonada ish, tanishim topib berdi. Hujjatlarni o'zi qildi.", "Moskvada kafeda ishlayman, opa topib berdi, yo'l pulini ham u to'ladi."])]; t.talk.qayerda = ["Bilmayman, aeroportda kutib olishadi. Pasportimni ham o'sha opa olib qo'ygan edi, hozir qaytarib berdi."]; t.talk.qachon = ["Chiptam bir tomonga. Qaytish keyin bo'ladi, dedi."]; }
+  if(issue === "cash"){ const sum = pick(r, [30, 45, 60]); t.talk.maqsad = [pick(r, ["Bozorga, mol olishga. Pulim yonimda, naqd.", "Mashina sotib olgani, pulini naqd olib ketyapman.", "Uy oldi-sotdisi, pulni qarindoshimga olib ketyapman."])]; t.talk.qachon = ["Ertaga qaytaman.", ["Yonimda {0} ming dollar bor.", sum]]; }
+  if(issue === "wanted") t.talk.qayerda = [pick(r, ["Mehmonxonada... aniq bilmayman hali.", "Tanishimnikida... manzilini keyin aytishadi.", "Hali hal qilmadim."])];
+  if(issue === "forged") t.talk.maqsad.push("Tezroq bo'lsangiz, iltimos.");
   // the correct decision(s)
   const C = { null: ["pass"], expired: ["refuse"], forged: ["detain"], wanted: ["detain"], novisa: ["refuse"], ban: ["refuse"], mib: ["refuse"], mib_ok: ["pass"], minor: ["refuse"], overstay: ["check"], traffick: ["check"], cash: ["check"] };
   t.correct = C[String(issue)] || ["pass"];

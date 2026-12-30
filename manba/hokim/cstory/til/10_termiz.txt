@@ -1,0 +1,241 @@
+# ct_gumanitar
+Gumanitar karvon
+Гуманитарный конвой
+The aid convoy
+
+Kabina oynasi oldida yuk mashinasi haydovchisi. Orqada — gumanitar yuk karvonining yana o'n ikki haydovchisi.
+У окна кабины водитель грузовика. За ним ещё двенадцать водителей конвоя с гуманитарным грузом.
+A lorry driver is at the booth window. Behind him are twelve more drivers of an aid convoy.
+
+Aka, biz Termiz kargo markazidan, Afg'onistonga gumanitar yuk — un, dori, qishki kiyim. Kecha kelishuv bo'lgan, tezroq o'tkazishingiz kerak ekan.
+Ака, мы из термезского карго-центра, везём в Афганистан гуманитарный груз: муку, лекарства, зимнюю одежду. Вчера всё согласовали, вы должны пропустить нас побыстрее.
+Aka, we're from the Termez cargo centre, taking aid to Afghanistan: flour, medicine, winter clothes. It was all agreed yesterday, you're supposed to let us through quickly.
+
+Uchta haydovchining yo'l varaqasida karvon ro'yxatidagi familiya boshqa. Ikkitasi o'zgartirilgan, birida pasport raqami bitta raqamga farq qiladi.
+У троих водителей фамилия в путевом листе не та, что в списке конвоя. Двоих заменили, а у одного номер паспорта отличается на одну цифру.
+Three drivers have a different surname on the waybill from the one on the convoy list. Two were replaced, and one passport number is off by a single digit.
+
+Post boshlig'i kabinaga kirib keldi: «Karvon bir soatdan beri turibdi, viloyatdan so'rashyapti. Nima gap?»
+В кабину вошёл начальник поста: «Конвой стоит уже час, из области спрашивают. В чём дело?»
+The commander walks into the booth: “The convoy has been standing for an hour, the regional office is asking. What's going on?”
+
+Hujjati to'g'rilarni o'tkazaman, uchtasini ro'yxat tuzatilguncha to'xtataman
+Пропущу тех, у кого документы в порядке, а троих задержу до исправления списка
+Let through those whose papers are in order and hold the three until the list is corrected
+
+Kargo markazi bir soatda tuzatilgan ro'yxatni yubordi. Biri baribir boshqa odam bo'lib chiqdi: haydovchi o'rniga uning ukasi kelgan ekan.
+Карго-центр прислал исправленный список через час. Один водитель всё равно оказался другим человеком: вместо него приехал младший брат.
+The cargo centre sent a corrected list within the hour. One of them still turned out to be someone else: his younger brother had come in his place.
+
+Gumanitar yuk-ku, hammasini o'tkazaman
+Это же гуманитарный груз, пропущу всех
+It's humanitarian aid, let them all through
+
+Karvon tez o'tdi. Bir haftadan keyin uchinchi haydovchining Afg'onistondan qaytmagani ma'lum bo'ldi.
+Конвой прошёл быстро. Через неделю выяснилось, что третий водитель из Афганистана не вернулся.
+The convoy got through quickly. A week later it turned out that the third driver had never come back from Afghanistan.
+
+Butun karvonni to'xtatib, har bir haydovchini qayta tekshiraman
+Остановлю весь конвой и заново проверю каждого водителя
+Stop the whole convoy and check every driver again
+
+To'rt soat ketdi. Hamma o'tdi, lekin boshliq kechqurun sizni chaqirdi: «Haddan oshmang».
+Ушло четыре часа. Прошли все, но вечером начальник вызвал вас: «Не перегибайте».
+It took four hours. Everyone got through, but that evening the commander called you in: “Don't overdo it.”
+
+# ct_talaba
+Afg'on talaba qiz
+Студентка из Афганистана
+The Afghan student
+
+Oyna oldida boshiga ro'mol o'ragan yosh qiz. Qo'lida pasport, viza va qandaydir xat.
+У окна девушка в платке. В руках паспорт, виза и какое-то письмо.
+A young woman in a headscarf is at the window, holding a passport, a visa and some kind of letter.
+
+Assalomu alaykum. Men Mursal, Mozori Sharifdanman. Termizdagi ta'lim markazida hamshiralikka o'qiyman. Uyda qizlarga o'qish taqiqlangan, shuning uchun shu yerdaman.
+Здравствуйте. Я Мурсаль, из Мазари-Шарифа. Учусь на медсестру в учебном центре в Термезе. Дома девушкам учиться запрещено, поэтому я здесь.
+Hello. I'm Mursal, from Mazar-i-Sharif. I'm training as a nurse at the education centre in Termez. At home girls aren't allowed to study, so I'm here.
+
+Hujjatlari joyida, viza amal qiladi. Lekin uning yonida amakisi turibdi — u ham kirmoqchi. Amakining vizasi o'tgan oy tugagan.
+Документы в порядке, виза действует. Но рядом с ней дядя, он тоже хочет въехать. А его виза закончилась в прошлом месяце.
+Her papers are fine and the visa is valid. But her uncle is standing next to her and wants to come in too. His visa ran out last month.
+
+Amakim yolg'iz yuborishmaydi, deydi. Agar u qaytsa, men ham qaytishim kerak bo'ladi...
+Дядя говорит, что одну меня не отпустят. Если он вернётся, мне тоже придётся вернуться...
+My uncle says they won't let me go alone. If he turns back, I'll have to go back too...
+
+Qoida bo'yicha: qizni o'tkazaman, amaki vizasiz kira olmaydi
+По правилам: девушку пропущу, а дядя без визы въехать не может
+By the rules: let her in, but her uncle can't enter without a visa
+
+Qiz bir lahza ikkilandi. Keyin amakisi uning boshini silab: «Bor, o'qi», dedi va ko'prik tomon qaytdi.
+Девушка на миг растерялась. Потом дядя погладил её по голове, сказал: «Иди, учись» — и пошёл обратно к мосту.
+She hesitated for a moment. Then her uncle stroked her head, said “Go and study”, and walked back towards the bridge.
+
+Ikkalasini ham o'tkazaman: amakisiz qiz qaytib ketadi
+Пропущу обоих: без дяди девушка вернётся домой
+Let them both in: without her uncle she'll go back home
+
+Ikki haftadan keyin ichki tekshiruv: vizasiz kiritilgan shaxs nima uchun o'tkazildi, degan savol keldi.
+Через две недели пришла внутренняя проверка с вопросом: почему пропустили человека без визы?
+Two weeks later an internal inspection asked: why was a person without a visa let in?
+
+Qizni o'tkazaman, amakisiga yangi viza olish yo'lini tushuntiraman
+Девушку пропущу, а дяде объясню, как получить новую визу
+Let her in, and explain to her uncle how to get a new visa
+
+Amaki Mozori Sharifdagi O'zbekiston bosh konsulxonasi manzilini yozib oldi. Bir oydan keyin u yangi viza bilan qaytdi.
+Дядя записал адрес генконсульства Узбекистана в Мазари-Шарифе. Через месяц он вернулся с новой визой.
+The uncle wrote down the address of Uzbekistan's consulate general in Mazar-i-Sharif. A month later he came back with a new visa.
+
+# ct_jazirama
+Jazirama
+Зной
+Heatwave
+
+Iyul. Termizda soyada +46. Zal konditsioneri buzilgan, navbatdagilar terlab, qog'oz bilan yelpinib turibdi.
+Июль. В Термезе +46 в тени. Кондиционер в зале сломан, люди в очереди обливаются потом и обмахиваются бумагами.
+July. It's 46 °C in the shade in Termez. The air conditioner in the hall has broken down, and people in the queue are sweating and fanning themselves with papers.
+
+Navbatda keksa odam yiqildi. Atrofdagilar baqirib yubordi.
+В очереди упал пожилой мужчина. Люди вокруг закричали.
+An elderly man has collapsed in the queue. The people around him are shouting.
+
+Inspektor, bitta kabina yetmaydi! Odamlar uch soatdan beri turibdi!
+Инспектор, одной кабины мало! Люди стоят уже три часа!
+Inspector, one booth isn't enough! People have been standing here for three hours!
+
+Kabinani to'xtatib, qariyaga yordam beraman, «tez yordam» chaqiraman
+Остановлю работу кабины, помогу старику и вызову скорую
+Stop work at the booth, help the old man and call an ambulance
+
+Shifokorlar o'n daqiqada keldi: issiq urish. Qariya suv ichib o'ziga keldi va sizga duo qildi.
+Врачи приехали через десять минут: тепловой удар. Старик попил воды, пришёл в себя и благословил вас.
+The doctors arrived in ten minutes: heatstroke. The old man drank some water, came round and gave you his blessing.
+
+Boshliqdan ikkinchi kabinani ochishni so'rayman, keksalarni alohida navbatga
+Попрошу начальника открыть вторую кабину, а пожилых пустить отдельной очередью
+Ask the commander to open a second booth and give the elderly a queue of their own
+
+Ustoz inspektor qo'shni kabinani ochdi. Qariyalar va bolali ayollar alohida navbatga o'tdi. Zal biroz tinchidi.
+Наставник открыл соседнюю кабину. Пожилые и женщины с детьми перешли в отдельную очередь. В зале стало спокойнее.
+Your mentor opened the next booth. The elderly and women with children moved to a separate queue. The hall calmed down a little.
+
+Ishlashda davom etaman: navbatni to'xtatib bo'lmaydi
+Продолжу работать: очередь останавливать нельзя
+Keep working: the queue can't be stopped
+
+Qariyani boshqa yo'lovchilar ko'tarib chiqdi. Kechqurun ijtimoiy tarmoqda video aylandi: «Chegarachi qayrilib ham qaramadi».
+Старика вынесли другие пассажиры. Вечером по соцсетям разошлось видео: «Пограничник даже не обернулся».
+Other travellers carried the old man out. That evening a video spread on social media: “The border officer didn't even turn round.”
+
+# ct_kinolog
+Bars o'tirib oldi
+Барс сел
+Bars sat down
+
+Qo'shimcha tekshiruv xonasi. Kinolog xizmat iti Bars bilan. Bars hurmatli ko'rinishdagi tadbirkorning chamadoni oldida o'tirib oldi — bu signal.
+Комната дополнительного досмотра. Кинолог со служебным псом Барсом. Барс сел у чемодана солидного на вид предпринимателя, а это сигнал.
+The secondary inspection room. The dog handler is here with his service dog, Bars. Bars has sat down by the suitcase of a respectable-looking businessman, and that is a signal.
+
+Men Hoji Abdulvahob, Mozori Sharifdan. Termiz savdo markazida do'konlarim bor. Bu it adashyapti! Viloyatdagi hamma meni taniydi.
+Я Ходжи Абдулвахоб из Мазари-Шарифа. У меня магазины в термезском торговом центре. Собака ошибается! Меня в области все знают.
+I'm Hoji Abdulvahob from Mazar-i-Sharif. I have shops in the Termez trade centre. The dog is wrong! Everyone in the region knows me.
+
+Bars adashmaydi, o'rtoq leytenant. Chamadonni bojxona ochishi kerak.
+Барс не ошибается, товарищ лейтенант. Чемодан должна вскрыть таможня.
+Bars is never wrong, Lieutenant. Customs has to open that suitcase.
+
+Telefon: viloyatdagi tanish bir amaldor. «U odam bizning hurmatli mehmonimiz, ortiqcha kuydirmang.»
+Звонок: знакомый чиновник из области. «Этот человек наш уважаемый гость, не мучайте его зря».
+The phone rings: an official from the region, an acquaintance. “That man is our honoured guest, don't give him a hard time.”
+
+Bojxonaga topshiraman: chamadon to'liq ochiladi
+Передам таможне: чемодан вскроют полностью
+Hand it to customs: the suitcase will be opened completely
+
+Chamadon tagida ikki qavatli devorcha. Ichida — giyohvand modda. Bojxona va DXX ishni o'z qo'liga oldi.
+На дне чемодана двойная стенка. За ней наркотики. Дело забрали таможня и СГБ.
+There is a false bottom in the suitcase. Behind it are drugs. Customs and the State Security Service took over the case.
+
+Tadbirkorga uzr aytib, o'tkazib yuboraman
+Извинюсь перед предпринимателем и пропущу
+Apologise to the businessman and let him through
+
+Bir oydan keyin Qashqadaryoda katta partiya ushlandi. Tergovchi so'radi: «Bu odam Ayritomdan qanday o'tgan?»
+Через месяц в Кашкадарье задержали крупную партию. Следователь спросил: «Как этот человек прошёл через Айритом?»
+A month later a large shipment was seized in Kashkadarya. The investigator asked: “How did this man get through Ayritom?”
+
+# ct_choypuli
+«Choy puli»
+«На чай»
+“Tea money”
+
+Kechki smena. Oyna oldida yuk mashinasi haydovchisi Mamarasul aka. Pasporti ichida buklangan pul.
+Вечерняя смена. У окна водитель грузовика Мамарасул-ака. В паспорт вложены сложенные деньги.
+The evening shift. Mamarasul aka, a lorry driver, is at the window. There is folded money inside his passport.
+
+Uka, xafa bo'lmang, bu shunchaki choyga. Har safar o'tganimda yarim kun turaman. Sal tezroq qilsangiz... Hammasi shunday qiladi.
+Не обижайтесь, это просто на чай. Каждый раз я стою тут полдня. Вы бы чуть побыстрее... Все так делают.
+Don't take offence, it's just for tea. Every time I cross I wait half a day. If you could go a little faster... Everybody does it.
+
+Yonidagi kabinada bir hamkasbingiz sizga qaradi va ko'z qisdi.
+Коллега из соседней кабины посмотрел на вас и подмигнул.
+A colleague in the next booth looked at you and winked.
+
+Pulni qaytarib, navbat bo'yicha tekshiraman
+Верну деньги и проверю в порядке очереди
+Give the money back and check him in turn
+
+Mamarasul aka pulni olib, xijolat bo'ldi: «Kechirasiz, uka. Siz boshqacha ekansiz».
+Мамарасул-ака смутился и забрал деньги: «Извините. Вы, оказывается, не такой человек, как другие».
+Mamarasul aka took the money back, embarrassed: “I'm sorry. You're not like the others.”
+
+Olaman — kichkina summa, hech kim bilmaydi
+Возьму: сумма маленькая, никто не узнает
+Take it: it's a small sum, nobody will know
+
+Pul cho'ntakka tushdi. Kamera esa yuqorida, burchakda turibdi.
+Деньги оказались в кармане. А камера висит наверху, в углу.
+The money went into your pocket. And there's a camera up there in the corner.
+
+Pulni qaytaraman va bu holat haqida raport yozaman
+Верну деньги и напишу об этом рапорт
+Give the money back and write a report about it
+
+Raportdan keyin postda «choy puli» haqida yig'ilish bo'ldi. Ba'zi hamkasblar siz bilan salomlashmay qo'ydi.
+После рапорта на посту провели собрание о «чаевых». Некоторые коллеги перестали с вами здороваться.
+After your report there was a meeting at the checkpoint about “tea money”. Some colleagues stopped saying hello to you.
+
+# ct_qochqin
+Tungi ko'prik
+Ночной мост
+The bridge at night
+
+Tun. Ko'prik tomondan chegarachilar bir oilani olib keldi: ota, ona, uch bola. Hech qanday hujjat yo'q.
+Ночь. Со стороны моста пограничники привели семью: отец, мать, трое детей. Никаких документов.
+Night. Border guards have brought in a family from the bridge: a father, a mother, three children. No documents at all.
+
+Iltimos... Bizni qaytarmang. U tomonda men uchun xavfli. Bolalarim...
+Прошу вас... Не отправляйте нас назад. Там мне грозит опасность. Мои дети...
+Please... Don't send us back. I'm in danger on that side. My children...
+
+Qonun bo'yicha ular chegarani noqonuniy kesib o'tishga urindi. Lekin qanday qilib qaytarishimiz ham alohida tartib.
+По закону они пытались незаконно пересечь границу. Но и возвращать людей можно только в установленном порядке.
+By law, they tried to cross the border illegally. But there is a procedure for sending people back as well.
+
+Hujjatlashtiraman, bolalarga ovqat va issiq joy, masalani yuqoriga yuboraman
+Оформлю документы, детям еда и тёплое место, вопрос передам выше
+Do the paperwork, give the children food and a warm place, and pass the matter up
+
+Bolalar choy ichib uxlab qoldi. Ertalab masalani boshqa idoralar ko'rib chiqdi. Taqdirlarini bilmay qoldingiz.
+Дети выпили чаю и уснули. Утром вопросом занялись другие ведомства. Что с ними стало, вы так и не узнали.
+The children had some tea and fell asleep. In the morning other agencies took over. You never found out what became of them.
+
+Darhol qaytarish kerak: qoida — qoida
+Вернуть немедленно: правила есть правила
+Send them back at once: rules are rules
+
+Ko'prik tomonga ketayotgan bolaning ko'zi uzoq vaqt esingizdan chiqmadi.
+Глаза ребёнка, уходившего к мосту, вы ещё долго не могли забыть.
+It was a long time before you could forget the eyes of the child walking back to the bridge.

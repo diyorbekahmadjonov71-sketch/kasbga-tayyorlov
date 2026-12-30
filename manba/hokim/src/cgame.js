@@ -17,19 +17,26 @@ import { openPeople, openCars } from "./shmodel.js";
 import { loadImage } from "./shtex.js";
 import { addUniforms } from "./chodam.js";
 import CAST0 from "../build/ccast.json";
+import { createTil } from "./til.js";
+import TEXTS from "../build/cstorytil.json";
+import WORDS from "./ctil.js";
 const CAST = typeof CAST0 === "string" ? JSON.parse(CAST0) : CAST0;
 import { Y0, OY, POSTS, RANKS, LIVING, CHARS, STAFF, BOSS, KIND, STAGE, PLAN, FAMILY, CARDS, ENDINGS, COUNTRIES, rulesText, makeTraveler, mrzLines, dstr, fullName } from "./cdata.js";
 
 const KEY = "kasb-chegarachi-v1";
 const BASE = (() => { try { return document.currentScript.src.replace(/[^/]*$/, ""); } catch(e){ return ""; } })();
 const clamp = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
-const f1 = n => (Math.round(n * 10) / 10).toLocaleString("ru-RU");
+let TL = null; // the language of the game (til.js): set when it starts, changed in the start window
+const T = (...a) => TL.T(...a), tx = s => TL.tx(s), f1 = n => TL.f1(n);
+const oyn = m => T(OY[m % 12]), sana = m => T("{0}, {1}", oyn(m), Y0 + Math.floor(m / 12));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const sleep = ms => pwait(ms / 1000); // the pause (pauza.js) does not count
 const sgn = v => (v > 0 ? "+" : "−") + f1(Math.abs(v));
 const MET = [["rahbar", "Rahbariyat bahosi", "Rahbar."], ["xavf", "Xavfsizlik", "Xavfsiz."], ["oqim", "Navbat oqimi", "Navbat"], ["halol", "Halollik", "Halol"], ["charchoq", "Charchoq", "Charchoq"]];
 const MNAME = { rahbar: "Rahbariyat bahosi", xavf: "Xavfsizlik", oqim: "Navbat oqimi", halol: "Halollik", charchoq: "Charchoq" };
 const DEC = { pass: "O'tkazish", check: "Qo'shimcha tekshiruv", refuse: "Rad etish", detain: "Navbatchini chaqirish" };
+const FEAT = [["Kabinada", "Pasport, viza, bola hujjatlari, MRZ qatori, baza va savollar"], ["Real voqealar", "Hayraton ko'prigi, «Do'stlik» navbatlari, soxta pasportlar, odam savdosi"], ["Qoidalar", "MIB cheklovi, aliment polisi, E-notarius roziligi, kirish taqiqi"], ["Navbat", "Har bir savol vaqt: navbat uzaysa, boshliq ham, yo'lovchi ham norozi"], ["Vijdon", "«Choy puli», qarindoshning iltimosi, qo'shni postdagi korrupsiya"], ["Oila", "Har yili yangi shahar, yangi maktab, turmush o'rtog'ingiz ishsiz qolishi"]];
+const UI0 = { sub: "KARYERA REJIMI · 5 YIL · 5 XIL CHEGARA", title: "Chegarachi: 5 yil", lead: "Siz DXX Chegara qo'shinlarining yosh ofitserisiz: o'tkazish punktida pasport nazorati inspektori. Har yili yangi postga: Termiz (Afg'oniston), Andijon (Qirg'iziston), Qoraqalpog'iston (Qozog'iston), G'ishtko'prik va Toshkent aeroporti. Oila ham siz bilan ko'chadi.", choose: "Inspektorni tanlang:", male: "Erkak", female: "Ayol", fresh: "Yangi o'yin", exit: "Chiqish" };
 
 function fresh(){
   return { v: 1, m: 0, step: "start", ayol: false, meters: { rahbar: 60, xavf: 60, oqim: 60, halol: 75, charchoq: 15 }, life: { cash: 14, happy: 66, health: 85, spouseJob: true }, rank: 0,
@@ -39,21 +46,22 @@ export async function start(host, opts = {}){
   if(!document.getElementById("hk-css")){ const st = document.createElement("style"); st.id = "hk-css"; st.textContent = CSS; document.head.appendChild(st); }
   const off_ = new AbortController(), every = (f, ms) => { const id = setInterval(f, ms); off_.signal.addEventListener("abort", () => clearInterval(id)); return id; }; /* the page's listeners and the timers end with the game */
   let pz = null; // the pause (pauza.js), made when the game starts
-  const root = document.createElement("div"); root.className = "hk cg"; root.setAttribute("role", "application"); root.setAttribute("aria-label", "Chegarachi: 5 yil");
+  const root = document.createElement("div"); root.className = "hk cg"; root.setAttribute("role", "application");
+  TL = createTil({ texts: typeof TEXTS === "string" ? JSON.parse(TEXTS) : TEXTS, words: WORDS, lang: opts.lang });
   root.innerHTML = `
-  <canvas class="hk-cv" tabindex="0" aria-label="Chegara o'tkazish punktining 3D ko'rinishi"></canvas>
+  <canvas class="hk-cv" tabindex="0"></canvas>
   <header class="hk-top">
-    <div class="hk-me"><img alt=""><div><b>Chegara nazorati inspektori</b><span class="hk-date">Yuklanmoqda…</span></div></div>
+    <div class="hk-me"><img alt=""><div><b></b><span class="hk-date"></span></div></div>
     <div class="hk-ms"></div>
-    <div class="hk-btns"><button class="hk-b" data-a="rules">Qoidalar</button><button class="hk-b" data-a="notes">Daftar</button><button class="hk-b pz" data-a="pause" title="O'yinni to'xtatib turish (P)" aria-label="Pauza">Pauza</button><button class="hk-b" data-a="exit">Chiqish</button></div>
+    <div class="hk-btns"><button class="hk-b" data-a="rules"></button><button class="hk-b" data-a="notes"></button><button class="hk-b pz" data-a="pause"></button><button class="hk-b" data-a="exit"></button></div>
   </header>
-  <div class="hk-case" hidden><span class="chip"></span><div class="ct"><b></b><small></small></div><button class="hk-b2" data-a="hist">Tarix</button></div>
+  <div class="hk-case" hidden><span class="chip"></span><div class="ct"><b></b><small></small></div><button class="hk-b2" data-a="hist"></button></div>
   <div class="hk-fxs" aria-live="polite"></div>
   <div class="hk-cards"></div>
   <div class="cg-desk" hidden></div>
   <div class="hk-bub" hidden aria-live="polite"><div class="nm"><b></b><span></span></div><div class="tx"></div><i class="tl"></i></div>
   <div class="hk-bot"><div class="hk-cap" hidden aria-live="polite"><p></p></div><div class="hk-ch" hidden></div></div>
-  <button class="hk-next" hidden>Davom etish</button>
+  <button class="hk-next" hidden></button>
   <div class="hk-fade"></div>
   <div class="hk-ov" hidden></div>`;
   host.appendChild(root);
@@ -82,19 +90,28 @@ export async function start(host, opts = {}){
   root.appendChild(extra);
   const $ = s => root.querySelector(s);
   const cv = $(".hk-cv"), ov = $(".hk-ov"), bub = $(".hk-bub"), bubTx = $(".hk-bub .tx"), tailEl = $(".hk-bub .tl"), cap = $(".hk-cap"), capP = $(".hk-cap p"), chEl = $(".hk-ch"), bot = $(".hk-bot"), nextBtn = $(".hk-next"), fadeEl = $(".hk-fade"), caseEl = $(".hk-case"), fxs = $(".hk-fxs"), cardsEl = $(".hk-cards"), topEl = $(".hk-top"), desk = $(".cg-desk");
+  let C = null, ready = false; // the post, made when the files are here; ready: everything is made, only the start window is open
+  /** the words that stay on the screen, in the chosen language: at the start and when the language is changed in the start window */
+  function drawStatic(){
+    document.documentElement.lang = TL.lang; root.style.setProperty("--bilasiz", JSON.stringify(T("Bilasizmi?") + " ")); root.setAttribute("aria-label", T("Chegarachi: 5 yil")); cv.setAttribute("aria-label", T("Chegara o'tkazish punktining 3D ko'rinishi"));
+    $(".hk-me b").textContent = T("Chegara nazorati inspektori"); $(".hk-date").textContent = T("Yuklanmoqda…"); nextBtn.textContent = T("Davom etish"); $('.hk-case [data-a="hist"]').textContent = T("Tarix");
+    for(const [a, n] of [["rules", "Qoidalar"], ["notes", "Daftar"], ["pause", "Pauza"], ["exit", "Chiqish"]]) $(`.hk-btns [data-a="${a}"]`).textContent = T(n);
+    { const b = $('.hk-btns [data-a="pause"]'); b.title = T("O'yinni to'xtatib turish (P)"); b.setAttribute("aria-label", T("Pauza")); }
+    $(".hk-ms").innerHTML = MET.map(([k, n, sh]) => `<div class="hk-m" data-m="${k}" title="${T(n)}"><small><span class="lg">${T(n)}</span><span class="sh">${T(sh)}</span><b></b></small><i><u></u></i></div>`).join("");
+  }
+  drawStatic();
   let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
   const can = saved && saved.v === 1 && !saved.ended && saved.ink;
   // the start window is open while the files are on their way and the post is being built (a test scene has none)
-  if(opts.scene){ ov.hidden = false; ov.innerHTML = `<div class="md"><h2>Chegara posti yuklanmoqda…</h2></div>`; }
-  const start0 = opts.scene ? null : createStart({ ov, t_: x => x, skin: "hk", load: "Yuklanmoqda…", can: can ? 1 : 0, cont: can ? `Davom ettirish (${OY[saved.m % 12]} ${Y0 + Math.floor(saved.m / 12)})` : "", leave: () => { root.remove(); if(opts.onExit) opts.onExit(); },
-    UI: { sub: "KARYERA REJIMI · 5 YIL · 5 XIL CHEGARA", title: "Chegarachi: 5 yil", lead: "Siz DXX Chegara qo'shinlarining yosh ofitserisiz: o'tkazish punktida pasport nazorati inspektori. Har yili yangi postga: Termiz (Afg'oniston), Andijon (Qirg'iziston), Qoraqalpog'iston (Qozog'iston), G'ishtko'prik va Toshkent aeroporti. Oila ham siz bilan ko'chadi.", choose: "Inspektorni tanlang:", male: "Erkak", female: "Ayol", fresh: "Yangi o'yin", exit: "Chiqish" },
-    feat: [["Kabinada", "Pasport, viza, bola hujjatlari, MRZ qatori, baza va savollar"], ["Real voqealar", "Hayraton ko'prigi, «Do'stlik» navbatlari, soxta pasportlar, odam savdosi"], ["Qoidalar", "MIB cheklovi, aliment polisi, E-notarius roziligi, kirish taqiqi"], ["Navbat", "Har bir savol vaqt: navbat uzaysa, boshliq ham, yo'lovchi ham norozi"], ["Vijdon", "«Choy puli», qarindoshning iltimosi, qo'shni postdagi korrupsiya"], ["Oila", "Har yili yangi shahar, yangi maktab, turmush o'rtog'ingiz ishsiz qolishi"]] });
+  if(opts.scene){ ov.hidden = false; ov.innerHTML = `<div class="md"><h2>${T("Chegara posti yuklanmoqda…")}</h2></div>`; }
+  const start0 = opts.scene ? null : createStart({ ov, t_: T, skin: "hk", load: "Yuklanmoqda…", UI: UI0, feat: FEAT, can: can ? 1 : 0, cont: can ? { toString: () => T("Davom ettirish ({0})", sana(saved.m)) } : "" /* read again at every drawing: the language may have changed */,
+    lang: { get: () => TL.li, set: v => { TL.li = v; } }, redraw: () => { drawStatic(); if(C) C.relabel(); if(ready) drawTop(false); }, leave: () => { root.remove(); if(opts.onExit) opts.onExit(); } });
   const gone = () => start0 && start0.st.gone, prog = v => { if(start0) start0.prog(v); }, NONE = { exit(){} };
-  try { await document.fonts.load("800 40px Rubik"); } catch(e){}
+  try { await Promise.all(["800 40px Rubik", "700 30px Rubik", "600 30px Rubik"].flatMap(f => [document.fonts.load(f), document.fonts.load(f, "Жя")])); } catch(e){} // the signs of the post are drawn with these
   const lowPower = window.innerWidth < 760 || /Android|iPhone|iPad/i.test(navigator.userAgent);
   const big = !lowPower && bigNow("chegara.js"), FILES = ["odam", "mashina", "mashina2", "rasm", big ? "rasm-k1" : "rasm-s", "uy"];
   try { await fayllar(BASE, [...FILES.map(f => "shahar-" + f), "kasb-odam"], v => prog(v * .75)); if(gone()) return NONE; }
-  catch(e){ if(gone()) return NONE; ov.innerHTML = `<div class="md"><h2>Faylni yuklab bo'lmadi</h2><p class="sub">${esc(e.message)}. Sahifani yangilang.</p><div class="acts"><button class="mbtn pri" data-v="x">Chiqish</button></div></div>`; ov.querySelector("button").onclick = () => { root.remove(); if(opts.onExit) opts.onExit(); }; return NONE; }
+  catch(e){ if(gone()) return NONE; ov.innerHTML = `<div class="md"><h2>${T("Faylni yuklab bo'lmadi")}</h2><p class="sub">${esc(e.message)}. ${T("Sahifani yangilang.")}</p><div class="acts"><button class="mbtn pri" data-v="x">${T("Chiqish")}</button></div></div>`; ov.querySelector("button").onclick = () => { root.remove(); if(opts.onExit) opts.onExit(); }; return NONE; }
   const R0 = window.ShRasm, U0 = window.ShUy, tex = {};
   await Promise.all(["tuproq", "maysa", "asfalt", "bordyur", "plita", "yolak", "daraxt", "buta"].map(async k => { tex[k] = await loadImage(R0[k]); }).concat([["u_pol", "pol"], ["u_stenka", "stenka"], ["ficus", "ficus"]].map(async ([k, n]) => { tex[k] = await loadImage(U0[n]); })));
   for(const k of ["osmon", "shom"]){ const t = new THREE.Texture(await loadImage(R0[k])); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.needsUpdate = true; tex[k] = t; }
@@ -104,9 +121,9 @@ export async function start(host, opts = {}){
   const W = createStage(cv, { lowPower, keep: !!opts.keep });
   const rnd = () => Math.random();
   let S = fresh(); let dead = false;
-  const C = createCheckpoint(W, { lowPower, tex, people: PD, cars: CP }); W.setPortrait(spec => C.portrait(spec));
-  prog(.93); await new Promise(r => setTimeout(r, 0)); const Hm = await createHome(W.renderer, cv, U0, PD, { lowPower }); prog(.96); if(!opts.scene){ await C.warm(); prog(.98); await Hm.warm(); } if(gone()){ W.dispose(); return NONE; }
-  if(opts.keep) window.CG = { W, C, Hm, get S(){ return S; } };
+  C = createCheckpoint(W, { lowPower, tex, people: PD, cars: CP, T }); W.setPortrait(spec => C.portrait(spec));
+  prog(.93); await new Promise(r => setTimeout(r, 0)); const Hm = await createHome(W.renderer, cv, U0, PD, { lowPower, T }); prog(.96); if(!opts.scene){ await C.warm(); prog(.98); await Hm.warm(); } if(gone()){ W.dispose(); return NONE; }
+  if(opts.keep) window.CG = { W, C, Hm, TL, get S(){ return S; } };
   // ---------- state ----------
   const story = new Story(STORY);
   let pending = [];
@@ -120,7 +137,6 @@ export async function start(host, opts = {}){
   const resolveWho = w => w === "turmush" ? spouse() : w === "boshliq" ? BOSS[site()] : w;
   const dateOf = m => new Date(Y0 + Math.floor(m / 12), m % 12, 15);
   // ---------- top bar ----------
-  $(".hk-ms").innerHTML = MET.map(([k, n, sh]) => `<div class="hk-m" data-m="${k}" title="${n}"><small><span class="lg">${n}</span><span class="sh">${sh}</span><b></b></small><i><u></u></i></div>`).join("");
   const last = {};
   function drawTop(anim = true){
     for(const [k] of MET){
@@ -131,7 +147,7 @@ export async function start(host, opts = {}){
       last[k] = v;
     }
     const S0 = SITES[site()];
-    $(".hk-date").textContent = `${OY[S.m % 12]}, ${Y0 + Math.floor(S.m / 12)} · ${rank().n} · ${S0.n.replace(/'/g, "ʻ")} · ${f1(S.life.cash)} mln`;
+    $(".hk-date").textContent = `${sana(S.m)} · ${T(rank().n)} · ${T(S0.n)} · ${T("{0} mln", f1(S.life.cash))}`;
     $(".hk-me img").src = W.portrait(meSpec(), "calm");
   }
   function applyEvents(evs, fxBox){
@@ -140,26 +156,26 @@ export async function start(host, opts = {}){
       switch(n){
         case "m": { const k = a[0]; if(S.meters[k] === undefined) break; S.meters[k] = clamp(S.meters[k] + a[1]); chips.push([MNAME[k], k === "charchoq" ? -a[1] : a[1], sgn(a[1])]); break; }
         case "baxt": S.life.happy = clamp(S.life.happy + a[0]); chips.push(["Oila", a[0], sgn(a[0])]); break;
-        case "hamyon": S.life.cash += a[0]; chips.push(["Hamyon", a[0], sgn(a[0]) + " mln"]); break;
+        case "hamyon": S.life.cash += a[0]; chips.push(["Hamyon", a[0], T("{0} mln", sgn(a[0]))]); break;
         case "sogliq": S.life.health = clamp(S.life.health + a[0]); chips.push(["Sog'liq", a[0], sgn(a[0])]); break;
         case "pora": S.pora += a[0]; S.life.cash += a[0]; break;
         case "ochish": S.flags[a[0]] = true; break;
         case "karta": showCard(a[0]); break;
         case "sahna": cue(a[0]); break;
         case "keyin": S.sched.push({ knot: a[0], at: S.m + Math.max(1, Math.round(a[1])) }); break;
-        case "unvon": S.rank = Math.min(RANKS.length - 1, S.rank + a[0]); chips.push(["Unvon", 1, rank().n]); C.setMe(meSpec()); break;
-        case "oila": if(a[0] === "ish") { S.life.spouseJob = !!a[1]; chips.push(["Turmush o'rtog'ingiz ishi", a[1] ? 1 : -1, a[1] ? "bor" : "yo'q"]); } break;
+        case "unvon": S.rank = Math.min(RANKS.length - 1, S.rank + a[0]); chips.push(["Unvon", 1, T(rank().n)]); C.setMe(meSpec()); break;
+        case "oila": if(a[0] === "ish") { S.life.spouseJob = !!a[1]; chips.push(["Turmush o'rtog'ingiz ishi", a[1] ? 1 : -1, T(a[1] ? "bor" : "yo'q")]); } break;
         case "navbat": C.setQueueCount(C.queueLen() + a[0]); break;
       }
     }
-    if(chips.length){ const row = document.createElement("div"); row.className = "fxr"; row.innerHTML = chips.map(([n, good, t]) => `<span class="${good >= 0 ? "up" : "dn"}">${esc(n)} <b>${esc(t)}</b></span>`).join(""); if(fxBox) fxBox.innerHTML = row.innerHTML; else { fxs.appendChild(row); inTime(() => row.remove(), 3200); } }
+    if(chips.length){ const row = document.createElement("div"); row.className = "fxr"; row.innerHTML = chips.map(([n, good, t]) => `<span class="${good >= 0 ? "up" : "dn"}">${esc(T(n))} <b>${esc(t)}</b></span>`).join(""); if(fxBox) fxBox.innerHTML = row.innerHTML; else { fxs.appendChild(row); inTime(() => row.remove(), 3200); } }
     drawTop();
   }
   function cue(c){ const p = String(c).split(":"); if(p[0] === "tod") C.setTOD(p[1]); if(p[0] === "lane") C.setLane(p[1]); if(p[0] === "shot") C.shot(p[1], null, 1); }
   function showCard(id){
     const c = CARDS[id]; if(!c) return; if(!S.cards.includes(id)) S.cards.push(id);
     const el = document.createElement("div"); el.className = "card";
-    el.innerHTML = `<button class="x" aria-label="Yopish">×</button><b>${esc(c.t)}</b><div class="cx">${esc(c.x)}<br><a href="${esc(c.src[1])}" target="_blank" rel="noopener">Manba: ${esc(c.src[0])}</a></div>`;
+    el.innerHTML = `<button class="x" aria-label="${T("Yopish")}">×</button><b>${esc(T(c.t))}</b><div class="cx">${esc(T(c.x))}<br><a href="${esc(c.src[1])}" target="_blank" rel="noopener">${T("Manba: {0}", esc(T(c.src[0])))}</a></div>`;
     el.querySelector(".x").onclick = e => { e.stopPropagation(); el.remove(); }; el.querySelector("b").onclick = () => el.classList.toggle("open");
     cardsEl.appendChild(el); while(cardsEl.children.length > 2) cardsEl.firstChild.remove();
   }
@@ -176,7 +192,7 @@ export async function start(host, opts = {}){
     if(away()) return;
     Hm.setActor(spouse(), CHARS[spouse()].spec, "turmush"); Hm.setActor("sabina", CHARS.sabina.spec, "s2", Math.min(.95, .78 + Math.floor(S.m / 12) * .04)); Hm.setActor("doniyor", CHARS.doniyor.spec, "s3", Math.min(.8, .6 + Math.floor(S.m / 12) * .04));
   }
-  function setCase(kind, title){ caseTitle = title || caseTitle; caseEl.hidden = false; caseEl.className = "hk-case k-" + (kind === "uy" || kind === "kochish" ? "oila" : kind === "razvod" || kind === "xona" || kind === "attestatsiya" ? "kengash" : "qabul"); $(".hk-case .chip").textContent = KIND[kind] || "Xizmat"; $(".hk-case b").textContent = caseTitle; $(".hk-case small").textContent = `${OY[S.m % 12]}, ${Y0 + Math.floor(S.m / 12)} · ${SITES[site()].n.replace(/'/g, "ʻ")}`; }
+  function setCase(kind, title){ caseTitle = title || caseTitle; caseEl.hidden = false; caseEl.className = "hk-case k-" + (kind === "uy" || kind === "kochish" ? "oila" : kind === "razvod" || kind === "xona" || kind === "attestatsiya" ? "kengash" : "qabul"); $(".hk-case .chip").textContent = T(KIND[kind] || "Xizmat"); $(".hk-case b").textContent = tx(caseTitle); $(".hk-case small").textContent = `${sana(S.m)} · ${T(SITES[site()].n)}`; }
   // ---------- speech bubble ----------
   const bubV = new W.THREE.Vector3(); let bubWho = null, bubPos = null;
   function showBubble(anchorId, name, role, cls){ bubWho = anchorId; bubPos = null; bub.className = "hk-bub " + (cls || ""); bub.hidden = false; bub.querySelector(".nm b").textContent = name; bub.querySelector(".nm span").textContent = role || ""; bubTx.textContent = ""; placeBubble(true); }
@@ -211,7 +227,7 @@ export async function start(host, opts = {}){
   function waitNext(o = {}){
     return new Promise(res => {
       let done = false, pd = null;
-      nextBtn.hidden = false; nextBtn.textContent = o.label || "Davom etish";
+      nextBtn.hidden = false; nextBtn.textContent = T(o.label || "Davom etish");
       const go = () => { if(done) return; done = true; cleanup(); if(!dead) res(); };
       const kd = e => { if((e.key === "Enter" || e.key === " ") && ov.hidden){ e.preventDefault(); go(); } };
       const down = e => { pd = { x: e.clientX, y: e.clientY, t: performance.now() }; };
@@ -226,7 +242,7 @@ export async function start(host, opts = {}){
     return new Promise(res => {
       let tId = null, done = false; const t = timer ? Math.round(timer * (S.meters.charchoq >= 70 ? .8 : 1)) : 0;
       chEl.hidden = false;
-      chEl.innerHTML = (t ? `<div class="tml"><span>Vaqt cheklangan</span><span class="tsec">${t} s</span></div><div class="tm"><i></i></div>` : `<div class="chh">Qaroringiz?</div>`) + `<div class="ops n${choices.length}">${choices.map((c, i) => `<button class="op" data-i="${i}"><i>${String.fromCharCode(65 + i)}</i><span>${esc(c.text)}</span></button>`).join("")}</div>`;
+      chEl.innerHTML = (t ? `<div class="tml"><span>${T("Vaqt cheklangan")}</span><span class="tsec">${T("{0} s", t)}</span></div><div class="tm"><i></i></div>` : `<div class="chh">${T("Qaroringiz?")}</div>`) + `<div class="ops n${choices.length}">${choices.map((c, i) => `<button class="op" data-i="${i}"><i>${String.fromCharCode(65 + i)}</i><span>${esc(tx(c.text))}</span></button>`).join("")}</div>`;
       updateInset();
       const fin = (i, timeout) => { done = true; clearInterval(tId); document.removeEventListener("keydown", kd); chEl.hidden = true; chEl.innerHTML = ""; updateInset(); res({ i, timeout }); };
       const pick = i => { if(done || dead) return; fin(i, false); };
@@ -234,7 +250,7 @@ export async function start(host, opts = {}){
       const kd = e => { const n = parseInt(e.key, 10); if(ov.hidden && n >= 1 && n <= choices.length) pick(n - 1); };
       document.addEventListener("keydown", kd, { signal: off_.signal });
       if(!opts.fast) chEl.querySelector(".op").focus({ preventScroll: true });
-      if(t){ const t0 = PZ.now(), bar = chEl.querySelector(".tm i"), sec = chEl.querySelector(".tsec"); tId = every(() => { const k = (PZ.now() - t0) / 1000 / t; bar.style.transform = `scaleX(${Math.max(0, 1 - k)})`; sec.textContent = Math.max(0, Math.ceil(t * (1 - k))) + " s"; if(k >= 1 && !done) fin(choices.length - 1, true); }, 100); }
+      if(t){ const t0 = PZ.now(), bar = chEl.querySelector(".tm i"), sec = chEl.querySelector(".tsec"); tId = every(() => { const k = (PZ.now() - t0) / 1000 / t; bar.style.transform = `scaleX(${Math.max(0, 1 - k)})`; sec.textContent = T("{0} s", Math.max(0, Math.ceil(t * (1 - k)))); if(k >= 1 && !done) fin(choices.length - 1, true); }, 100); }
     });
   }
   function syncVars(){
@@ -247,28 +263,28 @@ export async function start(host, opts = {}){
   }
   const isFamily = w => ["malika", "akmal", "sabina", "doniyor", "ona"].includes(w);
   async function sayLine(L){
-    const T = L.tags; const w0 = resolveWho(T.who); const who = w0 && CHARS[w0] ? w0 : null;
+    const tg = L.tags; const w0 = resolveWho(tg.who); const who = w0 && CHARS[w0] ? w0 : null;
     if(!who){ hideBubble(); cap.hidden = false; capP.textContent = ""; updateInset(); if(room().shotKey() === "who") room().shot(mode === "home" ? "wide" : C.cur() === "kabina" ? "booth" : "wide", null, 1.2); hist.push({ n: "", t: L.text }); await typeInto(capP, L.text); return; }
     cap.hidden = true; updateInset();
-    const c = CHARS[who]; const mood = T.mood === "sad" ? "worried" : (T.mood || "calm");
-    let id = who, cls = "m-" + mood, role = c.r;
+    const c = CHARS[who]; const mood = tg.mood === "sad" ? "worried" : (tg.mood || "calm");
+    let id = who, cls = "m-" + mood, role = T(c.r);
     const RM = room();
     const call = mode === "home" && (kindNow === "qongiroq" || (isFamily(who) && (away() || who === "ona")) || (!isFamily(who) && who !== "hokim"));
-    if(call){ Hm.setTablet(true); Hm.tvCall(W.portrait(c.spec, mood), c.n, who === "ona" ? "Samarqand" : away() ? "Nukus" : ""); id = "tab"; cls += " call"; role = "Video qo'ng'iroq · " + c.r; Hm.lookAll("tab"); Hm.shot("tab", null, 1.0); }
+    if(call){ Hm.setTablet(true); Hm.tvCall(W.portrait(c.spec, mood), T(c.n), who === "ona" ? T("Samarqand") : away() ? T("Nukus") : ""); id = "tab"; cls += " call"; role = T("Video qo'ng'iroq") + " · " + T(c.r); Hm.lookAll("tab"); Hm.shot("tab", null, 1.0); }
     else {
       if(!RM.has(who)){ const pr = mode === "home" ? RM.enter(who, c.spec, null, 1) : C.enter(who, c.spec, STAFF.has(who), who === BOSS[site()]); RM.shot(mode === "home" ? "wide" : C.cur() === "kabina" ? "booth" : "wide", null, 1.0); await Promise.race([pr, sleep(opts.fast ? 0 : 3200)]); }
       RM.mood(who, mood); RM.lookAll(who); RM.shot("who", who, 1.0);
     }
-    hist.push({ n: c.n, t: L.text });
-    showBubble(id, c.n, role, cls); setTalk(id === "tab" ? null : id, true);
+    hist.push({ n: T(c.n), t: L.text });
+    showBubble(id, T(c.n), role, cls); setTalk(id === "tab" ? null : id, true);
     await typeInto(bubTx, L.text);
     setTimeout(() => setTalk(id === "tab" ? null : id, false), opts.fast ? 0 : Math.min(3500, L.text.length * 30));
   }
   async function meSays(text, timeout){
     cap.hidden = true; updateInset();
     const RM = room(); if(RM.has("hokim")){ RM.lookAll("hokim"); RM.shot("who", "hokim", .9); }
-    hist.push({ n: "Siz", t: text }); showBubble("hokim", "Siz", rank().n + ", pasport nazorati inspektori", "me");
-    if(timeout) bub.querySelector(".nm span").textContent = "Vaqt tugadi · qaror sizsiz qabul qilindi";
+    hist.push({ n: T("Siz"), t: text }); showBubble("hokim", T("Siz"), T("{0}, pasport nazorati inspektori", T(rank().n)), "me");
+    if(timeout) bub.querySelector(".nm span").textContent = T("Vaqt tugadi · qaror sizsiz qabul qilindi");
     setTalk("hokim", true); await typeInto(bubTx, text); await waitNext(); setTalk("hokim", false);
   }
   async function gatherCast(lines, knot){
@@ -278,7 +294,7 @@ export async function start(host, opts = {}){
     const all = []; for(const id of ids){ all.push(C.enter(id, CHARS[id].spec, STAFF.has(id), id === BOSS[site()], true)); if(!opts.fast && C.cur() === "kabina") await sleep(420); }
     await Promise.race([Promise.all(all), sleep(opts.fast ? 0 : 4200)]);
   }
-  const batchLines = () => { const out = []; while(story.canContinue){ pending = []; const text = story.Continue().trim(); out.push({ text, tags: parseTags(story.currentTags), ev: pending }); } return out; };
+  const batchLines = () => { const out = []; while(story.canContinue){ pending = []; const text = tx(story.Continue()); out.push({ text, tags: parseTags(story.currentTags), ev: pending }); } return out; };
   async function runKnot(knot){
     if(dead) throw new Error("closed");
     syncVars();
@@ -305,7 +321,7 @@ export async function start(host, opts = {}){
         const ch = story.currentChoices; const { i, timeout } = await waitChoice(ch, timer);
         if(timeout){ S.meters.charchoq = clamp(S.meters.charchoq + 4); drawTop(); }
         S.log.push({ m: S.m, k: knot, t: ch[i].text, title: caseTitle });
-        story.ChooseChoiceIndex(i); await meSays(ch[i].text, timeout);
+        const said = tx(ch[i].text); story.ChooseChoiceIndex(i); await meSays(said, timeout);
         lines = batchLines();
       }
     } finally {
@@ -322,42 +338,44 @@ export async function start(host, opts = {}){
   function btnWait(el, sel){ return new Promise(res => { el.querySelectorAll(sel).forEach(b => b.onclick = () => res(b.dataset.v)); const f = el.querySelector(sel); if(f && !opts.fast) f.focus(); }); }
   async function newsModal(lines){
     const head = lines[0]; const body = (head.tags.title ? lines : lines.slice(1)).filter(l => l.text); const all = lines.flatMap(l => l.ev);
-    const md = modal(`<div class="mast"><span>«Chegara axborotnomasi»</span><span>${OY[S.m % 12]}, ${Y0 + Math.floor(S.m / 12)}</span></div><h2>${esc(head.tags.title || head.text)}</h2>${body.map(l => `<p>${esc(l.text)}</p>`).join("")}<div class="fx" style="margin-left:0"></div><div class="acts"><button class="mbtn pri" data-v="1">Davom etish</button></div>`, "news");
+    const md = modal(`<div class="mast"><span>${T("«Chegara axborotnomasi»")}</span><span>${sana(S.m)}</span></div><h2>${esc(tx(head.tags.title) || head.text)}</h2>${body.map(l => `<p>${esc(l.text)}</p>`).join("")}<div class="fx" style="margin-left:0"></div><div class="acts"><button class="mbtn pri" data-v="1">${T("Davom etish")}</button></div>`, "news");
     await sleep(300); applyEvents(all, md.querySelector(".fx")); await btnWait(md, "[data-v]"); closeModal();
   }
-  async function histModal(){ const md = modal(`<h2>Suhbat tarixi</h2><p class="sub">${esc(caseTitle || "Joriy holat")}</p><div class="hist">${hist.length ? hist.map(h => `<p>${h.n ? `<b>${esc(h.n)}:</b> ` : ""}${esc(h.t)}</p>`).join("") : "<p>Hozircha bo'sh.</p>"}</div><div class="acts"><button class="mbtn pri" data-v="1">Yopish</button></div>`); await btnWait(md, "[data-v]"); closeModal(); }
-  async function rulesModal(){ const md = modal(`<h2>Pasport nazorati qoidalari</h2><p class="sub">Bugungi zal: ${lane === "kirish" ? "KIRISH" : "CHIQISH"} · ${esc(SITES[site()].post.replace(/'/g, "ʻ"))}. O'yin uchun soddalashtirilgan, lekin real tartibga tayangan.</p><ol>${rulesText(lane, site()).map(r => `<li>${esc(r)}</li>`).join("")}</ol><div class="acts"><button class="mbtn pri" data-v="1">Yopish</button></div>`); await btnWait(md, "[data-v]"); closeModal(); }
+  async function histModal(){ const md = modal(`<h2>${T("Suhbat tarixi")}</h2><p class="sub">${esc(tx(caseTitle) || T("Joriy holat"))}</p><div class="hist">${hist.length ? hist.map(h => `<p>${h.n ? `<b>${esc(h.n)}:</b> ` : ""}${esc(h.t)}</p>`).join("") : `<p>${T("Hozircha bo'sh.")}</p>`}</div><div class="acts"><button class="mbtn pri" data-v="1">${T("Yopish")}</button></div>`); await btnWait(md, "[data-v]"); closeModal(); }
+  async function rulesModal(){ const md = modal(`<h2>${T("Pasport nazorati qoidalari")}</h2><p class="sub">${esc(T("Bugungi zal: {0} · {1}. O'yin uchun soddalashtirilgan, lekin real tartibga tayangan.", laneN(), T(SITES[site()].post)))}</p><ol>${rulesText(lane, site()).map(r => `<li>${esc(T(r))}</li>`).join("")}</ol><div class="acts"><button class="mbtn pri" data-v="1">${T("Yopish")}</button></div>`); await btnWait(md, "[data-v]"); closeModal(); }
   async function notesModal(){
-    const md = modal(`<h2>Xizmat daftari</h2><div class="kp"><div><small>Tekshirilgan yo'lovchilar</small><b>${S.stats.n}</b></div><div><small>To'g'ri qarorlar</small><b>${S.stats.right}</b></div><div><small>Xato qarorlar</small><b class="${S.stats.wrong > 10 ? "neg" : ""}">${S.stats.wrong}</b></div><div><small>Unvon</small><b>${rank().n}</b></div></div><h4>Bilasizmi?</h4>${S.cards.length ? S.cards.map(id => CARDS[id]).filter(Boolean).map(c => `<p><b>${esc(c.t)}.</b> ${esc(c.x)} <a href="${esc(c.src[1])}" target="_blank" rel="noopener">${esc(c.src[0])}</a></p>`).join("") : "<p>Hali kartalar yo'q.</p>"}<h4>Qarorlar</h4><div class="hist">${S.log.slice(-30).reverse().map(l => `<p><b>${OY[l.m % 12]} ${Y0 + Math.floor(l.m / 12)}, ${esc(l.title || "")}:</b> ${esc(l.t)}</p>`).join("") || "<p>Hali qaror yo'q.</p>"}</div><div class="acts"><button class="mbtn pri" data-v="1">Yopish</button></div>`);
+    const md = modal(`<h2>${T("Xizmat daftari")}</h2><div class="kp"><div><small>${T("Tekshirilgan yo'lovchilar")}</small><b>${S.stats.n}</b></div><div><small>${T("To'g'ri qarorlar")}</small><b>${S.stats.right}</b></div><div><small>${T("Xato qarorlar")}</small><b class="${S.stats.wrong > 10 ? "neg" : ""}">${S.stats.wrong}</b></div><div><small>${T("Unvon")}</small><b>${T(rank().n)}</b></div></div><h4>${T("Bilasizmi?")}</h4>${S.cards.length ? S.cards.map(id => CARDS[id]).filter(Boolean).map(c => `<p><b>${esc(T(c.t))}.</b> ${esc(T(c.x))} <a href="${esc(c.src[1])}" target="_blank" rel="noopener">${esc(T(c.src[0]))}</a></p>`).join("") : `<p>${T("Hali kartalar yo'q.")}</p>`}<h4>${T("Qarorlar")}</h4><div class="hist">${S.log.slice(-30).reverse().map(l => `<p><b>${sana(l.m)}, ${esc(tx(l.title))}:</b> ${esc(tx(l.t))}</p>`).join("") || `<p>${T("Hali qaror yo'q.")}</p>`}</div><div class="acts"><button class="mbtn pri" data-v="1">${T("Yopish")}</button></div>`);
     await btnWait(md, "[data-v]"); closeModal();
   }
   // ---------- the inspection shift ----------
-  let lane = "kirish";
+  let lane = "kirish"; const laneN = () => T(lane === "kirish" ? "KIRISH" : "CHIQISH");
+  /** an answer of a traveller: its parts one after another (cdata.js), in the form for a woman or a man */
+  const said = (t, c) => t.talk[c].map(p => T(...[].concat(p), { f: t.female })).join(" ");
   const fmtT = min => `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(Math.floor(min % 60)).padStart(2, "0")}`;
   function photoSpec(t){ return t.doc.photo === t.spec.seed ? t.spec : { ...t.spec, seed: t.doc.photo, female: t.female, not: t.spec }; }
   function passportHTML(t){
-    const ctry = COUNTRIES[t.cit].n.toUpperCase().replace(/'/g, "ʻ"); const [l1, l2] = mrzLines(t);
-    return `<div class="pp ${t.cit}"><div class="pph"><span>${esc(ctry)}</span><span>PASPORT · PASSPORT</span></div>
-      <div class="ppb"><img alt="Pasportdagi rasm" src="${W.portrait(photoSpec(t), "calm")}"><dl>
-      <dt>Familiyasi</dt><dd>${esc(t.sur.toUpperCase())}</dd><dt>Ismi</dt><dd>${esc(t.giv.toUpperCase())}</dd><dt>Fuqaroligi</dt><dd>${esc(COUNTRIES[t.cit].n)}</dd>
-      <dt>Tug'ilgan sana</dt><dd>${dstr(t.birth)}</dd><dt>Jinsi</dt><dd>${t.female ? "A / F" : "E / M"}</dd><dt>Pasport №</dt><dd>${esc(t.doc.no)}</dd>
-      <dt>Berilgan</dt><dd>${dstr(t.doc.issued)}</dd><dt>Amal qiladi</dt><dd>${dstr(t.doc.exp)}</dd></dl></div>
+    const ctry = T(COUNTRIES[t.cit].n).toUpperCase(); const [l1, l2] = mrzLines(t);
+    return `<div class="pp ${t.cit}"><div class="pph"><span>${esc(ctry)}</span><span>${T("PASPORT · PASSPORT")}</span></div>
+      <div class="ppb"><img alt="${T("Pasportdagi rasm")}" src="${W.portrait(photoSpec(t), "calm")}"><dl>
+      <dt>${T("Familiyasi")}</dt><dd>${esc(t.sur.toUpperCase())}</dd><dt>${T("Ismi")}</dt><dd>${esc(t.giv.toUpperCase())}</dd><dt>${T("Fuqaroligi")}</dt><dd>${esc(T(COUNTRIES[t.cit].n))}</dd>
+      <dt>${T("Tug'ilgan sana")}</dt><dd>${dstr(t.birth)}</dd><dt>${T("Jinsi")}</dt><dd>${T(t.female ? "A / F" : "E / M")}</dd><dt>${T("Pasport №")}</dt><dd>${esc(t.doc.no)}</dd>
+      <dt>${T("Berilgan")}</dt><dd>${dstr(t.doc.issued)}</dd><dt>${T("Amal qiladi")}</dt><dd>${dstr(t.doc.exp)}</dd></dl></div>
       <div class="mrz">${esc(l1)}\n${esc(l2)}</div></div>`;
   }
   function docsOf(t){
-    const tabs = [["pp", "Pasport", passportHTML(t)]];
-    if(t.lane === "kirish" && COUNTRIES[t.cit].visa){ tabs.push(["vz", "Viza", t.visa ? `<div class="dk"><h5>${esc(t.visa.type)} · O'zbekiston Respublikasi</h5><p>Raqami: <b>${esc(t.visa.no)}</b></p><p>Kimga: <b>${esc(fullName(t).toUpperCase())}</b></p><p>Amal qiladi: <b>${dstr(t.visa.from)} — ${dstr(t.visa.to)}</b></p><p>Kirishlar soni: <b>${esc(t.visa.entries)}</b></p></div>` : `<div class="dk"><p class="no">Yo'lovchi viza ko'rsata olmadi.</p></div>`]); }
-    if(t.minor){ const m = t.minor; tabs.push(["mn", "Bola hujjatlari", `<div class="dk"><h5>Voyaga yetmagan: ${t.ageY} yosh</h5><p>Kim bilan: <b>${esc(m.with)}</b></p><p>Ota-ona roziligi: ${m.consent ? "<b>bor (notarial, E-notarius)</b>" : `<span class="no">yo'q</span>`}</p><p>Hamrohning notarial majburiyati: ${m.with === "onasi" || m.with === "otasi" ? "<b>kerak emas</b>" : m.commit ? "<b>bor</b>" : `<span class="no">yo'q</span>`}</p></div>`]); }
-    if(t.lane === "chiqish" && t.db.reg) tabs.push(["rg", "Ro'yxat varaqasi", `<div class="dk"><h5>Vaqtincha ro'yxatga olish</h5><p>Manzil: ${esc(SITES[t.site].city)}</p><p>Amal qiladi: <b>${dstr(t.db.reg.end)} gacha</b></p></div>`]);
+    const tabs = [["pp", T("Pasport"), passportHTML(t)]], no = w => `<span class="no">${T(w)}</span>`, yes = w => `<b>${T(w)}</b>`;
+    if(t.lane === "kirish" && COUNTRIES[t.cit].visa){ tabs.push(["vz", T("Viza"), t.visa ? `<div class="dk"><h5>${esc(t.visa.type.map(x => T(x)).join(" · "))} · ${T("O'zbekiston Respublikasi")}</h5><p>${T("Raqami")}: <b>${esc(t.visa.no)}</b></p><p>${T("Kimga")}: <b>${esc(fullName(t).toUpperCase())}</b></p><p>${T("Amal qiladi")}: <b>${dstr(t.visa.from)} — ${dstr(t.visa.to)}</b></p><p>${T("Kirishlar soni")}: <b>${esc(T(t.visa.entries))}</b></p></div>` : `<div class="dk"><p class="no">${T("Yo'lovchi viza ko'rsata olmadi.")}</p></div>`]); }
+    if(t.minor){ const m = t.minor; tabs.push(["mn", T("Bola hujjatlari"), `<div class="dk"><h5>${T("Voyaga yetmagan: {0} yosh", t.ageY)}</h5><p>${T("Kim bilan")}: <b>${esc(T(m.with))}</b></p><p>${T("Ota-ona roziligi")}: ${m.consent ? yes("bor (notarial, E-notarius)") : no("yo'q")}</p><p>${T("Hamrohning notarial majburiyati")}: ${m.with === "onasi" || m.with === "otasi" ? yes("kerak emas") : m.commit ? yes("bor") : no("yo'q")}</p></div>`]); }
+    if(t.lane === "chiqish" && t.db.reg) tabs.push(["rg", T("Ro'yxat varaqasi"), `<div class="dk"><h5>${T("Vaqtincha ro'yxatga olish")}</h5><p>${T("Manzil")}: ${esc(T(SITES[t.site].city))}</p><p>${T("Amal qiladi")}: <b>${T("{0} gacha", dstr(t.db.reg.end))}</b></p></div>`]);
     return tabs;
   }
   function dbResult(t){
     const out = [];
-    out.push(t.db.wanted ? ["no", `QIDIRUVDA: ${t.db.wanted.by}, ${t.db.wanted.what} bo'yicha.`] : ["", "Qidiruvda: yo'q."]);
-    if(t.lane === "chiqish") out.push(t.db.mib ? [t.db.mib.insured ? "wa" : "no", `CHIQISH CHEKLANGAN: MIB, ${t.db.mib.what} — ${t.db.mib.sum} mln so'm.${t.db.mib.insured ? " Aliment sug'urta polisi: BOR (3 oygacha safarga ruxsat)." : ""}`] : ["", "Chiqish cheklovi: yo'q."]);
-    if(t.lane === "kirish" && t.cit !== "UZ") out.push(t.db.ban ? ["no", `KIRISH TAQIQLANGAN: ${dstr(t.db.ban.since)} dan ${t.db.ban.years} yilga, ${t.db.ban.why}.`] : ["", "Kirish taqiqi: yo'q."]);
-    if(t.db.today) out.push(["wa", `Bugun bu punktdan ${t.db.today} marta o'tgan.`]);
-    out.push(["", `Pasport raqami bazada: ${t.issue === "forged" && rnd() < .5 ? "boshqa shaxsga berilgan" : "mos"}.`]);
+    out.push(t.db.wanted ? ["no", T("QIDIRUVDA: {0}, {1} bo'yicha.", T(t.db.wanted.by), T(t.db.wanted.what))] : ["", T("Qidiruvda: yo'q.")]);
+    if(t.lane === "chiqish") out.push(t.db.mib ? [t.db.mib.insured ? "wa" : "no", T("CHIQISH CHEKLANGAN: MIB, {0} — {1} mln so'm.", T(t.db.mib.what), t.db.mib.sum) + (t.db.mib.insured ? " " + T("Aliment sug'urta polisi: BOR (3 oygacha safarga ruxsat).") : "")] : ["", T("Chiqish cheklovi: yo'q.")]);
+    if(t.lane === "kirish" && t.cit !== "UZ") out.push(t.db.ban ? ["no", T("KIRISH TAQIQLANGAN: {0} dan {1} yilga, {2}.", dstr(t.db.ban.since), t.db.ban.years, T(t.db.ban.why))] : ["", T("Kirish taqiqi: yo'q.")]);
+    if(t.db.today) out.push(["wa", T("Bugun bu punktdan {0} marta o'tgan.", t.db.today)]);
+    out.push(["", T("Pasport raqami bazada: {0}.", T(t.issue === "forged" && rnd() < .5 ? "boshqa shaxsga berilgan" : "mos"))]);
     return out;
   }
   // a short scripted mentor during the first (training) shift
@@ -369,13 +387,13 @@ export async function start(host, opts = {}){
     const tabs = docsOf(t);
     const paint = (toEnd) => {
       desk.hidden = false;
-      desk.innerHTML = `<div class="cg-dh"><b>Yo'lovchi ${idx + 1} / ${total}</b><span class="ln">${lane === "kirish" ? "KIRISH" : "CHIQISH"}</span><span class="qn">Navbat: ${C.queueLen()}</span><span class="ck">${fmtT(clockRef.t)}</span><button data-c="rules">Qoidalar</button></div>
+      desk.innerHTML = `<div class="cg-dh"><b>${T("Yo'lovchi {0} / {1}", idx + 1, total)}</b><span class="ln">${laneN()}</span><span class="qn">${T("Navbat: {0}", C.queueLen())}</span><span class="ck">${fmtT(clockRef.t)}</span><button data-c="rules">${T("Qoidalar")}</button></div>
         <div class="cg-tabs" role="tablist">${tabs.map(([k, n]) => `<button role="tab" data-t="${k}" aria-selected="${k === tab}">${esc(n)}</button>`).join("")}</div>
         <div class="cg-body"><div class="cg-doc">${tabs.find(x => x[0] === tab)[2]}</div>
-        ${training && HINT[t.issue] ? `<p class="hint"><b>Ustoz:</b> ${esc(HINT[t.issue])}</p>` : ""}
-        <div class="cg-tools"><button class="db" data-c="db" ${used.db ? "disabled" : ""}>Bazadan tekshirish (1 daq.)</button><button data-c="maqsad" ${used.q.maqsad ? "disabled" : ""}>Safar maqsadi?</button><button data-c="qayerda" ${used.q.qayerda ? "disabled" : ""}>Qayerda bo'lasiz?</button><button data-c="qachon" ${used.q.qachon ? "disabled" : ""}>Qachon qaytasiz?</button><button data-c="yuz">Yuzga qarash</button></div>
+        ${training && HINT[t.issue] ? `<p class="hint"><b>${T("Ustoz")}:</b> ${esc(T(HINT[t.issue]))}</p>` : ""}
+        <div class="cg-tools"><button class="db" data-c="db" ${used.db ? "disabled" : ""}>${T("Bazadan tekshirish (1 daq.)")}</button><button data-c="maqsad" ${used.q.maqsad ? "disabled" : ""}>${T("Safar maqsadi?")}</button><button data-c="qayerda" ${used.q.qayerda ? "disabled" : ""}>${T("Qayerda bo'lasiz?")}</button><button data-c="qachon" ${used.q.qachon ? "disabled" : ""}>${T("Qachon qaytasiz?")}</button><button data-c="yuz">${T("Yuzga qarash")}</button></div>
         <div class="cg-out">${outs.map(o => `<div class="r ${o[0]}">${esc(o[1])}</div>`).join("")}</div></div>
-        <div class="cg-act"><button class="ok" data-d="pass">${DEC.pass}</button><button data-d="check">${DEC.check}</button><button data-d="refuse">${DEC.refuse}</button><button class="bad" data-d="detain">${DEC.detain}</button></div>`;
+        <div class="cg-act"><button class="ok" data-d="pass">${T(DEC.pass)}</button><button data-d="check">${T(DEC.check)}</button><button data-d="refuse">${T(DEC.refuse)}</button><button class="bad" data-d="detain">${T(DEC.detain)}</button></div>`;
       if(toEnd){ const b = desk.querySelector(".cg-body"); if(b) b.scrollTop = b.scrollHeight; } // the newest answer stays in view
       updateInset();
     };
@@ -387,10 +405,10 @@ export async function start(host, opts = {}){
         if(b.dataset.d){ res(b.dataset.d); return; }
         const c = b.dataset.c;
         if(c === "rules"){ await rulesModal(); return; }
-        if(c === "yuz"){ C.shot("booth", null, .6); flash("Yuzini pasportdagi rasm bilan solishtiring"); return; }
-        if(c === "db"){ used.db = true; clockRef.t += 1; outs.push(["q", "Baza so'rovi yuborildi…"]); paint(); await sleep(opts.fast ? 0 : 700); outs.pop(); dbResult(t).forEach(o => outs.push(o)); paint(true); return; }
-        if(t.talk[c]){ used.q[c] = true; clockRef.t += .6; const qn = { maqsad: "Safaringiz maqsadi?", qayerda: "Qayerda bo'lasiz?", qachon: "Qachon qaytasiz?" }[c]; outs.push(["q", `Siz: ${qn}  —  ${t.talk[c]}`]); paint(true);
-          showBubble("win", fullName(t), COUNTRIES[t.cit].n + " fuqarosi", t.issue === "traffick" || t.issue === "wanted" ? "m-worried" : "m-calm"); C.talk("win", true); await typeInto(bubTx, t.talk[c]); inTime(() => { C.talk("win", false); }, 1200); inTime(() => hideBubble(), opts.fast ? 0 : 3200); }
+        if(c === "yuz"){ C.shot("booth", null, .6); flash(T("Yuzini pasportdagi rasm bilan solishtiring")); return; }
+        if(c === "db"){ used.db = true; clockRef.t += 1; outs.push(["q", T("Baza so'rovi yuborildi…")]); paint(); await sleep(opts.fast ? 0 : 700); outs.pop(); dbResult(t).forEach(o => outs.push(o)); paint(true); return; }
+        if(t.talk[c]){ used.q[c] = true; clockRef.t += .6; const qn = { maqsad: "Safaringiz maqsadi?", qayerda: "Qayerda bo'lasiz?", qachon: "Qachon qaytasiz?" }[c]; const ans = said(t, c); outs.push(["q", `${T("Siz")}: ${T(qn)}  —  ${ans}`]); paint(true);
+          showBubble("win", fullName(t), T("{0} fuqarosi", T(COUNTRIES[t.cit].n)), t.issue === "traffick" || t.issue === "wanted" ? "m-worried" : "m-calm"); C.talk("win", true); await typeInto(bubTx, ans); inTime(() => { C.talk("win", false); }, 1200); inTime(() => hideBubble(), opts.fast ? 0 : 3200); }
       };
     });
     desk.onclick = null; hideBubble();
@@ -430,7 +448,7 @@ export async function start(host, opts = {}){
     const { ln, list } = shiftList(training); lane = ln; C.setLane(lane); S.flags.lane = null;
     await setMode("punkt"); await fade(() => C.placeMe("kabina")); C.setTOD(S.flags.tun ? "night" : "day");
     C.setQueue(list.map(t => t.spec), 26 + Math.floor(rnd() * 20)); C.shot("hall", null, .01);
-    cap.hidden = false; capP.textContent = training ? "O'quv smenasi. Ustoz inspektor yoningizda: bugun xatolar hisobga olinmaydi." : `Smena boshlandi. Siz ${lane === "kirish" ? "kirish" : "chiqish"} zalidagi 3-kabinadasiz. Navbatda ${C.queueLen()} kishi.`; updateInset();
+    cap.hidden = false; capP.textContent = training ? T("O'quv smenasi. Ustoz inspektor yoningizda: bugun xatolar hisobga olinmaydi.") : T(lane === "kirish" ? "Smena boshlandi. Siz kirish zalidagi 3-kabinadasiz. Navbatda {0} kishi." : "Smena boshlandi. Siz chiqish zalidagi 3-kabinadasiz. Navbatda {0} kishi.", C.queueLen()); updateInset();
     await waitNext({ label: "Kabinaga o'tish" }); cap.hidden = true; updateInset();
     const clock = { t: 9 * 60 }; const clock0 = clock.t; C.setClock(fmtT(clock.t));
     // a story scene at the booth happens in the middle of the shift
@@ -444,10 +462,10 @@ export async function start(host, opts = {}){
     // the shift report: what each decision really was
     const sc = training ? { dx: 0, dq: 0, dr: 0, per: 0 } : scoreShift(res, clock0, clock.t);
     const ok = res.filter(r => r.right).length;
-    const md = modal(`<h2>${training ? "O'quv smenasi yakuni" : "Smena yakuni"}</h2><p class="sub">${ok} / ${res.length} to'g'ri qaror. ${training ? "Bu safar ball hisoblanmadi." : `O'rtacha ${f1(sc.per)} daqiqa bir yo'lovchiga.`}</p>
-      <table class="tb2">${res.map(r => `<tr><td class="${r.right ? "y" : "n"}">${r.right ? "✓" : "✗"}</td><td><b>${esc(fullName(r.t))}</b>, ${esc(COUNTRIES[r.t.cit].n)}<br><small>Siz: ${DEC[r.dec]}. To'g'ri: ${r.t.correct.map(d => DEC[d]).join(" yoki ")}. ${esc(r.t.why)}</small></td></tr>`).join("")}</table>
-      ${training ? "" : `<div class="kp"><div><small>Xavfsizlik</small><b>${sgn(sc.dx)}</b></div><div><small>Navbat oqimi</small><b>${sgn(sc.dq)}</b></div><div><small>Rahbariyat</small><b>${sgn(sc.dr)}</b></div></div>`}
-      <div class="acts"><button class="mbtn pri" data-v="1">Davom etish</button></div>`, "rep");
+    const md = modal(`<h2>${T(training ? "O'quv smenasi yakuni" : "Smena yakuni")}</h2><p class="sub">${T("{0} / {1} to'g'ri qaror.", ok, res.length)} ${training ? T("Bu safar ball hisoblanmadi.") : T("O'rtacha {0} daqiqa bir yo'lovchiga.", f1(sc.per))}</p>
+      <table class="tb2">${res.map(r => `<tr><td class="${r.right ? "y" : "n"}">${r.right ? "✓" : "✗"}</td><td><b>${esc(fullName(r.t))}</b>, ${esc(T(COUNTRIES[r.t.cit].n))}<br><small>${T("Siz: {0}. To'g'ri: {1}.", T(DEC[r.dec]), r.t.correct.map(d => T(DEC[d])).join(` ${T("yoki")} `))} ${esc(T(r.t.why))}</small></td></tr>`).join("")}</table>
+      ${training ? "" : `<div class="kp"><div><small>${T("Xavfsizlik")}</small><b>${sgn(sc.dx)}</b></div><div><small>${T("Navbat oqimi")}</small><b>${sgn(sc.dq)}</b></div><div><small>${T("Rahbariyat")}</small><b>${sgn(sc.dr)}</b></div></div>`}
+      <div class="acts"><button class="mbtn pri" data-v="1">${T("Davom etish")}</button></div>`, "rep");
     drawTop(); await btnWait(md, "[data-v]"); closeModal();
     if(!training){
       if(S.flags.oqibat_wanted && !S.done.oq_w){ S.done.oq_w = 1; await runKnot("cn_qidiruv_oqibat"); }
@@ -463,26 +481,26 @@ export async function start(host, opts = {}){
     // the orientation lists the wanted people of today (they really come) and one more who does not
     const real = list.filter(t => t.issue === "wanted"); const w1 = real[0] || makeTraveler(site(), lane, date, r0, { issue: "wanted" }), w2 = real[1] || makeTraveler(site(), lane, date, r0, { issue: "wanted" });
     const boss = CHARS[BOSS[site()]];
-    const md = modal(`<div class="yr">SMENA OLDIDAN YO'L-YO'RIQ</div><h2>${esc(boss.n)}: «Diqqat, smena!»</h2><p class="sub">Bugun siz ${lane === "kirish" ? "KIRISH" : "CHIQISH"} zalidasiz. Qidiruvdagi shaxslar ro'yxati yangilandi. Har bir hujjatni bazadan tekshiring, navbatni ham unutmang.</p>
-      <h4>Orientirovka</h4><div class="orient">${[w1, w2].map(w => `<div><img alt="" src="${W.portrait(w.spec, "calm")}"><span><b>${esc(fullName(w))}</b><br>${dstr(w.birth)}<br>${esc(w.db.wanted.what)}</span></div>`).join("")}</div>
-      <p class="note">${esc(rulesText(lane, site())[lane === "kirish" ? 4 : 3])}</p>
-      <div class="acts"><button class="mbtn pri" data-v="1">Smenani boshlash</button></div>`, "rep");
+    const md = modal(`<div class="yr">${T("SMENA OLDIDAN YO'L-YO'RIQ")}</div><h2>${esc(T("{0}: «Diqqat, smena!»", T(boss.n)))}</h2><p class="sub">${T(lane === "kirish" ? "Bugun siz KIRISH zalidasiz." : "Bugun siz CHIQISH zalidasiz.")} ${T("Qidiruvdagi shaxslar ro'yxati yangilandi. Har bir hujjatni bazadan tekshiring, navbatni ham unutmang.")}</p>
+      <h4>${T("Orientirovka")}</h4><div class="orient">${[w1, w2].map(w => `<div><img alt="" src="${W.portrait(w.spec, "calm")}"><span><b>${esc(fullName(w))}</b><br>${dstr(w.birth)}<br>${esc(T(w.db.wanted.what))}</span></div>`).join("")}</div>
+      <p class="note">${esc(T(rulesText(lane, site())[lane === "kirish" ? 4 : 3]))}</p>
+      <div class="acts"><button class="mbtn pri" data-v="1">${T("Smenani boshlash")}</button></div>`, "rep");
     await btnWait(md, "[data-v]"); closeModal();
   }
   // ---------- one month ----------
   async function monthIntro(){
     const yr = Math.floor(S.m / 12), mo = S.m % 12, S0 = SITES[site()];
-    const md = modal(`${mo === 0 ? `<div class="yr">${yr + 1}-YIL · ${esc(S0.post.replace(/'/g, "ʻ").toUpperCase())}</div>` : ""}<h2>${OY[mo]}, ${Y0 + yr}</h2><p class="sub">${S.m === 0 ? "Birinchi kun. Bugun muammo yo'q: postga kelasiz, boshliq va hamkasblar bilan tanishasiz, kabinangizni ko'rasiz. Keyin tajribali inspektor bilan o'quv smenasi." : mo === 0 ? `Yangi xizmat joyi: ${esc(S0.place.replace(/'/g, "ʻ"))}. Chegara: ${esc(S0.nb ? S0.nb.replace(/'/g, "ʻ") : "xalqaro reyslar")}.` : `${esc(S0.post.replace(/'/g, "ʻ"))} · ${esc(S0.place.replace(/'/g, "ʻ"))}`}</p>
-      <div class="kp"><div><small>Unvon</small><b>${rank().n}</b></div><div><small>Hamyon</small><b class="${S.life.cash < 0 ? "neg" : ""}">${f1(S.life.cash)} mln</b></div><div><small>Oila kayfiyati</small><b>${Math.round(S.life.happy)}</b></div><div><small>To'g'ri qarorlar</small><b>${S.stats.n ? Math.round(S.stats.right / S.stats.n * 100) + "%" : "—"}</b></div></div>
-      <div class="acts"><button class="mbtn pri" data-v="1">${S.m === 0 ? "Xizmatni boshlash" : "Oyni boshlash"}</button></div>`, "rep");
+    const md = modal(`${mo === 0 ? `<div class="yr">${T("{0}-YIL", yr + 1)} · ${esc(T(S0.post).toUpperCase())}</div>` : ""}<h2>${sana(S.m)}</h2><p class="sub">${S.m === 0 ? T("Birinchi kun. Bugun muammo yo'q: postga kelasiz, boshliq va hamkasblar bilan tanishasiz, kabinangizni ko'rasiz. Keyin tajribali inspektor bilan o'quv smenasi.") : mo === 0 ? esc(T("Yangi xizmat joyi: {0}. Chegara: {1}.", T(S0.place), T(S0.nb || "xalqaro reyslar"))) : `${esc(T(S0.post))} · ${esc(T(S0.place))}`}</p>
+      <div class="kp"><div><small>${T("Unvon")}</small><b>${T(rank().n)}</b></div><div><small>${T("Hamyon")}</small><b class="${S.life.cash < 0 ? "neg" : ""}">${T("{0} mln", f1(S.life.cash))}</b></div><div><small>${T("Oila kayfiyati")}</small><b>${Math.round(S.life.happy)}</b></div><div><small>${T("To'g'ri qarorlar")}</small><b>${S.stats.n ? Math.round(S.stats.right / S.stats.n * 100) + "%" : "—"}</b></div></div>
+      <div class="acts"><button class="mbtn pri" data-v="1">${T(S.m === 0 ? "Xizmatni boshlash" : "Oyni boshlash")}</button></div>`, "rep");
     await btnWait(md, "[data-v]"); closeModal();
   }
   async function evening(){
-    const md = modal(`<h2>Smena tugadi</h2><p class="sub">Soat 18:00. Navbatchi qism kechki smenaga odam so'rayapti: kim qolsa, qo'shimcha haq to'lanadi.</p>
-      <div class="acts"><button class="mbtn pri" data-v="home">Uyga ketaman</button><button class="mbtn" data-v="night">Tungi smenada qolaman (+0,6 mln)</button></div>`, "rep");
+    const md = modal(`<h2>${T("Smena tugadi")}</h2><p class="sub">${T("Soat 18:00. Navbatchi qism kechki smenaga odam so'rayapti: kim qolsa, qo'shimcha haq to'lanadi.")}</p>
+      <div class="acts"><button class="mbtn pri" data-v="home">${T("Uyga ketaman")}</button><button class="mbtn" data-v="night">${T("Tungi smenada qolaman (+0,6 mln)")}</button></div>`, "rep");
     const v = await btnWait(md, "[data-v]"); closeModal();
     if(v === "night"){ S.nightShifts++; S.life.cash += .6; S.meters.charchoq = clamp(S.meters.charchoq + 9); S.meters.rahbar = clamp(S.meters.rahbar + 1); S.life.happy = clamp(S.life.happy - 4); S.flags.tun = true;
-      await setMode("punkt"); C.setTOD("night"); await fade(() => C.placeMe("kabina")); C.shot("hall", null, 1.2); flash("Tungi smena: zal bo'shroq, lekin ko'z yumilib ketadi"); await sleep(opts.fast ? 0 : 1800); C.setTOD("day"); S.flags.tun = false;
+      await setMode("punkt"); C.setTOD("night"); await fade(() => C.placeMe("kabina")); C.shot("hall", null, 1.2); flash(T("Tungi smena: zal bo'shroq, lekin ko'z yumilib ketadi")); await sleep(opts.fast ? 0 : 1800); C.setTOD("day"); S.flags.tun = false;
       if(S.nightShifts % 3 === 0){ await runKnot(pickLate(["ch_tun_qongiroq", "ch_tun_janjal"])); return; } }
     await homeEvening(v === "night");
   }
@@ -492,7 +510,7 @@ export async function start(host, opts = {}){
     const k = famDue();
     if(k){ if(k === "ch_pul_yetmaydi") S.flags.qarzM = S.m; else S.done["f_" + k] = true; syncVars(); await runKnot(k); return; }
     await setMode("home"); setupHome(); Hm.shot("wide", null, .01); cap.hidden = false;
-    capP.textContent = away() ? "Postdagi yotoqxona. Oila Nukusda: kechqurun video qo'ng'iroq, bolalar kun haqida gapirib berdi." : late ? "Tungi smenadan keyin uyga keldingiz. Bolalar maktabga ketib bo'lgan." : "Kechki ovqat. Bolalar kun haqida gapirib berdi.";
+    capP.textContent = T(away() ? "Postdagi yotoqxona. Oila Nukusda: kechqurun video qo'ng'iroq, bolalar kun haqida gapirib berdi." : late ? "Tungi smenadan keyin uyga keldingiz. Bolalar maktabga ketib bo'lgan." : "Kechki ovqat. Bolalar kun haqida gapirib berdi.");
     updateInset(); S.life.happy = clamp(S.life.happy + (late ? 0 : away() ? .5 : 1.5)); S.meters.charchoq = clamp(S.meters.charchoq - (late ? 2 : 6));
     await waitNext({ label: "Oy yakuni" }); cap.hidden = true; updateInset();
   }
@@ -503,12 +521,13 @@ export async function start(host, opts = {}){
     const net = pay + spouse - living - kids - rent - travel - move;
     S.life.cash += net; S.life.happy = clamp(S.life.happy + (S.life.happy < 50 ? .5 : -.3) - (S.life.cash < 0 ? 2 : 0)); S.life.health = clamp(S.life.health + (S.meters.charchoq > 70 ? -1.5 : .4));
     S.meters.charchoq = clamp(S.meters.charchoq - 4);
-    const md = modal(`<h2>${OY[S.m % 12]} yakuni</h2><p class="sub">${esc(L.note)}. Pul summalari o'yin uchun taxminiy, mln so'm.</p>
-      <table class="tb"><tr><td>Maosh (${R.n})${L.remote ? " va chekka hudud ustamasi" : ""}</td><td>+${f1(pay)}</td></tr>${spouse ? `<tr><td>Turmush o'rtog'ingiz maoshi</td><td>+${f1(spouse)}</td></tr>` : `<tr><td>Turmush o'rtog'ingiz ishsiz (yangi shaharda ish yo'q)</td><td>0</td></tr>`}
-      <tr><td>Oziq-ovqat, kommunal${S.m % 12 === 8 ? ", maktabga tayyorgarlik" : ""}</td><td class="neg">−${f1(living)}</td></tr><tr><td>Bolalar</td><td class="neg">−${f1(kids)}</td></tr>${rent > 0 ? `<tr><td>Ijara (kompensatsiyadan keyin)</td><td class="neg">−${f1(rent)}</td></tr>` : ""}${travel ? `<tr><td>Oila oldiga borib kelish</td><td class="neg">−${f1(travel)}</td></tr>` : ""}${move ? `<tr><td>Ko'chish xarajatlari</td><td class="neg">−${f1(move)}</td></tr>` : ""}
-      <tr><td><b>Hamyonda</b></td><td class="${S.life.cash < 0 ? "neg" : "pos"}"><b>${f1(S.life.cash)}</b></td></tr></table>
-      <div class="kp"><div><small>Xavfsizlik</small><b>${Math.round(S.meters.xavf)}</b></div><div><small>Navbat oqimi</small><b>${Math.round(S.meters.oqim)}</b></div><div><small>Rahbariyat bahosi</small><b>${Math.round(S.meters.rahbar)}</b></div><div><small>Oila</small><b>${Math.round(S.life.happy)}</b></div></div>
-      <div class="acts"><button class="mbtn pri" data-v="1">Davom etish</button></div>`, "rep");
+    const row = (n, v, cls = "") => `<tr><td>${n}</td><td${cls ? ` class="${cls}"` : ""}>${v}</td></tr>`;
+    const md = modal(`<h2>${T("{0} yakuni", oyn(S.m))}</h2><p class="sub">${esc(T(L.note))}. ${T("Pul summalari o'yin uchun taxminiy, mln so'm.")}</p>
+      <table class="tb">${row(T(L.remote ? "Maosh ({0}) va chekka hudud ustamasi" : "Maosh ({0})", T(R.n)), "+" + f1(pay))}${spouse ? row(T("Turmush o'rtog'ingiz maoshi"), "+" + f1(spouse)) : row(T("Turmush o'rtog'ingiz ishsiz (yangi shaharda ish yo'q)"), 0)}
+      ${row(T(S.m % 12 === 8 ? "Oziq-ovqat, kommunal, maktabga tayyorgarlik" : "Oziq-ovqat, kommunal"), "−" + f1(living), "neg")}${row(T("Bolalar"), "−" + f1(kids), "neg")}${rent > 0 ? row(T("Ijara (kompensatsiyadan keyin)"), "−" + f1(rent), "neg") : ""}${travel ? row(T("Oila oldiga borib kelish"), "−" + f1(travel), "neg") : ""}${move ? row(T("Ko'chish xarajatlari"), "−" + f1(move), "neg") : ""}
+      ${row(`<b>${T("Hamyonda")}</b>`, `<b>${f1(S.life.cash)}</b>`, S.life.cash < 0 ? "neg" : "pos")}</table>
+      <div class="kp"><div><small>${T("Xavfsizlik")}</small><b>${Math.round(S.meters.xavf)}</b></div><div><small>${T("Navbat oqimi")}</small><b>${Math.round(S.meters.oqim)}</b></div><div><small>${T("Rahbariyat bahosi")}</small><b>${Math.round(S.meters.rahbar)}</b></div><div><small>${T("Oila")}</small><b>${Math.round(S.life.happy)}</b></div></div>
+      <div class="acts"><button class="mbtn pri" data-v="1">${T("Davom etish")}</button></div>`, "rep");
     drawTop(); await btnWait(md, "[data-v]"); closeModal();
     if(S.pora > 0 && !S.ended && rnd() < Math.min(.25, S.pora / 60)) await runKnot("cn_pora_fosh");
   }
@@ -522,10 +541,10 @@ export async function start(host, opts = {}){
   async function endScreen(key){
     const E0 = ENDINGS[key] || ENDINGS.oddiy; const acc = S.stats.n ? Math.round(S.stats.right / S.stats.n * 100) : 0;
     const score = Math.round(S.meters.rahbar * .25 + S.meters.xavf * .25 + S.meters.halol * .25 + acc * .25); const stars = score >= 70 ? 3 : score >= 55 ? 2 : 1;
-    const md = modal(`<div class="yr" style="color:${E0.c}">YAKUN</div><h2>${esc(E0.t)}</h2><p class="sub">${esc(E0.d)}</p>
-      <div class="kp"><div><small>Unvon</small><b>${rank().n}</b></div><div><small>Tekshirilganlar</small><b>${S.stats.n}</b></div><div><small>To'g'ri qarorlar</small><b>${acc}%</b></div><div><small>Halollik</small><b>${Math.round(S.meters.halol)}</b></div><div><small>Oila</small><b>${Math.round(S.life.happy)}</b></div></div>
-      <p class="note">Ball: ${score} · ${"★".repeat(stars)}${"☆".repeat(3 - stars)}</p>
-      <div class="acts"><button class="mbtn pri" data-v="again">Qaytadan</button><button class="mbtn" data-v="exit">Chiqish</button></div>`, "rep");
+    const md = modal(`<div class="yr" style="color:${E0.c}">${T("YAKUN")}</div><h2>${esc(T(E0.t))}</h2><p class="sub">${esc(T(E0.d))}</p>
+      <div class="kp"><div><small>${T("Unvon")}</small><b>${T(rank().n)}</b></div><div><small>${T("Tekshirilganlar")}</small><b>${S.stats.n}</b></div><div><small>${T("To'g'ri qarorlar")}</small><b>${acc}%</b></div><div><small>${T("Halollik")}</small><b>${Math.round(S.meters.halol)}</b></div><div><small>${T("Oila")}</small><b>${Math.round(S.life.happy)}</b></div></div>
+      <p class="note">${T("Ball: {0}", score)} · ${"★".repeat(stars)}${"☆".repeat(3 - stars)}</p>
+      <div class="acts"><button class="mbtn pri" data-v="again">${T("Qaytadan")}</button><button class="mbtn" data-v="exit">${T("Chiqish")}</button></div>`, "rep");
     try { localStorage.removeItem(KEY); } catch(e){}
     if(opts.onFinish) opts.onFinish({ stars, score: score * 10, ending: key });
     const v = await btnWait(md, "[data-v]");
@@ -566,12 +585,12 @@ export async function start(host, opts = {}){
     const pm = W.portrait({ seed: 8, female: false, age: "adult", skin: "#e0ac83", uniform: "#4b5a2c", hat: "furaj", rank: 1, capBand: "#1f6b3a", hair: "#2b211b" }, "happy");
     const pf = W.portrait({ seed: 7, female: true, age: "adult", skin: "#efc9a8", uniform: "#4b5a2c", hat: "furaj", rank: 1, capBand: "#1f6b3a", hair: "#3b2414", scarf: null }, "happy");
     await setMode("punkt"); C.setMe(meSpec()); C.placeMe("kabina"); C.shot("hall", null, .01);
-    prog(1); if(gone()) return exit(); const v = await start0.go([pm, pf], () => { S.ayol = start0.st.ayol; }); closeModal();
+    ready = true; prog(1); if(gone()) return exit(); const v = await start0.go([pm, pf], () => { S.ayol = start0.st.ayol; }); closeModal();
     if(v === "exit") return exit();
     if(v === "cont" && can){ S = Object.assign(fresh(), saved); try { story.state.LoadJson(S.ink); } catch(e){} }
     else { const ay = S.ayol; S = fresh(); S.ayol = ay; story.ResetState(); }
     C.setSite(site()); C.setMe(meSpec()); C.placeMe("kabina"); drawTop(false);
-    pz = createPause(); // P or the «Pauza» button: the post, the queue and the timers stop
+    pz = createPause({ tr: a => a[TL.li] }); // P or the «Pauza» button: the post, the queue and the timers stop
     loop().catch(e => { if(!dead) console.error(e); });
   }
   function exit(){ if(dead) return; dead = true; if(pz) pz.stop(); off_.abort(); save(); if(Hm.dispose) Hm.dispose(); W.dispose(); letGo(); root.remove(); if(opts.onExit) opts.onExit(); }
