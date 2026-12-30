@@ -91,7 +91,7 @@ export function createEye(T, Q){
     const mx = (x + who[0]) / 2, mz = (z + who[1]) / 2, ox = mx + e[0] * k, oy = e[1] * k, oz = mz + e[2] * k, see = (px, py, pz) => clear(N, ox * K, oy * K, oz * K, px * K, py * K, pz * K);
     if(!see(x, HEAD, z) || !see(who[0], HEAD, who[1]) || SOL.hit(ox * K, oy * K, oz * K, x * K, HEAD * K, z * K) || SOL.hit(ox * K, oy * K, oz * K, who[0] * K, HEAD * K, who[1] * K)) return -9;
     const L = Math.hypot(e[0], e[2]), ux = e[0] / L, uz = e[2] / L, a = who[0] - x, b = who[1] - z, q = Math.hypot(a, b) || 1; let s = (e[1] < .4 ? 1 : 0) + near1(e, mx, mz, from) - 1.7 * (ux * a + uz * b) / q + 1.6 * Math.abs(ux * b - uz * a) / q + (see(x, FEET, z) ? .8 : 0) + (see(who[0], FEET, who[1]) ? .8 : 0);
-    for(const w of [-.5, -.25, .25, .5]) for(const h of [.06, .3]) if(see(mx + uz * w * k, h, mz - ux * w * k)) s += .3;
+    for(const w of [-.5, -.25, .25, .5]) for(const h of [.06, .3]){ const px = mx + uz * w * k, pz = mz - ux * w * k; if(see(px, h, pz) && !SOL.hit(ox * K, oy * K, oz * K, px * K, h * K, pz * K)) s += .3; }
     const side = (p, r, c) => { const dx = mx - ox, dz = mz - oz, D = Math.hypot(dx, dz), t = ((p[0] - ox) * dx + (p[1] - oz) * dz) / (D * D), l = Math.abs((p[0] - ox) * dz - (p[1] - oz) * dx) / D; if(t > -.15 && t < .97 && l < r) s -= c * (1 - .5 * l / r); };
     if(car) for(const u of [-.2, 0, .2]) side([car[0] + Math.sin(car[2]) * u, car[1] + Math.cos(car[2]) * u], .42, 1.8); if(fol) side(fol, .09, 1.6);
     for(const [tx, tz, R] of N.c){ const d = Math.hypot(ox * K - tx, oz * K - tz); if(d < R + .4) s -= 1.6 * (1 - .5 * d / (R + .4)); } // shoxlar orasidan qaralmaydi
